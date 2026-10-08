@@ -699,12 +699,40 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       <div class="resultados"></div>
       <div class="grafico"></div>
     </section>
+
+    <section id="matriz-pi" class="matriz" data-matriz="PI" hidden>
+      <h2>PI</h2>
+      <div class="formulario"></div>
+      <div class="errores"></div>
+      <div class="resultados"></div>
+      <div class="grafico"></div>
+    </section>
   </main>
 
   <!-- Construction III: librería de generación de .xlsx embebida aquí, sin CDN [VERIFICAR] -->
 
   <script>
     'use strict';
+
+    // Ayudantes compartidos de PI (Construction II/III): los usan el Validador y el Motor de Cálculo, para que no puedan discrepar.
+    // tieneDescripcion: texto con al menos un carácter que no sea espacio, tabulación ni salto de línea. aDiaNumero: convierte AAAA-MM-DD
+    // en número de día, o devuelve null si la fecha no existe en el calendario. esDuracionValida: entero mayor o igual que 1.
+    // esPorcentajeValido: número finito mayor o igual que 0 (el blanco no es inválido, cuenta como 0)
+    function tieneDescripcion(texto) {
+      // Construction II/III
+    }
+
+    function aDiaNumero(texto) {
+      // Construction II/III
+    }
+
+    function esDuracionValida(valor) {
+      // Construction II/III
+    }
+
+    function esPorcentajeValido(valor) {
+      // Construction II/III
+    }
 
     // Auxiliar privada del Validador para AE (Construction II/III): aplica el mínimo de dos variables y excluye la diagonal del conteo de campos vacíos
     function erroresAE(datos, errores) {
@@ -714,6 +742,20 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
     // Auxiliar privada del Validador para RADAR (Construction II/III): revisa solo el rango (0 a 5, con validarRango) de las calificaciones que tengan valor
     // y devuelve los errores por característica (índice plano 0 a 55). Una calificación sin valor (null) nunca es un error
     function erroresRadar(datos, errores) {
+      // Construction II/III
+    }
+
+    // Auxiliares privadas del Validador para PI (Construction II/III), una por unidad de cálculo. Agregan cada mensaje a errores y, en el mismo orden,
+    // su posición a detalle ({ unidad, objetivo, iniciativa, actividad, avance }, índices desde 0 o null; ver "Forma de ResultadoEntrada" en Construction I del Módulo 4)
+    function erroresCasa(datos, errores, detalle) {
+      // Construction II/III
+    }
+
+    function erroresCronograma(datos, errores, detalle) {
+      // Construction II/III
+    }
+
+    function erroresSeguimiento(datos, errores, detalle) {
       // Construction II/III
     }
 
@@ -729,6 +771,9 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       },
       validarCamposVacios(datos) {
         // Construction II/III
+      },
+      validarEntrada(campo, valor, contexto) {
+        // Construction II/III (devuelve un ResultadoEntrada { valido, mensaje }; campo es "escala", "duracion", "fechaAvance" o "porcentajeAvance"; ver "Forma de ResultadoEntrada" en Construction I del Módulo 4)
       }
     };
 
@@ -759,6 +804,15 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       },
       calcularRadar(calificaciones, errores) {
         // Construction II/III (devuelve un arreglo de 14 posiciones { estado, puntaje }; ver "Forma de ResultadoRadar" en Construction I del Módulo 3)
+      },
+      calcularCasa(objetivos, iniciativas, valoraciones, escala) {
+        // Construction II/III (devuelve un ResultadoCasa; solo distingue "sinOrden" de "completa" sobre datos ya válidos; ver "Forma de ResultadoCasa" en Construction I del Módulo 4)
+      },
+      calcularCronograma(rango, actividades) {
+        // Construction II/III (devuelve un ResultadoCronograma con las barras ya recortadas a la línea de tiempo; ver "Forma de ResultadoCronograma" en Construction I del Módulo 4)
+      },
+      calcularSeguimiento(actividad, avances) {
+        // Construction II/III (devuelve un ResultadoSeguimiento; ver "Forma de ResultadoSeguimiento" en Construction I del Módulo 4)
       }
     };
 
@@ -780,6 +834,9 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       },
       dibujarRadar(resultado) {
         // Construction II/III (solo recorre el arreglo de ResultadoRadar y dibuja un punto donde estado sea "completo")
+      },
+      dibujarCronograma(resultado) {
+        // Construction II/III (solo pinta lo que trae ResultadoCronograma: encabezados, domingos en rojo, barras ya recortadas y resaltado de la fila resumen)
       }
     };
 
@@ -790,6 +847,7 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       cargar() {
         // Construction II/III (si el estado guardado no trae datos.AE, devolver AE vacío; sin cambio de versión del formato)
         // Construction II/III (igual para RADAR: si el estado guardado no trae datos.RADAR, devolver RADAR con 56 null)
+        // Construction II/III (igual para PI: si el estado guardado no trae datos.PI, o lo trae dañado, devolver piVacio(); normalizar datos.PI.iniciativaElegida a null; sin cambio de versión del formato)
       },
       limpiar() {
         // Construction II/III
@@ -820,6 +878,34 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
 
     function resultadosRadar(resultado) {
       // Construction II/III
+    }
+
+    // Auxiliares privadas de la Vista para PI (Construction II/III). Cada pantalla tiene su función de renderizado: formularioCasa dibuja las listas, las fichas
+    // y la cuadrícula de la Casa; resultadosCasa construye los pesos y el orden; formularioCronograma dibuja el rango y la tabla de actividades; pantallaSeguimiento dibuja los avances.
+    // evaluarPI reemplaza a evaluarMatriz para PI: devuelve tres evaluaciones independientes (la Casa, el cronograma de la iniciativa elegida y el seguimiento de la actividad elegida).
+    // guardarEstado es la ruta de guardado compartida: avisa si Persistencia.guardar falla
+    function formularioCasa(datos) {
+      // Construction II/III
+    }
+
+    function resultadosCasa(resultado) {
+      // Construction II/III
+    }
+
+    function formularioCronograma(datos) {
+      // Construction II/III
+    }
+
+    function pantallaSeguimiento(datos, resultado) {
+      // Construction II/III
+    }
+
+    function evaluarPI(estado) {
+      // Construction II/III
+    }
+
+    function guardarEstado(estado) {
+      // Construction II/III (aviso provisional si falla: "No se pudo guardar; exporte sus datos antes de cerrar")
     }
 
     // La Vista es el único orquestador: llama a los otros cinco objetos.
@@ -4340,3 +4426,221 @@ Los escenarios PI-2, PI-5, PI-8 y PI-9 no tienen diagrama propio. PI-2 sigue la 
 9. Redacción de los mensajes y avisos, y aspecto de la cuadrícula de 50 por 50, ya abiertos en la Elaboration I de este módulo (puntos 5 y 8 de "Puntos de esta fase"). Se deciden en el diseño.
 10. Siguen abiertos los once puntos para el profesor de la Inception de este módulo y los puntos 12 a 15 de la Elaboration I.
 11. El punto abierto de recuperación de sesión del Módulo 1 (aviso al descartar un estado corrupto) aplica también a este módulo.
+
+## Construction I — Módulo 4: Priorización de Iniciativas
+
+Objetivo de la fase: resolver las preguntas que Elaboration II de este módulo dejó abiertas para Construction I, y dejar el esqueleto del proyecto extendido con los stubs de Priorización de Iniciativas, sin comportamiento real. Los cuerpos de los métodos están vacíos o llevan un comentario de marcador de posición. Ninguna lógica de cálculo, validación, graficado ni renderizado se implementa en esta fase, y esta fase no toca `index.html` ni la carpeta `tests`: el esqueleto sigue viviendo dentro de este documento.
+
+### 1. Decisiones de arquitectura
+
+El stack no cambia: archivo único `index.html`, HTML, CSS y JavaScript sin framework ni backend, SVG para los gráficos, SheetJS embebido y localStorage. Se aplica tal cual a este módulo.
+
+Las preguntas abiertas se resuelven con decisiones del juez, aprobadas por el estudiante (dueño del proyecto). Cada fila corresponde a uno de los puntos 1 a 9 de la lista final de [VERIFICAR] de la Elaboration II de este módulo:
+
+| Pregunta abierta en Elaboration II | Decisión |
+|---|---|
+| D1. ¿Se sigue llamando `matriz` al discriminador, con un décimo valor, o se generaliza el nombre? ¿Las tres pantallas necesitan funciones de renderizado propias? | Se mantiene el nombre, con un valor nuevo, `"PI"`. Renombrarlo tocaría los usos del campo en los nueve módulos y en las pruebas sin beneficio para el usuario, y el campo ya funciona como discriminador de tipo, igual que con Radar. Una sola sección `<section id="matriz-pi" class="matriz" data-matriz="PI" hidden>` con los cuatro contenedores de siempre (`formulario`, `errores`, `resultados` y `grafico`) y un botón en la barra de navegación. Dentro, tres vistas (Casa, Cronograma y Seguimiento), cada una con su función de renderizado propia, porque el renderizado genérico supone un formulario y un resultado por matriz. Por la misma razón `evaluarMatriz` no sirve tal cual: PI lleva su propio evaluador, `evaluarPI`, que devuelve tres evaluaciones independientes (la Casa, el cronograma de la iniciativa elegida y el seguimiento de la actividad elegida), como pide la precisión Cuarta de la Elaboration II. Radar ya hizo un cambio puntual del flujo genérico por la misma razón. Con `"PI"` el discriminador tiene diez valores. |
+| D2. ¿Qué métodos nuevos y firmas necesita el Validador, y quién produce los mensajes literales de la prueba PI.17 (el Validador o `calcularCronograma` como estado)? | Dos momentos, dos puertas. Momento de la entrada: un método público nuevo, `validarEntrada(campo, valor, contexto)`, que devuelve un `ResultadoEntrada` con la forma `{ valido, mensaje }`. Cubre los campos que se rechazan al escribir conservando el valor anterior: el valor de la escala, la duración de una actividad, la fecha de un avance y el % ejecutado de un avance (pruebas PI.8, PI.21, PI.23 y PI.30 parte i). El parámetro `campo` toma uno de estos valores: `"escala"`, `"duracion"`, `"fechaAvance"` y `"porcentajeAvance"`. El `contexto` lleva lo que la regla necesita (para `fechaAvance`, el inicio y el fin de la actividad). Las reglas de cada campo son las de esas pruebas y no se reescriben aquí. Momento del estado guardado: un caso `'PI'` en `validar`, con tres auxiliares privadas, `erroresCasa`, `erroresCronograma` y `erroresSeguimiento`, al estilo de `erroresRadar`. `validar('PI', datos)` devuelve `{ valido, errores, detalle }` (forma abajo). Mensajes literales de la prueba PI.17: el Validador produce el texto de lo que es inválido ("La Fecha Inicial es Mayor que la Fecha Final", el límite de 365 días y la fecha que no existe en el calendario). Lo que es ausencia no es error: `calcularCronograma` devuelve el estado `"sinRango"` y la Vista muestra "Por favor determine el rango temporal estimado.". "Seleccione una Iniciativa Estratégica" es un estado de pantalla y le corresponde a la Vista. |
+| D3. ¿Quién clasifica los cuatro estados de la Casa (vacía, sin orden, inválida y completa) y quién deja fuera a los objetivos y a las iniciativas sin descripción? | Reparto igual al del flujo genérico y al de Radar. La Vista (dentro de `evaluarPI`) decide "vacía" antes de validar (prueba PI.15: ningún objetivo o ninguna iniciativa con descripción). El Validador decide "inválida" (importancia no numérica o negativa, nivel fuera de los tres, valor de escala vacío; pruebas PI.13 y PI.30 parte ii); si la Casa es inválida, la Vista no llama a `calcularCasa`. `calcularCasa` solo distingue `"sinOrden"` de `"completa"`, sobre datos ya válidos. Esto afina una frase de la Elaboration II que le atribuía los cuatro estados a `calcularCasa`; esa frase estaba marcada [VERIFICAR] precisamente para esto. La regla "tiene descripción" (texto con algo más que espacios, conservado tal como se escribió; pruebas PI.12, PI.28 y PI.29) la aplica `calcularCasa`, que recibe todos los objetivos y todas las iniciativas con su orden original, y no la Vista filtrando antes: así la regla se prueba en el Motor, y los errores y el orden conservan los números que ve el estudiante. El predicado se define una sola vez, como ayudante compartido, `tieneDescripcion(texto)` (función suelta, como `esVacio`), y el Validador lo usa para no validar lo que no cuenta: una importancia inválida en un objetivo sin descripción no es error, porque ese objetivo no cuenta (ninguna prueba lo fija; queda como [VERIFICAR] menor de la fase). |
+| D4. ¿Cuál es la forma de `ResultadoCasa`, `ResultadoCronograma` y `ResultadoSeguimiento`, y quién recorta las barras que caen fuera de la línea de tiempo? | Datos planos, sin texto ni decisiones para quien dibuja, como `ResultadoRadar`, y sin redondear (los dos decimales de las pruebas son la forma de mostrar). Las formas están debajo. El recorte de las barras que caen fuera de la línea de tiempo lo hace `calcularCronograma`, no `dibujarCronograma`: es aritmética de intervalos sobre números de día, se prueba sin dibujar nada (las pruebas PI.18 y PI.19 fijan columnas exactas) y `dibujarCronograma` solo pinta lo que recibe, igual que `dibujarRadar` solo recorre su arreglo. Las firmas de Elaboration II de `calcularCasa`, `calcularCronograma` y `calcularSeguimiento` no cambian. A diferencia de `calcularRadar`, no reciben una lista de errores: deciden por sí mismos qué actividad o qué avance no se puede calcular usando los mismos ayudantes puros que el Validador, definidos una sola vez como funciones sueltas: `aDiaNumero(texto)` (convierte AAAA-MM-DD en número de día, o devuelve null si la fecha no existe en el calendario), `esDuracionValida(valor)` (entero mayor o igual que 1) y `esPorcentajeValido(valor)` (número finito mayor o igual que 0; el blanco no es inválido, cuenta como 0, decisión c de la Elaboration I). Así el Validador y el Motor no pueden discrepar. El Motor devuelve estados (códigos), nunca texto. |
+| D5. Importancia tecleada inválida: ¿se rechaza al escribir o se acepta con marca? | Se acepta y se marca, no se rechaza al escribir: la importancia se guarda tal como se teclea y, si es inválida, la Casa queda "inválida" con un error por objetivo (prueba PI.13). Razones: es el único camino por el que un usuario normal produce una Casa inválida (las valoraciones se eligen de una lista de tres niveles y el valor vacío de la escala ya se rechaza al escribir), y así la prueba PI.13 se puede ejercitar a mano, como RE.10 en el Módulo 3. Es una diferencia deliberada con el Excel, cuya columna de importancias tiene una regla de validación que rechaza al escribir (decimal mayor o igual que 0); se registra aquí y no se agrega a la lista de puntos para el profesor. El campo de importancia es de texto (`type="text"`, como en Radar) y no numérico del navegador, porque un campo numérico no deja llegar "mucha", que es justo el caso de la prueba PI.13. Los otros cuatro campos (escala, duración, fecha y % de avance) se rechazan al escribir, validados al confirmar el campo (evento `change`) y no tecla por tecla, para no rechazar "2." camino a "2.5". |
+| D6. Estado guardado: ¿cómo se organizan los datos, cambia la versión del formato, qué capacidad hay en el máximo teórico y qué pasa si guardar falla? | Misma clave (`mtx.estado`) y misma versión 1: `Persistencia.cargar()` ya completa con vacío lo que falta de un módulo nuevo (así se hizo con AE y con Radar), y subir la versión haría que `esEstadoValido` descartara los datos de los nueve módulos de todos los estudiantes. La forma de `datos.PI` está debajo. Una función `piValido`, como `radarValido`, revisa solo la forma (listas y tipos) y no los rangos, para que los valores inválidos se conserven (pruebas PI.13 y PI.24); si el módulo guardado no tiene forma válida, `cargar` lo reemplaza por `piVacio()`. Capacidad: el máximo teórico (50 iniciativas por 50 actividades por 20 avances, comentarios vacíos) mide unos 3,4 millones de caracteres de JSON, es decir entre 3,3 y 6,5 MiB según el navegador cuente uno o dos bytes por carácter, contra un límite de unos 5 MiB; con comentarios de unos 30 caracteres sube a unos 5 millones de caracteres. No se reestructura para ese máximo; su medición real en el navegador queda como prueba de Construction III [VERIFICAR]. Fallo al guardar: hoy `Persistencia.guardar` devuelve false si falla y la Vista lo ignora. Se agrega un aviso de una línea (redacción provisional: "No se pudo guardar; exporte sus datos antes de cerrar") en una ruta de guardado compartida, `guardarEstado(estado)`, que reemplaza las llamadas directas a `Persistencia.guardar` desde la Vista. Esto toca código de los otros nueve módulos, así que se implementa en Construction II con su propia prueba; en esta fase solo se registra la decisión y se agrega el stub. |
+| D7. ¿La iniciativa elegida en el cronograma y la actividad abierta en el seguimiento forman parte del estado guardado? | Se guarda la iniciativa elegida en el cronograma y no la actividad abierta del seguimiento. Ninguna de las dos es un dato ingresado, pero `matrizActiva` ya es precedente de guardar a dónde volver, y el estudiante recupera su trabajo al recargar. La actividad abierta no se guarda: reabrir el seguimiento es un clic desde el cronograma, y guardar menos reduce los casos de índice viejo después de quitar algo con "−". Se guarda como índice (empezando en 0) o `null` en `datos.PI.iniciativaElegida`. Al cargar, `cargar` lo normaliza a `null` si no apunta a una iniciativa con descripción, sin descartar el resto del módulo. |
+| ¿Qué contiene el archivo exportado (escenario PI-8)? | No se resuelve en esta fase: sigue abierto para Construction II. |
+| Redacción de los mensajes y avisos, y aspecto de la cuadrícula de 50 por 50 | No se resuelven aquí: se deciden en el diseño de Construction II. |
+
+**Forma de `ResultadoCasa`.** Solo existe cuando la Casa no es "vacía" ni "inválida" (ver D3). Describe todos los objetivos y todas las iniciativas en el orden de su lista, y es un objeto con estos campos:
+
+```text
+{
+  estado: "sinOrden" | "completa",
+  e4: número,                 suma de las importancias de los objetivos que cuentan
+  pesos: [...],               uno por objetivo, en el orden de la lista, como fracción de 0 a 1; null si el objetivo no cuenta o si e4 es 0
+  f108: número,
+  iniciativas: [...],         una por iniciativa, en el orden de la lista; null si la iniciativa no cuenta;
+                              si cuenta: { fila108, fila109, fila110, sumaBruta, posicion }, con fila109 como fracción de 0 a 1
+  orden: [...] | null,        números de iniciativa (empezando en 1) de la posición 1 en adelante; null si estado es "sinOrden"
+  aviso: true | false         true cuando estado es "sinOrden" (la Vista muestra el aviso de la prueba PI.11)
+}
+```
+
+Ejemplo con el caso de la prueba PI.6. El Motor no redondea; las fracciones del ejemplo están a cuatro decimales solo para ser legibles:
+
+```text
+{
+  estado: "completa",
+  e4: 10,
+  pesos: [0.5, 0.3, 0.2],
+  f108: 11.4,
+  iniciativas: [
+    { fila108: 2.7, fila109: 0.2368, fila110: 9, sumaBruta: 27, posicion: 3 },   // Plan de expansión
+    { fila108: 5.4, fila109: 0.4737, fila110: 9, sumaBruta: 54, posicion: 1 },   // Portal autoservicio
+    { fila108: 3.3, fila109: 0.2895, fila110: 9, sumaBruta: 33, posicion: 2 }    // Capacitación
+  ],
+  orden: [2, 3, 1],           // Portal autoservicio, Capacitación, Plan de expansión
+  aviso: false
+}
+```
+
+La fila 110 de una iniciativa sin valoraciones que cuenten no la fija la prueba PI.12 [VERIFICAR]. Se asume que vale 0, como en el Excel cuando la columna no tiene ninguna valoración.
+
+**Forma de `ResultadoCronograma`.** Describe el cronograma de la iniciativa elegida:
+
+```text
+{
+  estadoRango: "valido" | "sinRango" | "fechaInicialInvalida" | "fechaFinalInvalida" | "invertido" | "excede365",
+  columnas: [...],            vacío si estadoRango no es "valido"; una por día: { fecha: "AAAA-MM-DD", anio, mes, diaSemana, dia, domingo }
+  actividades: [...],         una por actividad, en el orden de la lista, calculadas aunque el rango sea inválido:
+                              { estado: "completa" | "incompleta" | "invalida", fin: "AAAA-MM-DD" | null, barra: { desde, hasta } | null }
+  resumen: { inicio, fin, inicioResaltado, finResaltado }     fechas AAAA-MM-DD o null; los resaltados son false si el rango no es "valido"
+}
+```
+
+Reglas que acompañan a esa forma:
+
+- **Estados de una actividad.** "completa" requiere inicio válido y duración válida (fin = inicio + duración − 1). "incompleta" es falta de inicio o de duración, sin error, con fin null y sin barra. "invalida" es un inicio o una duración presentes pero no válidos, con fin null y sin barra. La fila resumen ignora las "invalida" igual que ya ignora las incompletas, y las demás actividades siguen normales (prueba PI.26).
+- **Barra.** Usa números de columna que empiezan en 1, como las pruebas, y ya viene recortada a la línea de tiempo; es null si no cae ninguna columna. El `fin` se conserva aunque la barra se recorte (prueba PI.18, actividad 3).
+- **Fila resumen.** `resumen.inicio` es el inicio más temprano y `resumen.fin` el fin más tardío entre las actividades "completa".
+
+Ejemplo con los casos de las pruebas PI.16, PI.18 y PI.19 (rango del 28/12/2026 al 10/01/2027, 14 columnas, tres actividades). Las fechas del ejemplo se anotan también como dd/mm/aaaa:
+
+```text
+{
+  estadoRango: "valido",
+  columnas: [
+    { fecha: "2026-12-28", anio: 2026, mes: 12, diaSemana: "LU", dia: 28, domingo: false },   // 28/12/2026
+    { fecha: "2026-12-29", anio: 2026, mes: 12, diaSemana: "MA", dia: 29, domingo: false },   // 29/12/2026
+    { fecha: "2026-12-30", anio: 2026, mes: 12, diaSemana: "MI", dia: 30, domingo: false },   // 30/12/2026
+    ...                                                                                       // 14 columnas en total
+  ],
+  actividades: [
+    { estado: "completa", fin: "2026-12-30", barra: { desde: 1, hasta: 3 } },     // Diseño: fin 30/12/2026
+    { estado: "completa", fin: "2027-01-04", barra: { desde: 4, hasta: 8 } },     // Desarrollo: fin 04/01/2027
+    { estado: "completa", fin: "2027-01-13", barra: { desde: 12, hasta: 14 } }    // Pruebas: fin 13/01/2027, recortada a la línea de tiempo
+  ],
+  resumen: { inicio: "2026-12-28", fin: "2027-01-13", inicioResaltado: false, finResaltado: true }   // 28/12/2026 y 13/01/2027
+}
+```
+
+**Forma de `ResultadoSeguimiento`.** Describe el seguimiento de la actividad abierta. Los porcentajes están en puntos porcentuales (30 es 30 %), porque así se escriben (convención de la Elaboration I):
+
+```text
+{
+  estado: "ok" | "invalido" | "sinFechas",
+  renglones: [...]            uno por avance, en el orden de la lista: { acumulado, restante, pasaDe100, fueraDeFechas, fechaInvalida }
+}
+```
+
+Reglas que acompañan a esa forma:
+
+- **Estados.** "sinFechas" cuando la actividad no tiene inicio y fin calculables (la Vista no abre el seguimiento, pruebas PI.21 y PI.26). "invalido" cuando algún % ejecutado de la actividad no es válido: ningún acumulado ni restante se calcula, y son null en todos los renglones. "ok" en los demás casos.
+- **Acumulado y restante.** `acumulado` es la suma de los % ejecutados desde el primer renglón hasta este, en el orden de los renglones (el blanco cuenta 0, decisión c de la Elaboration I). `restante` es 100 menos `acumulado`, que puede ser negativo (prueba PI.22, caso C). `pasaDe100` es true en los renglones cuyo acumulado supera 100.
+- **Marcas de fecha.** `fueraDeFechas` es true en un avance con fecha válida fuera de las fechas de su actividad (prueba PI.27); `fechaInvalida` es true en un avance con fecha que no existe en el calendario (prueba PI.26). Esos avances no alteran el acumulado, porque las fechas no entran en la suma.
+
+Ejemplo con el caso A de la prueba PI.22 (actividad 2 "Desarrollo", del 31/12/2026 al 04/01/2027, con avances el 01/01/2027, el 02/01/2027 y el 04/01/2027):
+
+```text
+{
+  estado: "ok",
+  renglones: [
+    { acumulado: 30,  restante: 70, pasaDe100: false, fueraDeFechas: false, fechaInvalida: false },   // 01/01/2027
+    { acumulado: 75,  restante: 25, pasaDe100: false, fueraDeFechas: false, fechaInvalida: false },   // 02/01/2027
+    { acumulado: 100, restante: 0,  pasaDe100: false, fueraDeFechas: false, fechaInvalida: false }    // 04/01/2027
+  ]
+}
+```
+
+**Forma de `ResultadoEntrada` y de lo que devuelve `validar('PI', datos)`.** `validarEntrada(campo, valor, contexto)` devuelve un `ResultadoEntrada`:
+
+```text
+{ valido: true | false, mensaje: texto | null }       mensaje es null cuando valido es true
+```
+
+`validar('PI', datos)` devuelve `{ valido, errores, detalle }`. `errores` son los mensajes (como en las demás matrices) y `detalle` es un arreglo paralelo, una entrada por mensaje, con la forma `{ unidad, objetivo, iniciativa, actividad, avance }`, donde `unidad` es `"casa"`, `"cronograma"` o `"seguimiento"` y los demás campos son la posición en su lista, empezando en 0, o `null` si no aplican. Así un error de una unidad no contamina a las otras. Ejemplo con el caso (g) de la prueba PI.26 (el % ejecutado del renglón 2 de la actividad 2 de la iniciativa 1 es el texto "abc"); el texto del mensaje es de diseño:
+
+```text
+{
+  valido: false,
+  errores: ["<mensaje de diseño>"],
+  detalle: [ { unidad: "seguimiento", objetivo: null, iniciativa: 0, actividad: 1, avance: 1 } ]
+}
+```
+
+**Forma de `estado.datos.PI`.** Es una clave nueva, junto a las otras nueve:
+
+```text
+{
+  objetivos: [...],           { descripcion, ficha, importancia }
+  iniciativas: [...],         { descripcion, ficha, rango: { inicial, final }, actividades: [...] }
+                              cada actividad: { descripcion, responsable, inicio, duracion, avances: [...] }
+                              cada avance: { fecha, comentario, porcentaje }
+  valoraciones: [[...]],      valoraciones[i][j] es el cruce del objetivo i con la iniciativa j: "fuerte" | "moderada" | "debil" | null (el nivel, nunca un número)
+  escala: { fuerte, moderada, debil },
+  iniciativaElegida: null | índice
+}
+```
+
+Ejemplo con el estado de la prueba PI.6 (tres objetivos con importancias 5, 3 y 2, tres iniciativas, los cinco cruces valorados y el resto null; las fichas, el rango y las actividades se omiten con "..." porque no aportan):
+
+```text
+{
+  objetivos: [
+    { descripcion: "Reducir tiempo de atención", ficha: ..., importancia: 5 },
+    { descripcion: "Ampliar cobertura",          ficha: ..., importancia: 3 },
+    { descripcion: "Mejorar clima laboral",      ficha: ..., importancia: 2 }
+  ],
+  iniciativas: [
+    { descripcion: "Plan de expansión",   ficha: ..., rango: ..., actividades: [] },
+    { descripcion: "Portal autoservicio", ficha: ..., rango: ..., actividades: [] },
+    { descripcion: "Capacitación",        ficha: ..., rango: ..., actividades: [] }
+  ],
+  valoraciones: [
+    [null,     "fuerte", "debil"],     // O1: con I2 Fuerte, con I3 Débil
+    ["fuerte", "debil",  null],        // O2: con I1 Fuerte, con I2 Débil
+    [null,     null,     "fuerte"]     // O3: con I3 Fuerte
+  ],
+  escala: { fuerte: 9, moderada: 5, debil: 3 },
+  iniciativaElegida: null
+}
+```
+
+Reglas que acompañan a esa forma:
+
+- **Fechas y textos.** Las fechas son texto AAAA-MM-DD, vacías como "". Las descripciones y las fichas son el texto tal como se escribió. La importancia, la duración, el porcentaje y los valores de la escala son número o texto, tal como llegan del campo, y el Validador y el Motor aceptan los dos (como en Radar).
+- **Anidación.** Las actividades y los avances van anidados en su iniciativa y en su actividad, de modo que quitar una iniciativa o una actividad se lleva lo que dependía de ella sin lógica extra (prueba PI.5).
+- **Valoraciones.** `valoraciones` tiene una fila por objetivo y cada fila una posición por iniciativa; `piValido` comprueba esas longitudes, y quitar un objetivo o una iniciativa quita también su fila o su posición.
+- **Estado limpio.** El estado limpio (prueba PI.1) tiene cero objetivos, cero iniciativas, `valoraciones` vacío, `escala` en sus valores por defecto (fuerte 9, moderada 5, débil 3) e `iniciativaElegida` null.
+- **Campos del formulario.** Cada campo usa el mismo patrón `data-campo` que las demás matrices, con la ruta del dato dentro de `datos.PI` y los índices empezando en 0 (por ejemplo `objetivos.0.importancia`, `valoraciones.0.1`, `escala.fuerte`, `iniciativas.0.rango.inicial`, `iniciativas.0.actividades.1.duracion` e `iniciativas.0.actividades.1.avances.1.porcentaje`). La ruta de los campos de las fichas no se deduce de lo decidido, porque la forma interna de `ficha` no está fijada: queda para Construction II [VERIFICAR].
+- **Estado guardado anterior.** Un estado guardado sin `datos.PI` no se descarta: se completa con el estado limpio, de modo que los datos de las otras matrices sobreviven a la actualización. Un `datos.PI` guardado con forma dañada se reemplaza por `piVacio()` sin tocar los otros nueve módulos. `iniciativaElegida` se normaliza a `null` si no apunta a una iniciativa con descripción. Además, `"PI"` pasa a ser un valor válido de matriz activa. Con él, el discriminador `matriz` tiene diez valores.
+- **Una sola ruta de guardado.** `guardarEstado(estado)` reemplaza las llamadas directas de la Vista a `Persistencia.guardar` y es el único lugar que avisa si guardar falla (D6).
+
+Esta fase agrega un método público al diagrama de clases de Elaboration II, `validarEntrada(campo, valor, contexto)`, y afina la descripción de `calcularCasa` (D3). La edición del diagrama de clases, la descripción de la fila de `calcularCasa` en la Elaboration II, los mensajes de los diagramas de secuencia de los escenarios PI-3 y PI-6, y las frases de las nueve siglas quedan pendientes de un commit de sincronización aparte, igual que en fases anteriores.
+
+### 2. Esqueleto del proyecto
+
+No hay un bloque de código nuevo. Se extendió el esqueleto de la Construction I del Módulo 1 (arriba, en este documento) agregando solo estos stubs, en el lugar de cada componente que corresponde y con la convención de nombres ya usada (`calcularRadar`, `erroresRadar`, `formularioRadar`, `resultadosRadar`). Cada cuerpo queda vacío con un marcador de posición. `piVacio` y `piValido` no llevan stub: se escriben en Construction II junto con `cargar`, igual que `radarValido`.
+
+| Dónde en el esqueleto | Stub nuevo | Tipo |
+|---|---|---|
+| `<main>`, después de la sección RADAR | `<section id="matriz-pi" class="matriz" data-matriz="PI" hidden>` con los cuatro contenedores `formulario`, `errores`, `resultados` y `grafico` | Contenedor HTML |
+| Antes de `erroresAE` | `tieneDescripcion(texto)`, `aDiaNumero(texto)`, `esDuracionValida(valor)` y `esPorcentajeValido(valor)` | Ayudantes compartidos por el Validador y el Motor de Cálculo (funciones sueltas) |
+| Después de `erroresRadar` | `erroresCasa(datos, errores, detalle)`, `erroresCronograma(datos, errores, detalle)` y `erroresSeguimiento(datos, errores, detalle)` | Auxiliares privadas |
+| `Validador`, después de `validarCamposVacios` | `validarEntrada(campo, valor, contexto)` | Método público nuevo, que se agrega al diagrama de clases en el commit de sincronización |
+| `MotorCalculo`, después de `calcularRadar` | `calcularCasa(objetivos, iniciativas, valoraciones, escala)`, `calcularCronograma(rango, actividades)` y `calcularSeguimiento(actividad, avances)` | Métodos públicos, ya definidos en Elaboration II |
+| `MotorGraficos`, después de `dibujarRadar` | `dibujarCronograma(resultado)` | Método público, ya definido en Elaboration II |
+| `Persistencia.cargar` | Solo comentarios: devolver `piVacio()` si el estado guardado no trae `datos.PI` o lo trae dañado, y normalizar `iniciativaElegida` a null, sin cambio de versión | Comentario |
+| Antes de `Vista`, después de las auxiliares de Radar | `formularioCasa(datos)`, `resultadosCasa(resultado)`, `formularioCronograma(datos)`, `pantallaSeguimiento(datos, resultado)`, `evaluarPI(estado)` y `guardarEstado(estado)` | Auxiliares privadas |
+
+Lo que no cambia en el esqueleto: los seis objetos y sus firmas públicas, salvo el método nuevo `validarEntrada`. `Vista`, `Persistencia` y `Exportador` no suman ningún método público. Las auxiliares privadas y los ayudantes compartidos son funciones sueltas del script, igual que `erroresAE` y `formularioAE`: no son métodos de los objetos y no modifican sus firmas.
+
+### Puntos nuevos marcados [VERIFICAR] en esta fase
+
+1. Fila 110 de una iniciativa sin valoraciones que cuenten: la prueba PI.12 no la fija. Se asume 0, a confirmar al implementar `calcularCasa`.
+2. Importancia inválida en un objetivo sin descripción: se asume que no es error, porque ese objetivo no cuenta (D3). Ninguna prueba lo fija.
+3. Forma exacta del `contexto` de `validarEntrada` para cada `campo` y texto de cada mensaje de rechazo: se definen en Construction II, junto con el diseño de los formularios.
+4. Redacción del aviso de fallo al guardar: "No se pudo guardar; exporte sus datos antes de cerrar" es provisional (D6). Se implementa en Construction II con su propia prueba.
+5. Medición real del almacenamiento en el máximo teórico, en un navegador: queda como prueba de Construction III (D6).
+6. Diferencia deliberada con el Excel de D5 (el Excel rechaza la importancia inválida al escribir y Mtx la acepta y la marca): está registrada en la decisión y no es un punto para el profesor.
+7. Contenido del archivo exportado (escenario PI-8): sigue abierto para Construction II.
+8. Detalles de forma que esta fase no fija: la forma interna de `ficha` (tres textos en el objetivo y seis en la iniciativa), lo que devuelve exactamente `evaluarPI`, y la representación de `mes` y de `diaSemana` en las columnas de `ResultadoCronograma`. Se definen en Construction II.
+9. Siguen abiertos los once puntos para el profesor de la Inception de este módulo, los puntos 12 a 15 de la Elaboration I y el punto de recuperación de sesión del Módulo 1 (aviso al descartar un estado corrupto). Ninguno pasa a resuelto en esta fase.
