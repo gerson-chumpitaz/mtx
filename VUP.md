@@ -391,6 +391,7 @@ classDiagram
         +validarPesos(factores) bool
         +validarRango(valor, min, max) bool
         +validarCamposVacios(datos) bool
+        +validarEntrada(campo, valor, contexto) ResultadoEntrada
     }
     class MotorCalculo {
         +calcularBCG(divisiones) ResultadoBCG
@@ -432,7 +433,7 @@ classDiagram
 
 Notas del diagrama de clases:
 
-- `calcularAE` y `dibujarAE` se agregaron en la Elaboration II del Módulo 2 (Análisis Estructural). `calcularRadar` y `dibujarRadar` se agregaron en la Elaboration II del Módulo 3 (Radar Estratégico). Las otras firmas no cambian. `calcularCasa`, `calcularCronograma`, `calcularSeguimiento` y `dibujarCronograma` se agregaron en la Elaboration II del Módulo 4 (Priorización de Iniciativas).
+- `calcularAE` y `dibujarAE` se agregaron en la Elaboration II del Módulo 2 (Análisis Estructural). `calcularRadar` y `dibujarRadar` se agregaron en la Elaboration II del Módulo 3 (Radar Estratégico). Las otras firmas no cambian. `calcularCasa`, `calcularCronograma`, `calcularSeguimiento` y `dibujarCronograma` se agregaron en la Elaboration II del Módulo 4 (Priorización de Iniciativas). `validarEntrada` se agregó en la Construction I del Módulo 4.
 - Las firmas de `ubicarGE` y `dibujarGE` son provisionales: dependen de las decisiones pendientes de la Historia 6 (origen y escala de los ejes) [VERIFICAR].
 - El Motor de Gráficos solo lista los métodos de las matrices con representación visual definida en Elaboration I (BCG, PEYEA, MIE, GE). [VERIFICAR] si EFI, EFE y MPC llevan también una representación gráfica (por ejemplo barras en el MPC) o solo tabla.
 
@@ -622,7 +623,7 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
 <body>
   <header>
     <h1>Mtx</h1>
-    <!-- Construction II: navegación entre las nueve matrices [VERIFICAR] -->
+    <!-- Construction II: navegación entre las diez matrices [VERIFICAR] -->
     <nav id="navegacion"></nav>
     <button id="btn-exportar" type="button">Exportar a Excel</button>
   </header>
@@ -933,8 +934,8 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
 Correspondencia con Elaboration II:
 
 - Los seis objetos del script son los seis componentes del diagrama de clases, con los mismos nombres y las mismas firmas. `MotorCalculo` y `MotorGraficos` van sin acentos por compatibilidad, igual que en los diagramas.
-- El script no agrega métodos ni componentes nuevos. No hay métodos auxiliares, constantes de configuración ni estado global, en el esqueleto de este primer módulo (las Construction I de los Módulos 2 y 3, Análisis Estructural y Radar Estratégico, sí agregan auxiliares privadas: ver esas secciones más abajo).
-- Cada `<section class="matriz">` es el contenedor de una de las matrices (siete del Módulo 1 y, desde la Construction I del Módulo 2, una octava para Análisis Estructural y, desde la Construction I del Módulo 3, una novena para Radar Estratégico). Sus cuatro `<div>` son las zonas que la Vista llena: `formulario` (`renderFormulario`), `errores` (`mostrarErrores`), `resultados` (`renderResultados`) y `grafico` (donde dibuja el Motor de Gráficos).
+- El script no agrega métodos ni componentes nuevos. No hay métodos auxiliares, constantes de configuración ni estado global, en el esqueleto de este primer módulo (las Construction I de los Módulos 2, 3 y 4, Análisis Estructural, Radar Estratégico y Priorización de Iniciativas, sí agregan auxiliares privadas: ver esas secciones más abajo).
+- Cada `<section class="matriz">` es el contenedor de una de las matrices (siete del Módulo 1 y, desde la Construction I del Módulo 2, una octava para Análisis Estructural y, desde la Construction I del Módulo 3, una novena para Radar Estratégico y, desde la Construction I del Módulo 4, una décima para Priorización de Iniciativas). Sus cuatro `<div>` son las zonas que la Vista llena: `formulario` (`renderFormulario`), `errores` (`mostrarErrores`), `resultados` (`renderResultados`) y `grafico` (donde dibuja el Motor de Gráficos).
 - Solo la sección BCG arranca visible. Es un valor inicial provisional del esqueleto, no una decisión de qué matriz se muestra primero [VERIFICAR].
 
 ### Puntos nuevos marcados [VERIFICAR] en esta fase
@@ -944,7 +945,7 @@ Correspondencia con Elaboration II:
 3. Resuelto: el Motor de Gráficos usa SVG, no canvas. Los gráficos de Mtx son formas simples en dos dimensiones (cuadrantes, burbujas, un vector, una cuadrícula de nueve celdas), no requieren dibujar grandes volúmenes de píxeles, y SVG permite inspeccionar, probar y dar estilo con CSS a cada elemento como un nodo del DOM, sin una librería adicional. Los contenedores `grafico` siguen siendo `<div>` en el esqueleto; el `<svg>` se agrega dentro de cada uno en Construction II.
 4. Resuelto: se agrega una rutina de arranque fuera de los seis componentes (no un método nuevo en la Vista, para no modificar las firmas ya aprobadas en Elaboration II), que al cargar la página llama a `Persistencia.cargar()` y, con el resultado, a los métodos ya existentes de la Vista para repoblar cada matriz. El código de esta rutina se agrega en Construction II, junto con el resto del comportamiento.
 5. Resuelto: se implementó en Construction II (la librería va embebida en un `<script id="sheetjs">` del propio `index.html`, antes del script de la aplicación, donde estaba el comentario marcador).
-6. Resuelto: `matriz` es siempre un string con una de las nueve siglas ya usadas en Elaboration I y en el atributo `data-matriz` del esqueleto (`"BCG"`, `"EFI"`, `"EFE"`, `"MPC"`, `"PEYEA"`, `"MIE"`, `"GE"`, desde Elaboration II del Módulo 2, `"AE"`, y desde Elaboration II del Módulo 3, `"RADAR"`), no un objeto ni un código numérico.
+6. Resuelto: `matriz` es siempre un string con una de las diez siglas ya usadas en Elaboration I y en el atributo `data-matriz` del esqueleto (`"BCG"`, `"EFI"`, `"EFE"`, `"MPC"`, `"PEYEA"`, `"MIE"`, `"GE"`, desde Elaboration II del Módulo 2, `"AE"`, desde Elaboration II del Módulo 3, `"RADAR"`, y, desde Elaboration II del Módulo 4, `"PI"`), no un objeto ni un código numérico.
 
 ## Construction II
 
@@ -4183,7 +4184,7 @@ No se repite la tabla de los seis componentes del Módulo 1. Solo se agrega lo q
 |---|---|
 | Vista | Ningún método nuevo. Reutiliza `renderFormulario`, `renderResultados` y `despacharEvento` con un décimo valor de matriz, `"PI"`. Decisión de esta fase: la Casa (cuadrícula coloreada por nivel con sus pesos y el orden de prioridad), las listas, las fichas, la tabla de actividades y la pantalla de seguimiento son todas parte de la Vista, porque la cuadrícula de la Casa es a la vez entrada y salida y no es un gráfico. Las confirmaciones ("−", "Limpiar Datos", "Borrar Prioridades", "Eliminar Actividades" y "Borrar Linea de Tiempo") también las pide la Vista, antes de llamar a la Persistencia. Preguntas abiertas para Construction I: si conviene seguir llamando "matriz" a ese discriminador cuando este módulo tiene tres pantallas y ninguna matriz NxN (es la misma pregunta que dejó el Módulo 3), y si las tres pantallas necesitan funciones de renderizado propias [VERIFICAR]. |
 | Validador | Reutiliza `validarRango` donde aplica, pero este módulo necesita reglas que ningún módulo anterior tenía: fecha real del calendario, rango de hasta 365 días y no invertido, duración entera mayor o igual que 1, importancia finita mayor o igual que 0, nivel de valoración entre los tres, valor de escala finito, y fecha de un avance dentro de las fechas de su actividad. Probablemente necesita métodos nuevos; cuáles y con qué firmas se decide en Construction I [VERIFICAR]. También queda [VERIFICAR] si los mensajes literales del Excel de la prueba PI.17 ("Seleccione una Iniciativa Estratégica", "Por favor determine el rango temporal estimado.", "La Fecha Inicial es Mayor que la Fecha Final" y "Esta plantilla solo permite proyectos de hasta 365 dias de duracion.") los produce el Validador o los produce `calcularCronograma` como estado. |
-| Motor de Cálculo | Tres métodos nuevos. `calcularCasa(objetivos, iniciativas, valoraciones, escala)` devuelve un `ResultadoCasa` con el estado de la Casa (vacía, sin orden, inválida o completa) y, cuando corresponde, E4, los pesos, las filas 108 a 110, F108, la suma bruta, la posición y el orden; aplica la regla "tiene descripción" (PI.12, PI.28 y PI.29), el desempate (PI.9) y el aviso de la prueba PI.11. `calcularCronograma(rango, actividades)` devuelve un `ResultadoCronograma` con el estado del rango (válido, o el mensaje que corresponde), las columnas y sus encabezados, y por actividad su fecha de fin y las columnas de sus barras (solo las que caen dentro de la línea de tiempo), más la fila resumen con sus resaltados (PI.16 a PI.20, PI.25 y PI.26). `calcularSeguimiento(actividad, avances)` devuelve un `ResultadoSeguimiento` con el % acumulado y el % restante de cada renglón, la advertencia por pasar de 100 % y la marca de cada avance fuera de las fechas de la actividad (PI.22, PI.23, PI.26 y PI.27). Preguntas abiertas para Construction I [VERIFICAR]: quién clasifica los cuatro estados de la Casa (`calcularCasa` por sí mismo, como `calcularRadar` clasifica sus componentes, o el Validador detecta "inválida" y la Vista decide "vacía"); quién deja fuera a los objetivos y las iniciativas sin descripción (la Vista pasa solo los que cuentan, o `calcularCasa` los filtra); la forma exacta de los tres resultados; y quién recorta las barras que caen fuera de la línea de tiempo (`calcularCronograma` o `dibujarCronograma`). |
+| Motor de Cálculo | Tres métodos nuevos. `calcularCasa(objetivos, iniciativas, valoraciones, escala)` devuelve un `ResultadoCasa` con el estado de la Casa sobre datos ya válidos (sin orden o completa; la Vista decide vacía y el Validador decide inválida, ver la Construction I de este módulo) y, cuando corresponde, E4, los pesos, las filas 108 a 110, F108, la suma bruta, la posición y el orden; aplica la regla "tiene descripción" (PI.12, PI.28 y PI.29), el desempate (PI.9) y el aviso de la prueba PI.11. `calcularCronograma(rango, actividades)` devuelve un `ResultadoCronograma` con el estado del rango (válido, o el mensaje que corresponde), las columnas y sus encabezados, y por actividad su fecha de fin y las columnas de sus barras (solo las que caen dentro de la línea de tiempo), más la fila resumen con sus resaltados (PI.16 a PI.20, PI.25 y PI.26). `calcularSeguimiento(actividad, avances)` devuelve un `ResultadoSeguimiento` con el % acumulado y el % restante de cada renglón, la advertencia por pasar de 100 % y la marca de cada avance fuera de las fechas de la actividad (PI.22, PI.23, PI.26 y PI.27). Preguntas abiertas para Construction I [VERIFICAR]: quién clasifica los cuatro estados de la Casa (`calcularCasa` por sí mismo, como `calcularRadar` clasifica sus componentes, o el Validador detecta "inválida" y la Vista decide "vacía"); quién deja fuera a los objetivos y las iniciativas sin descripción (la Vista pasa solo los que cuentan, o `calcularCasa` los filtra); la forma exacta de los tres resultados; y quién recorta las barras que caen fuera de la línea de tiempo (`calcularCronograma` o `dibujarCronograma`). |
 | Motor de Gráficos | Un método nuevo, `dibujarCronograma(resultado)`. Dibuja la línea de tiempo con sus cuatro encabezados (año, mes, día de la semana en dos letras y número del día), los domingos en rojo, las barras de cada actividad y el resaltado amarillo de la fila resumen (PI.16, PI.18 y PI.19). No dibuja la Casa (decisión de la Vista, arriba) ni el seguimiento. Si el rango no es válido no dibuja nada y la Vista muestra el mensaje. |
 | Persistencia | Sin cambios en su interfaz. El estado guardado es bastante más grande que el de los módulos anteriores. Riesgo para Construction I [VERIFICAR]: en el máximo teórico de este módulo (50 iniciativas por 50 actividades por 20 avances son 50 000 avances, además de la Casa de 50 por 50) el almacenamiento local del navegador podría llenarse; queda abierto cuánto ocupa el estado en ese máximo, qué ve el estudiante si guardar falla, y cómo se acomodan los datos y si el formato guardado cambia de versión. También queda abierto si la iniciativa elegida en el cronograma y la actividad abierta en el seguimiento forman parte del estado guardado (la prueba PI.24 no lo exige). |
 | Exportador | Sin cambios en su firma. Qué contiene el archivo de este módulo queda abierto en el escenario PI-8, y se resuelve, como en el Módulo 3, en Construction II. |
@@ -4297,7 +4298,7 @@ Cobertura de componentes por escenario:
 
 **Diagrama de clases**
 
-No se crea un diagrama nuevo. Se editó el `classDiagram` de la Elaboration II del Módulo 1 (arriba, en este documento) para agregar `+calcularCasa(objetivos, iniciativas, valoraciones, escala) ResultadoCasa`, `+calcularCronograma(rango, actividades) ResultadoCronograma` y `+calcularSeguimiento(actividad, avances) ResultadoSeguimiento` a `MotorCalculo`, y `+dibujarCronograma(resultado)` a `MotorGraficos`. Las demás clases y relaciones no cambian.
+No se crea un diagrama nuevo. Se editó el `classDiagram` de la Elaboration II del Módulo 1 (arriba, en este documento) para agregar `+calcularCasa(objetivos, iniciativas, valoraciones, escala) ResultadoCasa`, `+calcularCronograma(rango, actividades) ResultadoCronograma` y `+calcularSeguimiento(actividad, avances) ResultadoSeguimiento` a `MotorCalculo`, y `+dibujarCronograma(resultado)` a `MotorGraficos`. En la Construction I de este módulo se agregó además `+validarEntrada(campo, valor, contexto) ResultadoEntrada` a `Validador`. Las demás clases y relaciones no cambian.
 
 **Diagrama de secuencia del escenario PI-1: flujo principal de la Casa**
 
@@ -4329,7 +4330,7 @@ sequenceDiagram
     participant V as Vista
     participant VA as Validador
     U->>V: escribe un valor que no es válido
-    V->>VA: validar(PI, valor escrito)
+    V->>VA: validarEntrada(campo, valor)
     VA-->>V: rechazado, con el motivo
     V-->>U: muestra el mensaje y restituye el valor anterior
 ```
@@ -4374,7 +4375,7 @@ sequenceDiagram
         VA-->>V: datos válidos
         V-->>U: abre la pantalla de seguimiento
         U->>V: escribe un avance
-        V->>VA: validar(PI, avance)
+        V->>VA: validarEntrada(campo, valor, contexto)
         VA-->>V: avance válido
         V->>P: guardar(estado)
         V->>MC: calcularSeguimiento(actividad, avances)
