@@ -223,6 +223,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const CLAVE_ALMACENAMIENTO = 'mtx.estado';
     const VERSION_ESTADO = 1;
     const TOLERANCIA_PESOS = 0.001;             // Elaboration I, prueba 2.4
+    const TOLERANCIA_EMPATE_PI = 0.000000001;   // PI, Elaboration I, decisión a: dos puntajes son iguales si su diferencia es menor que esto
+    const TOLERANCIA_PASA_DE_100_PI = 0.000000001; // PI: absorbe el ruido de la coma flotante al sumar porcentajes decimales
     const UMBRAL_PONDERADO = 2.5;               // EFI y EFE, Elaboration I
     // [VERIFICAR] Elaboration I, Historia 1: los umbrales del BCG (1.0 y 10 %) no están confirmados con el curso.
     const UMBRAL_PARTICIPACION_RELATIVA = 1.0;
@@ -535,6 +537,90 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     function calificacionAEValida(valor) {
       return Validador.validarRango(valor, 0, 4) && Number.isInteger(aNumero(valor));
+    }
+
+    // PI: ayudantes compartidos por el Validador y el Motor de Cálculo, para que no puedan discrepar (Construction I del Módulo 4, D4).
+    // Son funciones puras: no tocan el DOM, el almacenamiento ni el reloj.
+    const NIVELES_PI = ['fuerte', 'moderada', 'debil'];
+    const DIAS_SEMANA_PI = ['JU', 'VI', 'SA', 'DO', 'LU', 'MA', 'MI']; // empieza en jueves, el día de 1970-01-01
+    const MAX_DIAS_CRONOGRAMA_PI = 365;
+
+    // PI: true si el texto tiene algún carácter que no sea espacio, tabulación, salto de línea ni retorno de carro. No lo recorta.
+    function tieneDescripcion(texto) {
+      return typeof texto === 'string' && /[^ \t\n\r]/.test(texto);
+    }
+
+    function esBisiesto(anio) {
+      return anio % 4 === 0 && (anio % 100 !== 0 || anio % 400 === 0);
+    }
+
+    // PI: convierte AAAA-MM-DD en días enteros desde 1970-01-01 (que vale 0), con aritmética de enteros: sin Date, no depende de la
+    // zona horaria. Devuelve null si el texto no tiene exactamente esa forma o si la fecha no existe en el calendario.
+    function aDiaNumero(texto) {
+      if (typeof texto !== 'string') return null;
+      const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(texto);
+      if (partes === null) return null;
+      const anio = Number(partes[1]);
+      const mes = Number(partes[2]);
+      const dia = Number(partes[3]);
+      const diasDelMes = [31, esBisiesto(anio) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      if (mes < 1 || mes > 12 || dia < 1 || dia > diasDelMes[mes - 1]) return null;
+      const anioDesdeMarzo = mes <= 2 ? anio - 1 : anio;
+      const era = Math.floor(anioDesdeMarzo / 400);
+      const anioDeEra = anioDesdeMarzo - era * 400;
+      const diaDelAnio = Math.floor((153 * (mes + (mes > 2 ? -3 : 9)) + 2) / 5) + dia - 1;
+      const diaDeEra = anioDeEra * 365 + Math.floor(anioDeEra / 4) - Math.floor(anioDeEra / 100) + diaDelAnio;
+      return era * 146097 + diaDeEra - 719468;
+    }
+
+    // PI: inverso de aDiaNumero. Devuelve { anio, mes, dia } del día entero dado.
+    function deDiaNumero(numero) {
+      const z = numero + 719468;
+      const era = Math.floor(z / 146097);
+      const diaDeEra = z - era * 146097;
+      const anioDeEra = Math.floor((diaDeEra - Math.floor(diaDeEra / 1460) + Math.floor(diaDeEra / 36524) - Math.floor(diaDeEra / 146096)) / 365);
+      const diaDelAnio = diaDeEra - (365 * anioDeEra + Math.floor(anioDeEra / 4) - Math.floor(anioDeEra / 100));
+      const mesDesdeMarzo = Math.floor((5 * diaDelAnio + 2) / 153);
+      const dia = diaDelAnio - Math.floor((153 * mesDesdeMarzo + 2) / 5) + 1;
+      const mes = mesDesdeMarzo < 10 ? mesDesdeMarzo + 3 : mesDesdeMarzo - 9;
+      return { anio: anioDeEra + era * 400 + (mes <= 2 ? 1 : 0), mes, dia };
+    }
+
+    // PI: formatea un día entero como AAAA-MM-DD.
+    function aTextoFecha(numero) {
+      const fecha = deDiaNumero(numero);
+      return String(fecha.anio).padStart(4, '0') + '-' + String(fecha.mes).padStart(2, '0') + '-' + String(fecha.dia).padStart(2, '0');
+    }
+
+    // PI: código de dos letras del día de la semana de un día entero.
+    function codigoDiaSemana(numero) {
+      return DIAS_SEMANA_PI[((numero % 7) + 7) % 7];
+    }
+
+    // PI: true si el valor, leído como número, es un entero mayor o igual que 1. El blanco da false: que falte lo decide quien llama.
+    function esDuracionValida(valor) {
+      const numero = aNumero(valor);
+      return Number.isInteger(numero) && numero >= 1;
+    }
+
+    // PI: true si el valor está en blanco (cuenta 0) o, leído como número, es finito y mayor o igual que 0. Sin tope superior.
+    function esPorcentajeValido(valor) {
+      if (esVacio(valor)) return true;
+      const numero = aNumero(valor);
+      return Number.isFinite(numero) && numero >= 0;
+    }
+
+    // PI: única decisión sobre una actividad, usada por calcularCronograma y calcularSeguimiento. Devuelve { estado, inicio, fin }:
+    // "invalida" si el inicio o la duración están presentes y no son válidos (tiene prioridad), "incompleta" si falta alguno de los dos
+    // y ninguno presente es inválido (inicio y fin null), "completa" si ambos son válidos (días enteros; fin = inicio + duración menos 1).
+    function evaluarActividadPI(actividad) {
+      const inicioPresente = !esVacio(actividad.inicio);
+      const duracionPresente = !esVacio(actividad.duracion);
+      const inicio = inicioPresente ? aDiaNumero(actividad.inicio) : null;
+      const duracionValida = duracionPresente && esDuracionValida(actividad.duracion);
+      if ((inicioPresente && inicio === null) || (duracionPresente && !duracionValida)) return { estado: 'invalida', inicio: null, fin: null };
+      if (!inicioPresente || !duracionPresente) return { estado: 'incompleta', inicio: null, fin: null };
+      return { estado: 'completa', inicio, fin: inicio + aNumero(actividad.duracion) - 1 };
     }
 
     // AE: mínimo de dos variables, matriz cuadrada y calificaciones enteras de 0 a 4. La diagonal no cuenta como campo vacío
@@ -882,6 +968,138 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           if (calificadas.length < valores.length) return { estado: 'incompleto', puntaje: null };
           return { estado: 'completo', puntaje: calificadas.reduce((suma, v) => suma + aNumero(v), 0) / calificadas.length };
         });
+      },
+
+      // PI. objetivos e iniciativas: listas de { descripcion, ... } (el objetivo trae también "importancia"); valoraciones[i][j]: nivel
+      // ("fuerte", "moderada", "debil") o null del objetivo i con la iniciativa j; escala: { fuerte, moderada, debil }. Recibe datos ya
+      // válidos. Devuelve un ResultadoCasa: { estado: "sinOrden" | "completa", e4, pesos, f108, iniciativas, orden, aviso }.
+      //   pesos:       uno por objetivo, fracción de 0 a 1; null si el objetivo no cuenta o si e4 es 0.
+      //   iniciativas: una por iniciativa; null si no cuenta; si cuenta { fila108, fila109, fila110, sumaBruta, posicion }, con fila109
+      //                como fracción de 0 a 1 y posicion null cuando no hay orden.
+      //   orden:       números de iniciativa (desde 1) de la posición 1 en adelante; null si no hay orden. aviso es true si no lo hay.
+      // Solo cuentan los objetivos y las iniciativas con descripción (tieneDescripcion); sus valoraciones se conservan en los datos
+      // pero aquí se ignoran. Una importancia en blanco vale 0. No redondea. Hay orden si e4 es mayor que 0 y existe alguna celda con
+      // relación entre un objetivo y una iniciativa que cuentan. Los empates (diferencia menor que TOLERANCIA_EMPATE_PI) comparten
+      // posición, que salta (1, 2, 2, 4), y se ordenan por número de iniciativa.
+      calcularCasa(objetivos, iniciativas, valoraciones, escala) {
+        const cuentaObjetivo = objetivos.map((objetivo) => tieneDescripcion(objetivo.descripcion));
+        const importancias = objetivos.map((objetivo, k) => (cuentaObjetivo[k] && !esVacio(objetivo.importancia) ? aNumero(objetivo.importancia) : 0));
+        const e4 = importancias.reduce((suma, valor) => suma + valor, 0);
+        const pesos = importancias.map((valor, k) => (cuentaObjetivo[k] && e4 !== 0 ? valor / e4 : null));
+        let hayRelacion = false;
+        const filas = iniciativas.map((iniciativa, j) => {
+          if (!tieneDescripcion(iniciativa.descripcion)) return null;
+          let fila108 = 0;
+          let sumaBruta = 0;
+          let mayor = null;
+          objetivos.forEach((objetivo, k) => {
+            if (!cuentaObjetivo[k]) return;
+            const nivel = (valoraciones[k] || [])[j];
+            if (!NIVELES_PI.includes(nivel)) return;
+            hayRelacion = true;
+            const valor = aNumero(escala[nivel]);
+            fila108 += (pesos[k] === null ? 0 : pesos[k]) * valor;
+            sumaBruta += importancias[k] * valor;
+            if (mayor === null || valor > mayor) mayor = valor;
+          });
+          return { fila108, fila109: 0, fila110: mayor === null ? 0 : mayor, sumaBruta, posicion: null };
+        });
+        const presentes = filas.filter((fila) => fila !== null);
+        const f108 = presentes.reduce((suma, fila) => suma + fila.fila108, 0);
+        presentes.forEach((fila) => { fila.fila109 = f108 === 0 ? 0 : fila.fila108 / f108; });
+        const hayOrden = e4 > 0 && hayRelacion;
+        let orden = null;
+        if (hayOrden) {
+          presentes.forEach((fila) => {
+            fila.posicion = 1 + presentes.filter((otra) => otra.fila109 - fila.fila109 > TOLERANCIA_EMPATE_PI).length;
+          });
+          orden = filas.map((fila, j) => (fila === null ? null : j + 1)).filter((numero) => numero !== null)
+            .sort((a, b) => (filas[a - 1].posicion - filas[b - 1].posicion) || (a - b));
+        }
+        return { estado: hayOrden ? 'completa' : 'sinOrden', e4, pesos, f108, iniciativas: filas, orden, aviso: !hayOrden };
+      },
+
+      // PI. rango: { inicial, final } (AAAA-MM-DD o en blanco); actividades: lista de { inicio, duracion, ... }. Devuelve un
+      // ResultadoCronograma: { estadoRango, columnas, actividades, resumen }.
+      //   estadoRango: "valido" | "sinRango" | "fechaInicialInvalida" | "fechaFinalInvalida" | "invertido" | "excede365". Una fecha
+      //                presente e inválida tiene prioridad sobre una ausencia, y con las dos inválidas gana la inicial.
+      //   columnas:    vacío salvo en "valido"; una por día { fecha, anio, mes, diaSemana, dia, domingo }, con mes de 1 a 12 y
+      //                diaSemana de dos letras.
+      //   actividades: una por actividad, calculada aunque el rango no sea válido: { estado: "completa" | "incompleta" | "invalida",
+      //                fin, barra }. barra { desde, hasta } son columnas desde 1, ya recortadas a la línea de tiempo (null si no cae
+      //                ninguna o si el rango no es válido); el fin nunca se recorta.
+      //   resumen:     { inicio, fin, inicioResaltado, finResaltado }: inicio más temprano y fin más tardío entre las actividades
+      //                completas; los resaltados son true solo si el rango es válido y difieren de las fechas del rango.
+      calcularCronograma(rango, actividades) {
+        const inicialVacia = esVacio(rango.inicial);
+        const finalVacia = esVacio(rango.final);
+        const diaInicial = inicialVacia ? null : aDiaNumero(rango.inicial);
+        const diaFinal = finalVacia ? null : aDiaNumero(rango.final);
+        let estadoRango = 'valido';
+        if (!inicialVacia && diaInicial === null) estadoRango = 'fechaInicialInvalida';
+        else if (!finalVacia && diaFinal === null) estadoRango = 'fechaFinalInvalida';
+        else if (inicialVacia || finalVacia) estadoRango = 'sinRango';
+        else if (diaInicial > diaFinal) estadoRango = 'invertido';
+        else if (diaFinal - diaInicial + 1 > MAX_DIAS_CRONOGRAMA_PI) estadoRango = 'excede365';
+        const valido = estadoRango === 'valido';
+        const columnas = [];
+        if (valido) {
+          for (let dia = diaInicial; dia <= diaFinal; dia++) {
+            const fecha = deDiaNumero(dia);
+            const diaSemana = codigoDiaSemana(dia);
+            columnas.push({ fecha: aTextoFecha(dia), anio: fecha.anio, mes: fecha.mes, diaSemana, dia: fecha.dia, domingo: diaSemana === 'DO' });
+          }
+        }
+        const evaluadas = actividades.map((actividad) => evaluarActividadPI(actividad));
+        const salida = evaluadas.map((evaluada) => {
+          if (evaluada.estado !== 'completa') return { estado: evaluada.estado, fin: null, barra: null };
+          let barra = null;
+          if (valido) {
+            const desde = Math.max(evaluada.inicio, diaInicial);
+            const hasta = Math.min(evaluada.fin, diaFinal);
+            if (desde <= hasta) barra = { desde: desde - diaInicial + 1, hasta: hasta - diaInicial + 1 };
+          }
+          return { estado: 'completa', fin: aTextoFecha(evaluada.fin), barra };
+        });
+        const completas = evaluadas.filter((evaluada) => evaluada.estado === 'completa');
+        const primero = completas.length === 0 ? null : Math.min(...completas.map((evaluada) => evaluada.inicio));
+        const ultimo = completas.length === 0 ? null : Math.max(...completas.map((evaluada) => evaluada.fin));
+        return {
+          estadoRango,
+          columnas,
+          actividades: salida,
+          resumen: {
+            inicio: primero === null ? null : aTextoFecha(primero),
+            fin: ultimo === null ? null : aTextoFecha(ultimo),
+            inicioResaltado: valido && primero !== null && primero !== diaInicial,
+            finResaltado: valido && ultimo !== null && ultimo !== diaFinal
+          }
+        };
+      },
+
+      // PI. actividad: { inicio, duracion, ... }; avances: lista de { fecha, porcentaje, ... } (el porcentaje se escribe como número de
+      // porcentaje: 30 es 30 %). Devuelve un ResultadoSeguimiento: { estado, renglones }.
+      //   estado: "sinFechas" si la actividad no es completa (renglones vacío); "invalido" si algún porcentaje no es válido (acumulado
+      //           y restante son null en todos los renglones, pero las marcas de fecha sí se calculan); "ok" en los demás casos.
+      //   renglones: uno por avance, en el orden de la lista: { acumulado, restante, pasaDe100, fueraDeFechas, fechaInvalida }.
+      //           acumulado suma los porcentajes del primer renglón a este (en blanco cuenta 0); restante es 100 menos acumulado y
+      //           puede ser negativo. Las fechas no entran en la suma.
+      calcularSeguimiento(actividad, avances) {
+        const evaluada = evaluarActividadPI(actividad);
+        if (evaluada.estado !== 'completa') return { estado: 'sinFechas', renglones: [] };
+        const invalido = avances.some((avance) => !esPorcentajeValido(avance.porcentaje));
+        let acumulado = 0;
+        const renglones = avances.map((avance) => {
+          const dia = esVacio(avance.fecha) ? null : aDiaNumero(avance.fecha);
+          const marcas = {
+            fueraDeFechas: dia !== null && (dia < evaluada.inicio || dia > evaluada.fin),
+            fechaInvalida: !esVacio(avance.fecha) && dia === null
+          };
+          if (invalido) return { acumulado: null, restante: null, pasaDe100: false, ...marcas };
+          acumulado += esVacio(avance.porcentaje) ? 0 : aNumero(avance.porcentaje);
+          return { acumulado, restante: 100 - acumulado, pasaDe100: acumulado - 100 > TOLERANCIA_PASA_DE_100_PI, ...marcas };
+        });
+        return { estado: invalido ? 'invalido' : 'ok', renglones };
       }
     };
 

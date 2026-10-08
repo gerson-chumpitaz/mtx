@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -23,7 +23,7 @@ function scriptPorId(id) {
 function cargarApp(contextoExtra) {
   const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
   return vm.runInContext(
-    scriptPorId('app') + '\n;({ Validador, MotorCalculo, MotorGraficos, Persistencia, Exportador, Vista, evaluarMatriz, fijarEstado: (nuevo) => { estado = nuevo; } });',
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, MotorGraficos, Persistencia, Exportador, Vista, evaluarMatriz, tieneDescripcion, aDiaNumero, esDuracionValida, esPorcentajeValido, fijarEstado: (nuevo) => { estado = nuevo; } });',
     contexto
   );
 }
@@ -736,6 +736,579 @@ prueba('RE.13', 'RADAR: los números de puntaje no se pisan con otro texto ni co
 });
 
 // ---------------------------------------------------------------------------
+// Módulo 4, Priorización de Iniciativas (Motor de Cálculo). Los valores esperados se transcriben de "Elaboration I — Módulo 4" de VUP.md
+// (fechas en AAAA-MM-DD; pesos y porcentajes como números de porcentaje, con dos decimales), no se derivan de la aplicación.
+const { tieneDescripcion, aDiaNumero, esDuracionValida, esPorcentajeValido } = app;
+
+const DOS_DECIMALES = 0.005;
+const SIN_REDONDEAR = 0.000000001;
+const cercaDe = (esperar, real, esperado, tolerancia, detalle) =>
+  esperar(typeof real === 'number' && Math.abs(real - esperado) <= tolerancia, detalle + ': se esperaba ' + esperado + ' y salió ' + real);
+const exactoPI = (esperar, real, esperado, detalle) =>
+  esperar(JSON.stringify(real) === JSON.stringify(esperado), detalle + ': se esperaba ' + JSON.stringify(esperado) + ' y salió ' + JSON.stringify(real));
+const listaCerca = (esperar, reales, esperados, tolerancia, detalle) => {
+  exactoPI(esperar, reales.length, esperados.length, detalle + ' (cantidad)');
+  esperados.forEach((esperado, k) => {
+    if (esperado === null) exactoPI(esperar, reales[k], null, detalle + ' [' + k + ']');
+    else cercaDe(esperar, reales[k], esperado, tolerancia, detalle + ' [' + k + ']');
+  });
+};
+const porCien = (fracciones) => fracciones.map((f) => (f === null ? null : f * 100));
+
+// Caso de la guía (prueba PI.6): tres objetivos, tres iniciativas, cinco cruces valorados. Con texto = true, los números llegan como texto.
+const guiaCasa = (texto) => {
+  const v = (n) => (texto ? String(n) : n);
+  return {
+    objetivos: [
+      { descripcion: 'Reducir tiempo de atención', importancia: v(5) },
+      { descripcion: 'Ampliar cobertura', importancia: v(3) },
+      { descripcion: 'Mejorar clima laboral', importancia: v(2) }
+    ],
+    iniciativas: [{ descripcion: 'Plan de expansión' }, { descripcion: 'Portal autoservicio' }, { descripcion: 'Capacitación' }],
+    valoraciones: [[null, 'fuerte', 'debil'], ['fuerte', 'debil', null], [null, null, 'fuerte']],
+    escala: { fuerte: v(9), moderada: v(5), debil: v(3) }
+  };
+};
+const calcularCasaPI = (c) => MotorCalculo.calcularCasa(c.objetivos, c.iniciativas, c.valoraciones, c.escala);
+const ESPERADO_GUIA = {
+  estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 11.40, fila108: [2.70, 5.40, 3.30], fila109: [23.68, 47.37, 28.95],
+  fila110: [9, 9, 9], bruta: [27, 54, 33], posicion: [3, 1, 2], orden: [2, 3, 1]
+};
+
+// Compara un ResultadoCasa con lo esperado: e.fila108, e.fila109 (en %), e.fila110, e.bruta y e.posicion llevan una posición por
+// iniciativa de la lista (null si la iniciativa no cuenta); e.fila109 es opcional. e.sr = true compara la fila 108 sin redondear.
+const comprobarCasa = (esperar, r, e, et) => {
+  exactoPI(esperar, r.estado, e.estado, et + ': estado');
+  exactoPI(esperar, r.aviso, e.estado === 'sinOrden', et + ': aviso');
+  exactoPI(esperar, r.orden, e.orden, et + ': orden');
+  cercaDe(esperar, r.e4, e.e4, SIN_REDONDEAR, et + ': e4');
+  listaCerca(esperar, porCien(r.pesos), e.pesos, DOS_DECIMALES, et + ': pesos (%)');
+  cercaDe(esperar, r.f108, e.f108, e.sr ? SIN_REDONDEAR : DOS_DECIMALES, et + ': f108');
+  exactoPI(esperar, r.iniciativas.length, e.fila108.length, et + ': cantidad de iniciativas');
+  const campo = (nombre) => r.iniciativas.map((i) => (i === null ? null : i[nombre]));
+  listaCerca(esperar, campo('fila108'), e.fila108, e.sr ? SIN_REDONDEAR : DOS_DECIMALES, et + ': fila 108');
+  if (e.fila109) listaCerca(esperar, porCien(campo('fila109')), e.fila109, DOS_DECIMALES, et + ': fila 109 (%)');
+  // undefined en e.fila110 significa que la prueba no fija ese valor (prueba PI.12).
+  campo('fila110').forEach((real, k) => { if (e.fila110[k] !== undefined) exactoPI(esperar, real, e.fila110[k], et + ': fila 110 [' + k + ']'); });
+  exactoPI(esperar, campo('fila110').length, e.fila110.length, et + ': cantidad de filas 110');
+  listaCerca(esperar, campo('sumaBruta'), e.bruta, SIN_REDONDEAR, et + ': suma bruta');
+  exactoPI(esperar, campo('posicion'), e.posicion, et + ': posición');
+};
+// La suma bruta da el mismo orden que la fila 109 (prueba PI.6): ordena los números de iniciativa por suma bruta descendente.
+const ordenPorSumaBruta = (bruta) => bruta.map((b, k) => k + 1).sort((a, b) => (bruta[b - 1] - bruta[a - 1]) || (a - b));
+
+prueba('PI.5', 'Quitar un objetivo o una iniciativa descarta lo que dependía de él (Motor)', (esperar) => {
+  // Caso A: sin la iniciativa 3 (Capacitación) desaparecen sus valoraciones.
+  const a = guiaCasa(false);
+  a.iniciativas = a.iniciativas.slice(0, 2);
+  a.valoraciones = [[null, 'fuerte'], ['fuerte', 'debil'], [null, null]];
+  comprobarCasa(esperar, calcularCasaPI(a), {
+    estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 8.10, fila108: [2.70, 5.40], fila109: [33.33, 66.67],
+    fila110: [9, 9], bruta: [27, 54], posicion: [2, 1], orden: [2, 1]
+  }, 'caso A');
+  // Al agregar otra iniciativa "Capacitación" la columna nueva no trae ninguna valoración.
+  a.iniciativas.push({ descripcion: 'Capacitación' });
+  a.valoraciones = a.valoraciones.map((fila) => fila.concat([null]));
+  comprobarCasa(esperar, calcularCasaPI(a), {
+    estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 8.10, fila108: [2.70, 5.40, 0.00], fila109: [33.33, 66.67, 0.00],
+    fila110: [9, 9, 0], bruta: [27, 54, 0], posicion: [2, 1, 3], orden: [2, 1, 3]
+  }, 'caso A con la iniciativa nueva');
+  // Caso B: sin el objetivo 3 (Mejorar clima laboral) desaparecen sus valoraciones.
+  const b = guiaCasa(false);
+  b.objetivos = b.objetivos.slice(0, 2);
+  b.valoraciones = [[null, 'fuerte', 'debil'], ['fuerte', 'debil', null]];
+  comprobarCasa(esperar, calcularCasaPI(b), {
+    estado: 'completa', e4: 8, pesos: [62.50, 37.50], f108: 12.00, fila108: [3.375, 6.75, 1.875],
+    fila110: [9, 9, 3], bruta: [27, 54, 15], posicion: [2, 1, 3], orden: [2, 1, 3], sr: true
+  }, 'caso B');
+});
+
+prueba('PI.6', 'Caso de la guía completo, con los datos como números y como texto (Motor)', (esperar) => {
+  [false, true].forEach((texto) => {
+    const modo = texto ? 'texto' : 'números';
+    const c = guiaCasa(texto);
+    const copia = JSON.stringify(c);
+    const r = calcularCasaPI(c);
+    comprobarCasa(esperar, r, ESPERADO_GUIA, 'guía (' + modo + ')');
+    exactoPI(esperar, ordenPorSumaBruta([27, 54, 33]), r.orden, modo + ': la suma bruta da el mismo orden');
+    exactoPI(esperar, JSON.stringify(c), copia, modo + ': el cálculo no modifica los datos');
+  });
+});
+
+prueba('PI.7', 'Cambiar una importancia recalcula solo (Motor)', (esperar) => {
+  const c = guiaCasa(false);
+  c.objetivos[0].importancia = 1;
+  comprobarCasa(esperar, calcularCasaPI(c), {
+    estado: 'completa', e4: 6, pesos: [16.67, 50.00, 33.33], f108: 11.00, fila108: [4.50, 3.00, 3.50], fila109: [40.91, 27.27, 31.82],
+    fila110: [9, 9, 9], bruta: [27, 18, 21], posicion: [1, 3, 2], orden: [1, 3, 2]
+  }, 'importancia 1');
+  c.objetivos[0].importancia = 2.5;
+  comprobarCasa(esperar, calcularCasaPI(c), {
+    estado: 'completa', e4: 7.5, pesos: [33.33, 40.00, 26.67], f108: 11.20, fila108: [3.60, 4.20, 3.40], fila109: [32.14, 37.50, 30.36],
+    fila110: [9, 9, 9], bruta: [27, 31.5, 25.5], posicion: [2, 1, 3], orden: [2, 1, 3]
+  }, 'importancia 2.5');
+  c.objetivos[0].importancia = 5;
+  comprobarCasa(esperar, calcularCasaPI(c), ESPERADO_GUIA, 'importancia 5 otra vez');
+});
+
+prueba('PI.8', 'Cambiar el valor de un nivel de la escala (Motor)', (esperar) => {
+  const c = guiaCasa(false);
+  const valoraciones = JSON.stringify(c.valoraciones);
+  c.escala.fuerte = 10;
+  comprobarCasa(esperar, calcularCasaPI(c), {
+    estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 12.40, fila108: [3.00, 5.90, 3.50], fila109: [24.19, 47.58, 28.23],
+    fila110: [10, 10, 10], bruta: [30, 59, 35], posicion: [3, 1, 2], orden: [2, 3, 1]
+  }, 'Fuerte 10');
+  c.escala.fuerte = 9;
+  c.escala.debil = 9;
+  comprobarCasa(esperar, calcularCasaPI(c), {
+    estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 16.20, fila108: [2.70, 7.20, 6.30], fila109: [16.67, 44.44, 38.89],
+    fila110: [9, 9, 9], bruta: [27, 72, 63], posicion: [3, 1, 2], orden: [2, 3, 1]
+  }, 'Fuerte 9 y Débil 9 (valores repetidos)');
+  c.escala.debil = 0;
+  comprobarCasa(esperar, calcularCasaPI(c), {
+    estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 9.00, fila108: [2.70, 4.50, 1.80], fila109: [30.00, 50.00, 20.00],
+    fila110: [9, 9, 9], bruta: [27, 45, 18], posicion: [2, 1, 3], orden: [2, 1, 3]
+  }, 'Débil 0 (una celda con valor 0 no es una celda vacía)');
+  c.escala.debil = 3;
+  comprobarCasa(esperar, calcularCasaPI(c), ESPERADO_GUIA, 'Débil 3 otra vez');
+  exactoPI(esperar, JSON.stringify(c.valoraciones), valoraciones, 'las valoraciones guardan el nivel y no cambian con la escala');
+});
+
+prueba('PI.9', 'Empates entre iniciativas (Motor)', (esperar) => {
+  // Parte (i): empate común. Posiciones 1, 2, 2, 4.
+  const i = {
+    objetivos: [{ descripcion: 'Objetivo 1', importancia: 1 }, { descripcion: 'Objetivo 2', importancia: 1 }],
+    iniciativas: [1, 2, 3, 4].map((n) => ({ descripcion: 'Iniciativa ' + n })),
+    valoraciones: [['fuerte', 'moderada', null, 'debil'], [null, 'moderada', 'fuerte', null]],
+    escala: { fuerte: 9, moderada: 5, debil: 3 }
+  };
+  comprobarCasa(esperar, calcularCasaPI(i), {
+    estado: 'completa', e4: 2, pesos: [50, 50], f108: 15.50, fila108: [4.50, 5.00, 4.50, 1.50], fila109: [29.03, 32.26, 29.03, 9.68],
+    fila110: [9, 5, 9, 3], bruta: [9, 10, 9, 3], posicion: [2, 1, 2, 4], orden: [2, 1, 3, 4]
+  }, 'parte (i)');
+  // Parte (ii): en aritmética exacta las dos valen 5 entre 3; la coma flotante puede separarlas por ruido y siguen empatadas.
+  const ii = {
+    objetivos: [{ descripcion: 'Objetivo 1', importancia: 1 }, { descripcion: 'Objetivo 2', importancia: 2 }, { descripcion: 'Objetivo 3', importancia: 6 }],
+    iniciativas: [{ descripcion: 'Iniciativa A' }, { descripcion: 'Iniciativa B' }],
+    valoraciones: [['fuerte', 'moderada'], ['debil', 'moderada'], [null, null]],
+    escala: { fuerte: 9, moderada: 5, debil: 3 }
+  };
+  comprobarCasa(esperar, calcularCasaPI(ii), {
+    estado: 'completa', e4: 9, pesos: [11.11, 22.22, 66.67], f108: 3.33, fila108: [1.67, 1.67], fila109: [50.00, 50.00],
+    fila110: [9, 5], bruta: [15, 15], posicion: [1, 1], orden: [1, 2]
+  }, 'parte (ii)');
+});
+
+prueba('PI.10', 'La Casa de 50 por 50 (Motor)', (esperar) => {
+  const objetivos = [];
+  const iniciativas = [];
+  const valoraciones = [];
+  for (let k = 1; k <= 50; k++) {
+    objetivos.push({ descripcion: 'Objetivo ' + k, importancia: 1 });
+    iniciativas.push({ descripcion: 'Iniciativa ' + k });
+    valoraciones.push(new Array(50).fill('fuerte'));
+  }
+  const r = MotorCalculo.calcularCasa(objetivos, iniciativas, valoraciones, { fuerte: 9, moderada: 5, debil: 3 });
+  const cincuenta = (valor) => new Array(50).fill(valor);
+  comprobarCasa(esperar, r, {
+    estado: 'completa', e4: 50, pesos: cincuenta(2.00), f108: 450.00, fila108: cincuenta(9.00), fila109: cincuenta(2.00),
+    fila110: cincuenta(9), bruta: cincuenta(450), posicion: cincuenta(1), orden: Array.from({ length: 50 }, (_, k) => k + 1)
+  }, '50 por 50');
+});
+
+prueba('PI.11', 'Sin orden: importancias en cero o sin valoraciones (Motor)', (esperar) => {
+  const sinOrden = (extra) => Object.assign({ estado: 'sinOrden', orden: null, posicion: [null, null, null] }, extra);
+  // (a) tres importancias en 0, con las valoraciones de la guía: las valoraciones se conservan.
+  const a = guiaCasa(false);
+  a.objetivos.forEach((o) => { o.importancia = 0; });
+  const valoraciones = JSON.stringify(a.valoraciones);
+  comprobarCasa(esperar, calcularCasaPI(a), sinOrden({
+    e4: 0, pesos: [null, null, null], f108: 0, fila108: [0, 0, 0], fila109: [0, 0, 0], fila110: [9, 9, 9], bruta: [0, 0, 0]
+  }), 'caso (a)');
+  exactoPI(esperar, JSON.stringify(a.valoraciones), valoraciones, 'caso (a): las valoraciones se conservan');
+  // (b) importancias nunca escritas (en blanco cuentan 0): vacías, nulas y ausentes dan lo mismo.
+  const b = guiaCasa(false);
+  b.objetivos[0].importancia = '';
+  b.objetivos[1].importancia = null;
+  delete b.objetivos[2].importancia;
+  comprobarCasa(esperar, calcularCasaPI(b), sinOrden({
+    e4: 0, pesos: [null, null, null], f108: 0, fila108: [0, 0, 0], fila109: [0, 0, 0], fila110: [9, 9, 9], bruta: [0, 0, 0]
+  }), 'caso (b)');
+  // (c) importancias 5, 3 y 2 y ninguna valoración.
+  const c = guiaCasa(false);
+  c.valoraciones = [[null, null, null], [null, null, null], [null, null, null]];
+  comprobarCasa(esperar, calcularCasaPI(c), sinOrden({
+    e4: 10, pesos: [50, 30, 20], f108: 0, fila108: [0, 0, 0], fila109: [0, 0, 0], fila110: [0, 0, 0], bruta: [0, 0, 0]
+  }), 'caso (c)');
+  // (d) valorando solo O1 con I2 como Fuerte aparece el orden y las iniciativas sin valoración empatan en 0.
+  c.valoraciones[0][1] = 'fuerte';
+  comprobarCasa(esperar, calcularCasaPI(c), {
+    estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 4.50, fila108: [0, 4.50, 0], fila109: [0, 100, 0],
+    fila110: [0, 9, 0], bruta: [0, 45, 0], posicion: [2, 1, 2], orden: [2, 1, 3]
+  }, 'caso (d)');
+});
+
+prueba('PI.12', 'Objetivo sin descripción (Motor)', (esperar) => {
+  const caso = (descripcionO1) => ({
+    objetivos: [{ descripcion: descripcionO1, importancia: 1 }, { descripcion: 'Objetivo B', importancia: 1 }],
+    iniciativas: [{ descripcion: 'Iniciativa A' }, { descripcion: 'Iniciativa B' }, { descripcion: 'Iniciativa C' }],
+    valoraciones: [[null, 'fuerte', null], ['fuerte', null, null]],
+    escala: { fuerte: 9, moderada: 5, debil: 3 }
+  });
+  // (i) el objetivo sin descripción queda fuera del cálculo; su valoración con la iniciativa B se conserva pero no cuenta.
+  const i = caso('');
+  const r = calcularCasaPI(i);
+  comprobarCasa(esperar, r, {
+    estado: 'completa', e4: 1, pesos: [null, 100], f108: 9.00, fila108: [9.00, 0.00, 0.00], fila109: [100, 0, 0],
+    fila110: [9, undefined, 0], bruta: [9, 0, 0], posicion: [1, 2, 2], orden: [1, 2, 3]
+  }, 'parte (i)');
+  exactoPI(esperar, i.valoraciones[0][1], 'fuerte', 'parte (i): la valoración del objetivo sin descripción se conserva');
+  // (ii) al escribir la descripción del Objetivo 1 el objetivo cuenta.
+  comprobarCasa(esperar, calcularCasaPI(caso('Objetivo A')), {
+    estado: 'completa', e4: 2, pesos: [50, 50], f108: 9.00, fila108: [4.50, 4.50, 0.00], fila109: [50, 50, 0],
+    fila110: [9, 9, 0], bruta: [9, 9, 0], posicion: [1, 1, 3], orden: [1, 2, 3]
+  }, 'parte (ii)');
+});
+
+// Actividades de la prueba PI.18. Con texto = true, las duraciones llegan como texto.
+const RANGO_PI = { inicial: '2026-12-28', final: '2027-01-10' };
+const actividadesPI = (texto) => {
+  const v = (n) => (texto ? String(n) : n);
+  return [
+    { descripcion: 'Diseño', responsable: 'Ana', inicio: '2026-12-28', duracion: v(3), avances: [] },
+    { descripcion: 'Desarrollo', responsable: 'Luis', inicio: '2026-12-31', duracion: v(5), avances: [] },
+    { descripcion: 'Pruebas', responsable: 'Rosa', inicio: '2027-01-08', duracion: v(6), avances: [] }
+  ];
+};
+const FINES_PI18 = ['2026-12-30', '2027-01-04', '2027-01-13'];
+const BARRAS_PI18 = [{ desde: 1, hasta: 3 }, { desde: 4, hasta: 8 }, { desde: 12, hasta: 14 }];
+const comprobarActividades = (esperar, r, esperadas, et) => {
+  exactoPI(esperar, r.actividades.length, esperadas.length, et + ': cantidad de actividades');
+  esperadas.forEach((e, k) => {
+    const real = r.actividades[k] || {};
+    exactoPI(esperar, [real.estado, real.fin, real.barra], [e.estado, e.fin, e.barra], et + ': actividad ' + (k + 1));
+  });
+};
+const completas18 = (fines, barras) => fines.map((fin, k) => ({ estado: 'completa', fin, barra: barras[k] }));
+
+prueba('PI.16', 'Rango válido de una iniciativa y encabezados de la línea de tiempo (Motor)', (esperar) => {
+  const r = MotorCalculo.calcularCronograma(RANGO_PI, []);
+  exactoPI(esperar, r.estadoRango, 'valido', 'estado del rango');
+  exactoPI(esperar, r.columnas.length, 14, 'columnas');
+  exactoPI(esperar, r.columnas.map((c) => c.anio), [2026, 2026, 2026, 2026, 2027, 2027, 2027, 2027, 2027, 2027, 2027, 2027, 2027, 2027], 'año');
+  exactoPI(esperar, r.columnas.map((c) => c.mes), [12, 12, 12, 12, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'mes');
+  exactoPI(esperar, r.columnas.map((c) => c.diaSemana), ['LU', 'MA', 'MI', 'JU', 'VI', 'SA', 'DO', 'LU', 'MA', 'MI', 'JU', 'VI', 'SA', 'DO'], 'día de la semana');
+  exactoPI(esperar, r.columnas.map((c) => c.dia), [28, 29, 30, 31, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'número del día');
+  exactoPI(esperar, r.columnas.map((c, k) => (c.domingo ? k + 1 : null)).filter((n) => n !== null), [7, 14], 'domingos (columnas)');
+  exactoPI(esperar, [r.columnas[6].fecha, r.columnas[13].fecha], ['2027-01-03', '2027-01-10'], 'fechas de los domingos');
+  exactoPI(esperar, [r.columnas[0].fecha, r.columnas[13].fecha], ['2026-12-28', '2027-01-10'], 'primera y última fecha');
+  // Cambio de hora: del 13/03/2027 al 29/03/2027.
+  const h = MotorCalculo.calcularCronograma({ inicial: '2027-03-13', final: '2027-03-29' }, []);
+  exactoPI(esperar, h.columnas.length, 17, 'cambio de hora: columnas');
+  exactoPI(esperar, h.columnas.map((c) => c.dia), [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], 'cambio de hora: números del día');
+  exactoPI(esperar, h.columnas[0].diaSemana, 'SA', 'cambio de hora: primer día');
+  exactoPI(esperar, h.columnas.map((c, k) => (c.domingo ? k + 1 : null)).filter((n) => n !== null), [2, 9, 16], 'cambio de hora: domingos');
+  // Límites.
+  const anio = MotorCalculo.calcularCronograma({ inicial: '2027-01-01', final: '2027-12-31' }, []);
+  exactoPI(esperar, [anio.estadoRango, anio.columnas.length], ['valido', 365], '365 días');
+  const bisiesto = MotorCalculo.calcularCronograma({ inicial: '2028-02-28', final: '2028-03-01' }, []);
+  exactoPI(esperar, [bisiesto.columnas.length, bisiesto.columnas.map((c) => c.dia)], [3, [28, 29, 1]], 'año bisiesto');
+  const uno = MotorCalculo.calcularCronograma({ inicial: '2026-12-28', final: '2026-12-28' }, []);
+  exactoPI(esperar, uno.columnas.length, 1, 'fecha inicial igual a la final');
+});
+
+prueba('PI.17', 'Rango no válido y mensajes (Motor)', (esperar) => {
+  const estado = (inicial, final) => MotorCalculo.calcularCronograma({ inicial, final }, []);
+  const casos = [
+    ['faltan las dos fechas', '', '', 'sinRango'],
+    ['falta la final', '2027-01-05', '', 'sinRango'],
+    ['falta la inicial', '', '2027-01-05', 'sinRango'],
+    ['inicial posterior a la final', '2027-01-10', '2027-01-05', 'invertido'],
+    ['366 días', '2027-01-01', '2028-01-01', 'excede365'],
+    ['año bisiesto completo (366 días)', '2028-01-01', '2028-12-31', 'excede365'],
+    ['365 días exactos', '2027-01-01', '2027-12-31', 'valido']
+  ];
+  casos.forEach(([nombre, inicial, final, esperado]) => {
+    const r = estado(inicial, final);
+    exactoPI(esperar, r.estadoRango, esperado, nombre);
+    if (esperado !== 'valido') exactoPI(esperar, r.columnas, [], nombre + ': sin columnas');
+  });
+});
+
+prueba('PI.18', 'Fecha de fin de una actividad y barras, con las duraciones como números y como texto (Motor)', (esperar) => {
+  [false, true].forEach((texto) => {
+    const modo = texto ? 'texto' : 'números';
+    const actividades = actividadesPI(texto);
+    comprobarActividades(esperar, MotorCalculo.calcularCronograma(RANGO_PI, actividades), completas18(FINES_PI18, BARRAS_PI18), modo + ': tres actividades');
+    // Pruebas todavía sin duración: fecha de fin vacía, sin barra y sin error.
+    const sinDuracion = actividadesPI(texto);
+    sinDuracion[2].duracion = '';
+    const r = MotorCalculo.calcularCronograma(RANGO_PI, sinDuracion);
+    comprobarActividades(esperar, r, [
+      { estado: 'completa', fin: FINES_PI18[0], barra: BARRAS_PI18[0] }, { estado: 'completa', fin: FINES_PI18[1], barra: BARRAS_PI18[1] },
+      { estado: 'incompleta', fin: null, barra: null }
+    ], modo + ': Pruebas sin duración');
+    // Duración sin inicio: lo mismo.
+    const sinInicio = actividadesPI(texto);
+    sinInicio[2].inicio = '';
+    comprobarActividades(esperar, MotorCalculo.calcularCronograma(RANGO_PI, sinInicio), [
+      { estado: 'completa', fin: FINES_PI18[0], barra: BARRAS_PI18[0] }, { estado: 'completa', fin: FINES_PI18[1], barra: BARRAS_PI18[1] },
+      { estado: 'incompleta', fin: null, barra: null }
+    ], modo + ': Pruebas sin inicio');
+  });
+});
+
+prueba('PI.19', 'Fila resumen, fechas fuera del rango y cambio de rango (Motor)', (esperar) => {
+  const resumen = (r) => [r.resumen.inicio, r.resumen.fin, r.resumen.inicioResaltado, r.resumen.finResaltado];
+  const actividades = actividadesPI(false);
+  exactoPI(esperar, resumen(MotorCalculo.calcularCronograma(RANGO_PI, actividades)), ['2026-12-28', '2027-01-13', false, true], 'fila resumen con tres actividades');
+  // Actividad 4 "Planeación": 26/12/2026 con duración 4; solo se dibujan las columnas 1 y 2.
+  const con4 = actividades.concat([{ descripcion: 'Planeación', responsable: 'Eva', inicio: '2026-12-26', duracion: 4, avances: [] }]);
+  const r4 = MotorCalculo.calcularCronograma(RANGO_PI, con4);
+  exactoPI(esperar, [r4.actividades[3].estado, r4.actividades[3].fin, r4.actividades[3].barra], ['completa', '2026-12-29', { desde: 1, hasta: 2 }], 'Planeación');
+  exactoPI(esperar, resumen(r4), ['2026-12-26', '2027-01-13', true, true], 'fila resumen con Planeación');
+  exactoPI(esperar, resumen(MotorCalculo.calcularCronograma(RANGO_PI, con4.slice(0, 3))), ['2026-12-28', '2027-01-13', false, true], 'fila resumen sin Planeación');
+  // Cambio de rango a 04/01/2027 al 17/01/2027: las actividades conservan sus fechas.
+  const nuevoRango = { inicial: '2027-01-04', final: '2027-01-17' };
+  const rn = MotorCalculo.calcularCronograma(nuevoRango, actividades);
+  exactoPI(esperar, rn.columnas.length, 14, 'nuevo rango: columnas');
+  comprobarActividades(esperar, rn, [
+    { estado: 'completa', fin: '2026-12-30', barra: null }, { estado: 'completa', fin: '2027-01-04', barra: { desde: 1, hasta: 1 } },
+    { estado: 'completa', fin: '2027-01-13', barra: { desde: 5, hasta: 10 } }
+  ], 'nuevo rango');
+  exactoPI(esperar, resumen(rn), ['2026-12-28', '2027-01-13', true, true], 'nuevo rango: fila resumen');
+  comprobarActividades(esperar, MotorCalculo.calcularCronograma(RANGO_PI, actividades), completas18(FINES_PI18, BARRAS_PI18), 'rango original restaurado');
+});
+
+prueba('PI.20', 'Actividades 32 a 50, máximo y eliminar todas (Motor)', (esperar) => {
+  const rango = { inicial: '2027-01-01', final: '2027-12-31' };
+  const actividades = [];
+  for (let k = 1; k <= 49; k++) actividades.push({ descripcion: 'Actividad ' + k, responsable: '', inicio: '2027-01-01', duracion: 1, avances: [] });
+  actividades.push({ descripcion: 'Actividad 50', responsable: '', inicio: '2027-03-15', duracion: 10, avances: [] });
+  const r = MotorCalculo.calcularCronograma(rango, actividades);
+  exactoPI(esperar, [r.estadoRango, r.columnas.length, r.actividades.length], ['valido', 365, 50], 'rango de 365 días y 50 actividades');
+  exactoPI(esperar, [r.actividades[49].estado, r.actividades[49].fin, r.actividades[49].barra], ['completa', '2027-03-24', { desde: 74, hasta: 83 }], 'actividad 50');
+  exactoPI(esperar, r.actividades.slice(0, 49).every((a) => a.estado === 'completa' && a.fin === '2027-01-01' && a.barra.desde === 1 && a.barra.hasta === 1), true, 'actividades 1 a 49');
+  exactoPI(esperar, [r.resumen.inicio, r.resumen.fin, r.resumen.inicioResaltado, r.resumen.finResaltado], ['2027-01-01', '2027-03-24', false, true], 'fila resumen sobre las 50');
+  // Una duración de 0 o de 2.5 en la actividad 32 y en la 50 deja la actividad como inválida, sin fin ni barra.
+  [0, 2.5].forEach((duracion) => {
+    [31, 49].forEach((k) => {
+      const copia = actividades.map((a) => Object.assign({}, a));
+      copia[k].duracion = duracion;
+      const rc = MotorCalculo.calcularCronograma(rango, copia);
+      exactoPI(esperar, [rc.actividades[k].estado, rc.actividades[k].fin, rc.actividades[k].barra], ['invalida', null, null], 'duración ' + duracion + ' en la actividad ' + (k + 1));
+    });
+  });
+  // Eliminar todas: el rango y las 365 columnas siguen, la fila resumen queda sin fechas.
+  const vacio = MotorCalculo.calcularCronograma(rango, []);
+  exactoPI(esperar, [vacio.estadoRango, vacio.columnas.length, vacio.actividades, vacio.resumen], ['valido', 365, [], { inicio: null, fin: null, inicioResaltado: false, finResaltado: false }], 'sin actividades');
+});
+
+prueba('PI.21', 'Duración inválida y seguimiento sin fechas (Motor)', (esperar) => {
+  // La duración de la actividad 2 con 0, -2, 2.5 y "abc": inválida, sin fin ni barra, y la fila resumen la ignora.
+  [0, -2, 2.5, 'abc'].forEach((duracion) => {
+    const actividades = actividadesPI(false);
+    actividades[1].duracion = duracion;
+    const r = MotorCalculo.calcularCronograma(RANGO_PI, actividades);
+    exactoPI(esperar, [r.actividades[1].estado, r.actividades[1].fin, r.actividades[1].barra], ['invalida', null, null], 'duración ' + duracion);
+    exactoPI(esperar, [r.actividades[0].fin, r.actividades[2].fin], ['2026-12-30', '2027-01-13'], 'duración ' + duracion + ': las demás siguen normales');
+  });
+  // Con duración 1 la fecha de fin es el inicio y la barra queda en la columna 4.
+  const uno = actividadesPI(false);
+  uno[1].duracion = 1;
+  const r1 = MotorCalculo.calcularCronograma(RANGO_PI, uno);
+  exactoPI(esperar, [r1.actividades[1].fin, r1.actividades[1].barra], ['2026-12-31', { desde: 4, hasta: 4 }], 'duración 1');
+  // Seguimiento de una actividad sin fechas calculables: no se abre.
+  const nueva = { descripcion: '', responsable: '', inicio: '', duracion: '', avances: [] };
+  exactoPI(esperar, MotorCalculo.calcularSeguimiento(nueva, []), { estado: 'sinFechas', renglones: [] }, 'actividad sin inicio ni duración');
+  exactoPI(esperar, MotorCalculo.calcularSeguimiento(Object.assign({}, nueva, { inicio: '2027-01-02' }), []), { estado: 'sinFechas', renglones: [] }, 'actividad con inicio y sin duración');
+});
+
+// Avances de la prueba PI.22. Con texto = true, los porcentajes llegan como texto.
+const avancesA = (texto) => [
+  { fecha: '2027-01-01', comentario: 'Primera entrega', porcentaje: texto ? '30' : 30 },
+  { fecha: '2027-01-02', comentario: 'Segunda entrega', porcentaje: texto ? '45' : 45 },
+  { fecha: '2027-01-04', comentario: 'Cierre', porcentaje: texto ? '25' : 25 }
+];
+const renglonesSeguimiento = (r, campo) => r.renglones.map((x) => x[campo]);
+
+prueba('PI.22', 'Seguimiento: acumulado y restante, con los datos como números y como texto (Motor)', (esperar) => {
+  [false, true].forEach((texto) => {
+    const modo = texto ? 'texto' : 'números';
+    const actividades = actividadesPI(texto);
+    // Caso A: actividad 2 "Desarrollo".
+    const a = MotorCalculo.calcularSeguimiento(actividades[1], avancesA(texto));
+    exactoPI(esperar, a.estado, 'ok', modo + ': caso A: estado');
+    exactoPI(esperar, renglonesSeguimiento(a, 'acumulado'), [30, 75, 100], modo + ': caso A: acumulado');
+    exactoPI(esperar, renglonesSeguimiento(a, 'restante'), [70, 25, 0], modo + ': caso A: restante');
+    exactoPI(esperar, renglonesSeguimiento(a, 'pasaDe100'), [false, false, false], modo + ': caso A: sin advertencia');
+    // Caso B: actividad 1 "Diseño", con un % en blanco y fechas desordenadas.
+    const b = MotorCalculo.calcularSeguimiento(actividades[0], [
+      { fecha: '2026-12-30', comentario: 'Revisión', porcentaje: texto ? '20' : 20 },
+      { fecha: '2026-12-28', comentario: 'Sin dato', porcentaje: '' },
+      { fecha: '2026-12-29', comentario: 'Entrega', porcentaje: texto ? '30' : 30 }
+    ]);
+    exactoPI(esperar, b.estado, 'ok', modo + ': caso B: estado');
+    exactoPI(esperar, renglonesSeguimiento(b, 'acumulado'), [20, 20, 50], modo + ': caso B: acumulado');
+    exactoPI(esperar, renglonesSeguimiento(b, 'restante'), [80, 80, 50], modo + ': caso B: restante');
+    // Caso C: actividad 3 "Pruebas": el acumulado pasa de 100 % y se muestra tal cual.
+    const c = MotorCalculo.calcularSeguimiento(actividades[2], [
+      { fecha: '2027-01-09', comentario: 'Primera', porcentaje: texto ? '60' : 60 },
+      { fecha: '2027-01-12', comentario: 'Segunda', porcentaje: texto ? '70' : 70 }
+    ]);
+    exactoPI(esperar, c.estado, 'ok', modo + ': caso C: estado');
+    exactoPI(esperar, renglonesSeguimiento(c, 'acumulado'), [60, 130], modo + ': caso C: acumulado');
+    exactoPI(esperar, renglonesSeguimiento(c, 'restante'), [40, -30], modo + ': caso C: restante');
+    exactoPI(esperar, renglonesSeguimiento(c, 'pasaDe100'), [false, true], modo + ': caso C: advertencia');
+  });
+});
+
+prueba('PI.23', 'Reglas de los avances (Motor)', (esperar) => {
+  const actividad = actividadesPI(false)[1];
+  // Un cuarto renglón con % ejecutado 0 no cambia el acumulado.
+  const r = MotorCalculo.calcularSeguimiento(actividad, avancesA(false).concat([{ fecha: '2027-01-04', comentario: '', porcentaje: 0 }]));
+  exactoPI(esperar, renglonesSeguimiento(r, 'acumulado'), [30, 75, 100, 100], 'acumulado con un avance de 0');
+  exactoPI(esperar, renglonesSeguimiento(r, 'restante'), [70, 25, 0, 0], 'restante con un avance de 0');
+  // Los límites de las fechas de la actividad cuentan como dentro: del 31/12/2026 al 04/01/2027.
+  const limites = MotorCalculo.calcularSeguimiento(actividad, ['2026-12-30', '2026-12-31', '2027-01-04', '2027-01-05'].map((fecha) => ({ fecha, comentario: '', porcentaje: 0 })));
+  exactoPI(esperar, renglonesSeguimiento(limites, 'fueraDeFechas'), [true, false, false, true], 'límites de las fechas');
+});
+
+prueba('PI.25', 'Borrar Linea de Tiempo (Motor)', (esperar) => {
+  const actividades = actividadesPI(false);
+  const sinRango = MotorCalculo.calcularCronograma({ inicial: '', final: '' }, actividades);
+  exactoPI(esperar, [sinRango.estadoRango, sinRango.columnas], ['sinRango', []], 'rango vaciado');
+  exactoPI(esperar, sinRango.actividades.map((a) => [a.estado, a.fin, a.barra]), FINES_PI18.map((fin) => ['completa', fin, null]), 'las actividades conservan su fecha de fin y no tienen barra');
+  exactoPI(esperar, [sinRango.resumen.inicio, sinRango.resumen.fin, sinRango.resumen.inicioResaltado, sinRango.resumen.finResaltado], ['2026-12-28', '2027-01-13', false, false], 'la fila resumen se calcula y no se resalta');
+  // Seguimiento de la actividad 2 sigue calculable: depende de las fechas de la actividad y no del rango.
+  exactoPI(esperar, MotorCalculo.calcularSeguimiento(actividades[1], avancesA(false)).estado, 'ok', 'el seguimiento no depende del rango');
+  // Al escribir otra vez las mismas fechas reaparecen la línea de tiempo y las barras.
+  const otraVez = MotorCalculo.calcularCronograma(RANGO_PI, actividades);
+  exactoPI(esperar, otraVez.columnas.length, 14, 'línea de tiempo restaurada');
+  comprobarActividades(esperar, otraVez, completas18(FINES_PI18, BARRAS_PI18), 'barras restauradas');
+});
+
+prueba('PI.26', 'Fechas inválidas que llegan guardadas (Motor)', (esperar) => {
+  const actividades = () => actividadesPI(false);
+  // (a), (b) y (c): fechas del rango inválidas. Las actividades se calculan igual.
+  const rangos = [
+    ['(a) fecha inicial inexistente', { inicial: '2027-02-30', final: '2027-01-10' }, 'fechaInicialInvalida'],
+    ['(b) fecha final con texto', { inicial: '2026-12-28', final: 'mañana' }, 'fechaFinalInvalida'],
+    ['(c) las dos inválidas', { inicial: '2027-02-30', final: 'mañana' }, 'fechaInicialInvalida']
+  ];
+  rangos.forEach(([nombre, rango, esperado]) => {
+    const r = MotorCalculo.calcularCronograma(rango, actividades());
+    exactoPI(esperar, [r.estadoRango, r.columnas], [esperado, []], nombre);
+    comprobarActividades(esperar, r, completas18(FINES_PI18, [null, null, null]), nombre + ': actividades');
+  });
+  exactoPI(esperar, MotorCalculo.calcularCronograma(RANGO_PI, actividades()).estadoRango, 'valido', 'al restaurar vuelve el rango válido');
+  // (d) inicio de la actividad 2 con el mes 13.
+  const d = actividades();
+  d[1].inicio = '2026-13-01';
+  const rd = MotorCalculo.calcularCronograma(RANGO_PI, d);
+  comprobarActividades(esperar, rd, [
+    { estado: 'completa', fin: '2026-12-30', barra: { desde: 1, hasta: 3 } }, { estado: 'invalida', fin: null, barra: null },
+    { estado: 'completa', fin: '2027-01-13', barra: { desde: 12, hasta: 14 } }
+  ], '(d)');
+  exactoPI(esperar, [rd.resumen.inicio, rd.resumen.fin, rd.resumen.inicioResaltado, rd.resumen.finResaltado], ['2026-12-28', '2027-01-13', false, true], '(d): fila resumen');
+  exactoPI(esperar, MotorCalculo.calcularSeguimiento(d[1], avancesA(false)), { estado: 'sinFechas', renglones: [] }, '(d): el seguimiento no se abre');
+  // (e) duración de la actividad 1 con el texto "dos".
+  const e = actividades();
+  e[0].duracion = 'dos';
+  const re = MotorCalculo.calcularCronograma(RANGO_PI, e);
+  comprobarActividades(esperar, re, [
+    { estado: 'invalida', fin: null, barra: null }, { estado: 'completa', fin: '2027-01-04', barra: { desde: 4, hasta: 8 } },
+    { estado: 'completa', fin: '2027-01-13', barra: { desde: 12, hasta: 14 } }
+  ], '(e)');
+  exactoPI(esperar, [re.resumen.inicio, re.resumen.fin, re.resumen.inicioResaltado, re.resumen.finResaltado], ['2026-12-31', '2027-01-13', true, true], '(e): fila resumen');
+  // (f) fecha del avance del renglón 2 inexistente: se marca y no altera el acumulado.
+  const actividad = actividades()[1];
+  const avancesF = avancesA(false);
+  avancesF[1].fecha = '2027-02-30';
+  const rf = MotorCalculo.calcularSeguimiento(actividad, avancesF);
+  exactoPI(esperar, rf.estado, 'ok', '(f): estado');
+  exactoPI(esperar, renglonesSeguimiento(rf, 'fechaInvalida'), [false, true, false], '(f): marca de fecha inválida');
+  exactoPI(esperar, renglonesSeguimiento(rf, 'fueraDeFechas'), [false, false, false], '(f): no se marca como fuera de fechas');
+  exactoPI(esperar, renglonesSeguimiento(rf, 'acumulado'), [30, 75, 100], '(f): acumulado');
+  exactoPI(esperar, renglonesSeguimiento(rf, 'restante'), [70, 25, 0], '(f): restante');
+  // (g) % ejecutado del renglón 2 con el texto "abc": no se calcula el acumulado ni el restante, pero las marcas de fecha sí.
+  const avancesG = avancesA(false);
+  avancesG[1].porcentaje = 'abc';
+  avancesG[2].fecha = '2027-01-09';
+  const rg = MotorCalculo.calcularSeguimiento(actividad, avancesG);
+  exactoPI(esperar, rg.estado, 'invalido', '(g): estado');
+  exactoPI(esperar, renglonesSeguimiento(rg, 'acumulado'), [null, null, null], '(g): acumulado');
+  exactoPI(esperar, renglonesSeguimiento(rg, 'restante'), [null, null, null], '(g): restante');
+  exactoPI(esperar, renglonesSeguimiento(rg, 'pasaDe100'), [false, false, false], '(g): sin advertencia');
+  exactoPI(esperar, renglonesSeguimiento(rg, 'fueraDeFechas'), [false, false, true], '(g): las marcas de fecha sí se calculan');
+  exactoPI(esperar, renglonesSeguimiento(MotorCalculo.calcularSeguimiento(actividades()[0], [{ fecha: '2026-12-29', porcentaje: 20 }]), 'acumulado'), [20], '(g): otra actividad no se afecta');
+  exactoPI(esperar, renglonesSeguimiento(MotorCalculo.calcularSeguimiento(actividad, avancesA(false)), 'acumulado'), [30, 75, 100], '(g): al restaurar 45 vuelven los acumulados');
+});
+
+prueba('PI.27', 'Avances que quedan fuera de las fechas de la actividad (Motor)', (esperar) => {
+  const marcas = (actividad) => renglonesSeguimiento(MotorCalculo.calcularSeguimiento(actividad, avancesA(false)), 'fueraDeFechas');
+  const actividad = () => Object.assign({}, actividadesPI(false)[1]);
+  exactoPI(esperar, marcas(actividad()), [false, false, false], 'estado original');
+  const corta = actividad();
+  corta.duracion = 2;
+  exactoPI(esperar, marcas(corta), [false, true, true], 'duración 2: fin 01/01/2027');
+  const rc = MotorCalculo.calcularSeguimiento(corta, avancesA(false));
+  exactoPI(esperar, renglonesSeguimiento(rc, 'acumulado'), [30, 75, 100], 'duración 2: el acumulado no cambia');
+  exactoPI(esperar, renglonesSeguimiento(rc, 'restante'), [70, 25, 0], 'duración 2: el restante no cambia');
+  exactoPI(esperar, MotorCalculo.calcularCronograma(RANGO_PI, [corta]).actividades[0].fin, '2027-01-01', 'duración 2: fecha de fin');
+  const tarde = actividad();
+  tarde.inicio = '2027-01-02';
+  exactoPI(esperar, marcas(tarde), [true, false, false], 'inicio 02/01/2027: los límites cuentan como dentro');
+  exactoPI(esperar, MotorCalculo.calcularCronograma(RANGO_PI, [tarde]).actividades[0].fin, '2027-01-06', 'inicio 02/01/2027: fecha de fin');
+  const sinDuracion = actividad();
+  sinDuracion.duracion = '';
+  exactoPI(esperar, MotorCalculo.calcularSeguimiento(sinDuracion, avancesA(false)), { estado: 'sinFechas', renglones: [] }, 'duración vacía: el seguimiento no se abre');
+  exactoPI(esperar, marcas(actividad()), [false, false, false], 'al restaurar la duración 5 desaparecen las marcas');
+});
+
+prueba('PI.28', 'Iniciativa sin descripción (Motor)', (esperar) => {
+  const c = guiaCasa(false);
+  c.iniciativas[1].descripcion = '';
+  const r = calcularCasaPI(c);
+  comprobarCasa(esperar, r, {
+    estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 6.00, fila108: [2.70, null, 3.30], fila109: [45.00, null, 55.00],
+    fila110: [9, null, 9], bruta: [27, null, 33], posicion: [2, null, 1], orden: [3, 1]
+  }, 'sin Portal autoservicio');
+  exactoPI(esperar, [c.valoraciones[0][1], c.valoraciones[1][1]], ['fuerte', 'debil'], 'las valoraciones de la iniciativa sin descripción se conservan');
+  c.iniciativas[1].descripcion = 'Portal autoservicio';
+  comprobarCasa(esperar, calcularCasaPI(c), ESPERADO_GUIA, 'al reescribir la descripción vuelve el caso de la guía');
+});
+
+prueba('PI.29', 'Descripciones de solo espacios (Motor)', (esperar) => {
+  // (i) Un objetivo con tres espacios no cuenta: resultados de la prueba PI.12 (i), y los espacios se conservan.
+  const i = {
+    objetivos: [{ descripcion: '   ', importancia: 1 }, { descripcion: 'Objetivo B', importancia: 1 }],
+    iniciativas: [{ descripcion: 'Iniciativa A' }, { descripcion: 'Iniciativa B' }, { descripcion: 'Iniciativa C' }],
+    valoraciones: [[null, 'fuerte', null], ['fuerte', null, null]],
+    escala: { fuerte: 9, moderada: 5, debil: 3 }
+  };
+  const r = calcularCasaPI(i);
+  comprobarCasa(esperar, r, {
+    estado: 'completa', e4: 1, pesos: [null, 100], f108: 9.00, fila108: [9.00, 0.00, 0.00], fila109: [100, 0, 0],
+    fila110: [9, undefined, 0], bruta: [9, 0, 0], posicion: [1, 2, 2], orden: [1, 2, 3]
+  }, '(i)');
+  exactoPI(esperar, i.objetivos[0].descripcion, '   ', '(i): los tres espacios se conservan');
+  // (ii) Una iniciativa con dos espacios no cuenta: resultados de la prueba PI.28.
+  const ii = guiaCasa(false);
+  ii.iniciativas[1].descripcion = '  ';
+  comprobarCasa(esperar, calcularCasaPI(ii), {
+    estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 6.00, fila108: [2.70, null, 3.30], fila109: [45.00, null, 55.00],
+    fila110: [9, null, 9], bruta: [27, null, 33], posicion: [2, null, 1], orden: [3, 1]
+  }, '(ii)');
+  // (iii) Un espacio antes y otro después no le quitan la descripción: resultados de la prueba PI.6, y el texto se conserva.
+  const iii = guiaCasa(false);
+  iii.objetivos[1].descripcion = ' Ampliar cobertura ';
+  comprobarCasa(esperar, calcularCasaPI(iii), ESPERADO_GUIA, '(iii)');
+  exactoPI(esperar, iii.objetivos[1].descripcion, ' Ampliar cobertura ', '(iii): la descripción se conserva con sus espacios');
+});
+
+// ---------------------------------------------------------------------------
 // Comprobaciones adicionales (no son pruebas de Elaboration I)
 prueba('X.1', 'Firmas: los seis objetos tienen exactamente los métodos del diagrama de clases de Elaboration II', (esperar, igual) => {
   const diagrama = vupTexto.match(/```mermaid\nclassDiagram([\s\S]*?)```/)[1];
@@ -931,6 +1504,59 @@ prueba('X.5', 'Persistencia: guardar, cargar, estado corrupto y almacenamiento i
   igual(pRoto.cargar().matrizActiva, 'BCG', 'almacenamiento inaccesible devuelve estado vacío');
   esperar(pRoto.guardar(vacio) === false, 'guardar sin acceso debía devolver false y no lanzar');
   pRoto.limpiar();
+});
+
+prueba('X.8', 'Ayudantes compartidos de PI: tieneDescripcion, aDiaNumero, esDuracionValida y esPorcentajeValido', (esperar) => {
+  const casos = (nombre, funcion, lista) => lista.forEach(([entrada, esperado]) => exactoPI(esperar, funcion(entrada), esperado, nombre + '(' + JSON.stringify(entrada) + ')'));
+  casos('tieneDescripcion', tieneDescripcion, [
+    ['Plan de expansión', true], [' Ampliar cobertura ', true], ['a', true], [' ', true], ['', false], ['   ', false], ['\t\n\r  ', false],
+    [null, false], [undefined, false], [5, false], [{}, false]
+  ]);
+  // Anclas: 1970-01-01 vale 0, 2000-01-01 vale 10957 y 2026-12-28 vale 20815. Solo existen las fechas del calendario, con años bisiestos.
+  casos('aDiaNumero', aDiaNumero, [
+    ['1970-01-01', 0], ['2000-01-01', 10957], ['2026-12-28', 20815], ['1969-12-31', -1], ['1970-01-02', 1],
+    ['2028-02-29', 21243], ['2000-02-29', 11016], ['2027-02-29', null], ['2027-02-30', null], ['2026-13-01', null], ['1900-02-29', null],
+    ['2027-04-31', null], ['2027-00-10', null], ['2027-01-00', null], ['2027-1-5', null], ['27-01-05', null], ['2027/01/05', null],
+    [' 2027-01-05', null], ['2027-01-05 ', null], ['2027-01-05\n', null], ['', null], ['hola', null], [null, null], [undefined, null], [20815, null]
+  ]);
+  exactoPI(esperar, aDiaNumero('2027-01-01') - aDiaNumero('2026-12-31'), 1, 'días consecutivos al cambiar de año');
+  exactoPI(esperar, aDiaNumero('2027-12-31') - aDiaNumero('2027-01-01'), 364, 'un año de 365 días');
+  exactoPI(esperar, aDiaNumero('2028-12-31') - aDiaNumero('2028-01-01'), 365, 'un año bisiesto de 366 días');
+  casos('esDuracionValida', esDuracionValida, [
+    [1, true], [5, true], ['1', true], [' 5 ', true], [365, true], [0, false], [-2, false], ['-2', false], [2.5, false], ['2.5', false],
+    ['abc', false], ['', false], [null, false], [undefined, false], [NaN, false], [Infinity, false]
+  ]);
+  casos('esPorcentajeValido', esPorcentajeValido, [
+    ['', true], ['   ', true], [null, true], [undefined, true], [0, true], [30, true], ['30', true], [130, true], ['0', true], [12.5, true],
+    [-5, false], ['-5', false], ['abc', false], [NaN, false], [Infinity, false]
+  ]);
+});
+
+prueba('X.9', 'El Motor de PI no depende de la zona horaria ni del reloj: no llama a Date', (esperar) => {
+  // En esta copia de la aplicación, cualquier uso de Date (incluido Date.UTC) lanza una excepción y la prueba falla.
+  const sinReloj = cargarApp({ Date: function () { throw new Error('Date no permitido en el Motor'); } });
+  const corrida = (M) => {
+    const actividadCorta = Object.assign({}, actividadesPI(false)[1], { duracion: 2 });
+    return {
+      p16: M.calcularCronograma(RANGO_PI, []),
+      p16CambioDeHora: M.calcularCronograma({ inicial: '2027-03-13', final: '2027-03-29' }, []),
+      p18: M.calcularCronograma(RANGO_PI, actividadesPI(false)),
+      p19: M.calcularCronograma({ inicial: '2027-01-04', final: '2027-01-17' }, actividadesPI(false)),
+      p22: M.calcularSeguimiento(actividadesPI(false)[1], avancesA(false)),
+      p27: M.calcularSeguimiento(actividadCorta, avancesA(false))
+    };
+  };
+  const base = corrida(MotorCalculo);
+  const copia = corrida(sinReloj.MotorCalculo);
+  exactoPI(esperar, JSON.stringify(copia), JSON.stringify(base), 'mismos resultados con Date prohibido');
+  exactoPI(esperar, sinReloj.aDiaNumero('2026-12-28'), 20815, 'ancla de aDiaNumero sin Date');
+  // Los valores clave de la copia son los de la Elaboration I.
+  exactoPI(esperar, [copia.p16.columnas.length, copia.p16CambioDeHora.columnas.length], [14, 17], 'columnas de PI.16');
+  exactoPI(esperar, copia.p16CambioDeHora.columnas.map((c, k) => (c.domingo ? k + 1 : null)).filter((n) => n !== null), [2, 9, 16], 'domingos del cambio de hora');
+  exactoPI(esperar, copia.p18.actividades.map((a) => [a.fin, a.barra]), FINES_PI18.map((fin, k) => [fin, BARRAS_PI18[k]]), 'PI.18');
+  exactoPI(esperar, [copia.p19.actividades[1].barra, copia.p19.actividades[2].barra], [{ desde: 1, hasta: 1 }, { desde: 5, hasta: 10 }], 'PI.19');
+  exactoPI(esperar, renglonesSeguimiento(copia.p22, 'acumulado'), [30, 75, 100], 'PI.22 caso A');
+  exactoPI(esperar, renglonesSeguimiento(copia.p27, 'fueraDeFechas'), [false, true, true], 'PI.27');
 });
 
 // ---------------------------------------------------------------------------

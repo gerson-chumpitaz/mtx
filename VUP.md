@@ -4645,3 +4645,68 @@ Lo que no cambia en el esqueleto: los seis objetos y sus firmas públicas, salvo
 7. Contenido del archivo exportado (escenario PI-8): sigue abierto para Construction II.
 8. Detalles de forma que esta fase no fija: la forma interna de `ficha` (tres textos en el objetivo y seis en la iniciativa), lo que devuelve exactamente `evaluarPI`, y la representación de `mes` y de `diaSemana` en las columnas de `ResultadoCronograma`. Se definen en Construction II.
 9. Siguen abiertos los once puntos para el profesor de la Inception de este módulo, los puntos 12 a 15 de la Elaboration I y el punto de recuperación de sesión del Módulo 1 (aviso al descartar un estado corrupto). Ninguno pasa a resuelto en esta fase.
+
+## Construction II — Módulo 4: Priorización de Iniciativas
+
+Objetivo de la fase: implementar el módulo de Priorización de Iniciativas en `index.html`, sobre el esqueleto y las decisiones de la Construction I de este módulo, en siete commits: el Motor de Cálculo; el Validador y la Persistencia; la ruta de guardado compartida; la Vista de la Casa; la Vista del Cronograma con `dibujarCronograma`; la Vista del Seguimiento; y el Exportador. Este primer bloque cubre el Motor de Cálculo. Son funciones puras (reciben datos y devuelven datos, sin DOM, sin almacenamiento y sin reloj), así que se prueban completas con los valores de la Elaboration I antes de que exista una sola pantalla. Todavía ni el Validador ni la Vista conocen "PI": el Motor se prueba solo desde las pruebas automáticas.
+
+### 1. Qué se implementó
+
+| Pieza | Estado |
+|---|---|
+| Ayudantes compartidos `tieneDescripcion`, `aDiaNumero`, `esDuracionValida` y `esPorcentajeValido` | Implementados en `index.html`, como funciones sueltas antes de `erroresAE`. Los usarán el Validador (siguiente commit) y el Motor de Cálculo. |
+| Funciones privadas de apoyo | `esBisiesto`, `deDiaNumero` (inverso de `aDiaNumero`), `aTextoFecha`, `codigoDiaSemana` y `evaluarActividadPI`, junto a los ayudantes. `evaluarActividadPI` es la única función que decide el estado, el día de inicio y el día de fin de una actividad: la usan `calcularCronograma` y `calcularSeguimiento`, para que no puedan discrepar. No son métodos de los seis objetos. |
+| Constantes | `TOLERANCIA_EMPATE_PI` y `TOLERANCIA_PASA_DE_100_PI`, junto a `TOLERANCIA_PESOS`; `NIVELES_PI`, `DIAS_SEMANA_PI` y `MAX_DIAS_CRONOGRAMA_PI`, junto a los ayudantes. |
+| `MotorCalculo.calcularCasa(objetivos, iniciativas, valoraciones, escala)` | Implementado, después de `calcularRadar`. Devuelve un `ResultadoCasa` con la forma de la Construction I de este módulo. |
+| `MotorCalculo.calcularCronograma(rango, actividades)` | Implementado. Devuelve un `ResultadoCronograma`, con las barras ya recortadas a la línea de tiempo. |
+| `MotorCalculo.calcularSeguimiento(actividad, avances)` | Implementado. Devuelve un `ResultadoSeguimiento`. |
+| Pruebas automáticas | 23 pruebas nuevas en `elaboration1.test.js`: PI.5, PI.6, PI.7, PI.8, PI.9, PI.10, PI.11, PI.12, PI.16, PI.17, PI.18, PI.19, PI.20, PI.21, PI.22, PI.23, PI.25, PI.26, PI.27, PI.28 y PI.29 (la parte del Motor de cada una), más X.8 (los cuatro ayudantes) y X.9 (el Motor no depende de la zona horaria). Las 23 pasan. |
+
+### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **Representación de `mes` y `diaSemana`.** `mes` es un número de 1 a 12 (la Vista decide si lo muestra como nombre o como número) y `diaSemana` es el código de dos letras (LU, MA, MI, JU, VI, SA o DO); `domingo` es true cuando es DO. Cierra lo que la Construction I dejó abierto sobre la representación en las columnas.
+- **Origen de `aDiaNumero`.** Cuenta días enteros desde 1970-01-01, que vale 0. Se calcula con aritmética de enteros y sin ninguna API de fechas del navegador, porque el resultado no puede depender de la zona horaria de la máquina (prueba PI.16). Solo acepta cuatro dígitos, guion, dos dígitos, guion y dos dígitos, sin espacios, y solo si la fecha existe en el calendario, con años bisiestos (1900 no lo es y 2000 sí). Cualquier otra cosa da null.
+- **Lo inválido tiene prioridad sobre lo ausente.** En el rango, una fecha presente e inválida se decide antes que una ausencia: con una fecha en blanco y la otra inválida el estado es el de la inválida, no "sinRango". En la actividad, un inicio o una duración presentes e inválidos hacen que sea "invalida" aunque falte el otro campo; "incompleta" es solo falta de campos sin ningún presente inválido.
+- **Las dos fechas del rango inválidas a la vez.** El estado es "fechaInicialInvalida". El mensaje que identifica a las dos lo produce el Validador en el commit siguiente.
+- **`posicion` null en "sinOrden".** Cuando no hay orden, `posicion` es null en todas las iniciativas que cuentan, y `orden` es null.
+- **Definición de "hay orden".** Hay orden si e4 es mayor que 0 y existe al menos una celda con relación (un nivel reconocido, aunque su valor sea 0) entre un objetivo que cuenta y una iniciativa que cuenta. Las valoraciones de lo que no cuenta se conservan en los datos pero no cuentan para esto.
+- **`renglones` vacío en "sinFechas".** Si la actividad no tiene inicio y fin calculables, el Motor no devuelve renglones, aunque la actividad tenga avances guardados; la Vista no abre el seguimiento.
+- **Marcas de fecha en "invalido".** Cuando algún porcentaje no es válido, el acumulado y el restante son null en todos los renglones, pero `fueraDeFechas` y `fechaInvalida` sí se calculan, porque no dependen de los porcentajes.
+- **Tolerancia de `pasaDe100`.** Un acumulado "pasa de 100" solo si supera 100 por más de 0.000000001, una constante con nombre que absorbe el ruido de la coma flotante al sumar porcentajes decimales.
+- **Definición literal de `tieneDescripcion`.** Una cadena con al menos un carácter que no sea espacio, tabulación, salto de línea ni retorno de carro. No recorta ni modifica el texto; null, undefined y los números dan false.
+- **`fila110` igual a 0 sin valoraciones que cuenten.** La fila 110 de una iniciativa sin ninguna celda con relación entre lo que cuenta es 0. Con valores de escala negativos, que son números finitos válidos, es el mayor valor entre las celdas con relación.
+- **Importancia en blanco igual a 0.** Una importancia en blanco (vacía, null o ausente) vale 0, igual que en la decisión b de la Elaboration I.
+- **Duración sin tope.** Una duración entera mayor o igual que 1 es válida sin límite superior; el tope de 365 días es del rango de la iniciativa y no de una actividad.
+
+### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`. Resultado: 68 de 69 comprobaciones correctas. El único fallo es X.1, que compara las firmas del diagrama de clases con los objetos de `index.html`: su mensaje ya no menciona a `MotorCalculo` y sigue enumerando a `Validador` (falta `validarEntrada`) y a `MotorGraficos` (falta `dibujarCronograma`), que llegan en commits posteriores.
+
+Qué comprueba cada grupo de pruebas nuevas:
+
+- **La Casa (PI.5 a PI.12, PI.28 y PI.29).** Los pesos, las filas 108 a 110, la suma bruta, las posiciones y el orden con los valores de la Elaboration I, incluidos los empates (también el que la coma flotante separa por ruido, del orden de 1e-16), la Casa de 50 por 50, los casos sin orden, los objetivos y las iniciativas sin descripción y las descripciones de solo espacios. PI.6, PI.18 y PI.22 se ejecutan dos veces, con los datos como números y como texto.
+- **El cronograma (PI.16 a PI.21, PI.25 y PI.26).** Los seis estados del rango, los encabezados de la línea de tiempo (incluidos el cambio de hora y el año bisiesto), la fecha de fin de cada actividad, las barras recortadas, la fila resumen con sus resaltados, las 50 actividades y las actividades inválidas o incompletas.
+- **El seguimiento (PI.22, PI.23 y PI.27).** El acumulado y el restante, el blanco como 0, el orden de los renglones, el acumulado que pasa de 100, los límites de las fechas de la actividad y los avances que quedan fuera.
+- **X.8.** Los cuatro ayudantes, con las anclas de `aDiaNumero` (1970-01-01 es 0, 2000-01-01 es 10957 y 2026-12-28 es 20815) y casos límite de cada uno.
+- **X.9.** Una segunda copia de la aplicación en la que `Date` lanza una excepción: el Motor produce los mismos resultados que la copia normal para PI.16 (incluido el cambio de hora), PI.18, PI.19, PI.22 caso A y PI.27.
+
+Tres mutaciones, cada una sobre una copia del proyecto completo fuera del repositorio:
+
+- **El fin de una actividad como inicio más duración, sin restar 1:** fallaron 60 comprobaciones en 9 pruebas (PI.18, PI.19, PI.20, PI.21, PI.23, PI.25, PI.26, PI.27 y X.9).
+- **El desempate con igualdad exacta, sin tolerancia:** fallaron 2 comprobaciones, las dos en PI.9 (parte ii, el orden y la posición).
+- **La barra sin recortar a la línea de tiempo:** fallaron 11 comprobaciones en 5 pruebas (PI.18, PI.19, PI.25, PI.26 y X.9).
+
+Zona horaria: X.9 pasa. Además se repitió la suite completa con la zona horaria del proceso fijada en Nueva York, Madrid y Auckland (verificando en cada corrida el nombre de la zona efectiva y el desfase local del 14/03/2027, que cambió en cada una). En las tres da 68 de 69, con el mismo único fallo en X.1 y con la salida idéntica entre las tres corridas.
+
+### Puntos nuevos marcados [VERIFICAR] en esta fase
+
+1. Rango con una fecha en blanco y otra inválida: se decide por la inválida (el estado es el de la fecha inválida y no "sinRango"). Ninguna prueba lo fija.
+2. Actividad con un campo ausente y otro inválido: es "invalida", no "incompleta". Ninguna prueba lo fija.
+3. "Hay orden" cuando solo hay valoraciones en objetivos o iniciativas que no cuentan: no hay orden. Ninguna prueba lo fija.
+4. `posicion` null en todas las iniciativas cuando el estado es "sinOrden". Ninguna prueba lo fija.
+5. `renglones` vacío cuando el estado es "sinFechas", aunque la actividad tenga avances guardados. Ninguna prueba lo fija.
+6. Duración sin tope superior: una actividad puede durar más de 365 días. Ninguna prueba lo fija.
+7. Una descripción formada solo por espacios no estándar (por ejemplo el espacio de no separación) cuenta como descripción, porque `tieneDescripcion` solo descarta espacio, tabulación, salto de línea y retorno de carro.
+8. `fila110` igual a 0 cuando no hay valoraciones que cuenten: confirma la suposición del punto 1 de la Construction I, que sigue [VERIFICAR].
+
+Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
