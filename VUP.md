@@ -3395,7 +3395,7 @@ g. **Reglas de validación y estados de los datos de entrada.** Importancia no n
 
 Archivos originales del profesor, en `C:\Obsidian\Mi_Segundo_Cerebro\07_gestion_estrategica_software\Modelos Estrategicos\`, revisados directamente por el juez (la sesión de Cowork del Project "Prompt Engineering") y usados aquí como hallazgos verificados, con la base de cada uno indicada en el texto:
 
-- `Soft Priorización de iniciativas.xlsm`: el Excel con macros. De él salen las celdas, las fórmulas, las validaciones, los formatos condicionales y el código VBA (leído, no ejecutado). Las fórmulas de la Casa se recalcularon con LibreOffice en cuatro casos.
+- `Soft Priorización de iniciativas.xlsm`: el Excel con macros. De él salen las celdas, las fórmulas, las validaciones, los formatos condicionales y el código VBA (leído, no ejecutado). Las fórmulas de la Casa se recalcularon con LibreOffice en cinco casos: el de la guía y los cuatro casos límite de la sección "Caso de referencia para validar el cálculo".
 - `data-pi.mdb`: la base Access. De ella salen las seis tablas y los nombres de las consultas; el texto de las consultas no se recuperó completo.
 - `Guia de uso - Cargar los Modelos Estrategicos.pdf`.
 - `Que carga usted y que sale solo.pdf`.
