@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural) y 3 (Radar Estratégico) completaron las siete fases de VUP y están publicados en https://gerson-chumpitaz.github.io/mtx/. Los módulos que siguen, según el orden acordado (Priorización de Iniciativas y PE-BSC), no han empezado.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural) y 3 (Radar Estratégico) completaron las siete fases de VUP y están publicados en https://gerson-chumpitaz.github.io/mtx/. El Módulo 4 (Priorización de Iniciativas) tiene su ciclo VUP abierto, y sus secciones están al final de este documento. PE-BSC, el último módulo según el orden acordado, no ha empezado.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -17,7 +17,7 @@ Para los estudiantes y profesores del curso de Gestión Estratégica, que necesi
 ### Fuera de alcance (v1)
 
 - Replicar el modelo PE-BSC completo (34 hojas: misión, visión, EFI, EFE, objetivos estratégicos, análisis FLOR, ADN de misión y visión, Balanced Scorecard) queda para una fase posterior.
-- Análisis Estructural (estilo MICMAC) ya se inició como Módulo 2 (ver la sección "Inception — Módulo 2: Análisis Estructural" al final de este documento). Radar Estratégico ya se inició como Módulo 3 (ver la sección "Inception — Módulo 3: Radar Estratégico" al final de este documento). Solo Priorización de Iniciativas sigue pendiente para fases posteriores.
+- Análisis Estructural (estilo MICMAC) ya se inició como Módulo 2 (ver la sección "Inception — Módulo 2: Análisis Estructural" al final de este documento). Radar Estratégico ya se inició como Módulo 3 (ver la sección "Inception — Módulo 3: Radar Estratégico" al final de este documento). Priorización de Iniciativas ya se inició como Módulo 4 (ver la sección "Inception — Módulo 4: Priorización de Iniciativas" al final de este documento).
 - Persistencia compartida entre varios integrantes de un mismo grupo trabajando a la vez no se resuelve en esta primera versión.
 - Generación de conclusiones asistida por IA, al estilo de Praxio, se evalúa en una fase posterior, no en el primer entregable.
 
