@@ -35,6 +35,7 @@
     .errores ul { margin: 0.75rem 0; padding: 0.5rem 0.5rem 0.5rem 1.75rem; background: #fdecea; border: 1px solid #f1a9a0; border-radius: 4px; color: #7a1c14; }
     .diagnostico { font-weight: 600; }
     .aviso { color: #7c5e10; background: #fff8e1; border: 1px solid #f0d78c; border-radius: 4px; padding: 0.4rem 0.6rem; }
+    #aviso-guardado { flex-basis: 100%; margin: 0; }
     .pendiente { background: #fff8e1; border: 1px solid #f0d78c; border-radius: 4px; padding: 0.75rem 1rem; }
     .grafico svg { max-width: 100%; height: auto; display: block; margin: 0.5rem 0; }
     /* RADAR: formulario a la izquierda y panel fijo (errores y gráfico) a la derecha */
@@ -102,6 +103,7 @@
       <button type="button" data-accion="navegar" data-matriz="PI" title="Priorización de Iniciativas">PI</button>
     </nav>
     <button id="btn-exportar" type="button" data-accion="exportar">Exportar a Excel</button>
+    <p id="aviso-guardado" class="aviso" role="status" hidden></p>
   </header>
 
   <main>
@@ -2274,7 +2276,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         boton.setAttribute('aria-current', boton.dataset.matriz === matriz ? 'true' : 'false');
       });
       document.getElementById('btn-exportar').disabled = matriz === 'GE';
-      Persistencia.guardar(estado);
+      guardarEstado(estado);
       actualizarMatriz(matriz);
     }
 
@@ -2328,6 +2330,18 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       } finally {
         contextoMatriz = null;
       }
+    }
+
+    // Texto provisional del aviso cuando guardar falla (D6, Construction I del Módulo 4).
+    const AVISO_GUARDADO_FALLIDO = 'No se pudo guardar; exporte sus datos antes de cerrar';
+
+    // Ruta de guardado compartida de la Vista: guarda el estado y deja en el aviso del encabezado el resultado del último intento.
+    function guardarEstado(estado) {
+      const guardado = Persistencia.guardar(estado);
+      const aviso = document.getElementById('aviso-guardado');
+      aviso.textContent = guardado ? '' : AVISO_GUARDADO_FALLIDO;
+      aviso.hidden = guardado;
+      return guardado;
     }
 
     // La Vista es el único orquestador: llama a los otros cinco objetos.
@@ -2397,7 +2411,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           // En AE una marca sin definir se guarda como null (el selector la manda como texto vacío).
           const sinMarca = matriz === 'AE' && campo.startsWith('marcas.') && objetivo.value === '';
           establecerPorRuta(estado.datos[matriz], campo, sinMarca ? null : objetivo.value);
-          Persistencia.guardar(estado);
+          guardarEstado(estado);
           actualizarMatriz(matriz);
           return;
         }
@@ -2412,13 +2426,13 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             break;
           case 'agregar':
             agregarFila(matriz, boton.dataset.lista, boton.dataset.tipo);
-            Persistencia.guardar(estado);
+            guardarEstado(estado);
             Vista.renderFormulario(matriz);
             actualizarMatriz(matriz);
             break;
           case 'quitar':
             quitarFila(matriz, boton.dataset.lista, Number(boton.dataset.indice));
-            Persistencia.guardar(estado);
+            guardarEstado(estado);
             Vista.renderFormulario(matriz);
             actualizarMatriz(matriz);
             break;

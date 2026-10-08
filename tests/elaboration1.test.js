@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -2007,6 +2007,103 @@ prueba('X.13', 'Refuerzo del Motor: lo inválido gana a lo ausente y la toleranc
     { fecha: '2027-01-01', comentario: '', porcentaje: 60 }, { fecha: '2027-01-02', comentario: '', porcentaje: 40.00000001 }
   ]);
   exactoPI(esperar, renglonesSeguimiento(ruido, 'pasaDe100'), [false, true], 'avances 60 y 40.00000001');
+});
+
+// Pruebas del commit 3 de la Construction II del Módulo 4: ruta de guardado compartida y refuerzo del Validador.
+prueba('X.14', 'Ruta de guardado compartida: guardarEstado guarda, avisa si falla y retira el aviso al volver a guardar', (esperar) => {
+  const almacen = {};
+  const sim = {
+    falla: true,
+    getItem: (k) => (k in almacen ? almacen[k] : null),
+    removeItem: (k) => { delete almacen[k]; },
+    setItem: (k, v) => { if (sim.falla) throw new Error('almacenamiento lleno'); almacen[k] = String(v); }
+  };
+  const contexto = vm.createContext({ console, localStorage: sim });
+  const interfaz = vm.runInContext(scriptPorId('app') + '\n;({ guardarEstado, estadoVacio });', contexto);
+  // document se asigna después de cargar el script: así la rutina de arranque no se ejecuta.
+  const aviso = { hidden: true, textContent: '' };
+  contexto.document = { getElementById: (id) => (id === 'aviso-guardado' ? aviso : null) };
+  const estado = interfaz.estadoVacio();
+  estado.matrizActiva = 'PI';
+  const copia = JSON.stringify(estado);
+  const TEXTO = 'No se pudo guardar; exporte sus datos antes de cerrar';
+  const vistaDelAviso = () => ({ hidden: aviso.hidden, textContent: aviso.textContent });
+  // 1. Con el almacenamiento fallando: devuelve false, muestra el aviso y no acumula el texto.
+  esperar(interfaz.guardarEstado(estado) === false, 'con falla, guardarEstado debía devolver false');
+  exactoPI(esperar, vistaDelAviso(), { hidden: false, textContent: TEXTO }, 'aviso tras el primer fallo');
+  esperar(interfaz.guardarEstado(estado) === false, 'con falla repetida, guardarEstado debía devolver false');
+  exactoPI(esperar, vistaDelAviso(), { hidden: false, textContent: TEXTO }, 'aviso tras el segundo fallo (el texto no se acumula)');
+  exactoPI(esperar, Object.keys(almacen), [], 'no se guardó ninguna clave');
+  // 2. Cuando guardar funciona: devuelve true, retira el aviso y el estado guardado es el completo y no cambió.
+  sim.falla = false;
+  esperar(interfaz.guardarEstado(estado) === true, 'sin falla, guardarEstado debía devolver true');
+  exactoPI(esperar, vistaDelAviso(), { hidden: true, textContent: '' }, 'aviso tras un guardado que funciona');
+  exactoPI(esperar, JSON.stringify(JSON.parse(almacen['mtx.estado'])), copia, 'el estado guardado es el estado completo');
+  exactoPI(esperar, JSON.stringify(estado), copia, 'guardarEstado no modifica el estado');
+  // 3. Si vuelve a fallar, el aviso reaparece con el mismo texto.
+  sim.falla = true;
+  esperar(interfaz.guardarEstado(estado) === false, 'con falla otra vez, guardarEstado debía devolver false');
+  exactoPI(esperar, vistaDelAviso(), { hidden: false, textContent: TEXTO }, 'el aviso reaparece');
+  // 4. Lectura del código: el marcado y los puntos de llamada. La suite no ejecuta el arranque ni los eventos de la Vista.
+  const lineaAviso = '<p id="aviso-guardado" class="aviso" role="status" hidden></p>';
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  exactoPI(esperar, cuenta(html, 'id="aviso-guardado"'), 1, 'el id aparece una sola vez en el marcado');
+  exactoPI(esperar, cuenta(html, lineaAviso), 1, 'la línea del aviso aparece una vez');
+  esperar(html.indexOf('<header>') < html.indexOf(lineaAviso) && html.indexOf(lineaAviso) < html.indexOf('</header>'), 'el aviso debía estar dentro del encabezado');
+  exactoPI(esperar, cuenta(html, '#aviso-guardado { flex-basis: 100%; margin: 0; }'), 1, 'la línea de CSS aparece una vez');
+  const guion = scriptPorId('app');
+  exactoPI(esperar, cuenta(guion, 'Persistencia.guardar('), 1, 'Persistencia.guardar( aparece una sola vez en el script');
+  const posicion = guion.indexOf('Persistencia.guardar(');
+  esperar(guion.indexOf('function guardarEstado(') < posicion && posicion < guion.indexOf('const Vista = {'), 'esa aparición debía estar dentro de guardarEstado');
+  esperar((guion.match(/^\s*guardarEstado\(estado\);/gm) || []).length >= 4, 'debía haber al menos cuatro llamadas a guardarEstado(estado);');
+});
+
+prueba('X.15', 'Refuerzo del Validador: lo que no cuenta en las iniciativas y la numeración por posición', (esperar) => {
+  // (a) Una iniciativa sin descripción no valida su rango, sus actividades ni sus avances, ni su columna de valoraciones.
+  ['', '   '].forEach((descripcion) => {
+    const e = estadoPI18();
+    e.iniciativas[0].descripcion = descripcion;
+    e.iniciativas[0].rango = { inicial: '2027-01-10', final: '2027-01-05' };
+    e.iniciativas[0].actividades[0].inicio = '2026-13-01';
+    e.iniciativas[0].actividades[1].avances[0].porcentaje = 'abc';
+    e.valoraciones[0][0] = 'intermedio';
+    comprobarValidacion(esperar, validarPI(e), [], [], '(a) descripción ' + JSON.stringify(descripcion));
+    // Control: al devolverle la descripción, aparecen exactamente estos cuatro errores, en este orden.
+    e.iniciativas[0].descripcion = 'Plan de expansión';
+    comprobarValidacion(esperar, validarPI(e), [
+      'Objetivo 1, Iniciativa 1: la valoración debe ser Fuerte, Moderada o Débil.',
+      'La Fecha Inicial es Mayor que la Fecha Final',
+      'Iniciativa 1, Actividad 1: la fecha de inicio no es una fecha válida.',
+      'Iniciativa 1, Actividad 2, Avance 1: el % ejecutado debe ser un número mayor o igual que 0.'
+    ], [detalleCasa(0, 0), detalleCronograma(0, null), detalleCronograma(0, 0), detalleSeguimiento(0, 1, 0)], '(a) control, descripción ' + JSON.stringify(descripcion));
+  });
+  // (b) Los números de los mensajes y las posiciones del detalle son los de la posición en la lista, no entre los que cuentan.
+  const b = estadoGuiaPI();
+  b.objetivos[0].descripcion = '   ';
+  b.iniciativas[0].descripcion = '';
+  b.objetivos[1].importancia = -3;
+  b.valoraciones[1][2] = 'x';
+  b.iniciativas[1].rango = { inicial: '2027-02-30', final: '' };
+  b.iniciativas[1].actividades = [
+    { descripcion: 'Maqueta', responsable: '', inicio: '2026-12-31', duracion: 'abc', avances: [] },
+    { descripcion: 'Piloto', responsable: '', inicio: '2027-01-04', duracion: 3, avances: [{ fecha: '2027-02-30', comentario: '', porcentaje: 30 }, { fecha: '2027-01-04', comentario: '', porcentaje: 'abc' }] }
+  ];
+  comprobarValidacion(esperar, validarPI(b), [
+    'Objetivo 2: la importancia debe ser un número mayor o igual que 0.',
+    'Objetivo 2, Iniciativa 3: la valoración debe ser Fuerte, Moderada o Débil.',
+    'Iniciativa 2: La Fecha Inicial no es una fecha válida.',
+    'Iniciativa 2, Actividad 1: la duración debe ser un número entero mayor o igual que 1.',
+    'Iniciativa 2, Actividad 2, Avance 1: la fecha no existe en el calendario.',
+    'Iniciativa 2, Actividad 2, Avance 2: el % ejecutado debe ser un número mayor o igual que 0.'
+  ], [detalleCasa(1, null), detalleCasa(1, 2), detalleCronograma(1, null), detalleCronograma(1, 0), detalleSeguimiento(1, 1, 0), detalleSeguimiento(1, 1, 1)], '(b)');
+  // Corregido todo, no hay errores.
+  b.objetivos[1].importancia = 3;
+  b.valoraciones[1][2] = 'fuerte';
+  b.iniciativas[1].rango = { inicial: '', final: '' };
+  b.iniciativas[1].actividades[0].duracion = 2;
+  b.iniciativas[1].actividades[1].avances[0].fecha = '2027-01-04';
+  b.iniciativas[1].actividades[1].avances[1].porcentaje = 30;
+  comprobarValidacion(esperar, validarPI(b), [], [], '(b) corregido');
 });
 
 // ---------------------------------------------------------------------------

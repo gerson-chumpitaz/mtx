@@ -4785,3 +4785,64 @@ Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta 
 9. X.13 fija ahora tres comportamientos del Motor que el bloque anterior marcó como sin prueba (lo inválido gana a lo ausente en el rango y en la actividad, y la tolerancia de `pasaDe100`); siguen siendo [VERIFICAR] porque ninguna prueba de la Elaboration I los fija.
 
 Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
+
+### Tercer bloque: la ruta de guardado compartida
+
+Este bloque cubre la ruta de guardado compartida `guardarEstado` de la decisión D6 de la Construction I: hasta ahora `Persistencia.guardar` devolvía false si el almacenamiento estaba lleno o bloqueado y la Vista lo ignoraba, así que el estudiante seguía trabajando sin saber que no se guardaba nada. El objetivo es que sepa cuándo no se está guardando su trabajo. Como las cuatro llamadas de la Vista son compartidas por los diez módulos, el cambio alcanza a todos, pero solo en esas cuatro líneas. El bloque incluye también un refuerzo de pruebas del Validador del bloque anterior, sin cambiar su código.
+
+#### 1. Qué se implementó
+
+| Pieza | Estado |
+|---|---|
+| Aviso en el marcado y su CSS | Un párrafo `aviso-guardado` (con las clases `aviso`, el rol `status` y el atributo `hidden`) dentro del encabezado, después del botón de exportar, y una línea de CSS justo después de la regla de `.aviso` para que ocupe su propia fila. |
+| `guardarEstado` y `AVISO_GUARDADO_FALLIDO` | Una constante con el texto provisional del aviso y una función suelta, juntas, antes del comentario de la Vista. `guardarEstado(estado)` llama una vez a `Persistencia.guardar`, deja en el aviso el texto o lo vacía, ajusta su atributo `hidden` y devuelve el resultado del guardado. |
+| Los cuatro puntos de llamada | Las cuatro líneas de la Vista que llamaban a `Persistencia.guardar(estado)` ahora llaman a `guardarEstado(estado)`: en `mostrarMatriz`, en la rama de los eventos `input` y `change` de `despacharEvento`, y en los casos `agregar` y `quitar` de `despacharEvento`. |
+| Pruebas automáticas | 2 pruebas nuevas en `elaboration1.test.js`: X.14 (la ruta de guardado) y X.15 (el refuerzo del Validador). Las 2 pasan. |
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **Un solo aviso global en el encabezado.** No va en el contenedor de errores de cada sección porque el recálculo lo borraría: `mostrarErrores` reemplaza el contenido de ese contenedor en cada cambio. El aviso del encabezado sobrevive al recálculo y se ve desde cualquier módulo.
+- **El aviso refleja el último guardado.** No hay banderas, temporizadores ni memoria de fallos anteriores: se retira solo cuando un guardado posterior funciona, y reaparece con el mismo texto si vuelve a fallar. El texto no se acumula.
+- **Con el almacenamiento bloqueado al abrir, el aviso aparece desde el arranque.** `arrancar` llama a `mostrarMatriz`, que ahora guarda mediante `guardarEstado`; ese estudiante no tendrá persistencia, y es mejor que lo sepa desde el principio.
+- **La línea de CSS.** El encabezado es un contenedor flexible que puede envolver; la regla le da al aviso toda la anchura de su fila, para que quede bajo la navegación y no en medio de los botones.
+- **`guardarEstado` devuelve el resultado de `Persistencia.guardar`.** No comprueba que el elemento exista (el marcado lo garantiza y la prueba X.14 lo comprueba) y no modifica el estado. Su parámetro se llama `estado`, como en la tabla de stubs de la Construction I, y sombrea a propósito a la variable del módulo del mismo nombre.
+- **`Persistencia.guardar` no cambia.** Sigue devolviendo false cuando falla y no lanza ninguna excepción; `cargar` y `limpiar` tampoco cambian.
+- **Cómo se prueba sin navegador.** X.14 carga el script con un almacenamiento simulado que falla a voluntad y asigna un `document` simulado después de cargar el script (así la rutina de arranque no corre). Los cuatro puntos de llamada y el marcado se comprueban leyendo el código, porque la suite nunca ejecuta el arranque ni los eventos de la Vista.
+- **Qué fija X.15.** Tres comportamientos del Validador que ninguna prueba fijaba: una iniciativa sin descripción no valida su rango, sus actividades ni sus avances; la columna de valoraciones de una iniciativa sin descripción no se valida; y los números de los mensajes, con sus posiciones de `detalle`, son los de la posición en la lista y no los de la posición entre los elementos que cuentan.
+
+#### 3. Verificación
+
+La suite se ejecuta con `node` sobre el archivo `elaboration1.test.js` de la carpeta de pruebas. Resultado final: 83 de 84 comprobaciones correctas. El único fallo es X.1, con el mismo mensaje de antes: enumera solo a `MotorGraficos` (falta `dibujarCronograma`). Las 81 comprobaciones correctas anteriores siguen correctas.
+
+- **X.14.** Con el almacenamiento fallando, `guardarEstado` devuelve false, muestra el aviso con el texto exacto y no lo acumula en una segunda llamada, y no guarda ninguna clave; cuando guardar funciona devuelve true, retira el aviso, guarda el estado completo y no lo modifica; si vuelve a fallar, el aviso reaparece. Además comprueba por lectura que el aviso está una vez en el encabezado, que `Persistencia.guardar(` aparece una sola vez en el script, dentro de `guardarEstado`, y que hay al menos cuatro llamadas a `guardarEstado(estado);`.
+- **X.15.** Una iniciativa sin descripción no produce ningún error aunque tenga un rango invertido, un inicio inválido, un % inválido y un nivel inválido en su columna (con la descripción de vuelta, aparecen exactamente esos cuatro errores en su orden), y con un objetivo y una iniciativa sin descripción, los seis errores de los demás elementos llevan los números y las posiciones de la lista.
+
+Diecisiete mutaciones (la (a) repetida para cada una de las cuatro llamadas, y de la (b) a la (n)), cada una sobre una copia del proyecto completo fuera del repositorio. Todas hicieron fallar comprobaciones nuevas:
+
+- **(a) Una de las cuatro llamadas vuelve a `Persistencia.guardar(estado);`:** fallaron 3 comprobaciones con `mostrarMatriz`, 2 con la rama de `input` y `change`, 2 con `agregar` y 2 con `quitar`, todas en X.14.
+- **(b) Se borra la llamada del caso `quitar`:** falló 1, en X.14.
+- **(c) No muestra el aviso cuando el guardado falla:** fallaron 3, en X.14.
+- **(d) No oculta el aviso cuando el guardado funciona:** falló 1, en X.14.
+- **(e) No devuelve nada:** fallaron 4, en X.14.
+- **(f) El texto del aviso termina con un punto:** fallaron 3, en X.14.
+- **(g) El texto se acumula:** falló 1, en X.14.
+- **(h) El elemento pierde el atributo `hidden`:** fallaron 2, en X.14.
+- **(i) El elemento queda fuera del encabezado:** falló 1, en X.14.
+- **(j) `guardarEstado` cambia `matrizActiva` antes de guardar:** fallaron 2, en X.14.
+- **(k) `erroresCronograma` no omite las iniciativas sin descripción:** fallaron 6, en X.15.
+- **(l) `erroresSeguimiento` no las omite:** fallaron 6, en X.15.
+- **(m) `erroresCasa` no omite sus columnas de valoraciones:** fallaron 9 en 2 pruebas (PI.13 con 3 y X.15 con 6).
+- **(n) `erroresCronograma` numera entre las que cuentan:** fallaron 2, en X.15.
+
+Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta máquina; se fijó la zona dentro del proceso, antes de cargar la aplicación, y en cada corrida se verificó el nombre de la zona efectiva y el desfase local del 14/03/2027. Con Nueva York, Madrid y Auckland la suite da 83 de 84, con el mismo único fallo en X.1 y con la salida idéntica entre las tres corridas.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+1. La redacción del aviso sigue provisional, y la indicación "exporte sus datos" es limitada: el botón de exportar exporta solo la matriz activa y está deshabilitado en GE.
+2. El aviso aparece al abrir la aplicación si el almacenamiento está bloqueado, porque el arranque también guarda.
+3. El aviso se retira en el siguiente guardado que funciona, sin recordar fallos anteriores.
+4. El aviso cubre solo el fallo al guardar y no el estado dañado que se descarta al cargar, cuyo punto del Módulo 1 sigue abierto.
+5. Los cuatro puntos de llamada se comprueban leyendo el código y no ejecutando la Vista, porque la suite nunca ejecuta el arranque ni los eventos.
+6. X.15 fija ahora tres comportamientos del Validador que el bloque anterior dejó sin prueba (lo que no cuenta en las iniciativas, la columna de valoraciones de una iniciativa sin descripción y la numeración por posición de la lista), que siguen siendo [VERIFICAR] porque ninguna prueba de la Elaboration I los fija.
+
+Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
