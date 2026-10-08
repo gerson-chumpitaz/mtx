@@ -3414,6 +3414,7 @@ Convenciones de esta sección:
 - Los valores se comparan con dos decimales (los porcentajes con dos decimales y signo %). El cálculo y el orden usan los valores sin redondear. Donde una prueba cita un valor sin redondear (por ejemplo 3.375) es para que se vea de dónde sale el redondeado.
 - Las fechas se escriben dd/mm/aaaa, que es como las muestra la interfaz (D5 y decisión e). Internamente son fechas de calendario sin hora ni zona horaria.
 - Los mensajes que son literales del Excel del profesor se comparan tal cual. Son: "Se llegó al número máximo de Objetivos", "Se llegó al número máximo de Iniciativas", "Se llegó al número máximo de Actividades", "Seleccione una Iniciativa Estratégica", "Por favor determine el rango temporal estimado.", "La Fecha Inicial es Mayor que la Fecha Final", "Esta plantilla solo permite proyectos de hasta 365 dias de duracion.", "Defina la Fecha de Inicio y/o la Fecha Final" e "Ingrese Fechas entre los límites de la Fecha de Inicio y la Fecha Final mostrados en la parte superior". Además se compara tal cual el aviso de la Casa sin orden, decidido por el juez: "Asigne importancia a algún objetivo y valore al menos un cruce para ver el orden". Los demás mensajes y avisos (errores de entrada inválida, advertencia por pasar de 100 %, aviso de máximo de avances) solo fijan qué dicen en esencia y se redactan en el diseño.
+- La confirmación del botón "Borrar Linea de Tiempo", "¿Está seguro que desea eliminar la línea de tiempo?", también es un literal del Excel y se compara tal cual en la prueba PI.25.
 - El % ejecutado de un avance se escribe como número de porcentaje: el estudiante escribe 30 y el sistema lo lee como 30 %. Es una convención del juez (en el Excel la celda tiene formato de porcentaje) y se registra en "Puntos de esta fase".
 - Las pruebas no nombran funciones, componentes ni estructuras de datos de Mtx, ni la forma en que se guarda la información. Dicen qué ve y qué obtiene el estudiante.
 - Datos comunes. Objetivos: O1 "Reducir tiempo de atención", O2 "Ampliar cobertura", O3 "Mejorar clima laboral". Iniciativas: I1 "Plan de expansión", I2 "Portal autoservicio", I3 "Capacitación". "Estado de la guía" es el estado que deja la prueba PI.6.
@@ -3432,6 +3433,8 @@ Fórmulas y reglas fijadas, que estas pruebas no rederivan:
 - Duración de una iniciativa en días = (fecha final menos fecha inicial) más 1. Fecha de fin de una actividad = inicio más duración menos 1 (vacía si falta el inicio o la duración). La línea de tiempo tiene una columna por día, de 1 a 365.
 - Fila resumen: el inicio más temprano y el fin más tardío de todas las actividades; se resaltan en amarillo cuando difieren de la fecha inicial y de la fecha final de la iniciativa.
 - % acumulado de un avance = suma de los % ejecutados de su renglón y los anteriores (un blanco vale 0). % restante = 100 % menos el acumulado.
+- Tiene descripción un objetivo o una iniciativa cuyo texto contiene al menos un carácter que no es espacio, tabulación ni salto de línea. El texto se conserva tal como se escribió. Los objetivos y las iniciativas sin descripción no cuentan (no entran en E4, en F108 ni en el orden) y sus valoraciones se conservan.
+- Un avance está fuera de las fechas de su actividad cuando su fecha es anterior al inicio o posterior a la fecha de fin de la actividad (los límites cuentan como dentro).
 
 ### Historia 1: Objetivos, iniciativas y fichas
 
@@ -3883,6 +3886,125 @@ En cada caso, por separado, no se dibuja la línea de tiempo, se muestra el mens
   - Los datos inválidos de la prueba PI.13 también se conservan al recargar.
 - Esto aplica al módulo el requisito general de guardado automático de la Inception original.
 
+### Pruebas agregadas: casos que la primera versión de esta sección dejó sin cubrir (PI.25 a PI.31)
+
+Las siete pruebas siguientes registran las siete decisiones que el juez tomó, con la aprobación del estudiante, sobre los ítems que "Puntos de esta fase" había dejado como "no cubierto todavía". Cada prueba indica a qué historia pertenece. Usan los mismos datos comunes y los mismos estados de partida que las pruebas PI.1 a PI.24, que no cambian.
+
+**Prueba PI.25: Borrar Linea de Tiempo**
+
+Pertenece a la Historia 3.
+
+- Dado el estado de la prueba PI.18 (iniciativa 1 con rango del 28/12/2026 al 10/01/2027 y tres actividades), los avances de los casos A, B y C de la prueba PI.22, y la iniciativa 2 "Portal autoservicio" con rango del 01/02/2027 al 10/02/2027 y una actividad "Otra" con inicio 01/02/2027 y duración 2
+- Cuando el estudiante pulsa "Borrar Linea de Tiempo" con la iniciativa 1 elegida y cancela la confirmación
+- Entonces no cambia nada.
+- Cuando pulsa "Borrar Linea de Tiempo" y confirma (la confirmación dice "¿Está seguro que desea eliminar la línea de tiempo?")
+- Entonces se cumple todo lo siguiente:
+  - La fecha inicial y la fecha final de la iniciativa 1 quedan vacías.
+  - No se dibuja la línea de tiempo (ni encabezados ni barras) y se muestra "Por favor determine el rango temporal estimado."
+  - Las tres actividades conservan descripción, responsable, inicio y duración, y siguen mostrando su fecha de fin (30/12/2026, 04/01/2027 y 13/01/2027).
+  - Los avances de los tres casos se conservan.
+  - "Seguimiento" de la actividad 2 sigue abriendo, porque depende de las fechas de la actividad y no del rango.
+  - La iniciativa 2 conserva su rango y su actividad.
+- Cuando el estudiante vuelve a escribir 28/12/2026 y 10/01/2027
+- Entonces reaparecen la línea de tiempo de la prueba PI.16 y las barras de la prueba PI.18, sin volver a escribir nada más.
+- Cuando, estando borrado el rango, recarga la página
+- Entonces el rango de la iniciativa 1 sigue vacío: el borrado se guarda.
+- Es el punto 14 para el profesor: en el Excel el botón también vacía las fechas guardadas (leído en el código VBA, no ejecutado).
+
+**Prueba PI.26: Fechas inválidas que llegan guardadas**
+
+Pertenece a la Historia 3.
+
+El mecanismo por el cual un valor inválido puede llegar al sistema se define en el diseño, como en la prueba PI.13. Esta prueba solo fija la respuesta del sistema. En todos los casos el valor se conserva, el error dice dónde está, no se calcula lo que depende de él, sí se calcula lo que no depende, y al restaurar el dato vuelve el resultado de antes sin pulsar nada.
+
+- Dado el estado de la prueba PI.18 con los avances de la prueba PI.22, caso A, en la actividad 2
+- Caso (a). Cuando la fecha inicial del rango es "2027-02-30" (un día que no existe) y la fecha final es 10/01/2027
+- Entonces no se dibuja la línea de tiempo y se muestra un mensaje que identifica la fecha inicial como no válida (redacción de diseño; no es el mensaje de rango vacío). Las tres actividades, sus fechas de fin y los avances se conservan. Al restaurar 28/12/2026 vuelve la línea de tiempo de la prueba PI.16.
+- Caso (b). Cuando la fecha final es el texto "mañana" y la fecha inicial es 28/12/2026
+- Entonces ocurre lo mismo que en (a), identificando la fecha final.
+- Caso (c). Cuando las dos fechas son inválidas a la vez
+- Entonces el mensaje identifica las dos.
+- Caso (d). Cuando el inicio de la actividad 2 es "2026-13-01" (mes 13)
+- Entonces se cumple todo lo siguiente:
+  - La actividad 2 se marca con error y no tiene fecha de fin ni barra.
+  - Las actividades 1 y 3 siguen con sus fines (30/12/2026 y 13/01/2027) y sus barras (columnas 1 a 3 y 12 a 14).
+  - La fila resumen ignora la actividad 2 y sigue en 28/12/2026 (sin resaltar) y 13/01/2027 (resaltado).
+  - "Seguimiento" de la actividad 2 muestra "Defina la Fecha de Inicio y/o la Fecha Final" y no abre; sus avances se conservan.
+  - Al restaurar 31/12/2026 vuelve el estado de la prueba PI.18.
+- Caso (e). Cuando la duración de la actividad 1 es el texto "dos"
+- Entonces la actividad 1 se marca con error, sin fecha de fin ni barra; las actividades 2 y 3 siguen normales; la fila resumen ignora la actividad 1 y pasa a 31/12/2026 (resaltado, porque difiere de 28/12/2026) y 13/01/2027 (resaltado, porque difiere de 10/01/2027). Al restaurar 3 vuelve el estado de la prueba PI.18.
+- Caso (f). Cuando la fecha del avance del renglón 2 de la prueba PI.22, caso A, es "2027-02-30"
+- Entonces el avance se marca con error de fecha. El acumulado no cambia (30.00 %, 75.00 % y 100.00 %) ni el restante (70.00 %, 25.00 % y 0.00 %). El avance no se rechaza ni se borra.
+- Caso (g). Cuando el % ejecutado del renglón 2 de la prueba PI.22, caso A, es el texto "abc"
+- Entonces no se calculan el acumulado ni el restante de esa actividad, un error lista el renglón 2 y el valor se conserva. Los avances de las otras actividades no se afectan. Al restaurar 45 vuelven 30.00 %, 75.00 % y 100.00 %.
+
+**Prueba PI.27: Avances que quedan fuera de las fechas de la actividad**
+
+Pertenece a la Historia 3.
+
+- Dado el estado de la prueba PI.22, caso A (actividad 2 "Desarrollo", del 31/12/2026 al 04/01/2027, con avances el 01/01/2027, el 02/01/2027 y el 04/01/2027)
+- Cuando el estudiante cambia la duración de la actividad 2 de 5 a 2 (la fecha de fin pasa a 01/01/2027)
+- Entonces el cambio se acepta sin confirmación ni bloqueo y los tres avances se conservan. Los avances del 02/01/2027 y del 04/01/2027 se marcan con una advertencia visible porque quedan fuera de las fechas de la actividad, y el del 01/01/2027 no se marca. El acumulado sigue en 30.00 %, 75.00 % y 100.00 %, y el restante en 70.00 %, 25.00 % y 0.00 %.
+- Cuando restaura la duración 5
+- Entonces desaparecen las marcas.
+- Cuando cambia el inicio de la actividad 2 a 02/01/2027 con duración 5 (la fecha de fin pasa a 06/01/2027)
+- Entonces solo el avance del 01/01/2027 se marca; los del 02/01/2027 y del 04/01/2027 no, porque los límites cuentan como dentro. Después restaura el inicio 31/12/2026.
+- Cuando deja vacía la duración de la actividad 2
+- Entonces la fecha de fin queda vacía, "Seguimiento" muestra "Defina la Fecha de Inicio y/o la Fecha Final" y no abre, y los tres avances siguen guardados. Cuando restaura la duración 5, reaparecen con sus datos.
+- La validación de la prueba PI.23 sigue rigiendo solo al escribir un avance nuevo: una fecha fuera de las fechas de la actividad se rechaza con "Ingrese Fechas entre los límites de la Fecha de Inicio y la Fecha Final mostrados en la parte superior".
+
+**Prueba PI.28: Iniciativa sin descripción**
+
+Pertenece a la Historia 2.
+
+- Dado el estado de la guía y que el estudiante borra la descripción de la iniciativa 2 (queda vacía)
+- Cuando el sistema calcula la Casa
+- Entonces la iniciativa 2 no cuenta: queda fuera del cálculo y del orden, no muestra error, y sus dos valoraciones (O1 Fuerte y O2 Débil) se conservan. E4 = 10 y los pesos siguen en 50.00 %, 30.00 % y 20.00 %. F108 = 6.00.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Plan de expansión | 2.70 | 45.00 % | 9 | 27 | 2 |
+  | Capacitación | 3.30 | 55.00 % | 9 | 33 | 1 |
+
+  Orden: 1 Capacitación (55.00 %), 2 Plan de expansión (45.00 %).
+- Para contraste, el Excel da en este caso F108 = 11.40 y fila 109 de 23.68 %, 47.37 % y 28.95 %, porque sus fórmulas de las filas 108 a 110 dependen del número de columna y no de la descripción; y su macro de orden se detiene en la primera descripción en blanco, así que solo listaría Plan de expansión (leído en el código VBA, no ejecutado). Es el punto 15 para el profesor.
+- Cuando el estudiante vuelve a escribir "Portal autoservicio"
+- Entonces los resultados son otra vez los de la prueba PI.6.
+
+**Prueba PI.29: Descripciones de solo espacios**
+
+Pertenece a la Historia 2.
+
+- Caso (i). Dado el caso de la prueba PI.12 pero con el Objetivo 1 con una descripción de tres espacios (y no en blanco)
+- Entonces se trata como un objetivo sin descripción y los resultados son exactamente los de la prueba PI.12 (i): E4 = 1, el Objetivo 1 no muestra peso, el Objetivo 2 muestra 100.00 %, F108 = 9.00 y el orden es 1 Iniciativa A, 2 Iniciativa B, 2 Iniciativa C. Los tres espacios se conservan tal como se escribieron. Para contraste, el Excel daría los resultados de la prueba PI.12 (ii) (E4 = 2, fila 108 de A y de B 4.50, F108 = 9.00), porque la fórmula de su peso trata " " como un objetivo válido.
+- Caso (ii). Dado el estado de la guía y que la descripción de la iniciativa 2 pasa a ser dos espacios
+- Entonces se trata como una iniciativa sin descripción y los resultados son los de la prueba PI.28.
+- Caso (iii). Dado el estado de la guía y que la descripción del objetivo 2 es " Ampliar cobertura " (con un espacio antes y otro después)
+- Entonces sí tiene descripción, los resultados son los de la prueba PI.6 y la descripción se conserva con esos espacios.
+- Es parte del punto 15 para el profesor.
+
+**Prueba PI.30: Valor de escala vacío**
+
+Pertenece a la Historia 2.
+
+- Caso (i). Dado el estado de la guía, cuando el estudiante deja vacío el valor de Fuerte (borra el 9) y confirma la entrada
+- Entonces se rechaza con un mensaje, Fuerte conserva 9 y los resultados son los de la prueba PI.6. Lo mismo ocurre si escribe solo espacios.
+- Cuando cancela la entrada sin confirmarla
+- Entonces no cambia nada y no se muestra ningún mensaje.
+- Caso (ii). Dado el estado de la guía y que el valor de Fuerte llega vacío por datos guardados alterados (el mecanismo es de diseño, como en la prueba PI.13)
+- Cuando el sistema calcula la Casa
+- Entonces la Casa queda "inválida": el error identifica el nivel Fuerte, no se calcula nada (sin pesos, sin filas 108 a 110 y sin orden) y el valor se conserva. Al restaurar 9 vuelven los resultados de la prueba PI.6.
+
+**Prueba PI.31: "−" sobre un renglón vacío**
+
+Pertenece a la Historia 1.
+
+- Caso (i). Dado el estado de la prueba PI.1 después de pulsar "+" una vez más en objetivos (O1, O2, O3 y un cuarto renglón sin ningún dato), cuando el estudiante pulsa "−"
+- Entonces se pide confirmación igual que con un renglón con datos. Si cancela, siguen los cuatro renglones; si confirma, quedan tres (O1, O2 y O3). Lo mismo ocurre en iniciativas.
+- Caso (ii). Dado el estado de la guía con la descripción del objetivo 3 borrada, pero con su importancia 2 y su valoración con I3. Como el objetivo 3 no tiene descripción, no cuenta: E4 = 8, los pesos de O1 y O2 son 62.50 % y 37.50 % y F108 = 12.00.
+- Cuando pulsa "−" en objetivos
+- Entonces se pide confirmación. Si confirma, quedan O1 y O2, la importancia y la valoración del objetivo 3 desaparecen, y los resultados son los de la prueba PI.5, caso B, completos. No se citan aquí las filas 110 antes de quitarlo, porque la valoración conservada del objetivo 3 con I3 no cuenta y ese caso no se fija (como en la prueba PI.12).
+
 ### Resumen de la fase
 
 | Prueba | Qué verifica | Estado |
@@ -3911,8 +4033,15 @@ En cada caso, por separado, no se dibuja la línea de tiempo, se muestra el mens
 | PI.22 | Seguimiento: acumulado, restante, blanco como 0, orden de renglones y más de 100 % | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
 | PI.23 | Reglas de los avances: límites de fecha, % inválido, máximo de 20 | Con prueba concreta |
 | PI.24 | Los datos siguen al recargar, incluida la independencia de la zona horaria | Con prueba concreta |
+| PI.25 | "Borrar Linea de Tiempo": confirmación, rango vaciado y guardado, actividades y avances intactos | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PI.26 | Fechas inválidas guardadas: el error se acota a la unidad, la actividad o el avance, y el dato se conserva | Con prueba concreta, verificada por el juez |
+| PI.27 | Avances que quedan fuera de las fechas de la actividad: se conservan y se marcan | Con prueba concreta, verificada por el juez |
+| PI.28 | Iniciativa sin descripción fuera del cálculo y del orden | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PI.29 | Descripciones de solo espacios | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PI.30 | Valor de escala vacío: rechazo al escribir y Casa inválida si llega guardado | Con prueba concreta |
+| PI.31 | "−" sobre un renglón vacío siempre pide confirmación | Con prueba concreta |
 
-Total: 24 pruebas Given-When-Then.
+Total: 31 pruebas Given-When-Then.
 
 Puntos de esta fase:
 
@@ -3928,11 +4057,22 @@ Puntos de esta fase:
 3. **Nuevos puntos [VERIFICAR] para el profesor.**
    - Punto 12, objetivo sin descripción con importancia. El Excel lo suma a E4 y deja los pesos por debajo de 100 %; Mtx lo excluye (prueba PI.12).
    - Punto 13, avance sin porcentaje en medio de la lista. El Excel da error en los renglones siguientes; Mtx cuenta 0 (prueba PI.22, caso B).
+   - Punto 14, "Borrar Linea de Tiempo". En el Excel el botón vacía también la fecha inicial y la fecha final guardadas de la iniciativa, sin tocar sus actividades (leído en el código VBA, no ejecutado); Mtx hace lo mismo, con confirmación (decisión 1 de esta fase y prueba PI.25).
+   - Punto 15, qué cuenta como tener descripción. El Excel incluye en el cálculo a una iniciativa sin descripción y corta la lista de orden en la primera descripción en blanco, y trata una descripción de solo espacios como válida en el peso de la Casa pero no en el selector de fichas. Mtx excluye ambas del cálculo y del orden, y los porcentajes de la fila 109 de las demás iniciativas difieren de los del Excel (pruebas PI.28 y PI.29).
 4. **Decisiones adicionales y convenciones del juez a confirmar.** Los puntos J1 y J3 son provisionales.
    - J1. El selector de iniciativa del cronograma lista todas las iniciativas con descripción, en orden de número. Es provisional, igual que el orden de la tabla de ranking en la prueba AE.8: el criterio real del Excel vive en una consulta que no se pudo recuperar (punto 1 para el profesor).
-   - J2. El cronograma se dibuja solo cuando el rango de la iniciativa es válido. "Crear Línea de Tiempo" no es un paso manual de Mtx. El botón "Borrar Linea de Tiempo" del Excel solo limpia la vista (leído en el código VBA) y su equivalente en Mtx no se cubre en esta fase.
+   - J2. El cronograma se dibuja solo cuando el rango de la iniciativa es válido. "Crear Línea de Tiempo" no es un paso manual de Mtx. El botón "Borrar Linea de Tiempo" del Excel limpia la línea de tiempo y además vacía la fecha inicial y la fecha final guardadas de la iniciativa, sin tocar sus actividades (la primera versión de este punto decía que solo limpiaba la vista; el evento de cambio de la hoja guarda esas celdas vacías en la base, leído en el código VBA, no ejecutado). En Mtx el botón con ese nombre vacía el rango de la iniciativa elegida, con confirmación (prueba PI.25). Es el punto 14 para el profesor.
    - J3. Lectura del juez del estado "vacía": no hay ningún objetivo con descripción, o no hay ninguna iniciativa con descripción (prueba PI.15). Es provisional.
    - J4. Los botones se llaman como en el Excel cuando la Inception los nombra ("Ver Fichas", "Limpiar Datos", "Borrar Prioridades", "Eliminar Actividades", "Seguimiento"). La redacción exacta de las etiquetas es de diseño.
    - El % ejecutado se escribe como número de porcentaje (30 se lee 30 %), por convención del juez; en el Excel la celda tiene formato de porcentaje.
 5. **Redacción y mecanismos que se definen en el diseño.** El texto de los errores de entrada inválida, de la advertencia por pasar de 100 % y del aviso de máximo de avances; el mecanismo por el que llegan datos inválidos; la forma de las celdas de valoración (lista con nombre y número, o solo número); si la Casa sin orden o vacía muestra las filas 108 a 110 en ceros; cómo se identifican las celdas en la Casa de 50 por 50; y cómo se traslada la fecha sugerida del calendario del Excel (el inicio de la iniciativa para la primera actividad, el día siguiente al fin de la anterior para las demás) a un campo de fecha nativo.
-6. **No cubierto todavía por pruebas.** Queda para decidir antes de Construction I y no se resuelve aquí: el equivalente en Mtx de "Borrar Linea de Tiempo" (en el Excel solo limpia la vista, J2); las fechas inválidas que lleguen por datos guardados alterados; qué pasa con los avances cuya fecha queda fuera de la actividad si se cambian sus fechas; si una iniciativa sin descripción entra en el orden de prioridad; las descripciones formadas solo por espacios; un valor de escala vacío; y si "−" pide confirmación cuando el último renglón está vacío.
+6. **Los siete ítems que la primera versión de esta sección dejó sin cubrir, resueltos por el juez y aprobados por el estudiante**, cada uno con la prueba que lo fija:
+   - Equivalente de "Borrar Linea de Tiempo": Mtx conserva el botón; con una iniciativa elegida pide confirmación, y al confirmar vacía el rango de esa iniciativa sin tocar actividades, avances ni otras iniciativas. Lo fija la prueba PI.25.
+   - Fechas inválidas que lleguen por datos guardados alterados: el valor se conserva, el error dice dónde está y se acota a la unidad, la actividad o el avance afectado. Lo fija la prueba PI.26.
+   - Avances que quedan fuera de las fechas de la actividad: se conservan y se marcan con una advertencia, sin bloquear ni pedir confirmación. Lo fija la prueba PI.27.
+   - Iniciativa sin descripción: no cuenta, queda fuera del orden y de F108, y sus valoraciones se conservan. Lo fija la prueba PI.28.
+   - Descripciones de solo espacios: no son una descripción, y el texto se conserva tal como se escribió. Lo fija la prueba PI.29.
+   - Valor de escala vacío: se rechaza como un valor no numérico, y si llega guardado la Casa queda inválida. Lo fija la prueba PI.30.
+   - "−" sobre un renglón vacío: siempre pide confirmación, sin excepción. Lo fija la prueba PI.31.
+7. **Lo que sigue sin cubrirse a propósito.** "Borrar Linea de Tiempo" con ninguna iniciativa elegida; un valor de escala inválido que ninguna celda usa; descripciones con tabulaciones o saltos de línea; y la importancia que se teclea inválida (si se rechaza al escribir o se acepta y se marca es de diseño; la prueba PI.13 fija solo la respuesta si llega).
+8. **Redacción y mecanismos nuevos que se definen en el diseño.** El texto de los mensajes de fecha inválida del rango, de la marca de error de actividad, de la advertencia de avance fuera de las fechas de la actividad, del error de % inválido y del rechazo de un valor de escala vacío; el mecanismo por el que llegan los datos inválidos de las pruebas PI.26 y PI.30; y la forma de marcar visualmente una actividad o un avance con error.
