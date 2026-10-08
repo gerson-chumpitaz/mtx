@@ -402,6 +402,9 @@ classDiagram
         +ubicarGE(ejes) ResultadoGE
         +calcularAE(variables, matriz) ResultadoAE
         +calcularRadar(calificaciones, errores) ResultadoRadar
+        +calcularCasa(objetivos, iniciativas, valoraciones, escala) ResultadoCasa
+        +calcularCronograma(rango, actividades) ResultadoCronograma
+        +calcularSeguimiento(actividad, avances) ResultadoSeguimiento
     }
     class MotorGraficos {
         +dibujarBCG(resultado)
@@ -410,6 +413,7 @@ classDiagram
         +dibujarGE(resultado)
         +dibujarAE(resultado)
         +dibujarRadar(resultado)
+        +dibujarCronograma(resultado)
     }
     class Persistencia {
         +guardar(estado)
@@ -428,7 +432,7 @@ classDiagram
 
 Notas del diagrama de clases:
 
-- `calcularAE` y `dibujarAE` se agregaron en la Elaboration II del Módulo 2 (Análisis Estructural). `calcularRadar` y `dibujarRadar` se agregaron en la Elaboration II del Módulo 3 (Radar Estratégico). Las otras firmas no cambian.
+- `calcularAE` y `dibujarAE` se agregaron en la Elaboration II del Módulo 2 (Análisis Estructural). `calcularRadar` y `dibujarRadar` se agregaron en la Elaboration II del Módulo 3 (Radar Estratégico). Las otras firmas no cambian. `calcularCasa`, `calcularCronograma`, `calcularSeguimiento` y `dibujarCronograma` se agregaron en la Elaboration II del Módulo 4 (Priorización de Iniciativas).
 - Las firmas de `ubicarGE` y `dibujarGE` son provisionales: dependen de las decisiones pendientes de la Historia 6 (origen y escala de los ejes) [VERIFICAR].
 - El Motor de Gráficos solo lista los métodos de las matrices con representación visual definida en Elaboration I (BCG, PEYEA, MIE, GE). [VERIFICAR] si EFI, EFE y MPC llevan también una representación gráfica (por ejemplo barras en el MPC) o solo tabla.
 
@@ -4076,3 +4080,263 @@ Puntos de esta fase:
    - "−" sobre un renglón vacío: siempre pide confirmación, sin excepción. Lo fija la prueba PI.31.
 7. **Lo que sigue sin cubrirse a propósito.** "Borrar Linea de Tiempo" con ninguna iniciativa elegida; un valor de escala inválido que ninguna celda usa; descripciones con tabulaciones o saltos de línea; y la importancia que se teclea inválida (si se rechaza al escribir o se acepta y se marca es de diseño; la prueba PI.13 fija solo la respuesta si llega).
 8. **Redacción y mecanismos nuevos que se definen en el diseño.** El texto de los mensajes de fecha inválida del rango, de la marca de error de actividad, de la advertencia de avance fuera de las fechas de la actividad, del error de % inválido y del rechazo de un valor de escala vacío; el mecanismo por el que llegan los datos inválidos de las pruebas PI.26 y PI.30; y la forma de marcar visualmente una actividad o un avance con error.
+
+## Elaboration II — Módulo 4: Priorización de Iniciativas
+
+Objetivo de la fase: definir qué suma Priorización de Iniciativas a la arquitectura de seis componentes ya fijada en Elaboration II del Módulo 1, con escenarios y diagramas, sin escribir código. Las fórmulas, los estados, las reglas de validación y las 31 pruebas PI.1 a PI.31 de la Elaboration I de este módulo no se reinterpretan aquí; los componentes solo las aplican. Lo que esta fase no resuelve se marca [VERIFICAR] y se consolida al final.
+
+Principios de la arquitectura: se mantienen los del Módulo 1. La Vista es el único orquestador, el Validador y el Motor de Cálculo no dependen del navegador, y la fuente de verdad es lo que el usuario ingresó: lo derivado se recalcula cuando hace falta y no se guarda. Con dos precisiones propias de este módulo sobre qué es cada cosa. Primera: lo ingresado y por tanto guardado son las descripciones de objetivos e iniciativas; las fichas, con el texto tal como se escribió; la importancia de cada objetivo; la valoración de cada cruce como nivel (Fuerte, Moderada o Débil, nunca como número); los tres valores de la escala; y, por iniciativa, el rango (fecha inicial y final), las actividades (descripción, responsable, inicio y duración) y los avances (fecha, comentario y % ejecutado). Las fechas se guardan como texto AAAA-MM-DD. Segunda: lo derivado y por tanto no guardado son E4, los pesos, las filas 108 a 110, F108, la suma bruta, la posición, el orden de prioridad y el estado de la Casa; la duración del rango, las columnas y los encabezados de la línea de tiempo, la fecha de fin de cada actividad, las barras y la fila resumen con sus resaltados; y el % acumulado, el % restante y las advertencias. La fecha de fin de una actividad nunca se guarda, igual que en el Excel, donde es una fórmula.
+
+Tres precisiones más sobre cómo se validan y se aíslan los errores. Tercera, dos momentos de validación: el principio del Módulo 1 de guardar cada cambio, sea válido o no, sigue valiendo para los datos que, siendo inválidos, dejan una unidad en un estado "inválida" con el dato conservado (pruebas PI.13, PI.26 y PI.30 parte ii). Pero este módulo agrega un momento anterior para los campos que según las pruebas se rechazan al escribir conservando el valor anterior: el valor de la escala (PI.8 y PI.30 parte i), la duración de una actividad (PI.21) y la fecha y el % de un avance (PI.23). Para ellos la Vista pasa el valor escrito al Validador antes de pedir a la Persistencia que guarde; si el Validador lo rechaza, no se guarda nada, el estado guardado no cambia, y la Vista muestra el mensaje y restituye el valor anterior. Los datos que llegan sin pasar por ese camino (un estado guardado alterado, o recuperado al recargar) se conservan, se validan sobre el estado completo y sus errores se listan. Si la importancia que se teclea inválida se rechaza al escribir o se acepta y se marca es de diseño (la prueba PI.13 fija solo la respuesta si llega) y queda [VERIFICAR] para Construction I. Cuarta, unidades de cálculo independientes: hay tres, la Casa (todo el módulo), el cronograma de la iniciativa elegida y el seguimiento de la actividad elegida. Si una unidad no se puede calcular, las otras siguen funcionando: una Casa "inválida" no impide abrir fichas ni cronogramas, y una iniciativa con el rango inválido no impide mostrar la Casa. Dentro de una unidad el patrón varía: la Casa inválida corta todo su cálculo, como en los Módulos 1 y 2, mientras que en el cronograma y el seguimiento el error se acota a la actividad o al avance afectado (PI.26), parecido a cómo el Módulo 3 acota el error a un componente. Quinta, las fechas se calculan por número de día, sin hora ni zona horaria (decisión e de la Elaboration I). Eso vive en el Motor de Cálculo y en el Validador; la Vista solo las muestra dd/mm/aaaa.
+
+### 1. Componentes del framework
+
+No se repite la tabla de los seis componentes del Módulo 1. Solo se agrega lo que Priorización de Iniciativas suma a cada uno.
+
+| Componente | Qué suma Priorización de Iniciativas |
+|---|---|
+| Vista | Ningún método nuevo. Reutiliza `renderFormulario`, `renderResultados` y `despacharEvento` con un décimo valor de matriz, `"PI"`. Decisión de esta fase: la Casa (cuadrícula coloreada por nivel con sus pesos y el orden de prioridad), las listas, las fichas, la tabla de actividades y la pantalla de seguimiento son todas parte de la Vista, porque la cuadrícula de la Casa es a la vez entrada y salida y no es un gráfico. Las confirmaciones ("−", "Limpiar Datos", "Borrar Prioridades", "Eliminar Actividades" y "Borrar Linea de Tiempo") también las pide la Vista, antes de llamar a la Persistencia. Preguntas abiertas para Construction I: si conviene seguir llamando "matriz" a ese discriminador cuando este módulo tiene tres pantallas y ninguna matriz NxN (es la misma pregunta que dejó el Módulo 3), y si las tres pantallas necesitan funciones de renderizado propias [VERIFICAR]. |
+| Validador | Reutiliza `validarRango` donde aplica, pero este módulo necesita reglas que ningún módulo anterior tenía: fecha real del calendario, rango de hasta 365 días y no invertido, duración entera mayor o igual que 1, importancia finita mayor o igual que 0, nivel de valoración entre los tres, valor de escala finito, y fecha de un avance dentro de las fechas de su actividad. Probablemente necesita métodos nuevos; cuáles y con qué firmas se decide en Construction I [VERIFICAR]. También queda [VERIFICAR] si los mensajes literales del Excel de la prueba PI.17 ("Seleccione una Iniciativa Estratégica", "Por favor determine el rango temporal estimado.", "La Fecha Inicial es Mayor que la Fecha Final" y "Esta plantilla solo permite proyectos de hasta 365 dias de duracion.") los produce el Validador o los produce `calcularCronograma` como estado. |
+| Motor de Cálculo | Tres métodos nuevos. `calcularCasa(objetivos, iniciativas, valoraciones, escala)` devuelve un `ResultadoCasa` con el estado de la Casa (vacía, sin orden, inválida o completa) y, cuando corresponde, E4, los pesos, las filas 108 a 110, F108, la suma bruta, la posición y el orden; aplica la regla "tiene descripción" (PI.12, PI.28 y PI.29), el desempate (PI.9) y el aviso de la prueba PI.11. `calcularCronograma(rango, actividades)` devuelve un `ResultadoCronograma` con el estado del rango (válido, o el mensaje que corresponde), las columnas y sus encabezados, y por actividad su fecha de fin y las columnas de sus barras (solo las que caen dentro de la línea de tiempo), más la fila resumen con sus resaltados (PI.16 a PI.20, PI.25 y PI.26). `calcularSeguimiento(actividad, avances)` devuelve un `ResultadoSeguimiento` con el % acumulado y el % restante de cada renglón, la advertencia por pasar de 100 % y la marca de cada avance fuera de las fechas de la actividad (PI.22, PI.23, PI.26 y PI.27). Preguntas abiertas para Construction I [VERIFICAR]: quién clasifica los cuatro estados de la Casa (`calcularCasa` por sí mismo, como `calcularRadar` clasifica sus componentes, o el Validador detecta "inválida" y la Vista decide "vacía"); quién deja fuera a los objetivos y las iniciativas sin descripción (la Vista pasa solo los que cuentan, o `calcularCasa` los filtra); la forma exacta de los tres resultados; y quién recorta las barras que caen fuera de la línea de tiempo (`calcularCronograma` o `dibujarCronograma`). |
+| Motor de Gráficos | Un método nuevo, `dibujarCronograma(resultado)`. Dibuja la línea de tiempo con sus cuatro encabezados (año, mes, día de la semana en dos letras y número del día), los domingos en rojo, las barras de cada actividad y el resaltado amarillo de la fila resumen (PI.16, PI.18 y PI.19). No dibuja la Casa (decisión de la Vista, arriba) ni el seguimiento. Si el rango no es válido no dibuja nada y la Vista muestra el mensaje. |
+| Persistencia | Sin cambios en su interfaz. El estado guardado es bastante más grande que el de los módulos anteriores. Riesgo para Construction I [VERIFICAR]: en el máximo teórico de este módulo (50 iniciativas por 50 actividades por 20 avances son 50 000 avances, además de la Casa de 50 por 50) el almacenamiento local del navegador podría llenarse; queda abierto cuánto ocupa el estado en ese máximo, qué ve el estudiante si guardar falla, y cómo se acomodan los datos y si el formato guardado cambia de versión. También queda abierto si la iniciativa elegida en el cronograma y la actividad abierta en el seguimiento forman parte del estado guardado (la prueba PI.24 no lo exige). |
+| Exportador | Sin cambios en su firma. Qué contiene el archivo de este módulo queda abierto en el escenario PI-8, y se resuelve, como en el Módulo 3, en Construction II. |
+
+Consecuencia que debe recogerse en Construction I de este módulo: con `"PI"` el discriminador `matriz` pasa a diez valores (los nueve del Módulo 3 más `"PI"`), por lo que la frase de Construction I sobre las siglas quedará desactualizada y pedirá un commit de sincronización en esa fase, igual que cuando se agregaron `"AE"` y `"RADAR"`.
+
+Relación con las pruebas de Elaboration I de este módulo. Se usa una tabla aparte de la del Módulo 1, porque aquí las pruebas se cruzan contra los cuatro métodos nuevos y no contra componentes completos:
+
+| Prueba | Métodos nuevos que la ejercitan | Otros componentes que la ejercitan |
+|---|---|---|
+| PI.1 | No interviene | Vista (listas, "+", "−", confirmación y máximos) y Persistencia |
+| PI.2 | No interviene | Vista (listas, "+", "−", confirmación y máximos) y Persistencia |
+| PI.3 | No interviene | Vista (fichas, texto tal cual y "Limpiar Datos") y Persistencia |
+| PI.4 | No interviene | Vista (fichas, texto tal cual y "Limpiar Datos") y Persistencia |
+| PI.5 | `calcularCasa` | Vista y Persistencia (descarta lo que dependía) |
+| PI.6 | `calcularCasa` | |
+| PI.7 | `calcularCasa` | |
+| PI.8 | `calcularCasa` | Validador (rechazo de "abc") y Vista |
+| PI.9 | `calcularCasa` | |
+| PI.10 | `calcularCasa` | Vista (cuadrícula de 50 por 50 usable) |
+| PI.11 | `calcularCasa` | Vista (aviso) |
+| PI.12 | `calcularCasa` | Vista (aviso) |
+| PI.13 | `calcularCasa` (estado "inválida") | Validador y Vista |
+| PI.14 | `calcularCasa` | Vista (confirmación) y Persistencia |
+| PI.15 | `calcularCasa` (estado "vacía") | Vista |
+| PI.16 | `calcularCronograma` y `dibujarCronograma` | |
+| PI.17 | `calcularCronograma` | Validador (según se decida) y Vista (mensajes) |
+| PI.18 | `calcularCronograma` y `dibujarCronograma` | |
+| PI.19 | `calcularCronograma` y `dibujarCronograma` | |
+| PI.20 | `calcularCronograma` y `dibujarCronograma` | Vista (máximo y "Eliminar Actividades") y Persistencia |
+| PI.21 | No interviene | Validador (duración inválida) y Vista (seguimiento sin fechas) |
+| PI.22 | `calcularSeguimiento` | |
+| PI.23 | `calcularSeguimiento` (avance con 0) | Validador (límites y %) y Vista (máximo de 20) |
+| PI.24 | `calcularCasa`, `calcularCronograma`, `calcularSeguimiento` y `dibujarCronograma` | Persistencia, Validador y Vista |
+| PI.25 | `calcularCronograma` (estado sin rango) | Vista (confirmación) y Persistencia |
+| PI.26 | `calcularCronograma` y `calcularSeguimiento` | Validador y Vista |
+| PI.27 | `calcularSeguimiento` (marca de avance fuera de fechas) | Validador (límites al escribir) y Vista |
+| PI.28 | `calcularCasa` | Vista |
+| PI.29 | `calcularCasa` | Vista |
+| PI.30 | `calcularCasa` (estado "inválida") | Validador (rechazo) y Vista |
+| PI.31 | No interviene | Vista (confirmación) y Persistencia |
+
+### 2. Escenarios (plays)
+
+**Escenario PI-1: flujo principal de la Casa**
+
+El estudiante carga objetivos e iniciativas, escribe las importancias 5, 3 y 2 y valora los cinco cruces de la prueba PI.6. Con cada cambio, la Vista pide a la Persistencia que guarde, pasa los datos al Validador, que no encuentra errores, y a `calcularCasa`, que devuelve el estado "completa", E4 = 10, los pesos, las filas 108 a 110, F108 = 11.40 y el orden Portal autoservicio (47.37 %), Capacitación (28.95 %), Plan de expansión (23.68 %). La Vista muestra la cuadrícula, los pesos y el orden; no interviene el Motor de Gráficos. No hay "Actualizar" ni "Priorizar": cambiar una importancia o un valor de la escala sigue el mismo camino (PI.7 y PI.8).
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo.
+Este escenario cubre las pruebas PI.1 a PI.4 en lo que tienen de listas y fichas, y PI.6 a PI.10 y PI.24 en parte.
+
+**Escenario PI-2: Casa vacía, sin orden o inválida**
+
+La Casa tiene cuatro estados y los datos escritos siempre se conservan. "Vacía": la Vista indica qué falta y no muestra cuadrícula (PI.15). "Sin orden": E4 = 0 o ninguna valoración; se muestran los pesos si E4 > 0, el aviso "Asigne importancia a algún objetivo y valore al menos un cruce para ver el orden" y ningún error (PI.11 y PI.14). "Inválida": importancia no numérica o negativa, nivel fuera de los tres o valor de escala vacío; la Vista lista los errores por objetivo, por cruce o por nivel y no se muestra nada calculado (PI.13 y PI.30 parte ii). Aquí también entran los objetivos y las iniciativas sin descripción, que no cuentan (PI.12, PI.28 y PI.29). Contraste con el Módulo 1: aquí hay cuatro estados y no el par válido o inválido.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo.
+Este escenario cubre las pruebas PI.11 a PI.15 y PI.28 a PI.30. [VERIFICAR] quién clasifica los estados (ver Motor de Cálculo).
+
+**Escenario PI-3: entrada rechazada en el momento**
+
+El estudiante escribe "abc" como valor de Moderada (PI.8), deja vacío el de Fuerte (PI.30), escribe 2.5 como duración (PI.21) o −5 como % ejecutado (PI.23). La Vista pasa el valor escrito al Validador antes de pedir a la Persistencia que guarde; el Validador lo rechaza; la Vista muestra el mensaje y restituye el valor anterior. No se guarda nada y no se invoca el Motor de Cálculo. Es el contraste con el principio del Módulo 1 de guardar cada cambio sea válido o no. Cancelar la entrada del valor de la escala no muestra mensaje (PI.30).
+Componentes: Vista, Validador.
+Este escenario cubre las pruebas PI.8 parte iv, PI.21, PI.23 y PI.30 parte i.
+
+**Escenario PI-4: cronograma de una iniciativa**
+
+El estudiante elige la iniciativa 1 en el selector (lista las iniciativas con descripción, en orden de número, J1), escribe el rango del 28/12/2026 al 10/01/2027 y agrega las actividades de la prueba PI.18. La Vista guarda, pasa los datos al Validador y a `calcularCronograma`, que devuelve 14 columnas con sus encabezados y, por actividad, la fecha de fin y las columnas de las barras: Diseño del 28/12/2026 al 30/12/2026 (columnas 1 a 3), Desarrollo del 31/12/2026 al 04/01/2027 (columnas 4 a 8) y Pruebas del 08/01/2027 al 13/01/2027 (barras en las columnas 12 a 14, porque lo demás cae fuera). La fila resumen muestra 28/12/2026 y 13/01/2027, y el segundo se resalta. `dibujarCronograma` pinta todo eso. Cambiar el rango o una actividad repite el mismo camino; "Crear Línea de Tiempo" no es un paso manual.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas PI.16 y PI.18 a PI.20.
+
+**Escenario PI-5: rango o fechas no válidos**
+
+Con ninguna iniciativa elegida, rango incompleto, invertido, de más de 365 días (PI.17) o con una fecha guardada que no es un día real (PI.26 casos a, b y c), no se dibuja la línea de tiempo y la Vista muestra el mensaje que corresponde en su lugar; el Motor de Gráficos no dibuja nada. Las actividades, las fechas y los avances escritos no se pierden. Una actividad con inicio o duración inválidos se marca con error, sin fecha de fin ni barra, la fila resumen la ignora y las demás siguen normales (PI.26 casos d y e). Es la diferencia con el Módulo 1: el error se acota a la unidad o a la actividad afectada y no corta todo el módulo.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo.
+Este escenario cubre las pruebas PI.17 y PI.26. [VERIFICAR] quién produce los mensajes literales (ver Validador).
+
+**Escenario PI-6: seguimiento de una actividad**
+
+El estudiante pulsa "Seguimiento" en la actividad 2. La Vista consulta al Validador si la actividad tiene inicio y fecha de fin; si no, muestra "Defina la Fecha de Inicio y/o la Fecha Final" y no abre la pantalla (PI.21 y PI.26 caso d). Si la tiene, abre la pantalla con la iniciativa, la actividad y sus fechas. Cada avance que el estudiante escribe pasa por el Validador (fecha dentro de las fechas de la actividad y % válido; si no, ocurre el escenario PI-3), se guarda, y `calcularSeguimiento` devuelve el % acumulado y el % restante de cada renglón: 30.00 %, 75.00 % y 100.00 % con 70.00 %, 25.00 % y 0.00 % en el caso A de la prueba PI.22. Con 60 y 70 el acumulado es 130.00 % y el restante −30.00 %, con una advertencia visible y sin bloquear (caso C). Si el estudiante cambia después las fechas de la actividad, los avances que quedan fuera se marcan y se conservan (PI.27). No interviene el Motor de Gráficos.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo.
+Este escenario cubre las pruebas PI.21 a PI.23, PI.26 y PI.27.
+
+**Escenario PI-7: acción que descarta datos, con confirmación**
+
+Las acciones son "−" (siempre, incluso sobre un renglón vacío, PI.31), "Limpiar Datos", "Borrar Prioridades", "Eliminar Actividades" y "Borrar Linea de Tiempo" (PI.25). La Vista pide la confirmación; si se cancela no cambia nada; si se confirma, la Vista pide a la Persistencia que guarde el estado ya reducido (quitar una iniciativa descarta también sus valoraciones, su ficha, su rango, sus actividades y sus avances, PI.5), pasa el estado al Validador y recalcula la unidad afectada. Ejemplo del caso A de la prueba PI.5: al quitar la iniciativa 3, E4 sigue en 10, F108 = 8.10 y el orden es Portal autoservicio (66.67 %), Plan de expansión (33.33 %). Si la acción afecta el cronograma, como "Borrar Linea de Tiempo", el resultado es el estado del escenario PI-5 con rango vacío y el Motor de Gráficos no dibuja la línea de tiempo.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo.
+Este escenario cubre las pruebas PI.1, PI.3, PI.4, PI.5, PI.14, PI.20 y PI.23 en lo que tienen de confirmación, y PI.25 y PI.31.
+
+**Escenario PI-8: exportación a Excel**
+
+Con el módulo en cualquier estado, el usuario pulsa "Exportar". La invalidez de este módulo es por unidad y no del módulo entero, así que la Vista muestra los errores de las unidades inválidas y llama igual al Exportador, que escribe el estado real de cada unidad. Qué contiene el archivo queda abierto [VERIFICAR] para Construction II: qué hojas (listas y fichas, la Casa con sus resultados y el orden, un cronograma y un seguimiento por iniciativa y actividad), si se exporta el cronograma de todas las iniciativas o solo el de la elegida, y qué se escribe para una Casa vacía o inválida. Como referencia, el Módulo 3 exporta dos hojas, "Datos" y "Resultados".
+Componentes: Vista, Validador, Motor de Cálculo, Exportador.
+Este escenario cubre las pruebas: ninguna propia. No hay prueba de aceptación propia del Exportador, igual que en los módulos anteriores.
+
+**Escenario PI-9: recuperación tras recargar**
+
+El estudiante recarga la página con el estado de la prueba PI.24 ya guardado. La Vista pide el estado a la Persistencia, vuelve a llenar listas, fichas, importancias, valoraciones, escala, rango, actividades y avances, y el Validador los revisa. `calcularCasa`, `calcularCronograma` y `calcularSeguimiento` recalculan los mismos resultados de las pruebas PI.6, PI.18 y PI.22, y `dibujarCronograma` vuelve a dibujar la línea de tiempo. Las fechas no cambian de día con ninguna zona horaria. Los datos inválidos de la prueba PI.13 se conservan. Si el almacenamiento está vacío, corrupto o inaccesible, la Persistencia devuelve un estado vacío y la Vista muestra el módulo en blanco. Aplica a este módulo el mismo punto abierto del Módulo 1 (aviso al descartar un estado corrupto).
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas: la PI.24.
+
+Cobertura de componentes por escenario:
+
+| Componente | PI-1 | PI-2 | PI-3 | PI-4 | PI-5 | PI-6 | PI-7 | PI-8 | PI-9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Vista | sí | sí | sí | sí | sí | sí | sí | sí | sí |
+| Validador | sí | sí | sí | sí | sí | sí | sí | sí | sí |
+| Motor de Cálculo | sí | sí | no | sí | sí | sí | sí | sí | sí |
+| Motor de Gráficos | no | no | no | sí | no | no | no | no | sí |
+| Persistencia | sí | sí | no | sí | sí | sí | sí | no | sí |
+| Exportador | no | no | no | no | no | no | no | sí | no |
+
+### 3. Diagramas
+
+**Diagrama de clases**
+
+No se crea un diagrama nuevo. Se editó el `classDiagram` de la Elaboration II del Módulo 1 (arriba, en este documento) para agregar `+calcularCasa(objetivos, iniciativas, valoraciones, escala) ResultadoCasa`, `+calcularCronograma(rango, actividades) ResultadoCronograma` y `+calcularSeguimiento(actividad, avances) ResultadoSeguimiento` a `MotorCalculo`, y `+dibujarCronograma(resultado)` a `MotorGraficos`. Las demás clases y relaciones no cambian.
+
+**Diagrama de secuencia del escenario PI-1: flujo principal de la Casa**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    U->>V: valora cruces y escribe importancias
+    V->>P: guardar(estado)
+    V->>VA: validar(PI, datos)
+    VA-->>V: datos válidos
+    V->>MC: calcularCasa(objetivos, iniciativas, valoraciones, escala)
+    MC-->>V: estado completa, pesos, filas 108 a 110 y orden
+    V-->>U: muestra la cuadrícula, los pesos y el orden
+```
+
+El Motor de Gráficos no interviene: la Casa es parte de la Vista.
+
+**Diagrama de secuencia del escenario PI-3: entrada rechazada en el momento**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant VA as Validador
+    U->>V: escribe un valor que no es válido
+    V->>VA: validar(PI, valor escrito)
+    VA-->>V: rechazado, con el motivo
+    V-->>U: muestra el mensaje y restituye el valor anterior
+```
+
+La Persistencia no se llama: no se guarda nada y el estado guardado no cambia. Tampoco se llama al Motor de Cálculo.
+
+**Diagrama de secuencia del escenario PI-4: cronograma de una iniciativa**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    participant MG as Motor de Gráficos
+    U->>V: elige la iniciativa, escribe el rango y las actividades
+    V->>P: guardar(estado)
+    V->>VA: validar(PI, datos)
+    VA-->>V: datos válidos
+    V->>MC: calcularCronograma(rango, actividades)
+    MC-->>V: columnas, fines y barras por actividad y fila resumen
+    V->>MG: dibujarCronograma(resultado)
+    MG-->>V: línea de tiempo con barras
+    V-->>U: muestra el cronograma
+```
+
+**Diagrama de secuencia del escenario PI-6: seguimiento de una actividad**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    U->>V: pulsa Seguimiento en una actividad
+    V->>VA: validar(PI, fechas de la actividad)
+    alt la actividad tiene inicio y fin
+        VA-->>V: datos válidos
+        V-->>U: abre la pantalla de seguimiento
+        U->>V: escribe un avance
+        V->>VA: validar(PI, avance)
+        VA-->>V: avance válido
+        V->>P: guardar(estado)
+        V->>MC: calcularSeguimiento(actividad, avances)
+        MC-->>V: acumulado, restante y advertencias
+        V-->>U: muestra los renglones
+    else falta inicio o fin
+        V-->>U: muestra el aviso Defina la Fecha de Inicio y/o la Fecha Final
+    end
+```
+
+**Diagrama de secuencia del escenario PI-7: acción que descarta datos, con confirmación**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    U->>V: pulsa una acción que descarta datos
+    V-->>U: pide confirmación
+    alt confirma
+        U->>V: confirma
+        V->>P: guardar(estado reducido)
+        V->>VA: validar(PI, datos)
+        VA-->>V: resultado
+        V->>MC: recalcula la unidad afectada
+        MC-->>V: resultado
+        V-->>U: muestra el estado nuevo
+    else cancela
+        U->>V: cancela
+        V-->>U: no cambia nada
+    end
+```
+
+Los escenarios PI-2, PI-5, PI-8 y PI-9 no tienen diagrama propio. PI-2 sigue la misma secuencia de PI-1 y solo cambia lo que el Motor de Cálculo devuelve (el estado de la Casa) y lo que muestra la Vista. PI-5 sigue la secuencia de PI-4 con otro resultado de `calcularCronograma` (rango no válido o actividad con error) y sin llamar al Motor de Gráficos. PI-8 sigue la misma secuencia del escenario 4 del Módulo 1 y del escenario RE-4 del Módulo 3, con el valor de matriz `"PI"`. PI-9 sigue la misma secuencia del escenario 5 del Módulo 1 y del escenario RE-5 del Módulo 3, con las llamadas `calcularCasa`, `calcularCronograma`, `calcularSeguimiento` y `dibujarCronograma`.
+
+### Puntos nuevos marcados [VERIFICAR] en esta fase
+
+1. Discriminador `matriz`: si se sigue llamando así con el décimo valor `"PI"` o se generaliza el nombre del campo, y si las tres pantallas necesitan funciones de renderizado propias. Se decide en Construction I, junto con la sincronización de la frase de las siglas.
+2. Validador: métodos nuevos y firmas, y quién produce los mensajes literales de la prueba PI.17 (el Validador o `calcularCronograma` como estado). Se decide en Construction I.
+3. Quién clasifica los cuatro estados de la Casa (vacía, sin orden, inválida y completa) y quién deja fuera a los objetivos y las iniciativas sin descripción. Se decide en Construction I.
+4. Forma de `ResultadoCasa`, `ResultadoCronograma` y `ResultadoSeguimiento`, y quién recorta las barras que caen fuera de la línea de tiempo (`calcularCronograma` o `dibujarCronograma`). Se decide en Construction I.
+5. Importancia tecleada inválida: rechazo al escribir o aceptación con marca (la prueba PI.13 fija solo la respuesta si llega). Se decide en Construction I.
+6. Estado guardado: organización de los datos, versión del formato, capacidad en el máximo teórico y qué ve el estudiante si guardar falla. Se decide en Construction I.
+7. Si la iniciativa elegida en el cronograma y la actividad abierta en el seguimiento forman parte del estado guardado. Se decide en Construction I.
+8. Contenido del Excel exportado: hojas, cronogramas de todas las iniciativas o solo el de la elegida, y qué se escribe para una Casa vacía o inválida (escenario PI-8). Se decide en Construction II.
+9. Redacción de los mensajes y avisos, y aspecto de la cuadrícula de 50 por 50, ya abiertos en la Elaboration I de este módulo (puntos 5 y 8 de "Puntos de esta fase"). Se deciden en el diseño.
+10. Siguen abiertos los once puntos para el profesor de la Inception de este módulo y los puntos 12 a 15 de la Elaboration I.
+11. El punto abierto de recuperación de sesión del Módulo 1 (aviso al descartar un estado corrupto) aplica también a este módulo.
