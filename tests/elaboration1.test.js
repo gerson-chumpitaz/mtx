@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -23,7 +23,7 @@ function scriptPorId(id) {
 function cargarApp(contextoExtra) {
   const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
   return vm.runInContext(
-    scriptPorId('app') + '\n;({ Validador, MotorCalculo, MotorGraficos, Persistencia, Exportador, Vista, evaluarMatriz, tieneDescripcion, aDiaNumero, esDuracionValida, esPorcentajeValido, fijarEstado: (nuevo) => { estado = nuevo; } });',
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, MotorGraficos, Persistencia, Exportador, Vista, evaluarMatriz, tieneDescripcion, aDiaNumero, esDuracionValida, esPorcentajeValido, piVacio, piValido, MATRICES, fijarEstado: (nuevo) => { estado = nuevo; } });',
     contexto
   );
 }
@@ -1309,6 +1309,290 @@ prueba('PI.29', 'Descripciones de solo espacios (Motor)', (esperar) => {
 });
 
 // ---------------------------------------------------------------------------
+// Módulo 4, Priorización de Iniciativas (Validador y Persistencia). Los mensajes y los valores esperados se transcriben de la especificación
+// del commit 2 de la Construction II y de "Elaboration I — Módulo 4" de VUP.md; no se derivan de la aplicación.
+const { piVacio, piValido } = app;
+
+// Nombres de los campos de las fichas (parte E del commit 2): del objetivo { definicion, medicion, responsables } y de la iniciativa
+// { porQue, donde, cuando, quien, como, costo }.
+const fichaObjetivoPI = () => ({ definicion: '', medicion: '', responsables: '' });
+const fichaIniciativaPI = () => ({ porQue: '', donde: '', cuando: '', quien: '', como: '', costo: '' });
+const iniciativaPI = (descripcion, rango, actividades) => ({ descripcion, ficha: fichaIniciativaPI(), rango: rango || { inicial: '', final: '' }, actividades: actividades || [] });
+
+// Estado de la guía (prueba PI.6) con la forma de datos.PI.
+const estadoGuiaPI = () => ({
+  objetivos: [
+    { descripcion: 'Reducir tiempo de atención', ficha: fichaObjetivoPI(), importancia: 5 },
+    { descripcion: 'Ampliar cobertura', ficha: fichaObjetivoPI(), importancia: 3 },
+    { descripcion: 'Mejorar clima laboral', ficha: fichaObjetivoPI(), importancia: 2 }
+  ],
+  iniciativas: [iniciativaPI('Plan de expansión'), iniciativaPI('Portal autoservicio'), iniciativaPI('Capacitación')],
+  valoraciones: [[null, 'fuerte', 'debil'], ['fuerte', 'debil', null], [null, null, 'fuerte']],
+  escala: { fuerte: 9, moderada: 5, debil: 3 },
+  iniciativaElegida: null
+});
+// Estado de la prueba PI.18 (iniciativa 1 con el rango de PI.16 y tres actividades) con los avances del caso A de PI.22 en la actividad 2.
+const estadoPI18 = () => {
+  const e = estadoGuiaPI();
+  e.iniciativas[0].rango = { inicial: '2026-12-28', final: '2027-01-10' };
+  e.iniciativas[0].actividades = actividadesPI(false);
+  e.iniciativas[0].actividades[1].avances = avancesA(false);
+  return e;
+};
+const validarPI = (pi) => Validador.validar('PI', pi);
+const detalleCasa = (objetivo, iniciativa) => ({ unidad: 'casa', objetivo, iniciativa, actividad: null, avance: null });
+const detalleCronograma = (iniciativa, actividad) => ({ unidad: 'cronograma', objetivo: null, iniciativa, actividad, avance: null });
+const detalleSeguimiento = (iniciativa, actividad, avance) => ({ unidad: 'seguimiento', objetivo: null, iniciativa, actividad, avance });
+// Comprueba el resultado completo de validar('PI'): errores (mensajes exactos) y detalle en paralelo.
+const comprobarValidacion = (esperar, v, mensajes, detalle, et) => {
+  exactoPI(esperar, v.valido, mensajes.length === 0, et + ': valido');
+  exactoPI(esperar, v.errores, mensajes, et + ': errores');
+  exactoPI(esperar, v.detalle, detalle, et + ': detalle');
+};
+const aceptado = { valido: true, mensaje: null };
+const rechazado = (mensaje) => ({ valido: false, mensaje });
+
+prueba('PI.1', 'Estado limpio del módulo (Persistencia)', (esperar) => {
+  const limpio = { objetivos: [], iniciativas: [], valoraciones: [], escala: { fuerte: 9, moderada: 5, debil: 3 }, iniciativaElegida: null };
+  exactoPI(esperar, piVacio(), limpio, 'piVacio');
+  esperar(piVacio() !== piVacio(), 'piVacio debe devolver un objeto nuevo cada vez');
+  exactoPI(esperar, ['fuerte', 'moderada', 'debil'].map((n) => typeof piVacio().escala[n]), ['number', 'number', 'number'], 'la escala por defecto son números');
+  const almacen = {};
+  const sim = { getItem: (k) => (k in almacen ? almacen[k] : null), setItem: (k, v) => { almacen[k] = String(v); }, removeItem: (k) => { delete almacen[k]; } };
+  exactoPI(esperar, cargarApp({ localStorage: sim }).Persistencia.cargar().datos.PI, limpio, 'el estado nuevo trae el módulo limpio');
+  exactoPI(esperar, cargarApp({ localStorage: sim }).Persistencia.cargar().datos.PI.escala, { fuerte: 9, moderada: 5, debil: 3 }, 'escala por defecto');
+  comprobarValidacion(esperar, validarPI(piVacio()), [], [], 'el módulo limpio es válido');
+});
+
+prueba('PI.8', 'Cambiar el valor de un nivel de la escala (Validador)', (esperar) => {
+  exactoPI(esperar, Validador.validarEntrada('escala', 'abc', { nivel: 'moderada' }), rechazado('El valor de Moderada debe ser un número.'), '"abc" en Moderada');
+  exactoPI(esperar, Validador.validarEntrada('escala', 'abc', { nivel: 'fuerte' }), rechazado('El valor de Fuerte debe ser un número.'), '"abc" en Fuerte');
+  exactoPI(esperar, Validador.validarEntrada('escala', 'abc', { nivel: 'debil' }), rechazado('El valor de Débil debe ser un número.'), '"abc" en Débil');
+  exactoPI(esperar, Validador.validarEntrada('escala', 'abc', null), rechazado('El valor de la escala debe ser un número.'), 'sin contexto');
+  exactoPI(esperar, Validador.validarEntrada('escala', 'abc', { nivel: 'otro' }), rechazado('El valor de la escala debe ser un número.'), 'nivel desconocido');
+  [10, 9, 0, '10', '9', '0', -2, 2.5].forEach((valor) => {
+    exactoPI(esperar, Validador.validarEntrada('escala', valor, { nivel: 'fuerte' }), aceptado, 'se acepta ' + JSON.stringify(valor));
+  });
+});
+
+prueba('PI.13', 'Entradas inválidas (Validador)', (esperar) => {
+  const c = estadoGuiaPI();
+  comprobarValidacion(esperar, validarPI(c), [], [], 'la guía');
+  // (i) la importancia de O2 en -3.
+  c.objetivos[1].importancia = -3;
+  comprobarValidacion(esperar, validarPI(c), ['Objetivo 2: la importancia debe ser un número mayor o igual que 0.'], [detalleCasa(1, null)], '(i)');
+  exactoPI(esperar, c.objetivos[1].importancia, -3, '(i): el valor se conserva');
+  // (ii) además "mucha" en O3: un error por objetivo.
+  c.objetivos[2].importancia = 'mucha';
+  comprobarValidacion(esperar, validarPI(c), [
+    'Objetivo 2: la importancia debe ser un número mayor o igual que 0.', 'Objetivo 3: la importancia debe ser un número mayor o igual que 0.'
+  ], [detalleCasa(1, null), detalleCasa(2, null)], '(ii)');
+  // (iii) corregidas (3 y 2): válido sin pulsar nada.
+  c.objetivos[1].importancia = 3;
+  c.objetivos[2].importancia = 2;
+  comprobarValidacion(esperar, validarPI(c), [], [], '(iii)');
+  // (iv) un nivel que no es Fuerte, Moderada ni Débil en la valoración de O1 con I2.
+  c.valoraciones[0][1] = 'intermedio';
+  comprobarValidacion(esperar, validarPI(c), ['Objetivo 1, Iniciativa 2: la valoración debe ser Fuerte, Moderada o Débil.'], [detalleCasa(0, 1)], '(iv)');
+  exactoPI(esperar, c.valoraciones[0][1], 'intermedio', '(iv): el dato se conserva');
+  c.valoraciones[0][1] = 'Fuerte';
+  comprobarValidacion(esperar, validarPI(c), ['Objetivo 1, Iniciativa 2: la valoración debe ser Fuerte, Moderada o Débil.'], [detalleCasa(0, 1)], '"Fuerte" con mayúscula');
+  c.valoraciones[0][1] = 9;
+  comprobarValidacion(esperar, validarPI(c), ['Objetivo 1, Iniciativa 2: la valoración debe ser Fuerte, Moderada o Débil.'], [detalleCasa(0, 1)], 'un número como nivel');
+  c.valoraciones[0][1] = 'fuerte';
+  comprobarValidacion(esperar, validarPI(c), [], [], '(iv): al restaurar el nivel vuelve a ser válido');
+  // Una importancia 0 y una en blanco no son inválidas.
+  c.objetivos[0].importancia = 0;
+  c.objetivos[1].importancia = '';
+  c.objetivos[2].importancia = null;
+  comprobarValidacion(esperar, validarPI(c), [], [], 'importancias 0, en blanco y null');
+  // Lo que no cuenta no se valida: un objetivo con descripción de solo espacios, con importancia -9 y un nivel inválido en su celda.
+  const d = estadoGuiaPI();
+  d.objetivos[2].descripcion = '   ';
+  d.objetivos[2].importancia = -9;
+  d.valoraciones[2][2] = 'intermedio';
+  comprobarValidacion(esperar, validarPI(d), [], [], 'objetivo sin descripción');
+  const e = estadoGuiaPI();
+  e.iniciativas[2].descripcion = '';
+  e.valoraciones[0][2] = 'intermedio';
+  comprobarValidacion(esperar, validarPI(e), [], [], 'iniciativa sin descripción');
+});
+
+prueba('PI.17', 'Rango no válido y mensajes (Validador)', (esperar) => {
+  const con = (inicial, final) => ({
+    objetivos: [], iniciativas: [iniciativaPI('Plan de expansión', { inicial, final })], valoraciones: [],
+    escala: { fuerte: 9, moderada: 5, debil: 3 }, iniciativaElegida: null
+  });
+  // (b) sin fechas, o con una sola: ausencia no es invalidez.
+  comprobarValidacion(esperar, validarPI(con('', '')), [], [], '(b) sin fechas');
+  comprobarValidacion(esperar, validarPI(con('2027-01-05', '')), [], [], '(b) solo la inicial');
+  comprobarValidacion(esperar, validarPI(con('', '2027-01-05')), [], [], '(b) solo la final');
+  // (c) fecha inicial 10/01/2027 y final 05/01/2027.
+  comprobarValidacion(esperar, validarPI(con('2027-01-10', '2027-01-05')), ['La Fecha Inicial es Mayor que la Fecha Final'], [detalleCronograma(0, null)], '(c)');
+  // (d) del 01/01/2027 al 01/01/2028 (366 días) y (e) el año bisiesto completo (366 días).
+  const limite = 'Esta plantilla solo permite proyectos de hasta 365 dias de duracion.';
+  comprobarValidacion(esperar, validarPI(con('2027-01-01', '2028-01-01')), [limite], [detalleCronograma(0, null)], '(d)');
+  comprobarValidacion(esperar, validarPI(con('2028-01-01', '2028-12-31')), [limite], [detalleCronograma(0, null)], '(e)');
+  // (f) 365 días exactos.
+  comprobarValidacion(esperar, validarPI(con('2027-01-01', '2027-12-31')), [], [], '(f)');
+});
+
+prueba('PI.21', 'Duración inválida (Validador)', (esperar) => {
+  const mensaje = 'La duración debe ser un número entero mayor o igual que 1.';
+  [0, '-2', 2.5, '2.5', 'abc'].forEach((valor) => {
+    exactoPI(esperar, Validador.validarEntrada('duracion', valor, null), rechazado(mensaje), 'se rechaza ' + JSON.stringify(valor));
+  });
+  [1, 5, '5', '', '   ', null].forEach((valor) => {
+    exactoPI(esperar, Validador.validarEntrada('duracion', valor, null), aceptado, 'se acepta ' + JSON.stringify(valor));
+  });
+});
+
+prueba('PI.23', 'Reglas de los avances (Validador)', (esperar) => {
+  const limites = { inicio: '2026-12-31', fin: '2027-01-04' };
+  const fuera = rechazado('Ingrese Fechas entre los límites de la Fecha de Inicio y la Fecha Final mostrados en la parte superior');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '2026-12-30', limites), fuera, 'el día anterior al inicio');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '2027-01-05', limites), fuera, 'el día posterior al fin');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '2026-12-31', limites), aceptado, 'el límite inferior cuenta como dentro');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '2027-01-04', limites), aceptado, 'el límite superior cuenta como dentro');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '2027-01-02', limites), aceptado, 'un día de en medio');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '', limites), aceptado, 'en blanco se acepta');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '2027-02-30', limites), rechazado('La fecha del avance no es una fecha válida.'), 'fecha inexistente');
+  const sinFechas = rechazado('Defina la Fecha de Inicio y/o la Fecha Final');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '2027-01-02', null), sinFechas, 'sin contexto');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '2027-01-02', { inicio: '', fin: '2027-01-04' }), sinFechas, 'sin inicio');
+  exactoPI(esperar, Validador.validarEntrada('fechaAvance', '2027-01-02', { inicio: '2026-12-31', fin: '2027-02-30' }), sinFechas, 'fin inexistente');
+  const mensaje = 'El % ejecutado debe ser un número mayor o igual que 0.';
+  [-5, '-5', 'abc'].forEach((valor) => exactoPI(esperar, Validador.validarEntrada('porcentajeAvance', valor, null), rechazado(mensaje), 'se rechaza ' + JSON.stringify(valor)));
+  [0, '0', 30, '30', 130, '', '   ', null].forEach((valor) => exactoPI(esperar, Validador.validarEntrada('porcentajeAvance', valor, null), aceptado, 'se acepta ' + JSON.stringify(valor)));
+  exactoPI(esperar, Validador.validarEntrada('otro', 1, null), rechazado('Campo desconocido: otro.'), 'campo desconocido');
+});
+
+prueba('PI.24', 'Los datos siguen tras recargar (Persistencia)', (esperar) => {
+  // El estado completo: la guía, las fichas de PI.3 y PI.4, la escala por defecto, el rango de PI.16 con las actividades de PI.18, los avances de PI.22.
+  const pi = estadoGuiaPI();
+  pi.objetivos[1].ficha = { definicion: 'Primera línea\nSegunda línea con "comillas" y d\'apóstrofe', medicion: 'Cantidad de distritos con servicio activo', responsables: 'Gerencia de Operaciones' };
+  pi.iniciativas[2].ficha = { porQue: 'Falta de personal capacitado', donde: 'Sede Lima', cuando: 'Primer trimestre de 2027', quien: 'Recursos Humanos', como: 'Talleres presenciales', costo: '12000 soles' };
+  pi.iniciativas[0].rango = { inicial: '2026-12-28', final: '2027-01-10' };
+  pi.iniciativas[0].actividades = actividadesPI(false);
+  pi.iniciativas[0].actividades[0].avances = [
+    { fecha: '2026-12-30', comentario: 'Revisión', porcentaje: 20 }, { fecha: '2026-12-28', comentario: 'Sin dato', porcentaje: '' }, { fecha: '2026-12-29', comentario: 'Entrega', porcentaje: 30 }
+  ];
+  pi.iniciativas[0].actividades[1].avances = avancesA(false);
+  pi.iniciativas[0].actividades[2].avances = [{ fecha: '2027-01-09', comentario: 'Primera', porcentaje: 60 }, { fecha: '2027-01-12', comentario: 'Segunda', porcentaje: 70 }];
+  pi.iniciativaElegida = 0;
+  const resultados = (p) => JSON.stringify({
+    casa: MotorCalculo.calcularCasa(p.objetivos, p.iniciativas, p.valoraciones, p.escala),
+    cronograma: MotorCalculo.calcularCronograma(p.iniciativas[0].rango, p.iniciativas[0].actividades),
+    seguimientos: p.iniciativas[0].actividades.map((a) => MotorCalculo.calcularSeguimiento(a, a.avances))
+  });
+  const ciclo = (datosPI) => {
+    const almacen = {};
+    const sim = { getItem: (k) => (k in almacen ? almacen[k] : null), setItem: (k, v) => { almacen[k] = String(v); }, removeItem: (k) => { delete almacen[k]; } };
+    const primera = cargarApp({ localStorage: sim }).Persistencia;
+    const estadoGuardado = primera.cargar();
+    estadoGuardado.matrizActiva = 'PI';
+    estadoGuardado.datos.PI = JSON.parse(JSON.stringify(datosPI));
+    esperar(primera.guardar(estadoGuardado) === true, 'guardar debía devolver true');
+    return cargarApp({ localStorage: sim }).Persistencia.cargar();
+  };
+  const recargado = ciclo(pi);
+  exactoPI(esperar, recargado.matrizActiva, 'PI', 'la matriz activa sigue siendo PI');
+  exactoPI(esperar, JSON.stringify(recargado.datos.PI), JSON.stringify(pi), 'datos.PI recargado idéntico al guardado');
+  exactoPI(esperar, recargado.datos.PI.objetivos[1].ficha.definicion, 'Primera línea\nSegunda línea con "comillas" y d\'apóstrofe', 'la ficha con el salto de línea y los caracteres tal cual');
+  exactoPI(esperar, resultados(recargado.datos.PI), resultados(pi), 'los resultados del Motor son idénticos');
+  const antes = validarPI(pi);
+  const despues = validarPI(recargado.datos.PI);
+  exactoPI(esperar, JSON.stringify(despues), JSON.stringify(antes), 'validar(PI) da lo mismo antes y después');
+  exactoPI(esperar, antes.valido, true, 'el estado completo es válido');
+  // Los datos inválidos de PI.13 se conservan tal cual, igual que sus errores.
+  const malo = JSON.parse(JSON.stringify(pi));
+  malo.objetivos[1].importancia = -3;
+  malo.objetivos[2].importancia = 'mucha';
+  malo.valoraciones[0][1] = 'intermedio';
+  malo.escala.fuerte = '';
+  const recargadoMalo = ciclo(malo);
+  exactoPI(esperar, JSON.stringify(recargadoMalo.datos.PI), JSON.stringify(malo), 'los datos inválidos se conservan tal cual');
+  const errMalo = validarPI(malo);
+  exactoPI(esperar, errMalo.errores.length, 4, 'los cuatro errores de los datos inválidos');
+  exactoPI(esperar, JSON.stringify(validarPI(recargadoMalo.datos.PI)), JSON.stringify(errMalo), 'los errores son los mismos tras recargar');
+});
+
+prueba('PI.26', 'Fechas inválidas que llegan guardadas (Validador)', (esperar) => {
+  const base = () => estadoPI18();
+  comprobarValidacion(esperar, validarPI(base()), [], [], 'el estado de PI.18 con los avances del caso A');
+  // (a) fecha inicial inexistente con la final válida.
+  const a = base();
+  a.iniciativas[0].rango.inicial = '2027-02-30';
+  a.iniciativas[0].rango.final = '2027-01-10';
+  comprobarValidacion(esperar, validarPI(a), ['Iniciativa 1: La Fecha Inicial no es una fecha válida.'], [detalleCronograma(0, null)], '(a)');
+  exactoPI(esperar, a.iniciativas[0].rango.inicial, '2027-02-30', '(a): el dato se conserva');
+  a.iniciativas[0].rango.inicial = '2026-12-28';
+  comprobarValidacion(esperar, validarPI(a), [], [], '(a): al restaurar');
+  // (b) fecha final con texto.
+  const b = base();
+  b.iniciativas[0].rango.final = 'mañana';
+  comprobarValidacion(esperar, validarPI(b), ['Iniciativa 1: La Fecha Final no es una fecha válida.'], [detalleCronograma(0, null)], '(b)');
+  // (c) las dos fechas inválidas: un solo mensaje que las identifica.
+  const c = base();
+  c.iniciativas[0].rango = { inicial: '2027-02-30', final: 'mañana' };
+  comprobarValidacion(esperar, validarPI(c), ['Iniciativa 1: La Fecha Inicial y la Fecha Final no son fechas válidas.'], [detalleCronograma(0, null)], '(c)');
+  // (d) inicio de la actividad 2 con el mes 13; un % inválido en un avance de esa actividad no se reporta (la actividad no está completa).
+  const d = base();
+  d.iniciativas[0].actividades[1].inicio = '2026-13-01';
+  d.iniciativas[0].actividades[1].avances[1].porcentaje = 'abc';
+  comprobarValidacion(esperar, validarPI(d), ['Iniciativa 1, Actividad 2: la fecha de inicio no es una fecha válida.'], [detalleCronograma(0, 1)], '(d)');
+  d.iniciativas[0].actividades[1].inicio = '2026-12-31';
+  comprobarValidacion(esperar, validarPI(d), ['Iniciativa 1, Actividad 2, Avance 2: el % ejecutado debe ser un número mayor o igual que 0.'], [detalleSeguimiento(0, 1, 1)], '(d): al restaurar el inicio aparece el error del avance');
+  // (e) duración de la actividad 1 con el texto "dos".
+  const e = base();
+  e.iniciativas[0].actividades[0].duracion = 'dos';
+  comprobarValidacion(esperar, validarPI(e), ['Iniciativa 1, Actividad 1: la duración debe ser un número entero mayor o igual que 1.'], [detalleCronograma(0, 0)], '(e)');
+  e.iniciativas[0].actividades[0].duracion = 3;
+  comprobarValidacion(esperar, validarPI(e), [], [], '(e): al restaurar');
+  // (f) fecha del avance del renglón 2 inexistente.
+  const f = base();
+  f.iniciativas[0].actividades[1].avances[1].fecha = '2027-02-30';
+  comprobarValidacion(esperar, validarPI(f), ['Iniciativa 1, Actividad 2, Avance 2: la fecha no existe en el calendario.'], [detalleSeguimiento(0, 1, 1)], '(f)');
+  // (g) % ejecutado del renglón 2 con el texto "abc".
+  const g = base();
+  g.iniciativas[0].actividades[1].avances[1].porcentaje = 'abc';
+  comprobarValidacion(esperar, validarPI(g), ['Iniciativa 1, Actividad 2, Avance 2: el % ejecutado debe ser un número mayor o igual que 0.'], [detalleSeguimiento(0, 1, 1)], '(g)');
+  g.iniciativas[0].actividades[1].avances[1].porcentaje = 45;
+  comprobarValidacion(esperar, validarPI(g), [], [], '(g): al restaurar 45');
+  // Un solo error por actividad cuando solo un campo es inválido, y ninguno si los dos están en blanco.
+  const h = base();
+  h.iniciativas[0].actividades[2].inicio = '';
+  h.iniciativas[0].actividades[2].duracion = 'abc';
+  comprobarValidacion(esperar, validarPI(h), ['Iniciativa 1, Actividad 3: la duración debe ser un número entero mayor o igual que 1.'], [detalleCronograma(0, 2)], 'inicio en blanco y duración "abc"');
+  h.iniciativas[0].actividades[2].inicio = '2026-13-01';
+  h.iniciativas[0].actividades[2].duracion = '';
+  comprobarValidacion(esperar, validarPI(h), ['Iniciativa 1, Actividad 3: la fecha de inicio no es una fecha válida.'], [detalleCronograma(0, 2)], 'inicio "2026-13-01" y duración en blanco');
+  h.iniciativas[0].actividades[2].inicio = '';
+  h.iniciativas[0].actividades[2].duracion = '';
+  comprobarValidacion(esperar, validarPI(h), [], [], 'inicio y duración en blanco');
+  // Orden: la Casa primero, luego el cronograma y al final el seguimiento.
+  const i = base();
+  i.objetivos[0].importancia = -1;
+  i.iniciativas[0].actividades[0].duracion = 'dos';
+  i.iniciativas[0].actividades[1].avances[0].porcentaje = 'abc';
+  exactoPI(esperar, validarPI(i).detalle.map((x) => x.unidad), ['casa', 'cronograma', 'seguimiento'], 'orden de las unidades');
+});
+
+prueba('PI.30', 'Valor de escala vacío (Validador)', (esperar) => {
+  const mensaje = rechazado('El valor de Fuerte debe ser un número.');
+  exactoPI(esperar, Validador.validarEntrada('escala', '', { nivel: 'fuerte' }), mensaje, 'en blanco');
+  exactoPI(esperar, Validador.validarEntrada('escala', '   ', { nivel: 'fuerte' }), mensaje, 'solo espacios');
+  exactoPI(esperar, Validador.validarEntrada('escala', '9', { nivel: 'fuerte' }), aceptado, '"9" se acepta');
+  // (ii) el valor de Fuerte llega vacío por datos guardados alterados.
+  const c = estadoGuiaPI();
+  c.escala.fuerte = '';
+  comprobarValidacion(esperar, validarPI(c), ['Escala, nivel Fuerte: el valor debe ser un número.'], [detalleCasa(null, null)], 'Fuerte vacío');
+  exactoPI(esperar, c.escala.fuerte, '', 'el valor se conserva');
+  c.escala.fuerte = 9;
+  comprobarValidacion(esperar, validarPI(c), [], [], 'al restaurar 9');
+});
+
+// ---------------------------------------------------------------------------
 // Comprobaciones adicionales (no son pruebas de Elaboration I)
 prueba('X.1', 'Firmas: los seis objetos tienen exactamente los métodos del diagrama de clases de Elaboration II', (esperar, igual) => {
   const diagrama = vupTexto.match(/```mermaid\nclassDiagram([\s\S]*?)```/)[1];
@@ -1557,6 +1841,172 @@ prueba('X.9', 'El Motor de PI no depende de la zona horaria ni del reloj: no lla
   exactoPI(esperar, [copia.p19.actividades[1].barra, copia.p19.actividades[2].barra], [{ desde: 1, hasta: 1 }, { desde: 5, hasta: 10 }], 'PI.19');
   exactoPI(esperar, renglonesSeguimiento(copia.p22, 'acumulado'), [30, 75, 100], 'PI.22 caso A');
   exactoPI(esperar, renglonesSeguimiento(copia.p27, 'fueraDeFechas'), [false, true, true], 'PI.27');
+});
+
+prueba('X.10', 'El marcado coincide con MATRICES: cada valor tiene su sección, sus cuatro contenedores y su botón de navegación', (esperar) => {
+  const matrices = app.MATRICES;
+  exactoPI(esperar, matrices.length, 10, 'cantidad de matrices');
+  exactoPI(esperar, matrices[matrices.length - 1], 'PI', 'la última es PI');
+  matrices.forEach((sigla) => {
+    const inicio = html.indexOf('<section id="matriz-' + sigla.toLowerCase() + '" class="matriz" data-matriz="' + sigla + '"');
+    esperar(inicio >= 0, sigla + ': falta la sección con su id y su data-matriz');
+    if (inicio < 0) return;
+    const seccion = html.slice(inicio, html.indexOf('</section>', inicio));
+    ['formulario', 'errores', 'resultados', 'grafico'].forEach((contenedor) => {
+      esperar(seccion.includes('<div class="' + contenedor + '"></div>'), sigla + ': falta el contenedor ' + contenedor);
+    });
+    esperar(html.includes('<button type="button" data-accion="navegar" data-matriz="' + sigla + '"'), sigla + ': falta el botón de la barra de navegación');
+  });
+  // PI todavía no tiene pantallas: su evaluación provisional es "vacía" y no lanza ninguna excepción.
+  app.fijarEstado(app.Persistencia.cargar());
+  exactoPI(esperar, app.evaluarMatriz('PI'), { estado: 'vacia', errores: [] }, 'evaluarMatriz("PI")');
+});
+
+prueba('X.11', 'Persistencia de PI: estado anterior, estado dañado e iniciativaElegida', (esperar) => {
+  const crear = () => {
+    const almacen = {};
+    const sim = { getItem: (k) => (k in almacen ? almacen[k] : null), setItem: (k, v) => { almacen[k] = String(v); }, removeItem: (k) => { delete almacen[k]; } };
+    return { almacen, cargar: () => cargarApp({ localStorage: sim }).Persistencia.cargar() };
+  };
+  const base = () => crear().cargar();
+  const sinPI = (datos) => JSON.stringify(Object.assign({}, datos, { PI: null }));
+  // (1) Un estado de versión 1 sin datos.PI conserva los otros módulos y recibe piVacio().
+  const a = crear();
+  const estadoViejo = base();
+  estadoViejo.matrizActiva = 'PEYEA';
+  estadoViejo.datos.PEYEA.FF[0].valor = '4';
+  delete estadoViejo.datos.PI;
+  a.almacen['mtx.estado'] = JSON.stringify(estadoViejo);
+  const cargadoA = a.cargar();
+  exactoPI(esperar, cargadoA.datos.PI, piVacio(), '(1) datos.PI nuevo');
+  exactoPI(esperar, [cargadoA.matrizActiva, cargadoA.datos.PEYEA.FF[0].valor], ['PEYEA', '4'], '(1) los otros módulos se conservan');
+  // (2) Un datos.PI dañado se reemplaza por piVacio() y los otros módulos no cambian.
+  const piCompleto = () => {
+    const e = estadoPI18();
+    return e;
+  };
+  const danos = [
+    ['valoraciones con una fila de menos', (p) => { p.valoraciones.pop(); }],
+    ['una fila con una celda de más', (p) => { p.valoraciones[0].push(null); }],
+    ['una celda numérica', (p) => { p.valoraciones[0][1] = 9; }],
+    ['escala sin moderada', (p) => { delete p.escala.moderada; }],
+    ['escala con fuerte null', (p) => { p.escala.fuerte = null; }],
+    ['una ficha con un valor que no es texto', (p) => { p.objetivos[0].ficha.definicion = 5; }],
+    ['un rango null', (p) => { p.iniciativas[0].rango = null; }],
+    ['actividades que no es un arreglo', (p) => { p.iniciativas[0].actividades = {}; }],
+    ['un avance con fecha numérica', (p) => { p.iniciativas[0].actividades[1].avances[0].fecha = 20270101; }],
+    ['iniciativaElegida como texto', (p) => { p.iniciativaElegida = '0'; }]
+  ];
+  danos.forEach(([nombre, danar]) => {
+    const almacenado = crear();
+    const estado = base();
+    estado.matrizActiva = 'PEYEA';
+    estado.datos.PEYEA.FF[0].valor = '4';
+    const pi = piCompleto();
+    danar(pi);
+    estado.datos.PI = pi;
+    almacenado.almacen['mtx.estado'] = JSON.stringify(estado);
+    const cargado = almacenado.cargar();
+    exactoPI(esperar, cargado.datos.PI, piVacio(), nombre + ': datos.PI se reemplaza por piVacio()');
+    exactoPI(esperar, sinPI(cargado.datos), sinPI(estado.datos), nombre + ': los otros módulos no cambian');
+    exactoPI(esperar, cargado.matrizActiva, 'PEYEA', nombre + ': la matriz activa se conserva');
+  });
+  // (3) iniciativaElegida: se conserva si apunta a una iniciativa con descripción y pasa a null en los demás casos, sin descartar el resto.
+  const elegir = (indice, descripcion0) => {
+    const almacenado = crear();
+    const estado = base();
+    const pi = piCompleto();
+    if (descripcion0 !== undefined) pi.iniciativas[0].descripcion = descripcion0;
+    pi.iniciativaElegida = indice;
+    estado.datos.PI = pi;
+    almacenado.almacen['mtx.estado'] = JSON.stringify(estado);
+    return { cargado: almacenado.cargar().datos.PI, original: pi };
+  };
+  const conservada = elegir(0);
+  exactoPI(esperar, conservada.cargado.iniciativaElegida, 0, '(3) apunta a una iniciativa con descripción: se conserva');
+  exactoPI(esperar, JSON.stringify(conservada.cargado), JSON.stringify(conservada.original), '(3) el módulo queda intacto');
+  [['descripción en blanco', 0, ''], ['descripción de solo espacios', 0, '   '], ['fuera de rango (5)', 5], ['fuera de rango (-1)', -1], ['no entera (1.5)', 1.5]].forEach(([nombre, indice, descripcion0]) => {
+    const r = elegir(indice, descripcion0);
+    exactoPI(esperar, r.cargado.iniciativaElegida, null, '(3) ' + nombre + ': pasa a null');
+    exactoPI(esperar, JSON.stringify(Object.assign({}, r.cargado, { iniciativaElegida: null })), JSON.stringify(Object.assign({}, r.original, { iniciativaElegida: null })), '(3) ' + nombre + ': el resto del módulo no se descarta');
+  });
+  // (4) matrizActiva "PI" se acepta; una desconocida descarta todo el estado.
+  const c = crear();
+  const conPI = base();
+  conPI.matrizActiva = 'PI';
+  c.almacen['mtx.estado'] = JSON.stringify(conPI);
+  exactoPI(esperar, c.cargar().matrizActiva, 'PI', '(4) matrizActiva "PI"');
+  const d = crear();
+  const desconocida = base();
+  desconocida.matrizActiva = 'XX';
+  desconocida.datos.PEYEA.FF[0].valor = '4';
+  d.almacen['mtx.estado'] = JSON.stringify(desconocida);
+  const vacio = d.cargar();
+  exactoPI(esperar, [vacio.matrizActiva, vacio.datos.PEYEA.FF[0].valor], ['BCG', ''], '(4) matrizActiva desconocida: estado vacío');
+  // (5) El módulo limpio tiene forma válida; null y un arreglo no.
+  exactoPI(esperar, [piValido(piVacio()), piValido(null), piValido([]), piValido({})], [true, false, false, false], '(5) piValido');
+});
+
+prueba('X.12', 'El Validador y el Motor no discrepan', (esperar) => {
+  const unaIniciativa = (rango, actividades) => ({
+    objetivos: [], iniciativas: [iniciativaPI('Plan de expansión', rango, actividades)], valoraciones: [],
+    escala: { fuerte: 9, moderada: 5, debil: 3 }, iniciativaElegida: null
+  });
+  // (a) Rango: hay error de rango si y solo si el estado es una de las cuatro invalideces.
+  const fechas = ['', '2026-12-28', '2027-02-30', 'mañana', '2027-01-10', '2026-12-01'];
+  const conError = ['fechaInicialInvalida', 'fechaFinalInvalida', 'invertido', 'excede365'];
+  fechas.forEach((inicial) => fechas.forEach((final) => {
+    const rango = { inicial, final };
+    const estadoMotor = MotorCalculo.calcularCronograma(rango, []).estadoRango;
+    const v = validarPI(unaIniciativa(rango, []));
+    const erroresRango = v.detalle.filter((d) => d.unidad === 'cronograma' && d.actividad === null).length;
+    exactoPI(esperar, erroresRango > 0, conError.includes(estadoMotor), 'rango ' + JSON.stringify(rango) + ' (' + estadoMotor + ')');
+    exactoPI(esperar, erroresRango, conError.includes(estadoMotor) ? 1 : 0, 'rango ' + JSON.stringify(rango) + ': un solo mensaje');
+  }));
+  // (b) Actividad: hay error si y solo si la actividad es "invalida", con tantos mensajes como campos presentes e inválidos.
+  ['', '2026-12-31', '2026-13-01', 'abc'].forEach((inicio) => ['', 1, 5, 0, '2.5', 'abc', -1].forEach((duracion) => {
+    const actividad = { descripcion: 'A', responsable: '', inicio, duracion, avances: [] };
+    const estadoMotor = MotorCalculo.calcularCronograma(RANGO_PI, [actividad]).actividades[0].estado;
+    const v = validarPI(unaIniciativa(RANGO_PI, [actividad]));
+    const errores = v.detalle.filter((d) => d.unidad === 'cronograma' && d.actividad === 0).length;
+    const esperados = (['2026-13-01', 'abc'].includes(inicio) ? 1 : 0) + ([0, '2.5', 'abc', -1].includes(duracion) ? 1 : 0);
+    exactoPI(esperar, errores > 0, estadoMotor === 'invalida', 'actividad ' + JSON.stringify([inicio, duracion]) + ' (' + estadoMotor + ')');
+    exactoPI(esperar, errores, esperados, 'actividad ' + JSON.stringify([inicio, duracion]) + ': cantidad de mensajes');
+  }));
+  // (c) Avance de una actividad completa: error de fecha si y solo si fechaInvalida, error de % si y solo si el estado es "invalido".
+  const completa = { descripcion: 'A', responsable: '', inicio: '2026-12-31', duracion: 5, avances: [] };
+  ['', '2027-01-02', '2027-02-30'].forEach((fecha) => ['', '30', '-5', 'abc', 130].forEach((porcentaje) => {
+    const avance = { fecha, comentario: '', porcentaje };
+    const r = MotorCalculo.calcularSeguimiento(completa, [avance]);
+    const v = validarPI(unaIniciativa(RANGO_PI, [Object.assign({}, completa, { avances: [avance] })]));
+    const mensajes = v.errores.filter((m, k) => v.detalle[k].unidad === 'seguimiento');
+    exactoPI(esperar, mensajes.some((m) => m.includes('la fecha no existe')), r.renglones[0].fechaInvalida, 'avance ' + JSON.stringify([fecha, porcentaje]) + ': fecha');
+    exactoPI(esperar, mensajes.some((m) => m.includes('el % ejecutado')), r.estado === 'invalido', 'avance ' + JSON.stringify([fecha, porcentaje]) + ': porcentaje');
+  }));
+});
+
+prueba('X.13', 'Refuerzo del Motor: lo inválido gana a lo ausente y la tolerancia de pasaDe100', (esperar) => {
+  // (a) Rango: lo inválido gana a lo ausente.
+  exactoPI(esperar, MotorCalculo.calcularCronograma({ inicial: '', final: '2027-02-30' }, []).estadoRango, 'fechaFinalInvalida', 'inicial en blanco y final inválida');
+  exactoPI(esperar, MotorCalculo.calcularCronograma({ inicial: '2027-02-30', final: '' }, []).estadoRango, 'fechaInicialInvalida', 'inicial inválida y final en blanco');
+  // (b) Actividad: lo inválido gana a lo incompleto.
+  const r = MotorCalculo.calcularCronograma(RANGO_PI, [
+    { descripcion: 'A', responsable: '', inicio: '', duracion: 'abc', avances: [] },
+    { descripcion: 'B', responsable: '', inicio: '2026-13-01', duracion: '', avances: [] }
+  ]);
+  exactoPI(esperar, r.actividades.map((a) => a.estado), ['invalida', 'invalida'], 'un campo ausente y otro inválido');
+  // (c) La suma en coma flotante de 0.2, 83.9 y 15.9 es 100.00000000000001: la tolerancia nombrada la absorbe.
+  const actividad = { descripcion: 'A', responsable: '', inicio: '2026-12-31', duracion: 5, avances: [] };
+  [[0.2, 83.9, 15.9], ['0.2', '83.9', '15.9']].forEach((porcentajes) => {
+    const avances = porcentajes.map((porcentaje, k) => ({ fecha: ['2027-01-01', '2027-01-02', '2027-01-04'][k], comentario: '', porcentaje }));
+    exactoPI(esperar, renglonesSeguimiento(MotorCalculo.calcularSeguimiento(actividad, avances), 'pasaDe100'), [false, false, false], 'avances ' + JSON.stringify(porcentajes));
+  });
+  exactoPI(esperar, 0.2 + 83.9 + 15.9 > 100, true, 'la suma en coma flotante sí supera 100 por ruido');
+  // Un acumulado que supera 100 por más que el ruido sí pasa de 100.
+  const ruido = MotorCalculo.calcularSeguimiento(actividad, [
+    { fecha: '2027-01-01', comentario: '', porcentaje: 60 }, { fecha: '2027-01-02', comentario: '', porcentaje: 40.00000001 }
+  ]);
+  exactoPI(esperar, renglonesSeguimiento(ruido, 'pasaDe100'), [false, true], 'avances 60 y 40.00000001');
 });
 
 // ---------------------------------------------------------------------------

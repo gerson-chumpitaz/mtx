@@ -99,6 +99,7 @@
       <button type="button" data-accion="navegar" data-matriz="GE">GE</button>
       <button type="button" data-accion="navegar" data-matriz="AE" title="Análisis Estructural">AE</button>
       <button type="button" data-accion="navegar" data-matriz="RADAR" title="Radar Estratégico">RADAR</button>
+      <button type="button" data-accion="navegar" data-matriz="PI" title="Priorización de Iniciativas">PI</button>
     </nav>
     <button id="btn-exportar" type="button" data-accion="exportar">Exportar a Excel</button>
   </header>
@@ -177,6 +178,14 @@
       </div>
       <div class="resultados"></div>
     </section>
+
+    <section id="matriz-pi" class="matriz" data-matriz="PI" hidden>
+      <h2>PI</h2>
+      <div class="formulario"></div>
+      <div class="errores"></div>
+      <div class="resultados"></div>
+      <div class="grafico"></div>
+    </section>
   </main>
 
   <script id="sheetjs">
@@ -219,7 +228,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     // Los seis objetos conservan exactamente las firmas del esqueleto de Construction I.
     // ---------------------------------------------------------------------------
 
-    const MATRICES = ['BCG', 'EFI', 'EFE', 'MPC', 'PEYEA', 'MIE', 'GE', 'AE', 'RADAR'];
+    const MATRICES = ['BCG', 'EFI', 'EFE', 'MPC', 'PEYEA', 'MIE', 'GE', 'AE', 'RADAR', 'PI'];
     const CLAVE_ALMACENAMIENTO = 'mtx.estado';
     const VERSION_ESTADO = 1;
     const TOLERANCIA_PESOS = 0.001;             // Elaboration I, prueba 2.4
@@ -623,6 +632,42 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       return { estado: 'completa', inicio, fin: inicio + aNumero(actividad.duracion) - 1 };
     }
 
+    // PI: única decisión sobre el rango de una iniciativa, usada por el Validador y por calcularCronograma. Devuelve { estado, diaInicial,
+    // diaFinal }: estado es "valido", "sinRango", "fechaInicialInvalida", "fechaFinalInvalida", "invertido" o "excede365" (una fecha presente
+    // e inválida se decide antes que una ausencia, y con las dos inválidas gana la inicial); los días son null si la fecha falta o es inválida.
+    function estadoRangoPI(rango) {
+      const inicialVacia = esVacio(rango.inicial);
+      const finalVacia = esVacio(rango.final);
+      const diaInicial = inicialVacia ? null : aDiaNumero(rango.inicial);
+      const diaFinal = finalVacia ? null : aDiaNumero(rango.final);
+      let estado = 'valido';
+      if (!inicialVacia && diaInicial === null) estado = 'fechaInicialInvalida';
+      else if (!finalVacia && diaFinal === null) estado = 'fechaFinalInvalida';
+      else if (inicialVacia || finalVacia) estado = 'sinRango';
+      else if (diaInicial > diaFinal) estado = 'invertido';
+      else if (diaFinal - diaInicial + 1 > MAX_DIAS_CRONOGRAMA_PI) estado = 'excede365';
+      return { estado, diaInicial, diaFinal };
+    }
+
+    // PI: etiquetas de los niveles de la escala, como las muestran los mensajes.
+    const ETIQUETAS_NIVEL_PI = { fuerte: 'Fuerte', moderada: 'Moderada', debil: 'Débil' };
+
+    // PI: true si el valor de un nivel de la escala es un número finito (cero y los negativos valen; en blanco no).
+    function esValorEscalaValido(valor) {
+      return !esVacio(valor) && Number.isFinite(aNumero(valor));
+    }
+
+    // PI: una lista que falta o no es un arreglo se trata como vacía.
+    function listaPI(valor) {
+      return Array.isArray(valor) ? valor : [];
+    }
+
+    // PI: agrega en paralelo un mensaje a errores y su posición a detalle (índices desde 0, o null si no aplican).
+    function errorPI(errores, detalle, mensaje, unidad, posicion) {
+      errores.push(mensaje);
+      detalle.push(Object.assign({ unidad, objetivo: null, iniciativa: null, actividad: null, avance: null }, posicion));
+    }
+
     // AE: mínimo de dos variables, matriz cuadrada y calificaciones enteras de 0 a 4. La diagonal no cuenta como campo vacío
     // (validar solo le pasa a validarCamposVacios las celdas fuera de la diagonal).
     // [VERIFICAR] Elaboration I del Módulo 2: si una calificación con decimales (por ejemplo 2.5) se rechaza. Aquí sí, como en EFI, EFE y MPC.
@@ -676,6 +721,85 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       return indicesInvalidos;
     }
 
+    // PI, unidad "casa": importancias, valoraciones y valores de la escala. Solo valida lo que cuenta (objetivos e iniciativas con descripción).
+    function erroresCasa(datos, errores, detalle) {
+      const objetivos = listaPI(datos.objetivos);
+      const iniciativas = listaPI(datos.iniciativas);
+      const valoraciones = listaPI(datos.valoraciones);
+      const escala = datos.escala !== null && typeof datos.escala === 'object' ? datos.escala : {};
+      const cuentaObjetivo = objetivos.map((objetivo) => tieneDescripcion(objetivo.descripcion));
+      const cuentaIniciativa = iniciativas.map((iniciativa) => tieneDescripcion(iniciativa.descripcion));
+      objetivos.forEach((objetivo, i) => {
+        if (cuentaObjetivo[i] && !esPorcentajeValido(objetivo.importancia)) {
+          errorPI(errores, detalle, 'Objetivo ' + (i + 1) + ': la importancia debe ser un número mayor o igual que 0.', 'casa', { objetivo: i });
+        }
+      });
+      objetivos.forEach((objetivo, i) => {
+        if (!cuentaObjetivo[i]) return;
+        iniciativas.forEach((iniciativa, j) => {
+          if (!cuentaIniciativa[j]) return;
+          const celda = listaPI(valoraciones[i])[j];
+          if (esVacio(celda) || NIVELES_PI.includes(celda)) return;
+          errorPI(errores, detalle, 'Objetivo ' + (i + 1) + ', Iniciativa ' + (j + 1) + ': la valoración debe ser Fuerte, Moderada o Débil.', 'casa', { objetivo: i, iniciativa: j });
+        });
+      });
+      NIVELES_PI.forEach((nivel) => {
+        if (!esValorEscalaValido(escala[nivel])) {
+          errorPI(errores, detalle, 'Escala, nivel ' + ETIQUETAS_NIVEL_PI[nivel] + ': el valor debe ser un número.', 'casa', {});
+        }
+      });
+    }
+
+    // PI, unidad "cronograma": el rango de cada iniciativa que cuenta y sus actividades inválidas. La ausencia no es error.
+    function erroresCronograma(datos, errores, detalle) {
+      listaPI(datos.iniciativas).forEach((iniciativa, k) => {
+        if (!tieneDescripcion(iniciativa.descripcion)) return;
+        const rango = iniciativa.rango !== null && typeof iniciativa.rango === 'object' ? iniciativa.rango : {};
+        const prefijo = 'Iniciativa ' + (k + 1) + ': ';
+        let mensaje = null;
+        switch (estadoRangoPI(rango).estado) {
+          case 'invertido': mensaje = 'La Fecha Inicial es Mayor que la Fecha Final'; break;
+          case 'excede365': mensaje = 'Esta plantilla solo permite proyectos de hasta 365 dias de duracion.'; break;
+          case 'fechaInicialInvalida':
+            mensaje = !esVacio(rango.final) && aDiaNumero(rango.final) === null
+              ? prefijo + 'La Fecha Inicial y la Fecha Final no son fechas válidas.'
+              : prefijo + 'La Fecha Inicial no es una fecha válida.';
+            break;
+          case 'fechaFinalInvalida': mensaje = prefijo + 'La Fecha Final no es una fecha válida.'; break;
+        }
+        if (mensaje !== null) errorPI(errores, detalle, mensaje, 'cronograma', { iniciativa: k });
+        listaPI(iniciativa.actividades).forEach((actividad, l) => {
+          if (evaluarActividadPI(actividad).estado !== 'invalida') return;
+          const donde = 'Iniciativa ' + (k + 1) + ', Actividad ' + (l + 1) + ': ';
+          if (!esVacio(actividad.inicio) && aDiaNumero(actividad.inicio) === null) {
+            errorPI(errores, detalle, donde + 'la fecha de inicio no es una fecha válida.', 'cronograma', { iniciativa: k, actividad: l });
+          }
+          if (!esVacio(actividad.duracion) && !esDuracionValida(actividad.duracion)) {
+            errorPI(errores, detalle, donde + 'la duración debe ser un número entero mayor o igual que 1.', 'cronograma', { iniciativa: k, actividad: l });
+          }
+        });
+      });
+    }
+
+    // PI, unidad "seguimiento": las fechas y los % de los avances, solo en las actividades completas (en las demás la pantalla no abre).
+    function erroresSeguimiento(datos, errores, detalle) {
+      listaPI(datos.iniciativas).forEach((iniciativa, k) => {
+        if (!tieneDescripcion(iniciativa.descripcion)) return;
+        listaPI(iniciativa.actividades).forEach((actividad, l) => {
+          if (evaluarActividadPI(actividad).estado !== 'completa') return;
+          listaPI(actividad.avances).forEach((avance, m) => {
+            const donde = 'Iniciativa ' + (k + 1) + ', Actividad ' + (l + 1) + ', Avance ' + (m + 1) + ': ';
+            if (!esVacio(avance.fecha) && aDiaNumero(avance.fecha) === null) {
+              errorPI(errores, detalle, donde + 'la fecha no existe en el calendario.', 'seguimiento', { iniciativa: k, actividad: l, avance: m });
+            }
+            if (!esPorcentajeValido(avance.porcentaje)) {
+              errorPI(errores, detalle, donde + 'el % ejecutado debe ser un número mayor o igual que 0.', 'seguimiento', { iniciativa: k, actividad: l, avance: m });
+            }
+          });
+        });
+      });
+    }
+
     const Validador = {
       validar(matriz, datos) {
         if (!MATRICES.includes(matriz)) {
@@ -691,14 +815,16 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         // En AE se revisan solo las celdas fuera de la diagonal: la diagonal es null por diseño y las marcas pueden ser null.
         // En RADAR no se revisan los campos vacíos: una característica sin calificar es un estado normal de trabajo en progreso
         // (el componente queda "incompleto" o "vacío"), nunca un error.
-        if (matriz !== 'RADAR' && !Validador.validarCamposVacios(matriz === 'AE' ? celdasFueraDeDiagonalAE(datos) : datos)) {
+        if (matriz !== 'RADAR' && matriz !== 'PI' && !Validador.validarCamposVacios(matriz === 'AE' ? celdasFueraDeDiagonalAE(datos) : datos)) {
           errores.push('Hay campos vacíos: complete todos los campos antes de calcular.');
         }
         let indicesInvalidos;
+        const detalle = [];
         switch (matriz) {
           case 'BCG': erroresBCG(datos, errores); break;
           case 'AE': erroresAE(datos, errores); break;
           case 'RADAR': indicesInvalidos = erroresRadar(datos, errores); break;
+          case 'PI': erroresCasa(datos, errores, detalle); erroresCronograma(datos, errores, detalle); erroresSeguimiento(datos, errores, detalle); break;
           case 'EFI':
           case 'EFE': erroresPonderados(datos, errores); break;
           case 'MPC': erroresMPC(datos, errores); break;
@@ -708,6 +834,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         const validacion = { valido: errores.length === 0, errores };
         // Solo RADAR necesita saber qué características fallaron: calcularRadar marca "inválido" a su componente y calcula los demás.
         if (matriz === 'RADAR') validacion.indicesInvalidos = indicesInvalidos;
+        // PI: un elemento de detalle por cada mensaje, en el mismo orden (unidad y posición del error; ver Construction I del Módulo 4).
+        if (matriz === 'PI') validacion.detalle = detalle;
         return validacion;
       },
       // true si los pesos son números entre 0 y 1 y suman 1 dentro de la tolerancia (prueba 2.4 de Elaboration I).
@@ -737,6 +865,36 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           return !esVacio(valor);
         };
         return revisar(datos);
+      },
+      // PI. campo: "escala", "duracion", "fechaAvance" o "porcentajeAvance"; valor llega como número o texto; contexto: { nivel } para "escala"
+      // ("fuerte", "moderada" o "debil"), { inicio, fin } (AAAA-MM-DD, las fechas de la actividad) para "fechaAvance" y null para los demás.
+      // Devuelve { valido, mensaje }: mensaje es null si el valor se acepta. Es la puerta de los campos que se rechazan al escribir.
+      validarEntrada(campo, valor, contexto) {
+        const rechazo = (mensaje) => ({ valido: false, mensaje });
+        const aceptado = { valido: true, mensaje: null };
+        switch (campo) {
+          case 'escala': {
+            if (esValorEscalaValido(valor)) return aceptado;
+            const etiqueta = contexto !== null && typeof contexto === 'object' && NIVELES_PI.includes(contexto.nivel) ? ETIQUETAS_NIVEL_PI[contexto.nivel] : null;
+            return rechazo(etiqueta === null ? 'El valor de la escala debe ser un número.' : 'El valor de ' + etiqueta + ' debe ser un número.');
+          }
+          case 'duracion':
+            return esVacio(valor) || esDuracionValida(valor) ? aceptado : rechazo('La duración debe ser un número entero mayor o igual que 1.');
+          case 'fechaAvance': {
+            if (esVacio(valor)) return aceptado;
+            const dia = aDiaNumero(valor);
+            if (dia === null) return rechazo('La fecha del avance no es una fecha válida.');
+            const inicio = aDiaNumero(contexto ? contexto.inicio : null);
+            const fin = aDiaNumero(contexto ? contexto.fin : null);
+            if (inicio === null || fin === null) return rechazo('Defina la Fecha de Inicio y/o la Fecha Final');
+            if (dia < inicio || dia > fin) return rechazo('Ingrese Fechas entre los límites de la Fecha de Inicio y la Fecha Final mostrados en la parte superior');
+            return aceptado;
+          }
+          case 'porcentajeAvance':
+            return esPorcentajeValido(valor) ? aceptado : rechazo('El % ejecutado debe ser un número mayor o igual que 0.');
+          default:
+            return rechazo('Campo desconocido: ' + campo + '.');
+        }
       }
     };
 
@@ -1031,16 +1189,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       //   resumen:     { inicio, fin, inicioResaltado, finResaltado }: inicio más temprano y fin más tardío entre las actividades
       //                completas; los resaltados son true solo si el rango es válido y difieren de las fechas del rango.
       calcularCronograma(rango, actividades) {
-        const inicialVacia = esVacio(rango.inicial);
-        const finalVacia = esVacio(rango.final);
-        const diaInicial = inicialVacia ? null : aDiaNumero(rango.inicial);
-        const diaFinal = finalVacia ? null : aDiaNumero(rango.final);
-        let estadoRango = 'valido';
-        if (!inicialVacia && diaInicial === null) estadoRango = 'fechaInicialInvalida';
-        else if (!finalVacia && diaFinal === null) estadoRango = 'fechaFinalInvalida';
-        else if (inicialVacia || finalVacia) estadoRango = 'sinRango';
-        else if (diaInicial > diaFinal) estadoRango = 'invertido';
-        else if (diaFinal - diaInicial + 1 > MAX_DIAS_CRONOGRAMA_PI) estadoRango = 'excede365';
+        const { estado: estadoRango, diaInicial, diaFinal } = estadoRangoPI(rango);
         const valido = estadoRango === 'valido';
         const columnas = [];
         if (valido) {
@@ -1477,6 +1626,37 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         radar.calificaciones.every((c) => c === null || typeof c === 'number' || typeof c === 'string');
     }
 
+    // PI: estado limpio del módulo (prueba PI.1): sin objetivos ni iniciativas y con la escala por defecto. Ver "Forma de estado.datos.PI" en Construction I del Módulo 4.
+    function piVacio() {
+      return { objetivos: [], iniciativas: [], valoraciones: [], escala: { fuerte: 9, moderada: 5, debil: 3 }, iniciativaElegida: null };
+    }
+
+    // PI: revisa solo la forma (listas y tipos), nunca los rangos, para que los valores inválidos se conserven (D6). No comprueba máximos.
+    function piValido(pi) {
+      const esObjeto = (valor) => valor !== null && typeof valor === 'object' && !Array.isArray(valor);
+      const esTexto = (valor) => typeof valor === 'string';
+      const nuloNumeroOTexto = (valor) => valor === null || typeof valor === 'number' || typeof valor === 'string';
+      const esFicha = (ficha) => esObjeto(ficha) && Object.values(ficha).every(esTexto);
+      if (!esObjeto(pi) || !Array.isArray(pi.objetivos) || !Array.isArray(pi.iniciativas) || !Array.isArray(pi.valoraciones)) return false;
+      const objetivosValidos = pi.objetivos.every((o) => esObjeto(o) && esTexto(o.descripcion) && esFicha(o.ficha) && nuloNumeroOTexto(o.importancia));
+      const avanceValido = (a) => esObjeto(a) && esTexto(a.fecha) && esTexto(a.comentario) && nuloNumeroOTexto(a.porcentaje);
+      const actividadValida = (a) => esObjeto(a) && esTexto(a.descripcion) && esTexto(a.responsable) && esTexto(a.inicio) && nuloNumeroOTexto(a.duracion) &&
+        Array.isArray(a.avances) && a.avances.every(avanceValido);
+      const iniciativasValidas = pi.iniciativas.every((i) => esObjeto(i) && esTexto(i.descripcion) && esFicha(i.ficha) && esObjeto(i.rango) &&
+        esTexto(i.rango.inicial) && esTexto(i.rango.final) && Array.isArray(i.actividades) && i.actividades.every(actividadValida));
+      const valoracionesValidas = pi.valoraciones.length === pi.objetivos.length &&
+        pi.valoraciones.every((fila) => Array.isArray(fila) && fila.length === pi.iniciativas.length && fila.every((c) => c === null || esTexto(c)));
+      const escalaValida = esObjeto(pi.escala) && ['fuerte', 'moderada', 'debil'].every((n) => typeof pi.escala[n] === 'number' || esTexto(pi.escala[n]));
+      return objetivosValidos && iniciativasValidas && valoracionesValidas && escalaValida &&
+        (pi.iniciativaElegida === null || typeof pi.iniciativaElegida === 'number');
+    }
+
+    // PI: true si iniciativaElegida es null o un índice entero que apunta a una iniciativa con descripción (D7).
+    function iniciativaElegidaValida(pi) {
+      const indice = pi.iniciativaElegida;
+      return indice === null || (Number.isInteger(indice) && indice >= 0 && indice < pi.iniciativas.length && tieneDescripcion(pi.iniciativas[indice].descripcion));
+    }
+
     function estadoVacio() {
       const dos = (fabrica) => [fabrica(), fabrica()];
       return {
@@ -1502,7 +1682,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           MIE: {},
           GE: {},
           AE: aeVacio(),
-          RADAR: radarVacio()
+          RADAR: radarVacio(),
+          PI: piVacio()
         }
       };
     }
@@ -1544,6 +1725,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           if (!aeValido(estado.datos.AE)) estado.datos.AE = aeVacio();
           // Igual para RADAR: un estado guardado antes del módulo no trae datos.RADAR (o lo trae dañado): se completa con 56 null.
           if (!radarValido(estado.datos.RADAR)) estado.datos.RADAR = radarVacio();
+          // Igual para PI: sin datos.PI (o dañado) se completa con piVacio(); si es válido, iniciativaElegida pasa a null cuando no apunta a una iniciativa con descripción.
+          if (!piValido(estado.datos.PI)) estado.datos.PI = piVacio();
+          else if (!iniciativaElegidaValida(estado.datos.PI)) estado.datos.PI.iniciativaElegida = null;
           return estado;
         } catch (error) {
           return estadoVacio();    // vacío, corrupto o inaccesible
@@ -2021,6 +2205,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     // Valida y calcula una matriz. Devuelve { estado: 'ok' | 'vacia' | 'invalida' | 'pendiente', ... }.
     function evaluarMatriz(matriz) {
       if (matriz === 'GE') return { estado: 'pendiente', errores: [] };
+      // Provisional: PI todavía no tiene pantallas. Lo reemplaza evaluarPI en el commit 4 de la Construction II del Módulo 4.
+      if (matriz === 'PI') return { estado: 'vacia', errores: [] };
       let datos;
       if (matriz === 'MIE') {
         const derivados = derivarMIE();

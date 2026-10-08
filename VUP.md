@@ -4710,3 +4710,78 @@ Zona horaria: X.9 pasa. Además se repitió la suite completa con la zona horari
 8. `fila110` igual a 0 cuando no hay valoraciones que cuenten: confirma la suposición del punto 1 de la Construction I, que sigue [VERIFICAR].
 
 Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
+
+### Segundo bloque: el Validador y la Persistencia
+
+Este bloque cubre el Validador de Priorización de Iniciativas (`validarEntrada` y el caso `'PI'` de `validar`) y su Persistencia (`piVacio`, `piValido`, el estado vacío y `cargar`). Incluye también una puerta mínima de PI en la Vista: la sección del marcado, el botón de navegación y una rama provisional de `evaluarMatriz`. Es una corrección del plan de los siete commits: al agregar `"PI"` a `MATRICES`, la rutina de arranque, que recorre `MATRICES` y busca en el marcado la sección de cada valor, fallaba al abrir la aplicación en el navegador, y la suite automática no lo detectaba porque nunca ejecuta el arranque. Nada más de la Vista cambia; el commit 4 reemplaza la rama provisional por `evaluarPI`. Además se factoriza `estadoRangoPI` fuera de `calcularCronograma`, sin cambiar el comportamiento del Motor, para que el Validador y el Motor decidan el rango con la misma función.
+
+#### 1. Qué se implementó
+
+| Pieza | Estado |
+|---|---|
+| Puerta mínima de PI | `"PI"` es el décimo y último valor de `MATRICES`; hay un botón de navegación después del de RADAR y una sección `matriz-pi` con sus cuatro contenedores vacíos (`formulario`, `errores`, `resultados` y `grafico`); y `evaluarMatriz('PI')` devuelve provisionalmente el estado "vacía" con una línea que dice que la reemplaza `evaluarPI` en el commit 4. Ni `renderFormulario`, ni `renderResultados`, ni `despacharEvento`, ni el CSS, ni el Exportador cambian. |
+| `estadoRangoPI` | Función suelta junto a los ayudantes de PI. Decide el estado del rango y los días de cada fecha; `calcularCronograma` la usa en lugar de su decisión en línea y el resto del método no cambia. Las pruebas del Motor del commit 1 siguen dando el mismo resultado. |
+| `Validador.validarEntrada(campo, valor, contexto)` | Método público nuevo, después de `validarCamposVacios`. Cubre los campos `"escala"`, `"duracion"`, `"fechaAvance"` y `"porcentajeAvance"`. |
+| `validar('PI', datos)` | Caso nuevo con tres auxiliares privadas, `erroresCasa`, `erroresCronograma` y `erroresSeguimiento`, después de `erroresRadar`, más las auxiliares `ETIQUETAS_NIVEL_PI`, `esValorEscalaValido`, `listaPI` y `errorPI` junto a los ayudantes de PI. Devuelve `{ valido, errores, detalle }`; las otras nueve matrices no devuelven `detalle`. |
+| Persistencia | `piVacio`, `piValido` e `iniciativaElegidaValida` junto a `radarVacio` y `radarValido`; `estadoVacio` suma `PI`; `cargar` completa o reemplaza `datos.PI` y normaliza `iniciativaElegida`. No cambian `VERSION_ESTADO`, la clave, `esEstadoValido`, `guardar` ni `limpiar`. |
+| Pruebas automáticas | 13 pruebas nuevas en `elaboration1.test.js`: PI.1 y PI.24 (Persistencia); PI.8, PI.13, PI.17, PI.21, PI.23, PI.26 y PI.30 (Validador); X.10 (el marcado coincide con `MATRICES`), X.11 (Persistencia de PI), X.12 (el Validador y el Motor no discrepan) y X.13 (refuerzo del Motor). Las 13 pasan. |
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **La puerta mínima y su razón.** Mientras la Vista no conozca PI, `evaluarMatriz('PI')` devuelve "vacía" sin errores. Así la aplicación abre sin lanzar excepciones con `"PI"` en `MATRICES`, y la prueba X.10 comprueba que cada valor de `MATRICES` tenga su sección, sus cuatro contenedores y su botón, para que ese error no pueda volver sin que la suite lo note.
+- **`estadoRangoPI` como única decisión del rango.** Devuelve el estado y los días de cada fecha (null si falta o es inválida). La usan el Motor y el Validador, de modo que no pueden discrepar (D4); X.12 lo comprueba con el producto de seis fechas consigo mismo.
+- **Los blancos.** `validarEntrada` acepta el blanco en la duración (la actividad queda incompleta), en la fecha de un avance y en el % ejecutado (cuenta 0), porque ausencia no es invalidez. Rechaza el blanco, y también el texto de solo espacios, en el valor de la escala.
+- **130 % se acepta al escribir.** El % ejecutado no tiene tope: la advertencia por pasar de 100 % la muestra el Motor, no el Validador.
+- **El contexto de cada campo.** `"escala"` recibe `{ nivel }`, `"fechaAvance"` recibe `{ inicio, fin }` (las fechas de la actividad en AAAA-MM-DD) y `"duracion"` y `"porcentajeAvance"` reciben null. Sin contexto, o con un nivel desconocido, el mensaje de la escala dice "la escala"; sin fechas de actividad, la fecha de un avance se rechaza pidiendo definirlas.
+- **El orden de los errores.** Primero todos los de la Casa, luego los del cronograma y al final los del seguimiento; dentro de cada unidad, por iniciativa y luego por posición. En la Casa: las importancias, luego las valoraciones y al final la escala.
+- **Solo se valida lo que cuenta.** Un objetivo o una iniciativa cuenta si tiene descripción (`tieneDescripcion`); las importancias, las valoraciones, los rangos y las actividades de lo que no cuenta no se validan. El seguimiento se valida solo en las actividades completas, porque en las demás la pantalla no abre.
+- **Los niveles exactos.** Una valoración es válida si es "fuerte", "moderada" o "debil" escritos exactamente así en minúscula, o si está en blanco (sin relación). "Fuerte" con mayúscula y un número son errores.
+- **Mensajes literales del Excel y de diseño.** Son literales del Excel "La Fecha Inicial es Mayor que la Fecha Final", "Esta plantilla solo permite proyectos de hasta 365 dias de duracion.", "Defina la Fecha de Inicio y/o la Fecha Final" e "Ingrese Fechas entre los límites de la Fecha de Inicio y la Fecha Final mostrados en la parte superior". Todos los demás mensajes de este bloque son de diseño y se pueden retocar sin tocar las pruebas de la Elaboration I.
+- **El mensaje único de las dos fechas inválidas.** Cuando las dos fechas del rango son inválidas, el Validador devuelve un solo mensaje que las identifica a las dos, con el estado "fechaInicialInvalida" del Motor.
+- **La forma de `detalle`.** Tiene la forma de D2, `{ unidad, objetivo, iniciativa, actividad, avance }`, con posiciones desde 0 o null. No identifica el nivel de la escala: lo dice el mensaje, y su `detalle` lleva todos los campos en null.
+- **Los nombres de los campos de las fichas.** La ficha del objetivo es `{ definicion, medicion, responsables }` y la de la iniciativa `{ porQue, donde, cuando, quien, como, costo }`. Con esto se cierra, para la ficha, el punto 8 de la Construction I; queda abierto lo que devuelve exactamente `evaluarPI`. No hay código que use estos nombres todavía: se fijan en las pruebas y los usará la Vista en el commit 4.
+- **Lo que revisa `piValido` y lo que no.** Revisa solo la forma (listas y tipos) y nunca los rangos, para que los valores inválidos se conserven al recargar: que `valoraciones` tenga una fila por objetivo y una posición por iniciativa, que cada celda sea null o texto (cualquier texto), que la escala tenga los tres niveles como número o texto, que las fichas sean objetos con valores de texto y que `iniciativaElegida` sea null o un número. No comprueba los máximos de 50 objetivos, 50 iniciativas, 50 actividades y 20 avances.
+- **La normalización de `iniciativaElegida`.** Si `datos.PI` tiene forma válida, `iniciativaElegida` pasa a null cuando no es un entero que apunte a una iniciativa existente con descripción, sin descartar el resto del módulo. Si `datos.PI` falta o está dañado, se reemplaza por `piVacio()` sin tocar los otros módulos.
+
+#### 3. Verificación
+
+La suite se ejecuta con `node` sobre el archivo `elaboration1.test.js` de la carpeta de pruebas. Resultado final: 81 de 82 comprobaciones correctas. El único fallo es X.1, cuyo mensaje ya no menciona al `Validador` ni a `MotorCalculo` y sigue enumerando solo a `MotorGraficos` (falta `dibujarCronograma`), que llega en un commit posterior. Las 68 comprobaciones correctas anteriores siguen correctas.
+
+Qué comprueba cada grupo de pruebas nuevas:
+
+- **PI.1 y PI.24 (Persistencia).** El estado limpio del módulo, y guardar y recargar el estado completo de la guía (con las fichas, el rango, las actividades, los avances, `iniciativaElegida` y `matrizActiva`): los datos vuelven idénticos, con el salto de línea y los caracteres tal cual, y los resultados del Motor y de `validar('PI')` son los mismos; los datos inválidos de PI.13 también se conservan.
+- **PI.8, PI.21, PI.23 y PI.30 (`validarEntrada`).** Los mensajes exactos y los casos aceptados y rechazados de la escala, la duración, la fecha de un avance (con los límites incluidos) y el % ejecutado.
+- **PI.13, PI.17 y PI.26 (`validar('PI')`).** Los mensajes exactos y el `detalle` de las entradas inválidas de la Casa, del rango y de las actividades y los avances; que corregir el dato devuelve el estado válido; y que lo que no cuenta no se valida.
+- **X.10.** Cada valor de `MATRICES` tiene su sección, sus cuatro contenedores y su botón, `MATRICES` tiene 10 valores con `"PI"` al final, y `evaluarMatriz('PI')` devuelve el estado "vacía".
+- **X.11.** `cargar` con un estado anterior sin `datos.PI`, con diez daños distintos de `datos.PI`, con seis casos de `iniciativaElegida`, con `matrizActiva` igual a `"PI"` y con una `matrizActiva` desconocida.
+- **X.12.** El Validador y el Motor no discrepan: sobre el producto de seis fechas del rango consigo mismo, el producto de las inicios y duraciones de una actividad, y el producto de fechas y % de un avance.
+- **X.13.** Tres comportamientos del Motor que el bloque anterior dejó sin prueba: lo inválido gana a lo ausente en el rango y en la actividad, y la tolerancia de `pasaDe100`.
+
+Diez mutaciones, cada una sobre una copia del proyecto completo fuera del repositorio. Todas hicieron fallar comprobaciones nuevas:
+
+- **(a) El límite de 365 días con mayor o igual:** fallaron 7 comprobaciones en 3 pruebas (PI.16, PI.17 y PI.20).
+- **(b) Los límites de las fechas de la actividad excluidos en `fechaAvance`:** fallaron 2, en PI.23.
+- **(c) El blanco aceptado en `escala`:** fallaron 6 en 2 pruebas (PI.24 y PI.30).
+- **(d) `erroresCasa` valida también lo que no cuenta:** fallaron 3, en PI.13.
+- **(e) `erroresSeguimiento` valida también las actividades no completas:** fallaron 2, en PI.26.
+- **(f) `piValido` sin las dimensiones de `valoraciones`:** fallaron 2, en X.11.
+- **(g) `cargar` sin normalizar `iniciativaElegida`:** fallaron 5, en X.11.
+- **(h) En `estadoRangoPI`, la ausencia gana a lo inválido:** fallaron 2, en X.13.
+- **(i) En `evaluarActividadPI`, "incompleta" gana a "invalida":** fallaron 13 en 3 pruebas (PI.26, X.12 y X.13).
+- **(j) `pasaDe100` sin tolerancia:** fallaron 2, en X.13.
+
+Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta máquina (Node siguió mostrando la zona local); se fijó la zona dentro del proceso, antes de cargar la aplicación, y en cada corrida se verificó el nombre de la zona efectiva y el desfase local del 14/03/2027. Con Nueva York, Madrid y Auckland la suite da 81 de 82, con el mismo único fallo en X.1 y con la salida idéntica entre las tres corridas.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+1. Los blancos que `validarEntrada` acepta: duración, fecha de un avance y % ejecutado en blanco. Ninguna prueba de la Elaboration I los fija.
+2. Una valoración inválida en una celda de un objetivo o de una iniciativa que no cuenta no es error.
+3. Un % ejecutado o una fecha de avance inválidos en una actividad incompleta o inválida no se reportan hasta que la actividad esté completa.
+4. Un rango o una actividad inválidos en una iniciativa sin descripción no se reportan.
+5. "Fuerte" con mayúscula es un nivel inválido; solo valen los tres niveles en minúscula.
+6. `detalle` no identifica el nivel de la escala: solo lo dice el mensaje.
+7. `piValido` no comprueba los máximos de 50 objetivos, 50 iniciativas, 50 actividades y 20 avances.
+8. El texto del mensaje cuando las dos fechas del rango son inválidas es de diseño.
+9. X.13 fija ahora tres comportamientos del Motor que el bloque anterior marcó como sin prueba (lo inválido gana a lo ausente en el rango y en la actividad, y la tolerancia de `pasaDe100`); siguen siendo [VERIFICAR] porque ninguna prueba de la Elaboration I los fija.
+
+Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
