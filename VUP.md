@@ -4113,23 +4113,23 @@ Relación con las pruebas de Elaboration I de este módulo. Se usa una tabla apa
 | PI.3 | No interviene | Vista (fichas, texto tal cual y "Limpiar Datos") y Persistencia |
 | PI.4 | No interviene | Vista (fichas, texto tal cual y "Limpiar Datos") y Persistencia |
 | PI.5 | `calcularCasa` | Vista y Persistencia (descarta lo que dependía) |
-| PI.6 | `calcularCasa` | |
-| PI.7 | `calcularCasa` | |
+| PI.6 | `calcularCasa` | Vista |
+| PI.7 | `calcularCasa` | Vista |
 | PI.8 | `calcularCasa` | Validador (rechazo de "abc") y Vista |
-| PI.9 | `calcularCasa` | |
+| PI.9 | `calcularCasa` | Vista |
 | PI.10 | `calcularCasa` | Vista (cuadrícula de 50 por 50 usable) |
 | PI.11 | `calcularCasa` | Vista (aviso) |
 | PI.12 | `calcularCasa` | Vista (aviso) |
 | PI.13 | `calcularCasa` (estado "inválida") | Validador y Vista |
 | PI.14 | `calcularCasa` | Vista (confirmación) y Persistencia |
 | PI.15 | `calcularCasa` (estado "vacía") | Vista |
-| PI.16 | `calcularCronograma` y `dibujarCronograma` | |
+| PI.16 | `calcularCronograma` y `dibujarCronograma` | Vista |
 | PI.17 | `calcularCronograma` | Validador (según se decida) y Vista (mensajes) |
-| PI.18 | `calcularCronograma` y `dibujarCronograma` | |
-| PI.19 | `calcularCronograma` y `dibujarCronograma` | |
-| PI.20 | `calcularCronograma` y `dibujarCronograma` | Vista (máximo y "Eliminar Actividades") y Persistencia |
-| PI.21 | No interviene | Validador (duración inválida) y Vista (seguimiento sin fechas) |
-| PI.22 | `calcularSeguimiento` | |
+| PI.18 | `calcularCronograma` y `dibujarCronograma` | Vista |
+| PI.19 | `calcularCronograma` y `dibujarCronograma` | Vista |
+| PI.20 | `calcularCronograma` y `dibujarCronograma` | Validador (duración 0 o 2.5 rechazada), Vista (máximo y "Eliminar Actividades") y Persistencia |
+| PI.21 | `calcularCronograma` y `dibujarCronograma` (la duración válida 1 recalcula la fecha de fin y la barra) | Validador (duración inválida) y Vista (seguimiento sin fechas) |
+| PI.22 | `calcularSeguimiento` | Vista |
 | PI.23 | `calcularSeguimiento` (avance con 0) | Validador (límites y %) y Vista (máximo de 20) |
 | PI.24 | `calcularCasa`, `calcularCronograma`, `calcularSeguimiento` y `dibujarCronograma` | Persistencia, Validador y Vista |
 | PI.25 | `calcularCronograma` (estado sin rango) | Vista (confirmación) y Persistencia |
@@ -4164,7 +4164,7 @@ Este escenario cubre las pruebas PI.8 parte iv, PI.21, PI.23 y PI.30 parte i.
 
 El estudiante elige la iniciativa 1 en el selector (lista las iniciativas con descripción, en orden de número, J1), escribe el rango del 28/12/2026 al 10/01/2027 y agrega las actividades de la prueba PI.18. La Vista guarda, pasa los datos al Validador y a `calcularCronograma`, que devuelve 14 columnas con sus encabezados y, por actividad, la fecha de fin y las columnas de las barras: Diseño del 28/12/2026 al 30/12/2026 (columnas 1 a 3), Desarrollo del 31/12/2026 al 04/01/2027 (columnas 4 a 8) y Pruebas del 08/01/2027 al 13/01/2027 (barras en las columnas 12 a 14, porque lo demás cae fuera). La fila resumen muestra 28/12/2026 y 13/01/2027, y el segundo se resalta. `dibujarCronograma` pinta todo eso. Cambiar el rango o una actividad repite el mismo camino; "Crear Línea de Tiempo" no es un paso manual.
 Componentes: Vista, Persistencia, Validador, Motor de Cálculo, Motor de Gráficos.
-Este escenario cubre las pruebas PI.16 y PI.18 a PI.20.
+Este escenario cubre las pruebas PI.16 y PI.18 a PI.20, y PI.21 en lo que tiene de fecha de fin y barra.
 
 **Escenario PI-5: rango o fechas no válidos**
 
