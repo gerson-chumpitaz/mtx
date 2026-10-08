@@ -4330,7 +4330,7 @@ sequenceDiagram
     participant V as Vista
     participant VA as Validador
     U->>V: escribe un valor que no es válido
-    V->>VA: validarEntrada(campo, valor)
+    V->>VA: validarEntrada(campo, valor, contexto)
     VA-->>V: rechazado, con el motivo
     V-->>U: muestra el mensaje y restituye el valor anterior
 ```
@@ -4615,7 +4615,7 @@ Reglas que acompañan a esa forma:
 - **Estado guardado anterior.** Un estado guardado sin `datos.PI` no se descarta: se completa con el estado limpio, de modo que los datos de las otras matrices sobreviven a la actualización. Un `datos.PI` guardado con forma dañada se reemplaza por `piVacio()` sin tocar los otros nueve módulos. `iniciativaElegida` se normaliza a `null` si no apunta a una iniciativa con descripción. Además, `"PI"` pasa a ser un valor válido de matriz activa. Con él, el discriminador `matriz` tiene diez valores.
 - **Una sola ruta de guardado.** `guardarEstado(estado)` reemplaza las llamadas directas de la Vista a `Persistencia.guardar` y es el único lugar que avisa si guardar falla (D6).
 
-Esta fase agrega un método público al diagrama de clases de Elaboration II, `validarEntrada(campo, valor, contexto)`, y afina la descripción de `calcularCasa` (D3). La edición del diagrama de clases, la descripción de la fila de `calcularCasa` en la Elaboration II, los mensajes de los diagramas de secuencia de los escenarios PI-3 y PI-6, y las frases de las nueve siglas quedan pendientes de un commit de sincronización aparte, igual que en fases anteriores.
+Esta fase agrega un método público al diagrama de clases de Elaboration II, `validarEntrada(campo, valor, contexto)`, y afina la descripción de `calcularCasa` (D3). La edición del diagrama de clases, la descripción de la fila de `calcularCasa` en la Elaboration II, los mensajes de los diagramas de secuencia de los escenarios PI-3 y PI-6, y las frases de las nueve siglas se hicieron en el commit de sincronización que sigue a esta fase, dentro de la misma sesión.
 
 ### 2. Esqueleto del proyecto
 
@@ -4626,7 +4626,7 @@ No hay un bloque de código nuevo. Se extendió el esqueleto de la Construction 
 | `<main>`, después de la sección RADAR | `<section id="matriz-pi" class="matriz" data-matriz="PI" hidden>` con los cuatro contenedores `formulario`, `errores`, `resultados` y `grafico` | Contenedor HTML |
 | Antes de `erroresAE` | `tieneDescripcion(texto)`, `aDiaNumero(texto)`, `esDuracionValida(valor)` y `esPorcentajeValido(valor)` | Ayudantes compartidos por el Validador y el Motor de Cálculo (funciones sueltas) |
 | Después de `erroresRadar` | `erroresCasa(datos, errores, detalle)`, `erroresCronograma(datos, errores, detalle)` y `erroresSeguimiento(datos, errores, detalle)` | Auxiliares privadas |
-| `Validador`, después de `validarCamposVacios` | `validarEntrada(campo, valor, contexto)` | Método público nuevo, que se agrega al diagrama de clases en el commit de sincronización |
+| `Validador`, después de `validarCamposVacios` | `validarEntrada(campo, valor, contexto)` | Método público nuevo, agregado al diagrama de clases en el commit de sincronización que sigue a esta fase |
 | `MotorCalculo`, después de `calcularRadar` | `calcularCasa(objetivos, iniciativas, valoraciones, escala)`, `calcularCronograma(rango, actividades)` y `calcularSeguimiento(actividad, avances)` | Métodos públicos, ya definidos en Elaboration II |
 | `MotorGraficos`, después de `dibujarRadar` | `dibujarCronograma(resultado)` | Método público, ya definido en Elaboration II |
 | `Persistencia.cargar` | Solo comentarios: devolver `piVacio()` si el estado guardado no trae `datos.PI` o lo trae dañado, y normalizar `iniciativaElegida` a null, sin cambio de versión | Comentario |
