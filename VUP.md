@@ -3236,3 +3236,169 @@ Respuesta:
 **5. ¿Qué agregarías si siguieras desarrollando el proyecto?**
 
 Respuesta:
+
+## Inception — Módulo 4: Priorización de Iniciativas
+
+Objetivo de la fase: abrir un cuarto ciclo VUP dentro de este mismo documento, para el módulo de Priorización de Iniciativas, con la misma estructura de la Inception original y de las de los Módulos 2 y 3. Esta fase no escribe código, no define firmas de componentes ni pruebas Given-When-Then (eso es Elaboration I de este módulo) y no modifica `index.html` ni `tests/`. El módulo reutiliza la visión, la justificación y los requisitos no funcionales generales de la Inception original; aquí solo se agrega lo que es propio de Priorización de Iniciativas.
+
+### Nombre del módulo
+
+Priorización de Iniciativas (es el modelo del profesor; su portada lo presenta con el título "Priorización de Iniciativas" y lo resume en tres componentes: Objetivos, Iniciativas y Seguimiento de Iniciativas).
+
+### Alcance v1
+
+Este módulo es una herramienta con tres partes que se recorren en orden. El libro del profesor tiene ocho hojas: PortadaBSC, ObjetivosBSC, IniciativasBSC, FOBJBSC (ficha del objetivo), FINIBSC (ficha de la iniciativa), CasaBSC, GANTTBSC (cronograma) y ActividadesBSC (seguimiento de una actividad). La guía del profesor plantea el problema así: el estudiante tiene objetivos y proyectos para lograrlos, pero no alcanza el presupuesto ni la gente para hacerlos todos, y el modelo le dice cuáles hacer primero. El recorrido es Portada, Objetivos, Iniciativas, Casa y Gantt. Es uno de los tres modelos del profesor que usan VBA y Access: sus datos viven en la base `data-pi.mdb` y no en el Excel. El libro no tiene ningún objeto de gráfico de Excel; sus únicas visualizaciones son la cuadrícula coloreada de la Casa y el cronograma de barras.
+
+Todo lo que sigue se apoya en la revisión directa que hizo el juez de los archivos originales del profesor (ver "Fuentes consultadas"). Cada hallazgo dice de dónde salió, con una de estas bases: leído en las celdas, las validaciones y los formatos del Excel; recalculado por el juez con las fórmulas reales del Excel en LibreOffice; leído en el código VBA, no ejecutado (el código VBA no se puede ejecutar fuera de Excel para Windows); leído en la base `data-pi.mdb`; dicho por las guías en PDF del profesor; o inferido por el juez, no comprobado.
+
+**Parte 1. Objetivos, iniciativas y sus fichas.**
+
+- **Listas.** Los objetivos y las iniciativas son cada uno una lista de descripciones de texto. El botón "+" agrega un renglón vacío al final; el botón "−" quita siempre el último, con confirmación. El máximo es de 50 objetivos y 50 iniciativas: el código compara con 50 y avisa "Se llegó al número máximo de Objetivos" o "Se llegó al número máximo de Iniciativas" (leído en el código VBA, no ejecutado). Cada lista tiene un botón "Ver Fichas".
+- **Ficha del objetivo.** Un selector del objetivo y tres textos libres: "Definición del objetivo (aclarar el objetivo buscado): ¿qué quiero realmente conseguir?", "Conceptualizar la medición: ¿qué necesito asegurar?" y "Responsable(s) del objetivo" (leído en las celdas y en el código VBA, no ejecutado).
+- **Ficha de la iniciativa.** Un selector de la iniciativa ("Iniciativa: ¿qué se va a hacer?", que es su propia descripción) y seis textos libres, en este orden: por qué se va a hacer, dónde, cuándo, quién lo va a hacer, cómo y cuánto va a costar. La guía enumera "qué, por qué, dónde, cuándo, quién y cuánto" y no menciona el "cómo", que sí existe en la hoja y en la base (ver punto 10 de la lista de abajo).
+- **Limpiar.** Cada ficha tiene un botón "Limpiar Datos" con confirmación.
+- **Cómo se elige la ficha en el Excel.** Los selectores encuentran el objetivo o la iniciativa por el texto de su descripción, de modo que dos con la misma descripción se confundirían (leído en el código VBA, no ejecutado). Mtx elige por número (ver D5).
+
+**Parte 2. La Casa: valoración y orden de prioridad.**
+
+- **Estructura.** Los objetivos van en filas y las iniciativas en columnas. Cada objetivo trae su número, su descripción, su importancia (columna E, "Importancia de objetivo": número decimal mayor o igual que 0, sin tope superior) y su peso porcentual (columna F, "% objetivos"). La importancia se escribe en la Casa; la guía dice que se escribe en la hoja de Objetivos, y esa hoja no tiene tal columna (leído en las celdas; ver punto 4 de la lista de abajo). La cuadrícula está dimensionada para 100 por 100 (filas 7 a 106, columnas G a DB), pero como las listas se detienen en 50, el máximo real es 50 por 50 (ver punto 5).
+- **Escala de valoración.** En cada cruce de objetivo e iniciativa, la valoración solo puede ser uno de los tres valores guardados en las celdas C1, D1 y E1 (lista desplegable) o quedar vacía, que significa sin relación. Los valores que trae el archivo son Fuerte 9, Moderada 5 y Débil 3; las dos guías dicen lo mismo (leído en las celdas; dicho por las guías). Tres botones (Fuerte, Moderada, Débil) piden un número nuevo y reemplazan en la cuadrícula el valor anterior por el nuevo. El botón "Borrar Prioridades" vacía todas las valoraciones, previa confirmación. Los botones "Actualizar" y "Priorizar" arman la cuadrícula y ordenan; en Mtx no serán pasos manuales (ver D5).
+- **Fórmulas de la hoja CasaBSC** (recalculadas por el juez con las fórmulas reales del Excel en LibreOffice):
+  - E4 es la suma de las importancias (E7 a E106).
+  - El peso de cada objetivo (columna F) es su importancia entre E4. Queda vacío si el objetivo no tiene descripción o si E4 vale cero. Se muestra en porcentaje con dos decimales.
+  - Fila 108, "Importancia de las Iniciativas por objetivo": para cada iniciativa, un SUMPRODUCT de los pesos por las valoraciones de su columna, es decir, la suma de peso por valoración. Formato con dos decimales. F108 es la suma de esa fila.
+  - Fila 109, "Relación de la Importancia de las Iniciativas por objetivo": el valor de la fila 108 de la iniciativa entre F108, o 0 si la división falla. Formato porcentaje con dos decimales. Las iniciativas suman 100 %.
+  - Fila 110, "Valor Max Asignado": el valor máximo de la columna de la iniciativa.
+- **Regla de orden.** En las filas 112 y 113, "PRIORIDAD DE INICIATIVAS", el código VBA copia número, descripción y fila 109 de cada iniciativa y las ordena de mayor a menor por la fila 109 (leído en el código VBA, no ejecutado). Dividir por E4 y por F108 no cambia el orden, así que coincide con el de la suma bruta de valoración por importancia que describen la guía ("multiplica cada valoración por la importancia del objetivo, suma por columna y ordena") y la consulta `c13_IniciativasPriorizadas` de la base (leída en la base: solo se recuperó el cálculo, suma de valoración por importancia, con 0 si no hay valoraciones). Lo que cambia es la escala de lo que se muestra. Ni la hoja ni el código definen el desempate entre iniciativas con el mismo puntaje (ver punto a de desarrollo).
+
+**Parte 3. Cronograma de una iniciativa y seguimiento de sus actividades.**
+
+- **Selector y fechas de la iniciativa.** Un selector de iniciativa se carga con la consulta `c13_IniciativasPriorizadas1` de la base. El texto SQL de esa consulta no se pudo recuperar porque la base fue reconstruida, así que no se sabe si el selector lista todas las iniciativas o solo algunas, ni en qué orden (ver punto 1). Cada iniciativa guarda su propia fecha inicial y fecha final. La duración es la fecha final menos la fecha inicial, más 1 día. Hay botones para cambiar cada fecha con un calendario, "Borrar Linea de Tiempo" (con confirmación) y "Eliminar Actividades" (borra todas las de la iniciativa, con confirmación).
+- **Crear la línea de tiempo.** "Crear Línea de Tiempo" exige una iniciativa elegida y las dos fechas, y avisa con estos textos: "Seleccione una Iniciativa Estratégica", "Por favor determine el rango temporal estimado.", "La Fecha Inicial es Mayor que la Fecha Final" y, si la duración pasa de 365 días, "Esta plantilla solo permite proyectos de hasta 365 dias de duracion." (leído en el código VBA, no ejecutado).
+- **Encabezados del cronograma.** La línea de tiempo tiene una columna por día, hasta 365 (columnas K a NK), con cuatro encabezados: año, mes (combinado por tramo), día de la semana en dos letras (DO, LU, MA, MI, JU, VI, SA) y número del día. Los domingos llevan letra roja (leído en las celdas y los formatos).
+- **Actividades.** Hasta 50 por iniciativa, con el aviso "Se llegó al número máximo de Actividades"; "+" agrega una al final y "−" quita la última, con confirmación. Campos: actividad (texto), responsable (texto), fecha de inicio (fecha, con calendario), duración (entero mayor que 0, en días) y fecha de fin, que el Excel calcula con la fórmula `=IF(OR(H11="",G11=""),"",G11+H11-1)`, o sea inicio más duración menos 1. La guía dice "inicio + duración" y la fórmula incluye el primer día (leído en las celdas; ver punto 8). Las barras son las casillas de los días entre el inicio y el fin, ambos incluidos, pintadas de rojo por formato condicional. Al abrir el calendario, la fecha sugerida es la fecha inicial de la iniciativa para la primera actividad, y el día siguiente al fin de la actividad anterior para las demás (leído en el código VBA, no ejecutado).
+- **Fila resumen.** G10 es la fecha de inicio más temprana de las actividades e I10 la fecha de fin más tardía; se pintan de amarillo cuando difieren de la fecha inicial y final de la iniciativa. Las fechas de las actividades no están obligadas a caer dentro del rango de la iniciativa (ver punto d de desarrollo).
+- **Cobertura de las validaciones.** Las validaciones de fecha de inicio y de duración, y las fórmulas MIN y MAX de la fila resumen, cubren solo las filas 11 a 41 (31 actividades), aunque el máximo es 50 (filas 11 a 60) (leído en las celdas; ver punto 6).
+- **Seguimiento de una actividad.** Se abre con el botón "Seguimiento", visible solo con una actividad seleccionada. La guía dice "doble clic", pero en el código el doble clic sobre la fecha de inicio abre el calendario (ver punto 9). Exige que la actividad tenga fecha de inicio y de fin ("Defina la Fecha de Inicio y/o la Fecha Final"). La hoja muestra iniciativa, actividad, fecha de inicio y fecha de fin, y una lista de hasta 20 avances ("+" agrega, "−" quita el último con confirmación). Cada avance tiene fecha, comentario y % ejecutado. La fecha debe estar entre el inicio y el fin de la actividad; el mensaje es "Ingrese Fechas entre los límites de la Fecha de Inicio y la Fecha Final mostrados en la parte superior". El % ejecutado es un decimal mayor o igual que 0, sin tope superior, que se muestra como porcentaje. El % acumulado es la suma de los % ejecutados en el orden de los renglones y el % restante es 1 menos el acumulado (leído en las celdas y el código VBA, no ejecutado). Por esas fórmulas, un renglón sin % ejecutado en medio de la lista hace que los siguientes den error, el acumulado sigue el orden de los renglones y no el de las fechas, y el acumulado puede pasar de 100 % con un restante negativo; la fórmula está leída y ese comportamiento es una inferencia del juez, no se recalculó.
+
+### Fuera de alcance (v1) de este módulo
+
+- **La base Access, las contraseñas, la conexión ADO y la protección de hojas.** Son los mecanismos con los que el sistema original guarda y protege sus datos, y son justamente la dependencia que Mtx elimina (ver la visión de la Inception original). Los datos del módulo se guardan en el navegador, como en los demás módulos. Las seis tablas de la base original (01_Tableros, 04_ObjetivosBSC, 06_IniciativasBSC, 11_CasaBSC, 13_ActividadesBSC y 13_SeguimientoBSC) quedan solo como referencia de qué información guarda el modelo.
+- **Más de un tablero.** El modelo trabaja con un solo tablero: el número de tablero está fijo en 1 en la portada.
+- **El cambio de logo de la portada y su gráfico.**
+- **El intercambio de datos con otros módulos (D6).** En v1 este módulo no comparte información con ningún otro.
+- **Los botones "Actualizar" y "Priorizar" como pasos manuales (D5).** El resultado se recalcula solo; los dos botones del Excel no se replican como acciones que el estudiante deba pulsar.
+
+### Decisiones de alcance y diferencias deliberadas con el Excel
+
+Son decisiones del juez, ya tomadas. Se registran aquí con su razón y no se discuten en este documento.
+
+- **D1. Alcance v1: el flujo completo del Excel.** Se replican objetivos, iniciativas, fichas, Casa con priorización, cronograma y seguimiento, como se hizo con las cuatro etapas de Análisis Estructural. Se escriben tres historias de usuario. La tercera (cronograma y seguimiento) es la única que no hace falta para responder cuáles iniciativas hacer primero, y es separable de las otras dos si el esfuerzo lo exigiera; esa decisión no se toma ahora.
+- **D2. La escala por defecto es 9, 5 y 3.** Es lo que traen el Excel y las dos guías. La discrepancia con la base reconstruida (9, 3 y 1) queda como punto [VERIFICAR] para el profesor (punto 2).
+- **D3. Máximos de v1.** 50 objetivos, 50 iniciativas, 50 actividades por iniciativa, 20 avances por actividad y 365 días de cronograma. Son los límites que aplica el código del Excel. La diferencia entre 50 en las listas y 100 en la cuadrícula queda como punto [VERIFICAR] (punto 5).
+- **D4. Lo que se muestra del cálculo sigue a la hoja.** Se muestran el peso del objetivo, la fila 108, la fila 109 y la fila 110, con el orden por la fila 109. El redondeo es solo de presentación (dos decimales, igual que los formatos de celda del Excel); no se redondea al calcular ni al ordenar. Que la guía y la base describan la suma bruta queda como punto [VERIFICAR] (punto 3).
+- **D5. Diferencias deliberadas con el Excel.** Todas son mejoras de interfaz y no cambios de cálculo:
+  - El resultado se recalcula solo, sin "Actualizar" ni "Priorizar".
+  - Las fichas se eligen por el número del objetivo o de la iniciativa y no por el texto de su descripción, para que dos descripciones iguales no se confundan.
+  - El texto libre se guarda tal como se escribe, sin sustituir saltos de línea ni comillas. El código del Excel los reemplaza por el signo ´ (acento agudo) al guardar (leído en el código VBA, no ejecutado).
+  - Al quitar un objetivo o una iniciativa se descartan también sus valoraciones y, para una iniciativa, su ficha, sus actividades y sus avances. En el Excel, quitar el último objetivo solo borra su registro en `04_ObjetivosBSC` y no sus valoraciones en `11_CasaBSC`; qué ocurre al agregar otro después no se comprobó (inferido).
+  - Cambiar el valor de un nivel de la escala actualiza todas las valoraciones de ese nivel, que es lo que el código del Excel intenta hacer; por la forma del evento no escribe el cambio en la base salvo en el caso de una sola celda, así que al volver a armar la Casa reaparecerían los valores anteriores (inferido, no comprobado). Qué debe pasar con las valoraciones ya cargadas sigue abierto como punto 11.
+  - Las etiquetas de las fichas se escriben con ortografía normal.
+- **D6. No se comparte información con otros módulos en v1.** PE-BSC tiene sus propios objetivos e iniciativas y es un módulo posterior e independiente.
+
+### Historias de usuario
+
+- **Historia 1.** Como estudiante, quiero cargar la lista de mis objetivos y la de mis iniciativas y completar la ficha de cada una, para que queden definidos con claridad qué quiero conseguir y qué se va a hacer para lograrlo.
+- **Historia 2.** Como estudiante, quiero indicar la importancia de cada objetivo y valorar cuánto contribuye cada iniciativa a cada objetivo, para que el sistema calcule el aporte de cada iniciativa y me muestre el orden de prioridad, es decir, cuáles hacer primero.
+- **Historia 3.** Como estudiante, quiero planificar en un cronograma las actividades de una iniciativa y registrar el avance de cada actividad, para que pueda ver cuándo se hace cada una y cuánto de ella he ejecutado.
+
+Son tres historias y no una porque, a diferencia de Análisis Estructural y de Radar Estratégico, aquí las tres pantallas tienen entradas y salidas propias. La primera recibe descripciones y textos y entrega las listas y las fichas. La segunda recibe las importancias y las valoraciones y entrega el orden de prioridad. La tercera recibe fechas, actividades y avances de una iniciativa elegida y entrega un cronograma y el porcentaje ejecutado de cada actividad. La tercera es la única que no hace falta para saber cuáles iniciativas hacer primero, y por eso es separable de las otras dos si el esfuerzo lo exigiera (D1); esa decisión no se toma en esta fase.
+
+### Caso de referencia para validar el cálculo
+
+La guía del profesor ilustra la Casa con tres objetivos y tres iniciativas, pero no publica los resultados. Los resultados de abajo los calculó el juez con las fórmulas reales del Excel (recalculadas en LibreOffice), porque la guía no los publica; no hay un caso resuelto por el profesor.
+
+Objetivos con su importancia y valoraciones (las demás celdas están vacías, es decir, sin relación):
+
+| Objetivo | Importancia | Peso | Plan de expansión | Portal autoservicio | Capacitación |
+|---|---|---|---|---|---|
+| Reducir tiempo de atención | 5 | 50.00 % | | 9 | 3 |
+| Ampliar cobertura | 3 | 30.00 % | 9 | 3 | |
+| Mejorar clima laboral | 2 | 20.00 % | | | 9 |
+
+Resultados:
+
+- E4 = 10. Los pesos son 50.00 %, 30.00 % y 20.00 %.
+- Fila 108: Plan de expansión 2.70, Portal autoservicio 5.40, Capacitación 3.30. F108 = 11.40.
+- Fila 109: Plan de expansión 23.68 %, Portal autoservicio 47.37 %, Capacitación 28.95 %.
+- Fila 110: 9, 9 y 9.
+- Orden de prioridad: Portal autoservicio, Capacitación, Plan de expansión.
+- Suma bruta de valoración por importancia: Plan de expansión 27, Portal autoservicio 54, Capacitación 33. Da el mismo orden.
+
+Casos límite recalculados por el juez con las fórmulas reales del Excel:
+
+- **(a) Todas las importancias en 0.** E4 = 0, los pesos quedan vacíos, las filas 108 y 109 valen 0 en todas las iniciativas y la fila 110 conserva el máximo asignado.
+- **(b) Dos iniciativas empatadas.** Con dos objetivos de importancia 1 y cada iniciativa con 9 en un objetivo distinto: fila 108 = 4.50 y 4.50, fila 109 = 50.00 % y 50.00 %.
+- **(c) Hay importancias pero ninguna valoración.** Las filas 108, 109 y 110 valen 0.
+- **(d) Un objetivo sin descripción pero con importancia 1,** junto a otro con descripción e importancia 1. E4 = 2, el objetivo sin descripción no muestra peso y el otro muestra 50.00 %, de modo que los pesos mostrados no suman 100 %.
+
+### Requisitos no funcionales específicos del módulo
+
+Ya cubiertos por los requisitos no funcionales generales de la Inception original y por lo tanto no se repiten: cálculo íntegro en el navegador, apertura con doble clic sin instalación, interfaz usable por un estudiante sin conocimientos técnicos, y guardado automático del progreso en localStorage. Los que no están cubiertos:
+
+- **Límites de v1 y usabilidad de la Casa.** El módulo debe admitir los máximos de D3: 50 objetivos, 50 iniciativas, 50 actividades por iniciativa, 20 avances por actividad y 365 días de cronograma. La Casa de 50 por 50 debe seguir siendo usable dentro de una sola página sin backend: el estudiante debe poder recorrer la cuadrícula, ver qué objetivo y qué iniciativa corresponde a cada celda y valorar cada cruce sin perder la referencia. No se fija un tiempo de respuesta objetivo, porque no está acordado [VERIFICAR, punto 5 de la lista de abajo].
+- **Fidelidad a las fórmulas de la hoja, no a la descripción de la guía.** El requisito general pide coincidir con las fórmulas clásicas verificables contra un caso de bibliografía conocido. En este módulo la referencia autoritativa son las fórmulas de la hoja CasaBSC y la fórmula de fecha de fin del cronograma, como en Análisis Estructural y en Radar Estratégico. Donde la guía y el Excel difieran, el sistema sigue al Excel (peso del objetivo, fila 108, fila 109, fila 110 y fecha de fin como inicio más duración menos 1).
+- **Redondeo solo de presentación.** Los valores se muestran con dos decimales, como los formatos de celda del Excel, pero el cálculo y el orden usan los valores sin redondear (D4).
+- **Listas variables con el patrón de "+" y "−".** Objetivos, iniciativas, actividades y avances son listas de longitud variable: "+" agrega un renglón al final y "−" quita el último, con confirmación. Es el patrón del Excel y el de Análisis Estructural, a diferencia de Radar Estratégico, que tiene estructura fija. La forma exacta se define en Elaboration I leyendo el patrón del Módulo 2.
+- **Fechas de calendario, sin zona horaria.** Las fechas de la iniciativa, de las actividades y de los avances se tratan como fechas de calendario (día, mes y año), sin hora ni zona horaria, de modo que una fecha guardada no cambie de día según dónde se abra la página.
+
+### Riesgos de desarrollo y puntos [VERIFICAR] de este módulo
+
+Riesgos:
+
+- La lógica de la Casa y del cronograma sale de las celdas y del código VBA que el juez leyó, no de un documento del profesor que la explique. El código VBA no se pudo ejecutar, de modo que los comportamientos que dependen de él están leídos, no observados.
+- Las consultas guardadas de la base reconstruida no se pudieron recuperar completas: no se tiene el texto de `c13_IniciativasPriorizadas1` y de `c13_IniciativasPriorizadas` solo se recuperó el cálculo.
+- No hay un caso resuelto por el profesor, solo la tabla ilustrativa de la guía sin resultados. Hay que validar con los casos que calculó el juez (ver "Caso de referencia para validar el cálculo"). Las filas de prueba de la base reconstruida no son un caso resuelto.
+- Es el módulo con más superficie de interfaz hasta ahora: tres pantallas, un calendario y un cronograma de barras por día.
+
+Puntos [VERIFICAR] para el profesor (entre paréntesis, la base de cada hallazgo):
+
+1. **Qué iniciativas aparecen en el selector del cronograma y en qué orden.** El selector se carga con la consulta `c13_IniciativasPriorizadas1`, cuyo texto no se recuperó; no se sabe si lista todas las iniciativas o solo algunas (leído en el código VBA, no ejecutado, y en la base: se vio el nombre de la consulta pero no su texto).
+2. **Escala por defecto y filas de prueba de la base.** El Excel y las dos guías dicen Fuerte 9, Moderada 5 y Débil 3 (leído en las celdas; dicho por las guías). La fila residual de `01_Tableros` en la base reconstruida dice 9, 3 y 1 (leído en la base). Esa base trae además filas de prueba ("Obj A", "Obj B", "Ini X", "Ini Y", valoraciones 9 y 3, una actividad de 7 días y un avance de 50), lo cual contradice la afirmación del manual de que las bases arrancan vacías.
+3. **Qué puntaje debe mostrarse.** La hoja muestra el ponderado y el porcentaje (fila 108 y fila 109); la guía y la consulta de la base describen la suma bruta (recalculado con las fórmulas reales del Excel; dicho por la guía; leído en la base). Además, la guía menciona un "% de objetivos que cubre cada iniciativa" que no existe en el Excel; lo más parecido es la fila 109 y la columna F, que es el peso del objetivo.
+4. **Dónde se escribe la importancia del objetivo.** La guía dice la hoja de Objetivos y el Excel la tiene en la Casa (dicho por la guía; leído en las celdas).
+5. **Máximo de objetivos e iniciativas.** 50 en las listas frente a 100 en la cuadrícula de la Casa (leído en las celdas y en el código VBA, no ejecutado).
+6. **Cobertura del cronograma.** Las validaciones y la fila resumen cubren 31 actividades (filas 11 a 41) y el máximo es 50 (leído en las celdas).
+7. **El % ejecutado no tiene tope.** El acumulado puede pasar de 100 % (la fórmula está leída en las celdas; que el acumulado pase de 100 % es inferido, no se recalculó).
+8. **Fecha de fin de una actividad.** La fórmula incluye el primer día (inicio más duración menos 1) y la guía dice inicio más duración (leído en las celdas; dicho por la guía).
+9. **Cómo se abre el seguimiento.** La guía dice doble clic; el código usa el botón "Seguimiento" y el doble clic sobre la fecha de inicio abre el calendario (dicho por la guía; leído en el código VBA, no ejecutado).
+10. **Preguntas de la ficha de la iniciativa.** La ficha tiene siete preguntas, con "cómo", y la guía enumera seis sin ese (leído en las celdas y en la base; dicho por la guía).
+11. **Qué debe pasar con las valoraciones ya cargadas cuando se cambia el valor de Fuerte, Moderada o Débil.** El código reemplaza el valor en la hoja, pero por la forma del evento no escribe el cambio en la base salvo en el caso de una sola celda (leído en el código VBA, no ejecutado; el efecto de que reaparezcan los valores anteriores es inferido, no comprobado).
+
+Puntos de desarrollo, se resuelven en Elaboration I (no se toma ninguna decisión sobre ellos en esta fase):
+
+a. **Desempate entre iniciativas con el mismo puntaje.** Ni la hoja ni el código lo definen (caso límite (b) del caso de referencia).
+
+b. **Objetivo sin descripción pero con importancia, e importancias en cero.** Son los casos límite (a) y (d) del caso de referencia: pesos vacíos, pesos que no suman 100 % y filas en 0.
+
+c. **Avance sin porcentaje en medio de la lista y orden del acumulado.** Por las fórmulas leídas, los renglones siguientes darían error y el acumulado sigue el orden de los renglones y no el de las fechas.
+
+d. **Fechas de actividades fuera del rango de la iniciativa.** Y qué hacer con las actividades existentes si se cambia el rango de la iniciativa.
+
+e. **Representación de las fechas sin zona horaria.**
+
+f. **Escala con valores repetidos o no numéricos.** Cómo se trata una escala en la que dos niveles tengan el mismo valor o en la que un valor no sea un número.
+
+g. **Reglas de validación y estados de los datos de entrada.** Importancia no numérica o negativa, duración no entera, fecha inválida, y qué se muestra con datos incompletos.
+
+### Fuentes consultadas
+
+Archivos originales del profesor, en `C:\Obsidian\Mi_Segundo_Cerebro\07_gestion_estrategica_software\Modelos Estrategicos\`, revisados directamente por el juez (la sesión de Cowork del Project "Prompt Engineering") y usados aquí como hallazgos verificados, con la base de cada uno indicada en el texto:
+
+- `Soft Priorización de iniciativas.xlsm`: el Excel con macros. De él salen las celdas, las fórmulas, las validaciones, los formatos condicionales y el código VBA (leído, no ejecutado). Las fórmulas de la Casa se recalcularon con LibreOffice en cuatro casos.
+- `data-pi.mdb`: la base Access. De ella salen las seis tablas y los nombres de las consultas; el texto de las consultas no se recuperó completo.
+- `Guia de uso - Cargar los Modelos Estrategicos.pdf`.
+- `Que carga usted y que sale solo.pdf`.
+- `Manual tecnico - Modelos Estrategicos.pdf`.
+
+Este Inception se escribió a partir de esos hallazgos, tal como los entregó el juez. El constructor no volvió a abrir los archivos originales en esta fase.
