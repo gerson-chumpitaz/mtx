@@ -3402,3 +3402,537 @@ Archivos originales del profesor, en `C:\Obsidian\Mi_Segundo_Cerebro\07_gestion_
 - `Manual tecnico - Modelos Estrategicos.pdf`.
 
 Este Inception se escribió a partir de esos hallazgos, tal como los entregó el juez. El constructor no volvió a abrir los archivos originales en esta fase.
+
+## Elaboration I — Módulo 4: Priorización de Iniciativas
+
+Objetivo de la fase: definir, para las tres historias de usuario de la Inception de este módulo, pruebas de aceptación concretas en formato Given-When-Then (Dado, Cuando, Entonces), con valores exactos y resultado esperado exacto. No hay código en esta fase. Los resultados esperados los calculó el juez con las fórmulas reales del Excel del profesor (los de la Casa, recalculados en LibreOffice, cada caso con su libro de prueba) y con aritmética de calendario, y se transcriben tal cual. Esta fase resuelve los siete puntos de desarrollo (a a g) de la Inception de este módulo y deja abiertos los once puntos para el profesor.
+
+Convenciones de esta sección:
+
+- La numeración es "Prueba PI.n" (PI por Priorización de Iniciativas) y no "Prueba X.Y", RE.n ni AE.n, porque los números 1.1 a 7.1 y las pruebas AE y RE ya pertenecen a otros módulos.
+- Los objetivos y las iniciativas se identifican por su número de renglón (objetivo 2, iniciativa 3) y no por el texto de su descripción, porque la Inception (D5) elige las fichas por número y porque dos descripciones pueden repetirse. Las magnitudes del cálculo se llaman como en la Inception: peso (columna F del Excel), fila 108 (puntaje ponderado), fila 109 (porcentaje), fila 110 (valor máximo asignado) y "suma bruta" para la suma de valoración por importancia.
+- Los valores se comparan con dos decimales (los porcentajes con dos decimales y signo %). El cálculo y el orden usan los valores sin redondear. Donde una prueba cita un valor sin redondear (por ejemplo 3.375) es para que se vea de dónde sale el redondeado.
+- Las fechas se escriben dd/mm/aaaa, que es como las muestra la interfaz (D5 y decisión e). Internamente son fechas de calendario sin hora ni zona horaria.
+- Los mensajes que son literales del Excel del profesor se comparan tal cual. Son: "Se llegó al número máximo de Objetivos", "Se llegó al número máximo de Iniciativas", "Se llegó al número máximo de Actividades", "Seleccione una Iniciativa Estratégica", "Por favor determine el rango temporal estimado.", "La Fecha Inicial es Mayor que la Fecha Final", "Esta plantilla solo permite proyectos de hasta 365 dias de duracion.", "Defina la Fecha de Inicio y/o la Fecha Final" e "Ingrese Fechas entre los límites de la Fecha de Inicio y la Fecha Final mostrados en la parte superior". Además se compara tal cual el aviso de la Casa sin orden, decidido por el juez: "Asigne importancia a algún objetivo y valore al menos un cruce para ver el orden". Los demás mensajes y avisos (errores de entrada inválida, advertencia por pasar de 100 %, aviso de máximo de avances) solo fijan qué dicen en esencia y se redactan en el diseño.
+- El % ejecutado de un avance se escribe como número de porcentaje: el estudiante escribe 30 y el sistema lo lee como 30 %. Es una convención del juez (en el Excel la celda tiene formato de porcentaje) y se registra en "Puntos de esta fase".
+- Las pruebas no nombran funciones, componentes ni estructuras de datos de Mtx, ni la forma en que se guarda la información. Dicen qué ve y qué obtiene el estudiante.
+- Datos comunes. Objetivos: O1 "Reducir tiempo de atención", O2 "Ampliar cobertura", O3 "Mejorar clima laboral". Iniciativas: I1 "Plan de expansión", I2 "Portal autoservicio", I3 "Capacitación". "Estado de la guía" es el estado que deja la prueba PI.6.
+- Las marcas [VERIFICAR] señalan lo que debe confirmarse con el profesor. Se consolidan al final de esta sección.
+
+Fórmulas y reglas fijadas, que estas pruebas no rederivan:
+
+- Total de importancias E4 = suma de las importancias de los objetivos que cuentan (los que tienen descripción; una importancia en blanco vale 0).
+- Peso de un objetivo = su importancia entre E4. No se muestra si E4 = 0.
+- Fila 108 de una iniciativa = suma, sobre los objetivos que cuentan, de peso por valor de la valoración (las celdas sin relación no suman). F108 = suma de la fila 108 de todas las iniciativas.
+- Fila 109 de una iniciativa = su fila 108 entre F108, o 0 si F108 es 0.
+- Fila 110 de una iniciativa = el mayor valor de valoración asignado en su columna (0 si no tiene ninguna).
+- Suma bruta de una iniciativa = suma de valor de la valoración por importancia del objetivo. Da el mismo orden que la fila 109.
+- Orden de prioridad: de mayor a menor por la fila 109. Los empates se ordenan por número de iniciativa y comparten posición (decisión a). No hay orden si E4 = 0 o si no hay ninguna valoración (decisión b).
+- Escala por defecto: Fuerte 9, Moderada 5, Débil 3.
+- Duración de una iniciativa en días = (fecha final menos fecha inicial) más 1. Fecha de fin de una actividad = inicio más duración menos 1 (vacía si falta el inicio o la duración). La línea de tiempo tiene una columna por día, de 1 a 365.
+- Fila resumen: el inicio más temprano y el fin más tardío de todas las actividades; se resaltan en amarillo cuando difieren de la fecha inicial y de la fecha final de la iniciativa.
+- % acumulado de un avance = suma de los % ejecutados de su renglón y los anteriores (un blanco vale 0). % restante = 100 % menos el acumulado.
+
+### Historia 1: Objetivos, iniciativas y fichas
+
+**Prueba PI.1: Listas de objetivos y de iniciativas con "+" y "−"**
+
+- Dado el módulo sin datos: cero objetivos y cero iniciativas, y los dos botones "−" deshabilitados (como en el estado limpio de Análisis Estructural)
+- Cuando el estudiante pulsa "+" tres veces en objetivos y escribe, en orden, O1, O2 y O3, y pulsa "+" tres veces en iniciativas y escribe I1, I2 e I3
+- Entonces cada lista muestra tres renglones numerados 1, 2 y 3 en el orden en que se agregaron. Cada "+" agrega un renglón vacío al final y no cambia los anteriores.
+- Cuando pulsa "−" en objetivos y cancela la confirmación
+- Entonces siguen los tres objetivos.
+- Cuando pulsa "−" en objetivos y confirma
+- Entonces quedan dos (O1 y O2): se quitó el último, nunca uno del medio, y las descripciones de O1 y O2 no cambian.
+- Cuando pulsa "+" en objetivos
+- Entonces vuelve un tercer renglón vacío y "Mejorar clima laboral" no reaparece. Un renglón sin descripción es un estado permitido: no se muestra ningún error.
+- Después el estudiante vuelve a escribir O3. Ese es el estado de listas que usan las pruebas siguientes.
+
+**Prueba PI.2: Máximo de 50 objetivos y de 50 iniciativas**
+
+- Dado que hay 49 objetivos
+- Cuando el estudiante pulsa "+" en objetivos
+- Entonces se agrega el objetivo 50.
+- Dado que hay 50 objetivos
+- Cuando pulsa "+" en objetivos
+- Entonces no se agrega nada, se muestra "Se llegó al número máximo de Objetivos" y sigue habiendo 50.
+- Dado que hay 50 iniciativas
+- Cuando pulsa "+" en iniciativas
+- Entonces no se agrega nada, se muestra "Se llegó al número máximo de Iniciativas" y sigue habiendo 50.
+- Los dos límites son independientes: tener 50 objetivos no impide agregar iniciativas, y al revés.
+- Cuando quita el último con "−" (confirmando) desde 50 y pulsa "+"
+- Entonces el "+" vuelve a funcionar.
+
+**Prueba PI.3: Ficha del objetivo**
+
+- Dado el estado de listas de la prueba PI.1
+- Cuando el estudiante abre la ficha del objetivo 2 por su número
+- Entonces ve su descripción "Ampliar cobertura" y tres campos de texto vacíos, cada uno con la pregunta del Excel, con ortografía normal (D5): "Definición del objetivo (aclarar el objetivo buscado): ¿qué quiero realmente conseguir?", "Conceptualizar la medición: ¿qué necesito asegurar?" y "Responsable(s) del objetivo".
+- Cuando escribe "Llegar a 12 distritos nuevos en 2027", "Cantidad de distritos con servicio activo" y "Gerencia de Operaciones", y después abre la ficha del objetivo 1 y vuelve a la del 2
+- Entonces la ficha del objetivo 1 está vacía y la del 2 conserva sus tres textos.
+- Texto tal como se escribe (D5). Cuando el estudiante escribe en la definición del objetivo 2 el texto Primera línea, un salto de línea y el texto Segunda línea con "comillas" y d'apóstrofe (que lleva comillas dobles y un apóstrofe)
+- Entonces el sistema muestra y conserva exactamente ese texto, sin sustituir ningún carácter por ´.
+- Cuando pulsa "Limpiar Datos" y cancela la confirmación
+- Entonces los textos siguen.
+- Cuando pulsa "Limpiar Datos" y confirma
+- Entonces los tres textos de la ficha del objetivo 2 quedan vacíos. Su descripción "Ampliar cobertura", su importancia y las fichas de los objetivos 1 y 3 no cambian.
+
+**Prueba PI.4: Ficha de la iniciativa y descripciones repetidas**
+
+- Dado el estado de listas de la prueba PI.1
+- Cuando el estudiante abre la ficha de la iniciativa 3 por su número
+- Entonces ve su descripción "Capacitación" y seis campos de texto vacíos, en este orden: por qué se va a hacer, dónde, cuándo, quién lo va a hacer, cómo y cuánto va a costar. La guía enumera seis preguntas sin el "cómo"; la hoja y la base del Excel tienen siete con "cómo" (punto 10 para el profesor).
+- Cuando escribe "Falta de personal capacitado", "Sede Lima", "Primer trimestre de 2027", "Recursos Humanos", "Talleres presenciales" y "12000 soles"
+- Entonces la ficha de la iniciativa 3 conserva los seis textos.
+- Descripción repetida. Cuando cambia la descripción de la iniciativa 2 a "Capacitación" (igual que la 3), abre la ficha de la 2 por su número y escribe "Prueba" en su "por qué"
+- Entonces la ficha de la 2 estaba vacía antes de escribir, y la ficha de la 3 conserva sus seis textos sin cambios. Esto detecta un sistema que busque la ficha por el texto de la descripción. Después el estudiante restaura la descripción de la iniciativa 2 a "Portal autoservicio".
+- Cuando pulsa "Limpiar Datos" en la ficha de la iniciativa 3 y confirma
+- Entonces los seis textos de esa ficha quedan vacíos y nada más cambia.
+
+**Prueba PI.5: Quitar un objetivo o una iniciativa descarta lo que dependía de él**
+
+- Dado el estado de la guía (prueba PI.6), más: la ficha de la iniciativa 3 de la prueba PI.4, un rango de la iniciativa 3 del 28/12/2026 al 10/01/2027, una actividad "Diseño" de la iniciativa 3 con inicio 28/12/2026 y duración 3, y un avance de esa actividad con fecha 29/12/2026, comentario "Inicio" y 40 %
+- Caso A. Cuando el estudiante quita la iniciativa 3 (la última), confirmando
+- Entonces quedan I1 e I2. Las valoraciones de Capacitación (Débil con O1 y Fuerte con O3) desaparecen. E4 = 10 y los pesos son 50.00 %, 30.00 % y 20.00 %. F108 = 8.10.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Plan de expansión | 2.70 | 33.33 % | 9 | 27 | 2 |
+  | Portal autoservicio | 5.40 | 66.67 % | 9 | 54 | 1 |
+
+  Orden: 1 Portal autoservicio, 2 Plan de expansión.
+- Cuando pulsa "+" en iniciativas y escribe "Capacitación"
+- Entonces la columna nueva no tiene ninguna valoración (no reaparecen las anteriores), su ficha está vacía y no tiene rango, ni actividades, ni avances. F108 = 8.10.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Posición |
+  |---|---|---|---|---|
+  | Plan de expansión | 2.70 | 33.33 % | 9 | 2 |
+  | Portal autoservicio | 5.40 | 66.67 % | 9 | 1 |
+  | Capacitación | 0.00 | 0.00 % | 0 | 3 |
+
+  Orden: 1 Portal autoservicio, 2 Plan de expansión, 3 Capacitación.
+- Caso B. Dado otra vez el estado inicial de esta prueba, cuando el estudiante quita el objetivo 3 (el último), confirmando
+- Entonces quedan O1 y O2 y la ficha del objetivo 3 desaparece. E4 = 8 y los pesos son 62.50 % y 37.50 %. F108 = 12.00. La valoración Fuerte de Capacitación con O3 ya no existe.
+
+  | Iniciativa | Fila 108 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|
+  | Plan de expansión | 3.375 (3.38 con dos decimales) | 9 | 27 | 2 |
+  | Portal autoservicio | 6.75 | 9 | 54 | 1 |
+  | Capacitación | 1.875 (1.88 con dos decimales) | 3 | 15 | 3 |
+
+  Orden: 1 Portal autoservicio, 2 Plan de expansión, 3 Capacitación. No se piden aquí los porcentajes de la fila 109 de este caso, porque 28.125 % y 15.625 % caen en un empate exacto de redondeo.
+
+### Historia 2: La Casa y el orden de prioridad
+
+**Prueba PI.6: Caso de la guía completo**
+
+- Dado que la escala está en su valor por defecto (Fuerte 9, Moderada 5, Débil 3), que las importancias de O1, O2 y O3 son 5, 3 y 2, y que las valoraciones son: O1 con I2 Fuerte, O1 con I3 Débil, O2 con I1 Fuerte, O2 con I2 Débil y O3 con I3 Fuerte (las demás celdas quedan sin relación, vacías). Cada cruce ofrece exactamente cuatro opciones: sin relación, Fuerte, Moderada y Débil, y una celda con valoración muestra su nivel y el valor numérico que le corresponde.
+- Cuando el estudiante termina de escribir, sin pulsar ningún botón (en Mtx no hay "Actualizar" ni "Priorizar")
+- Entonces se cumple todo lo siguiente:
+  - E4 = 10. Los pesos son O1 50.00 %, O2 30.00 % y O3 20.00 %. F108 = 11.40.
+  - Resultado por iniciativa:
+
+    | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+    |---|---|---|---|---|---|
+    | Plan de expansión | 2.70 | 23.68 % | 9 | 27 | 3 |
+    | Portal autoservicio | 5.40 | 47.37 % | 9 | 54 | 1 |
+    | Capacitación | 3.30 | 28.95 % | 9 | 33 | 2 |
+
+  - Orden de prioridad: 1 Portal autoservicio (47.37 %), 2 Capacitación (28.95 %), 3 Plan de expansión (23.68 %).
+  - Las celdas sin relación no suman y no se muestran como 0.
+  - La suma bruta (27, 54 y 33) da el mismo orden que la fila 109, y esta prueba lo comprueba.
+
+**Prueba PI.7: Cambiar una importancia recalcula solo**
+
+- Dado el estado de la guía
+- Cuando el estudiante cambia la importancia de O1 de 5 a 1
+- Entonces E4 = 6; los pesos son 16.67 %, 50.00 % y 33.33 %; F108 = 11.00.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Plan de expansión | 4.50 | 40.91 % | 9 | 27 | 1 |
+  | Portal autoservicio | 3.00 | 27.27 % | 9 | 18 | 3 |
+  | Capacitación | 3.50 | 31.82 % | 9 | 21 | 2 |
+
+  Orden: 1 Plan de expansión, 2 Capacitación, 3 Portal autoservicio.
+- Cuando después cambia la importancia de O1 a 2.5 (un decimal)
+- Entonces E4 = 7.5; los pesos son 33.33 %, 40.00 % y 26.67 %; F108 = 11.20.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Plan de expansión | 3.60 | 32.14 % | 9 | 27 | 2 |
+  | Portal autoservicio | 4.20 | 37.50 % | 9 | 31.5 | 1 |
+  | Capacitación | 3.40 | 30.36 % | 9 | 25.5 | 3 |
+
+  Orden: 1 Portal autoservicio, 2 Plan de expansión, 3 Capacitación.
+- Cuando vuelve a poner 5
+- Entonces los resultados son otra vez los de la prueba PI.6.
+
+**Prueba PI.8: Cambiar el valor de un nivel de la escala**
+
+- Dado el estado de la guía
+- Cuando el estudiante cambia Fuerte de 9 a 10
+- Entonces las tres celdas Fuerte (O1 con I2, O2 con I1, O3 con I3) pasan a mostrar 10 sin que el estudiante las toque, y las dos celdas Débil siguen en 3. E4 = 10 y los pesos no cambian. F108 = 12.40.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Plan de expansión | 3.00 | 24.19 % | 10 | 30 | 3 |
+  | Portal autoservicio | 5.90 | 47.58 % | 10 | 59 | 1 |
+  | Capacitación | 3.50 | 28.23 % | 10 | 35 | 2 |
+
+  Orden: 1 Portal autoservicio, 2 Capacitación, 3 Plan de expansión.
+- Cuando Fuerte vuelve a 9 y Débil pasa a 9 (valores repetidos entre niveles)
+- Entonces el sistema lo acepta. Las celdas Débil siguen siendo de nivel Débil, aunque ahora muestren 9. F108 = 16.20.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Plan de expansión | 2.70 | 16.67 % | 9 | 27 | 3 |
+  | Portal autoservicio | 7.20 | 44.44 % | 9 | 72 | 1 |
+  | Capacitación | 6.30 | 38.89 % | 9 | 63 | 2 |
+
+  Orden: 1 Portal autoservicio, 2 Capacitación, 3 Plan de expansión.
+- Cuando Débil pasa a 0 (es válido; una celda con valor 0 no es una celda vacía)
+- Entonces F108 = 9.00.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Plan de expansión | 2.70 | 30.00 % | 9 | 27 | 2 |
+  | Portal autoservicio | 4.50 | 50.00 % | 9 | 45 | 1 |
+  | Capacitación | 1.80 | 20.00 % | 9 | 18 | 3 |
+
+  Orden: 1 Portal autoservicio, 2 Plan de expansión, 3 Capacitación.
+- Cuando escribe "abc" en el valor de Moderada
+- Entonces el sistema lo rechaza con un mensaje, Moderada conserva 5 y los resultados no cambian.
+- Cuando Débil vuelve a 3
+- Entonces los resultados son otra vez los de la prueba PI.6: como cada cruce guarda su nivel y no el número, no hubo que volver a valorar nada.
+
+**Prueba PI.9: Empates entre iniciativas**
+
+Parte (i), empate común.
+
+- Dado: dos objetivos, "Objetivo 1" y "Objetivo 2", con importancia 1 cada uno (E4 = 2, pesos 50.00 % y 50.00 %); cuatro iniciativas, "Iniciativa 1" a "Iniciativa 4"; y las valoraciones: Iniciativa 1 con Objetivo 1 Fuerte; Iniciativa 2 con Objetivo 1 Moderada y con Objetivo 2 Moderada; Iniciativa 3 con Objetivo 2 Fuerte; Iniciativa 4 con Objetivo 1 Débil
+- Cuando el sistema calcula la Casa
+- Entonces F108 = 15.50.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Iniciativa 1 | 4.50 | 29.03 % | 9 | 9 | 2 |
+  | Iniciativa 2 | 5.00 | 32.26 % | 5 | 10 | 1 |
+  | Iniciativa 3 | 4.50 | 29.03 % | 9 | 9 | 2 |
+  | Iniciativa 4 | 1.50 | 9.68 % | 3 | 3 | 4 |
+
+  Orden mostrado: 1 Iniciativa 2; 2 Iniciativa 1; 2 Iniciativa 3; 4 Iniciativa 4. No hay posición 3. Las dos empatadas conservan el orden de su número aunque la Iniciativa 2 se interponga entre ellas.
+
+Parte (ii), empate que la coma flotante puede desbaratar.
+
+- Dado: tres objetivos, "Objetivo 1", "Objetivo 2" y "Objetivo 3", con importancias 1, 2 y 6 (E4 = 9; pesos 11.11 %, 22.22 % y 66.67 %); dos iniciativas, "Iniciativa A" e "Iniciativa B"; y las valoraciones: A con Objetivo 1 Fuerte y con Objetivo 2 Débil; B con Objetivo 1 Moderada y con Objetivo 2 Moderada
+- Cuando el sistema calcula la Casa
+- Entonces en aritmética exacta las dos valen 5 entre 3: F108 = 3.33.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Iniciativa A | 1.67 | 50.00 % | 9 | 15 | 1 |
+  | Iniciativa B | 1.67 | 50.00 % | 5 | 15 | 1 |
+
+  Orden: 1 Iniciativa A y 1 Iniciativa B, ambas en posición 1, A antes que B. Con aritmética de coma flotante los dos puntajes pueden diferir en el orden de 1e-16 según cómo se sume; por la decisión a (una diferencia menor que 0.000000001 es empate) siguen siendo un empate. La prueba no fija esa diferencia, solo el empate.
+
+**Prueba PI.10: La Casa de 50 por 50**
+
+- Dado 50 objetivos "Objetivo 1" a "Objetivo 50" con importancia 1, 50 iniciativas "Iniciativa 1" a "Iniciativa 50" y las 2 500 celdas valoradas Fuerte (con la escala por defecto)
+- Cuando el sistema calcula la Casa
+- Entonces se cumple todo lo siguiente:
+  - E4 = 50 y el peso de cada objetivo es 2.00 %.
+  - La fila 108 de cada iniciativa es 9.00 y F108 = 450.00.
+  - La fila 109 de cada iniciativa es 2.00 %, la fila 110 de cada una es 9 y la suma bruta de cada una es 450.
+  - Las 50 iniciativas empatan en posición 1 y se listan en orden de número, de la Iniciativa 1 a la 50.
+  - En esa Casa, "+" en objetivos o en iniciativas muestra el aviso de máximo de la prueba PI.2 y no agrega nada.
+  - La cuadrícula completa se puede recorrer en una sola página y cada celda se identifica por el número y la descripción de su objetivo y de su iniciativa, sin perder la referencia. Cómo se logra se define en el diseño. No hay tiempo de respuesta objetivo, porque no está acordado.
+
+**Prueba PI.11: Sin orden: importancias en cero o sin valoraciones**
+
+- Caso (a). Dado el estado de la guía pero con las tres importancias en 0
+- Cuando el sistema calcula la Casa
+- Entonces E4 = 0, no se muestran pesos, no se muestra orden de prioridad, se muestra el aviso "Asigne importancia a algún objetivo y valore al menos un cruce para ver el orden" y no se muestra ningún error. Las valoraciones se conservan.
+- Caso (b). Dado el estado de la guía pero con las importancias nunca escritas (en blanco, que cuentan como 0)
+- Cuando el sistema calcula la Casa
+- Entonces el resultado es el mismo del caso (a).
+- Caso (c). Dado el estado de la guía pero sin ninguna valoración y con importancias 5, 3 y 2
+- Cuando el sistema calcula la Casa
+- Entonces E4 = 10, los pesos son 50.00 %, 30.00 % y 20.00 %, no se muestra orden de prioridad, se muestra el mismo aviso y no se muestra ningún error.
+- Caso (d). Cuando en el caso (c) el estudiante valora solo O1 con I2 como Fuerte
+- Entonces el aviso desaparece. F108 = 4.50.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Suma bruta | Posición |
+  |---|---|---|---|---|---|
+  | Plan de expansión | 0.00 | 0.00 % | 0 | 0 | 2 |
+  | Portal autoservicio | 4.50 | 100.00 % | 9 | 45 | 1 |
+  | Capacitación | 0.00 | 0.00 % | 0 | 0 | 2 |
+
+  Orden: 1 Portal autoservicio, 2 Plan de expansión, 2 Capacitación (empatadas en 0.00, decisión a).
+
+No se fija si, en los casos (a) a (c), la interfaz muestra también las filas 108 a 110 con ceros. Si las muestra, valen lo que da el Excel: 0.00 en la fila 108, 0.00 % en la fila 109 y, en la fila 110, el valor máximo asignado (o 0 si no hay valoraciones).
+
+**Prueba PI.12: Objetivo sin descripción**
+
+- Dado: "Objetivo 1" sin descripción y con importancia 1; "Objetivo 2" con descripción "Objetivo B" e importancia 1; tres iniciativas, "Iniciativa A", "Iniciativa B" e "Iniciativa C"; y las valoraciones: Objetivo 2 con A Fuerte y Objetivo 1 con B Fuerte (C sin valoraciones)
+- Cuando el sistema calcula la Casa
+- Entonces el objetivo sin descripción queda fuera del cálculo y no muestra error. E4 = 1; el Objetivo 1 no muestra peso; el Objetivo 2 muestra 100.00 %; F108 = 9.00.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Posición |
+  |---|---|---|---|---|
+  | Iniciativa A | 9.00 | 100.00 % | 9 | 1 |
+  | Iniciativa B | 0.00 | 0.00 % | no se fija | 2 |
+  | Iniciativa C | 0.00 | 0.00 % | 0 | 2 |
+
+  Orden: 1 Iniciativa A, 2 Iniciativa B, 2 Iniciativa C. La valoración del Objetivo 1 con B se conserva aunque no cuente. Para contraste, el Excel da en este caso E4 = 2, fila 108 de A = 4.50, fila 108 de B = 0, F108 = 4.50 y la misma fila 109. Los pesos mostrados suman 100 % en Mtx y no en el Excel.
+- Cuando el estudiante escribe "Objetivo A" como descripción del Objetivo 1
+- Entonces E4 = 2; los pesos son 50.00 % y 50.00 %; F108 = 9.00.
+
+  | Iniciativa | Fila 108 | Fila 109 | Fila 110 | Posición |
+  |---|---|---|---|---|
+  | Iniciativa A | 4.50 | 50.00 % | 9 | 1 |
+  | Iniciativa B | 4.50 | 50.00 % | 9 | 1 |
+  | Iniciativa C | 0.00 | 0.00 % | 0 | 3 |
+
+  Orden: 1 Iniciativa A, 1 Iniciativa B, 3 Iniciativa C.
+
+**Prueba PI.13: Entradas inválidas**
+
+El mecanismo por el cual un valor inválido puede llegar al sistema (un campo numérico, datos guardados alterados) se define en el diseño, como en la prueba RE.10. Esta prueba solo fija la respuesta del sistema si llega.
+
+- Dado el estado de la guía y que la importancia de O2 es −3
+- Cuando el sistema calcula la Casa
+- Entonces la Casa queda "inválida": se muestra un error que identifica el Objetivo 2 y dice que la importancia debe ser un número mayor o igual que 0; no se calcula nada (sin pesos, sin filas 108 a 110 y sin orden); y el valor −3 se conserva.
+- Cuando además la importancia de O3 es el texto "mucha"
+- Entonces el mismo error lista los dos objetivos, el 2 y el 3, uno por objetivo.
+- Cuando el estudiante corrige las dos importancias (3 y 2)
+- Entonces vuelven los resultados de la prueba PI.6, sin pulsar nada.
+- Dado el estado de la guía y que la valoración de O1 con I2 tiene un nivel que no es Fuerte, Moderada ni Débil
+- Cuando el sistema calcula la Casa
+- Entonces la Casa queda "inválida": el error identifica el Objetivo 1 y la Iniciativa 2; no se calcula nada; el dato se conserva. Al restaurar el nivel vuelven los resultados de la prueba PI.6.
+- Una importancia 0 no es inválida (prueba PI.11).
+
+**Prueba PI.14: Borrar valoraciones**
+
+- Dado el estado de la guía
+- Cuando el estudiante pulsa "Borrar Prioridades" y cancela la confirmación
+- Entonces no cambia nada.
+- Cuando pulsa "Borrar Prioridades" y confirma
+- Entonces las cinco valoraciones quedan vacías. Las descripciones, las importancias (5, 3 y 2), los valores de la escala y las fichas no cambian. La Casa queda "sin orden" con E4 = 10, pesos 50.00 %, 30.00 % y 20.00 %, y el aviso de la prueba PI.11.
+- Cuando vuelve a valorar O1 con I2 como Fuerte
+- Entonces aparece el orden de la prueba PI.11, caso (d).
+
+**Prueba PI.15: Casa vacía**
+
+Es la lectura del juez del estado "vacía" de la decisión g (J3).
+
+- Dado cada uno de estos casos, por separado: (i) cero objetivos y cero iniciativas; (ii) tres objetivos con descripción e importancia y cero iniciativas; (iii) tres iniciativas con descripción y cero objetivos; (iv) tres objetivos con descripción y tres iniciativas, ninguna con descripción
+- Cuando el estudiante abre la Casa
+- Entonces la Casa queda "vacía" en los cuatro casos: sin error, sin cálculo, sin orden y sin cuadrícula que valorar, y se indica qué falta (la redacción es del diseño). Los datos escritos se conservan.
+
+### Historia 3: Cronograma y seguimiento
+
+Todas las pruebas de esta historia usan la iniciativa 1 "Plan de expansión", elegida en el selector del cronograma (J1).
+
+**Prueba PI.16: Rango válido de una iniciativa y encabezados de la línea de tiempo**
+
+- Dado que el estudiante elige la iniciativa 1 y escribe fecha inicial 28/12/2026 y fecha final 10/01/2027
+- Cuando el sistema arma la línea de tiempo
+- Entonces la duración es 14 días y la línea de tiempo tiene 14 columnas. Las fechas se muestran dd/mm/aaaa. Los encabezados son:
+  - Año: 2026 abarca las 4 primeras columnas y 2027 las 10 siguientes.
+  - Mes: diciembre abarca 4 columnas y enero 10 (el rótulo puede ser nombre o número, según el diseño).
+  - Día de la semana, en dos letras, y número del día, columna por columna:
+
+    | Columna | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+    |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+    | Día de la semana | LU | MA | MI | JU | VI | SA | DO | LU | MA | MI | JU | VI | SA | DO |
+    | Número del día | 28 | 29 | 30 | 31 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+
+  - Los domingos (columnas 7 y 14, o sea 03/01/2027 y 10/01/2027) se distinguen en rojo.
+- Cambio de hora. Cuando el rango es del 13/03/2027 al 29/03/2027
+- Entonces la duración es 17 días y hay 17 columnas, con números de día del 13 al 29 de marzo. El primer día es SA y los domingos son las columnas 2, 9 y 16 (14, 21 y 28 de marzo). El resultado no depende de la zona horaria de la máquina: ese rango cruza los cambios de hora de Estados Unidos y de Europa. La prueba se repite con la zona horaria de la máquina en America/New_York, Europe/Madrid y Pacific/Auckland.
+- Límites. Cuando el rango es del 01/01/2027 al 31/12/2027
+- Entonces son 365 días y se acepta (365 columnas).
+- Cuando el rango es del 28/02/2028 al 01/03/2028
+- Entonces son 3 días (28, 29 y 1, porque 2028 es bisiesto).
+- Cuando la fecha inicial es igual a la final
+- Entonces la duración es 1 y hay 1 columna.
+
+**Prueba PI.17: Rango no válido y mensajes**
+
+En cada caso, por separado, no se dibuja la línea de tiempo, se muestra el mensaje literal del Excel y no se pierde ninguna fecha ni actividad ya escrita.
+
+- (a) Dado que no hay ninguna iniciativa elegida, entonces se muestra "Seleccione una Iniciativa Estratégica".
+- (b) Dado que hay una iniciativa elegida y falta alguna de las dos fechas (o las dos), entonces se muestra "Por favor determine el rango temporal estimado."
+- (c) Dado fecha inicial 10/01/2027 y fecha final 05/01/2027, entonces se muestra "La Fecha Inicial es Mayor que la Fecha Final".
+- (d) Dado el rango del 01/01/2027 al 01/01/2028 (366 días), entonces se muestra "Esta plantilla solo permite proyectos de hasta 365 dias de duracion."
+- (e) Dado el rango del 01/01/2028 al 31/12/2028 (el año bisiesto completo, 366 días), entonces se muestra el mismo mensaje de (d).
+- (f) Dado el rango del 01/01/2027 al 31/12/2027 (365 días), entonces se acepta, sin mensaje. Este caso separa el límite exacto.
+
+**Prueba PI.18: Fecha de fin de una actividad y barras**
+
+- Dado el rango de la prueba PI.16 (28/12/2026 al 10/01/2027)
+- Cuando el estudiante agrega tres actividades con "+" y escribe sus datos
+- Entonces se cumple todo lo siguiente:
+
+  | Actividad | Responsable | Inicio | Duración | Fecha de fin | Barras (columnas) |
+  |---|---|---|---|---|---|
+  | 1 "Diseño" | Ana | 28/12/2026 | 3 | 30/12/2026 | 1 a 3 |
+  | 2 "Desarrollo" | Luis | 31/12/2026 | 5 | 04/01/2027 | 4 a 8 |
+  | 3 "Pruebas" | Rosa | 08/01/2027 | 6 | 13/01/2027 | 12 a 14 |
+
+  - La actividad 2 incluye en su barra la columna 7, que es domingo (31/12 al 04/01).
+  - Mientras la actividad 3 tiene inicio 08/01/2027 y todavía no tiene duración, su fecha de fin está vacía, no tiene barra y no se muestra error. Cuando el estudiante escribe la duración 6, el fin pasa a 13/01/2027 y las barras ocupan las columnas 12 a 14 (08, 09 y 10 de enero). El 11, 12 y 13 de enero caen fuera de la línea de tiempo y no se dibujan (ver la prueba PI.19).
+  - Lo mismo ocurre si una actividad tiene duración y no tiene inicio: fecha de fin vacía y sin barra.
+  - La fecha de fin es inicio más duración menos 1, y la barra incluye el día de inicio y el día de fin. Si fuera inicio más duración, la actividad 1 terminaría el 31/12/2026 y la 2 el 05/01/2027.
+  - Cada "+" agrega una actividad vacía al final y "−" quita la última, con confirmación.
+- Este es el estado de las actividades que usan las pruebas PI.19 a PI.23.
+
+**Prueba PI.19: Fila resumen, fechas fuera del rango y cambio de rango**
+
+- Dado el estado de la prueba PI.18 (tres actividades)
+- Cuando el estudiante mira la fila resumen
+- Entonces muestra inicio más temprano 28/12/2026 (igual a la fecha inicial de la iniciativa, sin resaltar) y fin más tardío 13/01/2027 (distinto de la fecha final 10/01/2027, resaltado en amarillo). No se muestra error por la actividad 3, que sale del rango.
+- Cuando agrega la actividad 4 "Planeación", responsable "Eva", inicio 26/12/2026, duración 4
+- Entonces su fecha de fin es 29/12/2026 y solo se dibujan las columnas 1 y 2 (28 y 29 de diciembre). El inicio más temprano de la fila resumen pasa a 26/12/2026 y se resalta, y el fin más tardío sigue en 13/01/2027, resaltado.
+- Cuando quita la última actividad con "−" (confirmando)
+- Entonces la fila resumen vuelve a la de antes.
+- Cuando, con las tres actividades, cambia el rango de la iniciativa a 04/01/2027 al 17/01/2027 (14 días)
+- Entonces las tres actividades conservan sus fechas, duraciones y fines (nada se borra ni se modifica) y:
+  - La actividad 1 queda sin barra y sin error.
+  - La actividad 2 tiene barra solo en la columna 1 (04/01/2027).
+  - La actividad 3 tiene barras en las columnas 5 a 10 (08 al 13 de enero).
+  - La fila resumen muestra 28/12/2026 y 13/01/2027, ambas resaltadas porque difieren de 04/01/2027 y 17/01/2027.
+- Cuando restaura el rango original
+- Entonces vuelve a verse lo de la prueba PI.18.
+
+**Prueba PI.20: Actividades 32 a 50, máximo y eliminar todas**
+
+- Dado el rango 01/01/2027 al 31/12/2027 (365 días) y 50 actividades: "Actividad 1" a "Actividad 49" con inicio 01/01/2027 y duración 1, y "Actividad 50" con inicio 15/03/2027 y duración 10
+- Cuando el sistema arma el cronograma
+- Entonces la actividad 50 tiene fecha de fin 24/03/2027 y barras en las columnas 74 a 83. La fila resumen muestra inicio más temprano 01/01/2027 (sin resaltar) y fin más tardío 24/03/2027 (resaltado). El fin más tardío no se queda en 01/01/2027, que es lo que daría la cobertura de 31 actividades del Excel: esto se aparta del Excel a propósito (punto 6 para el profesor, decisión d).
+- Cuando pulsa "+" con 50 actividades
+- Entonces se muestra "Se llegó al número máximo de Actividades" y sigue habiendo 50.
+- Cuando escribe una duración de 0 o de 2.5 en la actividad 32 y en la 50
+- Entonces se rechaza igual que en la actividad 1.
+- Cuando pulsa "Eliminar Actividades" y cancela la confirmación
+- Entonces siguen las 50.
+- Cuando pulsa "Eliminar Actividades" y confirma
+- Entonces quedan 0 actividades; el rango y las 365 columnas siguen; la fila resumen queda sin fechas y sin resaltado; y las actividades de otra iniciativa (por ejemplo, la iniciativa 2 con una actividad "Otra") no cambian.
+
+**Prueba PI.21: Duración inválida y seguimiento sin fechas**
+
+- Dado el estado de la prueba PI.18
+- Cuando el estudiante escribe en la duración de la actividad 2 los valores 0, −2, 2.5 y el texto "abc", uno por uno
+- Entonces cada uno se rechaza con un mensaje, la duración conserva 5, la fecha de fin conserva 04/01/2027 y las barras no cambian.
+- Cuando escribe 1
+- Entonces la fecha de fin es 31/12/2026 (igual al inicio) y la barra queda solo en la columna 4. Después restaura 5.
+- Seguimiento sin fechas. Cuando agrega una actividad 4 nueva (sin inicio ni duración) y abre su "Seguimiento"
+- Entonces se muestra "Defina la Fecha de Inicio y/o la Fecha Final" y el seguimiento no se abre. Lo mismo ocurre si la actividad tiene inicio y no tiene duración (sin fecha de fin). Después la quita con "−".
+
+**Prueba PI.22: Seguimiento: acumulado y restante**
+
+- Dado el estado de la prueba PI.18. La pantalla de seguimiento de una actividad muestra la iniciativa, la actividad, su fecha de inicio y su fecha de fin. Cada avance tiene fecha, comentario y % ejecutado (que se escribe como 30 y se lee 30 %).
+- Caso A, actividad 2 "Desarrollo" (31/12/2026 al 04/01/2027). Cuando el estudiante registra los avances, en este orden:
+
+  | Renglón | Fecha | Comentario | % ejecutado | % acumulado | % restante |
+  |---|---|---|---|---|---|
+  | 1 | 01/01/2027 | Primera entrega | 30 | 30.00 % | 70.00 % |
+  | 2 | 02/01/2027 | Segunda entrega | 45 | 75.00 % | 25.00 % |
+  | 3 | 04/01/2027 | Cierre | 25 | 100.00 % | 0.00 % |
+
+- Entonces se muestran esos acumulados y restantes, sin advertencia.
+- Caso B, actividad 1 "Diseño" (28/12/2026 al 30/12/2026), con un % en blanco y fechas desordenadas. Cuando el estudiante registra los avances, en este orden de renglón:
+
+  | Renglón | Fecha | Comentario | % ejecutado | % acumulado | % restante |
+  |---|---|---|---|---|---|
+  | 1 | 30/12/2026 | Revisión | 20 | 20.00 % | 80.00 % |
+  | 2 | 28/12/2026 | Sin dato | en blanco | 20.00 % | 80.00 % |
+  | 3 | 29/12/2026 | Entrega | 30 | 50.00 % | 50.00 % |
+
+- Entonces se muestran esos acumulados y restantes. El blanco cuenta como 0 y no rompe los renglones siguientes (el Excel mostraría error en el renglón 3). El acumulado sigue el orden de los renglones: el renglón 3 tiene una fecha anterior a la del renglón 1 y aun así suma después. El comportamiento del blanco es un punto [VERIFICAR] nuevo para el profesor.
+- Caso C, actividad 3 "Pruebas" (08/01/2027 al 13/01/2027). Cuando el estudiante registra los avances, en este orden:
+
+  | Renglón | Fecha | Comentario | % ejecutado | % acumulado | % restante |
+  |---|---|---|---|---|---|
+  | 1 | 09/01/2027 | Primera | 60 | 60.00 % | 40.00 % |
+  | 2 | 12/01/2027 | Segunda | 70 | 130.00 % | −30.00 % |
+
+- Entonces se muestra una advertencia visible porque el acumulado pasa de 100 %. No se bloquea, no se topa en 100 % y los datos se conservan (punto 7 para el profesor).
+
+**Prueba PI.23: Reglas de los avances**
+
+- Dado el estado de la prueba PI.22, caso A (actividad 2, del 31/12/2026 al 04/01/2027)
+- Cuando el estudiante escribe la fecha de un avance
+- Entonces 30/12/2026 y 05/01/2027 se rechazan con "Ingrese Fechas entre los límites de la Fecha de Inicio y la Fecha Final mostrados en la parte superior", y 31/12/2026 y 04/01/2027 se aceptan (los límites cuentan).
+- Cuando escribe un % ejecutado de −5 o el texto "abc"
+- Entonces se rechaza con un mensaje y se conserva el valor anterior.
+- Cuando agrega un cuarto renglón con % ejecutado 0
+- Entonces se acepta y no cambia el acumulado: sigue en 100.00 % y el restante en 0.00 %.
+- Máximo. Dado que la actividad tiene 20 avances, cuando pulsa "+"
+- Entonces no se agrega nada y se muestra un aviso (la redacción es del diseño). Cuando pulsa "−" y confirma, se quita el último.
+
+**Prueba PI.24: Los datos siguen tras recargar**
+
+- Dado el estado de la guía (prueba PI.6) con la ficha del objetivo 2 de la prueba PI.3 (incluido el texto de dos líneas con comillas y apóstrofe), la ficha de la iniciativa 3 de la prueba PI.4, la escala en su valor por defecto, el rango de la prueba PI.16 con las tres actividades de la prueba PI.18, y los avances de la prueba PI.22 (casos A, B y C)
+- Cuando el estudiante recarga la página o vuelve a abrir el archivo
+- Entonces se cumple todo lo siguiente:
+  - Las listas, las fichas (con el salto de línea y los caracteres tal cual), las importancias, las valoraciones con su nivel, los valores de la escala, el rango, las actividades, las fechas y los avances siguen ahí.
+  - Todos los resultados de las pruebas PI.6, PI.18 y PI.22 se recalculan idénticos.
+  - Las fechas no cambian de día. La prueba se repite con la zona horaria de la máquina en America/New_York, Europe/Madrid y Pacific/Auckland.
+  - Los datos inválidos de la prueba PI.13 también se conservan al recargar.
+- Esto aplica al módulo el requisito general de guardado automático de la Inception original.
+
+### Resumen de la fase
+
+| Prueba | Qué verifica | Estado |
+|---|---|---|
+| PI.1 | Listas de objetivos y de iniciativas: "+" agrega al final, "−" quita el último con confirmación, renglón vacío permitido | Con prueba concreta |
+| PI.2 | Máximo de 50 objetivos y de 50 iniciativas, con sus avisos y límites independientes | Con prueba concreta |
+| PI.3 | Ficha del objetivo: tres campos, texto tal como se escribe, "Limpiar Datos" | Con prueba concreta |
+| PI.4 | Ficha de la iniciativa: seis campos, elección por número con descripciones repetidas, "Limpiar Datos" | Con prueba concreta |
+| PI.5 | Quitar un objetivo o una iniciativa descarta valoraciones, ficha, rango, actividades y avances | Con prueba concreta, verificada por el juez |
+| PI.6 | Caso de la guía completo: pesos, filas 108 a 110, suma bruta, posición y orden | Con prueba concreta, verificada por el juez |
+| PI.7 | Cambiar una importancia (entera y decimal) recalcula sin pulsar nada | Con prueba concreta, verificada por el juez |
+| PI.8 | Cambiar el valor de un nivel de la escala: valores repetidos, cero, no numérico | Con prueba concreta, verificada por el juez |
+| PI.9 | Empates: posición compartida que salta, y empate frente a la coma flotante | Con prueba concreta, verificada por el juez |
+| PI.10 | La Casa de 50 por 50 | Con prueba concreta, verificada por el juez |
+| PI.11 | Sin orden: importancias en cero o sin valoraciones, y aviso | Con prueba concreta, verificada por el juez |
+| PI.12 | Objetivo sin descripción excluido del cálculo, pesos que suman 100 % | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PI.13 | Entradas inválidas: la Casa queda inválida, se conserva el dato y se recupera al corregir | Con prueba concreta |
+| PI.14 | "Borrar Prioridades" | Con prueba concreta |
+| PI.15 | Casa vacía en cuatro casos | Con prueba concreta |
+| PI.16 | Rango válido, 14 y 17 columnas, encabezados, domingos, 365 días, año bisiesto y cambio de hora | Con prueba concreta, verificada por el juez |
+| PI.17 | Rango no válido: cinco mensajes literales y el límite exacto de 365 días | Con prueba concreta, verificada por el juez |
+| PI.18 | Fecha de fin como inicio más duración menos 1 y barras | Con prueba concreta, verificada por el juez |
+| PI.19 | Fila resumen y resaltado, actividades fuera del rango, cambio de rango sin perder actividades | Con prueba concreta, verificada por el juez |
+| PI.20 | 50 actividades, fila resumen sobre las 50, máximo y "Eliminar Actividades" | Con prueba concreta, verificada por el juez |
+| PI.21 | Duración inválida y seguimiento sin fechas | Con prueba concreta, verificada por el juez |
+| PI.22 | Seguimiento: acumulado, restante, blanco como 0, orden de renglones y más de 100 % | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PI.23 | Reglas de los avances: límites de fecha, % inválido, máximo de 20 | Con prueba concreta |
+| PI.24 | Los datos siguen al recargar, incluida la independencia de la zona horaria | Con prueba concreta |
+
+Total: 24 pruebas Given-When-Then.
+
+Puntos de esta fase:
+
+1. **Los siete puntos de desarrollo de la Inception, resueltos por el juez** (aprobados por el estudiante, dueño del proyecto), cada uno con la prueba que lo fija:
+   - a. **Desempate.** Las iniciativas con el mismo puntaje conservan el orden de su número y comparten posición: 1, 2, 2, 4 (la siguiente posición salta). Dos puntajes son iguales si su diferencia es menor que 0.000000001. Lo fija la prueba PI.9.
+   - b. **Objetivo sin descripción y casos sin orden.** Un objetivo sin descripción se excluye del cálculo y de la suma de importancias, de modo que los pesos mostrados siempre suman 100 %. Esto se aparta del Excel, donde ese objetivo sí suma a E4 y deja el peso de los demás por debajo de 100 %; la fila 109 y el orden salen idénticos y solo cambia la escala de la fila 108. Una importancia en blanco cuenta como 0. Si la suma de importancias es 0, o si no hay ninguna valoración, no se muestra orden de prioridad y se muestra el aviso "Asigne importancia a algún objetivo y valore al menos un cruce para ver el orden". Lo fijan las pruebas PI.11 y PI.12.
+   - c. **Avance sin porcentaje y más de 100 %.** Un avance con % en blanco cuenta como 0 y no rompe la cadena (el Excel daría error en los renglones siguientes). El acumulado sigue el orden de los renglones, no el de las fechas. Si el acumulado pasa de 100 % se muestra el valor real con una advertencia visible, sin bloquear ni topar. Lo fijan las pruebas PI.22 y PI.23.
+   - d. **Actividades fuera del rango de la iniciativa.** Se permiten fechas de actividades fuera del rango; la fila resumen conserva el resaltado amarillo cuando difiere; solo se dibuja la parte de la barra que cae dentro de la línea de tiempo; cambiar el rango de la iniciativa nunca borra ni modifica actividades. La fila resumen y las validaciones cubren las 50 actividades (corrige la cobertura de 31 del Excel). Lo fijan las pruebas PI.18, PI.19 y PI.20.
+   - e. **Fechas.** Se guardan como texto AAAA-MM-DD, se calculan por número de día sin hora ni zona horaria y se muestran dd/mm/aaaa. Un campo de fecha nativo del navegador reemplaza el formulario de calendario del Excel. Lo fijan las pruebas PI.16 y PI.24, que se repiten con varias zonas horarias.
+   - f. **Escala.** Cualquier número finito es válido (también 0), se permiten valores repetidos entre niveles, un valor no numérico se rechaza conservando el valor anterior y con un mensaje, y la valoración de cada cruce se guarda como nivel (Fuerte, Moderada, Débil), de modo que cambiar el valor de un nivel actualiza todas sus celdas. Lo fija la prueba PI.8.
+   - g. **Estados de la Casa y del cronograma.** La Casa tiene cuatro estados: vacía, sin orden, inválida y completa; los datos escritos siempre se conservan. Una importancia no numérica o negativa, o una valoración fuera de los tres niveles (que solo puede llegar por datos guardados alterados), dejan la Casa en "inválida": se listan los errores por objetivo o por cruce y no se calcula nada. En el cronograma, un rango vacío, invertido o de más de 365 días muestra los mensajes literales del Excel en lugar de la línea de tiempo; una duración no entera o menor que 1 se rechaza. Lo fijan las pruebas PI.13, PI.15, PI.17 y PI.21.
+2. **Los once puntos para el profesor de la Inception siguen abiertos.** Ninguno se resuelve en esta fase. Dependen de una elección provisional de las pruebas: el punto 1 (pruebas PI.16 a PI.23, por el selector de iniciativa, J1); el punto 2 (pruebas PI.6 y PI.8, escala 9, 5, 3); el punto 3 (pruebas PI.6 a PI.9, qué puntaje se muestra); el punto 6 (la prueba PI.20 se aparta del Excel a propósito); el punto 7 (prueba PI.22, caso C); el punto 8 (prueba PI.18, inicio más duración menos 1); el punto 9 (prueba PI.21, el seguimiento se abre con un control y no con doble clic); el punto 10 (prueba PI.4, siete preguntas); y el punto 11 (prueba PI.8, cambio de valor de un nivel). Los puntos 4 y 5 siguen abiertos sin cambio.
+3. **Nuevos puntos [VERIFICAR] para el profesor.**
+   - Punto 12, objetivo sin descripción con importancia. El Excel lo suma a E4 y deja los pesos por debajo de 100 %; Mtx lo excluye (prueba PI.12).
+   - Punto 13, avance sin porcentaje en medio de la lista. El Excel da error en los renglones siguientes; Mtx cuenta 0 (prueba PI.22, caso B).
+4. **Decisiones adicionales y convenciones del juez a confirmar.** Los puntos J1 y J3 son provisionales.
+   - J1. El selector de iniciativa del cronograma lista todas las iniciativas con descripción, en orden de número. Es provisional, igual que el orden de la tabla de ranking en la prueba AE.8: el criterio real del Excel vive en una consulta que no se pudo recuperar (punto 1 para el profesor).
+   - J2. El cronograma se dibuja solo cuando el rango de la iniciativa es válido. "Crear Línea de Tiempo" no es un paso manual de Mtx. El botón "Borrar Linea de Tiempo" del Excel solo limpia la vista (leído en el código VBA) y su equivalente en Mtx no se cubre en esta fase.
+   - J3. Lectura del juez del estado "vacía": no hay ningún objetivo con descripción, o no hay ninguna iniciativa con descripción (prueba PI.15). Es provisional.
+   - J4. Los botones se llaman como en el Excel cuando la Inception los nombra ("Ver Fichas", "Limpiar Datos", "Borrar Prioridades", "Eliminar Actividades", "Seguimiento"). La redacción exacta de las etiquetas es de diseño.
+   - El % ejecutado se escribe como número de porcentaje (30 se lee 30 %), por convención del juez; en el Excel la celda tiene formato de porcentaje.
+5. **Redacción y mecanismos que se definen en el diseño.** El texto de los errores de entrada inválida, de la advertencia por pasar de 100 % y del aviso de máximo de avances; el mecanismo por el que llegan datos inválidos; la forma de las celdas de valoración (lista con nombre y número, o solo número); si la Casa sin orden o vacía muestra las filas 108 a 110 en ceros; cómo se identifican las celdas en la Casa de 50 por 50; y cómo se traslada la fecha sugerida del calendario del Excel (el inicio de la iniciativa para la primera actividad, el día siguiente al fin de la anterior para las demás) a un campo de fecha nativo.
+6. **No cubierto todavía por pruebas.** Queda para decidir antes de Construction I y no se resuelve aquí: el equivalente en Mtx de "Borrar Linea de Tiempo" (en el Excel solo limpia la vista, J2); las fechas inválidas que lleguen por datos guardados alterados; qué pasa con los avances cuya fecha queda fuera de la actividad si se cambian sus fechas; si una iniciativa sin descripción entra en el orden de prioridad; las descripciones formadas solo por espacios; un valor de escala vacío; y si "−" pide confirmación cuando el último renglón está vacío.
