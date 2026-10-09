@@ -85,6 +85,21 @@
     .componente-radar table { width: 100%; }
     .componente-radar td:last-child { width: 1%; white-space: nowrap; }
     .punto-radar { fill: #c0392b; stroke: #fff; stroke-width: 2; }
+    /* Priorización de Iniciativas (PI): la Casa */
+    input.texto-pi { width: 18rem; }
+    .casa-rejilla { max-height: 75vh; overflow: auto; border: 1px solid #d9e0e7; margin: 0.5rem 0; }
+    .casa-rejilla table { border-collapse: separate; border-spacing: 0; margin: 0; }
+    .casa-rejilla th, .casa-rejilla td { border-right: 1px solid #d9e0e7; border-bottom: 1px solid #d9e0e7; padding: 0.15rem 0.3rem; white-space: nowrap; }
+    .casa-rejilla thead th { position: sticky; top: 0; z-index: 2; font-size: 0.85rem; }
+    .casa-rejilla tbody th { position: sticky; left: 0; z-index: 1; font-size: 0.85rem; }
+    .casa-rejilla thead th:first-child { left: 0; z-index: 3; }
+    .casa-rejilla th.no-cuenta { color: #7b8794; font-style: italic; }
+    .casa-rejilla .rotulo-casa { display: block; overflow: hidden; text-overflow: ellipsis; }
+    .casa-rejilla thead .rotulo-casa { max-width: 9rem; }
+    .casa-rejilla tbody .rotulo-casa { max-width: 14rem; }
+    .casa-rejilla select { width: 100%; min-width: 8rem; }
+    .casa-rejilla select.con-valoracion { background: #e3f1e6; }
+    [aria-invalid="true"] { border-color: #c0392b; background: #fdecea; }
   </style>
 </head>
 <body>
@@ -2148,6 +2163,280 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       ];
     }
 
+    // ---------------------------------------------------------------------------
+    // PI, la Casa (commit 4 de la Construction II del Módulo 4): constantes, acciones sobre los datos,
+    // evaluación de la Casa y construcción de la pantalla. Las fichas, el cronograma y el seguimiento llegan en commits posteriores.
+    // ---------------------------------------------------------------------------
+
+    // PI: listas con "+" y "−", sus máximos y los literales del Excel del profesor para el máximo (prueba PI.2).
+    const LISTAS_PI = ['objetivos', 'iniciativas'];
+    const MAXIMOS_PI = { objetivos: 50, iniciativas: 50 };
+    const MENSAJES_MAXIMO_PI = { objetivos: 'Se llegó al número máximo de Objetivos', iniciativas: 'Se llegó al número máximo de Iniciativas' };
+
+    // PI: aviso de la Casa sin orden (literal de la prueba PI.11).
+    const AVISO_SIN_ORDEN_PI = 'Asigne importancia a algún objetivo y valore al menos un cruce para ver el orden';
+
+    // PI: confirmaciones de las acciones que descartan datos. Redacción provisional de diseño.
+    const CONFIRMACIONES_PI = {
+      objetivos: '¿Está seguro que desea quitar el último objetivo? Se perderán su importancia, su ficha y sus valoraciones.',
+      iniciativas: '¿Está seguro que desea quitar la última iniciativa? Se perderán su ficha, su rango, sus actividades, sus avances y sus valoraciones.',
+      borrarPrioridades: '¿Está seguro que desea borrar todas las valoraciones? Las descripciones, las importancias y la escala no cambian.'
+    };
+
+    // PI: un objetivo y una iniciativa en blanco, con la forma completa de datos.PI (Construction I del Módulo 4).
+    function objetivoNuevoPI() {
+      return { descripcion: '', ficha: { definicion: '', medicion: '', responsables: '' }, importancia: '' };
+    }
+
+    function iniciativaNuevaPI() {
+      return { descripcion: '', ficha: { porQue: '', donde: '', cuando: '', quien: '', como: '', costo: '' }, rango: { inicial: '', final: '' }, actividades: [] };
+    }
+
+    // PI: único lugar que abre el diálogo de confirmación del navegador. Sin diálogo disponible no se confirma nada.
+    function confirmarAccion(mensaje) {
+      return typeof confirm === 'function' && confirm(mensaje) === true;
+    }
+
+    // PI: aplica una acción sobre los datos de PI y devuelve qué ocurrió: 'agregado', 'maximo', 'quitado', 'sinElementos', 'borrado',
+    // 'cancelado' o 'desconocida'. "−" quita siempre el último, también si está vacío (prueba PI.31), y con quitar una iniciativa
+    // se va su columna de valoraciones. La respuesta del diálogo llega inyectada en "confirmar", para probar sin navegador.
+    function accionPI(pi, accion, lista, confirmar) {
+      if (accion === 'borrarPrioridades') {
+        if (confirmar(CONFIRMACIONES_PI.borrarPrioridades) !== true) return 'cancelado';
+        pi.valoraciones.forEach((fila) => fila.fill(null));
+        return 'borrado';
+      }
+      if ((accion !== 'agregar' && accion !== 'quitar') || !LISTAS_PI.includes(lista)) return 'desconocida';
+      if (accion === 'agregar') {
+        if (pi[lista].length >= MAXIMOS_PI[lista]) return 'maximo';
+        if (lista === 'objetivos') {
+          pi.objetivos.push(objetivoNuevoPI());
+          pi.valoraciones.push(pi.iniciativas.map(() => null));
+        } else {
+          pi.iniciativas.push(iniciativaNuevaPI());
+          pi.valoraciones.forEach((fila) => fila.push(null));
+        }
+        return 'agregado';
+      }
+      if (pi[lista].length === 0) return 'sinElementos';
+      if (confirmar(CONFIRMACIONES_PI[lista]) !== true) return 'cancelado';
+      if (lista === 'objetivos') {
+        pi.objetivos.pop();
+        pi.valoraciones.pop();
+      } else {
+        pi.iniciativas.pop();
+        pi.valoraciones.forEach((fila) => fila.pop());
+      }
+      if (pi.iniciativaElegida !== null && pi.iniciativaElegida >= pi.iniciativas.length) pi.iniciativaElegida = null;
+      return 'quitado';
+    }
+
+    // PI: escribe un campo de la Casa y devuelve { aceptado, mensaje }. El valor de la escala pasa por el Validador y, si se rechaza, no se
+    // escribe nada; se guarda como texto sin espacios en los extremos. Descripciones, importancias y cruces se guardan tal como llegan
+    // (una importancia inválida se acepta y se marca, D5); un cruce vacío se guarda como null.
+    function escribirCampoPI(pi, campo, valor) {
+      if (campo.startsWith('escala.')) {
+        const nivel = campo.slice('escala.'.length);
+        if (!NIVELES_PI.includes(nivel)) return { aceptado: false, mensaje: 'Campo desconocido: ' + campo + '.' };
+        const validacion = Validador.validarEntrada('escala', valor, { nivel });
+        if (!validacion.valido) return { aceptado: false, mensaje: validacion.mensaje };
+        pi.escala[nivel] = String(valor).trim();
+        return { aceptado: true, mensaje: null };
+      }
+      establecerPorRuta(pi, campo, campo.startsWith('valoraciones.') && valor === '' ? null : valor);
+      return { aceptado: true, mensaje: null };
+    }
+
+    // PI: clasifica la Casa. La Vista decide "vacia" antes de validar, el Validador decide "invalida" (solo cuentan sus errores de la
+    // unidad "casa") y el Motor calcula el resto (D3). Devuelve { estado, errores, detalle, faltantes } y, si es "ok", datos y resultado.
+    function evaluarCasaPI(pi) {
+      const faltantes = [];
+      if (!pi.objetivos.some((objetivo) => tieneDescripcion(objetivo.descripcion))) faltantes.push('objetivos');
+      if (!pi.iniciativas.some((iniciativa) => tieneDescripcion(iniciativa.descripcion))) faltantes.push('iniciativas');
+      if (faltantes.length > 0) return { estado: 'vacia', errores: [], detalle: [], faltantes };
+      const validacion = Validador.validar('PI', pi);
+      const propios = validacion.detalle.map((d, k) => (d.unidad === 'casa' ? k : -1)).filter((k) => k >= 0);
+      if (propios.length > 0) {
+        return { estado: 'invalida', errores: propios.map((k) => validacion.errores[k]), detalle: propios.map((k) => validacion.detalle[k]), faltantes: [] };
+      }
+      return { estado: 'ok', errores: [], detalle: [], faltantes, datos: pi, resultado: MotorCalculo.calcularCasa(pi.objetivos, pi.iniciativas, pi.valoraciones, pi.escala) };
+    }
+
+    // PI: evaluación por unidades independientes (D1). Por ahora solo existe la Casa.
+    function evaluarPI(estado) {
+      return { casa: evaluarCasaPI(estado.datos.PI) };
+    }
+
+    // PI: un número sin el ruido de la coma flotante (31.5 y no 31.500000000000004).
+    function numeroCortoPI(valor) {
+      return String(redondear(valor, 6));
+    }
+
+    // PI: texto de una opción de un cruce: "Sin relación" o el nivel con el valor vigente de la escala entre paréntesis.
+    function textoOpcionPI(nivel, escala) {
+      if (!NIVELES_PI.includes(nivel)) return 'Sin relación';
+      return ETIQUETAS_NIVEL_PI[nivel] + (esValorEscalaValido(escala[nivel]) ? ' (' + numeroCortoPI(aNumero(escala[nivel])) + ')' : '');
+    }
+
+    // PI: nombre de un objetivo o de una iniciativa, con su número cuando no tiene descripción.
+    function nombrePI(descripcion, prefijo, indice) {
+      return tieneDescripcion(descripcion) ? descripcion.trim() : prefijo + ' ' + (indice + 1) + ' (sin descripción)';
+    }
+
+    // PI: rótulo corto de un encabezado de la cuadrícula, por ejemplo "O3 Mejorar clima laboral".
+    function rotuloEncabezadoPI(letra, indice, descripcion) {
+      return letra + (indice + 1) + ' ' + (tieneDescripcion(descripcion) ? descripcion.trim() : '(sin descripción)');
+    }
+
+    // PI: etiqueta accesible de un cruce, con el nombre de su objetivo y de su iniciativa.
+    function etiquetaCrucePI(pi, i, j) {
+      return 'Objetivo ' + (i + 1) + ' (' + nombrePI(pi.objetivos[i].descripcion, 'Objetivo', i) + ') con Iniciativa ' + (j + 1) + ' (' + nombrePI(pi.iniciativas[j].descripcion, 'Iniciativa', j) + ')';
+    }
+
+    // PI: qué falta escribir para poder valorar los cruces.
+    function textoFaltantePI(faltantes) {
+      if (faltantes.length === 2) return 'Escriba la descripción de al menos un objetivo y de al menos una iniciativa para valorar los cruces.';
+      if (faltantes[0] === 'objetivos') return 'Escriba la descripción de al menos un objetivo para valorar los cruces.';
+      return 'Escriba la descripción de al menos una iniciativa para valorar los cruces.';
+    }
+
+    // PI: firma de los tres valores de la escala; si cambia, hay que reescribir el texto de las opciones de todos los cruces.
+    function firmaEscalaPI(escala) {
+      return NIVELES_PI.map((nivel) => String(escala[nivel])).join('|');
+    }
+
+    // PI: pone el rótulo, el título completo y la marca "no cuenta" de un encabezado de la cuadrícula.
+    function rotularEncabezadoPI(encabezado, letra, prefijo, indice, descripcion) {
+      encabezado.replaceChildren(el('span', { clase: 'rotulo-casa', texto: rotuloEncabezadoPI(letra, indice, descripcion) }));
+      encabezado.setAttribute('title', nombrePI(descripcion, prefijo, indice));
+      encabezado.className = tieneDescripcion(descripcion) ? '' : 'no-cuenta';
+    }
+
+    // PI: pone la etiqueta, el estado deshabilitado y la marca de valorado de un cruce. Un cruce con algo que no cuenta no se puede editar.
+    function rotularCeldaPI(celda, pi, i, j) {
+      celda.disabled = !(tieneDescripcion(pi.objetivos[i].descripcion) && tieneDescripcion(pi.iniciativas[j].descripcion));
+      celda.setAttribute('aria-label', etiquetaCrucePI(pi, i, j));
+      celda.setAttribute('title', etiquetaCrucePI(pi, i, j));
+      celda.className = NIVELES_PI.includes(pi.valoraciones[i][j]) ? 'celda-casa con-valoracion' : 'celda-casa';
+    }
+
+    // PI: el selector de un cruce, con "Sin relación" y los tres niveles. Un nivel guardado que no es ninguno de los tres deja el selector sin opción elegida.
+    function celdaCasa(pi, i, j) {
+      const valoracion = pi.valoraciones[i][j];
+      const opciones = [''].concat(NIVELES_PI).map((nivel) => el('option', { value: nivel, selected: (valoracion || '') === nivel, texto: textoOpcionPI(nivel, pi.escala) }));
+      const celda = el('select', { 'data-campo': 'valoraciones.' + i + '.' + j, 'data-objetivo': i, 'data-iniciativa': j }, opciones);
+      if (valoracion && !NIVELES_PI.includes(valoracion)) celda.selectedIndex = -1;
+      rotularCeldaPI(celda, pi, i, j);
+      return celda;
+    }
+
+    // PI: la cuadrícula de cruces (objetivos en filas, iniciativas en columnas) dentro de su propio recuadro con desplazamiento.
+    function rejillaCasa(pi) {
+      const columnas = pi.iniciativas.map((iniciativa, j) => {
+        const encabezado = el('th', { scope: 'col', 'data-casa': 'columna', 'data-indice': j });
+        rotularEncabezadoPI(encabezado, 'I', 'Iniciativa', j, iniciativa.descripcion);
+        return encabezado;
+      });
+      const cabecera = el('thead', {}, [el('tr', {}, [el('th', { scope: 'col', texto: 'Objetivo ↓ Iniciativa →' })].concat(columnas))]);
+      const cuerpo = el('tbody', {}, pi.objetivos.map((objetivo, i) => {
+        const encabezado = el('th', { scope: 'row', 'data-casa': 'fila', 'data-indice': i });
+        rotularEncabezadoPI(encabezado, 'O', 'Objetivo', i, objetivo.descripcion);
+        return el('tr', {}, [encabezado].concat(pi.iniciativas.map((iniciativa, j) => el('td', {}, [celdaCasa(pi, i, j)]))));
+      }));
+      return el('div', { clase: 'casa-rejilla', 'data-escala': firmaEscalaPI(pi.escala) }, [el('table', {}, [cabecera, cuerpo])]);
+    }
+
+    // PI: el formulario de la Casa: listas de objetivos y de iniciativas, escala, cuadrícula de cruces y el aviso de lo que falta.
+    function formularioCasa(datos) {
+      const mensaje = (zona) => el('p', { clase: 'aviso', role: 'alert', hidden: true, 'data-mensaje': zona });
+      const campoTexto = (lista, i, valor, etiqueta) => el('input', {
+        type: 'text', autocomplete: 'off', clase: 'texto texto-pi', placeholder: 'Descripción', value: valor, 'data-campo': lista + '.' + i + '.descripcion', 'aria-label': etiqueta
+      });
+      const botonQuitarUltimo = (lista, texto, vacia) => el('button', { type: 'button', 'data-accion': 'quitar', 'data-lista': lista, disabled: vacia, texto });
+      const filasObjetivos = datos.objetivos.map((objetivo, i) => {
+        const importancia = entrada('objetivos.' + i + '.importancia', objetivo.importancia, 'Importancia del objetivo ' + (i + 1));
+        importancia.setAttribute('data-objetivo', i);
+        return [i + 1, campoTexto('objetivos', i, objetivo.descripcion, 'Descripción del objetivo ' + (i + 1)), importancia];
+      });
+      const filasIniciativas = datos.iniciativas.map((iniciativa, j) => [j + 1, campoTexto('iniciativas', j, iniciativa.descripcion, 'Descripción de la iniciativa ' + (j + 1))]);
+      const filasEscala = NIVELES_PI.map((nivel) => {
+        const campo = entrada('escala.' + nivel, datos.escala[nivel], 'Valor del nivel ' + ETIQUETAS_NIVEL_PI[nivel]);
+        campo.setAttribute('data-nivel', nivel);
+        return [ETIQUETAS_NIVEL_PI[nivel], campo];
+      });
+      return [
+        el('p', { clase: 'ayuda', texto: 'Priorización de Iniciativas (La Casa). Escriba los objetivos con su importancia (un número mayor o igual que 0) y las iniciativas. Después valore cada cruce entre un objetivo y una iniciativa como Fuerte, Moderada o Débil, o déjelo sin relación. El orden de prioridad sale solo. Un objetivo o una iniciativa sin descripción no cuenta en el cálculo, pero conserva sus valoraciones.' }),
+        el('div', { clase: 'grupo' }, [
+          el('h3', { texto: 'Objetivos' }),
+          filasObjetivos.length > 0 ? tabla(['N.º', 'Descripción', 'Importancia'], filasObjetivos) : el('p', { clase: 'pista', texto: 'Todavía no hay objetivos.' }),
+          botonAgregar('+ Agregar objetivo', 'objetivos'),
+          ' ',
+          botonQuitarUltimo('objetivos', '− Quitar el último objetivo', datos.objetivos.length === 0),
+          mensaje('objetivos')
+        ]),
+        el('div', { clase: 'grupo' }, [
+          el('h3', { texto: 'Iniciativas' }),
+          filasIniciativas.length > 0 ? tabla(['N.º', 'Descripción'], filasIniciativas) : el('p', { clase: 'pista', texto: 'Todavía no hay iniciativas.' }),
+          botonAgregar('+ Agregar iniciativa', 'iniciativas'),
+          ' ',
+          botonQuitarUltimo('iniciativas', '− Quitar la última iniciativa', datos.iniciativas.length === 0),
+          mensaje('iniciativas')
+        ]),
+        el('div', { clase: 'grupo' }, [
+          el('h3', { texto: 'Escala de valoración' }),
+          el('p', { clase: 'pista', texto: 'Número que vale cada nivel. Se aplica al salir del campo; un valor que no es un número se rechaza.' }),
+          tabla(['Nivel', 'Valor'], filasEscala),
+          mensaje('escala')
+        ]),
+        el('div', { clase: 'grupo', 'data-casa': 'valoraciones' }, [
+          el('h3', { texto: 'Valoración de los cruces' }),
+          el('p', { clase: 'pista', texto: 'Cada fila es un objetivo y cada columna una iniciativa. Elija el nivel de cada cruce o déjelo sin relación.' }),
+          rejillaCasa(datos),
+          el('button', { type: 'button', 'data-accion': 'borrarPrioridades', texto: 'Borrar Prioridades' })
+        ]),
+        el('p', { clase: 'pista', 'data-casa': 'faltante', hidden: true })
+      ];
+    }
+
+    // PI: los resultados de la Casa a partir de un ResultadoCasa: total de importancias, objetivos con su peso y, si hay orden, las
+    // filas 108 a 110 de cada iniciativa y el orden de prioridad. Sin orden solo muestra el aviso. Lee las descripciones del estado,
+    // porque el resultado no las trae.
+    function resultadosCasa(r) {
+      const pi = estado.datos.PI;
+      const filasObjetivos = [];
+      pi.objetivos.forEach((objetivo, k) => {
+        if (!tieneDescripcion(objetivo.descripcion)) return;
+        filasObjetivos.push([k + 1, objetivo.descripcion.trim(), numeroCortoPI(esVacio(objetivo.importancia) ? 0 : aNumero(objetivo.importancia)),
+          r.pesos[k] === null ? '' : dosDecimales(r.pesos[k] * 100) + ' %']);
+      });
+      const nodos = [
+        el('p', { texto: 'Total de importancias (E4): ' + numeroCortoPI(r.e4) + (r.estado === 'completa' ? '. Suma de los puntajes ponderados (F108): ' + dosDecimales(r.f108) : '') + '.' }),
+        el('h3', { texto: 'Objetivos' }),
+        tabla(['N.º', 'Objetivo', 'Importancia', 'Peso'], filasObjetivos)
+      ];
+      if (r.estado === 'sinOrden') {
+        nodos.push(el('p', { clase: 'aviso', texto: AVISO_SIN_ORDEN_PI }));
+        return nodos;
+      }
+      const filasIniciativas = [];
+      r.iniciativas.forEach((fila, j) => {
+        if (fila === null) return;
+        filasIniciativas.push([j + 1, pi.iniciativas[j].descripcion.trim(), dosDecimales(fila.fila108), dosDecimales(fila.fila109 * 100) + ' %',
+          numeroCortoPI(fila.fila110), numeroCortoPI(fila.sumaBruta), fila.posicion]);
+      });
+      const filasOrden = r.orden.map((numero) => {
+        const fila = r.iniciativas[numero - 1];
+        return [fila.posicion, numero, pi.iniciativas[numero - 1].descripcion.trim(), dosDecimales(fila.fila109 * 100) + ' %'];
+      });
+      nodos.push(
+        el('h3', { texto: 'Iniciativas' }),
+        tabla(['N.º', 'Iniciativa', 'Puntaje ponderado (fila 108)', 'Porcentaje (fila 109)', 'Valor máximo asignado (fila 110)', 'Suma bruta', 'Posición'], filasIniciativas),
+        el('h3', { texto: 'Orden de prioridad' }),
+        tabla(['Posición', 'N.º', 'Iniciativa', 'Porcentaje'], filasOrden)
+      );
+      return nodos;
+    }
+
     function seccionDe(matriz) {
       return document.getElementById('matriz-' + matriz.toLowerCase());
     }
@@ -2207,8 +2496,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     // Valida y calcula una matriz. Devuelve { estado: 'ok' | 'vacia' | 'invalida' | 'pendiente', ... }.
     function evaluarMatriz(matriz) {
       if (matriz === 'GE') return { estado: 'pendiente', errores: [] };
-      // Provisional: PI todavía no tiene pantallas. Lo reemplaza evaluarPI en el commit 4 de la Construction II del Módulo 4.
-      if (matriz === 'PI') return { estado: 'vacia', errores: [] };
+      // PI se evalúa por unidades independientes; la Casa es la primera (D1).
+      if (matriz === 'PI') return evaluarPI(estado).casa;
       let datos;
       if (matriz === 'MIE') {
         const derivados = derivarMIE();
@@ -2264,6 +2553,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           Vista.renderResultados(matriz, null);
           seccionDe(matriz).querySelector('.grafico').replaceChildren();
         }
+        if (matriz === 'PI') sincronizarCasaPI(evaluacion);
       } finally {
         contextoMatriz = null;
       }
@@ -2275,7 +2565,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       document.querySelectorAll('#navegacion [data-matriz]').forEach((boton) => {
         boton.setAttribute('aria-current', boton.dataset.matriz === matriz ? 'true' : 'false');
       });
-      document.getElementById('btn-exportar').disabled = matriz === 'GE';
+      // PI todavía no se exporta (commit 8 de la Construction II del Módulo 4).
+      document.getElementById('btn-exportar').disabled = matriz === 'GE' || matriz === 'PI';
       guardarEstado(estado);
       actualizarMatriz(matriz);
     }
@@ -2332,6 +2623,83 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       }
     }
 
+    // PI: marca o desmarca un campo como inválido para los lectores de pantalla y para el estilo.
+    function marcarInvalidoPI(nodo, invalido) {
+      if (invalido) nodo.setAttribute('aria-invalid', 'true');
+      else nodo.removeAttribute('aria-invalid');
+    }
+
+    // PI: deja la pantalla de la Casa al día con la evaluación sin volver a dibujar el formulario (así el cursor no se pierde al escribir):
+    // muestra u oculta la cuadrícula y lo que falta, marca los campos y cruces inválidos, rotula de nuevo los encabezados y los cruces
+    // y reescribe el texto de las opciones solo si cambió algún valor de la escala.
+    function sincronizarCasaPI(casa) {
+      const seccion = seccionDe('PI');
+      const pi = estado.datos.PI;
+      const vacia = casa.estado === 'vacia';
+      seccion.querySelector('[data-casa="valoraciones"]').hidden = vacia;
+      const faltante = seccion.querySelector('[data-casa="faltante"]');
+      faltante.hidden = !vacia;
+      faltante.textContent = vacia ? textoFaltantePI(casa.faltantes) : '';
+      seccion.querySelectorAll('input[data-objetivo]').forEach((campo) => {
+        const i = Number(campo.dataset.objetivo);
+        marcarInvalidoPI(campo, casa.detalle.some((d) => d.objetivo === i && d.iniciativa === null));
+      });
+      seccion.querySelectorAll('input[data-nivel]').forEach((campo) => {
+        marcarInvalidoPI(campo, !esValorEscalaValido(pi.escala[campo.dataset.nivel]));
+      });
+      seccion.querySelectorAll('select[data-objetivo]').forEach((celda) => {
+        const i = Number(celda.dataset.objetivo);
+        const j = Number(celda.dataset.iniciativa);
+        marcarInvalidoPI(celda, casa.detalle.some((d) => d.objetivo === i && d.iniciativa === j));
+        rotularCeldaPI(celda, pi, i, j);
+      });
+      seccion.querySelectorAll('th[data-casa="fila"]').forEach((encabezado) => {
+        const i = Number(encabezado.dataset.indice);
+        rotularEncabezadoPI(encabezado, 'O', 'Objetivo', i, pi.objetivos[i].descripcion);
+      });
+      seccion.querySelectorAll('th[data-casa="columna"]').forEach((encabezado) => {
+        const j = Number(encabezado.dataset.indice);
+        rotularEncabezadoPI(encabezado, 'I', 'Iniciativa', j, pi.iniciativas[j].descripcion);
+      });
+      const rejilla = seccion.querySelector('.casa-rejilla');
+      if (rejilla.dataset.escala !== firmaEscalaPI(pi.escala)) {
+        rejilla.setAttribute('data-escala', firmaEscalaPI(pi.escala));
+        rejilla.querySelectorAll('option').forEach((opcion) => { opcion.textContent = textoOpcionPI(opcion.value, pi.escala); });
+      }
+    }
+
+    // PI: oculta y vacía todos los mensajes junto a las zonas de la Casa; el siguiente evento de la Casa borra el mensaje anterior.
+    function limpiarMensajesPI() {
+      seccionDe('PI').querySelectorAll('[data-mensaje]').forEach((nodo) => {
+        nodo.textContent = '';
+        nodo.hidden = true;
+      });
+    }
+
+    // PI: muestra un mensaje junto a su zona ("objetivos", "iniciativas" o "escala").
+    function mostrarMensajePI(zona, texto) {
+      const nodo = seccionDe('PI').querySelector('[data-mensaje="' + zona + '"]');
+      nodo.textContent = texto;
+      nodo.hidden = false;
+    }
+
+    // PI: ejecuta una acción de la Casa ("+", "−" o "Borrar Prioridades"). Si cambió algo, guarda, redibuja el formulario (la estructura cambió),
+    // recalcula y devuelve el foco al botón pulsado; si se llegó al máximo, lo dice junto a la lista; si se canceló, no hace nada.
+    function ejecutarAccionPI(accion, lista) {
+      limpiarMensajesPI();
+      const resultado = accionPI(estado.datos.PI, accion, lista, confirmarAccion);
+      if (resultado === 'maximo') {
+        mostrarMensajePI(lista, MENSAJES_MAXIMO_PI[lista]);
+        return;
+      }
+      if (resultado !== 'agregado' && resultado !== 'quitado' && resultado !== 'borrado') return;
+      guardarEstado(estado);
+      Vista.renderFormulario('PI');
+      actualizarMatriz('PI');
+      const boton = seccionDe('PI').querySelector('[data-accion="' + accion + '"]' + (lista ? '[data-lista="' + lista + '"]' : ''));
+      if (boton && !boton.disabled) boton.focus();
+    }
+
     // Texto provisional del aviso cuando guardar falla (D6, Construction I del Módulo 4).
     const AVISO_GUARDADO_FALLIDO = 'No se pudo guardar; exporte sus datos antes de cerrar';
 
@@ -2362,6 +2730,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           case 'GE': nodos = []; break;
           case 'AE': nodos = formularioAE(datos); break;
           case 'RADAR': nodos = formularioRadar(datos); break;
+          case 'PI': nodos = formularioCasa(datos); break;
         }
         contenedor.replaceChildren(...nodos);
       },
@@ -2386,6 +2755,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           case 'MIE': nodos = resultadosMIE(resultado); break;
           case 'AE': nodos = resultadosAE(resultado); break;
           case 'RADAR': nodos = resultadosRadar(resultado); break;
+          case 'PI': nodos = resultadosCasa(resultado); break;
         }
         contenedor.replaceChildren(...nodos.filter((n) => n !== null));
       },
@@ -2408,6 +2778,20 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           const seccion = objetivo.closest('.matriz');
           if (!campo || !seccion) return;
           const matriz = seccion.dataset.matriz;
+          if (matriz === 'PI') {
+            // El valor de la escala solo se escribe al confirmar el campo (change). Nada de la Casa redibuja el formulario al escribir.
+            if (campo.startsWith('escala.') && evento.type === 'input') return;
+            const escritura = escribirCampoPI(estado.datos.PI, campo, objetivo.value);
+            limpiarMensajesPI();
+            if (!escritura.aceptado) {
+              mostrarMensajePI('escala', escritura.mensaje);
+              objetivo.value = String(obtenerPorRuta(estado.datos.PI, campo));
+              return;
+            }
+            guardarEstado(estado);
+            actualizarMatriz(matriz);
+            return;
+          }
           // En AE una marca sin definir se guarda como null (el selector la manda como texto vacío).
           const sinMarca = matriz === 'AE' && campo.startsWith('marcas.') && objetivo.value === '';
           establecerPorRuta(estado.datos[matriz], campo, sinMarca ? null : objetivo.value);
@@ -2425,16 +2809,27 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             mostrarMatriz(boton.dataset.matriz);
             break;
           case 'agregar':
+            if (matriz === 'PI') {
+              ejecutarAccionPI('agregar', boton.dataset.lista);
+              break;
+            }
             agregarFila(matriz, boton.dataset.lista, boton.dataset.tipo);
             guardarEstado(estado);
             Vista.renderFormulario(matriz);
             actualizarMatriz(matriz);
             break;
           case 'quitar':
+            if (matriz === 'PI') {
+              ejecutarAccionPI('quitar', boton.dataset.lista);
+              break;
+            }
             quitarFila(matriz, boton.dataset.lista, Number(boton.dataset.indice));
             guardarEstado(estado);
             Vista.renderFormulario(matriz);
             actualizarMatriz(matriz);
+            break;
+          case 'borrarPrioridades':
+            ejecutarAccionPI('borrarPrioridades', null);
             break;
           case 'exportar':
             exportarActiva();

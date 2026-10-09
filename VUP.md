@@ -4846,3 +4846,73 @@ Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta 
 6. X.15 fija ahora tres comportamientos del Validador que el bloque anterior dejó sin prueba (lo que no cuenta en las iniciativas, la columna de valoraciones de una iniciativa sin descripción y la numeración por posición de la lista), que siguen siendo [VERIFICAR] porque ninguna prueba de la Elaboration I los fija.
 
 Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
+
+### Cuarto bloque: la Vista de la Casa
+
+Este bloque cubre la Vista de la Casa: las listas de objetivos y de iniciativas con sus importancias, la escala de valoración, la cuadrícula de cruces, "Borrar Prioridades", los resultados con el orden de prioridad y la evaluación por unidades `evaluarPI`, que reemplaza a la evaluación provisional de la sección PI. Con él, el estudiante ya puede capturar y leer la Casa en el navegador. El plan de la Construction II pasa de siete a ocho commits: la Casa y las fichas juntas eran demasiado para una entrega que el juez pueda verificar de verdad, de modo que las fichas de objetivos e iniciativas, el selector de iniciativa por número y "Limpiar Datos" pasan al commit 5, y los demás se renumeran: cronograma 6, seguimiento 7 y exportador 8. La línea del objetivo de esta sección que dice "siete commits" no se modifica; este bloque deja constancia del cambio.
+
+#### 1. Qué se implementó
+
+| Pieza | Estado |
+|---|---|
+| Evaluación de la Casa y `evaluarPI` | `evaluarCasaPI` clasifica la Casa en "vacia", "invalida" u "ok" (la Vista decide vacía antes de validar, el Validador decide inválida con los errores de la unidad "casa", y el Motor calcula el resto). `evaluarPI(estado)` devuelve `{ casa }` y `evaluarMatriz('PI')` devuelve la evaluación de la Casa; la evaluación provisional desaparece. |
+| Acciones | `accionPI` aplica "+", "−" y "Borrar Prioridades" sobre los datos y devuelve qué ocurrió; `confirmarAccion` es el único lugar que usa el diálogo nativo del navegador y las demás funciones reciben su respuesta inyectada. Las constantes de máximos, mensajes y confirmaciones, y las funciones `objetivoNuevoPI` e `iniciativaNuevaPI`, acompañan a las acciones. |
+| Escritura de campos | `escribirCampoPI` escribe un campo de la Casa: el valor de la escala pasa por el Validador y se guarda como texto sin espacios en los extremos; descripciones, importancias y cruces se guardan tal como llegan. |
+| Formulario | `formularioCasa` construye las listas de objetivos y de iniciativas, la escala, la cuadrícula de cruces (`rejillaCasa` y `celdaCasa`), el botón "Borrar Prioridades", las tres zonas de mensaje y el aviso de lo que falta. |
+| Resultados | `resultadosCasa` construye el total de importancias, la tabla de objetivos con su peso y, cuando hay orden, las tablas de iniciativas (filas 108 a 110) y de orden de prioridad; sin orden, el aviso. |
+| Sincronización y mensajes | `sincronizarCasaPI`, `marcarInvalidoPI`, `limpiarMensajesPI`, `mostrarMensajePI` y `ejecutarAccionPI` dejan la pantalla al día sin redibujar el formulario al escribir, marcan lo inválido, muestran los mensajes junto a su zona y devuelven el foco al botón pulsado. |
+| CSS | Un bloque al final de los estilos: la cuadrícula en su propio recuadro con desplazamiento y encabezados fijos, las descripciones largas cortadas con puntos suspensivos, los cruces valorados resaltados y la marca de campos inválidos. |
+| Cableado en la Vista y exportar | Casos nuevos de PI en `renderFormulario` y `renderResultados`; la llamada a `sincronizarCasaPI` en `actualizarMatriz`; un bloque de PI en la rama de los eventos `input` y `change` de `despacharEvento`; las rutas de PI en los casos `agregar` y `quitar` y el caso `borrarPrioridades`; y el botón de exportar deshabilitado en PI. |
+| Pruebas automáticas | 6 pruebas nuevas en `elaboration1.test.js`: X.16 (acciones), X.17 (escritura de campos), X.18 (evaluación de la Casa), X.19 (formulario), X.20 (resultados) y X.21 (el código). Las 6 pasan. X.10 cambia en dos líneas. |
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **La Casa es la primera unidad de `evaluarPI`.** `evaluarMatriz('PI')` devuelve la evaluación de la Casa y `actualizarMatriz` la trata como a cualquier otra matriz; el cronograma y el seguimiento se suman como unidades independientes en los commits siguientes (D1).
+- **El formulario solo se redibuja con "+", "−" y "Borrar Prioridades".** Escribir en un campo o elegir un nivel nunca lo redibuja: así el cursor no se pierde mientras el estudiante teclea. La pantalla se mantiene al día con `sincronizarCasaPI`, que solo toca atributos y texto de nodos que ya existen. Los resultados sí se redibujan completos en cada cambio, como en los demás módulos.
+- **El diálogo de confirmación vive en una sola función.** `confirmarAccion` es la única que abre el diálogo nativo; el resto recibe la respuesta ya resuelta como una función inyectada, de modo que la suite prueba las acciones sin navegador.
+- **Los mensajes salen junto a su zona.** Hay un nodo de mensaje oculto por zona (objetivos, iniciativas y escala) para el máximo de una lista y el rechazo de un valor de la escala; el siguiente evento de la Casa lo borra. Los errores de una Casa inválida siguen saliendo por el contenedor de errores de la sección.
+- **Un selector por cruce.** Cada cruce tiene cuatro opciones: "Sin relación" y los tres niveles, que muestran entre paréntesis el valor vigente de la escala, de modo que cambiar la escala cambia lo que muestran todos los cruces sin volver a valorar. El estado guarda el nivel y nunca el número; "sin relación" se guarda como null.
+- **Lo que no cuenta se ve.** Un objetivo o una iniciativa sin descripción sigue apareciendo en las listas y en la cuadrícula, con su encabezado atenuado y marcado "(sin descripción)" y sus cruces deshabilitados; conserva lo que ya tenía valorado. No cuenta en el cálculo ni aparece en las tablas de resultados.
+- **Tres estados de pantalla.** Casa vacía: se oculta la cuadrícula y aparece un párrafo que dice qué falta; el contenedor de resultados muestra la pista que ya usan todas las matrices cuando no hay resultado. Casa sin orden: el total de importancias y la tabla de objetivos, con el aviso de la prueba PI.11 debajo, sin tablas de iniciativas ni de orden. Casa completa: las tres tablas.
+- **La importancia inválida se acepta y se marca.** Se guarda tal como se escribe y la Casa queda inválida con un error por objetivo (D5); nunca se rechaza. El valor de un nivel de la escala solo se valida y se escribe al confirmar el campo (`change`), no tecla por tecla (`input`); se guarda como texto sin espacios en los extremos y, si el Validador lo rechaza, no se escribe nada, se muestra el mensaje junto a la escala y el campo recupera el valor anterior.
+- **El botón de exportar queda deshabilitado en PI** hasta el commit 8.
+- **El foco vuelve al botón pulsado.** Después de redibujar por "+", "−" o "Borrar Prioridades", si el botón sigue habilitado.
+- **El cambio de plan.** La Construction II pasa de siete a ocho commits; las fichas, el selector de iniciativa y "Limpiar Datos" son ahora el commit 5.
+
+#### 3. Verificación
+
+La suite se ejecuta con `node` sobre el archivo `elaboration1.test.js` de la carpeta de pruebas. Resultado final: 89 de 90 comprobaciones correctas. El único fallo es X.1, con el mismo mensaje de antes: enumera solo a `MotorGraficos` (falta `dibujarCronograma`), que llega en el commit 6. Las 83 comprobaciones correctas anteriores siguen correctas (X.10 con su aserción actualizada, descrita abajo).
+
+- **X.16.** `accionPI`: "+" y "−" con confirmación, quitar siempre el último incluso vacío, los máximos de 50, quitar una iniciativa o un objetivo descarta su columna o su fila (casos A y B de PI.5), `iniciativaElegida` a null cuando deja de existir, y "Borrar Prioridades" con y sin confirmación.
+- **X.17.** `escribirCampoPI`: el valor de la escala con rechazo, texto y signo, los cruces vacíos como null, y las descripciones e importancias tal como llegan, con los resultados numéricos de PI.7 y PI.8.
+- **X.18.** `evaluarCasaPI`: los cuatro casos de Casa vacía, vacía antes de validar, sin orden, inválida (importancia, nivel y escala), lo que no cuenta, y que los errores del cronograma y del seguimiento no son de la Casa.
+- **X.19.** `formularioCasa`: campos, cruces con sus cuatro opciones y su opción elegida, botones, zonas de mensaje, encabezados, lo que no cuenta, el nivel alterado, el estado sin datos, la Casa de 50 por 50 (2 500 cruces) y las reglas de CSS de la cuadrícula.
+- **X.20.** `resultadosCasa`: las tres tablas con los valores de PI.6, PI.7, PI.9, PI.11 y PI.12, los empates y el aviso sin orden.
+- **X.21.** Por lectura del código: una sola llamada al diálogo nativo dentro de `confirmarAccion`, el cableado exactamente una vez y el botón de exportar deshabilitado en PI.
+- **Modificación de X.10.** Es la única prueba existente que cambia: el comentario y la aserción sobre `evaluarMatriz('PI')`, que antes esperaba la evaluación provisional `{ estado: 'vacia', errores: [] }` y ahora espera `{ estado: 'vacia', errores: [], detalle: [], faltantes: ['objetivos', 'iniciativas'] }`, porque la evaluación provisional que fijaba deja de existir.
+
+Treinta y una mutaciones, cada una sobre una copia del proyecto completo fuera del repositorio. Todas hicieron fallar comprobaciones nuevas:
+
+- **Acciones (X.16):** el máximo de objetivos en 51 (4 comprobaciones); "−" sin confirmación (9); "−" que ignora la respuesta (7); "−" que quita el primero (37); "−" de objetivos que no quita su fila (4); "−" de iniciativas que no quita su columna (11); "+" de objetivos sin su fila (4); "+" de iniciativas sin su columna (6); "Borrar Prioridades" sin confirmación (3); "Borrar Prioridades" que vacía la cuadrícula (1); `iniciativaElegida` sin normalizar al quitar (2); y "−" sobre una lista vacía que pide confirmación (1).
+- **Escritura (X.17):** la escala sin pasar por el Validador (21); sin recortar los espacios (1); guardada como número (2); un cruce vacío guardado como cadena vacía (2); la importancia inválida rechazada (3); y la descripción recortada al escribirla (2).
+- **Evaluación (X.10, X.18 y X.20):** vacía decidida con `every` en lugar de `some` (5, repartidas en X.10, X.18 y X.20); vacía decidida después de validar (1); y sin filtrar los errores por la unidad "casa" (2).
+- **Formulario (X.19) y resultados (X.20):** la celda sin la opción elegida (2); la celda deshabilitada solo por el objetivo (1); un nivel alterado que deja la primera opción elegida (1); la tabla de objetivos con los que no tienen descripción (1); las otras tablas mostradas sin orden (1); los números con dos decimales (22, repartidas en X.17, X.19 y X.20); y la tabla de orden en el orden de la lista (4).
+- **Código (X.21):** un segundo uso del diálogo nativo (1); el botón de exportar habilitado en PI (1); y `actualizarMatriz` sin llamar a `sincronizarCasaPI` (1).
+
+Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta máquina; se fijó la zona dentro del proceso, antes de cargar la aplicación, y en cada corrida se verificó el nombre de la zona efectiva y el desfase local del 14/03/2027. Con Nueva York, Madrid y Auckland la suite da 89 de 90, con el mismo único fallo en X.1 y con la salida idéntica entre las tres corridas.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+1. La redacción de las tres confirmaciones y de los tres textos de lo que falta sigue provisional.
+2. Con la Casa sin orden no se muestran las filas 108 a 110, solo el total de importancias, los objetivos y el aviso.
+3. Los cruces de objetivos o iniciativas sin descripción quedan deshabilitados pero visibles y conservan su valoración.
+4. La opción sin relación se llama "Sin relación" y las otras muestran el valor de la escala entre paréntesis.
+5. El tiempo de respuesta con la cuadrícula en su máximo de 50 por 50 no tiene un objetivo acordado y su medición en un navegador real está pendiente del juez.
+6. Un mensaje de máximo o de rechazo permanece hasta el siguiente evento de la Casa y no se borra al cambiar de sección.
+7. El diálogo de confirmación es el nativo del navegador, que puede estar bloqueado por la configuración de quien usa la aplicación, y entonces las acciones que piden confirmación no se ejecutan.
+8. La suite no ejecuta los eventos ni la sincronización de la pantalla, solo las funciones de datos y los constructores de nodos, y el resto se comprueba leyendo el código y en un navegador.
+9. Las fichas de objetivos e iniciativas existen en el estado pero todavía no tienen pantalla (commit 5).
+10. Con la Casa vacía una importancia inválida no se marca ni produce error, porque la Casa se decide vacía antes de validar.
+11. El valor de la escala se guarda como texto y no como número.
+
+Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
