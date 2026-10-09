@@ -100,6 +100,13 @@
     .casa-rejilla select { width: 100%; min-width: 8rem; }
     .casa-rejilla select.con-valoracion { background: #e3f1e6; }
     [aria-invalid="true"] { border-color: #c0392b; background: #fdecea; }
+    /* Priorización de Iniciativas (PI): las fichas */
+    .ficha { margin-top: 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid #d9e0e7; border-radius: 4px; background: #fafbfc; }
+    .ficha h4 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+    .ficha-rotulo { margin: 0.5rem 0; font-weight: 600; }
+    .ficha-campo { display: block; margin: 0.6rem 0; }
+    .ficha-etiqueta { display: block; margin-bottom: 0.15rem; }
+    .ficha textarea { display: block; width: 100%; max-width: 40rem; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; resize: vertical; }
   </style>
 </head>
 <body>
@@ -2165,7 +2172,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     // ---------------------------------------------------------------------------
     // PI, la Casa (commit 4 de la Construction II del Módulo 4): constantes, acciones sobre los datos,
-    // evaluación de la Casa y construcción de la pantalla. Las fichas, el cronograma y el seguimiento llegan en commits posteriores.
+    // evaluación de la Casa y construcción de la pantalla. El cronograma y el seguimiento llegan en commits posteriores.
     // ---------------------------------------------------------------------------
 
     // PI: listas con "+" y "−", sus máximos y los literales del Excel del profesor para el máximo (prueba PI.2).
@@ -2346,7 +2353,98 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       return el('div', { clase: 'casa-rejilla', 'data-escala': firmaEscalaPI(pi.escala) }, [el('table', {}, [cabecera, cuerpo])]);
     }
 
-    // PI: el formulario de la Casa: listas de objetivos y de iniciativas, escala, cuadrícula de cruces y el aviso de lo que falta.
+    // ---------------------------------------------------------------------------
+    // PI, las fichas (commit 5 de la Construction II del Módulo 4): textos de las preguntas, limpieza de una ficha, elección del renglón
+    // y nodos del selector y del cuerpo. La ficha elegida es estado de la pantalla y no se guarda.
+    // ---------------------------------------------------------------------------
+
+    // PI: etiquetas de las fichas por lista. Las tres del objetivo son los textos del Excel del profesor (prueba PI.3); las seis de la
+    // iniciativa y las confirmaciones son redacción de diseño. El orden de los campos es el de la ficha de la Construction I.
+    const FICHAS_PI = {
+      objetivos: {
+        prefijo: 'Objetivo',
+        titulo: 'Ficha del objetivo',
+        etiquetaSelector: 'Objetivo de la ficha: ',
+        sinElegir: 'Elija un objetivo',
+        confirmacion: '¿Está seguro que desea limpiar los datos de la ficha del objetivo? Se vaciarán sus tres textos; la descripción, la importancia y las valoraciones no cambian.',
+        campos: [
+          ['definicion', 'Definición del objetivo (aclarar el objetivo buscado): ¿qué quiero realmente conseguir?'],
+          ['medicion', 'Conceptualizar la medición: ¿qué necesito asegurar?'],
+          ['responsables', 'Responsable(s) del objetivo']
+        ]
+      },
+      iniciativas: {
+        prefijo: 'Iniciativa',
+        titulo: 'Ficha de la iniciativa',
+        etiquetaSelector: 'Iniciativa de la ficha: ',
+        sinElegir: 'Elija una iniciativa',
+        confirmacion: '¿Está seguro que desea limpiar los datos de la ficha de la iniciativa? Se vaciarán sus seis textos; la descripción, el rango, las actividades, los avances y las valoraciones no cambian.',
+        campos: [
+          ['porQue', '¿Por qué se va a hacer?'],
+          ['donde', '¿Dónde se va a hacer?'],
+          ['cuando', '¿Cuándo se va a hacer?'],
+          ['quien', '¿Quién lo va a hacer?'],
+          ['como', '¿Cómo se va a hacer?'],
+          ['costo', '¿Cuánto va a costar?']
+        ]
+      }
+    };
+
+    // PI: renglón elegido en el selector de cada ficha. Es estado de la pantalla: no se guarda y no es iniciativaElegida, que es la del cronograma.
+    const fichaElegidaPI = { objetivos: null, iniciativas: null };
+
+    // PI: vacía la ficha de un renglón, previa confirmación, y devuelve 'borrado', 'cancelado' o 'desconocida'. La reemplaza por la ficha en blanco
+    // de la forma canónica y no toca ningún otro dato; pide confirmación también si la ficha ya está vacía.
+    function limpiarFichaPI(pi, lista, indice, confirmar) {
+      if (!LISTAS_PI.includes(lista) || !Number.isInteger(indice) || indice < 0 || indice >= pi[lista].length) return 'desconocida';
+      if (confirmar(FICHAS_PI[lista].confirmacion) !== true) return 'cancelado';
+      pi[lista][indice].ficha = lista === 'objetivos' ? objetivoNuevoPI().ficha : iniciativaNuevaPI().ficha;
+      return 'borrado';
+    }
+
+    // PI: rótulo de un renglón en el selector y en la ficha abierta, por ejemplo "Objetivo 2: Ampliar cobertura".
+    function rotuloFichaPI(prefijo, indice, descripcion) {
+      if (!tieneDescripcion(descripcion)) return prefijo + ' ' + (indice + 1) + ' (sin descripción)';
+      return prefijo + ' ' + (indice + 1) + ': ' + descripcion.trim();
+    }
+
+    // PI: renglón elegido de una lista, o null. Es el único lugar que normaliza la elección: si el renglón ya no existe, la variable vuelve a null
+    // y un renglón agregado después no hace reaparecer la ficha.
+    function fichaVigentePI(pi, lista) {
+      const indice = fichaElegidaPI[lista];
+      if (Number.isInteger(indice) && indice >= 0 && indice < pi[lista].length) return indice;
+      fichaElegidaPI[lista] = null;
+      return null;
+    }
+
+    // PI: el cuerpo de una ficha abierta: su rótulo, un campo de texto por pregunta con el valor guardado tal cual y el botón "Limpiar Datos".
+    function nodosCuerpoFichaPI(pi, lista, indice) {
+      if (indice === null) return [];
+      const ficha = FICHAS_PI[lista];
+      const campos = ficha.campos.map(([clave, etiqueta]) => el('label', { clase: 'ficha-campo' }, [
+        el('span', { clase: 'ficha-etiqueta', texto: etiqueta }),
+        el('textarea', { rows: 3, 'data-campo': lista + '.' + indice + '.ficha.' + clave, texto: pi[lista][indice].ficha[clave] })
+      ]));
+      return [el('p', { clase: 'ficha-rotulo', 'data-ficha-rotulo': lista, texto: rotuloFichaPI(ficha.prefijo, indice, pi[lista][indice].descripcion) })]
+        .concat(campos, [el('button', { type: 'button', 'data-accion': 'limpiarFicha', 'data-lista': lista, texto: 'Limpiar Datos' })]);
+    }
+
+    // PI: la ficha de una lista: un selector de renglón por número y el cuerpo del renglón elegido, oculto si no hay ninguno. Con la lista vacía no hay
+    // ficha, pero la elección se normaliza antes de salir para que un renglón agregado después no la reabra.
+    function grupoFichaPI(pi, lista) {
+      const indice = fichaVigentePI(pi, lista);
+      if (pi[lista].length === 0) return null;
+      const ficha = FICHAS_PI[lista];
+      const opciones = [el('option', { value: '', selected: indice === null, texto: ficha.sinElegir })].concat(pi[lista].map((elemento, k) =>
+        el('option', { value: k, selected: indice === k, texto: rotuloFichaPI(ficha.prefijo, k, elemento.descripcion) })));
+      return el('div', { clase: 'ficha', 'data-ficha': lista }, [
+        el('h4', { texto: ficha.titulo }),
+        el('label', {}, [ficha.etiquetaSelector, el('select', { 'data-ficha-lista': lista }, opciones)]),
+        el('div', { 'data-ficha-cuerpo': lista, hidden: indice === null }, nodosCuerpoFichaPI(pi, lista, indice))
+      ]);
+    }
+
+    // PI: el formulario de la Casa: listas de objetivos y de iniciativas con sus fichas, escala, cuadrícula de cruces y el aviso de lo que falta.
     function formularioCasa(datos) {
       const mensaje = (zona) => el('p', { clase: 'aviso', role: 'alert', hidden: true, 'data-mensaje': zona });
       const campoTexto = (lista, i, valor, etiqueta) => el('input', {
@@ -2372,7 +2470,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           botonAgregar('+ Agregar objetivo', 'objetivos'),
           ' ',
           botonQuitarUltimo('objetivos', '− Quitar el último objetivo', datos.objetivos.length === 0),
-          mensaje('objetivos')
+          mensaje('objetivos'),
+          grupoFichaPI(datos, 'objetivos')
         ]),
         el('div', { clase: 'grupo' }, [
           el('h3', { texto: 'Iniciativas' }),
@@ -2380,7 +2479,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           botonAgregar('+ Agregar iniciativa', 'iniciativas'),
           ' ',
           botonQuitarUltimo('iniciativas', '− Quitar la última iniciativa', datos.iniciativas.length === 0),
-          mensaje('iniciativas')
+          mensaje('iniciativas'),
+          grupoFichaPI(datos, 'iniciativas')
         ]),
         el('div', { clase: 'grupo' }, [
           el('h3', { texto: 'Escala de valoración' }),
@@ -2554,6 +2654,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           seccionDe(matriz).querySelector('.grafico').replaceChildren();
         }
         if (matriz === 'PI') sincronizarCasaPI(evaluacion);
+        if (matriz === 'PI') sincronizarFichasPI();
       } finally {
         contextoMatriz = null;
       }
@@ -2700,6 +2801,48 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       if (boton && !boton.disabled) boton.focus();
     }
 
+    // PI: reescribe los rótulos del selector de cada ficha y el de la ficha abierta cuando cambia una descripción. No crea ni quita nodos,
+    // para que el cursor no se pierda mientras el estudiante escribe.
+    function sincronizarFichasPI() {
+      const seccion = seccionDe('PI');
+      LISTAS_PI.forEach((lista) => {
+        const selector = seccion.querySelector('[data-ficha-lista="' + lista + '"]');
+        if (!selector) return;
+        selector.querySelectorAll('option').forEach((opcion) => {
+          if (opcion.value === '') return;
+          const k = Number(opcion.value);
+          opcion.textContent = rotuloFichaPI(FICHAS_PI[lista].prefijo, k, estado.datos.PI[lista][k].descripcion);
+        });
+        const elegida = fichaElegidaPI[lista];
+        if (elegida !== null) {
+          seccion.querySelector('[data-ficha-rotulo="' + lista + '"]').textContent = rotuloFichaPI(FICHAS_PI[lista].prefijo, elegida, estado.datos.PI[lista][elegida].descripcion);
+        }
+      });
+    }
+
+    // PI: elige el renglón de una ficha. Solo cambia el contenido del cuerpo de esa ficha: no guarda nada, no recalcula la Casa y no redibuja el formulario.
+    function elegirFichaPI(lista, valor) {
+      limpiarMensajesPI();
+      fichaElegidaPI[lista] = valor === '' ? null : Number(valor);
+      const indice = fichaVigentePI(estado.datos.PI, lista);
+      const cuerpo = seccionDe('PI').querySelector('[data-ficha-cuerpo="' + lista + '"]');
+      cuerpo.hidden = indice === null;
+      cuerpo.replaceChildren(...nodosCuerpoFichaPI(estado.datos.PI, lista, indice));
+    }
+
+    // PI: "Limpiar Datos" de la ficha abierta. Si se confirma, guarda, dibuja de nuevo solo el cuerpo de la ficha y devuelve el foco a su botón.
+    // No recalcula la Casa ni redibuja el formulario.
+    function ejecutarLimpiarFichaPI(lista) {
+      limpiarMensajesPI();
+      const indice = fichaVigentePI(estado.datos.PI, lista);
+      if (indice === null) return;
+      if (limpiarFichaPI(estado.datos.PI, lista, indice, confirmarAccion) !== 'borrado') return;
+      guardarEstado(estado);
+      const cuerpo = seccionDe('PI').querySelector('[data-ficha-cuerpo="' + lista + '"]');
+      cuerpo.replaceChildren(...nodosCuerpoFichaPI(estado.datos.PI, lista, indice));
+      cuerpo.querySelector('[data-accion="limpiarFicha"]').focus();
+    }
+
     // Texto provisional del aviso cuando guardar falla (D6, Construction I del Módulo 4).
     const AVISO_GUARDADO_FALLIDO = 'No se pudo guardar; exporte sus datos antes de cerrar';
 
@@ -2774,6 +2917,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         const objetivo = evento.target;
         if (!objetivo || !objetivo.closest) return;
         if (evento.type === 'input' || evento.type === 'change') {
+          if (evento.type === 'change' && objetivo.dataset.fichaLista) {
+            elegirFichaPI(objetivo.dataset.fichaLista, objetivo.value);
+            return;
+          }
           const campo = objetivo.dataset.campo;
           const seccion = objetivo.closest('.matriz');
           if (!campo || !seccion) return;
@@ -2789,7 +2936,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
               return;
             }
             guardarEstado(estado);
-            actualizarMatriz(matriz);
+            // Las fichas no entran en ningún cálculo: escribir en una ficha solo guarda y no recalcula la Casa.
+            if (!campo.includes('.ficha.')) actualizarMatriz(matriz);
             return;
           }
           // En AE una marca sin definir se guarda como null (el selector la manda como texto vacío).
@@ -2830,6 +2978,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             break;
           case 'borrarPrioridades':
             ejecutarAccionPI('borrarPrioridades', null);
+            break;
+          case 'limpiarFicha':
+            ejecutarLimpiarFichaPI(boton.dataset.lista);
             break;
           case 'exportar':
             exportarActiva();

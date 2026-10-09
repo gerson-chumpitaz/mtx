@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -2413,7 +2413,7 @@ prueba('X.19', 'Formulario de la Casa: listas, escala, cuadrícula de cruces, bo
   exactoPI(esperar, inputs.every((n) => attr(n, 'type') === 'text'), true, 'todos los inputs son de texto (también la importancia, D5)');
   exactoPI(esperar, inputs.filter((n) => /^objetivos\.\d\.importancia$/.test(attr(n, 'data-campo'))).map((n) => attr(n, 'aria-label')), ['Importancia del objetivo 1', 'Importancia del objetivo 2', 'Importancia del objetivo 3'], 'aria-label de las importancias');
   // 2. PI.6: los nueve cruces.
-  const selects = lista.filter((n) => n.etiqueta === 'select');
+  const selects = lista.filter((n) => n.etiqueta === 'select' && attr(n, 'data-campo') !== undefined);
   exactoPI(esperar, selects.length, 9, 'nueve cruces');
   exactoPI(esperar, selects.map((n) => attr(n, 'data-campo')), ['0.0', '0.1', '0.2', '1.0', '1.1', '1.2', '2.0', '2.1', '2.2'].map((ij) => 'valoraciones.' + ij.replace('.', '.')), 'data-campo de los cruces');
   const opciones = (s) => s.hijos.filter((h) => h.etiqueta === 'option');
@@ -2446,7 +2446,7 @@ prueba('X.19', 'Formulario de la Casa: listas, escala, cuadrícula de cruces, bo
   h.objetivos[0].descripcion = '   ';
   h.iniciativas[1].descripcion = '';
   const listaH = todos(construir(h));
-  const selectsH = listaH.filter((n) => n.etiqueta === 'select');
+  const selectsH = listaH.filter((n) => n.etiqueta === 'select' && attr(n, 'data-campo') !== undefined);
   exactoPI(esperar, selectsH.map((s) => s.disabled), [true, true, true, false, true, false, false, true, false], 'cruces deshabilitados');
   exactoPI(esperar, opciones(selectsH[1]).filter((o) => attr(o, 'selected') !== undefined).map((o) => attr(o, 'value')), ['fuerte'], 'el cruce deshabilitado conserva su valoración');
   exactoPI(esperar, attr(selectsH[1], 'aria-label'), 'Objetivo 1 (Objetivo 1 (sin descripción)) con Iniciativa 2 (Iniciativa 2 (sin descripción))', 'etiqueta sin descripciones');
@@ -2457,7 +2457,7 @@ prueba('X.19', 'Formulario de la Casa: listas, escala, cuadrícula de cruces, bo
   k.valoraciones[0][0] = 'intermedio';
   k.objetivos[1].descripcion = 'Ampliar la cobertura de atención a doce distritos nuevos';
   const listaK = todos(construir(k));
-  const selectsK = listaK.filter((n) => n.etiqueta === 'select');
+  const selectsK = listaK.filter((n) => n.etiqueta === 'select' && attr(n, 'data-campo') !== undefined);
   exactoPI(esperar, [selectsK[0].selectedIndex, opciones(selectsK[0]).filter((o) => attr(o, 'selected') !== undefined).length], [-1, 0], 'nivel alterado: ninguna opción elegida');
   const encK = listaK.filter((n) => n.etiqueta === 'th' && attr(n, 'data-casa') === 'fila');
   exactoPI(esperar, [textoCelda(encK[1]), attr(encK[1], 'title')], ['O2 Ampliar la cobertura de atención a doce distritos nuevos', 'Ampliar la cobertura de atención a doce distritos nuevos'], 'descripción larga completa');
@@ -2482,7 +2482,7 @@ prueba('X.19', 'Formulario de la Casa: listas, escala, cuadrícula de cruces, bo
   }
   grande.valoraciones = grande.objetivos.map(() => grande.iniciativas.map(() => 'fuerte'));
   const listaG = todos(construir(grande));
-  const selectsG = listaG.filter((n) => n.etiqueta === 'select');
+  const selectsG = listaG.filter((n) => n.etiqueta === 'select' && attr(n, 'data-campo') !== undefined);
   exactoPI(esperar, selectsG.length, 2500, '2 500 cruces');
   exactoPI(esperar, new Set(selectsG.map((s) => attr(s, 'data-campo'))).size, 2500, 'ningún data-campo repetido');
   exactoPI(esperar, selectsG.every((s) => opciones(s).length === 4), true, 'cuatro opciones en cada cruce');
@@ -2586,6 +2586,385 @@ prueba('X.21', 'La Vista de la Casa en el código: una sola llamada a confirm, e
     'escribirCampoPI(estado.datos.PI, campo, objetivo.value)'
   ].forEach((linea) => exactoPI(esperar, cuenta(linea), 1, 'aparece una vez: ' + linea));
   exactoPI(esperar, cuenta('Provisional: PI todavía no tiene pantallas'), 0, 'la evaluación provisional ya no existe');
+});
+
+// Pruebas del commit 5 de la Construction II del Módulo 4: las fichas de objetivos y de iniciativas, y un refuerzo de la evaluación de la Casa.
+// Los textos y los valores esperados se transcriben de la especificación del commit y de las pruebas PI.3, PI.4, PI.5, PI.7 y PI.8 de
+// "Elaboration I — Módulo 4" de VUP.md.
+function cargarFichasPI() {
+  const contexto = vm.createContext({ console });
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ FICHAS_PI, fichaElegidaPI, limpiarFichaPI, rotuloFichaPI, fichaVigentePI, nodosCuerpoFichaPI, grupoFichaPI, formularioCasa, accionPI, escribirCampoPI, evaluarCasaPI, estadoVacio, piValido });',
+    contexto
+  );
+  // document se asigna después de cargar el script: así la rutina de arranque no se ejecuta.
+  contexto.document = { createElement: nodoSimulado };
+  return interfaz;
+}
+const estadoFichasPI = () => {
+  const g = estadoGuiaPI();
+  g.objetivos[1].ficha = { definicion: 'Llegar a 12 distritos nuevos en 2027', medicion: 'Cantidad de distritos con servicio activo', responsables: 'Gerencia de Operaciones' };
+  g.iniciativas[2].ficha = { porQue: 'Falta de personal capacitado', donde: 'Sede Lima', cuando: 'Primer trimestre de 2027', quien: 'Recursos Humanos', como: 'Talleres presenciales', costo: '12000 soles' };
+  g.iniciativas[2].rango = { inicial: '2026-12-28', final: '2027-01-10' };
+  g.iniciativas[2].actividades = [{ descripcion: 'Diseño', responsable: '', inicio: '2026-12-28', duracion: 3, avances: [{ fecha: '2026-12-29', comentario: 'Inicio', porcentaje: 40 }] }];
+  g.iniciativaElegida = 2;
+  return g;
+};
+
+prueba('X.22', 'Fichas: etiquetas fijadas, texto tal como se escribe y Limpiar Datos (PI.3, PI.4, PI.5)', (esperar) => {
+  const F = cargarFichasPI();
+  const aceptado = { aceptado: true, mensaje: null };
+  // 1. Las etiquetas y las confirmaciones, escritas a mano.
+  exactoPI(esperar, JSON.stringify(F.FICHAS_PI), JSON.stringify({
+    objetivos: {
+      prefijo: 'Objetivo',
+      titulo: 'Ficha del objetivo',
+      etiquetaSelector: 'Objetivo de la ficha: ',
+      sinElegir: 'Elija un objetivo',
+      confirmacion: '¿Está seguro que desea limpiar los datos de la ficha del objetivo? Se vaciarán sus tres textos; la descripción, la importancia y las valoraciones no cambian.',
+      campos: [
+        ['definicion', 'Definición del objetivo (aclarar el objetivo buscado): ¿qué quiero realmente conseguir?'],
+        ['medicion', 'Conceptualizar la medición: ¿qué necesito asegurar?'],
+        ['responsables', 'Responsable(s) del objetivo']
+      ]
+    },
+    iniciativas: {
+      prefijo: 'Iniciativa',
+      titulo: 'Ficha de la iniciativa',
+      etiquetaSelector: 'Iniciativa de la ficha: ',
+      sinElegir: 'Elija una iniciativa',
+      confirmacion: '¿Está seguro que desea limpiar los datos de la ficha de la iniciativa? Se vaciarán sus seis textos; la descripción, el rango, las actividades, los avances y las valoraciones no cambian.',
+      campos: [
+        ['porQue', '¿Por qué se va a hacer?'],
+        ['donde', '¿Dónde se va a hacer?'],
+        ['cuando', '¿Cuándo se va a hacer?'],
+        ['quien', '¿Quién lo va a hacer?'],
+        ['como', '¿Cómo se va a hacer?'],
+        ['costo', '¿Cuánto va a costar?']
+      ]
+    }
+  }), 'FICHAS_PI');
+  // 2. PI.3: la ficha del objetivo 2.
+  const g = estadoGuiaPI();
+  exactoPI(esperar, F.escribirCampoPI(g, 'objetivos.1.ficha.definicion', 'Llegar a 12 distritos nuevos en 2027'), aceptado, 'definición');
+  exactoPI(esperar, F.escribirCampoPI(g, 'objetivos.1.ficha.medicion', 'Cantidad de distritos con servicio activo'), aceptado, 'medición');
+  exactoPI(esperar, F.escribirCampoPI(g, 'objetivos.1.ficha.responsables', 'Gerencia de Operaciones'), aceptado, 'responsables');
+  exactoPI(esperar, g.objetivos[1].ficha, { definicion: 'Llegar a 12 distritos nuevos en 2027', medicion: 'Cantidad de distritos con servicio activo', responsables: 'Gerencia de Operaciones' }, 'ficha del objetivo 2');
+  exactoPI(esperar, [g.objetivos[0].ficha, g.objetivos[2].ficha], [nuevoObjetivoPI().ficha, nuevoObjetivoPI().ficha], 'las fichas de los objetivos 1 y 3 siguen en blanco');
+  exactoPI(esperar, [g.objetivos[1].descripcion, g.objetivos[1].importancia], ['Ampliar cobertura', 3], 'la descripción y la importancia no cambian');
+  const dosLineas = 'Primera línea\nSegunda línea con "comillas" y d\'apóstrofe';
+  F.escribirCampoPI(g, 'objetivos.1.ficha.definicion', dosLineas);
+  esperar(g.objetivos[1].ficha.definicion === dosLineas, 'el texto de dos líneas con comillas y apóstrofe debía quedar exactamente igual');
+  esperar(!g.objetivos[1].ficha.definicion.includes('´'), 'ningún carácter debía sustituirse por ´');
+  F.escribirCampoPI(g, 'objetivos.1.ficha.definicion', '  con espacios  ');
+  esperar(g.objetivos[1].ficha.definicion === '  con espacios  ', 'los espacios se conservan');
+  F.escribirCampoPI(g, 'objetivos.1.ficha.definicion', '');
+  esperar(g.objetivos[1].ficha.definicion === '', 'la cadena vacía queda vacía');
+  // 3. PI.4: la ficha de la iniciativa 3 y las descripciones repetidas.
+  const h = estadoGuiaPI();
+  [['porQue', 'Falta de personal capacitado'], ['donde', 'Sede Lima'], ['cuando', 'Primer trimestre de 2027'], ['quien', 'Recursos Humanos'], ['como', 'Talleres presenciales'], ['costo', '12000 soles']].forEach(([clave, texto]) => {
+    exactoPI(esperar, F.escribirCampoPI(h, 'iniciativas.2.ficha.' + clave, texto), aceptado, 'iniciativa 3, ' + clave);
+  });
+  exactoPI(esperar, h.iniciativas[2].ficha, { porQue: 'Falta de personal capacitado', donde: 'Sede Lima', cuando: 'Primer trimestre de 2027', quien: 'Recursos Humanos', como: 'Talleres presenciales', costo: '12000 soles' }, 'ficha de la iniciativa 3');
+  exactoPI(esperar, [h.iniciativas[0].ficha, h.iniciativas[1].ficha], [nuevaIniciativaPI().ficha, nuevaIniciativaPI().ficha], 'las fichas 1 y 2 siguen en blanco');
+  h.iniciativas[1].descripcion = 'Capacitación';
+  F.escribirCampoPI(h, 'iniciativas.1.ficha.porQue', 'Prueba');
+  exactoPI(esperar, h.iniciativas[1].ficha, { porQue: 'Prueba', donde: '', cuando: '', quien: '', como: '', costo: '' }, 'descripción repetida: la ficha 2');
+  exactoPI(esperar, h.iniciativas[2].ficha, { porQue: 'Falta de personal capacitado', donde: 'Sede Lima', cuando: 'Primer trimestre de 2027', quien: 'Recursos Humanos', como: 'Talleres presenciales', costo: '12000 soles' }, 'descripción repetida: la ficha 3 no cambia');
+  // 4. Las fichas no entran en ningún cálculo.
+  const sinFichas = F.evaluarCasaPI(estadoGuiaPI());
+  const conFichas = F.evaluarCasaPI(estadoFichasPI());
+  const parte = (e) => JSON.stringify({ estado: e.estado, errores: e.errores, detalle: e.detalle, faltantes: e.faltantes, resultado: e.resultado });
+  exactoPI(esperar, parte(conFichas), parte(sinFichas), 'la evaluación de la Casa es la misma con fichas');
+  exactoPI(esperar, JSON.stringify(Validador.validar('PI', estadoFichasPI())), JSON.stringify(Validador.validar('PI', estadoGuiaPI())), 'validar(PI) da lo mismo con fichas');
+  const mala = estadoGuiaPI();
+  mala.objetivos[1].importancia = 'mucha';
+  const antes = F.evaluarCasaPI(mala);
+  exactoPI(esperar, antes.estado, 'invalida', 'la Casa con importancia "mucha" es inválida');
+  exactoPI(esperar, F.escribirCampoPI(mala, 'objetivos.1.ficha.definicion', 'Un texto'), aceptado, 'escribir en una ficha con la Casa inválida');
+  const despues = F.evaluarCasaPI(mala);
+  exactoPI(esperar, [despues.estado, despues.errores, despues.detalle], [antes.estado, antes.errores, antes.detalle], 'la Casa sigue inválida con los mismos errores');
+  // 5. PI.3 "Limpiar Datos" en el objetivo 2.
+  const o = estadoFichasPI();
+  const copiaO = copiaPI(o);
+  const noO = contarConfirmaciones(false);
+  exactoPI(esperar, F.limpiarFichaPI(o, 'objetivos', 1, noO), 'cancelado', 'objetivos: cancelar');
+  exactoPI(esperar, JSON.stringify(o), JSON.stringify(copiaO), 'objetivos: cancelar no cambia nada');
+  exactoPI(esperar, noO.llamadas, [F.FICHAS_PI.objetivos.confirmacion], 'objetivos: la confirmación recibió su texto una vez');
+  const siO = contarConfirmaciones(true);
+  exactoPI(esperar, F.limpiarFichaPI(o, 'objetivos', 1, siO), 'borrado', 'objetivos: confirmar');
+  const esperadoO = copiaPI(copiaO);
+  esperadoO.objetivos[1].ficha = nuevoObjetivoPI().ficha;
+  exactoPI(esperar, JSON.stringify(o), JSON.stringify(esperadoO), 'objetivos: solo cambia la ficha del objetivo 2');
+  exactoPI(esperar, siO.llamadas.length, 1, 'objetivos: una sola confirmación');
+  // 6. PI.4 "Limpiar Datos" en la iniciativa 3.
+  const i = estadoFichasPI();
+  const copiaI = copiaPI(i);
+  const noI = contarConfirmaciones(false);
+  exactoPI(esperar, F.limpiarFichaPI(i, 'iniciativas', 2, noI), 'cancelado', 'iniciativas: cancelar');
+  exactoPI(esperar, JSON.stringify(i), JSON.stringify(copiaI), 'iniciativas: cancelar no cambia nada');
+  exactoPI(esperar, noI.llamadas, [F.FICHAS_PI.iniciativas.confirmacion], 'iniciativas: la confirmación recibió su texto una vez');
+  const siI = contarConfirmaciones(true);
+  exactoPI(esperar, F.limpiarFichaPI(i, 'iniciativas', 2, siI), 'borrado', 'iniciativas: confirmar');
+  const esperadoI = copiaPI(copiaI);
+  esperadoI.iniciativas[2].ficha = nuevaIniciativaPI().ficha;
+  exactoPI(esperar, JSON.stringify(i), JSON.stringify(esperadoI), 'iniciativas: solo cambia la ficha de la iniciativa 3');
+  exactoPI(esperar, [i.iniciativas[2].descripcion, i.iniciativas[2].rango, i.iniciativas[2].actividades[0].avances[0].porcentaje, i.iniciativaElegida], ['Capacitación', { inicial: '2026-12-28', final: '2027-01-10' }, 40, 2], 'iniciativas: descripción, rango, avance e iniciativaElegida no cambian');
+  exactoPI(esperar, siI.llamadas.length, 1, 'iniciativas: una sola confirmación');
+  // 7. Bordes.
+  const v = estadoGuiaPI();
+  const siV = contarConfirmaciones(true);
+  exactoPI(esperar, F.limpiarFichaPI(v, 'objetivos', 0, siV), 'borrado', 'una ficha ya vacía también se limpia');
+  exactoPI(esperar, siV.llamadas.length, 1, 'una ficha ya vacía pide una confirmación');
+  const w = estadoGuiaPI();
+  const antesW = JSON.stringify(w);
+  [['objetivos', 3], ['objetivos', -1], ['objetivos', 1.5], ['objetivos', '1'], ['objetivos', null], ['objetivos', undefined], ['iniciativas', 3], ['actividades', 0], ['constructor', 0], [undefined, 0]].forEach(([lista, indice]) => {
+    exactoPI(esperar, F.limpiarFichaPI(w, lista, indice, sinConfirmar), 'desconocida', 'desconocida: ' + String(lista) + ', ' + String(indice));
+  });
+  exactoPI(esperar, JSON.stringify(w), antesW, 'lo desconocido no cambia el estado');
+  exactoPI(esperar, F.limpiarFichaPI(w, 'objetivos', 0, () => 'sí'), 'cancelado', 'la respuesta "sí" cancela');
+  exactoPI(esperar, F.limpiarFichaPI(w, 'objetivos', 0, () => 1), 'cancelado', 'la respuesta 1 cancela');
+  exactoPI(esperar, JSON.stringify(w), antesW, 'cancelar no cambia el estado');
+  w.objetivos[0].ficha = { definicion: 'x', extra: 'y' };
+  exactoPI(esperar, F.limpiarFichaPI(w, 'objetivos', 0, siConfirma), 'borrado', 'una ficha con una clave ajena');
+  exactoPI(esperar, [w.objetivos[0].ficha, F.piValido(w)], [nuevoObjetivoPI().ficha, true], 'queda la ficha canónica y piValido sigue en true');
+});
+
+prueba('X.23', 'Ficha en pantalla: selector por número, cuerpo con los textos y botón, y la elección normalizada (PI.3, PI.4, PI.12)', (esperar) => {
+  const todos = (nodos) => nodos.flatMap((n) => aplanarNodos(n));
+  const attr = (nodo, clave) => nodo.atributos[clave];
+  const hay = (nodo, clave) => nodo.atributos[clave] !== undefined;
+  const opcionesDe = (select) => select.hijos.filter((h) => h.etiqueta === 'option');
+  const elegidas = (select) => opcionesDe(select).filter((o) => hay(o, 'selected')).map((o) => attr(o, 'value'));
+  // 1. Rótulos.
+  const R = cargarFichasPI().rotuloFichaPI;
+  exactoPI(esperar, [R('Objetivo', 1, 'Ampliar cobertura'), R('Objetivo', 1, '  Ampliar cobertura  '), R('Iniciativa', 2, ''), R('Iniciativa', 0, '   '), R('Objetivo', 49, 'Último')],
+    ['Objetivo 2: Ampliar cobertura', 'Objetivo 2: Ampliar cobertura', 'Iniciativa 3 (sin descripción)', 'Iniciativa 1 (sin descripción)', 'Objetivo 50: Último'], 'rótulos');
+  // 2. La elección vigente.
+  const F2 = cargarFichasPI();
+  const g2 = estadoGuiaPI();
+  exactoPI(esperar, F2.fichaVigentePI(g2, 'objetivos'), null, 'sin elección');
+  F2.fichaElegidaPI.objetivos = 1;
+  exactoPI(esperar, [F2.fichaVigentePI(g2, 'objetivos'), F2.fichaElegidaPI.objetivos], [1, 1], 'elección en 1');
+  [3, -1, 1.5, '1', NaN, undefined].forEach((valor) => {
+    F2.fichaElegidaPI.objetivos = valor;
+    exactoPI(esperar, [F2.fichaVigentePI(g2, 'objetivos'), F2.fichaElegidaPI.objetivos], [null, null], 'elección inválida ' + String(valor));
+  });
+  F2.fichaElegidaPI.objetivos = 0;
+  exactoPI(esperar, F2.fichaVigentePI(F2.estadoVacio().datos.PI, 'objetivos'), null, 'lista vacía');
+  F2.fichaElegidaPI.objetivos = 1;
+  F2.fichaElegidaPI.iniciativas = 2;
+  F2.fichaVigentePI(g2, 'objetivos');
+  exactoPI(esperar, F2.fichaElegidaPI.iniciativas, 2, 'consultar objetivos no cambia la elección de iniciativas');
+  F2.accionPI(g2, 'quitar', 'iniciativas', siConfirma);
+  exactoPI(esperar, F2.fichaVigentePI(g2, 'iniciativas'), null, 'tras quitar la última iniciativa la elección desaparece');
+  F2.accionPI(g2, 'agregar', 'iniciativas', sinConfirmar);
+  exactoPI(esperar, F2.fichaVigentePI(g2, 'iniciativas'), null, 'tras agregar otra la ficha no reaparece');
+  const g2b = estadoGuiaPI();
+  F2.fichaElegidaPI.iniciativas = 1;
+  F2.accionPI(g2b, 'quitar', 'iniciativas', siConfirma);
+  exactoPI(esperar, F2.fichaVigentePI(g2b, 'iniciativas'), 1, 'con la elección en 1 y dos iniciativas todavía existe');
+  // 3. Sin ficha elegida.
+  const F3 = cargarFichasPI();
+  const g3 = estadoGuiaPI();
+  [['objetivos', 'Ficha del objetivo', 'Objetivo de la ficha: ', ['Elija un objetivo', 'Objetivo 1: Reducir tiempo de atención', 'Objetivo 2: Ampliar cobertura', 'Objetivo 3: Mejorar clima laboral']],
+    ['iniciativas', 'Ficha de la iniciativa', 'Iniciativa de la ficha: ', ['Elija una iniciativa', 'Iniciativa 1: Plan de expansión', 'Iniciativa 2: Portal autoservicio', 'Iniciativa 3: Capacitación']]].forEach(([lista, titulo, etiqueta, textos]) => {
+    const grupo = F3.grupoFichaPI(g3, lista);
+    exactoPI(esperar, [grupo.etiqueta, grupo.className, attr(grupo, 'data-ficha'), grupo.hijos.length], ['div', 'ficha', lista, 3], lista + ': raíz');
+    const [h4, label, cuerpo] = grupo.hijos;
+    exactoPI(esperar, [h4.etiqueta, h4.textContent], ['h4', titulo], lista + ': título');
+    const select = label.hijos[1];
+    exactoPI(esperar, [label.etiqueta, label.hijos[0], select.etiqueta, attr(select, 'data-ficha-lista'), hay(select, 'data-campo')], ['label', etiqueta, 'select', lista, false], lista + ': selector');
+    exactoPI(esperar, opcionesDe(select).map((o) => attr(o, 'value')), ['', '0', '1', '2'], lista + ': valores de las opciones');
+    exactoPI(esperar, opcionesDe(select).map((o) => o.textContent), textos, lista + ': textos de las opciones');
+    exactoPI(esperar, elegidas(select), [''], lista + ': solo la primera opción elegida');
+    exactoPI(esperar, [cuerpo.etiqueta, attr(cuerpo, 'data-ficha-cuerpo'), hay(cuerpo, 'hidden'), cuerpo.hijos.length], ['div', lista, true, 0], lista + ': cuerpo oculto y vacío');
+    exactoPI(esperar, todos([grupo]).filter((n) => n.etiqueta === 'textarea' || n.etiqueta === 'button').length, 0, lista + ': ninguna textarea ni botón');
+  });
+  exactoPI(esperar, [F3.grupoFichaPI(F3.estadoVacio().datos.PI, 'objetivos'), F3.grupoFichaPI(F3.estadoVacio().datos.PI, 'iniciativas')], [null, null], 'con listas vacías no hay ficha');
+  // 4. PI.3: la ficha del objetivo abierta.
+  const F4 = cargarFichasPI();
+  const g4 = estadoFichasPI();
+  F4.fichaElegidaPI.objetivos = 1;
+  const grupo4 = F4.grupoFichaPI(g4, 'objetivos');
+  exactoPI(esperar, elegidas(grupo4.hijos[1].hijos[1]), ['1'], 'objetivo: solo la opción 1 elegida');
+  const cuerpo4 = grupo4.hijos[2];
+  exactoPI(esperar, [hay(cuerpo4, 'hidden'), cuerpo4.hijos.length], [false, 5], 'objetivo: cuerpo visible con cinco hijos');
+  const [rotulo4, ...resto4] = cuerpo4.hijos;
+  exactoPI(esperar, [rotulo4.etiqueta, rotulo4.className, attr(rotulo4, 'data-ficha-rotulo'), rotulo4.textContent], ['p', 'ficha-rotulo', 'objetivos', 'Objetivo 2: Ampliar cobertura'], 'objetivo: rótulo');
+  const etiquetasObj = ['Definición del objetivo (aclarar el objetivo buscado): ¿qué quiero realmente conseguir?', 'Conceptualizar la medición: ¿qué necesito asegurar?', 'Responsable(s) del objetivo'];
+  const clavesObj = ['definicion', 'medicion', 'responsables'];
+  const textosObj = ['Llegar a 12 distritos nuevos en 2027', 'Cantidad de distritos con servicio activo', 'Gerencia de Operaciones'];
+  clavesObj.forEach((clave, k) => {
+    const label = resto4[k];
+    exactoPI(esperar, [label.etiqueta, label.className, label.hijos.length], ['label', 'ficha-campo', 2], 'objetivo: label ' + clave);
+    const [span, area] = label.hijos;
+    exactoPI(esperar, [span.etiqueta, span.className, span.textContent], ['span', 'ficha-etiqueta', etiquetasObj[k]], 'objetivo: etiqueta ' + clave);
+    exactoPI(esperar, [area.etiqueta, attr(area, 'rows'), attr(area, 'data-campo'), area.textContent, hay(area, 'value'), hay(area, 'disabled'), area.disabled === true], ['textarea', '3', 'objetivos.1.ficha.' + clave, textosObj[k], false, false, false], 'objetivo: textarea ' + clave);
+  });
+  const boton4 = resto4[3];
+  exactoPI(esperar, [boton4.etiqueta, attr(boton4, 'type'), attr(boton4, 'data-accion'), attr(boton4, 'data-lista'), boton4.textContent], ['button', 'button', 'limpiarFicha', 'objetivos', 'Limpiar Datos'], 'objetivo: botón');
+  F4.fichaElegidaPI.objetivos = 0;
+  exactoPI(esperar, F4.grupoFichaPI(g4, 'objetivos').hijos[2].hijos.slice(1, 4).map((l) => l.hijos[1].textContent), ['', '', ''], 'ficha en blanco: textareas vacías');
+  F4.fichaElegidaPI.objetivos = 1;
+  const dosLineas = 'Primera línea\nSegunda línea con "comillas" y d\'apóstrofe';
+  g4.objetivos[1].ficha.definicion = dosLineas;
+  esperar(F4.grupoFichaPI(g4, 'objetivos').hijos[2].hijos[1].hijos[1].textContent === dosLineas, 'la textarea debía traer exactamente el texto de dos líneas');
+  // 5. PI.4: la ficha de la iniciativa abierta.
+  const F5 = cargarFichasPI();
+  const g5 = estadoFichasPI();
+  F5.fichaElegidaPI.iniciativas = 2;
+  const cuerpo5 = F5.grupoFichaPI(g5, 'iniciativas').hijos[2];
+  exactoPI(esperar, cuerpo5.hijos.length, 8, 'iniciativa: cuerpo con ocho hijos');
+  exactoPI(esperar, cuerpo5.hijos[0].textContent, 'Iniciativa 3: Capacitación', 'iniciativa: rótulo');
+  const etiquetasIni = ['¿Por qué se va a hacer?', '¿Dónde se va a hacer?', '¿Cuándo se va a hacer?', '¿Quién lo va a hacer?', '¿Cómo se va a hacer?', '¿Cuánto va a costar?'];
+  const clavesIni = ['porQue', 'donde', 'cuando', 'quien', 'como', 'costo'];
+  const textosIni = ['Falta de personal capacitado', 'Sede Lima', 'Primer trimestre de 2027', 'Recursos Humanos', 'Talleres presenciales', '12000 soles'];
+  clavesIni.forEach((clave, k) => {
+    const label = cuerpo5.hijos[1 + k];
+    exactoPI(esperar, [label.className, label.hijos[0].textContent, attr(label.hijos[1], 'data-campo'), label.hijos[1].textContent], ['ficha-campo', etiquetasIni[k], 'iniciativas.2.ficha.' + clave, textosIni[k]], 'iniciativa: ' + clave);
+  });
+  exactoPI(esperar, [attr(cuerpo5.hijos[7], 'data-accion'), attr(cuerpo5.hijos[7], 'data-lista')], ['limpiarFicha', 'iniciativas'], 'iniciativa: botón');
+  exactoPI(esperar, F5.nodosCuerpoFichaPI(g5, 'objetivos', null), [], 'sin índice, el cuerpo es una lista vacía');
+  // 6. Descripciones repetidas: el value es el índice, nunca la descripción.
+  const F6 = cargarFichasPI();
+  const g6 = estadoFichasPI();
+  g6.iniciativas[1].descripcion = 'Capacitación';
+  const grupo6 = F6.grupoFichaPI(g6, 'iniciativas');
+  exactoPI(esperar, opcionesDe(grupo6.hijos[1].hijos[1]).map((o) => [attr(o, 'value'), o.textContent]), [['', 'Elija una iniciativa'], ['0', 'Iniciativa 1: Plan de expansión'], ['1', 'Iniciativa 2: Capacitación'], ['2', 'Iniciativa 3: Capacitación']], 'repetidas: opciones');
+  F6.fichaElegidaPI.iniciativas = 1;
+  const areas1 = F6.grupoFichaPI(g6, 'iniciativas').hijos[2].hijos.slice(1, 7).map((l) => l.hijos[1]);
+  exactoPI(esperar, [areas1.map((a) => attr(a, 'data-campo')), areas1.map((a) => a.textContent)], [clavesIni.map((c) => 'iniciativas.1.ficha.' + c), ['', '', '', '', '', '']], 'repetidas: elección 1');
+  F6.fichaElegidaPI.iniciativas = 2;
+  const areas2 = F6.grupoFichaPI(g6, 'iniciativas').hijos[2].hijos.slice(1, 7).map((l) => l.hijos[1]);
+  exactoPI(esperar, [areas2.map((a) => attr(a, 'data-campo')), areas2.map((a) => a.textContent)], [clavesIni.map((c) => 'iniciativas.2.ficha.' + c), textosIni], 'repetidas: elección 2');
+  // 7. Lo que no cuenta se puede elegir.
+  const F7 = cargarFichasPI();
+  const g7 = estadoFichasPI();
+  g7.objetivos[0].descripcion = '   ';
+  F7.fichaElegidaPI.objetivos = 0;
+  const grupo7 = F7.grupoFichaPI(g7, 'objetivos');
+  exactoPI(esperar, [opcionesDe(grupo7.hijos[1].hijos[1])[1].textContent, grupo7.hijos[2].hijos[0].textContent], ['Objetivo 1 (sin descripción)', 'Objetivo 1 (sin descripción)'], 'sin descripción: opción y rótulo');
+  const areas7 = todos([grupo7]).filter((n) => n.etiqueta === 'textarea');
+  exactoPI(esperar, [areas7.length, areas7.every((a) => !hay(a, 'disabled') && a.disabled !== true)], [3, true], 'sin descripción: tres textarea habilitadas');
+  // 8. Elección fuera de rango.
+  const F8 = cargarFichasPI();
+  F8.fichaElegidaPI.objetivos = 7;
+  const grupo8 = F8.grupoFichaPI(estadoGuiaPI(), 'objetivos');
+  exactoPI(esperar, [elegidas(grupo8.hijos[1].hijos[1]), hay(grupo8.hijos[2], 'hidden'), grupo8.hijos[2].hijos.length, F8.fichaElegidaPI.objetivos], [[''], true, 0, null], 'elección fuera de rango');
+  // 9. Integración en formularioCasa.
+  const F9 = cargarFichasPI();
+  const nodos9 = F9.formularioCasa(estadoGuiaPI());
+  exactoPI(esperar, nodos9.length, 6, 'formularioCasa devuelve seis nodos');
+  [[1, 'objetivos'], [2, 'iniciativas']].forEach(([posicion, lista]) => {
+    const hijos = nodos9[posicion].hijos;
+    exactoPI(esperar, [attr(hijos[hijos.length - 2], 'data-mensaje'), attr(hijos[hijos.length - 1], 'data-ficha')], [lista, lista], 'el grupo de ' + lista + ' termina con su mensaje y su ficha');
+  });
+  exactoPI(esperar, [3, 4].map((p) => todos([nodos9[p]]).filter((n) => hay(n, 'data-ficha')).length), [0, 0], 'la escala y la cuadrícula no traen fichas');
+  exactoPI(esperar, todos(F9.formularioCasa(F9.estadoVacio().datos.PI)).filter((n) => hay(n, 'data-ficha')).length, 0, 'sin datos no hay fichas');
+  const mala9 = estadoGuiaPI();
+  mala9.objetivos[1].importancia = 'mucha';
+  exactoPI(esperar, todos(F9.formularioCasa(mala9)).filter((n) => hay(n, 'data-ficha')).map((n) => attr(n, 'data-ficha')), ['objetivos', 'iniciativas'], 'con una Casa inválida las fichas siguen');
+  const grande = F9.estadoVacio().datos.PI;
+  for (let n = 1; n <= 50; n++) {
+    grande.objetivos.push(Object.assign(nuevoObjetivoPI(), { descripcion: 'Objetivo ' + n, importancia: 1 }));
+    grande.iniciativas.push(Object.assign(nuevaIniciativaPI(), { descripcion: 'Iniciativa ' + n }));
+  }
+  grande.valoraciones = grande.objetivos.map(() => grande.iniciativas.map(() => null));
+  const selectoresFicha = todos(F9.formularioCasa(grande)).filter((n) => n.etiqueta === 'select' && hay(n, 'data-ficha-lista'));
+  exactoPI(esperar, selectoresFicha.map((s) => opcionesDe(s).length), [51, 51], 'con 50 renglones, 51 opciones por selector');
+  // 10. Una lista que se vacía no deja su elección guardada: un renglón agregado después no reabre la ficha.
+  ['objetivos', 'iniciativas'].forEach((lista) => {
+    const F10 = cargarFichasPI();
+    const pi10 = F10.estadoVacio().datos.PI;
+    F10.accionPI(pi10, 'agregar', lista, sinConfirmar);
+    F10.fichaElegidaPI[lista] = 0;
+    const abierta = F10.grupoFichaPI(pi10, lista);
+    exactoPI(esperar, [elegidas(abierta.hijos[1].hijos[1]), hay(abierta.hijos[2], 'hidden')], [['0'], false], lista + ': con un solo renglón la ficha 0 se abre');
+    F10.accionPI(pi10, 'quitar', lista, siConfirma);
+    exactoPI(esperar, F10.grupoFichaPI(pi10, lista), null, lista + ': con la lista vacía no hay ficha');
+    exactoPI(esperar, F10.fichaElegidaPI[lista], null, lista + ': al vaciarse la lista la elección vuelve a null, sin consultar fichaVigentePI');
+    F10.accionPI(pi10, 'agregar', lista, sinConfirmar);
+    const nueva = F10.grupoFichaPI(pi10, lista);
+    exactoPI(esperar, [elegidas(nueva.hijos[1].hijos[1]), hay(nueva.hijos[2], 'hidden'), nueva.hijos[2].hijos.length], [[''], true, 0], lista + ': la ficha no reaparece al agregar otro renglón');
+  });
+});
+
+prueba('X.24', 'Las fichas en el código: cableado, la escritura no recalcula la Casa y las acciones de ficha no redibujan el formulario', (esperar) => {
+  const guion = scriptPorId('app');
+  const cuenta = (parte) => guion.split(parte).length - 1;
+  exactoPI(esperar, cuenta('confirm('), 1, 'confirm( aparece una sola vez');
+  const posicion = guion.indexOf('confirm(');
+  esperar(guion.indexOf('function confirmarAccion(') < posicion && posicion < guion.indexOf('function accionPI('), 'esa aparición debía estar dentro de confirmarAccion');
+  [
+    'const fichaElegidaPI = { objetivos: null, iniciativas: null };',
+    "if (evento.type === 'change' && objetivo.dataset.fichaLista) {",
+    'elegirFichaPI(objetivo.dataset.fichaLista, objetivo.value);',
+    "if (!campo.includes('.ficha.')) actualizarMatriz(matriz);",
+    "if (matriz === 'PI') sincronizarFichasPI();",
+    "case 'limpiarFicha':",
+    'ejecutarLimpiarFichaPI(boton.dataset.lista);',
+    "el('textarea'"
+  ].forEach((linea) => exactoPI(esperar, cuenta(linea), 1, 'aparece una vez: ' + linea));
+  // El bloque PI de la rama input y change: una sola llamada a actualizarMatriz, protegida, y ninguna a renderFormulario.
+  const inicioBloque = guion.indexOf("if (campo.startsWith('escala.') && evento.type === 'input') return;");
+  const bloque = guion.slice(inicioBloque, guion.indexOf('// En AE una marca sin definir'));
+  exactoPI(esperar, [bloque.split('actualizarMatriz(').length - 1, bloque.split('renderFormulario(').length - 1], [1, 0], 'bloque PI de la rama input y change');
+  // Los cuerpos de las funciones de pantalla de las fichas: desde su declaración hasta la siguiente función o constante de primer nivel.
+  const cuerpoDe = (nombre) => {
+    const resto = guion.slice(guion.indexOf('function ' + nombre + '(') + 10);
+    return resto.slice(0, resto.search(/\n    (function |const )/));
+  };
+  const elegir = cuerpoDe('elegirFichaPI');
+  const limpiar = cuerpoDe('ejecutarLimpiarFichaPI');
+  const sincronizar = cuerpoDe('sincronizarFichasPI');
+  [['elegirFichaPI', elegir], ['ejecutarLimpiarFichaPI', limpiar], ['sincronizarFichasPI', sincronizar]].forEach(([nombre, cuerpo]) => {
+    esperar(!cuerpo.includes('renderFormulario('), nombre + ' no debía redibujar el formulario');
+  });
+  [['elegirFichaPI', elegir], ['ejecutarLimpiarFichaPI', limpiar]].forEach(([nombre, cuerpo]) => {
+    esperar(cuerpo.includes('limpiarMensajesPI();') && cuerpo.includes('fichaVigentePI(estado.datos.PI, lista)'), nombre + ' debía limpiar los mensajes y consultar la elección vigente');
+    esperar(!cuerpo.includes('actualizarMatriz('), nombre + ' no debía recalcular la Casa');
+  });
+  esperar(elegir.includes('replaceChildren(') && !elegir.includes('guardarEstado(estado)'), 'elegirFichaPI reemplaza el cuerpo y no guarda');
+  esperar(limpiar.includes('confirmarAccion') && limpiar.includes('guardarEstado(estado);') && limpiar.includes('.focus()'), 'ejecutarLimpiarFichaPI confirma, guarda y devuelve el foco');
+  esperar(!sincronizar.includes('replaceChildren('), 'sincronizarFichasPI no debía crear ni quitar nodos');
+  // El CSS de las fichas.
+  const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+  [
+    '/* Priorización de Iniciativas (PI): las fichas */',
+    '.ficha { margin-top: 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid #d9e0e7; border-radius: 4px; background: #fafbfc; }',
+    '.ficha h4 { margin: 0 0 0.4rem; font-size: 0.95rem; }',
+    '.ficha-rotulo { margin: 0.5rem 0; font-weight: 600; }',
+    '.ficha-campo { display: block; margin: 0.6rem 0; }',
+    '.ficha-etiqueta { display: block; margin-bottom: 0.15rem; }',
+    '.ficha textarea { display: block; width: 100%; max-width: 40rem; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; resize: vertical; }'
+  ].forEach((regla) => esperar(css.includes(regla), 'el CSS debía incluir: ' + regla));
+  exactoPI(esperar, cuenta('Las fichas, el cronograma y el seguimiento llegan en commits posteriores'), 0, 'el comentario desactualizado ya no existe');
+});
+
+prueba('X.25', 'Refuerzo: la evaluación de la Casa respeta la escala y las importancias del estado (PI.7, PI.8)', (esperar) => {
+  const g = estadoGuiaPI();
+  const evaluar = (nombre) => {
+    const e = interfazPI.evaluarCasaPI(g);
+    exactoPI(esperar, e.estado, 'ok', nombre + ': estado de la evaluación');
+    return e.resultado;
+  };
+  // PI.8: la escala, ahora a través de la evaluación de la Casa y no del Motor.
+  interfazPI.escribirCampoPI(g, 'escala.fuerte', '10');
+  comprobarCasa(esperar, evaluar('Fuerte 10'), { estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 12.40, fila108: [3.00, 5.90, 3.50], fila109: [24.19, 47.58, 28.23], fila110: [10, 10, 10], bruta: [30, 59, 35], posicion: [3, 1, 2], orden: [2, 3, 1] }, 'Fuerte 10');
+  interfazPI.escribirCampoPI(g, 'escala.fuerte', '9');
+  interfazPI.escribirCampoPI(g, 'escala.debil', '9');
+  comprobarCasa(esperar, evaluar('Fuerte 9 y Débil 9'), { estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 16.20, fila108: [2.70, 7.20, 6.30], fila109: [16.67, 44.44, 38.89], fila110: [9, 9, 9], bruta: [27, 72, 63], posicion: [3, 1, 2], orden: [2, 3, 1] }, 'Fuerte 9 y Débil 9');
+  interfazPI.escribirCampoPI(g, 'escala.debil', '0');
+  comprobarCasa(esperar, evaluar('Débil 0'), { estado: 'completa', e4: 10, pesos: [50, 30, 20], f108: 9.00, fila108: [2.70, 4.50, 1.80], fila109: [30, 50, 20], fila110: [9, 9, 9], bruta: [27, 45, 18], posicion: [2, 1, 3], orden: [2, 1, 3] }, 'Débil 0');
+  // PI.7: las importancias, con la escala restaurada.
+  interfazPI.escribirCampoPI(g, 'escala.debil', '3');
+  interfazPI.escribirCampoPI(g, 'objetivos.0.importancia', '1');
+  comprobarCasa(esperar, evaluar('importancia 1'), { estado: 'completa', e4: 6, pesos: [16.67, 50, 33.33], f108: 11.00, fila108: [4.50, 3.00, 3.50], fila109: [40.91, 27.27, 31.82], fila110: [9, 9, 9], bruta: [27, 18, 21], posicion: [1, 3, 2], orden: [1, 3, 2] }, 'importancia 1');
+  interfazPI.escribirCampoPI(g, 'objetivos.0.importancia', '2.5');
+  comprobarCasa(esperar, evaluar('importancia 2.5'), { estado: 'completa', e4: 7.5, pesos: [33.33, 40, 26.67], f108: 11.20, fila108: [3.60, 4.20, 3.40], fila109: [32.14, 37.50, 30.36], fila110: [9, 9, 9], bruta: [27, 31.5, 25.5], posicion: [2, 1, 3], orden: [2, 1, 3] }, 'importancia 2.5');
+  interfazPI.escribirCampoPI(g, 'objetivos.0.importancia', '5');
+  comprobarCasa(esperar, evaluar('importancia 5'), ESPERADO_GUIA, 'importancia 5 otra vez');
 });
 
 // ---------------------------------------------------------------------------

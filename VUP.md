@@ -4916,3 +4916,70 @@ Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta 
 11. El valor de la escala se guarda como texto y no como número.
 
 Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
+
+### Quinto bloque: las fichas de objetivos y de iniciativas
+
+Este bloque cubre las fichas de la Casa: la ficha de cada objetivo (definición, medición y responsables), la ficha de cada iniciativa (las seis preguntas), el selector por número bajo cada lista, el botón "Limpiar Datos" y el rótulo que sigue a la descripción. Con él, el estudiante ya puede completar la ficha de cada objetivo y de cada iniciativa en el navegador. El plan sigue siendo de ocho commits y quedan el cronograma (commit 6), el seguimiento (commit 7) y el exportador (commit 8). El bloque incluye además un refuerzo de pruebas para un hueco que el juez encontró en el commit 4: X.17 escribía los datos de la Casa sin pasar por `evaluarCasaPI`, de modo que ninguna prueba detectaba que la evaluación ignorara la escala guardada en el estado; la prueba nueva X.25 cierra ese hueco.
+
+#### 1. Qué se implementó
+
+| Pieza | Estado |
+|---|---|
+| Constantes | `FICHAS_PI` reúne por lista el prefijo, el título, la etiqueta del selector, el texto de "sin elegir", la confirmación y los campos con sus etiquetas, en el orden de la ficha de la Construction I. `fichaElegidaPI` guarda, por lista, el renglón elegido en la pantalla; no se guarda en el estado. |
+| Limpieza de la ficha | `limpiarFichaPI(pi, lista, indice, confirmar)` devuelve "borrado", "cancelado" o "desconocida". Sustituye la ficha del renglón por una en blanco de la forma canónica y no toca la descripción, la importancia, el rango, las actividades ni las valoraciones. |
+| Selector y elección vigente | `grupoFichaPI` construye la ficha de una lista: título, selector por número con una opción "sin elegir" y el cuerpo del renglón elegido, oculto si no hay ninguno; con la lista vacía no devuelve nada, pero normaliza antes la elección. `fichaVigentePI` es el único lugar que normaliza la elección. `rotuloFichaPI` da el rótulo, por ejemplo "Objetivo 2: Ampliar cobertura" o "Objetivo 2 (sin descripción)". |
+| Cuerpo de la ficha | `nodosCuerpoFichaPI` construye el rótulo, una `textarea` por pregunta con el texto guardado como contenido y el botón "Limpiar Datos" con la lista a la que pertenece. |
+| Cambio en `formularioCasa` | Cada grupo (objetivos e iniciativas) termina con la ficha de su lista, después de la zona de mensaje. |
+| Sincronización y acciones de pantalla | `sincronizarFichasPI` reescribe los rótulos del selector y el de la ficha abierta sin crear ni quitar nodos; `elegirFichaPI` cambia el cuerpo de la ficha; `ejecutarLimpiarFichaPI` confirma, limpia, guarda, dibuja de nuevo solo el cuerpo y devuelve el foco al botón. |
+| Cableado en la Vista | La llamada a `sincronizarFichasPI` en `actualizarMatriz`; el bloque del selector al comienzo de la rama de los eventos `input` y `change` de `despacharEvento`; la guarda que evita recalcular la Casa al escribir en una ficha; y el caso `limpiarFicha` del `switch` de acciones. |
+| CSS | Un bloque de seis reglas después de la marca de campos inválidos: el recuadro de la ficha, su título, el rótulo, cada campo, la etiqueta y la `textarea` ajustada al ancho. |
+| Cinco líneas reescritas del script | La segunda línea del comentario del separador de la sección PI, el comentario de `formularioCasa`, las dos líneas `mensaje('objetivos')` y `mensaje('iniciativas')` (que ahora llevan coma) y la llamada `actualizarMatriz(matriz);` del bloque PI (que ahora lleva la guarda). |
+| Pruebas automáticas | 4 pruebas nuevas en `elaboration1.test.js`: X.22 (etiquetas y limpieza), X.23 (la ficha en pantalla), X.24 (el código) y X.25 (refuerzo de la evaluación). Las 4 pasan. Cambian cinco líneas de pruebas existentes: la línea 3 (el comentario de cabecera) y las cuatro definiciones de selectores de X.19. Resultado final: 93 de 94, con X.1 como único fallo. |
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **La ficha va bajo su lista y siempre está a la vista.** No hay botón "Ver Fichas": basta elegir el renglón en el selector para ver su ficha.
+- **Se puede elegir cualquier renglón.** Un renglón sin descripción se ofrece como "(sin descripción)" en el selector y en el rótulo, y su ficha se puede completar igual.
+- **La elección no se guarda.** Al recargar vuelve a "sin elegir", y no es `iniciativaElegida`, que es la del cronograma y llega con el commit 6.
+- **La elección se normaliza en un solo lugar.** `fichaVigentePI` devuelve el renglón elegido o null; si el renglón ya no existe, la variable vuelve a null, de modo que agregar otro renglón después no hace reaparecer la ficha. Esto incluye la lista que se queda sin renglones: `grupoFichaPI` normaliza la elección antes de devolver vacío, de modo que el primer renglón agregado después tampoco reabre la ficha. La lectura del propio commit encontró ese caso y se corrigió dentro del mismo commit.
+- **Los textos son `textarea` y se guardan tal como se escriben.** No se recortan ni se sustituye ningún carácter, y se leen y se escriben como contenido, nunca como atributo `value`.
+- **Escribir en una ficha guarda y no recalcula la Casa.** Las fichas no entran en ningún cálculo. Todo evento de la sección PI borra los mensajes de la Casa, incluido escribir en una ficha, elegir un renglón y limpiarla.
+- **"Limpiar Datos" existe una vez por ficha abierta.** Siempre pide confirmación, aunque la ficha ya esté vacía, y sustituye la ficha por una en blanco.
+- **Una Casa vacía o inválida no impide las fichas.** Las fichas se dibujan en cuanto hay renglones en la lista, sin depender del estado de la Casa.
+- **Los rótulos siguen a la descripción sin redibujar nada.** Al escribir una descripción cambian el texto de la opción del selector y el rótulo de la ficha abierta; no se crean ni se quitan nodos, de modo que el cursor no se pierde.
+- **El selector, el cuerpo y "Limpiar Datos" no redibujan el formulario.** Elegir un renglón cambia solo el cuerpo de esa ficha, y limpiar la ficha dibuja de nuevo solo su cuerpo; el formulario completo sigue redibujándose solo con "+", "−" y "Borrar Prioridades".
+- **Cuatro líneas de X.19 cambian.** X.19 contaba como cruces todos los `select` del formulario; con las fichas aparecen dos `select` más que no son cruces. Las definiciones `selects`, `selectsH`, `selectsK` y `selectsG` ahora cuentan solo los `select` que tienen `data-campo`, que son los de los cruces. No cambia lo que X.19 comprueba.
+- **El refuerzo X.25.** La prueba compara los resultados de `evaluarCasaPI` con los de PI.7 y PI.8 después de cambiar la escala y las importancias en el estado, de modo que una evaluación que ignore la escala guardada o la importancia guardada falla.
+
+#### 3. Verificación
+
+La suite se ejecuta con `node` sobre el archivo `elaboration1.test.js` de la carpeta de pruebas. Resultado final: 93 de 94 comprobaciones correctas. El único fallo es X.1, con el mismo mensaje de antes: enumera solo a `MotorGraficos` (falta `dibujarCronograma`), que llega en el commit 6. Las 89 comprobaciones correctas anteriores siguen correctas con el mismo texto.
+
+- **X.22.** Las etiquetas y las confirmaciones de `FICHAS_PI`, los textos de ficha escritos con `escribirCampoPI` y guardados tal como llegan, que las fichas no entran en los cálculos, y `limpiarFichaPI` con sus tres resultados, el renglón elegido y los bordes.
+- **X.23.** Los rótulos, la normalización de `fichaVigentePI`, el grupo y el cuerpo de la ficha en nodos, las descripciones repetidas, el renglón sin descripción, la integración en `formularioCasa`, los 51 elementos del selector con 50 renglones y que una lista que se vacía no deja su elección guardada.
+- **X.24.** Por lectura del código: el cableado exactamente una vez, la escritura en una ficha sin recalcular ni redibujar, las acciones de ficha sin `renderFormulario`, las reglas de CSS y que el comentario anterior de `formularioCasa` ya no existe.
+- **X.25.** `evaluarCasaPI` con la escala y las importancias guardadas en el estado, contra las tablas de PI.7 y PI.8.
+- **Modificación de pruebas existentes.** Cinco líneas: la línea 3, que solo agrega "; fichas: X.22 a X.25" al comentario de cabecera, y las cuatro definiciones de selectores de X.19, descritas arriba. Ninguna aserción existente cambia.
+
+Cuarenta y cinco mutaciones, cada una sobre una copia del proyecto completo fuera del repositorio: las 39 de la lista (a a am), cinco variantes que cubren la segunda mitad de las mutaciones x, y, aa, ab y ac, y la mutación (an), que devuelve `grupoFichaPI` al orden anterior. Todas hicieron fallar comprobaciones nuevas, sin tocar las anteriores salvo X.19 y X.21 donde se indica:
+
+- **Limpieza (X.22):** sin confirmación (11 comprobaciones); limpia aunque se cancele (6); limpia siempre el renglón 0 (2); vacía también la descripción (3); sustituye el elemento completo (3); acepta un índice igual a la cantidad (1); acepta un índice como texto (1); vacía cada clave en vez de reemplazar (1); pide la confirmación de la otra lista (2); cualquier respuesta no nula como sí (6); `escribirCampoPI` que recorta (1); `escribirCampoPI` que sustituye saltos de línea y comillas (2); y un texto de confirmación cambiado (1).
+- **Elección vigente y selector (X.23):** sin reiniciar la variable (10); índice igual a la cantidad (8); índice como texto (2); una sola variable para las dos listas (4); la descripción como value de las opciones (6); solo los renglones con descripción (3); sin marcar `selected` (3); selector con la lista vacía (4 en X.23 y 1 en X.19); `grupoFichaPI` que devuelve null con la lista vacía antes de normalizar la elección (4, que son las cuatro comprobaciones de la subprueba 10, dos por lista); cuerpo visible sin elección (5); textos del renglón 0 (11); texto en el atributo value (11); `rotuloFichaPI` sin recortar (1) o sin "(sin descripción)" (2); botón omitido (2) o con la lista equivocada (1); campos deshabilitados (1); ficha de iniciativas ausente de `formularioCasa` (3); ficha antes de los botones de su grupo (1); campos en otro orden (1 en X.22 y 5 en X.23); la etiqueta de un campo del objetivo cambiada (mutación x: 1 en X.22 y 1 en X.23); y la pregunta de la ficha de la iniciativa cambiada (mutación ac: 1 en X.22 y 1 en X.23).
+- **Código (X.21 y X.24):** el bloque PI que recalcula siempre (1); que redibuja el formulario (1); `elegirFichaPI` que redibuja (1) o que no pasa por `fichaVigentePI` (1); `ejecutarLimpiarFichaPI` que no guarda (1) o que redibuja (1); `actualizarMatriz` sin llamar a `sincronizarFichasPI` (1); el caso `limpiarFicha` ausente (2); y un segundo uso del diálogo nativo (1 en X.21 y 1 en X.24).
+- **Refuerzo (X.25):** `evaluarCasaPI` que calcula con 9, 5 y 3 fijos en vez de la escala del estado hizo fallar 31 comprobaciones de X.25 y ninguna de las pruebas anteriores.
+
+Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta máquina; se fijó la zona dentro del proceso, antes de cargar la aplicación, y en cada corrida se verificó el nombre de la zona efectiva y el desfase local del 14/03/2027. Con Nueva York (240), Madrid (−60) y Auckland (−780) la suite da 93 de 94, con el mismo único fallo en X.1.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+1. Las seis preguntas de la ficha de la iniciativa y los textos de las dos confirmaciones son redacción de diseño, porque el VUP no registra el texto literal de las preguntas del Excel para la iniciativa.
+2. No existe el botón "Ver Fichas" del Excel: la ficha está siempre a la vista bajo su lista.
+3. Se puede elegir un renglón sin descripción, a diferencia del Excel, que busca la ficha por el texto de la descripción.
+4. La ficha elegida no se guarda y vuelve a "sin elegir" al recargar; no es `iniciativaElegida`, que llega con el cronograma (commit 6).
+5. "Limpiar Datos" pide confirmación aunque la ficha ya esté vacía y sustituye la ficha por una en blanco, de modo que una clave ajena a la forma canónica desaparece.
+6. Elegir una ficha o limpiarla borra los mensajes de la Casa, igual que escribir en un campo.
+7. Un texto muy largo en las fichas cuenta contra el almacenamiento del navegador y la medición con 50 objetivos y 50 iniciativas con las fichas llenas está pendiente de la Construction III.
+8. La suite no ejecuta los eventos ni la sincronización de la pantalla, solo las funciones de datos, los constructores de nodos y el texto del script, y el resto se comprueba leyendo el código y en un navegador.
+9. El rango, las actividades y los avances de la iniciativa existen en el estado pero todavía no tienen pantalla (commit 6).
+
+Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
