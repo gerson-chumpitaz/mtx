@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -2965,6 +2965,245 @@ prueba('X.25', 'Refuerzo: la evaluación de la Casa respeta la escala y las impo
   comprobarCasa(esperar, evaluar('importancia 2.5'), { estado: 'completa', e4: 7.5, pesos: [33.33, 40, 26.67], f108: 11.20, fila108: [3.60, 4.20, 3.40], fila109: [32.14, 37.50, 30.36], fila110: [9, 9, 9], bruta: [27, 31.5, 25.5], posicion: [2, 1, 3], orden: [2, 1, 3] }, 'importancia 2.5');
   interfazPI.escribirCampoPI(g, 'objetivos.0.importancia', '5');
   comprobarCasa(esperar, evaluar('importancia 5'), ESPERADO_GUIA, 'importancia 5 otra vez');
+});
+
+// ---------------------------------------------------------------------------
+// Commit 6 de la Construction II del Módulo 4: el dibujo del cronograma (X.26 a X.28). Los valores esperados se calcularon a mano con las
+// constantes de la especificación (columna de 28, fila de 22, rótulos de 140, cabecera de 110, ancho mínimo de 440), no con el código.
+// ---------------------------------------------------------------------------
+
+function cargarCronogramaPI() {
+  const consultas = [];
+  const contenedor = nodoSimulado('div');
+  const contexto = vm.createContext({ console });
+  const interfaz = vm.runInContext(scriptPorId('app') + '\n;({ MotorGraficos, MESES_CORTOS_PI, aFechaPantallaPI });', contexto);
+  // document se asigna después de cargar el script: así la rutina de arranque no se ejecuta.
+  contexto.document = {
+    createElementNS: (espacio, etiqueta) => nodoSimulado(etiqueta),
+    createElement: nodoSimulado,
+    querySelector: (selector) => { consultas.push(selector); return contenedor; }
+  };
+  return { contenedor, consultas, MotorGraficos: interfaz.MotorGraficos, MESES_CORTOS_PI: interfaz.MESES_CORTOS_PI, aFechaPantallaPI: interfaz.aFechaPantallaPI };
+}
+const RANGO_PI16 = { inicial: '2026-12-28', final: '2027-01-10' };
+const actividadesPI18 = () => [
+  { descripcion: 'Diseño', responsable: 'Ana', inicio: '2026-12-28', duracion: 3, avances: [] },
+  { descripcion: 'Desarrollo', responsable: 'Luis', inicio: '2026-12-31', duracion: 5, avances: [] },
+  { descripcion: 'Pruebas', responsable: 'Rosa', inicio: '2027-01-08', duracion: 6, avances: [] }
+];
+function dibujoCronogramaPI(C, rango, actividades) {
+  C.MotorGraficos.dibujarCronograma(app.MotorCalculo.calcularCronograma(rango, actividades));
+  const raiz = C.contenedor.hijos[0];
+  const orden = raiz === undefined ? [] : aplanarNodos(raiz);
+  const clase = (n) => n.atributos.class;
+  const num = (n, clave) => Number(n.atributos[clave]);
+  const rects = orden.filter((n) => n.etiqueta === 'rect');
+  const cuadro = (n) => [num(n, 'x'), num(n, 'y'), num(n, 'width'), num(n, 'height')];
+  return {
+    raiz,
+    orden,
+    celdas: rects.filter((n) => clase(n) === 'g-celda').map(cuadro),
+    barras: rects.filter((n) => clase(n) === 'g-barra-cronograma').map((n) => cuadro(n).concat([n.hijos.find((h) => h.etiqueta === 'title').hijos[0]])),
+    resaltados: rects.filter((n) => clase(n) === 'g-resaltado').map(cuadro),
+    lineas: orden.filter((n) => n.etiqueta === 'line').map((n) => [clase(n), num(n, 'x1'), num(n, 'y1'), num(n, 'x2'), num(n, 'y2')]),
+    textos: orden.filter((n) => n.etiqueta === 'text').map((n) => ({ x: num(n, 'x'), y: num(n, 'y'), texto: n.hijos[0], clase: clase(n), ancla: n.atributos['text-anchor'] }))
+  };
+}
+const porYX = (a, b) => a[1] - b[1] || a[0] - b[0];
+const textoPI = (x, y, texto, clase, ancla) => ({ x, y, texto, clase: clase || 'g-texto', ancla });
+const textosPorYX = (d) => d.textos.slice().sort((p, q) => p.y - q.y || p.x - q.x);
+
+prueba('X.26', 'Cronograma: estructura del SVG con 14 columnas, encabezados, domingos, barras y resumen (PI.16, PI.18)', (esperar) => {
+  const C = cargarCronogramaPI();
+  const d = dibujoCronogramaPI(C, RANGO_PI16, actividadesPI18());
+  // 1. Contenedor y raíz.
+  exactoPI(esperar, [C.contenedor.hijos.length, C.consultas], [1, ['#matriz-pi .grafico']], 'un solo hijo y el contenedor de PI');
+  exactoPI(esperar, d.raiz.etiqueta, 'svg', 'la raíz es un svg');
+  exactoPI(esperar, ['width', 'height', 'viewBox', 'class', 'role', 'aria-label'].map((a) => d.raiz.atributos[a]),
+    ['532', '176', '0 0 532 176', 'cronograma', 'img', 'Cronograma de la iniciativa: 14 días y 3 actividades'], 'atributos de la raíz');
+  // 2. Celdas.
+  const XS = [140, 168, 196, 224, 252, 280, 308, 336, 364, 392, 420, 448, 476, 504];
+  const celdas = [[0, 22, 140, 88], [140, 22, 112, 22], [252, 22, 280, 22], [140, 44, 112, 22], [252, 44, 280, 22]]
+    .concat(XS.map((x) => [x, 66, 28, 22]), XS.map((x) => [x, 88, 28, 22]));
+  exactoPI(esperar, d.celdas.length, 33, 'cantidad de celdas');
+  exactoPI(esperar, d.celdas.slice().sort(porYX), celdas, 'celdas');
+  // 3. Textos.
+  const DIAS = ['LU', 'MA', 'MI', 'JU', 'VI', 'SA', 'DO', 'LU', 'MA', 'MI', 'JU', 'VI', 'SA', 'DO'];
+  const NUMEROS = ['28', '29', '30', '31', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+  const domingo = (k) => (k === 6 || k === 13 ? 'g-texto g-domingo' : 'g-texto');
+  const textos = [
+    textoPI(6, 15, 'Inicio más temprano:'), textoPI(144, 15, '28/12/2026'), textoPI(240, 15, 'Fin más tardío:'), textoPI(350, 15, '13/01/2027'),
+    textoPI(142, 37, '2026'), textoPI(254, 37, '2027'),
+    textoPI(142, 59, 'Dic'), textoPI(254, 59, 'Ene')
+  ].concat(
+    XS.map((x, k) => textoPI(x + 14, 81, DIAS[k], domingo(k), 'middle')),
+    XS.map((x, k) => textoPI(x + 14, 103, NUMEROS[k], domingo(k), 'middle')),
+    [textoPI(6, 125, 'Actividad 1'), textoPI(6, 147, 'Actividad 2'), textoPI(6, 169, 'Actividad 3')]
+  );
+  exactoPI(esperar, d.textos.length, 39, 'cantidad de textos');
+  exactoPI(esperar, textosPorYX(d), textos, 'textos');
+  // 4. Barras, en orden.
+  exactoPI(esperar, d.barras, [
+    [140, 113, 84, 16, 'Actividad 1: termina el 30/12/2026'],
+    [224, 135, 140, 16, 'Actividad 2: termina el 04/01/2027'],
+    [448, 157, 84, 16, 'Actividad 3: termina el 13/01/2027']
+  ], 'barras');
+  // 5. Resaltados.
+  exactoPI(esperar, d.resaltados, [[346, 3, 76, 17]], 'solo se resalta el fin más tardío');
+  // 6. Líneas.
+  const verticales = Array.from({ length: 15 }, (_, k) => ['g-rejilla', 140 + 28 * k, 110, 140 + 28 * k, 176]);
+  const horizontales = Array.from({ length: 4 }, (_, i) => ['g-rejilla', 0, 110 + 22 * i, 532, 110 + 22 * i]);
+  exactoPI(esperar, d.lineas.length, 19, 'cantidad de líneas');
+  exactoPI(esperar, d.lineas, verticales.concat(horizontales), 'líneas de la rejilla, verticales y después horizontales');
+  // 7. Orden entre nodos.
+  const posicionLineas = d.orden.map((n, i) => (n.etiqueta === 'line' ? i : -1)).filter((i) => i >= 0);
+  const primeraBarra = d.orden.findIndex((n) => n.atributos.class === 'g-barra-cronograma');
+  esperar(Math.max(...posicionLineas) < primeraBarra, 'la rejilla debía dibujarse antes de la primera barra');
+  const amarillo = d.orden.findIndex((n) => n.atributos.class === 'g-resaltado');
+  const fecha = d.orden.findIndex((n) => n.etiqueta === 'text' && n.hijos[0] === '13/01/2027');
+  esperar(amarillo >= 0 && amarillo < fecha, 'el rectángulo amarillo debía ir antes del texto de su fecha');
+  // 8. Dibujar otra vez.
+  dibujoCronogramaPI(C, RANGO_PI16, actividadesPI18());
+  exactoPI(esperar, C.contenedor.hijos.length, 1, 'dibujar de nuevo deja un solo hijo');
+});
+
+prueba('X.27', 'Cronograma: barras recortadas, resumen, 365 columnas con 50 actividades, actividades con error y rango no válido (PI.19, PI.20, PI.26, PI.17)', (esperar) => {
+  const fechasResumen = (d) => d.textos.filter((t) => t.y === 15 && /\d{4}$/.test(t.texto)).sort((p, q) => p.x - q.x).map((t) => t.texto);
+  const rotulosFilas = (d) => d.textos.filter((t) => t.x === 6 && t.y > 110).sort((p, q) => p.y - q.y).map((t) => [t.texto, t.clase]);
+  const indice = (d, pred) => d.orden.findIndex(pred);
+  // 1. PI.19, actividad 4.
+  const a4 = actividadesPI18().concat([{ descripcion: 'Planeación', responsable: 'Eva', inicio: '2026-12-26', duracion: 4, avances: [] }]);
+  const d1 = dibujoCronogramaPI(cargarCronogramaPI(), RANGO_PI16, a4);
+  exactoPI(esperar, d1.barras[3], [140, 179, 56, 16, 'Actividad 4: termina el 29/12/2026'], 'la cuarta barra queda recortada a las columnas 1 y 2');
+  exactoPI(esperar, [d1.barras.length, d1.raiz.atributos.height], [4, '198'], 'cuatro barras y alto 198');
+  exactoPI(esperar, d1.resaltados, [[140, 3, 76, 17], [346, 3, 76, 17]], 'los dos resaltados');
+  exactoPI(esperar, fechasResumen(d1), ['26/12/2026', '13/01/2027'], 'fechas del resumen');
+  [[140, 144], [346, 350]].forEach(([xr, xt]) => {
+    const ir = indice(d1, (n) => n.atributos.class === 'g-resaltado' && n.atributos.x === String(xr));
+    const it = indice(d1, (n) => n.etiqueta === 'text' && n.atributos.y === '15' && n.atributos.x === String(xt));
+    esperar(ir >= 0 && ir < it, 'el amarillo de x ' + xr + ' debía ir antes del texto de x ' + xt);
+  });
+  // 2. Solo se resalta lo que difiere del rango.
+  const d2a = dibujoCronogramaPI(cargarCronogramaPI(), RANGO_PI16, [{ descripcion: 'Todo', responsable: '', inicio: '2026-12-28', duracion: 14, avances: [] }]);
+  exactoPI(esperar, [d2a.resaltados, fechasResumen(d2a)], [[], ['28/12/2026', '10/01/2027']], 'una actividad que cubre todo el rango no resalta nada');
+  const d2b = dibujoCronogramaPI(cargarCronogramaPI(), RANGO_PI16, [{ descripcion: 'Final', responsable: '', inicio: '2027-01-08', duracion: 3, avances: [] }]);
+  exactoPI(esperar, [d2b.resaltados, fechasResumen(d2b)], [[[140, 3, 76, 17]], ['08/01/2027', '10/01/2027']], 'una actividad al final del rango resalta solo el inicio');
+  // 3. PI.19, cambio de rango.
+  const d3 = dibujoCronogramaPI(cargarCronogramaPI(), { inicial: '2027-01-04', final: '2027-01-17' }, actividadesPI18());
+  exactoPI(esperar, d3.barras, [[140, 135, 28, 16, 'Actividad 2: termina el 04/01/2027'], [252, 157, 168, 16, 'Actividad 3: termina el 13/01/2027']], 'barras con el rango cambiado');
+  exactoPI(esperar, rotulosFilas(d3), [['Actividad 1', 'g-texto'], ['Actividad 2', 'g-texto'], ['Actividad 3', 'g-texto']], 'los tres rótulos, sin error');
+  exactoPI(esperar, [d3.resaltados, fechasResumen(d3)], [[[140, 3, 76, 17], [346, 3, 76, 17]], ['28/12/2026', '13/01/2027']], 'resaltados y fechas con el rango cambiado');
+  // 4. PI.20, 365 columnas y 50 actividades.
+  const grandes = [];
+  for (let n = 1; n <= 49; n++) grandes.push({ descripcion: 'Actividad ' + n, responsable: '', inicio: '2027-01-01', duracion: 1, avances: [] });
+  grandes.push({ descripcion: 'Actividad 50', responsable: '', inicio: '2027-03-15', duracion: 10, avances: [] });
+  const d4 = dibujoCronogramaPI(cargarCronogramaPI(), { inicial: '2027-01-01', final: '2027-12-31' }, grandes);
+  exactoPI(esperar, ['width', 'height', 'viewBox'].map((a) => d4.raiz.atributos[a]), ['10360', '1210', '0 0 10360 1210'], 'tamaño con 365 columnas y 50 actividades');
+  exactoPI(esperar, d4.barras.length, 50, 'cincuenta barras');
+  exactoPI(esperar, [d4.barras[0], d4.barras[49]], [[140, 113, 28, 16, 'Actividad 1: termina el 01/01/2027'], [2184, 1191, 280, 16, 'Actividad 50: termina el 24/03/2027']], 'primera y última barra');
+  exactoPI(esperar, [d4.resaltados, fechasResumen(d4)], [[[346, 3, 76, 17]], ['01/01/2027', '24/03/2027']], 'resaltado y fechas');
+  exactoPI(esperar, [d4.celdas.length, d4.lineas.length], [744, 417], 'cantidad de celdas y de líneas');
+  const celdasAnio = d4.celdas.filter((c) => c[1] === 22 && c[0] >= 140);
+  exactoPI(esperar, celdasAnio, [[140, 22, 10220, 22]], 'un solo tramo de año');
+  const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const NOMBRES_MES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  let acumulado = 0;
+  const tramosMes = DIAS_MES.map((dias) => { const tramo = [140 + 28 * acumulado, 44, 28 * dias, 22]; acumulado += dias; return tramo; });
+  exactoPI(esperar, d4.celdas.filter((c) => c[1] === 44 && c[0] >= 140), tramosMes, 'doce tramos de mes sin hueco');
+  exactoPI(esperar, d4.textos.filter((t) => t.y === 59).sort((p, q) => p.x - q.x).map((t) => t.texto), NOMBRES_MES, 'nombres de los doce meses');
+  exactoPI(esperar, d4.textos.filter((t) => t.clase === 'g-texto g-domingo').length, 104, 'cincuenta y dos domingos con dos textos cada uno');
+  // 5. PI.20, sin actividades.
+  const d5 = dibujoCronogramaPI(cargarCronogramaPI(), { inicial: '2027-01-01', final: '2027-12-31' }, []);
+  exactoPI(esperar, [d5.raiz.atributos.width, d5.raiz.atributos.height], ['10360', '110'], 'tamaño sin actividades');
+  exactoPI(esperar, d5.textos.filter((t) => t.y === 15), [textoPI(6, 15, 'Sin actividades con fechas.')], 'el aviso del resumen');
+  exactoPI(esperar, [d5.resaltados.length, d5.barras.length], [0, 0], 'sin resaltados ni barras');
+  // 6. PI.26, caso (e): duración no numérica.
+  const a6 = actividadesPI18();
+  a6[0].duracion = 'dos';
+  const d6 = dibujoCronogramaPI(cargarCronogramaPI(), RANGO_PI16, a6);
+  exactoPI(esperar, rotulosFilas(d6), [['Actividad 1 (error)', 'g-texto g-texto-error'], ['Actividad 2', 'g-texto'], ['Actividad 3', 'g-texto']], 'rótulos con la actividad inválida');
+  exactoPI(esperar, d6.barras.map((b) => b[4]), ['Actividad 2: termina el 04/01/2027', 'Actividad 3: termina el 13/01/2027'], 'solo dos barras');
+  exactoPI(esperar, [d6.resaltados, fechasResumen(d6)], [[[140, 3, 76, 17], [346, 3, 76, 17]], ['31/12/2026', '13/01/2027']], 'el resumen ignora la actividad inválida');
+  // 7. Actividad incompleta.
+  const a7 = actividadesPI18();
+  a7[2].duracion = '';
+  const d7 = dibujoCronogramaPI(cargarCronogramaPI(), RANGO_PI16, a7);
+  exactoPI(esperar, rotulosFilas(d7), [['Actividad 1', 'g-texto'], ['Actividad 2', 'g-texto'], ['Actividad 3', 'g-texto']], 'la incompleta no lleva error');
+  exactoPI(esperar, d7.barras.length, 2, 'dos barras');
+  // 8. PI.17, rango no válido.
+  const C8 = cargarCronogramaPI();
+  dibujoCronogramaPI(C8, RANGO_PI16, actividadesPI18());
+  exactoPI(esperar, C8.contenedor.hijos.length, 1, 'el rango válido dibuja');
+  [
+    { inicial: '', final: '' },
+    { inicial: '2027-01-01', final: '' },
+    { inicial: '2027-02-30', final: '2027-01-10' },
+    { inicial: '2026-12-28', final: 'mañana' },
+    { inicial: '2027-01-10', final: '2027-01-05' },
+    { inicial: '2027-01-01', final: '2028-01-01' }
+  ].forEach((rango) => {
+    dibujoCronogramaPI(C8, RANGO_PI16, actividadesPI18());
+    exactoPI(esperar, C8.contenedor.hijos.length, 1, 'antes de ' + JSON.stringify(rango) + ' hay un dibujo');
+    dibujoCronogramaPI(C8, rango, actividadesPI18());
+    exactoPI(esperar, C8.contenedor.hijos.length, 0, 'el rango ' + JSON.stringify(rango) + ' deja el contenedor vacío');
+  });
+});
+
+prueba('X.28', 'Cronograma: tramos de año y de mes en los bordes, cambio de hora, fechas en pantalla y el código sin Date y sin cablear (PI.16)', (esperar) => {
+  const C = cargarCronogramaPI();
+  const textosEn = (d, y) => d.textos.filter((t) => t.y === y).sort((p, q) => p.x - q.x).map((t) => t.x + ':' + t.texto + ':' + t.clase).join(' ');
+  const tramosCabecera = (d) => d.celdas.filter((c) => c[0] >= 140 && (c[1] === 22 || c[1] === 44)).sort(porYX);
+  const solo = (inicial, final) => dibujoCronogramaPI(cargarCronogramaPI(), { inicial, final }, []);
+  // 1. Una sola columna, un domingo.
+  const d1 = solo('2027-01-03', '2027-01-03');
+  exactoPI(esperar, d1.raiz.atributos.width, '440', 'ancho mínimo');
+  exactoPI(esperar, [textosEn(d1, 37), textosEn(d1, 59), textosEn(d1, 81), textosEn(d1, 103)],
+    ['142:27:g-texto', '142:Ene:g-texto', '154:DO:g-texto g-domingo', '154:3:g-texto g-domingo'], 'una columna: año de dos cifras y domingo');
+  // 2. Cambio de año con una columna en cada año.
+  const d2 = solo('2026-12-31', '2027-01-01');
+  exactoPI(esperar, [textosEn(d2, 37), textosEn(d2, 59)], ['142:26:g-texto 170:27:g-texto', '142:Dic:g-texto 170:Ene:g-texto'], 'una columna en cada año');
+  // 3. Dos columnas en el mismo año.
+  exactoPI(esperar, textosEn(solo('2027-01-04', '2027-01-05'), 37), '142:2027:g-texto', 'dos columnas: año de cuatro cifras');
+  // 4. Año bisiesto.
+  const d4 = solo('2028-02-28', '2028-03-01');
+  exactoPI(esperar, tramosCabecera(d4), [[140, 22, 84, 22], [140, 44, 56, 22], [196, 44, 28, 22]], 'tramos con el 29 de febrero');
+  exactoPI(esperar, [textosEn(d4, 37), textosEn(d4, 59)], ['142:2028:g-texto', '142:Feb:g-texto 198:Mar:g-texto'], 'año y meses con el 29 de febrero');
+  exactoPI(esperar, d4.textos.filter((t) => t.y === 103).sort((p, q) => p.x - q.x).map((t) => t.texto), ['28', '29', '1'], 'números de día');
+  // 5. Cambio de hora.
+  const d5 = solo('2027-03-13', '2027-03-29');
+  exactoPI(esperar, d5.raiz.atributos.width, '616', 'ancho con 17 columnas');
+  exactoPI(esperar, d5.textos.filter((t) => t.y === 81).sort((p, q) => p.x - q.x).map((t) => t.texto),
+    ['SA', 'DO', 'LU', 'MA', 'MI', 'JU', 'VI', 'SA', 'DO', 'LU', 'MA', 'MI', 'JU', 'VI', 'SA', 'DO', 'LU'], 'días de la semana');
+  exactoPI(esperar, d5.textos.filter((t) => t.clase === 'g-texto g-domingo').map((t) => t.x + ',' + t.y).sort(),
+    ['182,103', '182,81', '378,103', '378,81', '574,103', '574,81'], 'solo los domingos (columnas 2, 9 y 16) en rojo');
+  exactoPI(esperar, d5.textos.filter((t) => t.y === 103).sort((p, q) => p.x - q.x).map((t) => t.texto),
+    ['13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29'], 'números de día');
+  exactoPI(esperar, tramosCabecera(d5), [[140, 22, 476, 22], [140, 44, 476, 22]], 'un solo tramo de año y uno de mes');
+  // 6. Fechas en pantalla y nombres de mes.
+  exactoPI(esperar, [C.aFechaPantallaPI('2027-01-05'), C.aFechaPantallaPI('2028-02-29')], ['05/01/2027', '29/02/2028'], 'aFechaPantallaPI');
+  exactoPI(esperar, C.MESES_CORTOS_PI, ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'], 'MESES_CORTOS_PI');
+  // 7. CSS.
+  const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+  [
+    '    /* Priorización de Iniciativas (PI): el cronograma */',
+    '    #matriz-pi .grafico { overflow-x: auto; }',
+    '    .grafico svg.cronograma { max-width: none; }',
+    '    .g-celda { fill: #fff; stroke: #d9e0e7; stroke-width: 1; }',
+    '    .g-domingo { fill: #c0392b; }',
+    '    .g-resaltado { fill: #fff176; }',
+    '    .g-barra-cronograma { fill: #c0392b; }',
+    '    .g-texto-error { fill: #7a1c14; }'
+  ].forEach((linea) => exactoPI(esperar, css.split(linea + '\n').length - 1, 1, 'la regla aparece una vez: ' + linea.trim()));
+  // 8. El código.
+  const guion = scriptPorId('app');
+  const cuenta = (parte) => guion.split(parte).length - 1;
+  exactoPI(esperar, [cuenta('dibujarCronograma(resultado) {'), cuenta('.dibujarCronograma(')], [1, 0], 'el método existe una vez y nadie lo llama todavía');
+  const inicioMetodo = guion.indexOf('dibujarCronograma(resultado) {');
+  const cuerpoMetodo = guion.slice(inicioMetodo, guion.indexOf('\n    };', inicioMetodo));
+  ['Date', 'innerHTML', 'window', 'localStorage', 'setTimeout', 'setInterval', 'Math.random', 'eval('].forEach((prohibida) =>
+    esperar(!cuerpoMetodo.includes(prohibida), 'el cuerpo de dibujarCronograma no debía contener ' + prohibida));
+  const inicioFecha = guion.indexOf('function aFechaPantallaPI(');
+  esperar(inicioFecha >= 0 && !guion.slice(inicioFecha, guion.indexOf('\n    }', inicioFecha)).includes('Date'), 'aFechaPantallaPI no debía usar Date');
 });
 
 // ---------------------------------------------------------------------------

@@ -4983,3 +4983,66 @@ Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta 
 9. El rango, las actividades y los avances de la iniciativa existen en el estado pero todavía no tienen pantalla (commit 6).
 
 Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
+
+### Sexto bloque: el dibujo del cronograma
+
+Este bloque cubre el dibujo del cronograma: con él existe `MotorGraficos.dibujarCronograma`, que recibe un `ResultadoCronograma` ya calculado por `calcularCronograma` y dibuja su diagrama de Gantt en SVG dentro del contenedor gráfico de la sección PI. Todavía no está conectado a ninguna pantalla: nada lo llama, y la Vista que lo hará es el commit 7. Con él la prueba X.1 pasa, porque `dibujarCronograma` era el único método que le faltaba al código, y la suite queda completa en verde. El plan de la Construction II pasa de ocho commits a nueve: el cronograma se separa en este dibujo (commit 6), que es una función pura que solo genera SVG, y la Vista del Cronograma (commit 7), con el selector de iniciativa, el rango, las actividades, los mensajes y el cableado del dibujo; después vienen el seguimiento (commit 8) y el exportador (commit 9). Por eso las menciones del Quinto bloque a "commit 6" para la pantalla del cronograma y para la iniciativa elegida deben leerse ahora como commit 7, y la mención al exportador como commit 9.
+
+#### 1. Qué se implementó
+
+| Pieza | Estado |
+|---|---|
+| Ayudantes | `MESES_CORTOS_PI` (los doce nombres de mes con tres letras, en una línea después de `DIAS_SEMANA_PI`) y `aFechaPantallaPI` (corta un texto AAAA-MM-DD ya válido y lo devuelve como dd/mm/aaaa, sin `Date` y sin depender de la zona horaria; va después de `codigoDiaSemana`). |
+| Dibujo | `dibujarCronograma(resultado)`, método nuevo de `MotorGraficos` después de `dibujarRadar`. Con un rango que no es "valido" deja vacío el contenedor de la sección PI y termina. Si no, dibuja un único `svg` con el resumen, la rejilla, las filas de actividades (rótulo "Actividad n" y barra con su texto emergente) y la cabecera de cinco filas (esquina, tramos de año, tramos de mes, día de la semana y número del día). Mide 140 px de rótulos más 28 px por columna (mínimo 440 px de ancho) y 110 px de cabecera más 22 px por actividad de alto. |
+| CSS | Un bloque de ocho líneas después de las reglas de las fichas: el desplazamiento horizontal del contenedor de PI, el ancho libre del `svg` del cronograma y los colores de las celdas, los domingos, el resaltado del resumen, las barras y los rótulos con error. |
+| Pruebas automáticas | 3 pruebas nuevas en `elaboration1.test.js`: X.26 (estructura con 14 columnas), X.27 (recortes, resumen, 365 columnas con 50 actividades, errores y rango no válido) y X.28 (bordes de los encabezados, fechas, CSS y código). Las 3 pasan. Cambia una línea de pruebas existentes: la línea 3 (el comentario de cabecera). Resultado final: 97 de 97, con X.1 en verde. |
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **El dibujo solo pinta y no decide nada.** Las barras ya vienen recortadas a la línea de tiempo por `calcularCronograma` (D4 de la Construction I), igual que el estado de cada actividad y los resaltados del resumen; el dibujo no valida fechas, no recorta y no genera mensajes.
+- **Un rango no válido deja el contenedor vacío.** El mensaje de rango no válido lo mostrará la Vista del Cronograma en el commit 7.
+- **La geometría es fija.** Columna de día de 28 px, fila de 22 px, columna de rótulos de 140 px, cabecera de cinco filas (110 px) y ancho mínimo de 440 px para que el resumen quepa aunque el rango tenga un solo día.
+- **Los encabezados de año y de mes se combinan por tramos de columnas consecutivas.** El mes se escribe con tres letras y el año con cuatro cifras si su tramo abarca dos o más columnas y con las dos últimas si abarca una sola. Los rótulos se alinean al inicio de su tramo, no centrados, para que con 365 columnas el año se vea al abrir el dibujo.
+- **Los domingos van en rojo.** Tanto el código del día de la semana como el número del día.
+- **Cada barra es un rectángulo rojo** con 3 px de margen arriba y abajo, de la columna desde a la columna hasta, con un texto emergente "Actividad n: termina el dd/mm/aaaa" tomado de la fecha de fin, que nunca se recorta.
+- **Cada actividad tiene su fila y su rótulo "Actividad n" por posición,** aunque no tenga barra (incompleta, inválida o fuera del rango). El rótulo de una actividad inválida lleva además " (error)" y un color propio.
+- **El resumen es una sola línea sobre los encabezados** ("Inicio más temprano:" y "Fin más tardío:" con su fecha). Una fecha lleva fondo amarillo solo si su resaltado es true. Sin ninguna actividad con fechas dice "Sin actividades con fechas." y no resalta nada.
+- **Las fechas se muestran como dd/mm/aaaa por corte de texto,** sin `Date` y sin depender de la zona horaria.
+- **El contenedor se desplaza en horizontal y el `svg` tiene ancho fijo.** Con 365 columnas el dibujo mide 10360 px; la regla `.grafico svg.cronograma` anula el `max-width: 100%` de `.grafico svg` solo para el cronograma.
+- **Orden de los nodos.** Toda la rejilla se dibuja antes que cualquier barra, para que no las cruce, y cada rectángulo amarillo se dibuja antes del texto de su fecha, para que no lo tape.
+- **Ninguna pantalla lo llama todavía.** No hay ninguna llamada al dibujo en la Vista; la prueba X.28 comprueba que el texto del script no contiene ninguna.
+
+#### 3. Verificación
+
+La suite se ejecuta con `node` sobre el archivo `elaboration1.test.js` de la carpeta de pruebas. Resultado final: 97 de 97 comprobaciones correctas, sin ningún fallo. X.1, que fallaba desde el commit 1 porque faltaba `dibujarCronograma`, pasa. Las 93 comprobaciones correctas anteriores siguen correctas con el mismo texto.
+
+- **X.26.** La estructura del SVG del caso de PI.18 (28/12/2026 al 10/01/2027, tres actividades): la raíz y sus atributos, las 33 celdas, los 39 textos, las tres barras, el único resaltado, las 19 líneas de la rejilla, el orden de los nodos y que dibujar de nuevo deja un solo hijo.
+- **X.27.** El recorte de las barras en PI.19 con una cuarta actividad y con otro rango, que solo se resalta lo que difiere del rango, 365 columnas con 50 actividades (PI.20) y sin actividades, la actividad inválida y la incompleta (PI.26) y seis rangos no válidos (PI.17), que dejan el contenedor sin hijos.
+- **X.28.** Los tramos de año y de mes en los bordes (una columna, cambio de año, dos columnas, año bisiesto y el cambio de hora de marzo de 2027), `aFechaPantallaPI` y `MESES_CORTOS_PI`, las ocho líneas de CSS exactamente una vez cada una, y que el código no contiene ninguna llamada al dibujo ni `Date` en el cuerpo del método ni en `aFechaPantallaPI`.
+- **Modificación de pruebas existentes.** Una línea: la línea 3, que solo agrega "; cronograma: X.26 a X.28" al comentario de cabecera. Ninguna aserción existente cambia.
+
+Cuarenta y siete mutaciones, cada una sobre una copia del proyecto completo fuera del repositorio. Todas hicieron fallar comprobaciones nuevas y ninguna impidió que el script cargara:
+
+- **Medidas:** ancho de columna 27 (19 comprobaciones: 5 en X.26, 7 en X.27 y 7 en X.28); columna de rótulos de 110 (20: 5, 7 y 8); alto de fila 20 (15: 5, 8 y 2); cabecera de cuatro filas (13: 4 y 9); sin ancho mínimo (1, en X.28); ancho mínimo 420 (1, en X.28); y verticales de la rejilla desde y 0 (1, en X.26).
+- **Barras:** una columna a la derecha (4: 1 y 3); una columna menos de ancho (4: 1 y 3); sin margen vertical (4: 1 y 3); sin texto emergente (2: 1 y 1); emergente sin pasar por `aFechaPantallaPI` (5: 1 y 4); y omitir las barras cuya columna inicial pasa de 14 (2, en X.27).
+- **Domingos y rótulos:** ningún domingo en rojo (4: 1, 1 y 2); rojo solo en el código del día (4: 1, 1 y 2); rojo en los sábados (3: 1 y 2); domingos sin la clase base (4: 1, 1 y 2); rótulos desde 0 (4: 1 y 3); inválida sin "(error)" (1, en X.27); e inválida sin su clase de color (1, en X.27).
+- **Encabezados:** año de cuatro cifras desde tres columnas (1, en X.28); año sin combinar (5: 4 y 1); mes sin combinar (10: 4, 3 y 3); año de una columna con cuatro cifras (2, en X.28); año y mes centrados (5: 1 y 4); sin la última columna (9: 4, 1 y 4); sin la celda de la esquina (3: 2 y 1); y un nombre de mes mal escrito (2: 1 y 1).
+- **Resumen y rango:** amarillo del inicio decidido con el resaltado del fin (3: 1 y 2); amarillo del fin siempre (2, en X.27); texto de "sin actividades" cambiado (1, en X.27); resumen siempre en "Sin actividades con fechas." (13: 4 y 9); amarillo del inicio después de su fecha (1, en X.27) y el del fin (2: 1 y 1); un rango no válido que no termina antes de dibujar (6, en X.27); y el dibujo en el contenedor de otra matriz (1, en X.26).
+- **Rejilla y svg:** falta la última vertical (3: 2 y 1); rejilla después de las barras (1, en X.26); svg sin la clase `cronograma` (1, en X.26); y svg sin `width` ni `height` (6: 1, 3 y 2).
+- **Código:** `aFechaPantallaPI` con día y mes invertidos (14: 3, 10 y 1); `aFechaPantallaPI` con `Date` (1, en X.28); el cuerpo del método con `new Date` (1, en X.28); y una llamada al dibujo desde `actualizarMatriz` (1, en X.28).
+- **CSS:** sin la regla `.grafico svg.cronograma` (1, en X.28); sin la regla `#matriz-pi .grafico` (1, en X.28); y otro color de resaltado (1, en X.28).
+
+Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta máquina; se fijó la zona dentro del proceso, antes de cargar la aplicación, y en cada corrida se verificó el nombre de la zona efectiva y el desfase local del 14/03/2027. Con Nueva York (240), Madrid (−60) y Auckland (−780) la suite da 97 de 97.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+1. Los rótulos de las filas son "Actividad n" por posición porque el `ResultadoCronograma` no trae descripciones, mientras que el Excel muestra la descripción en la misma hoja; la Vista del Cronograma (commit 7) decide cómo ve el estudiante la descripción junto a cada fila.
+2. El año y el mes se rotulan al inicio de su tramo y no centrados, para que con 365 columnas el año se vea al abrir el dibujo; es una diferencia de presentación con las celdas combinadas del Excel.
+3. El mes se abrevia con tres letras (PI.16 deja libre nombre o número) y el año se escribe con dos cifras cuando su tramo es de una sola columna.
+4. Los colores (barras y domingos en rojo, resumen en amarillo) y las medidas (28 px, 22 px, 140 px, 440 px) son de diseño: no vienen del Excel ni del VUP.
+5. Con 365 columnas el dibujo mide 10360 px de ancho y se desplaza en horizontal dentro de su contenedor, y los rótulos de las filas y el resumen se desplazan con él y no quedan fijos; si eso resulta incómodo se decide en la Construction III.
+6. El resumen usa posiciones fijas pensadas para una tipografía común; con otra, una fecha podría ocupar más que su recuadro amarillo de 76 px, y se verifica en un navegador.
+7. La suite comprueba la estructura del SVG con un DOM simulado (coordenadas, textos, clases y orden), no cómo se ve en pantalla, que se verifica en un navegador real.
+8. El dibujo todavía no está conectado a ninguna pantalla: llega con la Vista del Cronograma (commit 7).
+
+Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.

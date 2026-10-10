@@ -107,6 +107,14 @@
     .ficha-campo { display: block; margin: 0.6rem 0; }
     .ficha-etiqueta { display: block; margin-bottom: 0.15rem; }
     .ficha textarea { display: block; width: 100%; max-width: 40rem; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; resize: vertical; }
+    /* Priorización de Iniciativas (PI): el cronograma */
+    #matriz-pi .grafico { overflow-x: auto; }
+    .grafico svg.cronograma { max-width: none; }
+    .g-celda { fill: #fff; stroke: #d9e0e7; stroke-width: 1; }
+    .g-domingo { fill: #c0392b; }
+    .g-resaltado { fill: #fff176; }
+    .g-barra-cronograma { fill: #c0392b; }
+    .g-texto-error { fill: #7a1c14; }
   </style>
 </head>
 <body>
@@ -576,6 +584,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     // Son funciones puras: no tocan el DOM, el almacenamiento ni el reloj.
     const NIVELES_PI = ['fuerte', 'moderada', 'debil'];
     const DIAS_SEMANA_PI = ['JU', 'VI', 'SA', 'DO', 'LU', 'MA', 'MI']; // empieza en jueves, el día de 1970-01-01
+    const MESES_CORTOS_PI = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']; // el mes con tres letras, para los encabezados del cronograma
     const MAX_DIAS_CRONOGRAMA_PI = 365;
 
     // PI: true si el texto tiene algún carácter que no sea espacio, tabulación, salto de línea ni retorno de carro. No lo recorta.
@@ -628,6 +637,11 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     // PI: código de dos letras del día de la semana de un día entero.
     function codigoDiaSemana(numero) {
       return DIAS_SEMANA_PI[((numero % 7) + 7) % 7];
+    }
+
+    // PI: muestra una fecha AAAA-MM-DD ya válida como dd/mm/aaaa. Corta el texto: no usa Date y no depende de la zona horaria.
+    function aFechaPantallaPI(texto) {
+      return texto.slice(8, 10) + '/' + texto.slice(5, 7) + '/' + texto.slice(0, 4);
     }
 
     // PI: true si el valor, leído como número, es un entero mayor o igual que 1. El blanco da false: que falte lo decide quien llama.
@@ -1609,6 +1623,96 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         ].forEach((linea, i) => nodos.push(texto(cx, 535 + 18 * i, linea, 'g-texto-tenue', { 'text-anchor': 'middle' })));
         contenedor.append(svg('svg', {
           viewBox: '0 0 ' + ancho + ' ' + alto, role: 'img', 'aria-label': 'Radar Estratégico de 14 puntas, una por componente, con el eje de 0 en el centro a 5 en el borde'
+        }, nodos));
+      },
+
+      // Diagrama de Gantt de un ResultadoCronograma de PI: una columna por día, una fila por actividad y una cabecera de cinco filas (el
+      // resumen, los años, los meses, el día de la semana y el número del día). Solo pinta: las barras ya vienen recortadas por
+      // calcularCronograma, y con un rango no válido deja el contenedor vacío. Mide en píxeles fijos, así que el contenedor se desplaza.
+      dibujarCronograma(resultado) {
+        const contenedor = contenedorGrafico('PI');
+        if (resultado.estadoRango !== 'valido') return;
+        const ANCHO_ROTULOS = 140, ANCHO_COLUMNA = 28, ALTO_FILA = 22, ANCHO_MINIMO = 440;
+        const columnas = resultado.columnas;
+        const actividades = resultado.actividades;
+        const n = columnas.length;
+        const m = actividades.length;
+        const tope = 5 * ALTO_FILA;
+        const anchoColumnas = ANCHO_ROTULOS + n * ANCHO_COLUMNA;
+        const ancho = Math.max(anchoColumnas, ANCHO_MINIMO);
+        const alto = tope + m * ALTO_FILA;
+        const nodos = [];
+        const celda = (x, y, w, h) => svg('rect', { x, y, width: w, height: h, class: 'g-celda' });
+        // Rachas de columnas consecutivas con la misma clave: [{ inicio, cantidad, columna }], con la primera columna de cada racha.
+        const tramos = (clave) => {
+          const lista = [];
+          columnas.forEach((columna, k) => {
+            const ultimo = lista[lista.length - 1];
+            if (ultimo && clave(ultimo.columna) === clave(columna)) ultimo.cantidad++;
+            else lista.push({ inicio: k, cantidad: 1, columna });
+          });
+          return lista;
+        };
+
+        // Resumen: una línea sobre los encabezados. El fondo amarillo se dibuja antes de su fecha para no taparla.
+        const resumen = resultado.resumen;
+        if (resumen.inicio === null) {
+          nodos.push(texto(6, 15, 'Sin actividades con fechas.', 'g-texto'));
+        } else {
+          nodos.push(texto(6, 15, 'Inicio más temprano:', 'g-texto'));
+          if (resumen.inicioResaltado) nodos.push(svg('rect', { x: 140, y: 3, width: 76, height: 17, class: 'g-resaltado' }));
+          nodos.push(texto(144, 15, aFechaPantallaPI(resumen.inicio), 'g-texto'));
+          nodos.push(texto(240, 15, 'Fin más tardío:', 'g-texto'));
+          if (resumen.finResaltado) nodos.push(svg('rect', { x: 346, y: 3, width: 76, height: 17, class: 'g-resaltado' }));
+          nodos.push(texto(350, 15, aFechaPantallaPI(resumen.fin), 'g-texto'));
+        }
+
+        // Rejilla del cuerpo: se dibuja antes que las barras para que no las cruce.
+        for (let k = 0; k <= n; k++) {
+          nodos.push(svg('line', { x1: ANCHO_ROTULOS + k * ANCHO_COLUMNA, y1: tope, x2: ANCHO_ROTULOS + k * ANCHO_COLUMNA, y2: alto, class: 'g-rejilla' }));
+        }
+        for (let i = 0; i <= m; i++) {
+          nodos.push(svg('line', { x1: 0, y1: tope + i * ALTO_FILA, x2: anchoColumnas, y2: tope + i * ALTO_FILA, class: 'g-rejilla' }));
+        }
+
+        // Filas: el rótulo "Actividad n" por posición y, si la actividad tiene barra, su rectángulo con la fecha de fin en el texto emergente.
+        actividades.forEach((actividad, i) => {
+          const y = tope + i * ALTO_FILA;
+          const invalida = actividad.estado === 'invalida';
+          nodos.push(texto(6, y + 15, 'Actividad ' + (i + 1) + (invalida ? ' (error)' : ''), invalida ? 'g-texto g-texto-error' : 'g-texto'));
+          if (actividad.barra !== null) {
+            nodos.push(svg('rect', {
+              x: ANCHO_ROTULOS + (actividad.barra.desde - 1) * ANCHO_COLUMNA, y: y + 3,
+              width: (actividad.barra.hasta - actividad.barra.desde + 1) * ANCHO_COLUMNA, height: ALTO_FILA - 6, class: 'g-barra-cronograma'
+            }, [svg('title', {}, ['Actividad ' + (i + 1) + ': termina el ' + aFechaPantallaPI(actividad.fin)])]));
+          }
+        });
+
+        // Cabecera: la esquina, los tramos de año y de mes (rotulados al inicio del tramo) y las dos filas de cada columna.
+        nodos.push(celda(0, ALTO_FILA, ANCHO_ROTULOS, 4 * ALTO_FILA));
+        tramos((columna) => columna.anio).forEach((tramo) => {
+          const x = ANCHO_ROTULOS + tramo.inicio * ANCHO_COLUMNA;
+          const anio = tramo.columna.anio;
+          nodos.push(celda(x, ALTO_FILA, tramo.cantidad * ANCHO_COLUMNA, ALTO_FILA));
+          nodos.push(texto(x + 2, 37, tramo.cantidad >= 2 ? String(anio) : String(anio % 100).padStart(2, '0'), 'g-texto'));
+        });
+        tramos((columna) => columna.anio + '-' + columna.mes).forEach((tramo) => {
+          const x = ANCHO_ROTULOS + tramo.inicio * ANCHO_COLUMNA;
+          nodos.push(celda(x, 2 * ALTO_FILA, tramo.cantidad * ANCHO_COLUMNA, ALTO_FILA));
+          nodos.push(texto(x + 2, 59, MESES_CORTOS_PI[tramo.columna.mes - 1], 'g-texto'));
+        });
+        columnas.forEach((columna, k) => {
+          const x = ANCHO_ROTULOS + k * ANCHO_COLUMNA;
+          const clase = columna.domingo ? 'g-texto g-domingo' : 'g-texto';
+          nodos.push(celda(x, 3 * ALTO_FILA, ANCHO_COLUMNA, ALTO_FILA));
+          nodos.push(texto(x + ANCHO_COLUMNA / 2, 81, columna.diaSemana, clase, { 'text-anchor': 'middle' }));
+          nodos.push(celda(x, 4 * ALTO_FILA, ANCHO_COLUMNA, ALTO_FILA));
+          nodos.push(texto(x + ANCHO_COLUMNA / 2, 103, columna.dia, clase, { 'text-anchor': 'middle' }));
+        });
+
+        contenedor.append(svg('svg', {
+          width: ancho, height: alto, viewBox: '0 0 ' + ancho + ' ' + alto, class: 'cronograma', role: 'img',
+          'aria-label': 'Cronograma de la iniciativa: ' + n + ' días y ' + m + ' actividades'
         }, nodos));
       }
     };
