@@ -5046,3 +5046,78 @@ Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta 
 8. El dibujo todavía no está conectado a ninguna pantalla: llega con la Vista del Cronograma (commit 7).
 
 Ninguno de estos puntos es un punto para el profesor y ninguno pasa a resuelto.
+
+### Séptimo bloque: la Vista del Cronograma
+
+Este bloque cubre la Vista del Cronograma: un selector de iniciativa, el rango temporal estimado, la tabla de actividades con su fecha de fin calculada, los mensajes de ausencia y de error, los botones "+", "−", "Eliminar Actividades" y "Borrar Linea de Tiempo" con sus confirmaciones, y el cableado que dibuja el diagrama. Con él la sección PI tiene dos pantallas, Casa y Cronograma, con un subnav de dos botones, y el dibujo del Sexto bloque ya está conectado a la pantalla. Quedan para los dos últimos commits el seguimiento (commit 8) y el exportador (commit 9). Este commit resuelve los puntos [VERIFICAR] 1 y 8 del Sexto bloque: el 1, porque la tabla de actividades hace de leyenda de los rótulos "Actividad n" del diagrama, y el 8, porque el dibujo ya tiene quien lo llame.
+
+#### 1. Qué se implementó
+
+| Pieza | Estado |
+|---|---|
+| Constantes y funciones puras | Seis constantes (`MAXIMO_ACTIVIDADES_PI`, `MENSAJE_MAXIMO_ACTIVIDADES_PI`, `MENSAJES_ESTADO_CRONOGRAMA_PI`, `CONFIRMACIONES_CRONOGRAMA_PI`, `RUTA_DURACION_PI` y `estadoPantallaPI`) y seis funciones puras: `actividadNuevaPI`, `iniciativaElegidaVigentePI` (la única que decide si la elegida cuenta), `iniciativasConDescripcionPI`, `accionCronogramaPI` (las cuatro acciones sobre la iniciativa elegida, con la confirmación inyectada), `evaluarCronogramaPI` (estado, mensaje, errores acotados a la iniciativa elegida y resultado del Motor, siempre calculado) y `modeloCronogramaPI` (duración, fechas de fin en dd/mm/aaaa y marcas de error). Van en una zona nueva después de `evaluarPI`. |
+| Constructores de nodos | `formularioCronograma` (selector, mensajes, rango, tabla de actividades y botones, ya al día al construirse), `formularioPI` (el subnav y los dos grupos de pantalla) y `estadoPantallaPI`. Van después de `formularioCasa`. |
+| Funciones de la Vista | Siete funciones después de `ejecutarLimpiarFichaPI`: `sincronizarCronogramaPI` (la única que pinta el diagrama y la única dueña del contenedor gráfico de PI), `sincronizarPantallaPI`, `mostrarPantallaPI`, `reconstruirCronogramaPI`, `elegirIniciativaCronogramaPI`, `ejecutarAccionCronogramaPI` y `alEscribirCronogramaPI`. |
+| Cambios a código existente | Once líneas del script, en siete lugares: el comentario de zona de la Casa; el comentario de `escribirCampoPI` (tres líneas) con el bloque nuevo que valida la duración; las dos líneas de `evaluarPI`, que ahora devuelve `{ casa, cronograma }`; las dos líneas de `actualizarMatriz` que vaciaban el gráfico, que ahora excluyen a PI, y la llamada nueva a `sincronizarPantallaPI`; el comentario de `mostrarMatriz`, que ahora dice commit 9; el caso 'PI' de `renderFormulario`, que ahora llama a `formularioPI`; y la zona del mensaje de rechazo en `despacharEvento`. `despacharEvento` gana además el bloque del selector, el guardia de la duración, la llamada a `alEscribirCronogramaPI` y los casos 'pantallaPI' y de las cuatro acciones. |
+| CSS | Un bloque de siete líneas después del bloque del cronograma: el subnav y su botón activo, la lista roja de errores, las etiquetas del rango, el ancho del campo de duración y el Fin de cada actividad. |
+| Pruebas automáticas | 6 pruebas nuevas en `elaboration1.test.js`: X.29 (acciones), X.30 (escritura), X.31 (evaluación), X.32 (modelo), X.33 (formularios) y X.34 (el código). Las 6 pasan. Cuatro cambios a pruebas existentes: la línea 3, la cadena de X.21, la descripción de X.28 y el ítem 8 de X.28; y una aserción nueva en X.28 (la rejilla sin actividades). Resultado final: 103 de 103. |
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **La sección PI se divide en dos pantallas con un subnav.** La pantalla activa no se guarda: vive en `estadoPantallaPI`, se conserva mientras la página siga abierta y al recargar se abre la Casa. El Seguimiento será una tercera pantalla que se abre desde una actividad, no una pestaña.
+- **Qué se oculta en cada pantalla.** Con la Casa activa se ven el formulario de la Casa, los errores y los resultados, y el contenedor gráfico está oculto. Con el Cronograma activo se ve la pantalla del cronograma y el gráfico, y los errores y resultados de la Casa están ocultos. Se oculta con el atributo hidden.
+- **El selector lista las iniciativas con descripción, en orden de número.** El rótulo es "Iniciativa n: descripción" con el número de la lista completa. Una elegida que pierde su descripción se trata como no elegida sin borrar el índice guardado, y la regla vive en una sola función.
+- **Los mensajes de ausencia salen en un párrafo amarillo** con los literales del Excel, y **los errores del Validador salen en una lista roja**, acotados a la iniciativa elegida: no entran los de la Casa, los del seguimiento ni los de otras iniciativas.
+- **El rango son dos campos de fecha nativos** que guardan el texto tal como llegan y, cuando el rango es válido, muestran "Duración: n días". Un campo con una fecha inválida guardada se marca con aria-invalid.
+- **El cronograma se calcula aunque el rango no sea válido,** de modo que las fechas de fin de las actividades se conservan (PI.25 y PI.26). Con un rango no válido no se dibuja nada.
+- **"Borrar Linea de Tiempo" siempre pide confirmación,** también con el rango ya vacío. Solo vacía el rango de la iniciativa elegida y no existe sin iniciativa elegida.
+- **"+ Agregar actividad" tiene un máximo de 50** con el literal del Excel, y no se deshabilita: el máximo se avisa al pulsarlo.
+- **"− Quitar la última actividad" y "Eliminar Actividades" siempre piden confirmación** (la primera también con la última actividad en blanco) y se deshabilitan con 0 actividades. Ninguna toca el rango ni otras iniciativas.
+- **La duración se rechaza al confirmar el campo.** Un 0, un negativo, un decimal o un texto se rechazan con el mensaje del Validador, el campo recupera su valor anterior y el mensaje sale junto a la tabla. En blanco se acepta.
+- **La descripción y el responsable de una actividad solo se guardan.** Las fechas de inicio y la duración recalculan el Fin y redibujan el diagrama.
+- **El diagrama se calcula y se pinta solo con la pantalla Cronograma activa,** desde una única función, que es la única dueña del contenedor gráfico de PI; por eso `actualizarMatriz` deja de vaciar ese contenedor para PI.
+- **Los rótulos del diagrama siguen siendo "Actividad n"** y la tabla de actividades es su leyenda.
+- **`evaluarPI` devuelve `{ casa, cronograma }`** como dos unidades independientes (D1).
+- **No hay fecha sugerida ni botón de Seguimiento.** Mtx no propone fechas de inicio y el seguimiento llega en el commit 8.
+
+#### 3. Verificación
+
+La suite se ejecuta con `node` sobre el archivo `elaboration1.test.js` de la carpeta de pruebas. Resultado final: 103 de 103 comprobaciones correctas, sin ningún fallo.
+
+- **X.29.** Las constantes, `actividadNuevaPI`, `iniciativasConDescripcionPI`, `iniciativaElegidaVigentePI` y las cuatro acciones de `accionCronogramaPI` con sus confirmaciones, el máximo de 50, lo que no se toca y las acciones sin iniciativa vigente o desconocidas.
+- **X.30.** La ruta de la duración, los valores que se rechazan y los que se aceptan (incluido el caso de 50 actividades) y que el rango, las fechas y los textos se guardan tal como llegan.
+- **X.31.** La evaluación de la iniciativa elegida: sin iniciativa, sin rango, rango no válido, PI.18, PI.26 a, b, c, d y e, solo los errores de la iniciativa elegida y las unidades independientes de `evaluarPI`.
+- **X.32.** El modelo: la duración en singular y en plural, las fechas de fin en dd/mm/aaaa, las marcas de fecha inválida y el caso de 50 actividades.
+- **X.33.** Los nodos del formulario con el DOM simulado: opciones del selector, mensaje, errores, campos del rango, tabla, botones, marcas, que nada choca con la Casa ni con las reglas CSS y el subnav con sus dos grupos.
+- **X.34.** Por lectura del código: los literales una sola vez, la única llamada al dibujo, el cableado, el orden dentro de `despacharEvento`, los cuerpos de las funciones de pantalla, los 21 nombres nuevos, el CSS y que el marcado no cambia.
+- **Modificación de pruebas existentes.** Cuatro líneas: la línea 3, que agrega "; vista del cronograma: X.29 a X.34" al comentario de cabecera; la cadena de X.21, que ahora busca `formularioPI`; la descripción de X.28, que ahora dice que el código tiene una sola llamada al dibujo; y el ítem 8 de X.28, que ahora espera una llamada y no ninguna. Además X.28 gana una aserción nueva: sin actividades, la rejilla del cuerpo mide el ancho de las columnas y no el del svg. Cubre una mutación que sobrevivió en la verificación del commit 6.
+
+Ochenta y dos mutaciones, cada una sobre una copia del proyecto completo fuera del repositorio. Una sobrevivió, la de "Borrar Linea de Tiempo" deshabilitado con el rango vacío (bb); se agregó la aserción que faltaba a X.33 y quedó muerta con 1 comprobación. Las otras 81 hicieron fallar comprobaciones nuevas o existentes y ninguna impidió que el script cargara:
+
+- **Acciones (X.29):** máximo de 51 (3 comprobaciones); tope con `>` (2); agregar sin devolver nunca el máximo (2); "−" sin confirmación (7); "−" que acepta cualquier respuesta (4); "−" que quita la primera (2); "−" con 0 que confirma (1); eliminar sin confirmación (3); eliminar que vacía el rango (1); eliminar que vacía todas las iniciativas (1); borrar sin confirmación (3); borrar sin confirmación con el rango vacío (1); borrar solo la fecha inicial (2); borrar que vacía las actividades (1); borrar que pone la iniciativa elegida en null (2); acción desconocida decidida después de mirar la iniciativa (9); acciones sin iniciativa que actúan sobre la 0 (12); actividad nueva que comparte sus avances (2); y una palabra cambiada en la confirmación de borrar (3: 2 en X.29 y 1 en X.34).
+- **Iniciativa vigente:** acepta una sin descripción (6: 5 en X.29 y 1 en X.31); no exige un índice entero (5: 1 en X.18, X.29, X.31, X.32 y X.33); acepta un índice igual a la cantidad (1); pone null en la elegida cuando no es vigente (11: 10 y 1); y cuenta una descripción de espacios (4: 3 en X.29 y 1 en X.33).
+- **Escritura (X.30):** la duración sin pasar por el Validador (22); guardada recortada (1); la ruta sin ancla inicial (1) o final (2); la ruta que acepta cualquier campo de actividad (8); el rechazo que devuelve aceptado (11); y el rechazo de una fecha de rango inexistente (6).
+- **Evaluación (X.31 y X.34):** siempre la iniciativa 0 (2); errores de todas las iniciativas (3); errores de la Casa (1); "sinRango" clasificado como no válido (6: 4 en X.31, 1 en X.32 y 1 en X.33); "excede365" como ok (3: 2 y 1); resultado null con "sinRango" (3) o con rango no válido (3); `evaluarPI` solo con la Casa (3: 2 en X.31 y 1 en X.34); y la elección leída sin la regla de vigencia (1).
+- **Modelo (X.32 y X.33):** la duración con una columna menos (6: 5 y 1); "1 días" (1); la duración con un rango no válido (7: 5 y 2); el fin en AAAA-MM-DD (10: 6 y 4); `inicioInvalido` nunca true (2: 1 y 1); y el fin de la actividad siguiente (12: 7 y 5).
+- **Formulario (X.33):** opciones en orden inverso (3); valores desde 1 (3); sin la opción en blanco (3); sin `selected` (1); campos del rango de tipo texto (1); el Fin como input (1); "−" y "Eliminar" sin deshabilitar (1); "Borrar" deshabilitado con el rango vacío (1, tras agregar la aserción); los dos botones del subnav activos (2); la clase errores en el contenedor del cronograma (4); la fecha inicial inválida sin marca (2); la tabla sin la columna Fin (1); los grupos de pantalla invertidos (2); y el mensaje de estado con data-mensaje (1).
+- **Cableado y código (X.21, X.24, X.28 y X.34):** una segunda llamada al dibujo (2: 1 en X.28 y 1 en X.34); `actualizarMatriz` que vacía el gráfico de PI en la rama else if (1) y en la de no ok (1); elegir iniciativa sin guardar (1); la acción del cronograma sin guardar (1); un segundo uso del diálogo nativo (3: 1 en X.21, X.24 y X.34); `alEscribirCronogramaPI` que recalcula la Casa (1); sin el guardia de input de la duración (2); `sincronizarCronogramaPI` que reconstruye el formulario (1); `mostrarPantallaPI` que guarda (1); sin cablear "Borrar Linea de Tiempo" (1); la zona del rechazo siempre en la escala (1); `sincronizarPantallaPI` sin tocar los resultados (1) o sin escribir aria-current (1); y el comentario viejo de `evaluarPI` restaurado (1).
+- **CSS:** sin el comentario del bloque (2); y sin cada una de las seis reglas (1 cada una).
+
+Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta máquina; se fijó la zona dentro del proceso, antes de cargar la aplicación, y en cada corrida se verificó el nombre de la zona efectiva y el desfase local del 14/03/2027. Con Nueva York (240), Madrid (−60) y Auckland (−780) la suite da 103 de 103.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+1. La pantalla activa de PI no se guarda: se conserva mientras la página siga abierta y al recargar se abre la Casa.
+2. Los textos del subnav, los títulos, la ayuda, las etiquetas y las dos confirmaciones de "−" y de "Eliminar Actividades" son de redacción provisional de diseño; los literales del Excel son los de PI.17, PI.20 y PI.25.
+3. Los campos de fecha son nativos: el navegador los muestra en el formato de su idioma mientras la fecha de fin y el diagrama usan siempre dd/mm/aaaa; una fecha guardada que no existe (por ejemplo 2027-02-30) se ve vacía en el campo nativo pero se marca como no válida y se conserva; y mientras el estudiante teclea un año a medias el campo puede entregar fechas válidas pasajeras que muestren un error por un instante.
+4. Mtx no sugiere la fecha de inicio de una actividad nueva (el Excel propone el inicio de la iniciativa para la primera y el día siguiente al fin de la anterior para las demás; punto 5 de Elaboration I).
+5. El diagrama conserva los rótulos "Actividad n" y la tabla de arriba hace de leyenda.
+6. Una iniciativa elegida sin descripción se trata como no elegida sin borrar el índice guardado, y vuelve a estar elegida si recupera su descripción.
+7. "Borrar Linea de Tiempo" pide confirmación también con el rango vacío; "−" la pide también con la última actividad en blanco; "Eliminar Actividades" la pide salvo con 0 actividades.
+8. La duración se valida al confirmar el campo y el resto de los campos se guardan al escribir; descripción y responsable solo guardan.
+9. El diagrama solo se pinta con la pantalla Cronograma activa: tras recargar la página hay que abrir la pestaña para verlo.
+10. Todavía no hay botón de Seguimiento en las actividades: quedan pendientes para el commit 8 la segunda mitad de PI.21, la cláusula de Seguimiento de PI.25, PI.26 d (su parte de Seguimiento), PI.26 f y g, y PI.27.
+11. La suite comprueba la estructura de las pantallas con un DOM simulado y el cableado por lectura del código, no ejecuta eventos; lo que ocurre en pantalla lo verifica el juez en un navegador real.
+12. El rendimiento con 50 actividades y 365 columnas no se midió: cada cambio de fecha redibuja el diagrama completo, hasta dos veces porque el campo nativo dispara input y change.
+
+Ninguno de estos puntos es un punto nuevo para el profesor, ninguno pasa a resuelto, y el 4 repite lo ya anotado en Elaboration I.

@@ -115,6 +115,13 @@
     .g-resaltado { fill: #fff176; }
     .g-barra-cronograma { fill: #c0392b; }
     .g-texto-error { fill: #7a1c14; }
+    /* Priorización de Iniciativas (PI): la pantalla del cronograma */
+    .subnav-pi { display: flex; gap: 0.35rem; margin: 0 0 1rem; }
+    .subnav-pi button[aria-current="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+    .cronograma-errores ul { margin: 0.5rem 0; padding: 0.5rem 0.5rem 0.5rem 1.75rem; background: #fdecea; border: 1px solid #f1a9a0; border-radius: 4px; color: #7a1c14; }
+    .cronograma-rango label { display: inline-block; margin: 0 1rem 0.5rem 0; }
+    input.duracion-pi { width: 4.5rem; }
+    .fin-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
@@ -2276,7 +2283,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     // ---------------------------------------------------------------------------
     // PI, la Casa (commit 4 de la Construction II del Módulo 4): constantes, acciones sobre los datos,
-    // evaluación de la Casa y construcción de la pantalla. El cronograma y el seguimiento llegan en commits posteriores.
+    // evaluación de la Casa y construcción de la pantalla. El cronograma tiene su propia zona más abajo y el seguimiento llega en un commit posterior.
     // ---------------------------------------------------------------------------
 
     // PI: listas con "+" y "−", sus máximos y los literales del Excel del profesor para el máximo (prueba PI.2).
@@ -2342,9 +2349,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       return 'quitado';
     }
 
-    // PI: escribe un campo de la Casa y devuelve { aceptado, mensaje }. El valor de la escala pasa por el Validador y, si se rechaza, no se
-    // escribe nada; se guarda como texto sin espacios en los extremos. Descripciones, importancias y cruces se guardan tal como llegan
-    // (una importancia inválida se acepta y se marca, D5); un cruce vacío se guarda como null.
+    // PI: escribe un campo de la Casa o del cronograma y devuelve { aceptado, mensaje }. La escala y la duración pasan por el Validador y,
+    // si se rechazan, no se escribe nada; la escala se guarda sin espacios en los extremos y la duración tal como llegó. Descripciones,
+    // importancias, cruces, responsables y fechas, tal como llegan (inválidas se aceptan y se marcan, D5 y PI.26); un cruce vacío es null.
     function escribirCampoPI(pi, campo, valor) {
       if (campo.startsWith('escala.')) {
         const nivel = campo.slice('escala.'.length);
@@ -2353,6 +2360,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         if (!validacion.valido) return { aceptado: false, mensaje: validacion.mensaje };
         pi.escala[nivel] = String(valor).trim();
         return { aceptado: true, mensaje: null };
+      }
+      if (RUTA_DURACION_PI.test(campo)) {
+        const validacion = Validador.validarEntrada('duracion', valor, null);
+        if (!validacion.valido) return { aceptado: false, mensaje: validacion.mensaje };
       }
       establecerPorRuta(pi, campo, campo.startsWith('valoraciones.') && valor === '' ? null : valor);
       return { aceptado: true, mensaje: null };
@@ -2373,9 +2384,124 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       return { estado: 'ok', errores: [], detalle: [], faltantes, datos: pi, resultado: MotorCalculo.calcularCasa(pi.objetivos, pi.iniciativas, pi.valoraciones, pi.escala) };
     }
 
-    // PI: evaluación por unidades independientes (D1). Por ahora solo existe la Casa.
+    // PI: evaluación por unidades independientes (D1). Devuelve { casa, cronograma }; el seguimiento llega en un commit posterior.
     function evaluarPI(estado) {
-      return { casa: evaluarCasaPI(estado.datos.PI) };
+      return { casa: evaluarCasaPI(estado.datos.PI), cronograma: evaluarCronogramaPI(estado.datos.PI) };
+    }
+
+    // ---------------------------------------------------------------------------
+    // PI, el cronograma (commit 7 de la Construction II del Módulo 4): constantes, acciones sobre los datos, evaluación de la iniciativa
+    // elegida y modelo de la pantalla. Todo es puro; la pantalla se construye y se cablea más abajo.
+    // ---------------------------------------------------------------------------
+
+    // PI: máximo de actividades por iniciativa (prueba PI.20).
+    const MAXIMO_ACTIVIDADES_PI = 50;
+
+    // PI: literal del Excel del profesor para el máximo de actividades (prueba PI.20).
+    const MENSAJE_MAXIMO_ACTIVIDADES_PI = 'Se llegó al número máximo de Actividades';
+
+    // PI: textos de la pantalla del cronograma cuando no hay iniciativa elegida o falta el rango (literales del Excel, prueba PI.17 a y b).
+    const MENSAJES_ESTADO_CRONOGRAMA_PI = { sinIniciativa: 'Seleccione una Iniciativa Estratégica', sinRango: 'Por favor determine el rango temporal estimado.' };
+
+    // PI: confirmaciones de las acciones del cronograma que descartan datos. La tercera es literal del Excel (prueba PI.25); las otras dos son
+    // redacción provisional de diseño.
+    const CONFIRMACIONES_CRONOGRAMA_PI = {
+      quitarActividad: '¿Está seguro que desea quitar la última actividad? Se perderán también sus avances.',
+      eliminarActividades: '¿Está seguro que desea eliminar todas las actividades de la iniciativa? Se perderán también sus avances.',
+      borrarLineaDeTiempo: '¿Está seguro que desea eliminar la línea de tiempo?'
+    };
+
+    // PI: ruta de escritura de la duración de una actividad, el único campo del cronograma que se valida al escribir (prueba PI.21).
+    const RUTA_DURACION_PI = /^iniciativas\.\d+\.actividades\.\d+\.duracion$/;
+
+    // PI: una actividad en blanco, con la forma completa de datos.PI (Construction I del Módulo 4). Cada llamada devuelve objetos nuevos.
+    function actividadNuevaPI() {
+      return { descripcion: '', responsable: '', inicio: '', duracion: '', avances: [] };
+    }
+
+    // PI: índice de la iniciativa elegida o null. Una elegida sin descripción o con un índice que ya no existe cuenta como no elegida, sin
+    // borrar el índice guardado. Es el único lugar que decide esa regla.
+    function iniciativaElegidaVigentePI(pi) {
+      const k = pi.iniciativaElegida;
+      if (Number.isInteger(k) && k >= 0 && k < pi.iniciativas.length && tieneDescripcion(pi.iniciativas[k].descripcion)) return k;
+      return null;
+    }
+
+    // PI: índices, en orden de número, de las iniciativas con descripción: las que ofrece el selector del cronograma (J1, provisional).
+    function iniciativasConDescripcionPI(pi) {
+      return pi.iniciativas.map((iniciativa, k) => (tieneDescripcion(iniciativa.descripcion) ? k : -1)).filter((k) => k >= 0);
+    }
+
+    // PI: aplica una acción del cronograma sobre la iniciativa elegida y devuelve qué ocurrió: 'agregado', 'maximo', 'quitado', 'eliminado',
+    // 'borrado', 'cancelado', 'sinElementos', 'sinIniciativa' o 'desconocida'. La respuesta del diálogo llega inyectada y solo true confirma.
+    function accionCronogramaPI(pi, accion, confirmar) {
+      if (!['agregarActividad', 'quitarActividad', 'eliminarActividades', 'borrarLineaDeTiempo'].includes(accion)) return 'desconocida';
+      const k = iniciativaElegidaVigentePI(pi);
+      if (k === null) return 'sinIniciativa';
+      const iniciativa = pi.iniciativas[k];
+      if (accion === 'agregarActividad') {
+        if (iniciativa.actividades.length >= MAXIMO_ACTIVIDADES_PI) return 'maximo';
+        iniciativa.actividades.push(actividadNuevaPI());
+        return 'agregado';
+      }
+      if (accion === 'borrarLineaDeTiempo') {
+        if (confirmar(CONFIRMACIONES_CRONOGRAMA_PI.borrarLineaDeTiempo) !== true) return 'cancelado';
+        iniciativa.rango.inicial = '';
+        iniciativa.rango.final = '';
+        return 'borrado';
+      }
+      if (iniciativa.actividades.length === 0) return 'sinElementos';
+      if (confirmar(CONFIRMACIONES_CRONOGRAMA_PI[accion]) !== true) return 'cancelado';
+      if (accion === 'quitarActividad') {
+        iniciativa.actividades.pop();
+        return 'quitado';
+      }
+      iniciativa.actividades = [];
+      return 'eliminado';
+    }
+
+    // PI: clasifica la pantalla del cronograma de la iniciativa elegida y devuelve { estado, iniciativa, mensaje, errores, detalle, resultado }.
+    // El resultado se calcula siempre, también con un rango no válido (D3); solo cuentan los errores del Validador de esa iniciativa.
+    function evaluarCronogramaPI(pi) {
+      const k = iniciativaElegidaVigentePI(pi);
+      if (k === null) {
+        return { estado: 'sinIniciativa', iniciativa: null, mensaje: MENSAJES_ESTADO_CRONOGRAMA_PI.sinIniciativa, errores: [], detalle: [], resultado: null };
+      }
+      const resultado = MotorCalculo.calcularCronograma(pi.iniciativas[k].rango, pi.iniciativas[k].actividades);
+      const validacion = Validador.validar('PI', pi);
+      const propios = validacion.detalle.map((d, i) => (d.unidad === 'cronograma' && d.iniciativa === k ? i : -1)).filter((i) => i >= 0);
+      const situacion = resultado.estadoRango === 'valido' ? 'ok' : (resultado.estadoRango === 'sinRango' ? 'sinRango' : 'rangoInvalido');
+      return {
+        estado: situacion,
+        iniciativa: k,
+        mensaje: situacion === 'sinRango' ? MENSAJES_ESTADO_CRONOGRAMA_PI.sinRango : '',
+        errores: propios.map((i) => validacion.errores[i]),
+        detalle: propios.map((i) => validacion.detalle[i]),
+        resultado
+      };
+    }
+
+    // PI: lo que muestra la pantalla del cronograma a partir de su evaluación: los mensajes, la duración del rango, los campos de fecha
+    // inválidos y, por actividad, su fecha de fin en dd/mm/aaaa y sus marcas. No toca la pantalla ni el reloj.
+    function modeloCronogramaPI(pi, evaluacion) {
+      const k = evaluacion.iniciativa;
+      const rango = k === null ? null : pi.iniciativas[k].rango;
+      const fechaInvalida = (texto) => !esVacio(texto) && aDiaNumero(texto) === null;
+      const dias = evaluacion.estado === 'ok' ? evaluacion.resultado.columnas.length : 0;
+      return {
+        mensaje: evaluacion.mensaje,
+        errores: evaluacion.errores,
+        duracion: evaluacion.estado === 'ok' ? 'Duración: ' + dias + (dias === 1 ? ' día' : ' días') : '',
+        invalidos: { inicial: rango !== null && fechaInvalida(rango.inicial), final: rango !== null && fechaInvalida(rango.final) },
+        actividades: k === null ? [] : pi.iniciativas[k].actividades.map((actividad, l) => {
+          const fin = evaluacion.resultado.actividades[l].fin;
+          return {
+            fin: fin === null ? '' : aFechaPantallaPI(fin),
+            inicioInvalido: fechaInvalida(actividad.inicio),
+            duracionInvalida: !esVacio(actividad.duracion) && !esDuracionValida(actividad.duracion)
+          };
+        })
+      };
     }
 
     // PI: un número sin el ruido de la coma flotante (31.5 y no 31.500000000000004).
@@ -2602,6 +2728,71 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       ];
     }
 
+    // PI: pantalla activa de la sección (Casa o Cronograma). Es estado de la pantalla: no se guarda y al recargar se abre la Casa.
+    const estadoPantallaPI = { pantalla: 'casa' };
+
+    // PI: el formulario del cronograma de la iniciativa elegida: selector, mensajes, rango y tabla de actividades. Se construye ya al día,
+    // con la evaluación y el modelo de ese momento, sin esperar a ninguna sincronización.
+    function formularioCronograma(pi) {
+      const evaluacion = evaluarCronogramaPI(pi);
+      const modelo = modeloCronogramaPI(pi, evaluacion);
+      const k = evaluacion.iniciativa;
+      const opciones = [el('option', { value: '', selected: k === null, texto: MENSAJES_ESTADO_CRONOGRAMA_PI.sinIniciativa })].concat(
+        iniciativasConDescripcionPI(pi).map((j) => el('option', { value: j, selected: j === k, texto: rotuloFichaPI('Iniciativa', j, pi.iniciativas[j].descripcion) })));
+      const nodos = [
+        el('p', { clase: 'ayuda', texto: 'Cronograma de la iniciativa. Elija una iniciativa, indique su rango temporal estimado y registre sus actividades con su fecha de inicio y su duración en días. La fecha de fin se calcula sola y el diagrama se dibuja debajo.' }),
+        el('label', { clase: 'cronograma-selector' }, ['Iniciativa: ', el('select', { 'data-cronograma': 'iniciativa', 'aria-label': 'Iniciativa del cronograma' }, opciones)]),
+        el('p', { clase: 'aviso', role: 'status', hidden: modelo.mensaje === '', 'data-cronograma': 'mensaje', texto: modelo.mensaje }),
+        el('div', { clase: 'cronograma-errores', 'data-cronograma': 'errores' },
+          modelo.errores.length === 0 ? [] : [el('ul', { role: 'alert' }, modelo.errores.map((m) => el('li', { texto: m })))])
+      ];
+      if (k === null) return nodos;
+      const iniciativa = pi.iniciativas[k];
+      const campoFecha = (ruta, valor, etiqueta, invalido) => el('input', { type: 'date', value: valor, 'data-campo': ruta, 'aria-label': etiqueta, 'aria-invalid': invalido ? 'true' : undefined });
+      nodos.push(el('div', { clase: 'grupo cronograma-rango' }, [
+        el('h3', { texto: 'Rango temporal estimado' }),
+        el('label', {}, ['Fecha Inicial ', campoFecha('iniciativas.' + k + '.rango.inicial', iniciativa.rango.inicial, 'Fecha Inicial del rango temporal', modelo.invalidos.inicial)]),
+        el('label', {}, ['Fecha Final ', campoFecha('iniciativas.' + k + '.rango.final', iniciativa.rango.final, 'Fecha Final del rango temporal', modelo.invalidos.final)]),
+        el('p', { clase: 'pista', hidden: modelo.duracion === '', 'data-cronograma': 'duracion', texto: modelo.duracion }),
+        el('button', { type: 'button', 'data-accion': 'borrarLineaDeTiempo', texto: 'Borrar Linea de Tiempo' })
+      ]));
+      const cantidad = iniciativa.actividades.length;
+      const filas = iniciativa.actividades.map((a, l) => {
+        const ruta = 'iniciativas.' + k + '.actividades.' + l + '.';
+        return [
+          l + 1,
+          el('input', { type: 'text', autocomplete: 'off', clase: 'texto texto-pi', placeholder: 'Descripción', value: a.descripcion, 'data-campo': ruta + 'descripcion', 'aria-label': 'Descripción de la actividad ' + (l + 1) }),
+          el('input', { type: 'text', autocomplete: 'off', clase: 'texto texto-pi', placeholder: 'Responsable', value: a.responsable, 'data-campo': ruta + 'responsable', 'aria-label': 'Responsable de la actividad ' + (l + 1) }),
+          el('input', { type: 'date', value: a.inicio, 'data-campo': ruta + 'inicio', 'aria-label': 'Fecha de inicio de la actividad ' + (l + 1), 'aria-invalid': modelo.actividades[l].inicioInvalido ? 'true' : undefined }),
+          el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', clase: 'duracion-pi', value: a.duracion, 'data-campo': ruta + 'duracion', 'aria-label': 'Duración en días de la actividad ' + (l + 1), 'aria-invalid': modelo.actividades[l].duracionInvalida ? 'true' : undefined }),
+          el('span', { clase: 'fin-pi', 'data-cronograma': 'fin', 'data-actividad': l, texto: modelo.actividades[l].fin })
+        ];
+      });
+      nodos.push(el('div', { clase: 'grupo' }, [
+        el('h3', { texto: 'Actividades' }),
+        cantidad === 0 ? el('p', { clase: 'pista', texto: 'Todavía no hay actividades.' }) : tabla(['N.º', 'Actividad', 'Responsable', 'Inicio', 'Duración (días)', 'Fin'], filas),
+        el('button', { type: 'button', 'data-accion': 'agregarActividad', texto: '+ Agregar actividad' }),
+        ' ',
+        el('button', { type: 'button', 'data-accion': 'quitarActividad', disabled: cantidad === 0, texto: '− Quitar la última actividad' }),
+        ' ',
+        el('button', { type: 'button', 'data-accion': 'eliminarActividades', disabled: cantidad === 0, texto: 'Eliminar Actividades' }),
+        el('p', { clase: 'aviso', role: 'alert', hidden: true, 'data-mensaje': 'actividades' })
+      ]));
+      return nodos;
+    }
+
+    // PI: el formulario de la sección: el subnav Casa y Cronograma y las dos pantallas. La activa es la de estadoPantallaPI; la otra queda oculta.
+    function formularioPI(datos) {
+      const boton = (pantalla, texto) => el('button', {
+        type: 'button', 'data-accion': 'pantallaPI', 'data-pantalla': pantalla, 'aria-current': estadoPantallaPI.pantalla === pantalla ? 'true' : 'false', texto
+      });
+      return [
+        el('div', { clase: 'subnav-pi', role: 'group', 'aria-label': 'Pantallas de Priorización de Iniciativas' }, [boton('casa', 'Casa'), boton('cronograma', 'Cronograma')]),
+        el('div', { 'data-pantalla-grupo': 'casa', hidden: estadoPantallaPI.pantalla !== 'casa' }, formularioCasa(datos)),
+        el('div', { 'data-pantalla-grupo': 'cronograma', hidden: estadoPantallaPI.pantalla !== 'cronograma' }, formularioCronograma(datos))
+      ];
+    }
+
     // PI: los resultados de la Casa a partir de un ResultadoCasa: total de importancias, objetivos con su peso y, si hay orden, las
     // filas 108 a 110 de cada iniciativa y el orden de prioridad. Sin orden solo muestra el aviso. Lee las descripciones del estado,
     // porque el resultado no las trae.
@@ -2751,14 +2942,16 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           else if (matriz === 'AE') MotorGraficos.dibujarAE(evaluacion.resultado);
           else if (matriz === 'RADAR') MotorGraficos.dibujarRadar(evaluacion.resultado);
           // EFI, EFE y MPC no llevan gráfico en esta fase [VERIFICAR] (Elaboration II, punto 3): solo tabla.
-          else seccionDe(matriz).querySelector('.grafico').replaceChildren();
+          // El gráfico de PI es el cronograma y lo escribe solo sincronizarCronogramaPI.
+          else if (matriz !== 'PI') seccionDe(matriz).querySelector('.grafico').replaceChildren();
         } else {
           Vista.mostrarErrores(evaluacion.errores);
           Vista.renderResultados(matriz, null);
-          seccionDe(matriz).querySelector('.grafico').replaceChildren();
+          if (matriz !== 'PI') seccionDe(matriz).querySelector('.grafico').replaceChildren();
         }
         if (matriz === 'PI') sincronizarCasaPI(evaluacion);
         if (matriz === 'PI') sincronizarFichasPI();
+        if (matriz === 'PI') sincronizarPantallaPI();
       } finally {
         contextoMatriz = null;
       }
@@ -2770,7 +2963,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       document.querySelectorAll('#navegacion [data-matriz]').forEach((boton) => {
         boton.setAttribute('aria-current', boton.dataset.matriz === matriz ? 'true' : 'false');
       });
-      // PI todavía no se exporta (commit 8 de la Construction II del Módulo 4).
+      // PI todavía no se exporta (commit 9 de la Construction II del Módulo 4).
       document.getElementById('btn-exportar').disabled = matriz === 'GE' || matriz === 'PI';
       guardarEstado(estado);
       actualizarMatriz(matriz);
@@ -2947,6 +3140,101 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       cuerpo.querySelector('[data-accion="limpiarFicha"]').focus();
     }
 
+    // PI: deja la pantalla del cronograma al día con su evaluación sin crear ni quitar los campos del formulario (así el cursor no se pierde
+    // al escribir): reescribe los mensajes, la duración, las fechas de fin y las marcas de error, y pinta el diagrama. Es la única que
+    // pinta el diagrama y la única dueña del contenedor gráfico de PI.
+    function sincronizarCronogramaPI(evaluacion) {
+      const seccion = seccionDe('PI');
+      const modelo = modeloCronogramaPI(estado.datos.PI, evaluacion);
+      const mensaje = seccion.querySelector('[data-cronograma="mensaje"]');
+      mensaje.textContent = modelo.mensaje;
+      mensaje.hidden = modelo.mensaje === '';
+      seccion.querySelector('[data-cronograma="errores"]').replaceChildren(
+        ...(modelo.errores.length === 0 ? [] : [el('ul', { role: 'alert' }, modelo.errores.map((m) => el('li', { texto: m })))]));
+      const duracion = seccion.querySelector('[data-cronograma="duracion"]');
+      if (duracion) {
+        duracion.textContent = modelo.duracion;
+        duracion.hidden = modelo.duracion === '';
+      }
+      const k = evaluacion.iniciativa;
+      if (k !== null) {
+        marcarInvalidoPI(seccion.querySelector('[data-campo="iniciativas.' + k + '.rango.inicial"]'), modelo.invalidos.inicial);
+        marcarInvalidoPI(seccion.querySelector('[data-campo="iniciativas.' + k + '.rango.final"]'), modelo.invalidos.final);
+        modelo.actividades.forEach((actividad, l) => {
+          seccion.querySelector('[data-cronograma="fin"][data-actividad="' + l + '"]').textContent = actividad.fin;
+          marcarInvalidoPI(seccion.querySelector('[data-campo="iniciativas.' + k + '.actividades.' + l + '.inicio"]'), actividad.inicioInvalido);
+          marcarInvalidoPI(seccion.querySelector('[data-campo="iniciativas.' + k + '.actividades.' + l + '.duracion"]'), actividad.duracionInvalida);
+        });
+      }
+      if (evaluacion.resultado !== null) MotorGraficos.dibujarCronograma(evaluacion.resultado);
+      else seccion.querySelector('.grafico').replaceChildren();
+    }
+
+    // PI: muestra la pantalla activa y oculta lo de la otra: la Casa lleva sus errores y resultados, el cronograma lleva el gráfico. Con el
+    // cronograma activo lo deja al día. No guarda: la pantalla activa no es parte del estado.
+    function sincronizarPantallaPI() {
+      const seccion = seccionDe('PI');
+      const pantalla = estadoPantallaPI.pantalla;
+      seccion.querySelector('[data-pantalla-grupo="casa"]').hidden = pantalla !== 'casa';
+      seccion.querySelector('[data-pantalla-grupo="cronograma"]').hidden = pantalla !== 'cronograma';
+      seccion.querySelector('.errores').hidden = pantalla !== 'casa';
+      seccion.querySelector('.resultados').hidden = pantalla !== 'casa';
+      seccion.querySelector('.grafico').hidden = pantalla !== 'cronograma';
+      seccion.querySelectorAll('[data-accion="pantallaPI"]').forEach((boton) => {
+        boton.setAttribute('aria-current', boton.dataset.pantalla === pantalla ? 'true' : 'false');
+      });
+      if (pantalla === 'cronograma') sincronizarCronogramaPI(evaluarCronogramaPI(estado.datos.PI));
+    }
+
+    // PI: cambia de pantalla. Al abrir el cronograma reconstruye su formulario, para que el selector conozca las descripciones que
+    // cambiaron en la Casa. No guarda.
+    function mostrarPantallaPI(pantalla) {
+      if (pantalla !== 'casa' && pantalla !== 'cronograma') return;
+      limpiarMensajesPI();
+      estadoPantallaPI.pantalla = pantalla;
+      if (pantalla === 'cronograma') reconstruirCronogramaPI();
+      sincronizarPantallaPI();
+    }
+
+    // PI: dibuja de nuevo el formulario del cronograma con el estado actual (cambió la iniciativa elegida o la estructura de las actividades).
+    function reconstruirCronogramaPI() {
+      seccionDe('PI').querySelector('[data-pantalla-grupo="cronograma"]').replaceChildren(...formularioCronograma(estado.datos.PI));
+    }
+
+    // PI: elige la iniciativa del cronograma. Guarda la elección (D7), dibuja de nuevo el formulario y el diagrama y devuelve el foco al selector.
+    function elegirIniciativaCronogramaPI(valor) {
+      limpiarMensajesPI();
+      estado.datos.PI.iniciativaElegida = valor === '' ? null : Number(valor);
+      guardarEstado(estado);
+      reconstruirCronogramaPI();
+      sincronizarCronogramaPI(evaluarCronogramaPI(estado.datos.PI));
+      seccionDe('PI').querySelector('[data-cronograma="iniciativa"]').focus();
+    }
+
+    // PI: ejecuta una acción del cronograma. Si cambió algo, guarda, dibuja de nuevo el formulario (la estructura cambió), deja al día el
+    // diagrama y devuelve el foco al botón pulsado; si se llegó al máximo, lo dice junto a la tabla; si no cambió nada, no hace nada.
+    function ejecutarAccionCronogramaPI(accion) {
+      limpiarMensajesPI();
+      const resultado = accionCronogramaPI(estado.datos.PI, accion, confirmarAccion);
+      if (resultado === 'maximo') {
+        mostrarMensajePI('actividades', MENSAJE_MAXIMO_ACTIVIDADES_PI);
+        return;
+      }
+      if (resultado !== 'agregado' && resultado !== 'quitado' && resultado !== 'eliminado' && resultado !== 'borrado') return;
+      guardarEstado(estado);
+      reconstruirCronogramaPI();
+      sincronizarCronogramaPI(evaluarCronogramaPI(estado.datos.PI));
+      const boton = seccionDe('PI').querySelector('[data-accion="' + accion + '"]');
+      if (boton && !boton.disabled) boton.focus();
+    }
+
+    // PI: se llama cuando la Vista ya escribió y guardó un campo del rango o de una actividad. La descripción y el responsable solo se
+    // guardan; lo demás deja al día el cronograma. No redibuja el formulario ni recalcula la Casa.
+    function alEscribirCronogramaPI(campo) {
+      if (campo.endsWith('.descripcion') || campo.endsWith('.responsable')) return;
+      sincronizarCronogramaPI(evaluarCronogramaPI(estado.datos.PI));
+    }
+
     // Texto provisional del aviso cuando guardar falla (D6, Construction I del Módulo 4).
     const AVISO_GUARDADO_FALLIDO = 'No se pudo guardar; exporte sus datos antes de cerrar';
 
@@ -2977,7 +3265,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           case 'GE': nodos = []; break;
           case 'AE': nodos = formularioAE(datos); break;
           case 'RADAR': nodos = formularioRadar(datos); break;
-          case 'PI': nodos = formularioCasa(datos); break;
+          case 'PI': nodos = formularioPI(datos); break;
         }
         contenedor.replaceChildren(...nodos);
       },
@@ -3025,6 +3313,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             elegirFichaPI(objetivo.dataset.fichaLista, objetivo.value);
             return;
           }
+          if (evento.type === 'change' && objetivo.dataset.cronograma === 'iniciativa') {
+            elegirIniciativaCronogramaPI(objetivo.value);
+            return;
+          }
           const campo = objetivo.dataset.campo;
           const seccion = objetivo.closest('.matriz');
           if (!campo || !seccion) return;
@@ -3032,14 +3324,21 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           if (matriz === 'PI') {
             // El valor de la escala solo se escribe al confirmar el campo (change). Nada de la Casa redibuja el formulario al escribir.
             if (campo.startsWith('escala.') && evento.type === 'input') return;
+            // La duración de una actividad también se escribe solo al confirmar el campo (change).
+            if (RUTA_DURACION_PI.test(campo) && evento.type === 'input') return;
             const escritura = escribirCampoPI(estado.datos.PI, campo, objetivo.value);
             limpiarMensajesPI();
             if (!escritura.aceptado) {
-              mostrarMensajePI('escala', escritura.mensaje);
+              mostrarMensajePI(campo.startsWith('escala.') ? 'escala' : 'actividades', escritura.mensaje);
               objetivo.value = String(obtenerPorRuta(estado.datos.PI, campo));
               return;
             }
             guardarEstado(estado);
+            // Un campo del rango o de una actividad deja al día el cronograma y no entra en la Casa.
+            if (campo.includes('.rango.') || campo.includes('.actividades.')) {
+              alEscribirCronogramaPI(campo);
+              return;
+            }
             // Las fichas no entran en ningún cálculo: escribir en una ficha solo guarda y no recalcula la Casa.
             if (!campo.includes('.ficha.')) actualizarMatriz(matriz);
             return;
@@ -3085,6 +3384,15 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             break;
           case 'limpiarFicha':
             ejecutarLimpiarFichaPI(boton.dataset.lista);
+            break;
+          case 'pantallaPI':
+            mostrarPantallaPI(boton.dataset.pantalla);
+            break;
+          case 'agregarActividad':
+          case 'quitarActividad':
+          case 'eliminarActividades':
+          case 'borrarLineaDeTiempo':
+            ejecutarAccionCronogramaPI(boton.dataset.accion);
             break;
           case 'exportar':
             exportarActiva();

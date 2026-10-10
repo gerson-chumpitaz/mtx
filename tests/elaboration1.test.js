@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -2578,7 +2578,7 @@ prueba('X.21', 'La Vista de la Casa en el código: una sola llamada a confirm, e
     "ejecutarAccionPI('agregar', boton.dataset.lista);",
     "ejecutarAccionPI('quitar', boton.dataset.lista);",
     "ejecutarAccionPI('borrarPrioridades', null);",
-    "case 'PI': nodos = formularioCasa(datos); break;",
+    "case 'PI': nodos = formularioPI(datos); break;",
     "case 'PI': nodos = resultadosCasa(resultado); break;",
     "if (matriz === 'PI') sincronizarCasaPI(evaluacion);",
     "if (matriz === 'PI') return evaluarPI(estado).casa;",
@@ -3149,7 +3149,7 @@ prueba('X.27', 'Cronograma: barras recortadas, resumen, 365 columnas con 50 acti
   });
 });
 
-prueba('X.28', 'Cronograma: tramos de año y de mes en los bordes, cambio de hora, fechas en pantalla y el código sin Date y sin cablear (PI.16)', (esperar) => {
+prueba('X.28', 'Cronograma: tramos de año y de mes en los bordes, cambio de hora, fechas en pantalla y el código sin Date y con una sola llamada al dibujo (PI.16)', (esperar) => {
   const C = cargarCronogramaPI();
   const textosEn = (d, y) => d.textos.filter((t) => t.y === y).sort((p, q) => p.x - q.x).map((t) => t.x + ':' + t.texto + ':' + t.clase).join(' ');
   const tramosCabecera = (d) => d.celdas.filter((c) => c[0] >= 140 && (c[1] === 22 || c[1] === 44)).sort(porYX);
@@ -3159,6 +3159,7 @@ prueba('X.28', 'Cronograma: tramos de año y de mes en los bordes, cambio de hor
   exactoPI(esperar, d1.raiz.atributos.width, '440', 'ancho mínimo');
   exactoPI(esperar, [textosEn(d1, 37), textosEn(d1, 59), textosEn(d1, 81), textosEn(d1, 103)],
     ['142:27:g-texto', '142:Ene:g-texto', '154:DO:g-texto g-domingo', '154:3:g-texto g-domingo'], 'una columna: año de dos cifras y domingo');
+  exactoPI(esperar, d1.lineas, [['g-rejilla', 140, 110, 140, 110], ['g-rejilla', 168, 110, 168, 110], ['g-rejilla', 0, 110, 168, 110]], 'sin actividades: la rejilla del cuerpo mide el ancho de las columnas y no el del svg');
   // 2. Cambio de año con una columna en cada año.
   const d2 = solo('2026-12-31', '2027-01-01');
   exactoPI(esperar, [textosEn(d2, 37), textosEn(d2, 59)], ['142:26:g-texto 170:27:g-texto', '142:Dic:g-texto 170:Ene:g-texto'], 'una columna en cada año');
@@ -3197,13 +3198,585 @@ prueba('X.28', 'Cronograma: tramos de año y de mes en los bordes, cambio de hor
   // 8. El código.
   const guion = scriptPorId('app');
   const cuenta = (parte) => guion.split(parte).length - 1;
-  exactoPI(esperar, [cuenta('dibujarCronograma(resultado) {'), cuenta('.dibujarCronograma(')], [1, 0], 'el método existe una vez y nadie lo llama todavía');
+  exactoPI(esperar, [cuenta('dibujarCronograma(resultado) {'), cuenta('.dibujarCronograma(')], [1, 1], 'el método existe una vez y una sola llamada lo dibuja en la Vista');
   const inicioMetodo = guion.indexOf('dibujarCronograma(resultado) {');
   const cuerpoMetodo = guion.slice(inicioMetodo, guion.indexOf('\n    };', inicioMetodo));
   ['Date', 'innerHTML', 'window', 'localStorage', 'setTimeout', 'setInterval', 'Math.random', 'eval('].forEach((prohibida) =>
     esperar(!cuerpoMetodo.includes(prohibida), 'el cuerpo de dibujarCronograma no debía contener ' + prohibida));
   const inicioFecha = guion.indexOf('function aFechaPantallaPI(');
   esperar(inicioFecha >= 0 && !guion.slice(inicioFecha, guion.indexOf('\n    }', inicioFecha)).includes('Date'), 'aFechaPantallaPI no debía usar Date');
+});
+
+// ---------------------------------------------------------------------------
+// Commit 7 de la Construction II del Módulo 4: la Vista del Cronograma (X.29 a X.34). Los valores esperados se transcriben de la
+// especificación del commit y de las pruebas PI.16 a PI.26 de "Elaboration I — Módulo 4" de VUP.md. La suite no ejecuta eventos ni el
+// DOM real: comprueba las funciones puras, los constructores de nodos sobre el DOM simulado y el cableado leyendo el texto del script.
+// ---------------------------------------------------------------------------
+
+function cargarVistaCronogramaPI() {
+  const contexto = vm.createContext({ console });
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ MAXIMO_ACTIVIDADES_PI, MENSAJE_MAXIMO_ACTIVIDADES_PI, MENSAJES_ESTADO_CRONOGRAMA_PI, CONFIRMACIONES_CRONOGRAMA_PI, RUTA_DURACION_PI, estadoPantallaPI, actividadNuevaPI, iniciativaElegidaVigentePI, iniciativasConDescripcionPI, accionCronogramaPI, evaluarCronogramaPI, modeloCronogramaPI, formularioCronograma, formularioPI, formularioCasa, escribirCampoPI, evaluarPI });',
+    contexto
+  );
+  // document se asigna después de cargar el script: así la rutina de arranque no se ejecuta.
+  contexto.document = { createElement: nodoSimulado };
+  return interfaz;
+}
+// Estado de la prueba PI.25: el de PI.18 con la iniciativa 1 elegida y la iniciativa 2 con su propio rango y una actividad.
+const estadoPI25 = () => {
+  const e = estadoPI18();
+  e.iniciativaElegida = 0;
+  e.iniciativas[1].rango = { inicial: '2027-02-01', final: '2027-02-10' };
+  e.iniciativas[1].actividades = [{ descripcion: 'Otra', responsable: '', inicio: '2027-02-01', duracion: 2, avances: [] }];
+  return e;
+};
+const TEXTO_SIN_INICIATIVA = 'Seleccione una Iniciativa Estratégica';
+const TEXTO_SIN_RANGO = 'Por favor determine el rango temporal estimado.';
+const TEXTO_DURACION = 'La duración debe ser un número entero mayor o igual que 1.';
+const CONFIRMA_QUITAR = '¿Está seguro que desea quitar la última actividad? Se perderán también sus avances.';
+const CONFIRMA_ELIMINAR = '¿Está seguro que desea eliminar todas las actividades de la iniciativa? Se perderán también sus avances.';
+const CONFIRMA_BORRAR = '¿Está seguro que desea eliminar la línea de tiempo?';
+const estadoConRango = (rango, elegida) => {
+  const e = estadoPI18();
+  e.iniciativaElegida = elegida === undefined ? 0 : elegida;
+  e.iniciativas[0].rango = rango;
+  return e;
+};
+const actividadesEnBlanco = (n) => Array.from({ length: n }, () => ({ descripcion: '', responsable: '', inicio: '', duracion: '', avances: [] }));
+
+prueba('X.29', 'Cronograma: acciones, iniciativa elegida y actividad nueva (PI.18, PI.20, PI.25)', (esperar) => {
+  const V = cargarVistaCronogramaPI();
+  // 1. Las constantes, escritas a mano.
+  exactoPI(esperar, V.MAXIMO_ACTIVIDADES_PI, 50, 'MAXIMO_ACTIVIDADES_PI');
+  exactoPI(esperar, V.MENSAJE_MAXIMO_ACTIVIDADES_PI, 'Se llegó al número máximo de Actividades', 'MENSAJE_MAXIMO_ACTIVIDADES_PI');
+  exactoPI(esperar, V.MENSAJES_ESTADO_CRONOGRAMA_PI, { sinIniciativa: TEXTO_SIN_INICIATIVA, sinRango: TEXTO_SIN_RANGO }, 'MENSAJES_ESTADO_CRONOGRAMA_PI');
+  exactoPI(esperar, V.CONFIRMACIONES_CRONOGRAMA_PI, { quitarActividad: CONFIRMA_QUITAR, eliminarActividades: CONFIRMA_ELIMINAR, borrarLineaDeTiempo: CONFIRMA_BORRAR }, 'CONFIRMACIONES_CRONOGRAMA_PI');
+  // 2. actividadNuevaPI.
+  const n1 = V.actividadNuevaPI();
+  const n2 = V.actividadNuevaPI();
+  exactoPI(esperar, n1, { descripcion: '', responsable: '', inicio: '', duracion: '', avances: [] }, 'actividad en blanco');
+  n1.avances.push({ fecha: '' });
+  exactoPI(esperar, [n1 !== n2, n2.avances.length], [true, 0], 'cada llamada devuelve una actividad y un arreglo avances nuevos');
+  // 3. iniciativasConDescripcionPI.
+  const g3 = estadoGuiaPI();
+  exactoPI(esperar, V.iniciativasConDescripcionPI(g3), [0, 1, 2], 'las tres con descripción');
+  g3.iniciativas[1].descripcion = '   ';
+  exactoPI(esperar, V.iniciativasConDescripcionPI(g3), [0, 2], 'una descripción de espacios no cuenta');
+  g3.iniciativas[0].descripcion = '';
+  g3.iniciativas[1].descripcion = '\t';
+  exactoPI(esperar, V.iniciativasConDescripcionPI(g3), [2], 'solo la tercera');
+  g3.iniciativas[2].descripcion = '';
+  exactoPI(esperar, V.iniciativasConDescripcionPI(g3), [], 'ninguna');
+  // 4. iniciativaElegidaVigentePI.
+  const g4 = estadoGuiaPI();
+  exactoPI(esperar, [0, 1, 2].map((k) => { g4.iniciativaElegida = k; return V.iniciativaElegidaVigentePI(g4); }), [0, 1, 2], 'índices vigentes');
+  exactoPI(esperar, [null, 3, -1, 1.5, '1', NaN].map((k) => { g4.iniciativaElegida = k; return V.iniciativaElegidaVigentePI(g4); }), [null, null, null, null, null, null], 'índices no vigentes');
+  g4.iniciativaElegida = 1;
+  g4.iniciativas[1].descripcion = '  ';
+  const antes4 = JSON.stringify(g4);
+  exactoPI(esperar, V.iniciativaElegidaVigentePI(g4), null, 'elegida sin descripción');
+  exactoPI(esperar, [JSON.stringify(g4), g4.iniciativaElegida], [antes4, 1], 'la función es pura y el índice guardado se conserva');
+  g4.iniciativas[1].descripcion = 'Portal autoservicio';
+  exactoPI(esperar, V.iniciativaElegidaVigentePI(g4), 1, 'al restaurar la descripción vuelve a estar elegida');
+  // 5. accionCronogramaPI.
+  const acciones = (pi, accion, respuesta) => { const c = contarConfirmaciones(respuesta); return { r: V.accionCronogramaPI(pi, accion, c), c }; };
+  // a. Agregar con 3 actividades.
+  const a = estadoPI25();
+  const antesA = copiaPI(a);
+  const ra = acciones(a, 'agregarActividad', true);
+  exactoPI(esperar, [ra.r, a.iniciativas[0].actividades.length, ra.c.llamadas.length], ['agregado', 4, 0], 'agregar: resultado, cantidad y sin confirmación');
+  exactoPI(esperar, a.iniciativas[0].actividades[3], { descripcion: '', responsable: '', inicio: '', duracion: '', avances: [] }, 'la cuarta actividad está en blanco');
+  exactoPI(esperar, [a.iniciativas[0].actividades.slice(0, 3), a.iniciativas[1]], [antesA.iniciativas[0].actividades, antesA.iniciativas[1]], 'agregar no toca lo demás');
+  // b. Máximo.
+  const b = estadoPI25();
+  b.iniciativas[0].actividades = b.iniciativas[0].actividades.concat(actividadesEnBlanco(46));
+  exactoPI(esperar, [b.iniciativas[0].actividades.length, acciones(b, 'agregarActividad', true).r, b.iniciativas[0].actividades.length], [49, 'agregado', 50], 'de 49 a 50');
+  const antesB = copiaPI(b);
+  const rb = acciones(b, 'agregarActividad', true);
+  exactoPI(esperar, [rb.r, b.iniciativas[0].actividades.length, rb.c.llamadas.length], ['maximo', 50, 0], 'con 50 llega al máximo (PI.20)');
+  exactoPI(esperar, JSON.stringify(b), JSON.stringify(antesB), 'el máximo no cambia nada');
+  // c. Quitar la última.
+  const c = estadoPI25();
+  const antesC = copiaPI(c);
+  const rc = acciones(c, 'quitarActividad', true);
+  exactoPI(esperar, [rc.r, c.iniciativas[0].actividades.map((x) => x.descripcion), rc.c.llamadas], ['quitado', ['Diseño', 'Desarrollo'], [CONFIRMA_QUITAR]], 'quitar la última con confirmación');
+  exactoPI(esperar, [c.iniciativas[0].actividades[1].avances, c.iniciativas[1]], [antesC.iniciativas[0].actividades[1].avances, antesC.iniciativas[1]], 'los avances de Desarrollo y la otra iniciativa siguen');
+  [false, undefined, 'true', 1, null].forEach((respuesta) => {
+    const c2 = estadoPI25();
+    const rc2 = acciones(c2, 'quitarActividad', respuesta);
+    exactoPI(esperar, [rc2.r, JSON.stringify(c2), rc2.c.llamadas.length], ['cancelado', JSON.stringify(estadoPI25()), 1], 'quitar con la respuesta ' + String(respuesta));
+  });
+  // d. La última en blanco también confirma.
+  const d = estadoPI25();
+  d.iniciativas[0].actividades[2] = V.actividadNuevaPI();
+  const rd = acciones(d, 'quitarActividad', true);
+  exactoPI(esperar, [rd.r, d.iniciativas[0].actividades.length, rd.c.llamadas.length], ['quitado', 2, 1], 'quitar una actividad en blanco pide confirmación');
+  // e. Quitar con 0 actividades.
+  const e = estadoPI25();
+  e.iniciativas[0].actividades = [];
+  const re = acciones(e, 'quitarActividad', true);
+  exactoPI(esperar, [re.r, re.c.llamadas.length], ['sinElementos', 0], 'quitar sin actividades');
+  // f. Eliminar actividades.
+  const f = estadoPI25();
+  const rf1 = acciones(f, 'eliminarActividades', false);
+  exactoPI(esperar, [rf1.r, f.iniciativas[0].actividades.length], ['cancelado', 3], 'eliminar cancelado');
+  const rf2 = acciones(f, 'eliminarActividades', true);
+  exactoPI(esperar, [rf2.r, f.iniciativas[0].actividades.length, f.iniciativas[0].rango, rf2.c.llamadas], ['eliminado', 0, { inicial: '2026-12-28', final: '2027-01-10' }, [CONFIRMA_ELIMINAR]], 'eliminar confirmado');
+  exactoPI(esperar, f.iniciativas[1], estadoPI25().iniciativas[1], 'eliminar no toca la otra iniciativa');
+  const rf3 = acciones(f, 'eliminarActividades', true);
+  exactoPI(esperar, [rf3.r, rf3.c.llamadas.length], ['sinElementos', 0], 'eliminar con 0 actividades');
+  const f50 = estadoPI25();
+  f50.iniciativas[0].actividades = actividadesEnBlanco(50);
+  acciones(f50, 'eliminarActividades', false);
+  exactoPI(esperar, f50.iniciativas[0].actividades.length, 50, 'PI.20: con 50 y cancelar siguen 50');
+  acciones(f50, 'eliminarActividades', true);
+  exactoPI(esperar, f50.iniciativas[0].actividades.length, 0, 'PI.20: con 50 y confirmar quedan 0');
+  // g. Borrar Linea de Tiempo (PI.25).
+  const g = estadoPI25();
+  const antesG = copiaPI(g);
+  const rg1 = acciones(g, 'borrarLineaDeTiempo', false);
+  exactoPI(esperar, [rg1.r, JSON.stringify(g)], ['cancelado', JSON.stringify(antesG)], 'borrar cancelado');
+  const rg2 = acciones(g, 'borrarLineaDeTiempo', true);
+  exactoPI(esperar, [rg2.r, g.iniciativas[0].rango, rg2.c.llamadas], ['borrado', { inicial: '', final: '' }, [CONFIRMA_BORRAR]], 'borrar confirmado');
+  exactoPI(esperar, [g.iniciativas[0].actividades, g.iniciativas[1], g.iniciativaElegida], [antesG.iniciativas[0].actividades, antesG.iniciativas[1], 0], 'borrar no toca las actividades, la otra iniciativa ni la elegida');
+  const rg3 = acciones(g, 'borrarLineaDeTiempo', true);
+  exactoPI(esperar, [rg3.r, rg3.c.llamadas.length], ['borrado', 1], 'con el rango ya vacío también confirma');
+  // h. Actúa sobre la iniciativa elegida.
+  const h = estadoPI25();
+  h.iniciativaElegida = 1;
+  acciones(h, 'agregarActividad', true);
+  exactoPI(esperar, [h.iniciativas[1].actividades.length, h.iniciativas[0].actividades.length], [2, 3], 'agregar actúa sobre la iniciativa 2');
+  acciones(h, 'borrarLineaDeTiempo', true);
+  exactoPI(esperar, [h.iniciativas[1].rango, h.iniciativas[0].rango], [{ inicial: '', final: '' }, { inicial: '2026-12-28', final: '2027-01-10' }], 'borrar vacía solo el rango de la elegida');
+  // i. Sin iniciativa vigente y acción desconocida.
+  [['null', (pi) => { pi.iniciativaElegida = null; }], ['7', (pi) => { pi.iniciativaElegida = 7; }], ['sin descripción', (pi) => { pi.iniciativaElegida = 1; pi.iniciativas[1].descripcion = ''; }]].forEach(([nombre, preparar]) => {
+    ['agregarActividad', 'quitarActividad', 'eliminarActividades', 'borrarLineaDeTiempo'].forEach((accion) => {
+      const i = estadoPI25();
+      preparar(i);
+      const antes = JSON.stringify(i);
+      const ri = acciones(i, accion, true);
+      exactoPI(esperar, [ri.r, ri.c.llamadas.length, JSON.stringify(i)], ['sinIniciativa', 0, antes], nombre + ': ' + accion + ' sin iniciativa vigente');
+    });
+    ['otra', 'agregar', ''].forEach((accion) => {
+      const i = estadoPI25();
+      preparar(i);
+      const ri = acciones(i, accion, true);
+      exactoPI(esperar, [ri.r, ri.c.llamadas.length], ['desconocida', 0], nombre + ': acción desconocida ' + JSON.stringify(accion));
+    });
+  });
+  ['otra', 'agregar', ''].forEach((accion) => {
+    const i = estadoPI25();
+    const ri = acciones(i, accion, true);
+    exactoPI(esperar, [ri.r, ri.c.llamadas.length, JSON.stringify(i)], ['desconocida', 0, JSON.stringify(estadoPI25())], 'con iniciativa vigente: acción desconocida ' + JSON.stringify(accion));
+  });
+});
+
+prueba('X.30', 'Cronograma: escritura de la duración, el rango y las actividades tal como llegan (PI.20, PI.21, PI.26)', (esperar) => {
+  const V = cargarVistaCronogramaPI();
+  const aceptado = { aceptado: true, mensaje: null };
+  const rechazado = { aceptado: false, mensaje: TEXTO_DURACION };
+  // 1. La ruta de la duración.
+  ['iniciativas.0.actividades.0.duracion', 'iniciativas.2.actividades.49.duracion', 'iniciativas.12.actividades.3.duracion'].forEach((ruta) =>
+    exactoPI(esperar, V.RUTA_DURACION_PI.test(ruta), true, 'acepta ' + ruta));
+  ['iniciativas.0.actividades.0.inicio', 'iniciativas.0.actividades.0.duracion.x', 'xiniciativas.0.actividades.0.duracion', 'iniciativas.a.actividades.0.duracion',
+    'objetivos.0.actividades.0.duracion', 'iniciativas.0.actividades.duracion', 'iniciativas.0.actividades.0.duraciones', 'iniciativas.0.rango.inicial', ''].forEach((ruta) =>
+    exactoPI(esperar, V.RUTA_DURACION_PI.test(ruta), false, 'rechaza ' + JSON.stringify(ruta)));
+  // 2. PI.21: valores rechazados.
+  const p = estadoPI18();
+  p.iniciativaElegida = 0;
+  const antes = JSON.stringify(p);
+  ['0', '-2', '−2', '2.5', 'abc'].forEach((valor) => {
+    exactoPI(esperar, V.escribirCampoPI(p, 'iniciativas.0.actividades.1.duracion', valor), rechazado, 'se rechaza ' + valor);
+    exactoPI(esperar, [JSON.stringify(p), p.iniciativas[0].actividades[1].duracion], [antes, 5], 'la duración sigue en 5 tras ' + valor);
+  });
+  // 3. PI.21: valores aceptados, guardados tal como llegan.
+  [['1', '1'], ['5', '5'], [' 7 ', ' 7 '], ['', '']].forEach(([valor, guardado]) => {
+    exactoPI(esperar, V.escribirCampoPI(p, 'iniciativas.0.actividades.1.duracion', valor), aceptado, 'se acepta ' + JSON.stringify(valor));
+    exactoPI(esperar, p.iniciativas[0].actividades[1].duracion, guardado, 'queda guardado ' + JSON.stringify(guardado));
+  });
+  // 4. PI.20: con 50 actividades.
+  const q = estadoPI18();
+  q.iniciativas[0].actividades = actividadesEnBlanco(50).map((x) => Object.assign(x, { duracion: 1 }));
+  [0, 31, 49].forEach((k) => ['0', '2.5'].forEach((valor) => {
+    exactoPI(esperar, V.escribirCampoPI(q, 'iniciativas.0.actividades.' + k + '.duracion', valor), rechazado, 'actividad ' + (k + 1) + ': se rechaza ' + valor);
+    exactoPI(esperar, q.iniciativas[0].actividades[k].duracion, 1, 'actividad ' + (k + 1) + ': la duración no cambia');
+  }));
+  // 5. Lo que llega se guarda tal como llega (D5 y PI.26).
+  const r = estadoPI18();
+  [
+    ['iniciativas.0.rango.inicial', '2027-02-30', (x) => x.iniciativas[0].rango.inicial],
+    ['iniciativas.0.rango.final', 'mañana', (x) => x.iniciativas[0].rango.final],
+    ['iniciativas.0.rango.inicial', '2026-13-01', (x) => x.iniciativas[0].rango.inicial],
+    ['iniciativas.0.actividades.1.inicio', '2026-13-01', (x) => x.iniciativas[0].actividades[1].inicio],
+    ['iniciativas.0.actividades.1.inicio', '', (x) => x.iniciativas[0].actividades[1].inicio],
+    ['iniciativas.0.actividades.0.descripcion', '  Diseño  ', (x) => x.iniciativas[0].actividades[0].descripcion],
+    ['iniciativas.0.actividades.0.responsable', ' Ana ', (x) => x.iniciativas[0].actividades[0].responsable]
+  ].forEach(([ruta, valor, leer]) => {
+    exactoPI(esperar, V.escribirCampoPI(r, ruta, valor), aceptado, 'se acepta ' + ruta + ' = ' + JSON.stringify(valor));
+    exactoPI(esperar, leer(r), valor, 'queda tal cual ' + ruta);
+  });
+  // 6. La escala no cambia.
+  V.escribirCampoPI(r, 'escala.fuerte', ' 12 ');
+  exactoPI(esperar, r.escala.fuerte, '12', 'la escala se guarda sin espacios');
+});
+
+prueba('X.31', 'Cronograma: evaluación de la iniciativa elegida, mensajes del Excel y errores del Validador acotados (PI.17, PI.18, PI.21, PI.25, PI.26)', (esperar) => {
+  const V = cargarVistaCronogramaPI();
+  const evaluar = (pi) => V.evaluarCronogramaPI(pi);
+  const fines = (ev) => ev.resultado.actividades.map((x) => x.fin);
+  const barras = (ev) => ev.resultado.actividades.map((x) => x.barra);
+  const sinIniciativa = { estado: 'sinIniciativa', iniciativa: null, mensaje: TEXTO_SIN_INICIATIVA, errores: [], detalle: [], resultado: null };
+  // 1. PI.17 a.
+  [null, 5].forEach((k) => {
+    const pi = estadoPI18();
+    pi.iniciativaElegida = k;
+    const antes = JSON.stringify(pi);
+    exactoPI(esperar, evaluar(pi), sinIniciativa, 'sin iniciativa elegida (' + k + ')');
+    exactoPI(esperar, JSON.stringify(pi), antes, 'la evaluación no cambia pi');
+  });
+  const sd = estadoPI18();
+  sd.iniciativaElegida = 1;
+  sd.iniciativas[1].descripcion = '';
+  exactoPI(esperar, evaluar(sd), sinIniciativa, 'elegida sin descripción');
+  // 2. PI.17 b y PI.25: sin rango.
+  [{ inicial: '', final: '' }, { inicial: '2026-12-28', final: '' }, { inicial: '', final: '2027-01-10' }, { inicial: '  ', final: '2027-01-10' }].forEach((rango) => {
+    const ev = evaluar(estadoConRango(rango));
+    exactoPI(esperar, [ev.estado, ev.iniciativa, ev.mensaje, ev.errores, ev.detalle, ev.resultado.estadoRango], ['sinRango', 0, TEXTO_SIN_RANGO, [], [], 'sinRango'], 'sin rango ' + JSON.stringify(rango));
+    exactoPI(esperar, [fines(ev), barras(ev)], [FINES_PI18, [null, null, null]], 'sin rango: fines conservados y sin barras ' + JSON.stringify(rango));
+  });
+  // 3. PI.17 c, d, e y f.
+  const inv = estadoConRango({ inicial: '2027-01-10', final: '2027-01-05' });
+  const invAntes = JSON.stringify(inv);
+  const evInv = evaluar(inv);
+  exactoPI(esperar, [evInv.estado, evInv.mensaje, evInv.errores, evInv.detalle, evInv.resultado.estadoRango], ['rangoInvalido', '', ['La Fecha Inicial es Mayor que la Fecha Final'], [detalleCronograma(0, null)], 'invertido'], 'rango invertido');
+  exactoPI(esperar, JSON.stringify(inv), invAntes, 'la evaluación no cambia pi (rango invertido)');
+  [{ inicial: '2027-01-01', final: '2028-01-01' }, { inicial: '2028-01-01', final: '2028-12-31' }].forEach((rango) => {
+    const ev = evaluar(estadoConRango(rango));
+    exactoPI(esperar, [ev.estado, ev.errores, ev.detalle, ev.resultado.estadoRango], ['rangoInvalido', ['Esta plantilla solo permite proyectos de hasta 365 dias de duracion.'], [detalleCronograma(0, null)], 'excede365'], 'más de 365 días ' + JSON.stringify(rango));
+  });
+  const anio = evaluar(estadoConRango({ inicial: '2027-01-01', final: '2027-12-31' }));
+  exactoPI(esperar, [anio.estado, anio.mensaje, anio.errores, anio.detalle, anio.resultado.estadoRango, anio.resultado.columnas.length], ['ok', '', [], [], 'valido', 365], 'exactamente 365 días');
+  // 4. PI.18.
+  const ok = evaluar(estadoConRango({ inicial: '2026-12-28', final: '2027-01-10' }));
+  exactoPI(esperar, [ok.estado, ok.iniciativa, ok.mensaje, ok.errores, ok.detalle, ok.resultado.columnas.length], ['ok', 0, '', [], [], 14], 'PI.18: estado');
+  exactoPI(esperar, [fines(ok), barras(ok), ok.resultado.resumen], [FINES_PI18, BARRAS_PI18, { inicio: '2026-12-28', fin: '2027-01-13', inicioResaltado: false, finResaltado: true }], 'PI.18: fines, barras y resumen');
+  // 5. PI.26 a, b y c.
+  const f1 = estadoConRango({ inicial: '2027-02-30', final: '2027-01-10' });
+  const f1Antes = JSON.stringify(f1);
+  const e1 = evaluar(f1);
+  exactoPI(esperar, [e1.estado, e1.errores, e1.detalle, e1.resultado.estadoRango], ['rangoInvalido', ['Iniciativa 1: La Fecha Inicial no es una fecha válida.'], [detalleCronograma(0, null)], 'fechaInicialInvalida'], 'PI.26 a');
+  exactoPI(esperar, [fines(e1), barras(e1)], [FINES_PI18, [null, null, null]], 'PI.26 a: fines conservados sin barras');
+  exactoPI(esperar, JSON.stringify(f1), f1Antes, 'la evaluación no cambia pi (fecha inicial inválida)');
+  exactoPI(esperar, evaluar(estadoConRango({ inicial: '2026-12-28', final: 'mañana' })).errores, ['Iniciativa 1: La Fecha Final no es una fecha válida.'], 'PI.26 b');
+  exactoPI(esperar, evaluar(estadoConRango({ inicial: '2027-02-30', final: 'mañana' })).errores, ['Iniciativa 1: La Fecha Inicial y la Fecha Final no son fechas válidas.'], 'PI.26 c');
+  // 6. PI.26 d.
+  const d = estadoConRango({ inicial: '2026-12-28', final: '2027-01-10' });
+  d.iniciativas[0].actividades[1].inicio = '2026-13-01';
+  const dAntes = JSON.stringify(d);
+  const ed = evaluar(d);
+  exactoPI(esperar, [ed.estado, ed.errores, ed.detalle], ['ok', ['Iniciativa 1, Actividad 2: la fecha de inicio no es una fecha válida.'], [detalleCronograma(0, 1)]], 'PI.26 d');
+  exactoPI(esperar, [ed.resultado.actividades.map((x) => x.estado), fines(ed)], [['completa', 'invalida', 'completa'], [FINES_PI18[0], null, FINES_PI18[2]]], 'PI.26 d: estados y fines');
+  exactoPI(esperar, JSON.stringify(d), dAntes, 'la evaluación no cambia pi (actividad inválida)');
+  // 7. PI.26 e.
+  const e = estadoConRango({ inicial: '2026-12-28', final: '2027-01-10' });
+  e.iniciativas[0].actividades[0].duracion = 'dos';
+  const ee = evaluar(e);
+  exactoPI(esperar, [ee.errores, ee.detalle, ee.resultado.resumen], [['Iniciativa 1, Actividad 1: la duración debe ser un número entero mayor o igual que 1.'], [detalleCronograma(0, 0)], { inicio: '2026-12-31', fin: '2027-01-13', inicioResaltado: true, finResaltado: true }], 'PI.26 e');
+  // 8. PI.21: duración 1.
+  const u = estadoConRango({ inicial: '2026-12-28', final: '2027-01-10' });
+  u.iniciativas[0].actividades[1].duracion = '1';
+  const eu = evaluar(u);
+  exactoPI(esperar, [fines(eu)[1], barras(eu)[1]], ['2026-12-31', { desde: 4, hasta: 4 }], 'PI.21: duración 1');
+  // 9. Solo la iniciativa elegida.
+  const s = estadoConRango({ inicial: '2027-02-30', final: '2027-01-10' }, 0);
+  s.iniciativas[1].rango = { inicial: '2027-02-30', final: '2027-03-01' };
+  exactoPI(esperar, evaluar(s).errores, ['Iniciativa 1: La Fecha Inicial no es una fecha válida.'], 'elegida la 1: solo sus errores');
+  s.iniciativaElegida = 1;
+  const es = evaluar(s);
+  exactoPI(esperar, [es.errores, es.detalle], [['Iniciativa 2: La Fecha Inicial no es una fecha válida.'], [detalleCronograma(1, null)]], 'elegida la 2: solo sus errores');
+  s.iniciativas[1].rango = { inicial: '2027-02-01', final: '2027-02-10' };
+  const es2 = evaluar(s);
+  exactoPI(esperar, [es2.estado, es2.errores], ['ok', []], 'el error de otra iniciativa no entra');
+  // 10. Unidades independientes (D1).
+  const m = estadoPI18();
+  m.iniciativaElegida = 0;
+  m.objetivos[0].importancia = 'abc';
+  const evM = V.evaluarPI({ datos: { PI: m } });
+  exactoPI(esperar, Object.keys(evM), ['casa', 'cronograma'], 'evaluarPI devuelve casa y cronograma');
+  exactoPI(esperar, [evM.casa.estado, evM.cronograma.estado, evM.cronograma.errores], ['invalida', 'ok', []], 'Casa inválida y cronograma ok');
+  const w = estadoGuiaPI();
+  w.iniciativaElegida = 0;
+  w.iniciativas[0].rango = { inicial: '2027-01-10', final: '2027-01-05' };
+  const evW = V.evaluarPI({ datos: { PI: w } });
+  exactoPI(esperar, [evW.casa.estado, evW.cronograma.estado], ['ok', 'rangoInvalido'], 'Casa ok y cronograma inválido');
+});
+
+prueba('X.32', 'Cronograma: modelo de la pantalla, duración, fechas de fin y marcas de error (PI.16, PI.18, PI.20, PI.21, PI.25, PI.26)', (esperar) => {
+  const V = cargarVistaCronogramaPI();
+  const modelo = (pi) => V.modeloCronogramaPI(pi, V.evaluarCronogramaPI(pi));
+  const marcas = (fin) => ({ fin, inicioInvalido: false, duracionInvalida: false });
+  const RANGO = { inicial: '2026-12-28', final: '2027-01-10' };
+  // 1. PI.18.
+  exactoPI(esperar, modelo(estadoConRango(RANGO)), {
+    mensaje: '', errores: [], duracion: 'Duración: 14 días', invalidos: { inicial: false, final: false },
+    actividades: [marcas('30/12/2026'), marcas('04/01/2027'), marcas('13/01/2027')]
+  }, 'PI.18');
+  // 2. Duración en singular y en plural.
+  exactoPI(esperar, modelo(estadoConRango({ inicial: '2027-01-03', final: '2027-01-03' })).duracion, 'Duración: 1 día', 'un día');
+  exactoPI(esperar, modelo(estadoConRango({ inicial: '2027-01-01', final: '2027-01-17' })).duracion, 'Duración: 17 días', '17 días');
+  exactoPI(esperar, modelo(estadoConRango({ inicial: '2027-01-01', final: '2027-12-31' })).duracion, 'Duración: 365 días', '365 días');
+  [{ inicial: '2026-12-28', final: '' }, { inicial: '2027-01-10', final: '2027-01-05' }, { inicial: '2027-02-30', final: '2027-01-10' }, { inicial: '2027-01-01', final: '2028-01-01' }].forEach((rango) =>
+    exactoPI(esperar, modelo(estadoConRango(rango)).duracion, '', 'sin duración con ' + JSON.stringify(rango)));
+  exactoPI(esperar, modelo(estadoConRango(RANGO, null)).duracion, '', 'sin duración sin iniciativa elegida');
+  // 3. PI.21.
+  const t = estadoConRango(RANGO);
+  t.iniciativas[0].actividades[1].duracion = '1';
+  exactoPI(esperar, modelo(t).actividades[1].fin, '31/12/2026', 'PI.21: fin con duración 1');
+  // 4. PI.25.
+  const v = modelo(estadoConRango({ inicial: '', final: '' }));
+  exactoPI(esperar, [v.duracion, v.mensaje, v.actividades.map((x) => x.fin)], ['', TEXTO_SIN_RANGO, ['30/12/2026', '04/01/2027', '13/01/2027']], 'PI.25: rango vacío');
+  // 5. Incompletas.
+  const i1 = estadoConRango(RANGO);
+  i1.iniciativas[0].actividades[2].duracion = '';
+  exactoPI(esperar, modelo(i1).actividades[2], marcas(''), 'duración en blanco');
+  const i2 = estadoConRango(RANGO);
+  i2.iniciativas[0].actividades[2].inicio = '';
+  exactoPI(esperar, modelo(i2).actividades[2], marcas(''), 'inicio en blanco');
+  // 6. PI.26.
+  exactoPI(esperar, modelo(estadoConRango({ inicial: '2027-02-30', final: '2027-01-10' })).invalidos, { inicial: true, final: false }, 'inicial inválida');
+  exactoPI(esperar, modelo(estadoConRango({ inicial: '2026-12-28', final: 'mañana' })).invalidos, { inicial: false, final: true }, 'final inválida');
+  exactoPI(esperar, modelo(estadoConRango({ inicial: '2027-02-30', final: 'mañana' })).invalidos, { inicial: true, final: true }, 'las dos inválidas');
+  [{ inicial: '', final: '' }, { inicial: '2026-12-28', final: '' }, { inicial: '', final: '2027-01-10' }].forEach((rango) =>
+    exactoPI(esperar, modelo(estadoConRango(rango)).invalidos, { inicial: false, final: false }, 'un blanco no es inválido ' + JSON.stringify(rango)));
+  const p1 = estadoConRango(RANGO);
+  p1.iniciativas[0].actividades[1].inicio = '2026-13-01';
+  exactoPI(esperar, modelo(p1).actividades, [marcas('30/12/2026'), { fin: '', inicioInvalido: true, duracionInvalida: false }, marcas('13/01/2027')], 'inicio inválido de la actividad 2');
+  const p2 = estadoConRango(RANGO);
+  p2.iniciativas[0].actividades[0].duracion = 'dos';
+  exactoPI(esperar, modelo(p2).actividades[0], { fin: '', inicioInvalido: false, duracionInvalida: true }, 'duración inválida de la actividad 1');
+  // 7. Sin iniciativa elegida.
+  exactoPI(esperar, modelo(estadoConRango(RANGO, null)), {
+    mensaje: TEXTO_SIN_INICIATIVA, errores: [], duracion: '', invalidos: { inicial: false, final: false }, actividades: []
+  }, 'sin iniciativa elegida');
+  // 8. PI.20.
+  const g = estadoConRango({ inicial: '2027-01-01', final: '2027-12-31' });
+  g.iniciativas[0].actividades = actividadesEnBlanco(50).map((x, k) => Object.assign(x, k < 49 ? { inicio: '2027-01-01', duracion: 1 } : { inicio: '2027-03-15', duracion: 10 }));
+  const mg = modelo(g);
+  exactoPI(esperar, [mg.actividades.length, mg.actividades[0].fin, mg.actividades[49].fin, mg.duracion], [50, '01/01/2027', '24/03/2027', 'Duración: 365 días'], 'PI.20: 50 actividades');
+  // 9. Formato dd/mm/aaaa.
+  exactoPI(esperar, modelo(estadoConRango(RANGO)).actividades.every((x) => /^\d{2}\/\d{2}\/\d{4}$/.test(x.fin)), true, 'las fechas de fin salen en dd/mm/aaaa');
+});
+
+prueba('X.33', 'Cronograma: subnav, selector, rango, tabla de actividades y botones (PI.17, PI.20, PI.25, PI.26)', (esperar) => {
+  const V = cargarVistaCronogramaPI();
+  const atr = (n, clave) => n.atributos[clave];
+  const hay = (n, clave) => n.atributos[clave] !== undefined;
+  const nodosDe = (nodos) => { const raiz = nodoSimulado('div'); raiz.append(...nodos); return aplanarNodos(raiz); };
+  const lista = (pi) => nodosDe(V.formularioCronograma(pi));
+  const por = (nodos, clave, valor) => nodos.filter((n) => atr(n, clave) === valor);
+  const opciones = (nodos) => nodos.filter((n) => n.etiqueta === 'option').map((o) => [atr(o, 'value'), o.textContent, hay(o, 'selected')]);
+  const estadoDe = (nodos) => por(nodos, 'data-cronograma', 'mensaje')[0];
+  const erroresDe = (nodos) => por(nodos, 'data-cronograma', 'errores')[0];
+  const inputsRango = (nodos) => nodos.filter((n) => n.etiqueta === 'input' && hay(n, 'data-campo') && atr(n, 'data-campo').includes('.rango.'));
+  const filasDe = (nodos) => { const cuerpo = nodos.find((n) => n.etiqueta === 'tbody'); return cuerpo ? cuerpo.hijos : []; };
+  const finesDe = (nodos) => filasDe(nodos).map((fila) => aplanarNodos(fila).find((n) => atr(n, 'data-cronograma') === 'fin').textContent);
+  const botones = (nodos) => nodos.filter((n) => n.etiqueta === 'button').map((b) => [b.textContent, atr(b, 'data-accion'), atr(b, 'type'), hay(b, 'disabled')]);
+  const RANGO = { inicial: '2026-12-28', final: '2027-01-10' };
+  // 1. Sin iniciativa elegida.
+  const n1 = lista(estadoGuiaPI());
+  exactoPI(esperar, por(n1, 'data-cronograma', 'iniciativa').map((s) => [s.etiqueta, atr(s, 'aria-label')]), [['select', 'Iniciativa del cronograma']], 'un solo select de iniciativa');
+  exactoPI(esperar, opciones(n1), [['', TEXTO_SIN_INICIATIVA, true], ['0', 'Iniciativa 1: Plan de expansión', false], ['1', 'Iniciativa 2: Portal autoservicio', false], ['2', 'Iniciativa 3: Capacitación', false]], 'opciones del selector');
+  const m1 = estadoDe(n1);
+  exactoPI(esperar, [m1.etiqueta, m1.className, atr(m1, 'role'), m1.textContent, hay(m1, 'hidden')], ['p', 'aviso', 'status', TEXTO_SIN_INICIATIVA, false], 'mensaje de ausencia');
+  const er1 = erroresDe(n1);
+  exactoPI(esperar, [er1.etiqueta, er1.className, er1.hijos.length], ['div', 'cronograma-errores', 0], 'contenedor de errores vacío');
+  exactoPI(esperar, ['input', 'table', 'button'].map((e) => n1.filter((n) => n.etiqueta === e).length).concat([n1.filter((n) => hay(n, 'data-mensaje')).length, por(n1, 'data-cronograma', 'duracion').length]), [0, 0, 0, 0, 0], 'sin campos, tabla, botones ni mensajes de actividades');
+  // 2. El número es el de la lista completa.
+  const g2 = estadoGuiaPI();
+  g2.iniciativas[1].descripcion = '  ';
+  exactoPI(esperar, opciones(lista(g2)), [['', TEXTO_SIN_INICIATIVA, true], ['0', 'Iniciativa 1: Plan de expansión', false], ['2', 'Iniciativa 3: Capacitación', false]], 'opciones sin la iniciativa sin descripción');
+  // 3. Iniciativa 0 elegida (PI.18).
+  const n3 = lista(estadoConRango(RANGO));
+  exactoPI(esperar, opciones(n3).map((o) => [o[0], o[2]]), [['', false], ['0', true], ['1', false], ['2', false]], 'la opción 0 elegida');
+  const m3 = estadoDe(n3);
+  exactoPI(esperar, [m3.textContent, hay(m3, 'hidden')], ['', true], 'sin mensaje de ausencia');
+  const d3 = por(n3, 'data-cronograma', 'duracion')[0];
+  exactoPI(esperar, [d3.textContent, hay(d3, 'hidden')], ['Duración: 14 días', false], 'duración visible');
+  exactoPI(esperar, inputsRango(n3).map((i) => [atr(i, 'type'), atr(i, 'data-campo'), atr(i, 'value'), atr(i, 'aria-label'), hay(i, 'aria-invalid')]),
+    [['date', 'iniciativas.0.rango.inicial', '2026-12-28', 'Fecha Inicial del rango temporal', false], ['date', 'iniciativas.0.rango.final', '2027-01-10', 'Fecha Final del rango temporal', false]], 'campos del rango');
+  exactoPI(esperar, n3.filter((n) => n.etiqueta === 'th').map((h) => h.textContent), ['N.º', 'Actividad', 'Responsable', 'Inicio', 'Duración (días)', 'Fin'], 'encabezados de la tabla');
+  exactoPI(esperar, filasDe(n3).length, 3, 'tres filas');
+  const fila2 = aplanarNodos(filasDe(n3)[1]);
+  exactoPI(esperar, filasDe(n3)[1].hijos[0].hijos[0], '2', 'número de la fila 2');
+  const campoDe = (nodos, l, nombre) => nodos.find((n) => atr(n, 'data-campo') === 'iniciativas.0.actividades.' + l + '.' + nombre);
+  const campo = (nodos, nombre) => campoDe(nodos, 1, nombre);
+  exactoPI(esperar, ['descripcion', 'responsable', 'inicio', 'duracion'].map((c) => [atr(campo(fila2, c), 'type'), atr(campo(fila2, c), 'value')]), [['text', 'Desarrollo'], ['text', 'Luis'], ['date', '2026-12-31'], ['text', '5']], 'campos de la fila 2');
+  exactoPI(esperar, [atr(campo(fila2, 'duracion'), 'inputmode'), campo(fila2, 'duracion').className, atr(campo(fila2, 'descripcion'), 'aria-label'), atr(campo(fila2, 'duracion'), 'aria-label')], ['numeric', 'duracion-pi', 'Descripción de la actividad 2', 'Duración en días de la actividad 2'], 'atributos de la fila 2');
+  const fin2 = fila2.find((n) => atr(n, 'data-cronograma') === 'fin');
+  exactoPI(esperar, [fin2.etiqueta, fin2.className, atr(fin2, 'data-actividad'), fin2.textContent], ['span', 'fin-pi', '1', '04/01/2027'], 'Fin de la fila 2');
+  exactoPI(esperar, finesDe(n3), ['30/12/2026', '04/01/2027', '13/01/2027'], 'fines de las tres filas');
+  // 4. Botones.
+  exactoPI(esperar, botones(n3), [
+    ['Borrar Linea de Tiempo', 'borrarLineaDeTiempo', 'button', false], ['+ Agregar actividad', 'agregarActividad', 'button', false],
+    ['− Quitar la última actividad', 'quitarActividad', 'button', false], ['Eliminar Actividades', 'eliminarActividades', 'button', false]
+  ], 'botones con la iniciativa 0 elegida');
+  const mens = n3.filter((n) => hay(n, 'data-mensaje'));
+  exactoPI(esperar, mens.map((x) => [x.etiqueta, atr(x, 'data-mensaje'), x.className, atr(x, 'role'), hay(x, 'hidden'), x.textContent]), [['p', 'actividades', 'aviso', 'alert', true, '']], 'un solo mensaje de actividades');
+  // 5. Con 0 actividades.
+  const s5 = estadoConRango(RANGO);
+  s5.iniciativas[0].actividades = [];
+  const n5 = lista(s5);
+  const vacio = n5.find((n) => n.className === 'pista' && n.textContent === 'Todavía no hay actividades.');
+  exactoPI(esperar, [n5.filter((n) => n.etiqueta === 'table').length, vacio !== undefined && vacio.etiqueta === 'p'], [0, true], 'sin tabla y con el texto de ausencia');
+  exactoPI(esperar, botones(n5).map((b) => [b[1], b[3]]), [['borrarLineaDeTiempo', false], ['agregarActividad', false], ['quitarActividad', true], ['eliminarActividades', true]], 'botones con 0 actividades');
+  // 6. Con 50 actividades.
+  const s6 = estadoConRango(RANGO);
+  s6.iniciativas[0].actividades = actividadesEnBlanco(50);
+  const n6 = lista(s6);
+  const spans6 = n6.filter((n) => atr(n, 'data-cronograma') === 'fin');
+  exactoPI(esperar, [filasDe(n6).length, atr(spans6[49], 'data-actividad'), botones(n6).find((b) => b[1] === 'agregarActividad')[3]], [50, '49', false], 'PI.20: 50 filas y el + sigue habilitado');
+  // 7. Sin rango (PI.17 b).
+  const n7 = lista(estadoConRango({ inicial: '2026-12-28', final: '' }));
+  const m7 = estadoDe(n7);
+  const d7 = por(n7, 'data-cronograma', 'duracion')[0];
+  exactoPI(esperar, [m7.textContent, hay(m7, 'hidden'), hay(d7, 'hidden'), d7.textContent], [TEXTO_SIN_RANGO, false, true, ''], 'sin rango: mensaje y duración');
+  exactoPI(esperar, [atr(inputsRango(n7)[1], 'value'), finesDe(n7), botones(n7)[0][3]], ['', ['30/12/2026', '04/01/2027', '13/01/2027'], false], 'sin rango: campo final vacío, fines conservados y el botón de borrar habilitado');
+  exactoPI(esperar, botones(lista(estadoConRango({ inicial: '', final: '' })))[0], ['Borrar Linea de Tiempo', 'borrarLineaDeTiempo', 'button', false], 'PI.25: con el rango totalmente vacío el botón de borrar sigue habilitado');
+  // 8. Rango no válido.
+  const n8 = lista(estadoConRango({ inicial: '2027-02-30', final: '2027-01-10' }));
+  const er8 = erroresDe(n8);
+  exactoPI(esperar, inputsRango(n8).map((i) => atr(i, 'aria-invalid')), ['true', undefined], 'PI.26 a: solo la fecha inicial marcada');
+  exactoPI(esperar, [er8.hijos.length, er8.hijos[0].etiqueta, atr(er8.hijos[0], 'role'), er8.hijos[0].hijos.map((li) => li.textContent)], [1, 'ul', 'alert', ['Iniciativa 1: La Fecha Inicial no es una fecha válida.']], 'PI.26 a: la lista roja');
+  exactoPI(esperar, [hay(estadoDe(n8), 'hidden'), hay(por(n8, 'data-cronograma', 'duracion')[0], 'hidden'), por(n8, 'data-cronograma', 'duracion')[0].textContent], [true, true, ''], 'PI.26 a: mensaje y duración ocultos');
+  const n8c = lista(estadoConRango({ inicial: '2027-02-30', final: 'mañana' }));
+  exactoPI(esperar, inputsRango(n8c).map((i) => atr(i, 'aria-invalid')), ['true', 'true'], 'PI.26 c: las dos marcadas');
+  const n8i = lista(estadoConRango({ inicial: '2027-01-10', final: '2027-01-05' }));
+  exactoPI(esperar, [erroresDe(n8i).hijos[0].hijos.map((li) => li.textContent), inputsRango(n8i).map((i) => hay(i, 'aria-invalid'))], [['La Fecha Inicial es Mayor que la Fecha Final'], [false, false]], 'PI.17 c: invertido, sin marcas');
+  // 9. Actividad inválida.
+  const s9 = estadoConRango(RANGO);
+  s9.iniciativas[0].actividades[1].inicio = '2026-13-01';
+  const n9 = lista(s9);
+  const f9 = aplanarNodos(filasDe(n9)[1]);
+  exactoPI(esperar, [atr(campo(f9, 'inicio'), 'aria-invalid'), hay(campo(f9, 'duracion'), 'aria-invalid'), finesDe(n9)], ['true', false, ['30/12/2026', '', '13/01/2027']], 'PI.26 d: marcas y fines');
+  exactoPI(esperar, erroresDe(n9).hijos[0].hijos.map((li) => li.textContent), ['Iniciativa 1, Actividad 2: la fecha de inicio no es una fecha válida.'], 'PI.26 d: el error');
+  const s9e = estadoConRango(RANGO);
+  s9e.iniciativas[0].actividades[0].duracion = 'dos';
+  const n9e = lista(s9e);
+  const f9e = aplanarNodos(filasDe(n9e)[0]);
+  exactoPI(esperar, [atr(campoDe(f9e, 0, 'duracion'), 'aria-invalid'), hay(campoDe(f9e, 0, 'inicio'), 'aria-invalid'), finesDe(n9e)[0]], ['true', false, ''], 'PI.26 e: marcas y fin');
+  // 10. Nada choca con la Casa ni con las reglas CSS.
+  const formaCampo = /^iniciativas\.0\.(rango\.(inicial|final)|actividades\.(\d+)\.(descripcion|responsable|inicio|duracion))$/;
+  [[n1, 0], [n3, 3], [n8, 3]].forEach(([nodos, cantidad], k) => {
+    const caso = 'caso ' + (k + 1);
+    esperar(nodos.every((n) => !String(n.className || '').split(/\s+/).some((t) => ['errores', 'resultados', 'grafico'].includes(t))), caso + ': ninguna clase errores, resultados ni grafico');
+    esperar(nodos.every((n) => ['data-casa', 'data-objetivo', 'data-nivel', 'data-ficha-lista', 'data-ficha'].every((a) => !hay(n, a))), caso + ': ningún gancho de la Casa');
+    esperar(nodos.filter((n) => hay(n, 'data-campo')).every((n) => { const m = formaCampo.exec(atr(n, 'data-campo')); return m !== null && (m[3] === undefined || Number(m[3]) < cantidad); }), caso + ': todo data-campo tiene la forma esperada');
+    esperar(nodos.filter((n) => hay(n, 'data-accion')).every((n) => ['borrarLineaDeTiempo', 'agregarActividad', 'quitarActividad', 'eliminarActividades'].includes(atr(n, 'data-accion'))), caso + ': todo data-accion es de las cuatro');
+    esperar(nodos.filter((n) => hay(n, 'data-mensaje')).every((n) => atr(n, 'data-mensaje') === 'actividades'), caso + ': el único data-mensaje es actividades');
+  });
+  // 11. El subnav y los dos grupos de pantalla.
+  try {
+    const pi = estadoConRango(RANGO);
+    V.estadoPantallaPI.pantalla = 'casa';
+    const a = V.formularioPI(pi);
+    exactoPI(esperar, a.length, 3, 'formularioPI devuelve tres nodos');
+    exactoPI(esperar, [a[0].etiqueta, a[0].className, atr(a[0], 'role'), atr(a[0], 'aria-label')], ['div', 'subnav-pi', 'group', 'Pantallas de Priorización de Iniciativas'], 'el subnav');
+    exactoPI(esperar, a[0].hijos.map((b) => [b.etiqueta, atr(b, 'type'), atr(b, 'data-accion'), atr(b, 'data-pantalla'), b.textContent, atr(b, 'aria-current')]),
+      [['button', 'button', 'pantallaPI', 'casa', 'Casa', 'true'], ['button', 'button', 'pantallaPI', 'cronograma', 'Cronograma', 'false']], 'botones del subnav con la Casa activa');
+    exactoPI(esperar, [atr(a[1], 'data-pantalla-grupo'), hay(a[1], 'hidden'), atr(a[2], 'data-pantalla-grupo'), hay(a[2], 'hidden')], ['casa', false, 'cronograma', true], 'grupos con la Casa activa');
+    exactoPI(esperar, [a[1].hijos.length, a[2].hijos.length], [V.formularioCasa(pi).length, V.formularioCronograma(pi).length], 'los grupos traen los formularios completos');
+    V.estadoPantallaPI.pantalla = 'cronograma';
+    const b = V.formularioPI(pi);
+    exactoPI(esperar, b[0].hijos.map((x) => atr(x, 'aria-current')), ['false', 'true'], 'botones del subnav con el Cronograma activo');
+    exactoPI(esperar, [hay(b[1], 'hidden'), hay(b[2], 'hidden')], [true, false], 'grupos con el Cronograma activo');
+  } finally {
+    V.estadoPantallaPI.pantalla = 'casa';
+  }
+});
+
+prueba('X.34', 'El cronograma en el código: una sola llamada al dibujo, el cableado, las pantallas, el CSS y los nombres nuevos', (esperar) => {
+  const guion = scriptPorId('app');
+  const cuenta = (parte) => guion.split(parte).length - 1;
+  const cuerpoDe = (nombre) => {
+    const resto = guion.slice(guion.indexOf('function ' + nombre + '(') + 10);
+    return resto.slice(0, resto.search(/\n    (function |const )/));
+  };
+  // 1. Los literales aparecen una sola vez.
+  ['Se llegó al número máximo de Actividades', TEXTO_SIN_INICIATIVA, TEXTO_SIN_RANGO, CONFIRMA_BORRAR, CONFIRMA_QUITAR, CONFIRMA_ELIMINAR,
+    'Borrar Linea de Tiempo', 'Eliminar Actividades', '+ Agregar actividad', '− Quitar la última actividad', 'Todavía no hay actividades.', 'Rango temporal estimado'
+  ].forEach((literal) => exactoPI(esperar, cuenta(literal), 1, 'aparece una vez: ' + literal));
+  // 2. La única llamada al dibujo.
+  exactoPI(esperar, cuenta('.dibujarCronograma('), 1, '.dibujarCronograma( aparece una vez');
+  esperar(cuerpoDe('sincronizarCronogramaPI').includes('.dibujarCronograma('), 'esa llamada debía estar en sincronizarCronogramaPI');
+  // 3. El cableado.
+  [
+    "if (evento.type === 'change' && objetivo.dataset.cronograma === 'iniciativa') {",
+    'elegirIniciativaCronogramaPI(objetivo.value);',
+    "if (RUTA_DURACION_PI.test(campo) && evento.type === 'input') return;",
+    "mostrarMensajePI(campo.startsWith('escala.') ? 'escala' : 'actividades', escritura.mensaje);",
+    'alEscribirCronogramaPI(campo);',
+    "case 'pantallaPI':",
+    'mostrarPantallaPI(boton.dataset.pantalla);',
+    "case 'agregarActividad':",
+    "case 'quitarActividad':",
+    "case 'eliminarActividades':",
+    "case 'borrarLineaDeTiempo':",
+    'ejecutarAccionCronogramaPI(boton.dataset.accion);',
+    "case 'PI': nodos = formularioPI(datos); break;",
+    "if (matriz === 'PI') sincronizarPantallaPI();",
+    'return { casa: evaluarCasaPI(estado.datos.PI), cronograma: evaluarCronogramaPI(estado.datos.PI) };'
+  ].forEach((linea) => exactoPI(esperar, cuenta(linea), 1, 'aparece una vez: ' + linea));
+  exactoPI(esperar, cuenta("matriz !== 'PI') seccionDe(matriz).querySelector('.grafico').replaceChildren();"), 2, 'el vaciado del gráfico excluye a PI en sus dos ramas');
+  // 4. Orden dentro de despacharEvento.
+  const posEscritura = guion.indexOf('const escritura = escribirCampoPI(');
+  const posAl = guion.indexOf('alEscribirCronogramaPI(campo);');
+  const posGuardado = guion.lastIndexOf('guardarEstado(estado);', posAl);
+  esperar(posEscritura >= 0 && posEscritura < posGuardado && posGuardado < posAl, 'alEscribirCronogramaPI va después de escribir y de guardar');
+  esperar(posAl < guion.indexOf("if (!campo.includes('.ficha.')) actualizarMatriz(matriz);"), 'alEscribirCronogramaPI va antes del recálculo de la Casa');
+  const posEscala = guion.indexOf("if (campo.startsWith('escala.') && evento.type === 'input') return;");
+  const posDuracion = guion.indexOf("if (RUTA_DURACION_PI.test(campo) && evento.type === 'input') return;");
+  esperar(posEscala >= 0 && posEscala < posDuracion && posDuracion < posEscritura, 'el guardia de la duración va después del de la escala y antes de escribir');
+  // 5. Cuerpos de las funciones de pantalla.
+  const tiene = (nombre, presentes, ausentes) => {
+    const cuerpo = cuerpoDe(nombre);
+    presentes.forEach((parte) => esperar(cuerpo.includes(parte), nombre + ' debía contener ' + parte));
+    ausentes.forEach((parte) => esperar(!cuerpo.includes(parte), nombre + ' no debía contener ' + parte));
+  };
+  tiene('alEscribirCronogramaPI', [], ['actualizarMatriz(', 'renderFormulario(', 'guardarEstado(']);
+  tiene('mostrarPantallaPI', ['reconstruirCronogramaPI();'], ['guardarEstado(', 'actualizarMatriz(']);
+  tiene('sincronizarCronogramaPI', ['replaceChildren('], ['formularioCronograma(', 'guardarEstado(', 'actualizarMatriz(']);
+  tiene('sincronizarPantallaPI', ['sincronizarCronogramaPI(', "'.errores'", "'.resultados'", "'.grafico'", '[data-pantalla-grupo="casa"]', '[data-pantalla-grupo="cronograma"]', 'aria-current'], ['guardarEstado(']);
+  tiene('reconstruirCronogramaPI', ['formularioCronograma(estado.datos.PI)'], ['guardarEstado(']);
+  tiene('elegirIniciativaCronogramaPI', ['limpiarMensajesPI();', 'guardarEstado(estado);', 'reconstruirCronogramaPI();'], ['actualizarMatriz(']);
+  tiene('ejecutarAccionCronogramaPI', ['limpiarMensajesPI();', 'guardarEstado(estado);', 'reconstruirCronogramaPI();', 'confirmarAccion'], ['actualizarMatriz(']);
+  // 6. Las funciones puras y los constructores no tocan el navegador.
+  ['actividadNuevaPI', 'iniciativaElegidaVigentePI', 'iniciativasConDescripcionPI', 'accionCronogramaPI', 'evaluarCronogramaPI', 'modeloCronogramaPI', 'formularioCronograma', 'formularioPI'].forEach((nombre) =>
+    tiene(nombre, [], ['Date', 'document', 'window', 'localStorage', 'innerHTML', 'setTimeout', 'setInterval', 'Math.random', 'eval(', 'confirm(']));
+  // 7. Los 21 nombres nuevos se declaran una vez.
+  ['MAXIMO_ACTIVIDADES_PI', 'MENSAJE_MAXIMO_ACTIVIDADES_PI', 'MENSAJES_ESTADO_CRONOGRAMA_PI', 'CONFIRMACIONES_CRONOGRAMA_PI', 'RUTA_DURACION_PI', 'estadoPantallaPI'].forEach((nombre) =>
+    exactoPI(esperar, cuenta('\n    const ' + nombre + ' '), 1, 'const declarada una vez: ' + nombre));
+  ['actividadNuevaPI', 'iniciativaElegidaVigentePI', 'iniciativasConDescripcionPI', 'accionCronogramaPI', 'evaluarCronogramaPI', 'modeloCronogramaPI', 'formularioCronograma', 'formularioPI',
+    'sincronizarPantallaPI', 'mostrarPantallaPI', 'reconstruirCronogramaPI', 'sincronizarCronogramaPI', 'elegirIniciativaCronogramaPI', 'ejecutarAccionCronogramaPI', 'alEscribirCronogramaPI'].forEach((nombre) =>
+    exactoPI(esperar, cuenta('\n    function ' + nombre + '('), 1, 'función declarada una vez: ' + nombre));
+  // 8. El CSS.
+  const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+  [
+    '    /* Priorización de Iniciativas (PI): la pantalla del cronograma */',
+    '    .subnav-pi { display: flex; gap: 0.35rem; margin: 0 0 1rem; }',
+    '    .subnav-pi button[aria-current="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }',
+    '    .cronograma-errores ul { margin: 0.5rem 0; padding: 0.5rem 0.5rem 0.5rem 1.75rem; background: #fdecea; border: 1px solid #f1a9a0; border-radius: 4px; color: #7a1c14; }',
+    '    .cronograma-rango label { display: inline-block; margin: 0 1rem 0.5rem 0; }',
+    '    input.duracion-pi { width: 4.5rem; }',
+    '    .fin-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }'
+  ].forEach((linea) => exactoPI(esperar, css.split(linea + '\n').length - 1, 1, 'la regla aparece una vez: ' + linea.trim()));
+  esperar(css.indexOf('/* Priorización de Iniciativas (PI): la pantalla del cronograma */') > css.indexOf('.g-texto-error { fill: #7a1c14; }'), 'el bloque nuevo viene después de la última regla del cronograma');
+  // 9. Comentarios desactualizados.
+  ['Por ahora solo existe la Casa', 'commit 8 de la Construction II del Módulo 4', 'El cronograma y el seguimiento llegan en commits posteriores'].forEach((viejo) =>
+    exactoPI(esperar, cuenta(viejo), 0, 'ya no existe: ' + viejo));
+  // 10. El marcado no cambia.
+  const marcado = html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<script[\s\S]*?<\/script>/g, '');
+  ['subnav-pi', 'data-cronograma', 'data-pantalla-grupo'].forEach((parte) => esperar(!marcado.includes(parte), 'el marcado no debía contener ' + parte));
 });
 
 // ---------------------------------------------------------------------------
