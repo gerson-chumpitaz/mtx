@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -3503,7 +3503,7 @@ prueba('X.31', 'Cronograma: evaluación de la iniciativa elegida, mensajes del E
   m.iniciativaElegida = 0;
   m.objetivos[0].importancia = 'abc';
   const evM = V.evaluarPI({ datos: { PI: m } });
-  exactoPI(esperar, Object.keys(evM), ['casa', 'cronograma'], 'evaluarPI devuelve casa y cronograma');
+  exactoPI(esperar, Object.keys(evM), ['casa', 'cronograma', 'seguimiento'], 'evaluarPI devuelve casa, cronograma y seguimiento');
   exactoPI(esperar, [evM.casa.estado, evM.cronograma.estado, evM.cronograma.errores], ['invalida', 'ok', []], 'Casa inválida y cronograma ok');
   const w = estadoGuiaPI();
   w.iniciativaElegida = 0;
@@ -3605,7 +3605,7 @@ prueba('X.33', 'Cronograma: subnav, selector, rango, tabla de actividades y boto
   exactoPI(esperar, [d3.textContent, hay(d3, 'hidden')], ['Duración: 14 días', false], 'duración visible');
   exactoPI(esperar, inputsRango(n3).map((i) => [atr(i, 'type'), atr(i, 'data-campo'), atr(i, 'value'), atr(i, 'aria-label'), hay(i, 'aria-invalid')]),
     [['date', 'iniciativas.0.rango.inicial', '2026-12-28', 'Fecha Inicial del rango temporal', false], ['date', 'iniciativas.0.rango.final', '2027-01-10', 'Fecha Final del rango temporal', false]], 'campos del rango');
-  exactoPI(esperar, n3.filter((n) => n.etiqueta === 'th').map((h) => h.textContent), ['N.º', 'Actividad', 'Responsable', 'Inicio', 'Duración (días)', 'Fin'], 'encabezados de la tabla');
+  exactoPI(esperar, n3.filter((n) => n.etiqueta === 'th').map((h) => h.textContent), ['N.º', 'Actividad', 'Responsable', 'Inicio', 'Duración (días)', 'Fin', 'Seguimiento'], 'encabezados de la tabla');
   exactoPI(esperar, filasDe(n3).length, 3, 'tres filas');
   const fila2 = aplanarNodos(filasDe(n3)[1]);
   exactoPI(esperar, filasDe(n3)[1].hijos[0].hijos[0], '2', 'número de la fila 2');
@@ -3618,7 +3618,7 @@ prueba('X.33', 'Cronograma: subnav, selector, rango, tabla de actividades y boto
   exactoPI(esperar, finesDe(n3), ['30/12/2026', '04/01/2027', '13/01/2027'], 'fines de las tres filas');
   // 4. Botones.
   exactoPI(esperar, botones(n3), [
-    ['Borrar Linea de Tiempo', 'borrarLineaDeTiempo', 'button', false], ['+ Agregar actividad', 'agregarActividad', 'button', false],
+    ['Borrar Linea de Tiempo', 'borrarLineaDeTiempo', 'button', false], ['Seguimiento', 'abrirSeguimiento', 'button', false], ['Seguimiento', 'abrirSeguimiento', 'button', false], ['Seguimiento', 'abrirSeguimiento', 'button', false], ['+ Agregar actividad', 'agregarActividad', 'button', false],
     ['− Quitar la última actividad', 'quitarActividad', 'button', false], ['Eliminar Actividades', 'eliminarActividades', 'button', false]
   ], 'botones con la iniciativa 0 elegida');
   const mens = n3.filter((n) => hay(n, 'data-mensaje'));
@@ -3672,7 +3672,7 @@ prueba('X.33', 'Cronograma: subnav, selector, rango, tabla de actividades y boto
     esperar(nodos.every((n) => !String(n.className || '').split(/\s+/).some((t) => ['errores', 'resultados', 'grafico'].includes(t))), caso + ': ninguna clase errores, resultados ni grafico');
     esperar(nodos.every((n) => ['data-casa', 'data-objetivo', 'data-nivel', 'data-ficha-lista', 'data-ficha'].every((a) => !hay(n, a))), caso + ': ningún gancho de la Casa');
     esperar(nodos.filter((n) => hay(n, 'data-campo')).every((n) => { const m = formaCampo.exec(atr(n, 'data-campo')); return m !== null && (m[3] === undefined || Number(m[3]) < cantidad); }), caso + ': todo data-campo tiene la forma esperada');
-    esperar(nodos.filter((n) => hay(n, 'data-accion')).every((n) => ['borrarLineaDeTiempo', 'agregarActividad', 'quitarActividad', 'eliminarActividades'].includes(atr(n, 'data-accion'))), caso + ': todo data-accion es de las cuatro');
+    esperar(nodos.filter((n) => hay(n, 'data-accion')).every((n) => ['borrarLineaDeTiempo', 'agregarActividad', 'quitarActividad', 'eliminarActividades', 'abrirSeguimiento'].includes(atr(n, 'data-accion'))), caso + ': todo data-accion es de las cinco');
     esperar(nodos.filter((n) => hay(n, 'data-mensaje')).every((n) => atr(n, 'data-mensaje') === 'actividades'), caso + ': el único data-mensaje es actividades');
   });
   // 11. El subnav y los dos grupos de pantalla.
@@ -3680,7 +3680,7 @@ prueba('X.33', 'Cronograma: subnav, selector, rango, tabla de actividades y boto
     const pi = estadoConRango(RANGO);
     V.estadoPantallaPI.pantalla = 'casa';
     const a = V.formularioPI(pi);
-    exactoPI(esperar, a.length, 3, 'formularioPI devuelve tres nodos');
+    exactoPI(esperar, a.length, 4, 'formularioPI devuelve cuatro nodos');
     exactoPI(esperar, [a[0].etiqueta, a[0].className, atr(a[0], 'role'), atr(a[0], 'aria-label')], ['div', 'subnav-pi', 'group', 'Pantallas de Priorización de Iniciativas'], 'el subnav');
     exactoPI(esperar, a[0].hijos.map((b) => [b.etiqueta, atr(b, 'type'), atr(b, 'data-accion'), atr(b, 'data-pantalla'), b.textContent, atr(b, 'aria-current')]),
       [['button', 'button', 'pantallaPI', 'casa', 'Casa', 'true'], ['button', 'button', 'pantallaPI', 'cronograma', 'Cronograma', 'false']], 'botones del subnav con la Casa activa');
@@ -3714,7 +3714,7 @@ prueba('X.34', 'El cronograma en el código: una sola llamada al dibujo, el cabl
     "if (evento.type === 'change' && objetivo.dataset.cronograma === 'iniciativa') {",
     'elegirIniciativaCronogramaPI(objetivo.value);',
     "if (RUTA_DURACION_PI.test(campo) && evento.type === 'input') return;",
-    "mostrarMensajePI(campo.startsWith('escala.') ? 'escala' : 'actividades', escritura.mensaje);",
+    "mostrarMensajePI(campo.startsWith('escala.') ? 'escala' : (campo.includes('.avances.') ? 'avances' : 'actividades'), escritura.mensaje);",
     'alEscribirCronogramaPI(campo);',
     "case 'pantallaPI':",
     'mostrarPantallaPI(boton.dataset.pantalla);',
@@ -3725,7 +3725,7 @@ prueba('X.34', 'El cronograma en el código: una sola llamada al dibujo, el cabl
     'ejecutarAccionCronogramaPI(boton.dataset.accion);',
     "case 'PI': nodos = formularioPI(datos); break;",
     "if (matriz === 'PI') sincronizarPantallaPI();",
-    'return { casa: evaluarCasaPI(estado.datos.PI), cronograma: evaluarCronogramaPI(estado.datos.PI) };'
+    'return { casa: evaluarCasaPI(estado.datos.PI), cronograma: evaluarCronogramaPI(estado.datos.PI), seguimiento: evaluarSeguimientoPI(estado.datos.PI, indiceActividad) };'
   ].forEach((linea) => exactoPI(esperar, cuenta(linea), 1, 'aparece una vez: ' + linea));
   exactoPI(esperar, cuenta("matriz !== 'PI') seccionDe(matriz).querySelector('.grafico').replaceChildren();"), 2, 'el vaciado del gráfico excluye a PI en sus dos ramas');
   // 4. Orden dentro de despacharEvento.
@@ -3772,11 +3772,585 @@ prueba('X.34', 'El cronograma en el código: una sola llamada al dibujo, el cabl
   ].forEach((linea) => exactoPI(esperar, css.split(linea + '\n').length - 1, 1, 'la regla aparece una vez: ' + linea.trim()));
   esperar(css.indexOf('/* Priorización de Iniciativas (PI): la pantalla del cronograma */') > css.indexOf('.g-texto-error { fill: #7a1c14; }'), 'el bloque nuevo viene después de la última regla del cronograma');
   // 9. Comentarios desactualizados.
-  ['Por ahora solo existe la Casa', 'commit 8 de la Construction II del Módulo 4', 'El cronograma y el seguimiento llegan en commits posteriores'].forEach((viejo) =>
+  ['Por ahora solo existe la Casa', 'el seguimiento llega en un commit posterior', 'El cronograma y el seguimiento llegan en commits posteriores'].forEach((viejo) =>
     exactoPI(esperar, cuenta(viejo), 0, 'ya no existe: ' + viejo));
   // 10. El marcado no cambia.
   const marcado = html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<script[\s\S]*?<\/script>/g, '');
   ['subnav-pi', 'data-cronograma', 'data-pantalla-grupo'].forEach((parte) => esperar(!marcado.includes(parte), 'el marcado no debía contener ' + parte));
+});
+
+// ---------------------------------------------------------------------------
+// Commit 8 de la Construction II del Módulo 4: la Vista del Seguimiento (X.35 a X.39). Los valores esperados se transcriben de la
+// especificación del commit y de las pruebas PI.21 a PI.27 de "Elaboration I — Módulo 4" de VUP.md. La suite no ejecuta eventos ni el
+// DOM real: comprueba las funciones puras, los constructores de nodos sobre el DOM simulado y el cableado leyendo el texto del script.
+// ---------------------------------------------------------------------------
+
+function cargarVistaSeguimientoPI() {
+  const contexto = vm.createContext({ console });
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ MAXIMO_AVANCES_PI, MENSAJE_MAXIMO_AVANCES_PI, CONFIRMACION_QUITAR_AVANCE_PI, TEXTOS_SEGUIMIENTO_PI, RUTA_FECHA_AVANCE_PI, RUTA_PORCENTAJE_AVANCE_PI, estadoPantallaPI, avanceNuevoPI, actividadSeguimientoVigentePI, accionSeguimientoPI, evaluarSeguimientoPI, porcentajeSeguimientoPI, modeloSeguimientoPI, pestanaActivaPI, formularioSeguimiento, formularioCronograma, formularioPI, escribirCampoPI, evaluarPI });',
+    contexto
+  );
+  // document se asigna después de cargar el script: así la rutina de arranque no corre.
+  contexto.document = { createElement: nodoSimulado };
+  return interfaz;
+}
+// Estado de la prueba PI.22: los tres casos de avances, uno por actividad de la iniciativa 1 (el caso A ya viene en estadoPI18).
+const estadoPI22 = () => {
+  const e = estadoPI25();
+  e.iniciativas[0].actividades[0].avances = [
+    { fecha: '2026-12-30', comentario: 'Revisión', porcentaje: 20 }, { fecha: '2026-12-28', comentario: 'Sin dato', porcentaje: '' }, { fecha: '2026-12-29', comentario: 'Entrega', porcentaje: 30 }
+  ];
+  e.iniciativas[0].actividades[2].avances = [{ fecha: '2027-01-09', comentario: 'Primera', porcentaje: 60 }, { fecha: '2027-01-12', comentario: 'Segunda', porcentaje: 70 }];
+  return e;
+};
+const avancesEnBlanco = (n) => Array.from({ length: n }, () => ({ fecha: '', comentario: '', porcentaje: '' }));
+const TXT_SIN_FECHAS = 'Defina la Fecha de Inicio y/o la Fecha Final';
+const TXT_LIMITES = 'Ingrese Fechas entre los límites de la Fecha de Inicio y la Fecha Final mostrados en la parte superior';
+const TXT_FECHA_AVANCE = 'La fecha del avance no es una fecha válida.';
+const TXT_PORCENTAJE = 'El % ejecutado debe ser un número mayor o igual que 0.';
+const TXT_QUITAR_AVANCE = '¿Está seguro que desea quitar el último avance?';
+const AVISO_FECHA = 'La fecha no existe en el calendario.';
+const AVISO_FUERA = 'La fecha queda fuera de las fechas de la actividad.';
+const AVISO_CIEN = 'El acumulado pasa de 100 %.';
+const ERR_FECHA_A2 = 'Iniciativa 1, Actividad 2, Avance 2: la fecha no existe en el calendario.';
+const ERR_PORCENTAJE_A2 = 'Iniciativa 1, Actividad 2, Avance 2: el % ejecutado debe ser un número mayor o igual que 0.';
+const renglon = (acumulado, restante, avisos, fechaInvalida, porcentajeInvalido) => ({
+  acumulado, restante, avisos: avisos || [], fechaInvalida: fechaInvalida === true, porcentajeInvalido: porcentajeInvalido === true
+});
+const CERRADO = { estado: 'cerrado', iniciativa: null, actividad: null, errores: [], detalle: [], resultado: null };
+
+prueba('X.35', 'Seguimiento: constantes, actividad vigente, acciones, evaluación y modelo con los casos A, B y C (PI.21, PI.22, PI.23, PI.25, PI.26, PI.27)', (esperar) => {
+  const V = cargarVistaSeguimientoPI();
+  // 1. Las constantes, escritas a mano.
+  exactoPI(esperar, V.MAXIMO_AVANCES_PI, 20, 'MAXIMO_AVANCES_PI');
+  exactoPI(esperar, V.MENSAJE_MAXIMO_AVANCES_PI, 'Se llegó al número máximo de Avances', 'MENSAJE_MAXIMO_AVANCES_PI');
+  exactoPI(esperar, V.CONFIRMACION_QUITAR_AVANCE_PI, TXT_QUITAR_AVANCE, 'CONFIRMACION_QUITAR_AVANCE_PI');
+  exactoPI(esperar, V.TEXTOS_SEGUIMIENTO_PI, {
+    sinFechas: TXT_SIN_FECHAS, sinAvances: 'Todavía no hay avances.', sinCalcular: 'Sin calcular', fechaInvalida: AVISO_FECHA, fueraDeFechas: AVISO_FUERA, pasaDe100: AVISO_CIEN
+  }, 'TEXTOS_SEGUIMIENTO_PI');
+  // 2. avanceNuevoPI y pestanaActivaPI.
+  const a1 = V.avanceNuevoPI();
+  exactoPI(esperar, [a1, a1 !== V.avanceNuevoPI()], [{ fecha: '', comentario: '', porcentaje: '' }, true], 'avance en blanco y objetos distintos');
+  exactoPI(esperar, ['casa', 'cronograma', 'seguimiento'].map((p) => V.pestanaActivaPI(p)), ['casa', 'cronograma', 'cronograma'], 'pestaña marcada del subnav');
+  // 3. porcentajeSeguimientoPI.
+  exactoPI(esperar, [30, 75, 0, 100, 130, -30, 0.1 + 0.2, 33.333333, 66.666666, -0.001, 12.5, 1234.5].map((v) => V.porcentajeSeguimientoPI(v)),
+    ['30.00 %', '75.00 %', '0.00 %', '100.00 %', '130.00 %', '−30.00 %', '0.30 %', '33.33 %', '66.67 %', '0.00 %', '12.50 %', '1234.50 %'], 'texto de un porcentaje');
+  // 4. actividadSeguimientoVigentePI.
+  const p4 = estadoPI22();
+  const antes4 = JSON.stringify(p4);
+  exactoPI(esperar, [0, 1, 2].map((i) => V.actividadSeguimientoVigentePI(p4, i)), [0, 1, 2], 'índices vigentes');
+  exactoPI(esperar, [3, -1, 1.5, '1', null, undefined, NaN].map((i) => V.actividadSeguimientoVigentePI(p4, i)), [null, null, null, null, null, null, null], 'índices no vigentes');
+  exactoPI(esperar, JSON.stringify(p4), antes4, 'la función es pura');
+  [['duración vacía', 'duracion', '', 5], ['inicio vacío', 'inicio', '', '2026-12-31'], ['inicio inexistente', 'inicio', '2026-13-01', '2026-12-31'],
+    ['duración no numérica', 'duracion', 'dos', 5], ['duración 0', 'duracion', 0, 5]].forEach(([nombre, campo, malo, bueno]) => {
+    const p = estadoPI22();
+    p.iniciativas[0].actividades[1][campo] = malo;
+    exactoPI(esperar, [V.actividadSeguimientoVigentePI(p, 1), V.actividadSeguimientoVigentePI(p, 0)], [null, 0], nombre + ': la actividad deja de ser vigente');
+    p.iniciativas[0].actividades[1][campo] = bueno;
+    exactoPI(esperar, V.actividadSeguimientoVigentePI(p, 1), 1, nombre + ': al restaurarla vuelve a ser vigente');
+  });
+  const sinRango = estadoPI22();
+  sinRango.iniciativas[0].rango = { inicial: '', final: '' };
+  exactoPI(esperar, V.actividadSeguimientoVigentePI(sinRango, 1), 1, 'PI.25: no depende del rango');
+  const elegida1 = estadoPI22();
+  elegida1.iniciativaElegida = 1;
+  exactoPI(esperar, [V.actividadSeguimientoVigentePI(elegida1, 0), V.actividadSeguimientoVigentePI(elegida1, 1)], [0, null], 'con la iniciativa 2 elegida');
+  const ninguna = estadoPI22();
+  ninguna.iniciativaElegida = null;
+  exactoPI(esperar, V.actividadSeguimientoVigentePI(ninguna, 1), null, 'sin iniciativa elegida');
+  const sinDescripcion = estadoPI22();
+  sinDescripcion.iniciativas[0].descripcion = '  ';
+  exactoPI(esperar, V.actividadSeguimientoVigentePI(sinDescripcion, 1), null, 'iniciativa elegida sin descripción');
+  // 5. accionSeguimientoPI.
+  const accion = (pi, indice, nombre, respuesta) => { const c = contarConfirmaciones(respuesta); return { r: V.accionSeguimientoPI(pi, indice, nombre, c), c }; };
+  const a = estadoPI22();
+  const antesA = copiaPI(a);
+  const ra = accion(a, 1, 'agregarAvance', true);
+  exactoPI(esperar, [ra.r, a.iniciativas[0].actividades[1].avances.length, ra.c.llamadas.length], ['agregado', 4, 0], 'agregar: resultado, cantidad y sin confirmación');
+  exactoPI(esperar, a.iniciativas[0].actividades[1].avances[3], { fecha: '', comentario: '', porcentaje: '' }, 'el cuarto avance está en blanco');
+  exactoPI(esperar, [a.iniciativas[0].actividades[1].avances.slice(0, 3), a.iniciativas[0].actividades[0], a.iniciativas[0].actividades[2], a.iniciativas[1]],
+    [antesA.iniciativas[0].actividades[1].avances, antesA.iniciativas[0].actividades[0], antesA.iniciativas[0].actividades[2], antesA.iniciativas[1]], 'agregar no toca lo demás');
+  const b = estadoPI22();
+  b.iniciativas[0].actividades[1].avances = avancesEnBlanco(19);
+  exactoPI(esperar, [accion(b, 1, 'agregarAvance', true).r, b.iniciativas[0].actividades[1].avances.length], ['agregado', 20], 'de 19 a 20');
+  const antesB = JSON.stringify(b);
+  const rb = accion(b, 1, 'agregarAvance', true);
+  exactoPI(esperar, [rb.r, b.iniciativas[0].actividades[1].avances.length, JSON.stringify(b), rb.c.llamadas.length], ['maximo', 20, antesB, 0], 'PI.23: con 20 llega al máximo');
+  const c = estadoPI22();
+  const rc = accion(c, 1, 'quitarAvance', true);
+  exactoPI(esperar, [rc.r, c.iniciativas[0].actividades[1].avances, rc.c.llamadas], ['quitado', avancesA(false).slice(0, 2), [TXT_QUITAR_AVANCE]], 'quitar el último con confirmación');
+  [false, undefined, 'true', 1, null].forEach((respuesta) => {
+    const c2 = estadoPI22();
+    const rc2 = accion(c2, 1, 'quitarAvance', respuesta);
+    exactoPI(esperar, [rc2.r, JSON.stringify(c2), rc2.c.llamadas.length], ['cancelado', JSON.stringify(estadoPI22()), 1], 'quitar con la respuesta ' + String(respuesta));
+  });
+  const d = estadoPI22();
+  d.iniciativas[0].actividades[1].avances[2] = V.avanceNuevoPI();
+  const rd = accion(d, 1, 'quitarAvance', true);
+  exactoPI(esperar, [rd.r, d.iniciativas[0].actividades[1].avances.length, rd.c.llamadas.length], ['quitado', 2, 1], 'quitar un avance en blanco pide confirmación');
+  const e = estadoPI22();
+  e.iniciativas[0].actividades[1].avances = [];
+  const re = accion(e, 1, 'quitarAvance', true);
+  exactoPI(esperar, [re.r, re.c.llamadas.length], ['sinElementos', 0], 'quitar sin avances');
+  const f = estadoPI22();
+  accion(f, 2, 'agregarAvance', true);
+  exactoPI(esperar, f.iniciativas[0].actividades.map((x) => x.avances.length), [3, 3, 3], 'actúa sobre la actividad indicada');
+  [[7, () => {}], [-1, () => {}], [null, () => {}], [1.5, () => {}], [1, (p) => { p.iniciativas[0].actividades[1].duracion = ''; }], [1, (p) => { p.iniciativaElegida = null; }]].forEach(([indice, preparar], k) => {
+    ['agregarAvance', 'quitarAvance'].forEach((nombre) => {
+      const g = estadoPI22();
+      preparar(g);
+      const antes = JSON.stringify(g);
+      const rg = accion(g, indice, nombre, true);
+      exactoPI(esperar, [rg.r, rg.c.llamadas.length, JSON.stringify(g)], ['sinActividad', 0, antes], 'caso ' + (k + 1) + ': ' + nombre + ' sin actividad vigente');
+    });
+  });
+  [1, 99].forEach((indice) => ['otra', 'agregar', ''].forEach((nombre) => {
+    const h = estadoPI22();
+    const rh = accion(h, indice, nombre, true);
+    exactoPI(esperar, [rh.r, rh.c.llamadas.length, JSON.stringify(h)], ['desconocida', 0, JSON.stringify(estadoPI22())], 'acción desconocida ' + JSON.stringify(nombre) + ' con el índice ' + indice);
+  }));
+  const i = estadoPI22();
+  i.iniciativaElegida = 1;
+  const antesI = copiaPI(i);
+  const ri = accion(i, 0, 'agregarAvance', true);
+  exactoPI(esperar, [ri.r, i.iniciativas[1].actividades[0].avances, i.iniciativas[0]], ['agregado', [{ fecha: '', comentario: '', porcentaje: '' }], antesI.iniciativas[0]], 'actúa sobre la iniciativa elegida');
+  // 6. evaluarSeguimientoPI.
+  const evaluar = (pi, indice) => V.evaluarSeguimientoPI(pi, indice);
+  const cols = (ev, campo) => ev.resultado.renglones.map((x) => x[campo]);
+  const p6 = estadoPI22();
+  const antes6 = JSON.stringify(p6);
+  [null, 5, -1].forEach((indice) => exactoPI(esperar, evaluar(p6, indice), CERRADO, 'cerrado con el índice ' + indice));
+  const sinElegida = estadoPI22();
+  sinElegida.iniciativaElegida = null;
+  exactoPI(esperar, evaluar(sinElegida, 1), CERRADO, 'cerrado sin iniciativa elegida');
+  const eA = evaluar(p6, 1);
+  exactoPI(esperar, [eA.estado, eA.iniciativa, eA.actividad, eA.errores, eA.detalle, eA.resultado.estado, cols(eA, 'acumulado'), cols(eA, 'restante')],
+    ['ok', 0, 1, [], [], 'ok', [30, 75, 100], [70, 25, 0]], 'caso A');
+  const eB = evaluar(p6, 0);
+  exactoPI(esperar, [eB.estado, cols(eB, 'acumulado'), cols(eB, 'restante')], ['ok', [20, 20, 50], [80, 80, 50]], 'caso B');
+  const eC = evaluar(p6, 2);
+  exactoPI(esperar, [eC.estado, cols(eC, 'acumulado'), cols(eC, 'restante'), cols(eC, 'pasaDe100')], ['ok', [60, 130], [40, -30], [false, true]], 'caso C');
+  exactoPI(esperar, JSON.stringify(p6), antes6, 'evaluarSeguimientoPI no cambia pi');
+  const pf = estadoPI22();
+  pf.iniciativas[0].actividades[1].avances[1].fecha = '2027-02-30';
+  const eF = evaluar(pf, 1);
+  exactoPI(esperar, [eF.estado, eF.errores, eF.detalle, cols(eF, 'fechaInvalida'), cols(eF, 'acumulado'), cols(eF, 'restante')],
+    ['ok', [ERR_FECHA_A2], [detalleSeguimiento(0, 1, 1)], [false, true, false], [30, 75, 100], [70, 25, 0]], 'PI.26 f');
+  const pg = estadoPI22();
+  pg.iniciativas[0].actividades[1].avances[1].porcentaje = 'abc';
+  const eG = evaluar(pg, 1);
+  exactoPI(esperar, [eG.estado, eG.errores, eG.detalle, cols(eG, 'acumulado'), cols(eG, 'restante')],
+    ['invalido', [ERR_PORCENTAJE_A2], [detalleSeguimiento(0, 1, 1)], [null, null, null], [null, null, null]], 'PI.26 g');
+  const eG3 = evaluar(pg, 2);
+  exactoPI(esperar, [eG3.estado, eG3.errores, cols(eG3, 'acumulado')], ['ok', [], [60, 130]], 'PI.26 g: la actividad 3 no se afecta');
+  pg.iniciativas[0].actividades[1].avances[1].porcentaje = 45;
+  exactoPI(esperar, cols(evaluar(pg, 1), 'acumulado'), [30, 75, 100], 'PI.26 g: al restaurar el porcentaje');
+  // Cada actividad recibe solo sus errores.
+  const ph = estadoPI22();
+  ph.iniciativas[0].actividades[1].avances[1].fecha = '2027-02-30';
+  ph.iniciativas[0].actividades[2].avances[0].fecha = '2027-02-30';
+  ph.iniciativas[0].actividades[0].avances[2].porcentaje = 'abc';
+  ph.iniciativas[0].rango = { inicial: '2027-01-10', final: '2027-01-05' };
+  ph.objetivos[0].importancia = 'abc';
+  ph.iniciativas[1].actividades[0].avances = [{ fecha: '2027-02-30', comentario: '', porcentaje: 10 }];
+  const antesH = JSON.stringify(ph);
+  exactoPI(esperar, evaluar(ph, 1).errores, [ERR_FECHA_A2], 'errores de la actividad 2');
+  const eH3 = evaluar(ph, 2);
+  exactoPI(esperar, [eH3.errores, eH3.detalle], [['Iniciativa 1, Actividad 3, Avance 1: la fecha no existe en el calendario.'], [detalleSeguimiento(0, 2, 0)]], 'errores de la actividad 3');
+  exactoPI(esperar, evaluar(ph, 0).errores, ['Iniciativa 1, Actividad 1, Avance 3: el % ejecutado debe ser un número mayor o igual que 0.'], 'errores de la actividad 1');
+  exactoPI(esperar, validarPI(ph).errores.includes('Iniciativa 2, Actividad 1, Avance 1: la fecha no existe en el calendario.'), true, 'el Validador sí da el error de la iniciativa 2');
+  exactoPI(esperar, JSON.stringify(ph), antesH, 'evaluarSeguimientoPI no cambia pi con errores');
+  // 7. modeloSeguimientoPI.
+  const modelo = (pi, indice) => V.modeloSeguimientoPI(pi, V.evaluarSeguimientoPI(pi, indice));
+  exactoPI(esperar, modelo(p6, null), { iniciativa: '', actividad: '', inicio: '', fin: '', limites: null, errores: [], renglones: [] }, 'modelo cerrado');
+  exactoPI(esperar, modelo(p6, 1), {
+    iniciativa: 'Iniciativa 1: Plan de expansión', actividad: 'Actividad 2: Desarrollo', inicio: '31/12/2026', fin: '04/01/2027', limites: { inicio: '2026-12-31', fin: '2027-01-04' }, errores: [],
+    renglones: [renglon('30.00 %', '70.00 %'), renglon('75.00 %', '25.00 %'), renglon('100.00 %', '0.00 %')]
+  }, 'modelo del caso A');
+  const mB = modelo(p6, 0);
+  exactoPI(esperar, [mB.actividad, mB.inicio, mB.fin, mB.limites, mB.renglones], ['Actividad 1: Diseño', '28/12/2026', '30/12/2026', { inicio: '2026-12-28', fin: '2026-12-30' },
+    [renglon('20.00 %', '80.00 %'), renglon('20.00 %', '80.00 %'), renglon('50.00 %', '50.00 %')]], 'modelo del caso B: sin avisos');
+  const mC = modelo(p6, 2);
+  exactoPI(esperar, [mC.actividad, mC.inicio, mC.fin, mC.limites, mC.renglones], ['Actividad 3: Pruebas', '08/01/2027', '13/01/2027', { inicio: '2027-01-08', fin: '2027-01-13' },
+    [renglon('60.00 %', '40.00 %'), renglon('130.00 %', '−30.00 %', [AVISO_CIEN])]], 'modelo del caso C');
+  const mF = modelo(pf, 1);
+  exactoPI(esperar, [mF.renglones, mF.errores], [[renglon('30.00 %', '70.00 %'), renglon('75.00 %', '25.00 %', [AVISO_FECHA], true), renglon('100.00 %', '0.00 %')], [ERR_FECHA_A2]], 'modelo de PI.26 f');
+  const pg2 = estadoPI22();
+  pg2.iniciativas[0].actividades[1].avances[1].porcentaje = 'abc';
+  const mG = modelo(pg2, 1);
+  exactoPI(esperar, [mG.renglones, mG.errores], [[renglon('Sin calcular', 'Sin calcular'), renglon('Sin calcular', 'Sin calcular', [], false, true), renglon('Sin calcular', 'Sin calcular')], [ERR_PORCENTAJE_A2]], 'modelo de PI.26 g');
+  const p27 = estadoPI22();
+  p27.iniciativas[0].actividades[1].duracion = 2;
+  const m27 = modelo(p27, 1);
+  exactoPI(esperar, [m27.fin, m27.limites.fin, m27.renglones.map((x) => x.avisos), m27.renglones.map((x) => x.acumulado), m27.renglones.map((x) => x.restante)],
+    ['01/01/2027', '2027-01-01', [[], [AVISO_FUERA], [AVISO_FUERA]], ['30.00 %', '75.00 %', '100.00 %'], ['70.00 %', '25.00 %', '0.00 %']], 'PI.27: duración 2');
+  p27.iniciativas[0].actividades[1].duracion = 5;
+  exactoPI(esperar, modelo(p27, 1).renglones.map((x) => x.avisos), [[], [], []], 'PI.27: al volver a 5 los avisos desaparecen');
+  p27.iniciativas[0].actividades[1].inicio = '2027-01-02';
+  const m27b = modelo(p27, 1);
+  exactoPI(esperar, [m27b.inicio, m27b.fin, m27b.renglones.map((x) => x.avisos)], ['02/01/2027', '06/01/2027', [[AVISO_FUERA], [], []]], 'PI.27: inicio 02/01/2027');
+  const ph2 = estadoPI22();
+  ph2.iniciativas[0].actividades[2].avances[1].fecha = '2027-02-30';
+  exactoPI(esperar, modelo(ph2, 2).renglones[1], renglon('130.00 %', '−30.00 %', [AVISO_FECHA, AVISO_CIEN], true), 'dos avisos: fecha y acumulado');
+  ph2.iniciativas[0].actividades[2].avances[1].fecha = '2027-01-20';
+  exactoPI(esperar, modelo(ph2, 2).renglones[1], renglon('130.00 %', '−30.00 %', [AVISO_FUERA, AVISO_CIEN]), 'dos avisos: fuera de fechas y acumulado');
+  const sd = estadoPI22();
+  sd.iniciativas[0].actividades[1].descripcion = '';
+  exactoPI(esperar, modelo(sd, 1).actividad, 'Actividad 2 (sin descripción)', 'actividad sin descripción');
+  // 8. evaluarPI.
+  const pe = estadoPI22();
+  exactoPI(esperar, Object.keys(V.evaluarPI({ datos: { PI: pe } })), ['casa', 'cronograma', 'seguimiento'], 'claves de evaluarPI');
+  exactoPI(esperar, [V.evaluarPI({ datos: { PI: pe } }).seguimiento, V.evaluarPI({ datos: { PI: pe } }, 1).seguimiento.estado], [CERRADO, 'ok'], 'seguimiento sin y con índice');
+  pe.objetivos[0].importancia = 'abc';
+  pe.iniciativas[0].rango = { inicial: '2027-01-10', final: '2027-01-05' };
+  const evE = V.evaluarPI({ datos: { PI: pe } }, 1);
+  exactoPI(esperar, [evE.casa.estado, evE.cronograma.estado, evE.seguimiento.estado, evE.seguimiento.errores], ['invalida', 'rangoInvalido', 'ok', []], 'unidades independientes');
+});
+
+prueba('X.36', 'Seguimiento: escritura de la fecha y del % ejecutado, rechazadas o tal como llegan (PI.23, PI.26)', (esperar) => {
+  const V = cargarVistaSeguimientoPI();
+  const aceptado = { aceptado: true, mensaje: null };
+  const rechazo = (mensaje) => ({ aceptado: false, mensaje });
+  const ruta = (l, m, campo) => 'iniciativas.0.actividades.' + l + '.avances.' + m + '.' + campo;
+  const dato = (pi, l, m, campo) => pi.iniciativas[0].actividades[l].avances[m][campo];
+  // 1. Las rutas.
+  ['iniciativas.0.actividades.1.avances.0.fecha', 'iniciativas.12.actividades.49.avances.19.fecha'].forEach((r) => exactoPI(esperar, V.RUTA_FECHA_AVANCE_PI.test(r), true, 'fecha acepta ' + r));
+  const captura = V.RUTA_FECHA_AVANCE_PI.exec('iniciativas.3.actividades.7.avances.2.fecha');
+  exactoPI(esperar, [captura[1], captura[2]], ['3', '7'], 'la fecha captura la iniciativa y la actividad');
+  ['iniciativas.0.actividades.1.avances.0.comentario', 'iniciativas.0.actividades.1.avances.0.porcentaje', 'iniciativas.0.actividades.1.avances.fecha', 'xiniciativas.0.actividades.1.avances.0.fecha',
+    'iniciativas.0.actividades.1.avances.0.fecha.x', 'iniciativas.0.actividades.1.inicio', 'iniciativas.0.rango.inicial', 'iniciativas.a.actividades.1.avances.0.fecha', ''].forEach((r) =>
+    exactoPI(esperar, V.RUTA_FECHA_AVANCE_PI.test(r), false, 'fecha rechaza ' + JSON.stringify(r)));
+  ['iniciativas.0.actividades.1.avances.0.porcentaje', 'iniciativas.12.actividades.49.avances.19.porcentaje'].forEach((r) => exactoPI(esperar, V.RUTA_PORCENTAJE_AVANCE_PI.test(r), true, 'porcentaje acepta ' + r));
+  ['iniciativas.0.actividades.1.avances.0.fecha', 'iniciativas.0.actividades.1.avances.0.comentario', 'iniciativas.0.actividades.1.avances.0.porcentaje.x', 'iniciativas.0.actividades.1.porcentaje',
+    'xiniciativas.0.actividades.1.avances.0.porcentaje', ''].forEach((r) => exactoPI(esperar, V.RUTA_PORCENTAJE_AVANCE_PI.test(r), false, 'porcentaje rechaza ' + JSON.stringify(r)));
+  // 2. PI.23: fechas contra los límites de la actividad 2 (31/12/2026 al 04/01/2027).
+  const p2 = estadoPI22();
+  const antes2 = JSON.stringify(p2);
+  ['2026-12-30', '2027-01-05'].forEach((v) => {
+    exactoPI(esperar, V.escribirCampoPI(p2, ruta(1, 0, 'fecha'), v), rechazo(TXT_LIMITES), 'se rechaza ' + v);
+    exactoPI(esperar, JSON.stringify(p2), antes2, 'el estado sigue igual tras ' + v);
+  });
+  ['2026-12-31', '2027-01-04'].forEach((v) => {
+    exactoPI(esperar, V.escribirCampoPI(p2, ruta(1, 0, 'fecha'), v), aceptado, 'se acepta ' + v);
+    exactoPI(esperar, dato(p2, 1, 0, 'fecha'), v, 'queda guardada ' + v);
+  });
+  exactoPI(esperar, [V.escribirCampoPI(p2, ruta(1, 0, 'fecha'), ''), dato(p2, 1, 0, 'fecha')], [aceptado, ''], 'el blanco se acepta');
+  // 3. Fechas que no existen o no tienen la forma.
+  const p3 = estadoPI22();
+  const antes3 = JSON.stringify(p3);
+  ['2027-02-30', 'mañana', '2026-13-01', '01/01/2027'].forEach((v) => {
+    exactoPI(esperar, V.escribirCampoPI(p3, ruta(1, 0, 'fecha'), v), rechazo(TXT_FECHA_AVANCE), 'se rechaza ' + v);
+    exactoPI(esperar, JSON.stringify(p3), antes3, 'el estado sigue igual tras ' + v);
+  });
+  // 4. Los límites son los de la actividad de la ruta.
+  const p4 = estadoPI22();
+  p4.iniciativas[0].rango = { inicial: '', final: '' };
+  exactoPI(esperar, [V.escribirCampoPI(p4, ruta(1, 2, 'fecha'), '2027-01-02'), dato(p4, 1, 2, 'fecha')], [aceptado, '2027-01-02'], 'con el rango en blanco se acepta');
+  exactoPI(esperar, [V.escribirCampoPI(p4, ruta(2, 0, 'fecha'), '2027-01-09'), dato(p4, 2, 0, 'fecha')], [aceptado, '2027-01-09'], 'actividad 3: dentro de sus fechas');
+  exactoPI(esperar, V.escribirCampoPI(p4, ruta(2, 0, 'fecha'), '2027-01-04'), rechazo(TXT_LIMITES), 'actividad 3: fuera de sus fechas');
+  exactoPI(esperar, [V.escribirCampoPI(p4, ruta(0, 0, 'fecha'), '2026-12-29'), V.escribirCampoPI(p4, ruta(0, 0, 'fecha'), '2026-12-31')], [aceptado, rechazo(TXT_LIMITES)], 'actividad 1: 29 sí y 31 no');
+  const p4b = estadoPI22();
+  p4b.iniciativas[0].actividades[1].duracion = '';
+  const antes4b = JSON.stringify(p4b);
+  exactoPI(esperar, [V.escribirCampoPI(p4b, ruta(1, 0, 'fecha'), '2027-01-01'), JSON.stringify(p4b)], [rechazo(TXT_SIN_FECHAS), antes4b], 'actividad incompleta: se rechaza con el literal del Excel');
+  exactoPI(esperar, V.escribirCampoPI(p4b, ruta(1, 0, 'fecha'), ''), aceptado, 'actividad incompleta: el blanco se acepta');
+  // 5. PI.23: el % ejecutado.
+  const p5 = estadoPI22();
+  const antes5 = JSON.stringify(p5);
+  ['-5', 'abc', '1,5x', '--3'].forEach((v) => {
+    exactoPI(esperar, V.escribirCampoPI(p5, ruta(1, 1, 'porcentaje'), v), rechazo(TXT_PORCENTAJE), 'se rechaza ' + v);
+    exactoPI(esperar, JSON.stringify(p5), antes5, 'el estado sigue igual tras ' + v);
+  });
+  ['0', '45', '130', ' 7 ', '30.5', ''].forEach((v) => {
+    exactoPI(esperar, V.escribirCampoPI(p5, ruta(1, 1, 'porcentaje'), v), aceptado, 'se acepta ' + JSON.stringify(v));
+    exactoPI(esperar, dato(p5, 1, 1, 'porcentaje'), v, 'queda tal como llegó ' + JSON.stringify(v));
+  });
+  // 6. El comentario solo se guarda.
+  const p6 = estadoPI22();
+  ['  Entrega final  ', '', 'con "comillas"'].forEach((v) => {
+    exactoPI(esperar, V.escribirCampoPI(p6, ruta(1, 2, 'comentario'), v), aceptado, 'el comentario se acepta ' + JSON.stringify(v));
+    exactoPI(esperar, dato(p6, 1, 2, 'comentario'), v, 'queda tal como llega ' + JSON.stringify(v));
+  });
+  // 7. Una escritura cambia solo su campo.
+  const p7 = estadoPI22();
+  V.escribirCampoPI(p7, ruta(1, 0, 'fecha'), '2027-01-02');
+  V.escribirCampoPI(p7, ruta(2, 1, 'porcentaje'), '35');
+  V.escribirCampoPI(p7, ruta(0, 0, 'comentario'), 'Nuevo');
+  const esperado7 = estadoPI22();
+  esperado7.iniciativas[0].actividades[1].avances[0].fecha = '2027-01-02';
+  esperado7.iniciativas[0].actividades[2].avances[1].porcentaje = '35';
+  esperado7.iniciativas[0].actividades[0].avances[0].comentario = 'Nuevo';
+  exactoPI(esperar, JSON.stringify(p7), JSON.stringify(esperado7), 'exactamente tres campos cambiados');
+  // 8. Lo anterior no cambia.
+  const p8 = estadoPI22();
+  exactoPI(esperar, V.escribirCampoPI(p8, 'iniciativas.0.actividades.1.duracion', '0'), rechazo('La duración debe ser un número entero mayor o igual que 1.'), 'la duración se sigue rechazando');
+  exactoPI(esperar, [V.escribirCampoPI(p8, 'escala.fuerte', ' 12 '), p8.escala.fuerte], [aceptado, '12'], 'la escala sigue guardándose sin espacios');
+});
+
+prueba('X.37', 'Seguimiento: pantalla, columna del cronograma y subnav sobre el DOM simulado (PI.21, PI.22, PI.23, PI.26, PI.27)', (esperar) => {
+  const V = cargarVistaSeguimientoPI();
+  const atr = (n, clave) => n.atributos[clave];
+  const hay = (n, clave) => n.atributos[clave] !== undefined;
+  const nodosDe = (nodos) => { const raiz = nodoSimulado('div'); raiz.append(...nodos); return aplanarNodos(raiz); };
+  const lista = (pi, indice) => nodosDe(V.formularioSeguimiento(pi, indice));
+  const por = (nodos, clave, valor) => nodos.filter((n) => atr(n, clave) === valor);
+  const textosDe = (nodos, clave, valor) => por(nodos, clave, valor).map((n) => n.textContent);
+  const botones = (nodos) => nodos.filter((n) => n.etiqueta === 'button').map((b) => [b.textContent, atr(b, 'data-accion'), atr(b, 'type'), hay(b, 'disabled')]);
+  const filasDe = (nodos) => { const cuerpo = nodos.find((n) => n.etiqueta === 'tbody'); return cuerpo ? cuerpo.hijos : []; };
+  const campo = (nodos, l, m, nombre) => nodos.find((n) => atr(n, 'data-campo') === 'iniciativas.0.actividades.' + l + '.avances.' + m + '.' + nombre);
+  const columnas = (nodos, nombre) => textosDe(nodos, 'data-seguimiento', nombre).filter((t, i) => i < 1000);
+  // 1. Sin actividad abierta.
+  const base = estadoPI22();
+  exactoPI(esperar, [V.formularioSeguimiento(base, null).length, V.formularioSeguimiento(base, 9).length], [0, 0], 'sin actividad abierta no hay nodos');
+  const sinElegida = estadoPI22();
+  sinElegida.iniciativaElegida = null;
+  exactoPI(esperar, V.formularioSeguimiento(sinElegida, 1).length, 0, 'sin iniciativa elegida no hay nodos');
+  // 2. Caso A.
+  const nodosA = V.formularioSeguimiento(base, 1);
+  exactoPI(esperar, nodosA.map((n) => [n.etiqueta, n.className]), [['p', 'ayuda'], ['button', ''], ['div', 'grupo'], ['div', 'cronograma-errores'], ['div', 'grupo']], 'los cinco nodos');
+  const nA = nodosDe(nodosA);
+  exactoPI(esperar, nodosA[0].textContent, 'Seguimiento de la actividad. Registre cada avance con su fecha, un comentario y el % ejecutado en ese avance (30 significa 30 %). El % acumulado y el % restante se calculan solos, en el orden de los renglones.', 'texto de la ayuda');
+  exactoPI(esperar, botones(nA), [['Volver al cronograma', 'volverCronograma', 'button', false], ['+ Agregar avance', 'agregarAvance', 'button', false], ['− Quitar el último avance', 'quitarAvance', 'button', false]], 'botones');
+  const datos = por(nA, 'data-seguimiento', 'iniciativa').concat(por(nA, 'data-seguimiento', 'actividad'), por(nA, 'data-seguimiento', 'inicio'), por(nA, 'data-seguimiento', 'fin'));
+  exactoPI(esperar, datos.map((n) => [n.etiqueta, n.className, atr(n, 'data-seguimiento'), n.textContent]), [
+    ['p', 'seguimiento-dato', 'iniciativa', 'Iniciativa 1: Plan de expansión'], ['p', 'seguimiento-dato', 'actividad', 'Actividad 2: Desarrollo'],
+    ['p', 'seguimiento-dato', 'inicio', 'Fecha de inicio: 31/12/2026'], ['p', 'seguimiento-dato', 'fin', 'Fecha de fin: 04/01/2027']
+  ], 'los cuatro datos de la actividad');
+  const errores = por(nA, 'data-seguimiento', 'errores')[0];
+  exactoPI(esperar, [errores.etiqueta, errores.className, errores.hijos.length], ['div', 'cronograma-errores', 0], 'contenedor de errores vacío');
+  exactoPI(esperar, nA.filter((n) => n.etiqueta === 'h3').map((n) => n.textContent), ['Avances'], 'un solo título');
+  const tabla = nA.find((n) => n.etiqueta === 'table');
+  exactoPI(esperar, [tabla.className, nA.filter((n) => n.etiqueta === 'th').map((n) => n.textContent), filasDe(nA).length],
+    ['tabla-seguimiento-pi', ['N.º', 'Fecha', 'Comentario', '% ejecutado', '% acumulado', '% restante', 'Avisos'], 3], 'tabla y encabezados');
+  const fecha1 = campo(nA, 1, 0, 'fecha');
+  const comentario1 = campo(nA, 1, 0, 'comentario');
+  const porcentaje1 = campo(nA, 1, 0, 'porcentaje');
+  exactoPI(esperar, [fecha1, comentario1, porcentaje1].map((c) => [atr(c, 'type'), atr(c, 'value'), atr(c, 'data-campo'), atr(c, 'aria-label')]), [
+    ['date', '2027-01-01', 'iniciativas.0.actividades.1.avances.0.fecha', 'Fecha del avance 1'],
+    ['text', 'Primera entrega', 'iniciativas.0.actividades.1.avances.0.comentario', 'Comentario del avance 1'],
+    ['text', '30', 'iniciativas.0.actividades.1.avances.0.porcentaje', '% ejecutado del avance 1']
+  ], 'campos de la fila 1');
+  exactoPI(esperar, [atr(fecha1, 'min'), atr(fecha1, 'max'), hay(fecha1, 'aria-invalid')], ['2026-12-31', '2027-01-04', false], 'límites de la fecha');
+  exactoPI(esperar, [comentario1.className, atr(comentario1, 'placeholder'), atr(comentario1, 'autocomplete'), porcentaje1.className, atr(porcentaje1, 'inputmode'), atr(porcentaje1, 'autocomplete')],
+    ['texto texto-pi', 'Comentario', 'off', 'porcentaje-pi', 'decimal', 'off'], 'atributos del comentario y del %');
+  exactoPI(esperar, [columnas(nA, 'acumulado'), columnas(nA, 'restante'), columnas(nA, 'avisos')], [['30.00 %', '75.00 %', '100.00 %'], ['70.00 %', '25.00 %', '0.00 %'], ['', '', '']], 'columnas calculadas');
+  exactoPI(esperar, aplanarNodos(filasDe(nA)[2]).filter((n) => hay(n, 'data-avance')).map((n) => [n.etiqueta, n.className, atr(n, 'data-seguimiento'), atr(n, 'data-avance')]),
+    [['span', 'cifra-pi', 'acumulado', '2'], ['span', 'cifra-pi', 'restante', '2'], ['span', 'aviso-seguimiento', 'avisos', '2']], 'celdas calculadas de la fila 3');
+  const mensajes = nA.filter((n) => hay(n, 'data-mensaje'));
+  exactoPI(esperar, mensajes.map((n) => [n.etiqueta, atr(n, 'data-mensaje'), n.className, atr(n, 'role'), hay(n, 'hidden'), n.textContent]), [['p', 'avances', 'aviso', 'alert', true, '']], 'un solo mensaje de avances');
+  // 3. Casos B y C.
+  const nB = lista(base, 0);
+  exactoPI(esperar, [columnas(nB, 'acumulado'), columnas(nB, 'restante'), columnas(nB, 'avisos'), textosDe(nB, 'data-seguimiento', 'inicio'), textosDe(nB, 'data-seguimiento', 'fin')],
+    [['20.00 %', '20.00 %', '50.00 %'], ['80.00 %', '80.00 %', '50.00 %'], ['', '', ''], ['Fecha de inicio: 28/12/2026'], ['Fecha de fin: 30/12/2026']], 'caso B');
+  const nC = lista(base, 2);
+  exactoPI(esperar, [columnas(nC, 'acumulado'), columnas(nC, 'restante'), columnas(nC, 'avisos')], [['60.00 %', '130.00 %'], ['40.00 %', '−30.00 %'], ['', AVISO_CIEN]], 'caso C');
+  const dosAvisos = estadoPI22();
+  dosAvisos.iniciativas[0].actividades[2].avances[1].fecha = '2027-02-30';
+  exactoPI(esperar, columnas(lista(dosAvisos, 2), 'avisos')[1], AVISO_FECHA + ' ' + AVISO_CIEN, 'dos avisos separados por un espacio');
+  // 4. Sin avances y con 20.
+  const sinAvances = estadoPI22();
+  sinAvances.iniciativas[0].actividades[1].avances = [];
+  const nS = lista(sinAvances, 1);
+  const pista = nS.find((n) => n.className === 'pista');
+  exactoPI(esperar, [nS.filter((n) => n.etiqueta === 'table').length, pista.etiqueta, pista.textContent], [0, 'p', 'Todavía no hay avances.'], 'sin tabla y con el texto de ausencia');
+  exactoPI(esperar, botones(nS).slice(1), [['+ Agregar avance', 'agregarAvance', 'button', false], ['− Quitar el último avance', 'quitarAvance', 'button', true]], 'botones sin avances');
+  const veinte = estadoPI22();
+  veinte.iniciativas[0].actividades[1].avances = avancesEnBlanco(20);
+  const n20 = lista(veinte, 1);
+  exactoPI(esperar, [filasDe(n20).length, botones(n20)[1][3], columnas(n20, 'acumulado')[19], columnas(n20, 'restante')[0]], [20, false, '0.00 %', '100.00 %'], 'con 20 avances: el + sigue habilitado');
+  // 5. PI.26 f y g.
+  const pf = estadoPI22();
+  pf.iniciativas[0].actividades[1].avances[1].fecha = '2027-02-30';
+  const nF = lista(pf, 1);
+  exactoPI(esperar, [0, 1, 2].map((m) => atr(campo(nF, 1, m, 'fecha'), 'aria-invalid')), [undefined, 'true', undefined], 'PI.26 f: solo la fecha de la fila 2 marcada');
+  exactoPI(esperar, [0, 1, 2].map((m) => hay(campo(nF, 1, m, 'porcentaje'), 'aria-invalid')), [false, false, false], 'PI.26 f: ningún % marcado');
+  exactoPI(esperar, [columnas(nF, 'avisos'), columnas(nF, 'acumulado'), columnas(nF, 'restante'), atr(campo(nF, 1, 1, 'fecha'), 'value')],
+    [['', AVISO_FECHA, ''], ['30.00 %', '75.00 %', '100.00 %'], ['70.00 %', '25.00 %', '0.00 %'], '2027-02-30'], 'PI.26 f: avisos, cifras intactas y fecha conservada');
+  const errF = por(nF, 'data-seguimiento', 'errores')[0];
+  exactoPI(esperar, [errF.hijos.length, errF.hijos[0].etiqueta, atr(errF.hijos[0], 'role'), errF.hijos[0].hijos.map((li) => li.textContent)], [1, 'ul', 'alert', [ERR_FECHA_A2]], 'PI.26 f: la lista roja');
+  const pg = estadoPI22();
+  pg.iniciativas[0].actividades[1].avances[1].porcentaje = 'abc';
+  const nG = lista(pg, 1);
+  exactoPI(esperar, [0, 1, 2].map((m) => atr(campo(nG, 1, m, 'porcentaje'), 'aria-invalid')), [undefined, 'true', undefined], 'PI.26 g: solo el % de la fila 2 marcado');
+  exactoPI(esperar, [atr(campo(nG, 1, 1, 'porcentaje'), 'value'), columnas(nG, 'acumulado'), columnas(nG, 'restante')],
+    ['abc', ['Sin calcular', 'Sin calcular', 'Sin calcular'], ['Sin calcular', 'Sin calcular', 'Sin calcular']], 'PI.26 g: valor conservado y Sin calcular');
+  exactoPI(esperar, por(nG, 'data-seguimiento', 'errores')[0].hijos[0].hijos.map((li) => li.textContent), [ERR_PORCENTAJE_A2], 'PI.26 g: la lista roja');
+  // 6. PI.27.
+  const p27 = estadoPI22();
+  p27.iniciativas[0].actividades[1].duracion = 2;
+  const n27 = lista(p27, 1);
+  exactoPI(esperar, [columnas(n27, 'avisos'), textosDe(n27, 'data-seguimiento', 'fin'), atr(campo(n27, 1, 0, 'fecha'), 'max'), columnas(n27, 'acumulado')],
+    [['', AVISO_FUERA, AVISO_FUERA], ['Fecha de fin: 01/01/2027'], '2027-01-01', ['30.00 %', '75.00 %', '100.00 %']], 'PI.27: duración 2');
+  // 7. Nada choca con la Casa ni con las reglas CSS.
+  const formaCampo = /^iniciativas\.0\.actividades\.\d+\.avances\.\d+\.(fecha|comentario|porcentaje)$/;
+  [['caso A', nA], ['caso C', nC], ['PI.26 f', nF], ['PI.26 g', nG], ['sin avances', nS]].forEach(([caso, nodos]) => {
+    esperar(nodos.every((n) => !String(n.className || '').split(/\s+/).some((t) => ['errores', 'resultados', 'grafico'].includes(t))), caso + ': ninguna clase errores, resultados ni grafico');
+    esperar(nodos.every((n) => ['data-casa', 'data-objetivo', 'data-nivel', 'data-ficha-lista', 'data-ficha', 'data-cronograma'].every((a) => !hay(n, a))), caso + ': ningún gancho de otra pantalla');
+    esperar(nodos.filter((n) => hay(n, 'data-campo')).every((n) => formaCampo.test(atr(n, 'data-campo'))), caso + ': todo data-campo tiene la forma esperada');
+    esperar(nodos.filter((n) => hay(n, 'data-accion')).every((n) => ['volverCronograma', 'agregarAvance', 'quitarAvance'].includes(atr(n, 'data-accion'))), caso + ': todo data-accion es de los tres');
+    esperar(nodos.filter((n) => hay(n, 'data-mensaje')).every((n) => atr(n, 'data-mensaje') === 'avances'), caso + ': el único data-mensaje es avances');
+  });
+  // 8. La columna nueva del cronograma.
+  const nCr = nodosDe(V.formularioCronograma(base));
+  const tablaCr = nCr.find((n) => n.etiqueta === 'table');
+  exactoPI(esperar, [tablaCr.className, nCr.filter((n) => n.etiqueta === 'th').map((n) => n.textContent)], ['tabla-actividades-pi', ['N.º', 'Actividad', 'Responsable', 'Inicio', 'Duración (días)', 'Fin', 'Seguimiento']], 'tabla de actividades');
+  exactoPI(esperar, filasDe(nCr).map((fila) => fila.hijos.length), [7, 7, 7], 'siete celdas por fila');
+  const botonesSeg = (nodos) => nodos.filter((n) => atr(n, 'data-accion') === 'abrirSeguimiento').map((b) => [b.textContent, atr(b, 'type'), atr(b, 'data-accion'), atr(b, 'data-actividad'), atr(b, 'aria-label'), hay(b, 'disabled')]);
+  exactoPI(esperar, botonesSeg(nCr), [
+    ['Seguimiento', 'button', 'abrirSeguimiento', '0', 'Seguimiento de la actividad 1', false], ['Seguimiento', 'button', 'abrirSeguimiento', '1', 'Seguimiento de la actividad 2', false],
+    ['Seguimiento', 'button', 'abrirSeguimiento', '2', 'Seguimiento de la actividad 3', false]
+  ], 'un botón por fila');
+  const incompleta = estadoPI22();
+  incompleta.iniciativas[0].actividades[1].duracion = '';
+  exactoPI(esperar, botonesSeg(nodosDe(V.formularioCronograma(incompleta))).length, 3, 'también en la fila de una actividad incompleta');
+  // 9. El subnav y los grupos de pantalla.
+  try {
+    const pi = estadoPI22();
+    const grupos = (nodos) => nodos.slice(1).map((g) => [atr(g, 'data-pantalla-grupo'), hay(g, 'hidden')]);
+    V.estadoPantallaPI.pantalla = 'casa';
+    V.estadoPantallaPI.actividad = null;
+    const a = V.formularioPI(pi);
+    exactoPI(esperar, a.length, 4, 'formularioPI devuelve cuatro nodos');
+    exactoPI(esperar, a[0].hijos.map((b) => [b.textContent, atr(b, 'data-pantalla'), atr(b, 'aria-current')]), [['Casa', 'casa', 'true'], ['Cronograma', 'cronograma', 'false']], 'subnav con la Casa activa');
+    exactoPI(esperar, [grupos(a), a[3].hijos.length], [[['casa', false], ['cronograma', true], ['seguimiento', true]], 0], 'grupos con la Casa activa');
+    V.estadoPantallaPI.pantalla = 'seguimiento';
+    V.estadoPantallaPI.actividad = 1;
+    const b = V.formularioPI(pi);
+    exactoPI(esperar, b[0].hijos.map((x) => atr(x, 'aria-current')), ['false', 'true'], 'con el Seguimiento abierto el subnav deja marcado Cronograma');
+    exactoPI(esperar, [grupos(b), b[3].hijos.length], [[['casa', true], ['cronograma', true], ['seguimiento', false]], V.formularioSeguimiento(pi, 1).length], 'grupos con el Seguimiento activo');
+    V.estadoPantallaPI.pantalla = 'cronograma';
+    V.estadoPantallaPI.actividad = null;
+    const c = V.formularioPI(pi);
+    exactoPI(esperar, [c[0].hijos.map((x) => atr(x, 'aria-current')), grupos(c)], [['false', 'true'], [['casa', true], ['cronograma', false], ['seguimiento', true]]], 'con el Cronograma activo');
+  } finally {
+    V.estadoPantallaPI.pantalla = 'casa';
+    V.estadoPantallaPI.actividad = null;
+  }
+});
+
+prueba('X.38', 'Seguimiento: los avances siguen tras recargar y se recalculan idénticos (PI.24)', (esperar) => {
+  const V = cargarVistaSeguimientoPI();
+  const ciclo = (datosPI) => {
+    const almacen = {};
+    const sim = { getItem: (k) => (k in almacen ? almacen[k] : null), setItem: (k, v) => { almacen[k] = String(v); }, removeItem: (k) => { delete almacen[k]; } };
+    const primera = cargarApp({ localStorage: sim }).Persistencia;
+    const guardado = primera.cargar();
+    guardado.matrizActiva = 'PI';
+    guardado.datos.PI = JSON.parse(JSON.stringify(datosPI));
+    esperar(primera.guardar(guardado) === true, 'guardar debía devolver true');
+    return { recargado: cargarApp({ localStorage: sim }).Persistencia.cargar(), almacen };
+  };
+  // 1. El estado completo y lo que no se guarda.
+  const pi = estadoPI22();
+  const { recargado, almacen } = ciclo(pi);
+  exactoPI(esperar, JSON.stringify(recargado.datos.PI), JSON.stringify(pi), 'datos.PI recargado idéntico al guardado');
+  exactoPI(esperar, Object.keys(recargado.datos.PI), ['objetivos', 'iniciativas', 'valoraciones', 'escala', 'iniciativaElegida'], 'claves de datos.PI');
+  const texto = Object.values(almacen).join('');
+  exactoPI(esperar, ['"pantalla"', '"actividad"', 'seguimiento'].map((parte) => texto.includes(parte)), [false, false, false], 'el almacén no menciona la pantalla ni una actividad abierta');
+  // 2. El seguimiento se recalcula idéntico.
+  const seg = (datos, l) => JSON.stringify(V.evaluarPI({ datos: { PI: datos } }, l).seguimiento);
+  [0, 1, 2].forEach((l) => exactoPI(esperar, seg(recargado.datos.PI, l), seg(pi, l), 'seguimiento idéntico, actividad ' + (l + 1)));
+  exactoPI(esperar, [0, 1, 2].map((l) => V.evaluarPI({ datos: { PI: recargado.datos.PI } }, l).seguimiento.resultado.renglones.map((r) => r.acumulado)), [[20, 20, 50], [30, 75, 100], [60, 130]], 'acumulados de los casos B, A y C');
+  // 3. Los datos inválidos de PI.26 se conservan tal cual.
+  const malo = estadoPI22();
+  malo.iniciativas[0].actividades[1].avances[1].fecha = '2027-02-30';
+  malo.iniciativas[0].actividades[2].avances[0].porcentaje = 'abc';
+  const cicloMalo = ciclo(malo).recargado;
+  exactoPI(esperar, JSON.stringify(cicloMalo.datos.PI), JSON.stringify(malo), 'los datos inválidos se conservan tal cual');
+  exactoPI(esperar, V.evaluarPI({ datos: { PI: cicloMalo.datos.PI } }, 1).seguimiento.errores, [ERR_FECHA_A2], 'errores de la actividad 2 tras recargar');
+  exactoPI(esperar, V.evaluarPI({ datos: { PI: cicloMalo.datos.PI } }, 2).seguimiento.errores, ['Iniciativa 1, Actividad 3, Avance 1: el % ejecutado debe ser un número mayor o igual que 0.'], 'errores de la actividad 3 tras recargar');
+  [0, 1, 2].forEach((l) => exactoPI(esperar, seg(cicloMalo.datos.PI, l), seg(malo, l), 'evaluación completa idéntica, actividad ' + (l + 1)));
+});
+
+prueba('X.39', 'El seguimiento en el código: un solo cálculo, el cableado, las pantallas, el CSS y los nombres nuevos', (esperar) => {
+  const guion = scriptPorId('app');
+  const cuenta = (parte) => guion.split(parte).length - 1;
+  const cuerpoDe = (nombre) => {
+    const resto = guion.slice(guion.indexOf('function ' + nombre + '(') + 10);
+    return resto.slice(0, resto.search(/\n    (function |const )/));
+  };
+  // 1. Los literales aparecen una sola vez (el literal del Excel, dos).
+  ['Se llegó al número máximo de Avances', TXT_QUITAR_AVANCE, 'Todavía no hay avances.', 'Sin calcular', AVISO_FECHA, AVISO_FUERA, AVISO_CIEN, 'Volver al cronograma', '+ Agregar avance', '− Quitar el último avance'
+  ].forEach((literal) => exactoPI(esperar, cuenta(literal), 1, 'aparece una vez: ' + literal));
+  exactoPI(esperar, cuenta(TXT_SIN_FECHAS), 2, 'el literal del Excel aparece dos veces (el Validador y la constante)');
+  // 2. Un solo cálculo del seguimiento.
+  exactoPI(esperar, cuenta('.calcularSeguimiento('), 1, '.calcularSeguimiento( aparece una vez');
+  esperar(cuerpoDe('evaluarSeguimientoPI').includes('.calcularSeguimiento('), 'esa llamada debía estar en evaluarSeguimientoPI');
+  // 3. El cableado.
+  [
+    "if (evento.type === 'focusout') {",
+    'restaurarFechaAvancePI(objetivo);',
+    "if ((RUTA_FECHA_AVANCE_PI.test(campo) || RUTA_PORCENTAJE_AVANCE_PI.test(campo)) && evento.type === 'input') return;",
+    'if (RUTA_FECHA_AVANCE_PI.test(campo) && objetivo.validity.badInput) return;',
+    "if (campo.includes('.avances.')) {",
+    "objetivo.setAttribute('data-rechazada', 'true');",
+    'marcarInvalidoPI(objetivo, true);',
+    'alEscribirSeguimientoPI(campo);',
+    "case 'abrirSeguimiento':",
+    'abrirSeguimientoPI(Number(boton.dataset.actividad));',
+    "case 'volverCronograma':",
+    'cerrarSeguimientoPI();',
+    "case 'agregarAvance':",
+    "case 'quitarAvance':",
+    'ejecutarAccionSeguimientoPI(boton.dataset.accion);',
+    "const estadoPantallaPI = { pantalla: 'casa', actividad: null };",
+    "['click', 'input', 'change', 'focusout'].forEach((tipo) =>",
+    "seccion.querySelector('[data-pantalla-grupo=\"seguimiento\"]').hidden = pantalla !== 'seguimiento';",
+    "el('div', { 'data-pantalla-grupo': 'seguimiento', hidden: estadoPantallaPI.pantalla !== 'seguimiento' }, formularioSeguimiento(datos, estadoPantallaPI.actividad))",
+    'return { casa: evaluarCasaPI(estado.datos.PI), cronograma: evaluarCronogramaPI(estado.datos.PI), seguimiento: evaluarSeguimientoPI(estado.datos.PI, indiceActividad) };'
+  ].forEach((linea) => exactoPI(esperar, cuenta(linea), 1, 'aparece una vez: ' + linea));
+  // 4. Orden dentro de despacharEvento.
+  const pos = (parte) => guion.indexOf(parte);
+  esperar(pos("if (evento.type === 'focusout') {") < pos("if (evento.type === 'input' || evento.type === 'change') {"), 'focusout se atiende antes que input y change');
+  const gDuracion = pos("if (RUTA_DURACION_PI.test(campo) && evento.type === 'input') return;");
+  const gAvances = pos("if ((RUTA_FECHA_AVANCE_PI.test(campo) || RUTA_PORCENTAJE_AVANCE_PI.test(campo)) && evento.type === 'input') return;");
+  const gBadInput = pos('if (RUTA_FECHA_AVANCE_PI.test(campo) && objetivo.validity.badInput) return;');
+  const escritura = pos('const escritura = escribirCampoPI(');
+  esperar(gDuracion >= 0 && gDuracion < gAvances && gAvances < gBadInput && gBadInput < escritura, 'orden de los guardias de input y de badInput');
+  esperar(pos("objetivo.setAttribute('data-rechazada', 'true');") < pos('objetivo.value = String(obtenerPorRuta(estado.datos.PI, campo));'), 'la fecha rechazada se marca antes de restaurar el valor');
+  const alSeg = pos('alEscribirSeguimientoPI(campo);');
+  esperar(escritura < alSeg && escritura < guion.lastIndexOf('guardarEstado(estado);', alSeg) && guion.lastIndexOf('guardarEstado(estado);', alSeg) < alSeg, 'alEscribirSeguimientoPI va después de escribir y de guardar');
+  esperar(alSeg < pos('alEscribirCronogramaPI(campo);') && alSeg < pos("if (!campo.includes('.ficha.')) actualizarMatriz(matriz);"), 'el seguimiento se decide antes que el cronograma y la Casa');
+  // 5. Cuerpos de las funciones de pantalla.
+  const tiene = (nombre, presentes, ausentes) => {
+    const cuerpo = cuerpoDe(nombre);
+    presentes.forEach((parte) => esperar(cuerpo.includes(parte), nombre + ' debía contener ' + parte));
+    ausentes.forEach((parte) => esperar(!cuerpo.includes(parte), nombre + ' no debía contener ' + parte));
+  };
+  tiene('sincronizarSeguimientoPI', ['replaceChildren(', 'marcarInvalidoPI(', "removeAttribute('data-rechazada')"], ['formularioSeguimiento(', 'reconstruirSeguimientoPI(', 'guardarEstado(', 'actualizarMatriz(', 'MotorGraficos']);
+  tiene('abrirSeguimientoPI', ['limpiarMensajesPI();', 'actividadSeguimientoVigentePI(', 'if (actividadSeguimientoVigentePI(estado.datos.PI, indice) === null) {', "mostrarMensajePI('actividades', TEXTOS_SEGUIMIENTO_PI.sinFechas);\n        return;", 'reconstruirSeguimientoPI();', 'sincronizarPantallaPI();', '.focus()'], ['guardarEstado(', 'actualizarMatriz(']);
+  tiene('cerrarSeguimientoPI', ["mostrarPantallaPI('cronograma')", '.focus()'], ['guardarEstado(', 'actualizarMatriz(']);
+  tiene('reconstruirSeguimientoPI', ['formularioSeguimiento(estado.datos.PI, estadoPantallaPI.actividad)'], ['guardarEstado(']);
+  tiene('ejecutarAccionSeguimientoPI', ['limpiarMensajesPI();', "mostrarMensajePI('avances', MENSAJE_MAXIMO_AVANCES_PI)", 'guardarEstado(estado);', 'reconstruirSeguimientoPI();', 'confirmarAccion'], ['actualizarMatriz(']);
+  tiene('alEscribirSeguimientoPI', ["campo.endsWith('.comentario')", 'sincronizarSeguimientoPI('], ['guardarEstado(', 'actualizarMatriz(', 'renderFormulario(', 'reconstruirSeguimientoPI(']);
+  tiene('restaurarFechaAvancePI', ['objetivo.value === guardado', '!objetivo.validity.badInput', "objetivo.getAttribute('data-rechazada') !== 'true'", "objetivo.removeAttribute('data-rechazada');", 'objetivo.value = guardado;', 'sincronizarSeguimientoPI('], ['guardarEstado(']);
+  tiene('sincronizarPantallaPI', ['evaluarSeguimientoPI(', "if (evaluacion.estado === 'cerrado') mostrarPantallaPI('cronograma');", 'sincronizarSeguimientoPI(', '[data-pantalla-grupo="seguimiento"]', 'pestanaActivaPI('], ['guardarEstado(']);
+  tiene('mostrarPantallaPI', ['estadoPantallaPI.actividad = null;'], ['guardarEstado(', 'actualizarMatriz(']);
+  // 6. Las funciones puras y el constructor no tocan el navegador.
+  ['avanceNuevoPI', 'actividadSeguimientoVigentePI', 'accionSeguimientoPI', 'evaluarSeguimientoPI', 'porcentajeSeguimientoPI', 'modeloSeguimientoPI', 'pestanaActivaPI', 'formularioSeguimiento'].forEach((nombre) =>
+    tiene(nombre, [], ['Date', 'document', 'window', 'localStorage', 'innerHTML', 'setTimeout', 'setInterval', 'Math.random', 'eval(', 'confirm(']));
+  // 7. Los 21 nombres nuevos se declaran una vez.
+  ['MAXIMO_AVANCES_PI', 'MENSAJE_MAXIMO_AVANCES_PI', 'CONFIRMACION_QUITAR_AVANCE_PI', 'TEXTOS_SEGUIMIENTO_PI', 'RUTA_FECHA_AVANCE_PI', 'RUTA_PORCENTAJE_AVANCE_PI'].forEach((nombre) =>
+    exactoPI(esperar, cuenta('\n    const ' + nombre + ' '), 1, 'const declarada una vez: ' + nombre));
+  ['avanceNuevoPI', 'actividadSeguimientoVigentePI', 'accionSeguimientoPI', 'evaluarSeguimientoPI', 'porcentajeSeguimientoPI', 'modeloSeguimientoPI', 'pestanaActivaPI', 'formularioSeguimiento',
+    'sincronizarSeguimientoPI', 'abrirSeguimientoPI', 'cerrarSeguimientoPI', 'reconstruirSeguimientoPI', 'ejecutarAccionSeguimientoPI', 'alEscribirSeguimientoPI', 'restaurarFechaAvancePI'].forEach((nombre) =>
+    exactoPI(esperar, cuenta('\n    function ' + nombre + '('), 1, 'función declarada una vez: ' + nombre));
+  // 8. El CSS.
+  const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+  [
+    '    /* Priorización de Iniciativas (PI): el seguimiento y el ancho de la tabla de actividades */',
+    '    .tabla-actividades-pi input.texto-pi { width: 12rem; }',
+    '    .tabla-seguimiento-pi input.texto-pi { width: 14rem; }',
+    '    input.porcentaje-pi { width: 5rem; }',
+    '    .cifra-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }',
+    '    .aviso-seguimiento { color: #7a1c14; font-size: 0.85rem; }',
+    '    .seguimiento-dato { margin: 0.2rem 0; }'
+  ].forEach((linea) => exactoPI(esperar, css.split(linea + '\n').length - 1, 1, 'la regla aparece una vez: ' + linea.trim()));
+  esperar(css.indexOf('/* Priorización de Iniciativas (PI): el seguimiento y el ancho de la tabla de actividades */') > css.indexOf('.fin-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }'), 'el bloque nuevo viene después de la última regla del cronograma');
+  // 9. El marcado no cambia.
+  const marcado = html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<script[\s\S]*?<\/script>/g, '');
+  ['data-seguimiento', 'tabla-seguimiento-pi', 'tabla-actividades-pi', 'volverCronograma'].forEach((parte) => esperar(!marcado.includes(parte), 'el marcado no debía contener ' + parte));
 });
 
 // ---------------------------------------------------------------------------
