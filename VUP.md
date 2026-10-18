@@ -4648,7 +4648,7 @@ Lo que no cambia en el esqueleto: los seis objetos y sus firmas públicas, salvo
 
 ## Construction II — Módulo 4: Priorización de Iniciativas
 
-Objetivo de la fase: implementar el módulo de Priorización de Iniciativas en `index.html`, sobre el esqueleto y las decisiones de la Construction I de este módulo, en siete commits: el Motor de Cálculo; el Validador y la Persistencia; la ruta de guardado compartida; la Vista de la Casa; la Vista del Cronograma con `dibujarCronograma`; la Vista del Seguimiento; y el Exportador. Este primer bloque cubre el Motor de Cálculo. Son funciones puras (reciben datos y devuelven datos, sin DOM, sin almacenamiento y sin reloj), así que se prueban completas con los valores de la Elaboration I antes de que exista una sola pantalla. Todavía ni el Validador ni la Vista conocen "PI": el Motor se prueba solo desde las pruebas automáticas.
+Objetivo de la fase: implementar el módulo de Priorización de Iniciativas en `index.html`, sobre el esqueleto y las decisiones de la Construction I de este módulo, en nueve commits (el plan nació con siete, pasó a ocho en el Cuarto bloque y a nueve en el Sexto): el Motor de Cálculo; el Validador y la Persistencia; la ruta de guardado compartida; la Vista de la Casa; las fichas de objetivos y de iniciativas; el dibujo del cronograma con `MotorGraficos.dibujarCronograma`; la Vista del Cronograma; la Vista del Seguimiento; y el Exportador. Este primer bloque cubre el Motor de Cálculo. Son funciones puras (reciben datos y devuelven datos, sin DOM, sin almacenamiento y sin reloj), así que se prueban completas con los valores de la Elaboration I antes de que exista una sola pantalla. Todavía ni el Validador ni la Vista conocen "PI": el Motor se prueba solo desde las pruebas automáticas.
 
 ### 1. Qué se implementó
 
@@ -5260,3 +5260,43 @@ Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta 
 7. La suite comprueba las hojas en memoria con la librería de Excel y la escritura del archivo reemplazada; que el archivo se descargue lo verifica el juez en un navegador real, y no se abrió con Excel de escritorio ni se probó en Firefox ni en Safari.
 
 Ninguno es un punto nuevo para el profesor salvo el 1.
+
+## Construction III — Módulo 4: Priorización de Iniciativas
+
+Objetivo de la fase: dejar el módulo de Priorización de Iniciativas verificado en el navegador real y listo para la Transición. Cubre lo que la Construction II dejó pendiente: la medición real del almacenamiento en el máximo teórico y con las fichas llenas, la decisión sobre el desplazamiento horizontal del cronograma de 365 columnas, el archivo `Mtx-PI.xlsx` abierto en un programa de hojas de cálculo y los navegadores distintos de Chromium; un plan de pruebas manual que una persona pueda seguir con el navegador, el mouse y el teclado; y la corrección de lo que esa verificación encuentre. Esta sección se abre con un commit de pruebas automáticas que no cambia la aplicación, el de este primer bloque.
+
+### Primer bloque: el cierre de los huecos de cobertura del Exportador de PI
+
+Este bloque agrega la prueba X.42 y corrige una línea de este documento; no cambia `index.html`. Al verificar el commit 9, el juez aplicó 83 mutaciones propias al código del Exportador de PI: las 45 de su prompt, ancladas de nuevo al texto del commit, y 38 que escribió al leer la implementación. De ellas, 75 murieron y 8 sobrevivieron. El juez comprobó a mano que el código hace lo que la especificación pide en esos 8 puntos, y los mismos 8 sobrevivían con su propia suite de referencia, de modo que eran un hueco de las pruebas que se especificaron y no un incumplimiento del commit. Lo que faltaba era que una prueba los fijara: una regresión futura, como el cambio de redacción de una etiqueta o quitar un recorte, habría pasado con la suite en verde.
+
+#### 1. Qué se implementó
+
+| Pieza | Estado |
+|---|---|
+| Prueba nueva | X.42 y sus dos ayudantes, `estadoEtiquetasCronogramaPI` y `estadoDescripcionesConEspaciosPI`. Fija las etiquetas del estado del rango y de las actividades en "Resultados", que "Datos" conserva las descripciones tal como se escribieron mientras "Resultados" las recorta (caso guía de PI.6) y lo que falta en una Casa vacía. |
+| Pruebas existentes | Una línea cambiada, la 3 (el comentario de cabecera, que ahora cita también X.42). Las 110 pruebas anteriores no cambian. |
+| Aplicación | Ningún cambio: `index.html` es idéntico byte a byte al del commit 9 (SHA-256 `dd86f4addb08c561572f9edc6e69cb97a3ba5e0f5a48a53a867547b26a2690fa`). |
+| Este documento | La línea de objetivo de la Construction II del Módulo 4, que decía siete commits y ahora dice nueve con su lista real, y esta sección. |
+
+#### 2. Verificación
+
+La suite se ejecuta con `node` sobre el archivo `elaboration1.test.js` de la carpeta de pruebas. Resultado final: 111 de 111 comprobaciones correctas, sin ningún fallo. Las 110 pruebas anteriores no cambiaron.
+
+Ocho mutaciones, cada una sobre una copia del proyecto completo fuera del repositorio, con el texto original del código presente exactamente una vez. Las ocho dieron MUERTA; en cada una falló una sola aserción, de X.42, y ninguna otra prueba:
+
+| Hueco | Mutación | Aserción de X.42 que falla |
+|---|---|---|
+| H1 | el separador de "Falta completar" pasa de ", " a " y " | Casa vacía sin objetivos ni iniciativas |
+| H2 | "Excede 365 días" pasa a "Excede 365" | estado del rango de cada iniciativa |
+| H3 | la descripción de la iniciativa en "Orden de prioridad" sin recortar | Resultados con las descripciones recortadas |
+| H4 | la descripción del objetivo en "Objetivos" de "Resultados" sin recortar | Resultados con las descripciones recortadas |
+| H5 | la descripción de la iniciativa en "Iniciativas" de "Resultados" sin recortar | Resultados con las descripciones recortadas |
+| H6 | "Fecha inicial inválida" pasa a "Inicial inválida" | estado del rango de cada iniciativa |
+| H7 | "Fecha final inválida" pasa a "Final inválida" | estado del rango de cada iniciativa |
+| H8 | "Incompleta" pasa a "Parcial" | estado de cada actividad |
+
+Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta máquina; se fijó la zona dentro del proceso, antes de cargar la aplicación, y en cada corrida se verificó el nombre de la zona efectiva y el desfase local del 14/03/2027. Con Nueva York (240), Madrid (−60), Auckland (−780) y Lima (300) la suite da 111 de 111.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+Ninguno.

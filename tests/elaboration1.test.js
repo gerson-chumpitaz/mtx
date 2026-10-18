@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -4676,6 +4676,70 @@ prueba('X.41', 'El exportador de PI en el código: botón habilitado, rama de ex
   const antes = E.capturas.length;
   E.exportarActiva();
   exactoPI(esperar, [E.capturas.length - antes, E.capturas[E.capturas.length - 1].nombre, E.aviso.textContent], [1, 'Mtx-PI.xlsx', ''], '(f) exportarActiva con PI activa exporta por la rama de PI');
+});
+
+// ---------------------------------------------------------------------------
+// Commit 1 de la Construction III del Módulo 4: la prueba X.42 cierra ocho huecos de cobertura del Exportador de PI que el juez encontró con
+// sus mutaciones al verificar el commit 9. No cambia index.html. Los valores esperados se calculan a mano a partir de las pruebas PI.6,
+// PI.12, PI.17, PI.18 y PI.26 de "Elaboration I — Módulo 4" de VUP.md.
+// ---------------------------------------------------------------------------
+
+// Estado de la verificación 1: cuatro iniciativas con un rango en cada estado y tres actividades, una completa, una incompleta y una inválida.
+const estadoEtiquetasCronogramaPI = () => {
+  const e = estadoGuiaPI();
+  const actividad = (descripcion, inicio, duracion) => ({ descripcion, responsable: '', inicio, duracion, avances: [] });
+  e.iniciativas[0].rango = { inicial: '2027-01-01', final: '2028-06-01' };
+  e.iniciativas[1].rango = { inicial: 'xx', final: '2027-01-10' };
+  e.iniciativas[2].rango = { inicial: '2027-01-01', final: 'yy' };
+  e.iniciativas.push(iniciativaPI('Auditoría', { inicial: '2027-01-01', final: '2027-01-31' }, [actividad('Diseño', '2027-01-02', 3), actividad('Pruebas', '', 3), actividad('Entrega', '2027-01-02', 'zz')]));
+  e.valoraciones.forEach((fila) => fila.push(null));
+  return e;
+};
+// Estado de la verificación 2: el caso guía con espacios sobrantes en dos descripciones de objetivos y en dos de iniciativas.
+const estadoDescripcionesConEspaciosPI = () => {
+  const e = estadoGuiaPI();
+  e.objetivos[0].descripcion = '  Reducir tiempo de atención  ';
+  e.objetivos[1].descripcion = ' Ampliar cobertura';
+  e.iniciativas[0].descripcion = '  Plan de expansión ';
+  e.iniciativas[1].descripcion = 'Portal autoservicio  ';
+  return e;
+};
+
+prueba('X.42', 'Exportador de PI: etiquetas del cronograma y de las actividades, descripciones recortadas en Resultados y lo que falta en una Casa vacía (PI.6, PI.12, PI.17, PI.18, PI.26)', (esperar) => {
+  const E = cargarExportadorPI();
+  // Las filas que siguen al título de un bloque (una sola celda) y a su encabezado de columnas.
+  const bloqueDe = (filas, titulo, cantidad) => {
+    const inicio = filas.findIndex((fila) => fila.length === 1 && fila[0] === titulo);
+    return filas.slice(inicio + 2, inicio + 2 + cantidad);
+  };
+  // 1. Las etiquetas del estado del rango y de las actividades.
+  const et = libroDePI(E, estadoEtiquetasCronogramaPI());
+  exactoPI(esperar, bloqueDe(et.resultados, 'Cronograma por iniciativa', 4).map((fila) => fila.slice(0, 3)), [
+    ['Iniciativa 1: Plan de expansión', 'Excede 365 días'], ['Iniciativa 2: Portal autoservicio', 'Fecha inicial inválida'],
+    ['Iniciativa 3: Capacitación', 'Fecha final inválida'], ['Iniciativa 4: Auditoría', 'Válido', 31]
+  ], 'estado del rango de cada iniciativa');
+  exactoPI(esperar, bloqueDe(et.resultados, 'Cronograma por actividad', 3), [
+    ['Iniciativa 4: Auditoría', 'Actividad 1: Diseño', 'Completa', '04/01/2027'], ['Iniciativa 4: Auditoría', 'Actividad 2: Pruebas', 'Incompleta'],
+    ['Iniciativa 4: Auditoría', 'Actividad 3: Entrega', 'Inválida']
+  ], 'estado de cada actividad');
+  // 2. Las descripciones con espacios: Datos las conserva y Resultados las recorta.
+  const es = libroDePI(E, estadoDescripcionesConEspaciosPI());
+  exactoPI(esperar, bloqueDe(es.datos, 'Objetivos', 3).map((fila) => fila.slice(0, 3)), [[1, '  Reducir tiempo de atención  ', 5], [2, ' Ampliar cobertura', 3], [3, 'Mejorar clima laboral', 2]], 'Datos conserva los espacios de los objetivos');
+  exactoPI(esperar, bloqueDe(es.datos, 'Iniciativas', 3).map((fila) => fila.slice(0, 2)), [[1, '  Plan de expansión '], [2, 'Portal autoservicio  '], [3, 'Capacitación']], 'Datos conserva los espacios de las iniciativas');
+  exactoPI(esperar, es.resultados.slice(0, 23), [
+    ['Casa'], ['Dato', 'Valor'], ['Estado', 'Completa'], ['Total de importancias (E4)', 10], ['Suma de los puntajes ponderados (F108)', 11.4],
+    [], ['Objetivos'], ['N.º', 'Objetivo', 'Importancia', 'Peso (%)'], [1, 'Reducir tiempo de atención', 5, 50], [2, 'Ampliar cobertura', 3, 30], [3, 'Mejorar clima laboral', 2, 20],
+    [], ['Iniciativas'], ['N.º', 'Iniciativa', 'Puntaje ponderado (fila 108)', 'Porcentaje (fila 109, %)', 'Valor máximo asignado (fila 110)', 'Suma bruta', 'Posición'],
+    [1, 'Plan de expansión', 2.7, 23.684211, 9, 27, 3], [2, 'Portal autoservicio', 5.4, 47.368421, 9, 54, 1], [3, 'Capacitación', 3.3, 28.947368, 9, 33, 2],
+    [], ['Orden de prioridad'], ['Posición', 'N.º', 'Iniciativa', 'Porcentaje (%)'],
+    [1, 2, 'Portal autoservicio', 47.368421], [2, 3, 'Capacitación', 28.947368], [3, 1, 'Plan de expansión', 23.684211]
+  ], 'Resultados con las descripciones recortadas');
+  // 3. Lo que falta en una Casa vacía (esta combinación no se alcanza desde la pantalla: exportarPI no exporta un módulo vacío).
+  const vacio = estadoGuiaPI();
+  vacio.objetivos = [];
+  vacio.iniciativas = [];
+  vacio.valoraciones = [];
+  exactoPI(esperar, libroDePI(E, vacio).resultados, [['Casa'], ['Dato', 'Valor'], ['Estado', 'Vacía'], ['Falta completar', 'Objetivos, Iniciativas']], 'Casa vacía sin objetivos ni iniciativas');
 });
 
 // ---------------------------------------------------------------------------
