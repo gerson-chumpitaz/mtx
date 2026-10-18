@@ -5198,3 +5198,65 @@ Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta 
 11. La suite comprueba la estructura de la pantalla con un DOM simulado y el cableado por lectura del código, no ejecuta eventos; lo que ocurre en pantalla lo verifica el juez en un navegador real.
 
 Ninguno es un punto nuevo para el profesor salvo el 1, que es el punto 9 para el profesor; el 4 repite lo ya anotado en Elaboration I (convención del juez sobre el % ejecutado).
+
+### Noveno bloque: el Exportador de PI
+
+Este bloque cubre el Exportador de PI: con él el botón "Exportar a Excel" de la barra superior queda habilitado en PI y escribe "Mtx-PI.xlsx" con las hojas "Datos" y "Resultados", desde cualquiera de las tres pantallas de la sección. Resuelve el escenario PI-8 y el punto 8 de los puntos nuevos de la Elaboration II, repetido en el punto 7 de los de la Construction I (el contenido del Excel exportado), que estaba abierto para esta fase. No cambia el Motor, el Validador, la Persistencia, el dibujo ni la firma de `Exportador.exportarXLSX`. Es el último de los nueve commits previstos para la Construction II; queda para la Construction III lo que corresponde a esa fase (las pruebas de aceptación sobre la aplicación completa, la medición real y el despliegue).
+
+#### 1. Qué se implementó
+
+| Pieza | Estado |
+|---|---|
+| Constantes y funciones puras | Dos constantes (`MENSAJES_EXPORTAR_PI` y `ETIQUETAS_EXPORTAR_PI`) y cuatro funciones puras: `evaluarExportacionPI` (reúne lo que se exporta con una sola validación y evalúa cada iniciativa con descripción como si fuera la elegida), `apilarBloquesPI` (apila los bloques de una hoja), `hojasExportacionPI` (arma las filas de "Datos" y de "Resultados") y `mensajeExportarConErroresPI` (el aviso que nombra las partes con errores). Van en una zona nueva después de `pestanaActivaPI`. |
+| Cableado | `exportarPI` (después de `exportarActiva`), la rama de PI de `exportarActiva`, el caso 'PI' de `hojasExportacion`, el botón de exportar habilitado en PI y un párrafo estático para el aviso en el marcado de la sección PI (`data-mensaje="exportar"`). |
+| Parámetro opcional | `evaluarCasaPI`, `evaluarCronogramaPI` y `evaluarSeguimientoPI` ganan un último parámetro, `validacionHecha`: si se pasa, lo usan; si no, validan como siempre. Las pantallas no pasan nada y no cambian. |
+| Cambios a código existente | Ocho líneas eliminadas del script: las tres firmas y las tres líneas de la validación de los evaluadores, y el comentario y la línea del botón de exportar de `mostrarMatriz`. |
+| CSS | Ninguno. |
+| Pruebas automáticas | 2 pruebas nuevas en `elaboration1.test.js`: X.40 (las hojas del libro) y X.41 (el código). Las 2 pasan. Cambian tres líneas de pruebas existentes (la línea 3 y dos de X.21) y se insertan tres líneas nuevas que cierran dos huecos del commit 8 (una en X.37 y dos en X.39). Resultado final: 110 de 110. |
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **El libro tiene dos hojas, "Datos" y "Resultados",** hechas de bloques apilados: una fila con el título, una fila de encabezado y las filas de datos; una fila vacía entre un bloque y el siguiente; y un bloque sin filas se omite entero.
+- **"Datos" es el respaldo completo de lo escrito,** también lo que no cuenta (las iniciativas y los objetivos sin descripción, con sus actividades y avances), y **"Resultados" trae lo que el módulo calcula,** solo para lo que cuenta: la Casa con su orden de prioridad, el cronograma de cada iniciativa, el seguimiento de cada actividad y los errores del Validador.
+- **Se exportan todas las iniciativas con descripción y no solo la elegida,** y cada una se evalúa como si fuera la elegida, con los mismos evaluadores que usan las pantallas, de modo que el archivo dice lo mismo que dice la pantalla.
+- **Las fechas salen como texto dd/mm/aaaa,** armado sin `Date`, así que no dependen de la zona horaria.
+- **Los pesos y la fila 109 salen en puntos porcentuales** (23.684211 y no 0.23684211) y todas las cifras calculadas con seis decimales como máximo, de modo que 0.1 más 0.2 sale 0.3.
+- **Un valor tecleado que no es número o fecha sale como el texto tecleado,** nunca como NaN ni como celda de error; lo que el Motor no puede calcular sale en blanco; y el libro solo contiene celdas de texto y de número.
+- **Solo se bloquea el módulo vacío.** Cualquier otro estado se exporta como está (PI-8): una Casa vacía, inválida o sin orden, un cronograma o un seguimiento con errores. Los errores del Validador salen en el bloque "Errores" de "Resultados".
+- **El aviso sale en un párrafo estático de la sección,** visible en las tres pantallas, porque la caja roja solo se ve en la Casa; la exportación de PI nunca escribe en ella y nunca usa `Vista.mostrarErrores`.
+- **Los tres avisos** son el del módulo vacío, el de un fallo al escribir el archivo (con el motivo) y el de un archivo exportado con partes con errores, que nombra las partes.
+- **El aviso lo limpia la siguiente exportación** y cualquier acción de PI que limpie mensajes, por ejemplo cambiar de pantalla.
+- **La exportación valida una sola vez** y pasa esa validación a los tres evaluadores mediante el último parámetro opcional; el Motor se llama desde los mismos sitios de siempre, una sola vez cada cálculo.
+- **El botón de la barra superior es el mismo de los demás módulos** y solo queda deshabilitado en GE; no hay un botón propio de PI.
+- **Exportar no guarda ni cambia datos,** y no hay hojas por iniciativa, gráfico ni fórmulas vivas en el libro.
+
+#### 3. Verificación
+
+La suite se ejecuta con `node` sobre el archivo `elaboration1.test.js` de la carpeta de pruebas. Resultado final: 110 de 110 comprobaciones correctas, sin ningún fallo.
+
+- **X.40.** Las hojas en memoria, leídas con la copia de SheetJS embebida: el caso guía completo (PI.6, PI.18 y PI.22) fila por fila, la Casa sin orden, vacía e inválida, los datos inválidos de PI.26 (duración, % y fecha tecleados y los errores del Validador en su bloque), una iniciativa sin descripción, la única llamada a `Validador.validar` y la coincidencia con lo que muestran las pantallas, los tres evaluadores con la validación hecha, el módulo vacío y las partes con errores, `apilarBloquesPI`, las cifras sin el ruido de la coma flotante, PI.27, los objetivos sin descripción y la falta de la librería.
+- **X.41.** Por lectura del código: el botón y la rama de `exportarActiva`, el cuerpo de `exportarPI`, el párrafo del aviso en el marcado, una sola validación y ninguna llamada nueva al Motor, el caso 'PI' de `hojasExportacion`, los siete nombres nuevos y los literales, la ausencia de CSS, y el comportamiento de `exportarPI` y `exportarActiva` sobre una sección simulada (módulo vacío, válido, con errores en las tres partes, el aviso que se limpia, el fallo al escribir y la exportación desde `exportarActiva`).
+- **Modificación de pruebas existentes.** Tres líneas eliminadas: la línea 3, que agrega "; exportador de PI: X.40 y X.41" al comentario de cabecera; la descripción de X.21, que ahora dice "habilitado" en lugar de "deshabilitado"; y el fragmento de X.21 que comprueba la línea del botón, que ahora termina en `matriz === 'GE'`. Tres líneas insertadas, sin eliminar nada: una en X.37 (ninguno de los tres botones "Seguimiento" está deshabilitado, tampoco el de la actividad incompleta) y dos en X.39 (`sincronizarSeguimientoPI` marca dos campos por renglón y usa `renglon.fechaInvalida` y `renglon.porcentajeInvalido`). Esas tres cierran dos huecos que el juez encontró en el commit 8 con sus mutaciones; pasan también contra el commit 8.
+
+Cuarenta y cinco mutaciones, cada una sobre una copia del proyecto completo fuera del repositorio. Todas hicieron fallar comprobaciones nuevas o existentes y ninguna sobrevivió ni impidió que el script cargara:
+
+- **Botón, rama y marcado:** el botón deshabilitado en PI (2 comprobaciones: 1 en X.21 y 1 en X.41); `exportarActiva` sin la rama de PI (3, en X.41); `hojasExportacion` sin el caso 'PI' (7: 1 en X.40 y 6 en X.41); el nombre del archivo cambiado (9: 2 en X.4, 2 en X.6, 2 en X.7, 1 en X.40 y 2 en X.41); sin el párrafo del aviso (2, en X.41) y sin su atributo hidden (1, en X.41).
+- **Una sola validación:** los tres evaluadores que ignoran `validacionHecha` (2: 1 en X.40 y 1 en X.41); solo `evaluarCasaPI` que la ignora (2: 1 y 1); y `evaluarExportacionPI` que valida dos veces (3: 1 y 2).
+- **Cifras y formato:** pesos y fila 109 como fracción (3, en X.40); cifras con dos decimales (1); las fechas de los datos en AAAA-MM-DD (8); un valor tecleado que sale como NaN (5); `texto` que recorta y pasa a mayúsculas (6); las fechas calculadas sin formato (3); la importancia en blanco sin pasar por 0 (1); y el acumulado y el restante sin redondear (1).
+- **Bloques:** `apilarBloquesPI` que no omite los bloques sin filas (8) o que no deja la fila vacía entre bloques (5); sin el bloque "Escala" (2); el bloque "Iniciativa elegida" siempre con la iniciativa 1 (2); sin el bloque "Errores" (2); "Inicio" y "Duración (días)" intercambiadas (2); y "Costo" con la respuesta de "Cómo" (1). Todas en X.40.
+- **Qué se exporta:** solo la iniciativa elegida evaluada (4); la iniciativa elegida cambiada en lugar de usar una copia (6); el seguimiento de una actividad no completa (1); los objetivos sin descripción en "Resultados" (1); sin la fila "Aviso" (1) o con la suma F108 en la Casa sin orden (1); el orden de prioridad con el número en lugar de la posición (1); sin el aviso de fuera de fechas (1); los errores sin la iniciativa (1); la duración del rango también con un rango no válido (3); la Casa vacía sin "Falta completar" (3: 2 en X.40 y 1 en X.41); el solo objetivos que cuenta como vacío (1); y la etiqueta del seguimiento inválido cambiada por "Sin calcular" (3: 1 en X.39, 1 en X.40 y 1 en X.41).
+- **Avisos y `exportarPI`:** `partesConErrores` en otro orden (2: 1 en X.40 y 1 en X.41); otro separador en el aviso (2: 1 y 1); una sola parte con la unión de varias (1, en X.40); `exportarPI` que no limpia el aviso (4, en X.41); que usa la caja roja para el módulo vacío (4); que nunca avisa de las partes con errores (4); que no escribe el archivo cuando hay errores (2); y el aviso de fallo sin el motivo (1).
+
+Zona horaria: fijar la variable `TZ` desde la consola no surtió efecto en esta máquina; se fijó la zona dentro del proceso, antes de cargar la aplicación, y en cada corrida se verificó el nombre de la zona efectiva y el desfase local del 14/03/2027. Con Nueva York (240), Madrid (−60), Auckland (−780) y Lima (300) la suite da 110 de 110.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+1. Qué contiene el archivo exportado (escenario PI-8 y punto 8 de la Elaboration II): dos hojas con los bloques descritos arriba es una decisión de diseño; el Excel del profesor no define un archivo exportado; es un punto para el profesor.
+2. Los textos (los tres avisos, las etiquetas de estados y de partes, los títulos de los bloques y los encabezados de las columnas) son de redacción provisional de diseño; los literales del Excel que ya existían se reutilizan.
+3. Se exportan todas las iniciativas con descripción y no solo la elegida, y "Datos" incluye también lo que no cuenta (iniciativas y objetivos sin descripción).
+4. En PI el aviso de la exportación sale en un párrafo estático de la sección y no en la caja de errores, y PI exporta aunque haya errores; PI-8 dice que la Vista muestra los errores de las unidades inválidas: cada pantalla ya muestra los suyos y la hoja "Resultados" los lista todos.
+5. Los pesos y la fila 109 salen en puntos porcentuales y las fechas como texto dd/mm/aaaa, no como fechas de Excel, así que el libro no ordena ni filtra por fecha.
+6. El rendimiento: el juez midió (no la suite), con el máximo teórico de datos (50 objetivos, 50 iniciativas, 50 actividades por iniciativa y 20 avances por actividad), que `Validador.validar` tarda unos 100 ms por llamada, que `evaluarExportacionPI` con una sola validación tarda unos 350 ms, armar las hojas unos 500 ms y `Exportador.exportarXLSX` completo (las hojas y el libro) unos 1600 ms en Node, y que en Chromium la descarga termina en unos 3 s.
+7. La suite comprueba las hojas en memoria con la librería de Excel y la escritura del archivo reemplazada; que el archivo se descargue lo verifica el juez en un navegador real, y no se abrió con Excel de escritorio ni se probó en Firefox ni en Safari.
+
+Ninguno es un punto nuevo para el profesor salvo el 1.

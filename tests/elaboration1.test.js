@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -2568,7 +2568,7 @@ prueba('X.20', 'Resultados de la Casa: tablas de objetivos, de iniciativas y de 
   exactoPI(esperar, [columnasDe(s.tablas[1], [0]), columnasDe(s.tablas[2], [1])], [[['1'], ['3']], [['3'], ['1']]], 'PI.28: una iniciativa sin descripción no aparece');
 });
 
-prueba('X.21', 'La Vista de la Casa en el código: una sola llamada a confirm, el cableado y el botón de exportar deshabilitado en PI', (esperar) => {
+prueba('X.21', 'La Vista de la Casa en el código: una sola llamada a confirm, el cableado y el botón de exportar habilitado en PI', (esperar) => {
   const guion = scriptPorId('app');
   const cuenta = (parte) => guion.split(parte).length - 1;
   exactoPI(esperar, cuenta('confirm('), 1, 'confirm( aparece una sola vez en el script');
@@ -2582,7 +2582,7 @@ prueba('X.21', 'La Vista de la Casa en el código: una sola llamada a confirm, e
     "case 'PI': nodos = resultadosCasa(resultado); break;",
     "if (matriz === 'PI') sincronizarCasaPI(evaluacion);",
     "if (matriz === 'PI') return evaluarPI(estado).casa;",
-    "document.getElementById('btn-exportar').disabled = matriz === 'GE' || matriz === 'PI';",
+    "document.getElementById('btn-exportar').disabled = matriz === 'GE';",
     'escribirCampoPI(estado.datos.PI, campo, objetivo.value)'
   ].forEach((linea) => exactoPI(esperar, cuenta(linea), 1, 'aparece una vez: ' + linea));
   exactoPI(esperar, cuenta('Provisional: PI todavía no tiene pantallas'), 0, 'la evaluación provisional ya no existe');
@@ -4204,6 +4204,7 @@ prueba('X.37', 'Seguimiento: pantalla, columna del cronograma y subnav sobre el 
   const incompleta = estadoPI22();
   incompleta.iniciativas[0].actividades[1].duracion = '';
   exactoPI(esperar, botonesSeg(nodosDe(V.formularioCronograma(incompleta))).length, 3, 'también en la fila de una actividad incompleta');
+  exactoPI(esperar, botonesSeg(nodosDe(V.formularioCronograma(incompleta))).map((b) => b[5]), [false, false, false], 'ninguno de los tres botones Seguimiento está deshabilitado, tampoco el de la actividad incompleta');
   // 9. El subnav y los grupos de pantalla.
   try {
     const pi = estadoPI22();
@@ -4318,6 +4319,8 @@ prueba('X.39', 'El seguimiento en el código: un solo cálculo, el cableado, las
     presentes.forEach((parte) => esperar(cuerpo.includes(parte), nombre + ' debía contener ' + parte));
     ausentes.forEach((parte) => esperar(!cuerpo.includes(parte), nombre + ' no debía contener ' + parte));
   };
+  exactoPI(esperar, cuerpoDe('sincronizarSeguimientoPI').split('marcarInvalidoPI(').length - 1, 2, 'sincronizarSeguimientoPI marca dos campos por renglón: la fecha y el %');
+  ['renglon.fechaInvalida', 'renglon.porcentajeInvalido'].forEach((marca) => esperar(cuerpoDe('sincronizarSeguimientoPI').includes(marca), 'sincronizarSeguimientoPI debía usar ' + marca));
   tiene('sincronizarSeguimientoPI', ['replaceChildren(', 'marcarInvalidoPI(', "removeAttribute('data-rechazada')"], ['formularioSeguimiento(', 'reconstruirSeguimientoPI(', 'guardarEstado(', 'actualizarMatriz(', 'MotorGraficos']);
   tiene('abrirSeguimientoPI', ['limpiarMensajesPI();', 'actividadSeguimientoVigentePI(', 'if (actividadSeguimientoVigentePI(estado.datos.PI, indice) === null) {', "mostrarMensajePI('actividades', TEXTOS_SEGUIMIENTO_PI.sinFechas);\n        return;", 'reconstruirSeguimientoPI();', 'sincronizarPantallaPI();', '.focus()'], ['guardarEstado(', 'actualizarMatriz(']);
   tiene('cerrarSeguimientoPI', ["mostrarPantallaPI('cronograma')", '.focus()'], ['guardarEstado(', 'actualizarMatriz(']);
@@ -4351,6 +4354,328 @@ prueba('X.39', 'El seguimiento en el código: un solo cálculo, el cableado, las
   // 9. El marcado no cambia.
   const marcado = html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<script[\s\S]*?<\/script>/g, '');
   ['data-seguimiento', 'tabla-seguimiento-pi', 'tabla-actividades-pi', 'volverCronograma'].forEach((parte) => esperar(!marcado.includes(parte), 'el marcado no debía contener ' + parte));
+});
+
+// ---------------------------------------------------------------------------
+// Commit 9 de la Construction II del Módulo 4: el Exportador de PI (X.40 y X.41). Los valores esperados se transcriben de la
+// especificación del commit y de las pruebas PI.6, PI.18, PI.22 y PI.26 de "Elaboration I — Módulo 4" de VUP.md. La suite arma las hojas en
+// memoria con la copia de SheetJS embebida y reemplaza la escritura del archivo; que el archivo se descargue lo verifica el juez en un navegador.
+// ---------------------------------------------------------------------------
+
+function cargarExportadorPI() {
+  const contexto = vm.createContext({ console });
+  vm.runInContext(scriptPorId('sheetjs'), contexto);
+  const capturas = [];
+  const capturadora = (libro, nombre) => { capturas.push({ libro, nombre }); };
+  contexto.XLSX.writeFile = capturadora;
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ MENSAJES_EXPORTAR_PI, ETIQUETAS_EXPORTAR_PI, Exportador, Validador, evaluarExportacionPI, apilarBloquesPI, hojasExportacionPI, mensajeExportarConErroresPI, evaluarCasaPI, evaluarCronogramaPI, evaluarSeguimientoPI, exportarPI, exportarActiva, fijarEstado: (nuevo) => { estado = nuevo; } });',
+    contexto
+  );
+  // document se asigna después de cargar el script: así la rutina de arranque no corre. Solo conoce el aviso de la sección de PI.
+  const aviso = { textContent: '', hidden: true };
+  const seccion = {
+    querySelector: (selector) => (selector === '[data-mensaje="exportar"]' ? aviso : null),
+    querySelectorAll: (selector) => (selector === '[data-mensaje]' ? [aviso] : [])
+  };
+  contexto.document = { getElementById: (id) => (id === 'matriz-pi' ? seccion : null) };
+  return Object.assign({}, interfaz, { XLSX: contexto.XLSX, capturas, capturadora, aviso });
+}
+const sinNulosAlFinal = (filas) => filas.map((fila) => {
+  const copia = fila.slice();
+  while (copia.length > 0 && copia[copia.length - 1] === null) copia.pop();
+  return copia;
+});
+const filasDeHoja = (E, libro, nombre) => sinNulosAlFinal(E.XLSX.utils.sheet_to_json(libro.Sheets[nombre], { header: 1 }).map((fila) => Array.from(fila, (celda) => (celda === undefined ? null : celda))));
+const tiposDeCeldas = (E, libro) => libro.SheetNames.flatMap((nombre) => Object.keys(libro.Sheets[nombre]).filter((clave) => clave[0] !== '!').map((clave) => libro.Sheets[nombre][clave].t));
+function libroDePI(E, pi) {
+  E.capturas.length = 0;
+  const nombre = E.Exportador.exportarXLSX('PI', pi, E.evaluarExportacionPI(pi));
+  const captura = E.capturas[E.capturas.length - 1];
+  return { nombre, nombreEscrito: captura.nombre, libro: captura.libro, datos: filasDeHoja(E, captura.libro, 'Datos'), resultados: filasDeHoja(E, captura.libro, 'Resultados') };
+}
+const I1 = 'Iniciativa 1: Plan de expansión';
+const I2 = 'Iniciativa 2: Portal autoservicio';
+const I3 = 'Iniciativa 3: Capacitación';
+const ENCABEZADOS_DATOS_PI = {
+  objetivos: ['N.º', 'Objetivo', 'Importancia', 'Definición', 'Medición', 'Responsable(s)'],
+  iniciativas: ['N.º', 'Iniciativa', 'Por qué', 'Dónde', 'Cuándo', 'Quién', 'Cómo', 'Costo', 'Inicio del rango', 'Fin del rango'],
+  actividades: ['Iniciativa', 'N.º', 'Actividad', 'Responsable', 'Inicio', 'Duración (días)'],
+  avances: ['Iniciativa', 'Actividad', 'N.º', 'Fecha', 'Comentario', '% ejecutado']
+};
+const ENCABEZADO_SEGUIMIENTO_PI = ['Iniciativa', 'Actividad', 'Estado del seguimiento', 'N.º', 'Fecha', '% ejecutado', '% acumulado', '% restante', 'Avisos'];
+const estadoExportarPI = () => {
+  const e = estadoPI22();
+  e.objetivos[1].ficha = { definicion: 'Llegar a 12 distritos', medicion: '', responsables: 'Operaciones' };
+  e.iniciativas[2].ficha = { porQue: 'Falta de personal', donde: '', cuando: '', quien: 'RR. HH.', como: '', costo: '12000 soles' };
+  return e;
+};
+const estadoConErroresMixtos = () => {
+  const e = estadoPI22();
+  e.iniciativas[0].actividades[1].avances[1].porcentaje = 'abc';
+  e.iniciativas[0].actividades[2].avances[0].fecha = '2027-02-30';
+  e.iniciativas[1].rango = { inicial: '2027-02-10', final: '2027-02-01' };
+  e.iniciativas[0].actividades[0].duracion = 'dos';
+  return e;
+};
+const estadoConErroresEnTodo = () => {
+  const e = estadoPI22();
+  e.objetivos[0].importancia = 'xyz';
+  e.iniciativas[1].rango = { inicial: '2027-02-10', final: '2027-02-01' };
+  e.iniciativas[0].actividades[1].avances[1].porcentaje = 'abc';
+  return e;
+};
+const estadoModuloVacio = () => {
+  const e = estadoGuiaPI();
+  e.objetivos = [];
+  e.iniciativas = [];
+  e.valoraciones = [];
+  return e;
+};
+
+prueba('X.40', 'Exportador de PI: hojas "Datos" y "Resultados" con el caso guía, la Casa en cada estado, los errores y los valores que no son número (PI.6, PI.18, PI.22, PI.26)', (esperar) => {
+  const E = cargarExportadorPI();
+  const igualFilas = (real, esperado, detalle) => exactoPI(esperar, real, sinNulosAlFinal(esperado), detalle);
+  const tiposValidos = (libro) => tiposDeCeldas(E, libro).every((t) => t === 's' || t === 'n');
+  const bloqueDesde = (filas, titulo) => filas.slice(filas.findIndex((f) => f.length === 1 && f[0] === titulo));
+  // 1. El caso guía.
+  const guia = estadoExportarPI();
+  const antesGuia = JSON.stringify(guia);
+  const g = libroDePI(E, guia);
+  exactoPI(esperar, [g.nombre, g.nombreEscrito, g.libro.SheetNames], ['Mtx-PI.xlsx', 'Mtx-PI.xlsx', ['Datos', 'Resultados']], 'nombre del archivo y hojas');
+  exactoPI(esperar, JSON.stringify(guia), antesGuia, 'exportar no cambia pi');
+  igualFilas(g.datos, [
+    ['Objetivos'], ENCABEZADOS_DATOS_PI.objetivos,
+    [1, 'Reducir tiempo de atención', 5, null, null, null], [2, 'Ampliar cobertura', 3, 'Llegar a 12 distritos', null, 'Operaciones'], [3, 'Mejorar clima laboral', 2, null, null, null],
+    [], ['Iniciativas'], ENCABEZADOS_DATOS_PI.iniciativas,
+    [1, 'Plan de expansión', null, null, null, null, null, null, '28/12/2026', '10/01/2027'],
+    [2, 'Portal autoservicio', null, null, null, null, null, null, '01/02/2027', '10/02/2027'],
+    [3, 'Capacitación', 'Falta de personal', null, null, 'RR. HH.', null, '12000 soles', null, null],
+    [], ['Valoraciones'], ['Objetivo', 'I1 Plan de expansión', 'I2 Portal autoservicio', 'I3 Capacitación'],
+    ['O1 Reducir tiempo de atención', null, 'Fuerte', 'Débil'], ['O2 Ampliar cobertura', 'Fuerte', 'Débil', null], ['O3 Mejorar clima laboral', null, null, 'Fuerte'],
+    [], ['Escala'], ['Nivel', 'Valor'], ['Fuerte', 9], ['Moderada', 5], ['Débil', 3],
+    [], ['Iniciativa elegida'], ['Iniciativa'], [I1],
+    [], ['Actividades'], ENCABEZADOS_DATOS_PI.actividades,
+    [I1, 1, 'Diseño', 'Ana', '28/12/2026', 3], [I1, 2, 'Desarrollo', 'Luis', '31/12/2026', 5], [I1, 3, 'Pruebas', 'Rosa', '08/01/2027', 6], [I2, 1, 'Otra', null, '01/02/2027', 2],
+    [], ['Avances'], ENCABEZADOS_DATOS_PI.avances,
+    [I1, 'Actividad 1: Diseño', 1, '30/12/2026', 'Revisión', 20], [I1, 'Actividad 1: Diseño', 2, '28/12/2026', 'Sin dato', null], [I1, 'Actividad 1: Diseño', 3, '29/12/2026', 'Entrega', 30],
+    [I1, 'Actividad 2: Desarrollo', 1, '01/01/2027', 'Primera entrega', 30], [I1, 'Actividad 2: Desarrollo', 2, '02/01/2027', 'Segunda entrega', 45], [I1, 'Actividad 2: Desarrollo', 3, '04/01/2027', 'Cierre', 25],
+    [I1, 'Actividad 3: Pruebas', 1, '09/01/2027', 'Primera', 60], [I1, 'Actividad 3: Pruebas', 2, '12/01/2027', 'Segunda', 70]
+  ], 'hoja Datos del caso guía');
+  igualFilas(g.resultados, [
+    ['Casa'], ['Dato', 'Valor'], ['Estado', 'Completa'], ['Total de importancias (E4)', 10], ['Suma de los puntajes ponderados (F108)', 11.4],
+    [], ['Objetivos'], ['N.º', 'Objetivo', 'Importancia', 'Peso (%)'], [1, 'Reducir tiempo de atención', 5, 50], [2, 'Ampliar cobertura', 3, 30], [3, 'Mejorar clima laboral', 2, 20],
+    [], ['Iniciativas'], ['N.º', 'Iniciativa', 'Puntaje ponderado (fila 108)', 'Porcentaje (fila 109, %)', 'Valor máximo asignado (fila 110)', 'Suma bruta', 'Posición'],
+    [1, 'Plan de expansión', 2.7, 23.684211, 9, 27, 3], [2, 'Portal autoservicio', 5.4, 47.368421, 9, 54, 1], [3, 'Capacitación', 3.3, 28.947368, 9, 33, 2],
+    [], ['Orden de prioridad'], ['Posición', 'N.º', 'Iniciativa', 'Porcentaje (%)'],
+    [1, 2, 'Portal autoservicio', 47.368421], [2, 3, 'Capacitación', 28.947368], [3, 1, 'Plan de expansión', 23.684211],
+    [], ['Cronograma por iniciativa'], ['Iniciativa', 'Estado del rango', 'Duración (días)', 'Inicio más temprano', 'Fin más tardío'],
+    [I1, 'Válido', 14, '28/12/2026', '13/01/2027'], [I2, 'Válido', 10, '01/02/2027', '02/02/2027'], [I3, 'Sin rango', null, null, null],
+    [], ['Cronograma por actividad'], ['Iniciativa', 'Actividad', 'Estado', 'Fecha de fin'],
+    [I1, 'Actividad 1: Diseño', 'Completa', '30/12/2026'], [I1, 'Actividad 2: Desarrollo', 'Completa', '04/01/2027'], [I1, 'Actividad 3: Pruebas', 'Completa', '13/01/2027'], [I2, 'Actividad 1: Otra', 'Completa', '02/02/2027'],
+    [], ['Seguimiento'], ENCABEZADO_SEGUIMIENTO_PI,
+    [I1, 'Actividad 1: Diseño', 'Calculado', 1, '30/12/2026', 20, 20, 80, null], [I1, 'Actividad 1: Diseño', 'Calculado', 2, '28/12/2026', null, 20, 80, null], [I1, 'Actividad 1: Diseño', 'Calculado', 3, '29/12/2026', 30, 50, 50, null],
+    [I1, 'Actividad 2: Desarrollo', 'Calculado', 1, '01/01/2027', 30, 30, 70, null], [I1, 'Actividad 2: Desarrollo', 'Calculado', 2, '02/01/2027', 45, 75, 25, null], [I1, 'Actividad 2: Desarrollo', 'Calculado', 3, '04/01/2027', 25, 100, 0, null],
+    [I1, 'Actividad 3: Pruebas', 'Calculado', 1, '09/01/2027', 60, 60, 40, null], [I1, 'Actividad 3: Pruebas', 'Calculado', 2, '12/01/2027', 70, 130, -30, 'El acumulado pasa de 100 %.']
+  ], 'hoja Resultados del caso guía');
+  esperar(tiposValidos(g.libro), 'ninguna celda del caso guía es de un tipo distinto de texto o número');
+  // 2. Casa sin orden (PI.11).
+  const sinOrden = estadoGuiaPI();
+  sinOrden.valoraciones = [[null, null, null], [null, null, null], [null, null, null]];
+  const so = libroDePI(E, sinOrden);
+  igualFilas(so.resultados, [
+    ['Casa'], ['Dato', 'Valor'], ['Estado', 'Sin orden'], ['Total de importancias (E4)', 10], ['Aviso', 'Asigne importancia a algún objetivo y valore al menos un cruce para ver el orden'],
+    [], ['Objetivos'], ['N.º', 'Objetivo', 'Importancia', 'Peso (%)'], [1, 'Reducir tiempo de atención', 5, 50], [2, 'Ampliar cobertura', 3, 30], [3, 'Mejorar clima laboral', 2, 20],
+    [], ['Cronograma por iniciativa'], ['Iniciativa', 'Estado del rango', 'Duración (días)', 'Inicio más temprano', 'Fin más tardío'],
+    [I1, 'Sin rango', null, null, null], [I2, 'Sin rango', null, null, null], [I3, 'Sin rango', null, null, null]
+  ], 'Resultados de la Casa sin orden');
+  exactoPI(esperar, so.datos.filter((f) => f.length === 1 && ['Actividades', 'Avances', 'Iniciativa elegida'].includes(f[0])), [], 'Datos sin bloques de actividades, avances ni iniciativa elegida');
+  // 3. Casa vacía (PI.1).
+  const sinIniciativas = estadoGuiaPI();
+  sinIniciativas.iniciativas = [];
+  sinIniciativas.valoraciones = [[], [], []];
+  const si = libroDePI(E, sinIniciativas);
+  exactoPI(esperar, si.resultados, [['Casa'], ['Dato', 'Valor'], ['Estado', 'Vacía'], ['Falta completar', 'Iniciativas']], 'Casa vacía por falta de iniciativas');
+  exactoPI(esperar, si.datos.filter((f) => f.length === 1), [['Objetivos'], ['Escala']], 'Datos de la Casa vacía: solo objetivos y escala');
+  const sinObjetivos = estadoGuiaPI();
+  sinObjetivos.objetivos = [];
+  sinObjetivos.valoraciones = [];
+  exactoPI(esperar, libroDePI(E, sinObjetivos).resultados.slice(0, 4), [['Casa'], ['Dato', 'Valor'], ['Estado', 'Vacía'], ['Falta completar', 'Objetivos']], 'Casa vacía por falta de objetivos');
+  // 4. Casa inválida (PI.13).
+  const inv = estadoPI22();
+  inv.objetivos[0].importancia = 'xyz';
+  const iv = libroDePI(E, inv);
+  exactoPI(esperar, iv.resultados.slice(0, 5), [['Casa'], ['Dato', 'Valor'], ['Estado', 'Inválida'], [], ['Cronograma por iniciativa']], 'Resultados de la Casa inválida');
+  exactoPI(esperar, [iv.datos[2], iv.libro.Sheets.Datos.C3.t], [[1, 'Reducir tiempo de atención', 'xyz'], 's'], 'la importancia tecleada sale como texto');
+  exactoPI(esperar, bloqueDesde(iv.resultados, 'Errores'), [['Errores'], ['Parte', 'Iniciativa', 'Error'], ['Casa', null, 'Objetivo 1: la importancia debe ser un número mayor o igual que 0.']], 'bloque Errores de la Casa inválida');
+  esperar(iv.resultados.some((f) => f.length === 1 && f[0] === 'Seguimiento') && iv.resultados.some((f) => f.length === 1 && f[0] === 'Cronograma por actividad'), 'las otras unidades siguen en Resultados (D1)');
+  // 5. Cronograma y seguimiento inválidos a la vez (PI.26).
+  const mix = libroDePI(E, estadoConErroresMixtos());
+  exactoPI(esperar, mix.datos.filter((f) => f[0] === I1 && f[2] === 'Diseño'), [[I1, 1, 'Diseño', 'Ana', '28/12/2026', 'dos']], 'la duración tecleada sale como texto');
+  exactoPI(esperar, mix.datos.filter((f) => f[5] === 'abc'), [[I1, 'Actividad 2: Desarrollo', 2, '02/01/2027', 'Segunda entrega', 'abc']], 'el % tecleado sale como texto');
+  exactoPI(esperar, mix.datos.filter((f) => f[3] === '2027-02-30'), [[I1, 'Actividad 3: Pruebas', 1, '2027-02-30', 'Primera', 60]], 'la fecha que no existe sale como el texto escrito');
+  exactoPI(esperar, mix.resultados.filter((f) => f[0] === I2 && f[1] === 'Invertido'), [[I2, 'Invertido', null, '01/02/2027', '02/02/2027']], 'rango invertido');
+  exactoPI(esperar, mix.resultados.filter((f) => f[0] === I1 && f[1] === 'Actividad 1: Diseño'), [[I1, 'Actividad 1: Diseño', 'Inválida']], 'actividad inválida sin fin ni seguimiento');
+  exactoPI(esperar, mix.resultados.filter((f) => f[1] === 'Actividad 2: Desarrollo' && f[2] === 'Porcentaje inválido').map((f) => f.slice(3)), [[1, '01/01/2027', 30], [2, '02/01/2027', 'abc'], [3, '04/01/2027', 25]], 'seguimiento con un % inválido: sin acumulado ni restante');
+  exactoPI(esperar, mix.resultados.filter((f) => f[1] === 'Actividad 3: Pruebas' && f[2] === 'Calculado').map((f) => f.slice(3)),
+    [[1, '2027-02-30', 60, 60, 40, 'La fecha no existe en el calendario.'], [2, '12/01/2027', 70, 130, -30, 'El acumulado pasa de 100 %.']], 'seguimiento con una fecha que no existe: acumulado intacto y aviso');
+  exactoPI(esperar, bloqueDesde(mix.resultados, 'Errores'), [
+    ['Errores'], ['Parte', 'Iniciativa', 'Error'],
+    ['Cronograma', I1, 'Iniciativa 1, Actividad 1: la duración debe ser un número entero mayor o igual que 1.'], ['Cronograma', I2, 'La Fecha Inicial es Mayor que la Fecha Final'],
+    ['Seguimiento', I1, 'Iniciativa 1, Actividad 2, Avance 2: el % ejecutado debe ser un número mayor o igual que 0.'], ['Seguimiento', I1, 'Iniciativa 1, Actividad 3, Avance 1: la fecha no existe en el calendario.']
+  ], 'bloque Errores con parte, iniciativa y mensaje');
+  esperar(tiposValidos(mix.libro), 'ninguna celda de los datos inválidos es de un tipo distinto de texto o número');
+  // 6. Una iniciativa sin descripción con actividades.
+  const suelta = estadoPI22();
+  suelta.iniciativas.push(iniciativaPI('', { inicial: '2027-03-01', final: '2027-03-05' }, [{ descripcion: 'Suelta', responsable: '', inicio: '2027-03-01', duracion: 2, avances: [{ fecha: '2027-03-02', comentario: '', porcentaje: 10 }] }]));
+  suelta.valoraciones.forEach((fila) => fila.push(null));
+  const sl = libroDePI(E, suelta);
+  exactoPI(esperar, [sl.datos.filter((f) => f[0] === 'Iniciativa 4 (sin descripción)').length, sl.resultados.filter((f) => f[0] === 'Iniciativa 4 (sin descripción)').length], [2, 0], 'la iniciativa sin descripción se respalda en Datos y no sale en Resultados');
+  // 7. Una sola validación y coincidencia con las pantallas.
+  const grande = estadoPI22();
+  let llamadas = 0;
+  const original = E.Validador.validar;
+  E.Validador.validar = function validarContando(...argumentos) { llamadas++; return original.apply(E.Validador, argumentos); };
+  let e;
+  try { e = E.evaluarExportacionPI(grande); } finally { E.Validador.validar = original; }
+  exactoPI(esperar, llamadas, 1, 'una sola llamada a validar');
+  exactoPI(esperar, Object.keys(e), ['vacio', 'casa', 'iniciativas', 'errores', 'partesConErrores'], 'claves de la evaluación de la exportación');
+  exactoPI(esperar, [e.vacio, e.iniciativas.length, e.iniciativas[2].cronograma.estado, e.iniciativas[2].seguimientos, e.errores, e.partesConErrores], [false, 3, 'sinRango', [], [], []], 'forma de la evaluación');
+  exactoPI(esperar, E.evaluarExportacionPI(suelta).iniciativas[3], null, 'la iniciativa sin descripción es null');
+  exactoPI(esperar, JSON.stringify(e.iniciativas[0].cronograma), JSON.stringify(E.evaluarCronogramaPI(grande)), 'el cronograma exportado es el de la pantalla');
+  exactoPI(esperar, JSON.stringify(e.iniciativas[0].seguimientos), JSON.stringify([0, 1, 2].map((l) => E.evaluarSeguimientoPI(grande, l))), 'los seguimientos exportados son los de la pantalla');
+  const comoSegunda = estadoPI22();
+  comoSegunda.iniciativaElegida = 1;
+  exactoPI(esperar, [JSON.stringify(e.iniciativas[1].cronograma), JSON.stringify(e.iniciativas[1].seguimientos)], [JSON.stringify(E.evaluarCronogramaPI(comoSegunda)), JSON.stringify([E.evaluarSeguimientoPI(comoSegunda, 0)])], 'la iniciativa 2 se evalúa como si fuera la elegida');
+  exactoPI(esperar, JSON.stringify(grande), JSON.stringify(estadoPI22()), 'la iniciativa elegida no cambió');
+  // 8. Los tres evaluadores aceptan la validación hecha.
+  const mixta = estadoConErroresMixtos();
+  const validacion = E.Validador.validar('PI', mixta);
+  exactoPI(esperar, [JSON.stringify(E.evaluarCasaPI(mixta, validacion)), JSON.stringify(E.evaluarCronogramaPI(mixta, validacion)), JSON.stringify(E.evaluarSeguimientoPI(mixta, 1, validacion))],
+    [JSON.stringify(E.evaluarCasaPI(mixta)), JSON.stringify(E.evaluarCronogramaPI(mixta)), JSON.stringify(E.evaluarSeguimientoPI(mixta, 1))], 'con y sin la validación hecha');
+  // 9. Módulo vacío y partes con errores.
+  const todasEnBlanco = estadoGuiaPI();
+  todasEnBlanco.objetivos[0].descripcion = '  ';
+  todasEnBlanco.objetivos[1].descripcion = '';
+  todasEnBlanco.objetivos[2].descripcion = '';
+  todasEnBlanco.iniciativas.forEach((x) => { x.descripcion = ''; });
+  const soloIniciativas = estadoGuiaPI();
+  soloIniciativas.objetivos = [];
+  soloIniciativas.valoraciones = [];
+  exactoPI(esperar, [estadoModuloVacio(), todasEnBlanco, sinIniciativas, soloIniciativas].map((x) => E.evaluarExportacionPI(x).vacio), [true, true, false, false], 'solo el módulo vacío cuenta como vacío');
+  exactoPI(esperar, [inv, estadoConErroresMixtos(), estadoConErroresEnTodo()].map((x) => E.evaluarExportacionPI(x).partesConErrores), [['casa'], ['cronograma', 'seguimiento'], ['casa', 'cronograma', 'seguimiento']], 'partes con errores');
+  exactoPI(esperar, [['casa'], ['cronograma', 'seguimiento'], ['casa', 'cronograma', 'seguimiento']].map((p) => E.mensajeExportarConErroresPI(p)), [
+    'El archivo se exportó, pero hay datos con errores en: Casa. La hoja Resultados muestra el estado de cada parte.',
+    'El archivo se exportó, pero hay datos con errores en: Cronograma y Seguimiento. La hoja Resultados muestra el estado de cada parte.',
+    'El archivo se exportó, pero hay datos con errores en: Casa, Cronograma y Seguimiento. La hoja Resultados muestra el estado de cada parte.'
+  ], 'avisos de exportado con errores');
+  exactoPI(esperar, [E.MENSAJES_EXPORTAR_PI.vacio, E.MENSAJES_EXPORTAR_PI.fallo], ['Complete los datos antes de exportar.', 'No se pudo exportar el archivo: '], 'avisos de vacío y de fallo');
+  // 10. apilarBloquesPI.
+  exactoPI(esperar, E.apilarBloquesPI([['A', ['x', 'y'], [[1, 2], [3, 4]]], ['B', ['z'], []], ['C', ['w'], [[5]]]]), [['A'], ['x', 'y'], [1, 2], [3, 4], [], ['C'], ['w'], [5]], 'apilar con un bloque vacío en medio');
+  exactoPI(esperar, E.apilarBloquesPI([['B', ['z'], []]]), [], 'apilar solo bloques vacíos');
+  // 11. Cifras con decimales.
+  const dec = estadoPI22();
+  dec.iniciativas[0].actividades[0].avances = [
+    { fecha: '2026-12-28', comentario: '', porcentaje: 0.1 }, { fecha: '2026-12-29', comentario: '', porcentaje: 0.2 }, { fecha: '2026-12-30', comentario: '', porcentaje: 33.333333 }
+  ];
+  exactoPI(esperar, libroDePI(E, dec).resultados.filter((f) => f[1] === 'Actividad 1: Diseño' && f[2] === 'Calculado').map((f) => f.slice(3)),
+    [[1, '28/12/2026', 0.1, 0.1, 99.9], [2, '29/12/2026', 0.2, 0.3, 99.7], [3, '30/12/2026', 33.333333, 33.633333, 66.366667]], 'sin el ruido de la coma flotante');
+  // 12. PI.27.
+  const p27 = estadoPI22();
+  p27.iniciativas[0].actividades[1].duracion = 2;
+  const r27 = libroDePI(E, p27).resultados;
+  exactoPI(esperar, r27.filter((f) => f[1] === 'Actividad 2: Desarrollo' && f[2] === 'Calculado').map((f) => f.slice(3)),
+    [[1, '01/01/2027', 30, 30, 70], [2, '02/01/2027', 45, 75, 25, 'La fecha queda fuera de las fechas de la actividad.'], [3, '04/01/2027', 25, 100, 0, 'La fecha queda fuera de las fechas de la actividad.']], 'PI.27: avisos de fuera de fechas');
+  exactoPI(esperar, r27.filter((f) => f[0] === I1 && f[1] === 'Actividad 2: Desarrollo' && f[2] === 'Completa'), [[I1, 'Actividad 2: Desarrollo', 'Completa', '01/01/2027']], 'PI.27: fin de la actividad');
+  // 13. Objetivos sin descripción y con importancia en blanco.
+  const obj = estadoPI22();
+  obj.objetivos.push({ descripcion: '', ficha: fichaObjetivoPI(), importancia: '' }, { descripcion: 'Mejorar imagen', ficha: fichaObjetivoPI(), importancia: '' });
+  obj.valoraciones.push([null, null, null], [null, null, null]);
+  const ob = libroDePI(E, obj);
+  const iObjetivos = ob.resultados.findIndex((f) => f.length === 1 && f[0] === 'Objetivos');
+  exactoPI(esperar, ob.resultados.slice(iObjetivos + 1, iObjetivos + 6), [['N.º', 'Objetivo', 'Importancia', 'Peso (%)'], [1, 'Reducir tiempo de atención', 5, 50], [2, 'Ampliar cobertura', 3, 30], [3, 'Mejorar clima laboral', 2, 20], [5, 'Mejorar imagen', 0, 0]], 'objetivos que cuentan');
+  exactoPI(esperar, ob.datos.slice(5, 7), [[4], [5, 'Mejorar imagen']], 'los objetivos nuevos se respaldan tal como están');
+  // 14. Sin la librería.
+  let sinLibreria = '';
+  try { app.Exportador.exportarXLSX('PI', estadoPI22(), E.evaluarExportacionPI(estadoPI22())); } catch (error) { sinLibreria = error.message; }
+  esperar(sinLibreria.includes('librería'), 'sin XLSX debía fallar con un mensaje que nombre la librería');
+});
+
+prueba('X.41', 'El exportador de PI en el código: botón habilitado, rama de exportarActiva, aviso en el marcado, una sola validación y los nombres nuevos', (esperar) => {
+  const guion = scriptPorId('app');
+  const cuenta = (parte) => guion.split(parte).length - 1;
+  const cuerpoDe = (nombre) => {
+    const resto = guion.slice(guion.indexOf('function ' + nombre + '(') + 10);
+    return resto.slice(0, resto.search(/\n    (function |const )/));
+  };
+  // 1. El botón y la rama.
+  exactoPI(esperar, [cuenta("document.getElementById('btn-exportar').disabled = matriz === 'GE';"), cuenta('PI todavía no se exporta')], [1, 0], 'el botón solo se deshabilita en GE');
+  const activa = cuerpoDe('exportarActiva');
+  esperar(activa.includes("if (matriz === 'PI') {\n        exportarPI();\n        return;\n      }"), 'exportarActiva debía tener la rama de PI');
+  esperar(activa.indexOf("if (matriz === 'PI') {") >= 0 && activa.indexOf("if (matriz === 'PI') {") < activa.indexOf('contextoMatriz = matriz;'), 'la rama de PI va antes de fijar contextoMatriz');
+  // 2. exportarPI.
+  const exportar = cuerpoDe('exportarPI');
+  ['limpiarMensajesPI();', 'evaluarExportacionPI(estado.datos.PI)', "Exportador.exportarXLSX('PI', estado.datos.PI, exportacion);", 'exportacion.vacio', 'exportacion.partesConErrores', 'mensajeExportarConErroresPI(', 'catch (error)'].forEach((parte) =>
+    esperar(exportar.includes(parte), 'exportarPI debía contener ' + parte));
+  ['Vista.mostrarErrores(', 'mostrarErrores(', 'guardarEstado(', 'actualizarMatriz(', 'renderFormulario(', 'confirm(', 'document', 'window'].forEach((parte) =>
+    esperar(!exportar.includes(parte), 'exportarPI no debía contener ' + parte));
+  exactoPI(esperar, exportar.split("mostrarMensajePI('exportar',").length - 1, 3, 'tres avisos en exportarPI');
+  // 3. El párrafo del aviso.
+  const marcado = html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<script[\s\S]*?<\/script>/g, '');
+  exactoPI(esperar, marcado.split('data-mensaje="exportar"').length - 1, 1, 'data-mensaje="exportar" aparece una vez en el marcado');
+  const inicioSeccion = html.indexOf('<section id="matriz-pi"');
+  const seccionPI = html.slice(inicioSeccion, html.indexOf('</section>', inicioSeccion));
+  esperar(seccionPI.includes('<h2>PI</h2>\n      <p class="aviso" role="alert" hidden data-mensaje="exportar"></p>\n      <div class="formulario"></div>'), 'el párrafo va después del título y antes del formulario');
+  // 4. Una sola validación y ninguna decisión nueva del Motor.
+  exactoPI(esperar, cuerpoDe('evaluarExportacionPI').split("Validador.validar('PI', pi)").length - 1, 1, 'evaluarExportacionPI valida una sola vez');
+  ['function evaluarCasaPI(pi, validacionHecha) {', 'function evaluarCronogramaPI(pi, validacionHecha) {', 'function evaluarSeguimientoPI(pi, indice, validacionHecha) {'].forEach((firma) =>
+    exactoPI(esperar, cuenta(firma), 1, 'firma única: ' + firma));
+  exactoPI(esperar, [cuenta("const validacion = validacionHecha || Validador.validar('PI', pi);"), cuenta("Validador.validar('PI', pi)")], [3, 4], 'validaciones del script');
+  [['.calcularSeguimiento(', 'evaluarSeguimientoPI'], ['.calcularCronograma(', 'evaluarCronogramaPI'], ['.calcularCasa(', 'evaluarCasaPI']].forEach(([llamada, evaluador]) => {
+    exactoPI(esperar, cuenta(llamada), 1, llamada + ' aparece una vez');
+    esperar(cuerpoDe(evaluador).includes(llamada), llamada + ' debía estar dentro de ' + evaluador);
+  });
+  // 5. El libro.
+  const casoPI = "        case 'PI': {\n          // Commit 9 de la Construction II del Módulo 4: ver hojasExportacionPI.\n          const hojas = hojasExportacionPI(datos, resultado);\n          entrada = hojas.entrada;\n          salida = hojas.salida;\n          break;\n        }\n";
+  exactoPI(esperar, cuenta(casoPI), 1, "el caso 'PI' de hojasExportacion aparece una vez");
+  ['evaluarExportacionPI', 'apilarBloquesPI', 'hojasExportacionPI', 'mensajeExportarConErroresPI'].forEach((nombre) => {
+    const cuerpo = cuerpoDe(nombre);
+    ['Date', 'document', 'window', 'localStorage', 'innerHTML', 'setTimeout', 'setInterval', 'Math.random', 'eval(', 'confirm(', 'Vista.', 'estado.'].forEach((parte) =>
+      esperar(!cuerpo.includes(parte), nombre + ' no debía contener ' + parte));
+  });
+  // 6. Los siete nombres y los literales.
+  ['MENSAJES_EXPORTAR_PI', 'ETIQUETAS_EXPORTAR_PI'].forEach((nombre) => exactoPI(esperar, cuenta('\n    const ' + nombre + ' '), 1, 'const declarada una vez: ' + nombre));
+  ['evaluarExportacionPI', 'apilarBloquesPI', 'hojasExportacionPI', 'mensajeExportarConErroresPI', 'exportarPI'].forEach((nombre) => exactoPI(esperar, cuenta('\n    function ' + nombre + '('), 1, 'función declarada una vez: ' + nombre));
+  ['Complete los datos antes de exportar.', 'No se pudo exportar el archivo: '].forEach((literal) => exactoPI(esperar, cuenta(literal), 2, 'aparece dos veces: ' + literal));
+  ['El archivo se exportó, pero hay datos con errores en: ', '. La hoja Resultados muestra el estado de cada parte.', 'Falta completar', 'Peso (%)', 'Porcentaje (fila 109, %)', 'Porcentaje inválido'].forEach((literal) =>
+    exactoPI(esperar, cuenta(literal), 1, 'aparece una vez: ' + literal));
+  // 7. Sin CSS.
+  esperar(!html.slice(html.indexOf('<style>'), html.indexOf('</style>')).includes('exportar'), 'el CSS no debía mencionar exportar');
+  // 8. Comentarios.
+  exactoPI(esperar, cuenta('commit 9 de la Construction II del Módulo 4'), 1, 'la frase del encabezado de la zona aparece una vez');
+  // 9. Comportamiento de exportarPI y de exportarActiva sobre la sección simulada.
+  const E = cargarExportadorPI();
+  const poner = (pi) => E.fijarEstado({ matrizActiva: 'PI', datos: { PI: pi } });
+  const nombresCapturas = () => E.capturas.map((c) => c.nombre);
+  poner(estadoModuloVacio());
+  E.exportarPI();
+  exactoPI(esperar, [E.aviso.textContent, E.aviso.hidden, E.capturas.length], ['Complete los datos antes de exportar.', false, 0], '(a) módulo vacío');
+  poner(estadoPI22());
+  E.exportarPI();
+  exactoPI(esperar, [E.aviso.textContent, E.aviso.hidden, E.capturas.length, nombresCapturas()], ['', true, 1, ['Mtx-PI.xlsx']], '(b) módulo válido: escribe y limpia el aviso');
+  poner(estadoConErroresEnTodo());
+  E.exportarPI();
+  exactoPI(esperar, [E.aviso.textContent, E.aviso.hidden, E.capturas.length], ['El archivo se exportó, pero hay datos con errores en: Casa, Cronograma y Seguimiento. La hoja Resultados muestra el estado de cada parte.', false, 2], '(c) con errores en las tres partes');
+  poner(estadoPI22());
+  E.exportarPI();
+  exactoPI(esperar, [E.aviso.textContent, E.aviso.hidden, E.capturas.length], ['', true, 3], '(d) la siguiente exportación limpia el aviso');
+  E.XLSX.writeFile = () => { throw new Error('disco lleno'); };
+  E.exportarPI();
+  exactoPI(esperar, [E.aviso.textContent, E.aviso.hidden], ['No se pudo exportar el archivo: disco lleno', false], '(e) fallo al escribir');
+  E.XLSX.writeFile = E.capturadora;
+  const antes = E.capturas.length;
+  E.exportarActiva();
+  exactoPI(esperar, [E.capturas.length - antes, E.capturas[E.capturas.length - 1].nombre, E.aviso.textContent], [1, 'Mtx-PI.xlsx', ''], '(f) exportarActiva con PI activa exporta por la rama de PI');
 });
 
 // ---------------------------------------------------------------------------

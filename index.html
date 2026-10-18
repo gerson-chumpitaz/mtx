@@ -227,6 +227,7 @@
 
     <section id="matriz-pi" class="matriz" data-matriz="PI" hidden>
       <h2>PI</h2>
+      <p class="aviso" role="alert" hidden data-mensaje="exportar"></p>
       <div class="formulario"></div>
       <div class="errores"></div>
       <div class="resultados"></div>
@@ -1965,6 +1966,13 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
               c.estado === 'completo' ? c.puntaje : null]));
           break;
         }
+        case 'PI': {
+          // Commit 9 de la Construction II del Módulo 4: ver hojasExportacionPI.
+          const hojas = hojasExportacionPI(datos, resultado);
+          entrada = hojas.entrada;
+          salida = hojas.salida;
+          break;
+        }
         default:
           throw new Error('No se puede exportar la matriz ' + matriz + '.');
       }
@@ -2389,12 +2397,13 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     // PI: clasifica la Casa. La Vista decide "vacia" antes de validar, el Validador decide "invalida" (solo cuentan sus errores de la
     // unidad "casa") y el Motor calcula el resto (D3). Devuelve { estado, errores, detalle, faltantes } y, si es "ok", datos y resultado.
-    function evaluarCasaPI(pi) {
+    // PI: validacionHecha es la validación del módulo ya calculada; si se pasa, no se valida de nuevo (la exportación valida una sola vez).
+    function evaluarCasaPI(pi, validacionHecha) {
       const faltantes = [];
       if (!pi.objetivos.some((objetivo) => tieneDescripcion(objetivo.descripcion))) faltantes.push('objetivos');
       if (!pi.iniciativas.some((iniciativa) => tieneDescripcion(iniciativa.descripcion))) faltantes.push('iniciativas');
       if (faltantes.length > 0) return { estado: 'vacia', errores: [], detalle: [], faltantes };
-      const validacion = Validador.validar('PI', pi);
+      const validacion = validacionHecha || Validador.validar('PI', pi);
       const propios = validacion.detalle.map((d, k) => (d.unidad === 'casa' ? k : -1)).filter((k) => k >= 0);
       if (propios.length > 0) {
         return { estado: 'invalida', errores: propios.map((k) => validacion.errores[k]), detalle: propios.map((k) => validacion.detalle[k]), faltantes: [] };
@@ -2481,13 +2490,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     // PI: clasifica la pantalla del cronograma de la iniciativa elegida y devuelve { estado, iniciativa, mensaje, errores, detalle, resultado }.
     // El resultado se calcula siempre, también con un rango no válido (D3); solo cuentan los errores del Validador de esa iniciativa.
-    function evaluarCronogramaPI(pi) {
+    // PI: validacionHecha es la validación del módulo ya calculada; si se pasa, no se valida de nuevo (la exportación valida una sola vez).
+    function evaluarCronogramaPI(pi, validacionHecha) {
       const k = iniciativaElegidaVigentePI(pi);
       if (k === null) {
         return { estado: 'sinIniciativa', iniciativa: null, mensaje: MENSAJES_ESTADO_CRONOGRAMA_PI.sinIniciativa, errores: [], detalle: [], resultado: null };
       }
       const resultado = MotorCalculo.calcularCronograma(pi.iniciativas[k].rango, pi.iniciativas[k].actividades);
-      const validacion = Validador.validar('PI', pi);
+      const validacion = validacionHecha || Validador.validar('PI', pi);
       const propios = validacion.detalle.map((d, i) => (d.unidad === 'cronograma' && d.iniciativa === k ? i : -1)).filter((i) => i >= 0);
       const situacion = resultado.estadoRango === 'valido' ? 'ok' : (resultado.estadoRango === 'sinRango' ? 'sinRango' : 'rangoInvalido');
       return {
@@ -2587,13 +2597,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     // PI: clasifica el seguimiento de la actividad abierta y devuelve { estado, iniciativa, actividad, errores, detalle, resultado }. Es el único
     // lugar que pide el cálculo al Motor. Solo cuentan los errores del Validador de esa actividad, no los de la Casa ni los de otras.
-    function evaluarSeguimientoPI(pi, indice) {
+    // PI: validacionHecha es la validación del módulo ya calculada; si se pasa, no se valida de nuevo (la exportación valida una sola vez).
+    function evaluarSeguimientoPI(pi, indice, validacionHecha) {
       const l = actividadSeguimientoVigentePI(pi, indice);
       if (l === null) return { estado: 'cerrado', iniciativa: null, actividad: null, errores: [], detalle: [], resultado: null };
       const k = iniciativaElegidaVigentePI(pi);
       const actividad = pi.iniciativas[k].actividades[l];
       const resultado = MotorCalculo.calcularSeguimiento(actividad, actividad.avances);
-      const validacion = Validador.validar('PI', pi);
+      const validacion = validacionHecha || Validador.validar('PI', pi);
       const propios = validacion.detalle.map((d, i) => (d.unidad === 'seguimiento' && d.iniciativa === k && d.actividad === l ? i : -1)).filter((i) => i >= 0);
       return {
         estado: resultado.estado,
@@ -2645,6 +2656,151 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     // PI: pestaña del subnav que se marca para una pantalla. El seguimiento no tiene pestaña propia: deja marcado el cronograma.
     function pestanaActivaPI(pantalla) {
       return pantalla === 'seguimiento' ? 'cronograma' : pantalla;
+    }
+
+    // ---------------------------------------------------------------------------
+    // PI, el exportador (commit 9 de la Construction II del Módulo 4): lo que se exporta, el contenido de las dos hojas del libro y los
+    // avisos. Las funciones son puras: reciben todo como argumento y no escriben el archivo ni la pantalla.
+    // ---------------------------------------------------------------------------
+
+    // PI: avisos de la exportación (módulo vacío, fallo al escribir y archivo exportado con errores). Redacción provisional de diseño.
+    const MENSAJES_EXPORTAR_PI = {
+      vacio: 'Complete los datos antes de exportar.',
+      fallo: 'No se pudo exportar el archivo: ',
+      conErrores: 'El archivo se exportó, pero hay datos con errores en: ',
+      cierre: '. La hoja Resultados muestra el estado de cada parte.'
+    };
+
+    // PI: etiquetas que el libro muestra para los estados de cada unidad y para sus partes. Redacción provisional de diseño.
+    const ETIQUETAS_EXPORTAR_PI = {
+      casa: { vacia: 'Vacía', invalida: 'Inválida', sinOrden: 'Sin orden', completa: 'Completa' },
+      faltantes: { objetivos: 'Objetivos', iniciativas: 'Iniciativas' },
+      rango: { valido: 'Válido', sinRango: 'Sin rango', fechaInicialInvalida: 'Fecha inicial inválida', fechaFinalInvalida: 'Fecha final inválida', invertido: 'Invertido', excede365: 'Excede 365 días' },
+      actividad: { completa: 'Completa', incompleta: 'Incompleta', invalida: 'Inválida' },
+      seguimiento: { ok: 'Calculado', invalido: 'Porcentaje inválido' },
+      partes: { casa: 'Casa', cronograma: 'Cronograma', seguimiento: 'Seguimiento' }
+    };
+
+    // PI: reúne todo lo que se exporta con una sola validación del módulo. Cada iniciativa con descripción se evalúa como si fuera la
+    // elegida, sobre una copia superficial de pi, con los mismos evaluadores que usan las pantallas. No cambia pi.
+    function evaluarExportacionPI(pi) {
+      const validacion = Validador.validar('PI', pi);
+      const errores = validacion.errores.map((mensaje, i) => ({ parte: validacion.detalle[i].unidad, iniciativa: validacion.detalle[i].iniciativa, mensaje }));
+      return {
+        vacio: !pi.objetivos.some((objetivo) => tieneDescripcion(objetivo.descripcion)) && !pi.iniciativas.some((iniciativa) => tieneDescripcion(iniciativa.descripcion)),
+        casa: evaluarCasaPI(pi, validacion),
+        iniciativas: pi.iniciativas.map((iniciativa, k) => {
+          if (!tieneDescripcion(iniciativa.descripcion)) return null;
+          const copia = Object.assign({}, pi, { iniciativaElegida: k });
+          return {
+            cronograma: evaluarCronogramaPI(copia, validacion),
+            seguimientos: iniciativa.actividades.map((actividad, l) => {
+              const seguimiento = evaluarSeguimientoPI(copia, l, validacion);
+              return seguimiento.estado === 'cerrado' ? null : seguimiento;
+            })
+          };
+        }),
+        errores,
+        partesConErrores: ['casa', 'cronograma', 'seguimiento'].filter((parte) => errores.some((error) => error.parte === parte))
+      };
+    }
+
+    // PI: apila los bloques de una hoja, cada uno [título, encabezado, filas]. Omite los que no tienen filas y deja una fila vacía entre
+    // un bloque y el siguiente, sin filas vacías al principio ni al final.
+    function apilarBloquesPI(bloques) {
+      const filas = [];
+      bloques.filter((bloque) => bloque[2].length > 0).forEach((bloque, i) => {
+        if (i > 0) filas.push([]);
+        filas.push([bloque[0]], bloque[1], ...bloque[2]);
+      });
+      return filas;
+    }
+
+    // PI: las dos hojas del libro, "Datos" (el respaldo completo de lo escrito) y "Resultados" (lo que el módulo calcula, solo para lo que
+    // cuenta). Un valor tecleado que no es número ni fecha sale como el texto escrito, nunca como NaN; lo que no se calcula sale en blanco.
+    function hojasExportacionPI(pi, exportacion) {
+      const texto = (valor) => (esVacio(valor) ? null : String(valor));
+      const numero = (valor) => {
+        if (esVacio(valor)) return null;
+        const convertido = aNumero(valor);
+        return Number.isNaN(convertido) ? String(valor) : convertido;
+      };
+      const fecha = (valor) => {
+        if (esVacio(valor)) return null;
+        return aDiaNumero(valor) !== null ? aFechaPantallaPI(valor) : String(valor);
+      };
+      const fechaCalculada = (valor) => (valor === null ? null : aFechaPantallaPI(valor));
+      const cifra = (valor) => (valor === null ? null : redondear(valor, 6));
+      const porcentaje = (fraccion) => (fraccion === null ? null : redondear(fraccion * 100, 6));
+      const rotuloIniciativa = (k) => rotuloFichaPI('Iniciativa', k, pi.iniciativas[k].descripcion);
+      const rotuloActividad = (k, l) => rotuloFichaPI('Actividad', l, pi.iniciativas[k].actividades[l].descripcion);
+      const porIniciativa = (generar) => pi.iniciativas.flatMap((iniciativa, k) => generar(iniciativa, k));
+      const conDescripcion = (generar) => pi.iniciativas.flatMap((iniciativa, k) => (exportacion.iniciativas[k] === null ? [] : generar(exportacion.iniciativas[k], k)));
+      const elegida = iniciativaElegidaVigentePI(pi);
+      const casa = exportacion.casa;
+      const r = casa.estado === 'ok' ? casa.resultado : null;
+
+      const filasCasa = [['Estado', ETIQUETAS_EXPORTAR_PI.casa[r === null ? casa.estado : r.estado]]];
+      if (casa.estado === 'vacia') filasCasa.push(['Falta completar', casa.faltantes.map((faltante) => ETIQUETAS_EXPORTAR_PI.faltantes[faltante]).join(', ')]);
+      if (r !== null) filasCasa.push(['Total de importancias (E4)', cifra(r.e4)]);
+      if (r !== null && r.estado === 'completa') filasCasa.push(['Suma de los puntajes ponderados (F108)', cifra(r.f108)]);
+      if (r !== null && r.estado === 'sinOrden') filasCasa.push(['Aviso', AVISO_SIN_ORDEN_PI]);
+      const completa = r !== null && r.estado === 'completa';
+
+      const entrada = apilarBloquesPI([
+        ['Objetivos', ['N.º', 'Objetivo', 'Importancia', 'Definición', 'Medición', 'Responsable(s)'],
+          pi.objetivos.map((o, k) => [k + 1, texto(o.descripcion), numero(o.importancia), texto(o.ficha.definicion), texto(o.ficha.medicion), texto(o.ficha.responsables)])],
+        ['Iniciativas', ['N.º', 'Iniciativa', 'Por qué', 'Dónde', 'Cuándo', 'Quién', 'Cómo', 'Costo', 'Inicio del rango', 'Fin del rango'],
+          pi.iniciativas.map((x, k) => [k + 1, texto(x.descripcion), texto(x.ficha.porQue), texto(x.ficha.donde), texto(x.ficha.cuando), texto(x.ficha.quien), texto(x.ficha.como), texto(x.ficha.costo), fecha(x.rango.inicial), fecha(x.rango.final)])],
+        ['Valoraciones', ['Objetivo'].concat(pi.iniciativas.map((x, j) => rotuloEncabezadoPI('I', j, x.descripcion))),
+          pi.iniciativas.length === 0 ? [] : pi.objetivos.map((o, k) => [rotuloEncabezadoPI('O', k, o.descripcion)].concat(pi.iniciativas.map((x, j) => {
+            const nivel = (pi.valoraciones[k] || [])[j];
+            return NIVELES_PI.includes(nivel) ? ETIQUETAS_NIVEL_PI[nivel] : texto(nivel);
+          })))],
+        ['Escala', ['Nivel', 'Valor'], NIVELES_PI.map((nivel) => [ETIQUETAS_NIVEL_PI[nivel], numero(pi.escala[nivel])])],
+        ['Iniciativa elegida', ['Iniciativa'], elegida === null ? [] : [[rotuloIniciativa(elegida)]]],
+        ['Actividades', ['Iniciativa', 'N.º', 'Actividad', 'Responsable', 'Inicio', 'Duración (días)'],
+          porIniciativa((x, k) => x.actividades.map((a, l) => [rotuloIniciativa(k), l + 1, texto(a.descripcion), texto(a.responsable), fecha(a.inicio), numero(a.duracion)]))],
+        ['Avances', ['Iniciativa', 'Actividad', 'N.º', 'Fecha', 'Comentario', '% ejecutado'],
+          porIniciativa((x, k) => x.actividades.flatMap((a, l) => a.avances.map((v, m) => [rotuloIniciativa(k), rotuloActividad(k, l), m + 1, fecha(v.fecha), texto(v.comentario), numero(v.porcentaje)])))]
+      ]);
+
+      const salida = apilarBloquesPI([
+        ['Casa', ['Dato', 'Valor'], filasCasa],
+        ['Objetivos', ['N.º', 'Objetivo', 'Importancia', 'Peso (%)'],
+          r === null ? [] : pi.objetivos.flatMap((o, k) => (tieneDescripcion(o.descripcion) ? [[k + 1, o.descripcion.trim(), cifra(esVacio(o.importancia) ? 0 : aNumero(o.importancia)), porcentaje(r.pesos[k])]] : []))],
+        ['Iniciativas', ['N.º', 'Iniciativa', 'Puntaje ponderado (fila 108)', 'Porcentaje (fila 109, %)', 'Valor máximo asignado (fila 110)', 'Suma bruta', 'Posición'],
+          !completa ? [] : pi.iniciativas.flatMap((x, j) => (r.iniciativas[j] === null ? [] : [[j + 1, x.descripcion.trim(), cifra(r.iniciativas[j].fila108), porcentaje(r.iniciativas[j].fila109), cifra(r.iniciativas[j].fila110), cifra(r.iniciativas[j].sumaBruta), r.iniciativas[j].posicion]]))],
+        ['Orden de prioridad', ['Posición', 'N.º', 'Iniciativa', 'Porcentaje (%)'],
+          !completa ? [] : r.orden.map((numeroIniciativa) => [r.iniciativas[numeroIniciativa - 1].posicion, numeroIniciativa, pi.iniciativas[numeroIniciativa - 1].descripcion.trim(), porcentaje(r.iniciativas[numeroIniciativa - 1].fila109)])],
+        ['Cronograma por iniciativa', ['Iniciativa', 'Estado del rango', 'Duración (días)', 'Inicio más temprano', 'Fin más tardío'],
+          conDescripcion((x, k) => {
+            const c = x.cronograma.resultado;
+            return [[rotuloIniciativa(k), ETIQUETAS_EXPORTAR_PI.rango[c.estadoRango], c.estadoRango === 'valido' ? c.columnas.length : null, fechaCalculada(c.resumen.inicio), fechaCalculada(c.resumen.fin)]];
+          })],
+        ['Cronograma por actividad', ['Iniciativa', 'Actividad', 'Estado', 'Fecha de fin'],
+          conDescripcion((x, k) => x.cronograma.resultado.actividades.map((a, l) => [rotuloIniciativa(k), rotuloActividad(k, l), ETIQUETAS_EXPORTAR_PI.actividad[a.estado], fechaCalculada(a.fin)]))],
+        ['Seguimiento', ['Iniciativa', 'Actividad', 'Estado del seguimiento', 'N.º', 'Fecha', '% ejecutado', '% acumulado', '% restante', 'Avisos'],
+          conDescripcion((x, k) => x.seguimientos.flatMap((s, l) => (s === null ? [] : s.resultado.renglones.map((renglon, m) => {
+            const avance = pi.iniciativas[k].actividades[l].avances[m];
+            const avisos = [
+              renglon.fechaInvalida ? TEXTOS_SEGUIMIENTO_PI.fechaInvalida : null,
+              renglon.fueraDeFechas ? TEXTOS_SEGUIMIENTO_PI.fueraDeFechas : null,
+              renglon.pasaDe100 ? TEXTOS_SEGUIMIENTO_PI.pasaDe100 : null
+            ].filter((aviso) => aviso !== null);
+            return [rotuloIniciativa(k), rotuloActividad(k, l), ETIQUETAS_EXPORTAR_PI.seguimiento[s.estado], m + 1, fecha(avance.fecha), numero(avance.porcentaje), cifra(renglon.acumulado), cifra(renglon.restante), avisos.length === 0 ? null : avisos.join(' ')];
+          }))))],
+        ['Errores', ['Parte', 'Iniciativa', 'Error'],
+          exportacion.errores.map((error) => [ETIQUETAS_EXPORTAR_PI.partes[error.parte], error.iniciativa === null ? null : rotuloIniciativa(error.iniciativa), error.mensaje])]
+      ]);
+      return { entrada, salida };
+    }
+
+    // PI: el aviso de una exportación con partes con errores: nombra las partes recibidas, unidas con comas y una "y" antes de la última.
+    function mensajeExportarConErroresPI(partes) {
+      const nombres = partes.map((parte) => ETIQUETAS_EXPORTAR_PI.partes[parte]);
+      const unidos = nombres.length <= 1 ? nombres.join('') : nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1];
+      return MENSAJES_EXPORTAR_PI.conErrores + unidos + MENSAJES_EXPORTAR_PI.cierre;
     }
 
     // PI: un número sin el ruido de la coma flotante (31.5 y no 31.500000000000004).
@@ -3150,8 +3306,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       document.querySelectorAll('#navegacion [data-matriz]').forEach((boton) => {
         boton.setAttribute('aria-current', boton.dataset.matriz === matriz ? 'true' : 'false');
       });
-      // PI todavía no se exporta (commit 9 de la Construction II del Módulo 4).
-      document.getElementById('btn-exportar').disabled = matriz === 'GE' || matriz === 'PI';
+      document.getElementById('btn-exportar').disabled = matriz === 'GE';
       guardarEstado(estado);
       actualizarMatriz(matriz);
     }
@@ -3191,6 +3346,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     function exportarActiva() {
       const matriz = estado.matrizActiva;
+      if (matriz === 'PI') {
+        exportarPI();
+        return;
+      }
       contextoMatriz = matriz;
       try {
         const evaluacion = evaluarMatriz(matriz);
@@ -3205,6 +3364,23 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         Vista.mostrarErrores(['No se pudo exportar el archivo: ' + error.message]);
       } finally {
         contextoMatriz = null;
+      }
+    }
+
+    // PI: exporta el módulo en cualquier situación menos vacío. El aviso sale en el párrafo de exportar de la sección, visible en las tres
+    // pantallas (la caja de errores solo se ve en la Casa). No guarda ni cambia los datos.
+    function exportarPI() {
+      limpiarMensajesPI();
+      try {
+        const exportacion = evaluarExportacionPI(estado.datos.PI);
+        if (exportacion.vacio) {
+          mostrarMensajePI('exportar', MENSAJES_EXPORTAR_PI.vacio);
+          return;
+        }
+        Exportador.exportarXLSX('PI', estado.datos.PI, exportacion);
+        if (exportacion.partesConErrores.length > 0) mostrarMensajePI('exportar', mensajeExportarConErroresPI(exportacion.partesConErrores));
+      } catch (error) {
+        mostrarMensajePI('exportar', MENSAJES_EXPORTAR_PI.fallo + error.message);
       }
     }
 
