@@ -5722,3 +5722,117 @@ No se pudo ejecutar, o no se puede simular, lo siguiente: abrir `Mtx-PI.xlsx` en
 
 1. **El primer Tab de un campo de fecha en Edge.** Que el primer Tab después del año lleve al ícono del calendario sin salir del campo se comprobó en Chromium 141; para Edge se infiere porque comparte el motor y se confirma en CP-185. Firefox puede comportarse distinto (CP-186).
 2. **Ejecución por una persona.** Sigue vigente el punto 2 de los puntos nuevos del Segundo bloque: ningún caso ha sido ejecutado por una persona, y faltan sobre todo Edge, Firefox y la apertura de `Mtx-PI.xlsx` en un programa de hojas de cálculo.
+
+## Transition — Módulo 4: Priorización de Iniciativas
+
+Objetivo de la fase: publicar el módulo de Priorización de Iniciativas, verificarlo en su dirección real y cerrar el ciclo VUP de este módulo. El resumen del código y la lista consolidada de [VERIFICAR] para el profesor no se repiten aquí: se actualizaron dentro del "## Transition" del Módulo 1, partes 3 y 4, porque describen el archivo completo. Esta fase no cambió `index.html` ni `tests/`, y no resolvió ningún punto [VERIFICAR]: solo publica, registra lo que se ejecutó del plan de pruebas y enumera.
+
+### 1. Configuración de despliegue
+
+No hay nada nuevo que configurar. El sitio de GitHub Pages ya existe (ver la parte 1 del Transition del Módulo 1: URL https://gerson-chumpitaz.github.io/mtx/, rama `master`, carpeta raíz, publicación por rama, HTTPS forzado) y se vuelve a publicar solo con cada `git push` a `master`.
+
+Lo que se hizo en este módulo, con la fuente de cada dato:
+
+1. El 2026-12-07 Gerson ejecutó en PowerShell, en la carpeta del repositorio, el push de los commits del módulo:
+
+```powershell
+git push origin refs/heads/master:refs/heads/master
+```
+
+   La salida fue `28f8121..86d32b0  master -> master`, con 95 objetos escritos (402,91 KiB). Subieron los 22 commits del Módulo 4, desde `54916b4` (la Inception) hasta `86d32b0` (el tercer commit de la Construction III); la lista sale de `git log --oneline 28f8121..86d32b0`, que Claude Code recorrió el 2026-12-09 y que da 22 líneas. Fuente: la salida que Gerson pegó en el chat del juez.
+2. El juez confirmó después que `git ls-remote origin refs/heads/master` devuelve `86d32b09d7740078b02769ac2c33391b6354e2dc` y que, tras un `git fetch`, `origin/master` es igual a `HEAD` (0 commits por publicar). Fuente: el juez. Claude Code comprobó lo mismo en local al empezar esta fase, sin repetir el `git fetch`: `origin/master` y `HEAD` apuntaban a ese commit.
+3. Archivo servido. El juez, desde el navegador integrado de la aplicación de escritorio (Chromium), pidió con `fetch` sin caché `/mtx/` y `/mtx/index.html` en https://gerson-chumpitaz.github.io/mtx/. Las dos respuestas fueron HTTP 200, 1 189 674 bytes y SHA-256 `dd86f4addb08c561572f9edc6e69cb97a3ba5e0f5a48a53a867547b26a2690fa`, igual al de `index.html` en el repositorio. Fuente: el juez.
+4. Estado de la construcción de Pages. El juez no pudo leerlo: la API de GitHub respondió 404 sin sesión y el proxy de su entorno bloquea `gh api` y la descarga desde github.io. Claude Code lo leyó el 2026-12-09, solo en lectura, con la cuenta `gerson-chumpitaz` ya autenticada en `gh`:
+
+```bash
+gh api repos/gerson-chumpitaz/mtx/pages/builds/latest
+```
+
+   La respuesta trajo `status` = `built` y `commit` = `86d32b09d7740078b02769ac2c33391b6354e2dc`, con `duration` = 32055 (milisegundos, unos 32 segundos), `created_at` = `2026-12-07T23:53:45Z` y `updated_at` = `2026-12-07T23:54:17Z`. Además descargó en bruto https://gerson-chumpitaz.github.io/mtx/index.html con `curl` (HTTP 200, 1 189 674 bytes, SHA-256 `dd86f4addb08c561572f9edc6e69cb97a3ba5e0f5a48a53a867547b26a2690fa`) y lo comparó con `cmp` contra `git show a73a27d:index.html`: son idénticos byte a byte. `a73a27d` es el último commit que modificó `index.html`. Fuente: medido por Claude Code.
+
+Los commits de documentación de esta fase solo cambian `VUP.md`: al subirlos Pages vuelve a publicar, con el mismo `index.html`. `VUP.md` y `tests/elaboration1.test.js` también quedan servidos en la misma dirección, como ya advertía el Módulo 1.
+
+### 2. Resultado de la verificación en la URL real
+
+El 2026-12-07 el juez abrió https://gerson-chumpitaz.github.io/mtx/ en el navegador integrado de la aplicación de escritorio (Chromium); la página tenía el título "Mtx". Antes de empezar, el navegador tenía un estado guardado de 1725 caracteres: el juez lo respaldó y lo restauró al terminar. Cargó el caso completo (D-PI4) con un script de consola y no con el teclado. Estas comprobaciones las hizo el juez; Claude Code no las repitió.
+
+| Comprobación | Resultado |
+|---|---|
+| 1. Navegación | Están los botones BCG, EFI, EFE, MPC, PEYEA, MIE, GE, AE, RADAR y PI, y el botón "Exportar a Excel". |
+| 2. Carga del caso completo (D-PI4) | Con el mismo procedimiento que SC-1 de la Construction III (`Persistencia.cargar`, `datos.PI`, `Persistencia.guardar` y recarga), la aplicación abre en PI, en la Casa, con tres objetivos de importancia 5, 3 y 2 y sin el recuadro de "Hay campos vacíos". |
+| 3. Casa | "Total de importancias (E4): 10." y "Suma de los puntajes ponderados (F108): 11.40." Plan de expansión: 2.70, 23.68 %, 9, 27 y posición 3. Portal autoservicio: 5.40, 47.37 %, 9, 54 y posición 1. Capacitación: 3.30. Orden de prioridad: Portal autoservicio 47.37 %, Capacitación 28.95 % y Plan de expansión 23.68 %. Las cifras coinciden con las esperadas de D-PI1. |
+| 4. Cronograma | Tras pulsar "Cronograma": "Duración: 14 días", rango 2026-12-28 a 2027-01-10 en los campos, un `svg` con el diagrama (56 elementos `rect` y `line`) y las actividades Diseño, Desarrollo y Pruebas en la tabla. |
+| 5. Exportación | Se interceptó la creación del archivo sin descargarlo. Nombre `Mtx-PI.xlsx`, 30 906 bytes, leído con SheetJS (la versión embebida): hojas "Datos" (A1:J45) y "Resultados" (A1:I47). En "Datos": C3 5, C4 3, C5 2, D4 "Llegar a más clientes" y "Sin perder calidad" en dos líneas, I9 "28/12/2026", J9 "10/01/2027", H11 "S/ 12000" y A27 "Iniciativa 1: Plan de expansión". En "Resultados": B3 "Completa", B4 10, B5 11.4, D9 50, D15 23.684211, G16 1, B27 "Válido", C27 14, D27 "28/12/2026", E27 "13/01/2027", B29 "Sin rango", H47 `-30` e I47 "El acumulado pasa de 100 %."; sin bloque "Errores" (A49 vacía). No apareció ningún aviso de exportación. Las celdas citadas coinciden con lo que describen CP-177 y CP-178 (comparación de Claude Code con el texto de los casos). |
+| 6. Estado final | El juez restauró `mtx.estado` al valor que tenía el navegador antes de la prueba. |
+
+Qué no se verificó: no se midieron los errores de consola, las solicitudes de red, los anchos ni la disposición, la persistencia tras recargar, el Seguimiento, los avisos, las otras nueve secciones ni la comparación con otros navegadores. Los datos se cargaron con un script de consola y no con el teclado. La URL real no se abrió en Edge, Chrome ni Firefox por separado ni en un teléfono. La exportación se validó leyendo el archivo con SheetJS al interceptar su creación, no abriéndolo en un programa de hojas de cálculo, y no se descargó ningún archivo. El estado de la construcción de Pages, que el juez no pudo leer, lo leyó Claude Code el 2026-12-09 (parte 1, punto 4).
+
+### 3. Ejecución parcial del plan de pruebas (CP-176 a CP-186)
+
+El plan de pruebas manual de la Construction III (CP-131 a CP-186) está pensado para que una persona lo siga con el navegador, el mouse y el teclado. Esta parte registra lo que Gerson ejecutó de CP-176 a CP-186 y lo que el juez comprobó en los archivos que Gerson le envió. Cada dato lleva su fuente: lo que Gerson reportó se escribe como reportado, y el contenido de los archivos lo comprobó el juez.
+
+| Caso | Quién y cómo | Resultado | Lo que falta |
+|---|---|---|---|
+| CP-176 | Gerson, el 2026-12-03, en Edge (la misma sesión de CP-185): exportó desde la Casa, el Cronograma y el Seguimiento y obtuvo tres archivos (`Mtx-PI.xlsx` y sus copias numeradas). El juez los leyó. | Los tres archivos son idénticos byte por byte (30 906 bytes, SHA-256 `a34f475e41f0a4d9b53f95f983e64224f4a6395f122c3e711cecd36dac27e860`) e idénticos a una exportación del mismo estado hecha por el juez en Chromium. Tienen las hojas "Datos" (A1:J45, 150 celdas) y "Resultados" (A1:I47, 185 celdas), en ese orden. | El Sí o No de Gerson y cómo abre el archivo en Excel (sin reparación y sin Vista protegida). |
+| CP-177 y CP-178 | El juez comparó el contenido del archivo de CP-176 con lo que describen los dos casos. | Coincide. Las celdas clave están en la comprobación 5 de la parte 2. | El Sí o No de Gerson para cada caso y la revisión de las hojas en Excel. |
+| CP-179 | Nadie: no hay veredicto de Gerson. | Sin resultado. | Abrir el archivo en Excel y anotar cómo muestra la suma 10 de C3 a C5 en la barra de estado, las fechas de I9 y J9 (texto dd/mm/aaaa), los pesos y los porcentajes de las iniciativas, el `-30` de H47 y el `11.4` de B5, la alineación y los triángulos verdes. |
+| CP-180 | Gerson, el 2026-12-07: exportó con datos erróneos y envió al juez dos archivos y dos capturas. El juez los leyó. Los archivos y las capturas no están en el repositorio y las capturas no muestran el navegador. | Paso 1 (importancia `abc` en el objetivo 2): la captura muestra el campo en rojo y el aviso "El archivo se exportó, pero hay datos con errores en: Casa. La hoja Resultados muestra el estado de cada parte." En `CP180_paso1.xlsx` (28 677 bytes, SHA-256 `a6ef92b433f423fa0385baf3dd9bb3e3cba03fc9cfdaaccc49b3aec6560e347d`), "Datos" difiere del caso completo solo en C4, que conserva `abc` como texto; en "Resultados" (A1:I31), Casa trae solo "Estado" "Inválida" y, al final, el bloque "Errores" con Parte, Iniciativa y Error y la fila "Casa", vacío y "Objetivo 2: la importancia debe ser un número mayor o igual que 0."; los demás bloques salen calculados. Pasos 3 y 4 (importancia 3 y Fecha Final 20/12/2026): la captura muestra el aviso "El archivo se exportó, pero hay datos con errores en: Cronograma. La hoja Resultados muestra el estado de cada parte." y el recuadro rojo "La Fecha Inicial es Mayor que la Fecha Final". En `CP180_paso3.xlsx` (31 261 bytes, SHA-256 `514d6acce18ffca872a5b858fad854d56273445a5d37df427a36bff037ca2e26`), "Datos" difiere solo en J9 ("20/12/2026") y "Resultados" (A1:I51) difiere en nueve celdas: B27 "Invertido", C27 en blanco y el bloque "Errores" en A49:C51 con "Cronograma", "Iniciativa 1: Plan de expansión" y "La Fecha Inicial es Mayor que la Fecha Final". Claude Code comparó estas descripciones con el resultado esperado de CP-180 y no encontró diferencias. | El Sí o No de Gerson, el navegador de estas exportaciones (no consta) y la revisión de los archivos en Excel. |
+| CP-181 | Gerson exportó una Casa con un solo objetivo ("Reducir tiempo de atención", importancia 5) y envió `CP181.xlsx` (17 779 bytes, SHA-256 `588d0bd79a778d75a0f1a2fbf4af5c8a239d694caeb84ff8087ac64432a3e9bd`). El juez lo leyó. El archivo no está en el repositorio. | "Datos" (A1:F9) trae el objetivo 1 y la escala (Fuerte 9, Moderada 5, Débil 3); "Resultados" (A1:B4) trae "Estado" "Vacía" y, debajo, "Falta completar" "Iniciativas". Claude Code comparó esa descripción con el resultado esperado de CP-181 y no encontró diferencias. | Si apareció algún aviso en pantalla (no debía aparecer ninguno) y si la página abrió en BCG tras el reinicio de datos, que Gerson no reportó; el Sí o No de Gerson y la revisión del archivo en Excel. |
+| CP-185 (Edge) | Gerson, el 2026-12-03, en Edge 158.0.4370.45 (compilación oficial, 64 bits), con la copia local de `index.html` abierta con `file://`. Es el relato de Gerson, sin capturas ni registro en el repositorio. El juez lo registró como Sí en esa conversación. | Gerson reportó: la página abrió en BCG; el caso guía D-PI1 escrito a mano (CP-138) sin ninguna queja; los puntos 1 a 4 de la parte con D-PI4 y SC-1 (la Casa y la exportación, el Cronograma con CP-154 y CP-151, el Seguimiento con CP-163 y la recarga con CP-171) correctos; y los tres puntos de fechas (rango, inicio de actividad y avance, escritas con el teclado y con el calendario) "sin novedad". | A dónde va el foco con el primer Tab después de escribir el año, cómo se escriben las partes de la fecha, qué calendario despliega Edge y si la consola quedó sin mensajes en rojo, que Gerson no reportó. |
+| CP-186 (Firefox) | Nadie: el 2026-12-03 Gerson decidió no ejecutarlo, porque según él Firefox es poco usado en Perú, donde se usan sobre todo Chrome y Edge. | No ejecutado. | Todo el caso. Queda como límite conocido. |
+
+Ningún caso de CP-131 a CP-186 fue ejecutado completo por una persona. Lo que hizo Gerson es lo descrito en las filas de CP-176, CP-180, CP-181 y CP-185, y el contenido de los archivos lo comprobó el juez. Dentro de CP-185 Gerson repitió en Edge partes de CP-138, CP-151, CP-154, CP-163, CP-171 y CP-176, pero eso no cuenta como la ejecución de esos casos. El "Registro de ejecución propio" de la Construction III y las casillas "¿Pasó?" siguen en blanco, porque son del ejecutor: los resultados parciales se registran solo aquí.
+
+#### Puntos nuevos marcados [VERIFICAR] en esta fase
+
+1. **[VERIFICAR] Edge (CP-185): lo que Gerson no reportó.** Gerson reportó todo correcto y "sin novedad" en las fechas, pero no dijo a dónde va el foco con el primer Tab después de escribir el año, cómo se escriben las partes de la fecha ni qué calendario despliega Edge, ni si la consola quedó sin mensajes en rojo. El punto 1 de los puntos nuevos del Tercer bloque de la Construction III (que el primer Tab lleve al ícono del calendario sin salir del campo, inferido para Edge a partir de Chromium 141) sigue sin confirmarse. El Sí del juez se apoya solo en el relato de Gerson.
+2. **[VERIFICAR] Excel (CP-176 a CP-181, en particular CP-179).** No hay veredicto de Gerson: faltan el Sí o No de cada caso y sus anotaciones sobre la apertura sin reparación y sin Vista protegida, la alineación, la celda D4 en dos líneas, los triángulos verdes, la suma 10 de C3 a C5 y las celdas H47 y B5. El contenido de los archivos lo comprobó el juez leyéndolos; cómo los muestra Excel no consta.
+3. **[VERIFICAR] Navegador y registro de las exportaciones de CP-180 y CP-181.** Los archivos y las capturas que Gerson envió por el chat no están en el repositorio, y las capturas no muestran el navegador: el navegador de esas exportaciones no consta. Los tamaños y los SHA-256 de los tres archivos quedan en la tabla para poder cotejarlos si se conservan.
+4. **[VERIFICAR] CP-181: aviso en pantalla, BCG tras el reinicio de datos y redacción del paso 1.** Gerson no reportó si apareció algún aviso en pantalla ni si la página abrió en BCG tras el reinicio de datos. Además, el paso 1 de CP-181 no dice que haya que pulsar "PI" después del RD, y la convención de RD de este plan dice que después de un RD se abre en BCG (la de la sección 0 de la Construction III del Módulo 2, que el plan hereda, dice lo mismo). La redacción del caso podría corregirse; no se aplica en esta fase.
+5. **[VERIFICAR] Firefox (CP-186) no se ejecutó.** Gerson decidió no ejecutarlo; queda como límite conocido. En este documento no consta ninguna prueba de PI en Firefox, y el comportamiento de los campos de fecha nativos allí sigue sin comprobarse (el punto 1 del Tercer bloque de la Construction III ya lo anticipaba como posible diferencia). Toca el punto de la parte 4 del Transition del Módulo 1 sobre los navegadores y las versiones mínimas que el curso debe soportar.
+
+Ninguno de estos puntos pasa a resuelto.
+
+### 4. Requisito nuevo transversal: formato de los archivos de Excel exportados
+
+El 2026-12-07 Gerson dijo que el archivo exportado es "muy seco" y que conviene añadirle color o formato de tabla. El juez analizó la causa y las opciones, y Gerson decidió dejarlo como requisito nuevo para después de publicar el Módulo 4, sin mezclarlo con su cierre. Esta fase solo lo registra: no cambia `index.html`, `tests/` ni el Exportador.
+
+Hechos medidos por el juez con la librería embebida (SheetJS comunitaria 0.20.3, en `<script id="sheetjs">`); Claude Code no los reprodujo:
+
+- Las exportaciones actuales no traen anchos de columna, alturas de fila, celdas combinadas ni estilos.
+- La librería escribe anchos (`!cols`), alturas (`!rows`), celdas combinadas (`!merges`) y filtros (`!autofilter`). Ignora rellenos, fuentes y bordes de celda y no inmoviliza paneles: el archivo no trae `<pane>` y `styles.xml` queda con los estilos por defecto.
+- Cada hoja apila varios bloques, cada uno con su fila de título y su fila de encabezados. Por eso una tabla formal de Excel encaja mal y encajan mejor franjas de color por bloque.
+- Hay dos niveles de solución. Nivel 1, con la librería actual: anchos de columna y alturas de fila ajustados a cada bloque, para que los encabezados y los textos largos se lean sin cortarse. Nivel 2: color y negrita en los encabezados, franjas de color en los títulos de cada bloque, bordes, texto ajustado (por ejemplo la celda D4 de dos líneas) y paneles inmovilizados; exige una librería que escriba estilos o modificar el XML del archivo.
+- El peso que añadiría a `index.html` una librería de estilos no se midió; hay que medirlo antes de elegir.
+- Por qué después: el Exportador lo comparten los cuatro módulos, y cambiarlo obligaría a rehacer sus pruebas automáticas y los casos CP-176 a CP-181, además de retrasar la publicación.
+
+Siguiente paso acordado: una Elaboration corta con Gerson para definir el aspecto (colores, qué se resalta, anchos) y luego un solo cambio para los cuatro módulos. No se tomó ninguna decisión de diseño.
+
+Puntos abiertos de este requisito, marcados [VERIFICAR]:
+
+1. **[VERIFICAR] Nivel de solución y librería.** Qué nivel se elige (1 o 2) y, si es el 2, con qué librería o con qué modificación del XML. El peso que esa librería añadiría a `index.html` no se midió.
+2. **[VERIFICAR] Aspecto del archivo.** Los colores, qué se resalta y los anchos. No hay ninguna decisión de diseño.
+
+### 5. Reflexión
+
+Preguntas de VUP para responder a mano. No las respondió la IA.
+
+**1. ¿Qué fue lo más importante de la especificación?**
+
+Respuesta:
+
+**2. ¿Qué harías distinto?**
+
+Respuesta:
+
+**3. ¿Qué te sorprendió de cómo la IA implementó los requisitos?**
+
+Respuesta:
+
+**4. ¿Cómo ayudó tener un plan de pruebas claro?**
+
+Respuesta:
+
+**5. ¿Qué agregarías si siguieras desarrollando el proyecto?**
+
+Respuesta:
