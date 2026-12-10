@@ -4743,6 +4743,129 @@ prueba('X.42', 'Exportador de PI: etiquetas del cronograma y de las actividades,
 });
 
 // ---------------------------------------------------------------------------
+// Requisito transversal "formato de las exportaciones a Excel", Construction I, commit 1: la instantánea de lo que escribe el Exportador
+// (X.43 a X.47). tests/instantanea_exportacion.js arma 22 casos por el camino real de la aplicación (evaluarMatriz y evaluarExportacionPI) y
+// serializa de cada hoja el rango "!ref", cada celda existente (dirección, tipo "t", valor "v" y formato "z" si existe), las demás propiedades
+// "!" y el orden de las hojas y el nombre de archivo. tests/instantanea_exportacion.json es la línea base con la librería de hojas que tenía
+// index.html al generarla. Es una evaluación de regresión: cualquier cambio de valor, tipo, rango o celda vacía debe hacerla fallar, nombrando
+// matriz, caso, hoja, celda, valor esperado y valor obtenido. Para regenerar la línea base a propósito: node tests/instantanea_exportacion.js --escribir.
+// ---------------------------------------------------------------------------
+
+const instantaneaExportacion = require('./instantanea_exportacion');
+const NUEVE_MATRICES_EXPORTABLES = ['BCG', 'EFI', 'EFE', 'MPC', 'PEYEA', 'MIE', 'AE', 'RADAR', 'PI'];
+let instantaneaEsperada = null;
+let errorInstantaneaEsperada = null;
+try { instantaneaEsperada = JSON.parse(fs.readFileSync(instantaneaExportacion.RUTA_JSON, 'utf8')); } catch (error) { errorInstantaneaEsperada = error.message; }
+let instantaneaObtenida = null;
+let errorInstantaneaObtenida = null;
+try { instantaneaObtenida = instantaneaExportacion.generarInstantanea(); } catch (error) { errorInstantaneaObtenida = error.message; }
+
+const casoDe = (instantanea, caso) => (instantanea && Array.isArray(instantanea.casos) ? instantanea.casos.find((c) => c.matriz === caso.matriz && c.caso === caso.caso) : undefined);
+const verCelda = (celda) => (celda === undefined ? '(sin celda)' : JSON.stringify(celda));
+// Lista de diferencias entre un caso esperado (del JSON) y uno obtenido (regenerado), cada una con su matriz, caso, hoja, celda y los dos valores.
+function diferenciasDeCaso(esperado, obtenido) {
+  const diferencias = [];
+  const donde = esperado.matriz + ' / ' + esperado.caso;
+  if (esperado.archivo !== obtenido.archivo) diferencias.push(donde + ', nombre de archivo: se esperaba ' + JSON.stringify(esperado.archivo) + ' y salió ' + JSON.stringify(obtenido.archivo));
+  const nombresEsperados = esperado.hojas.map((h) => h.nombre);
+  const nombresObtenidos = obtenido.hojas.map((h) => h.nombre);
+  if (JSON.stringify(nombresEsperados) !== JSON.stringify(nombresObtenidos)) diferencias.push(donde + ', nombres de hoja: se esperaba ' + JSON.stringify(nombresEsperados) + ' y salió ' + JSON.stringify(nombresObtenidos));
+  esperado.hojas.forEach((hojaEsperada) => {
+    const hojaObtenida = obtenido.hojas.find((h) => h.nombre === hojaEsperada.nombre);
+    if (hojaObtenida === undefined) { diferencias.push(donde + ', hoja ' + hojaEsperada.nombre + ': falta la hoja'); return; }
+    const en = donde + ', hoja ' + hojaEsperada.nombre;
+    if (hojaEsperada.ref !== hojaObtenida.ref) diferencias.push(en + ', rango !ref: se esperaba ' + JSON.stringify(hojaEsperada.ref) + ' y salió ' + JSON.stringify(hojaObtenida.ref));
+    const direcciones = Object.keys(hojaEsperada.celdas);
+    Object.keys(hojaObtenida.celdas).forEach((d) => { if (!(d in hojaEsperada.celdas)) direcciones.push(d); });
+    direcciones.forEach((d) => {
+      const e = hojaEsperada.celdas[d];
+      const o = hojaObtenida.celdas[d];
+      if (JSON.stringify(e) !== JSON.stringify(o)) diferencias.push(en + ', celda ' + d + ': se esperaba ' + verCelda(e) + ' y salió ' + verCelda(o));
+    });
+    const propiedades = Object.keys(hojaEsperada.extras);
+    Object.keys(hojaObtenida.extras).forEach((p) => { if (!(p in hojaEsperada.extras)) propiedades.push(p); });
+    propiedades.forEach((p) => {
+      if (JSON.stringify(hojaEsperada.extras[p]) !== JSON.stringify(hojaObtenida.extras[p])) {
+        diferencias.push(en + ', propiedad ' + p + ': se esperaba ' + JSON.stringify(hojaEsperada.extras[p]) + ' y salió ' + JSON.stringify(hojaObtenida.extras[p]));
+      }
+    });
+  });
+  obtenido.hojas.forEach((hojaObtenida) => {
+    if (!esperado.hojas.some((h) => h.nombre === hojaObtenida.nombre)) diferencias.push(donde + ', hoja ' + hojaObtenida.nombre + ': sobra la hoja');
+  });
+  return diferencias;
+}
+// Celdas de texto con valor vacío de una instantánea: es un defecto (CP-179: las celdas sin dato están vacías, no tienen un texto vacío).
+function celdasDeTextoVacio(instantanea) {
+  const lista = [];
+  instantanea.casos.forEach((c) => c.hojas.forEach((h) => Object.keys(h.celdas).forEach((d) => {
+    if (h.celdas[d].t === 's' && h.celdas[d].v === '') lista.push(c.matriz + ' / ' + c.caso + ', hoja ' + h.nombre + ', celda ' + d);
+  })));
+  return lista;
+}
+const informarLimitado = (esperar, diferencias) => {
+  diferencias.slice(0, 12).forEach((d) => esperar(false, d));
+  if (diferencias.length > 12) esperar(false, 'y ' + (diferencias.length - 12) + ' diferencias más');
+};
+
+instantaneaExportacion.CASOS.forEach((caso, k) => {
+  prueba('X.43.' + (k + 1), 'Instantánea del Exportador: ' + caso.matriz + ' / ' + caso.caso, (esperar) => {
+    esperar(errorInstantaneaEsperada === null, 'no se pudo leer tests/instantanea_exportacion.json: ' + errorInstantaneaEsperada);
+    esperar(errorInstantaneaObtenida === null, 'no se pudo regenerar la instantánea: ' + errorInstantaneaObtenida);
+    if (errorInstantaneaEsperada !== null || errorInstantaneaObtenida !== null) return;
+    const esperado = casoDe(instantaneaEsperada, caso);
+    const obtenido = casoDe(instantaneaObtenida, caso);
+    esperar(esperado !== undefined, caso.matriz + ' / ' + caso.caso + ': el JSON no trae el caso');
+    esperar(obtenido !== undefined, caso.matriz + ' / ' + caso.caso + ': la regeneración no trae el caso');
+    if (esperado === undefined || obtenido === undefined) return;
+    informarLimitado(esperar, diferenciasDeCaso(esperado, obtenido));
+    // Una celda de texto vacía que aparezca hoy en la regeneración es un defecto aunque el JSON también la tuviera.
+    celdasDeTextoVacio({ casos: [obtenido] }).forEach((d) => esperar(false, d + ': celda de texto con valor vacío (defecto: una celda sin dato no debe existir)'));
+  });
+});
+
+prueba('X.44', 'Instantánea del Exportador: el JSON contiene las nueve matrices y exactamente los casos del generador', (esperar) => {
+  esperar(errorInstantaneaEsperada === null, 'no se pudo leer tests/instantanea_exportacion.json: ' + errorInstantaneaEsperada);
+  if (errorInstantaneaEsperada !== null) return;
+  const casos = instantaneaEsperada.casos;
+  esperar(Array.isArray(casos), 'el JSON debía traer la lista "casos"');
+  if (!Array.isArray(casos)) return;
+  const matrices = Array.from(new Set(casos.map((c) => c.matriz)));
+  NUEVE_MATRICES_EXPORTABLES.forEach((m) => esperar(matrices.includes(m), 'falta la matriz ' + m + ' en el JSON'));
+  matrices.forEach((m) => esperar(NUEVE_MATRICES_EXPORTABLES.includes(m), 'matriz inesperada en el JSON: ' + m));
+  esperar(matrices.length === 9, 'el JSON debía traer nueve matrices y trae ' + matrices.length);
+  const identificador = (c) => c.matriz + ' / ' + c.caso;
+  const delJSON = casos.map(identificador);
+  const delGenerador = instantaneaExportacion.CASOS.map(identificador);
+  delGenerador.forEach((id) => esperar(delJSON.includes(id), 'el JSON no trae el caso ' + id));
+  delJSON.forEach((id) => esperar(delGenerador.includes(id), 'el JSON trae un caso que el generador no define: ' + id));
+  esperar(new Set(delJSON).size === delJSON.length, 'el JSON repite algún caso');
+});
+
+prueba('X.45', 'Instantánea del Exportador: ninguna celda del JSON es de texto con valor vacío', (esperar) => {
+  esperar(errorInstantaneaEsperada === null, 'no se pudo leer tests/instantanea_exportacion.json: ' + errorInstantaneaEsperada);
+  if (errorInstantaneaEsperada !== null) return;
+  celdasDeTextoVacio(instantaneaEsperada).forEach((d) => esperar(false, d + ': celda de texto con valor vacío'));
+});
+
+prueba('X.46', 'Instantánea del Exportador: las hojas de cada caso se llaman "Datos" y "Resultados", en ese orden', (esperar) => {
+  esperar(errorInstantaneaEsperada === null, 'no se pudo leer tests/instantanea_exportacion.json: ' + errorInstantaneaEsperada);
+  if (errorInstantaneaEsperada !== null) return;
+  instantaneaEsperada.casos.forEach((c) => {
+    const nombres = c.hojas.map((h) => h.nombre);
+    esperar(JSON.stringify(nombres) === JSON.stringify(['Datos', 'Resultados']), c.matriz + ' / ' + c.caso + ': las hojas son ' + JSON.stringify(nombres));
+  });
+});
+
+prueba('X.47', 'Instantánea del Exportador: el archivo de cada caso se llama Mtx, un guion, la sigla de la matriz y .xlsx', (esperar) => {
+  esperar(errorInstantaneaEsperada === null, 'no se pudo leer tests/instantanea_exportacion.json: ' + errorInstantaneaEsperada);
+  if (errorInstantaneaEsperada !== null) return;
+  instantaneaEsperada.casos.forEach((c) => {
+    esperar(c.archivo === 'Mtx-' + c.matriz + '.xlsx', c.matriz + ' / ' + c.caso + ': el archivo es ' + JSON.stringify(c.archivo) + ' y debía ser ' + JSON.stringify('Mtx-' + c.matriz + '.xlsx'));
+  });
+});
+
+// ---------------------------------------------------------------------------
 let fallidas = 0;
 resultados.forEach((r) => {
   console.log((r.ok ? 'OK    ' : 'FALLA ') + r.id.padEnd(4) + ' ' + r.descripcion);
