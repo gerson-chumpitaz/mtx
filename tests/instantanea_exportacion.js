@@ -38,7 +38,7 @@ function cargarEntorno() {
     scriptPorId(html, 'app') + '\n;({ Exportador, evaluarMatriz, evaluarExportacionPI, piVacio, fijarEstado: (nuevo) => { estado = nuevo; } });',
     contexto
   );
-  return { app, capturas };
+  return { app, capturas, XLSX: contextoXLSX.XLSX };
 }
 
 // ---------------------------------------------------------------------------
@@ -300,8 +300,12 @@ const CASOS_PI = [
 
 // ---------------------------------------------------------------------------
 
-function generarInstantanea() {
-  const { app, capturas } = cargarEntorno();
+// Sin argumento: serializa el libro en memoria que recibe writeFile. Con { idaYVuelta: tipo }: escribe ese libro con XLSX.write (type: tipo, por
+// ejemplo "binary" o "array"), lo vuelve a leer con XLSX.read de la misma librería y serializa el libro leído, para vigilar el escritor y el
+// lector de la librería y no solo lo que arma el Exportador (requisito transversal de formato, Construction I, commit 2).
+function generarInstantanea(opciones) {
+  const idaYVuelta = opciones && opciones.idaYVuelta ? opciones.idaYVuelta : null;
+  const { app, capturas, XLSX } = cargarEntorno();
   const casos = [];
 
   const exportar = (matriz, caso, datos, resultado) => {
@@ -310,7 +314,12 @@ function generarInstantanea() {
     if (capturas.length !== antes + 1) throw new Error(matriz + ' / ' + caso + ': el Exportador no llamó una vez a XLSX.writeFile');
     const captura = capturas[capturas.length - 1];
     if (captura.nombre !== nombre) throw new Error(matriz + ' / ' + caso + ': el nombre devuelto (' + nombre + ') no es el que recibió writeFile (' + captura.nombre + ')');
-    casos.push(Object.assign({ matriz, caso }, serializarLibro(captura.libro, captura.nombre)));
+    let libro = captura.libro;
+    if (idaYVuelta) {
+      const escrito = XLSX.write(libro, { bookType: 'xlsx', type: idaYVuelta });
+      libro = XLSX.read(escrito, { type: idaYVuelta });
+    }
+    casos.push(Object.assign({ matriz, caso }, serializarLibro(libro, captura.nombre)));
   };
 
   MATRICES_CON_DATOS.forEach(([matriz, caso, fabrica]) => {
@@ -330,6 +339,11 @@ function generarInstantanea() {
   });
 
   return { casos };
+}
+
+// La instantánea del archivo ya escrito y vuelto a leer (ver generarInstantanea).
+function generarInstantaneaArchivo(tipo) {
+  return generarInstantanea({ idaYVuelta: tipo || 'binary' });
 }
 
 // Texto del JSON: sangría de 2 espacios y salto de línea final. Sin fechas ni rutas.
@@ -353,7 +367,7 @@ function tablaDeCobertura(instantanea) {
 // Identificación de cada caso, en el orden del JSON, sin ejecutarlos: la suite la usa para exigir que el JSON y la regeneración los traigan todos.
 const CASOS = MATRICES_CON_DATOS.concat(CASOS_PI).map(([matriz, caso]) => ({ matriz, caso }));
 
-module.exports = { generarInstantanea, serializar, tablaDeCobertura, CASOS, RUTA_JSON };
+module.exports = { generarInstantanea, generarInstantaneaArchivo, serializar, tablaDeCobertura, CASOS, RUTA_JSON };
 
 if (require.main === module) {
   const instantanea = generarInstantanea();

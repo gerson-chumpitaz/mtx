@@ -1662,7 +1662,7 @@ prueba('X.3', 'Límites documentados como [VERIFICAR]: la Vista puede avisarlos'
 prueba('X.4', 'Exportador: genera las hojas "Datos" y "Resultados" con SheetJS embebido', (esperar, igual) => {
   const contexto = vm.createContext({ console });
   vm.runInContext(scriptPorId('sheetjs'), contexto);
-  esperar(contexto.XLSX && contexto.XLSX.version === '0.20.3', 'SheetJS 0.20.3 debía cargarse desde el script embebido');
+  esperar(contexto.XLSX && contexto.XLSX.version === '0.18.5' && contexto.XLSX.style_version === '1.2.0', 'xlsx-js-style 1.2.0 (base SheetJS 0.18.5) debía cargarse desde el script embebido: XLSX.version "0.18.5" y XLSX.style_version "1.2.0"');
   let capturado = null;
   const original = contexto.XLSX.writeFile;
   contexto.XLSX.writeFile = (libro, nombre) => { capturado = { libro, nombre }; };
@@ -4744,7 +4744,7 @@ prueba('X.42', 'Exportador de PI: etiquetas del cronograma y de las actividades,
 
 // ---------------------------------------------------------------------------
 // Requisito transversal "formato de las exportaciones a Excel", Construction I, commit 1: la instantánea de lo que escribe el Exportador
-// (X.43 a X.47). tests/instantanea_exportacion.js arma 22 casos por el camino real de la aplicación (evaluarMatriz y evaluarExportacionPI) y
+// (X.43 a X.47). tests/instantanea_exportacion.js arma 26 casos por el camino real de la aplicación (evaluarMatriz y evaluarExportacionPI) y
 // serializa de cada hoja el rango "!ref", cada celda existente (dirección, tipo "t", valor "v" y formato "z" si existe), las demás propiedades
 // "!" y el orden de las hojas y el nombre de archivo. tests/instantanea_exportacion.json es la línea base con la librería de hojas que tenía
 // index.html al generarla. Es una evaluación de regresión: cualquier cambio de valor, tipo, rango o celda vacía debe hacerla fallar, nombrando
@@ -4863,6 +4863,70 @@ prueba('X.47', 'Instantánea del Exportador: el archivo de cada caso se llama Mt
   instantaneaEsperada.casos.forEach((c) => {
     esperar(c.archivo === 'Mtx-' + c.matriz + '.xlsx', c.matriz + ' / ' + c.caso + ': el archivo es ' + JSON.stringify(c.archivo) + ' y debía ser ' + JSON.stringify('Mtx-' + c.matriz + '.xlsx'));
   });
+});
+
+// ---------------------------------------------------------------------------
+// Requisito transversal "formato de las exportaciones a Excel", Construction I, commit 2: el escritor de la librería (X.48 a X.50, pruebas FE.1 a
+// FE.3 de VUP.md). La instantánea de X.43 a X.47 mide el libro en memoria, lo que recibe writeFile; estas tres escriben cada libro con XLSX.write
+// (tipo "binary", que funciona dentro del contexto vm), lo vuelven a leer con XLSX.read de la misma librería y comparan el libro leído con el mismo
+// tests/instantanea_exportacion.json. Con SheetJS 0.20.3 la ida y vuelta coincidía celda por celda y rango por rango con ese JSON (paso A del commit 2).
+// ---------------------------------------------------------------------------
+
+let instantaneaArchivo = null;
+let errorInstantaneaArchivo = null;
+try { instantaneaArchivo = instantaneaExportacion.generarInstantaneaArchivo('binary'); } catch (error) { errorInstantaneaArchivo = error.message; }
+
+// Recorre cada hoja de cada caso del JSON junto con la hoja del libro escrito y vuelto a leer; informa lo que no se pueda emparejar.
+function recorrerArchivo(esperar, comprobarHoja) {
+  esperar(errorInstantaneaEsperada === null, 'no se pudo leer tests/instantanea_exportacion.json: ' + errorInstantaneaEsperada);
+  esperar(errorInstantaneaArchivo === null, 'no se pudo escribir y volver a leer el libro: ' + errorInstantaneaArchivo);
+  if (errorInstantaneaEsperada !== null || errorInstantaneaArchivo !== null) return;
+  const diferencias = [];
+  instantaneaExportacion.CASOS.forEach((caso) => {
+    const esperado = casoDe(instantaneaEsperada, caso);
+    const leido = casoDe(instantaneaArchivo, caso);
+    const donde = caso.matriz + ' / ' + caso.caso;
+    if (esperado === undefined) { diferencias.push(donde + ': el JSON no trae el caso'); return; }
+    if (leido === undefined) { diferencias.push(donde + ': el libro escrito y vuelto a leer no trae el caso'); return; }
+    esperado.hojas.forEach((hojaEsperada) => {
+      const hojaLeida = leido.hojas.find((h) => h.nombre === hojaEsperada.nombre);
+      if (hojaLeida === undefined) { diferencias.push(donde + ', hoja ' + hojaEsperada.nombre + ': falta tras escribir y volver a leer'); return; }
+      comprobarHoja(donde + ', hoja ' + hojaEsperada.nombre, hojaEsperada, hojaLeida, diferencias);
+    });
+  });
+  informarLimitado(esperar, diferencias);
+}
+
+prueba('X.48', 'Escritura de la librería (FE.1): valores y tipos de celda tras escribir y volver a leer, en los casos de la instantánea', (esperar) => {
+  recorrerArchivo(esperar, (en, hojaEsperada, hojaLeida, diferencias) => {
+    Object.keys(hojaEsperada.celdas).forEach((d) => {
+      const e = hojaEsperada.celdas[d];
+      const o = hojaLeida.celdas[d];
+      if (JSON.stringify(e) !== JSON.stringify(o)) diferencias.push(en + ', celda ' + d + ': se esperaba ' + verCelda(e) + ' y salió ' + verCelda(o));
+    });
+  });
+});
+
+prueba('X.49', 'Escritura de la librería (FE.2): las celdas sin dato no existen tras escribir y volver a leer y ninguna celda de texto tiene valor vacío', (esperar) => {
+  recorrerArchivo(esperar, (en, hojaEsperada, hojaLeida, diferencias) => {
+    Object.keys(hojaLeida.celdas).forEach((d) => {
+      if (!(d in hojaEsperada.celdas)) diferencias.push(en + ', celda ' + d + ': se esperaba ' + verCelda(undefined) + ' y salió ' + verCelda(hojaLeida.celdas[d]) + ' (una celda sin dato no debe existir)');
+      if (hojaLeida.celdas[d].t === 's' && hojaLeida.celdas[d].v === '') diferencias.push(en + ', celda ' + d + ': se esperaba una celda con dato y salió ' + verCelda(hojaLeida.celdas[d]) + ' (celda de texto con valor vacío)');
+    });
+  });
+});
+
+prueba('X.50', 'Escritura de la librería (FE.3): el rango !ref de cada hoja de cada caso, incluidos A1:J45 y A1:I47 de la guía D-PI4, es el de la instantánea', (esperar) => {
+  recorrerArchivo(esperar, (en, hojaEsperada, hojaLeida, diferencias) => {
+    if (hojaEsperada.ref !== hojaLeida.ref) diferencias.push(en + ', rango !ref: se esperaba ' + JSON.stringify(hojaEsperada.ref) + ' y salió ' + JSON.stringify(hojaLeida.ref));
+    if (JSON.stringify(hojaEsperada.extras) !== JSON.stringify(hojaLeida.extras)) diferencias.push(en + ', propiedades !: se esperaba ' + JSON.stringify(hojaEsperada.extras) + ' y salió ' + JSON.stringify(hojaLeida.extras));
+  });
+  if (errorInstantaneaArchivo !== null) return;
+  const guia = casoDe(instantaneaArchivo, { matriz: 'PI', caso: 'Guía D-PI4 completo' });
+  esperar(guia !== undefined, 'PI / Guía D-PI4 completo: el libro escrito y vuelto a leer no trae el caso');
+  if (guia === undefined) return;
+  const refs = guia.hojas.map((h) => h.nombre + ' ' + h.ref);
+  esperar(JSON.stringify(refs) === JSON.stringify(['Datos A1:J45', 'Resultados A1:I47']), 'PI / Guía D-PI4 completo: se esperaba ["Datos A1:J45","Resultados A1:I47"] y salió ' + JSON.stringify(refs));
 });
 
 // ---------------------------------------------------------------------------

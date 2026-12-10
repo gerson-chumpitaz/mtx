@@ -1427,7 +1427,7 @@ Dentro del script de la aplicación, en este orden: constantes y funciones auxil
 | MotorCalculo | Aplica las fórmulas y clasificaciones de las siete matrices del Módulo 1, de Análisis Estructural (motricidad, dependencia, cortes, cuadrante y proyección), de Radar Estratégico (el estado y el promedio de cada uno de sus 14 componentes) y de Priorización de Iniciativas: `calcularCasa` (pesos, filas 108 a 110, suma bruta, posición y orden de prioridad), `calcularCronograma` (las columnas por día, el fin y la barra de cada actividad y el resumen) y `calcularSeguimiento` (el acumulado y el restante de cada avance). GE no está implementada. | `calcularBCG`, `calcularEFI`, `calcularEFE`, `calcularMPC`, `calcularPEYEA`, `ubicarMIE`, `ubicarGE`, `calcularAE`, `calcularRadar`, `calcularCasa`, `calcularCronograma`, `calcularSeguimiento` |
 | MotorGraficos | Dibuja los gráficos en SVG dentro del contenedor `grafico` de la matriz. `dibujarAE` traza el plano de AE en un recuadro cuadrado, con los cuatro cuadrantes, las líneas de corte, la diagonal de igualdad y la línea de proyección de cada punto. `dibujarRadar` traza el radar de 14 puntas, con el eje fijo de 0 a 5, cinco anillos, un rótulo por punta, un punto por componente completo y su número de puntaje, que se coloca en la primera de ocho posiciones libres. `dibujarCronograma` traza el diagrama de Gantt del cronograma de la iniciativa elegida: una columna por día, una fila por actividad con su barra y su rótulo, una cabecera de cinco filas (el resumen, los años, los meses, el día de la semana y el número del día) y el código y el número de los domingos en rojo. Con un rango no válido deja el contenedor vacío. | `dibujarBCG`, `dibujarPEYEA`, `dibujarMIE`, `dibujarGE`, `dibujarAE`, `dibujarRadar`, `dibujarCronograma` |
 | Persistencia | Guarda y recupera el estado en `localStorage` con la clave `mtx.estado`. Si un estado guardado antes de AE no trae `datos.AE` (o lo trae dañado), `cargar` lo completa con AE vacío sin cambiar la versión del formato. Igual con RADAR: si no trae `datos.RADAR` (o lo trae dañado, se comprueba con `radarValido`), lo completa con `radarVacio`, 56 `null`. Con PI, `cargar` completa `datos.PI` con `piVacio` si falta o está dañado (se comprueba con `piValido`, que revisa solo la forma) y pasa `iniciativaElegida` a `null` si ya no apunta a una iniciativa con descripción (`iniciativaElegidaValida`). | `guardar`, `cargar`, `limpiar` |
-| Exportador | Arma un libro de Excel con SheetJS (hojas "Datos" y "Resultados") y dispara la descarga. Tiene una rama para AE, otra para RADAR y otra para PI. La de PI recibe como resultado la evaluación completa del módulo que arma la Vista con `evaluarExportacionPI` y delega en `hojasExportacionPI`: la hoja "Datos" apila siete bloques con todo lo escrito y la hoja "Resultados" ocho con lo que el módulo calcula. | `exportarXLSX` |
+| Exportador | Arma un libro de Excel con SheetJS (hojas "Datos" y "Resultados") y dispara la descarga. Tiene una rama para AE, otra para RADAR y otra para PI. La de PI recibe como resultado la evaluación completa del módulo que arma la Vista con `evaluarExportacionPI` y delega en `hojasExportacionPI`: la hoja "Datos" apila hasta siete bloques con todo lo escrito y la hoja "Resultados" hasta ocho con lo que el módulo calcula. | `exportarXLSX` |
 
 **Cómo se comunican.** Por llamadas directas a métodos, pasando objetos simples. La Vista toma un dato del `estado`, se lo entrega al Validador, con lo que este devuelve decide si llama al MotorCalculo, y con el resultado llama a `renderResultados` y al MotorGraficos. Después de cada cambio le entrega el `estado` a Persistencia por medio de `guardarEstado`. El Exportador recibe `(matriz, datos, resultado)` que le arma la Vista (en PI, el tercer argumento es la evaluación completa del módulo que devuelve `evaluarExportacionPI`, no el resultado de un solo cálculo). Entre los componentes no hay eventos propios ni variables compartidas; solo la Vista y sus funciones auxiliares usan las variables `estado` y `contextoMatriz` (esta última le dice a `mostrarErrores` sobre qué matriz escribir) y, en PI, `estadoPantallaPI` y `fichaElegidaPI`.
 
@@ -5948,7 +5948,7 @@ Pruebas automáticas:
 
 | Prueba | Qué comprueba |
 |---|---|
-| FE.1. Valores intactos | En las nueve matrices exportables y en casos completo, incompleto e inválido, los valores y tipos de celda del libro escrito y vuelto a leer coinciden con los de `hojasExportacion`. |
+| FE.1. Valores intactos | En las nueve matrices exportables y en casos completo, incompleto e inválido, los valores y tipos de celda del libro escrito y vuelto a leer coinciden con los de `hojasExportacion`. [CORREGIDO en la Construction I, 2026-12-10: solo RADAR y PI tienen casos incompleto e inválido que lleguen al Exportador; en las demás matrices solo hay casos válidos] |
 | FE.2. Celdas vacías | Las celdas sin dato siguen vacías, sin cadenas en blanco. |
 | FE.3. Sin filas ni columnas nuevas | El rango (por ejemplo A1:J45 y A1:I47 en PI) de cada hoja de cada matriz es el mismo que hoy. |
 | FE.4. Mapa de estilos | Una función pura recibe la matriz y las hojas y devuelve el estilo de cada celda sin usar la librería; se prueba que PI usa los cuatro colores por parte, que Errores va en rojo y que las demás matrices usan azul y verde según D5. Se prueba también con un caso incompleto, en el que faltan bloques. |
@@ -5990,3 +5990,78 @@ Los casos CP-176 a CP-181 y las pruebas automáticas del Exportador se vuelven a
 4. **[VERIFICAR] Colores, medidas y lista de textos de estado.** Son provisionales (los de D4); la lista exacta de textos de estado de cada matriz se toma del Exportador en la Construction II.
 5. **[VERIFICAR] Paneles inmovilizados.** Descartados por la librería de D3: Gerson aceptó renunciar a ellos en este trabajo (D2). Si el curso los necesita, exigirían ExcelJS o modificar el XML; sobre eso no hay decisión.
 6. **[VERIFICAR] GE: sin exportación.** Queda fuera hasta que exista la matriz.
+
+## Construction I del requisito transversal: formato de las exportaciones a Excel
+
+Objetivo de la fase: cambiar la librería de hojas de cálculo embebida por una que escribe estilos, sin cambiar lo que se ve ni lo que se exporta. Esta fase no agrega estilos, anchos ni colores y no toca `hojasExportacion`, `Exportador` ni nada de `index.html` fuera del script con id `sheetjs`. Las mediciones son de Claude Code, hechas el 2026-12-10 con las herramientas de la sesión; los datos de la librería que el juez dio antes de empezar (nombre, versión, tamaño y SHA-256 de `dist/xlsx.min.js`, integrity y shasum del tarball, banner, bytes no ASCII, ausencia de `</script`, `XLSX.version` y `XLSX.style_version`) se compararon con lo medido y coinciden; el resto de los valores de esta sección son mediciones propias.
+
+### Qué hizo cada commit
+
+- **Commit 1 (`8519c20`, no publicado).** Solo pruebas. `tests/instantanea_exportacion.js` arma 26 casos por el camino real de la aplicación y `tests/instantanea_exportacion.json` guarda, de cada hoja, el rango `!ref`, cada celda existente (dirección, tipo, valor y formato si existe), las demás propiedades que empiezan con `!`, el orden de las hojas y el nombre de archivo: 4 694 celdas, 456 931 bytes, SHA-256 `364bfa9fee1585c050162601460d6a8ec3c49f85eb3af9061153d827674c14cd`. Agregó las comprobaciones X.43 a X.47 y la suite pasó de 111 a 141 con SheetJS 0.20.3.
+- **Commit 2 (este).** Reemplaza SheetJS 0.20.3 por xlsx-js-style 1.2.0 en el script `sheetjs`, agrega al generador la ida y vuelta (escribir el libro y volver a leerlo), agrega las pruebas X.48 a X.50, cambia la comprobación de versión de X.4 y corrige el comentario "22 casos" a "26 casos" en el bloque X.43 a X.47. No regenera el JSON de la instantánea.
+
+### Paso A: la ida y vuelta con SheetJS 0.20.3, antes de tocar `index.html`
+
+La función `generarInstantaneaArchivo` de `tests/instantanea_exportacion.js` escribe cada uno de los 26 casos con `XLSX.write` (`bookType: 'xlsx'`), lo vuelve a leer con `XLSX.read` de la misma librería y lo serializa con el mismo serializador. Probé los tipos `binary` y `array` dentro del contexto vm: los dos funcionan y los dos dieron **0 diferencias en 4 694 celdas** frente a `tests/instantanea_exportacion.json`, con los rangos `!ref` y las propiedades `!` incluidos. Por eso las pruebas X.48 a X.50 se escriben contra el JSON existente y no hizo falta un segundo archivo (`tests/instantanea_archivo.json`). Las pruebas usan el tipo `binary`.
+
+### La librería incrustada: procedencia y verificaciones
+
+Se obtuvo con `npm pack xlsx-js-style@1.2.0` en una carpeta temporal nueva fuera del repositorio, sin `package.json` ni `node_modules` en el repositorio. Los valores que había dado el juez (tamaño y SHA-256 del archivo, integrity y shasum del tarball, banner, bytes no ASCII, `</script` y versiones) coinciden con lo medido; las demás filas son mediciones de esta fase.
+
+| Qué se midió | Valor |
+|---|---|
+| Tarball `xlsx-js-style-1.2.0.tgz` | 942 393 bytes |
+| shasum (SHA-1) del tarball, calculado sobre el archivo | `58455f2fd3c5e22807c2841f5b0631a07098b719` |
+| integrity (SHA-512) del tarball, calculado sobre el archivo | `sha512-DDT4FXFSWfT4DXMSok/m3TvmP1gvO3dn0Eu/c+eXHW5Kzmp7IczNkxg/iEPnImbG9X0Vb8QhROda5eatSR/97Q==` |
+| `dist/xlsx.min.js`, tamaño | 425 017 bytes |
+| `dist/xlsx.min.js`, SHA-256 | `af16b32bf790003c0a6bc912c70706396ec495cf64dfa144c607e7b705bd12c0` |
+| Líneas del archivo | 3, cada una terminada en salto de línea: el banner, el código y `//# sourceMappingURL=xlsx.min.js.map` |
+| Banner | `xlsx-js-style 1.2.0-beta @ 2022-04-05T01:40:40.843Z`, aunque el paquete es 1.2.0 |
+| Bytes no ASCII | 767; el archivo se decodifica como UTF-8 válido |
+| Cadenas `</script` dentro del archivo | 0 |
+| `XLSX.version` y `XLSX.style_version` al cargarlo en un contexto vm | `"0.18.5"` y `"1.2.0"` |
+| Aviso de derechos dentro de `xlsx.min.js` | ninguno; solo el banner |
+| `LICENSE` del paquete | 11 355 bytes, Apache-2.0, "Copyright (C) 2012-present SheetJS LLC"; `package.json` declara `"license": "Apache-2.0"` |
+
+Lo que se incrustó: el contenido del script `sheetjs` ahora es un comentario de procedencia de 12 líneas (1 192 bytes) y las dos primeras líneas de `dist/xlsx.min.js`, sin la tercera (la del mapa de fuente) y sin ninguna otra modificación. El script conserva su id y sus etiquetas. Todo el texto de `index.html` anterior a la etiqueta de apertura del script `sheetjs` y posterior a su cierre quedó byte por byte igual: SHA-256 del texto anterior `7a03f8b8a3386f817e8dada092ec58cc3784efdcd42374c1a0548c3ac9f5382c` y del posterior `b07d480aedd6903bf07fe81275d448d6785929de44f5216bb53aadbe4b354195`, iguales en HEAD y después del cambio. El SHA-256 del código incrustado (`1148841e4349d9faed31de694003fd696fb34a249e9d0db53985da57c83b9fae`) es el de las dos primeras líneas de `dist/xlsx.min.js`.
+
+### Tamaño de `index.html`
+
+| | Bytes |
+|---|---|
+| Antes (HEAD, commit 1) | 1 189 674 |
+| Después | 663 676 |
+| Diferencia | menos 525 998 (44,2 %) |
+
+El bloque del script `sheetjs`, de la etiqueta de apertura a la de cierre, pasó de 952 202 a 426 204 bytes. D3 de la Elaboration daba 952 205 bytes para el SheetJS embebido y estimaba "unos 662 000" para `index.html`; antes de esta fase el juez precisó la estimación en 662 000 a 663 000. Lo medido es 3 bytes menos en el bloque anterior (no se investigó de dónde sale la diferencia) y 676 bytes más que el extremo alto de la estimación (1 676 más que 662 000); el comentario de procedencia nuevo mide 1 192 bytes. El bloque ocupa ahora las líneas 238 a 253 (antes 238 a 268), por eso lo que sigue se desplazó 15 líneas.
+
+### Pruebas
+
+- **X.4 (modificada).** Ahora exige `XLSX.version` `"0.18.5"` y `XLSX.style_version` `"1.2.0"`, con mensaje en español. Es la única prueba existente cuyo comportamiento cambió; el comentario del bloque X.43 a X.47 pasó de "22 casos" a "26 casos".
+- **X.48 (FE.1).** Escribe cada uno de los 26 casos, lo vuelve a leer y compara tipo y valor de cada celda con el JSON de la instantánea.
+- **X.49 (FE.2).** Las celdas sin dato no existen tras la ida y vuelta (ninguna celda del libro leído que el JSON no tenga) y ninguna celda de texto tiene valor vacío.
+- **X.50 (FE.3).** El rango `!ref` de cada hoja de cada caso es el del JSON, con una comprobación explícita de que la guía D-PI4 mide A1:J45 en "Datos" y A1:I47 en "Resultados". Compara también las demás propiedades que empiezan con `!`.
+- **Resultado.** Con la librería nueva y el JSON sin regenerar, las comprobaciones X.43 a X.47 pasan sin cambios (la regla de esta fase era detenerse y reportar cualquier diferencia, y no hubo ninguna), y la suite da 144 de 144. Justo después de cambiar la librería y antes de tocar las pruebas, la suite daba 140 de 141 y la única que fallaba era X.4, por la comprobación de versión.
+- **Verificación por acción** (copias temporales fuera del repositorio): un valor cambiado en el JSON hace fallar X.48 y nombra la celda (BCG, guía 1.1, hoja Datos, B2: se esperaba 501 y salió 500); una celda quitada del JSON hace fallar X.49 (EFI, guía 2.1, hoja Resultados, B10: se esperaba ninguna celda y salió el 2.45); una celda de texto vacía escrita por el Exportador (copia de `index.html` con las marcas "SÍ" de AE cambiadas por cadenas vacías) hace fallar X.49; un rango cambiado en el JSON hace fallar X.50 (BCG, hoja Datos, A1:F5 frente a A1:E5; y D-PI4, hoja Resultados, A1:I48 frente a A1:I47).
+
+### Corrección de FE.1
+
+La Elaboration pedía FE.1 "en las nueve matrices exportables y en casos completo, incompleto e inválido". No se puede cumplir: BCG, EFI, EFE, MPC, PEYEA, MIE y AE solo exportan con datos válidos, y de RADAR y PI solo RADAR y PI tienen casos incompleto e inválido que lleguen al Exportador. La instantánea ya cubre exactamente los casos alcanzables. A la fila FE.1 de la tabla de pruebas nuevas se le conservó el texto original y se le agregó un marcador "[CORREGIDO en la Construction I, 2026-12-10: ...]".
+
+### Hallazgo existente que no se corrige aquí
+
+En `hojasExportacion`, una variable de AE sin marca (`null`) escribe una cadena vacía en la columna Marca de Resultados: una celda de texto vacía, el defecto que CP-179 y X.45 rechazan. Reproducción hecha con la librería nueva: AE con las cuatro variables de la prueba X.6 y ninguna marca llega al Exportador con estado "ok", la hoja Resultados mide A1:G8 y las celdas G2, G3, G4 y G5 salen como `{"v":"","t":"s"}`. El juez la había reproducido antes (celdas G2 y G3 de Resultados, según su constancia; no se repitió con la librería anterior). La instantánea no incluye ese caso. Propuesta: corregirlo como primer commit de la Construction II, de modo que una variable sin marca no escriba ninguna celda, y agregar entonces el caso a la instantánea.
+
+### Lo que no se cambió
+
+- **El comentario de `index.html` "Exportador (SheetJS Community Edition, embebido arriba)"** (línea 1889 en HEAD, línea 1874 después del cambio) queda como está: esta fase solo puede tocar el script `sheetjs`. Ahora es inexacto, porque la librería embebida es xlsx-js-style 1.2.0 (base SheetJS Community 0.18.5); se corrige en la Construction II.
+- El título de la prueba X.4 sigue diciendo "con SheetJS embebido".
+- `tests/instantanea_exportacion.json`, `hojasExportacion` y `Exportador`.
+
+### Puntos [VERIFICAR] de esta fase
+
+1. **[VERIFICAR] Banner "1.2.0-beta".** La primera línea de `dist/xlsx.min.js` dice `xlsx-js-style 1.2.0-beta @ 2022-04-05T01:40:40.843Z`, aunque el paquete es 1.2.0 y su `package.json` también. Se registró en el comentario de procedencia y no se corrigió.
+2. **[VERIFICAR] Correcciones de seguridad posteriores a SheetJS 0.18.5.** Son del recuerdo del juez, no comprobadas, y conciernen a la lectura de archivos, que Mtx no hace. [PENDIENTE VERIFICAR]
+3. **[VERIFICAR] Excel de escritorio.** Falta abrir un archivo exportado con la librería nueva en Excel de escritorio: lo hace Gerson tras la verificación del juez.
+4. **[VERIFICAR] El escritor en un navegador real.** X.48 a X.50 escriben y leen con la misma librería dentro de Node; no se probó todavía la descarga ni la escritura en un navegador real: lo hace el juez.
+5. De la lista de la Elaboration, el punto 2 (fuente e integridad de la librería) y el punto 3 (peso real de `index.html`) quedan atendidos con las tablas de esta sección; los demás siguen abiertos.
