@@ -7118,3 +7118,454 @@ Este Inception se escribió a partir de esos hallazgos, tal como los entregó el
 - **Construction de la Parte A:** espera a que los siete commits del requisito transversal de formato estén publicados (decisión del juez).
 - **Transition de la Parte A:** verificación con casos manuales y publicación.
 - **Ciclo de la Parte B (Balanced Scorecard):** su propia Inception, que arranca de la lista de objetivos finales que entrega esta parte.
+
+## Elaboration I del Módulo 5, Parte A: Plan Estratégico (PE-BSC), primera corrida
+
+Objetivo de la fase: definir, para las Historias 1, 2 y 4 de la Inception de la Parte A, pruebas de aceptación concretas en formato Given-When-Then (Dado, Cuando, Entonces), con valores exactos y resultado esperado exacto. No hay código en esta fase: las pruebas no nombran funciones, componentes ni estructuras de datos, y dicen qué ve y qué obtiene el estudiante. Los resultados esperados los calculó el juez (con las fórmulas reales del Excel del profesor recalculadas en LibreOffice donde se dice, y con aritmética propia) y se transcriben tal cual; el constructor repitió la aritmética con un cálculo propio, fuera del repositorio, y todas las cifras del catálogo coinciden con las del juez a cuatro decimales, lo que no equivale a haber recalculado nada en el libro. Esta corrida resuelve los puntos de desarrollo a, b, c (en lo que toca a la votación), d e i de la Inception de esta parte, y el punto j, que agregó el juez a esta corrida (qué muestra el semáforo cuando no hay datos que evaluar). La fase se escribe en dos corridas, por decisión del juez, para que cada una sea revisable: esta primera cubre la Historia 1 (identidad, misión, visión y valores), la Historia 2 (EFI, EFE y resumen de variables) y la Historia 4 (votación de varias personas), más tres pruebas transversales. La segunda corrida cubrirá la Historia 3 (objetivos estratégicos, análisis FLOR, ADN, validación, alineamientos y objetivos finales), con los puntos de desarrollo e, f, g y h, y el resumen de toda la fase. Esta sección se redactó mientras la Transition del requisito transversal de formato de las exportaciones a Excel seguía abierta, y no afirma nada sobre ella: la Construction de esta parte espera, por decisión del juez, a que los commits de ese requisito estén publicados. Los hallazgos que se usan aquí los midió el juez el 2026-12-11 sobre el libro "Soft PE-BSC.xlsm" y la base "data-pe-bsc.mdb", y conservan la base de la Inception: leído en las celdas, recalculado por el juez con las fórmulas reales del Excel en LibreOffice, leído en el código VBA (no ejecutado), dicho por la guía, e inferido. El constructor no abrió los archivos originales en esta fase y no probó nada en Excel de escritorio.
+
+### Correcciones y precisiones a la Inception de esta parte
+
+Las siguientes correcciones y precisiones salen de hallazgos que el juez midió después de redactar la Inception. El texto de la Inception no se modifica: lo que sigue lo complementa y, donde hay diferencia, rige esta sección.
+
+1. **El código VBA y la generalización sobre Excel para Windows.** La frase de "Alcance v1" que dice que el código VBA no se puede ejecutar fuera de Excel para Windows es una generalización que nadie midió y es inexacta: Excel para Mac también ejecuta VBA (conocimiento general del juez, no verificado por el constructor). Lo que sí se midió es que el juez leyó el código y no lo ejecutó. Por eso la base correcta es solo "leído en el código VBA, no ejecutado", sin la razón entre paréntesis.
+2. **El patrón de "−" con confirmación de los Módulos 2 y 4.** La nota de requisitos no funcionales de la Inception (línea 7054) dice que los Módulos 2 y 4 quitan el último renglón con confirmación. La confirmación está comprobada en el Módulo 4 (pruebas PI.1 y PI.31). El texto del Módulo 2 que se encontró (líneas 2070 y 2160 de este documento) solo dice que "−" borra siempre el último y no menciona la confirmación. Para la Parte A la confirmación sale del libro (punto siguiente y decisión E1), no del Módulo 2.
+3. **Prorratear, Regresar y la votación, con más detalle que en la Inception** (leído en el código VBA, no ejecutado).
+   - Prorratear divide el peso de cada criterio o factor entre la suma de pesos de la hoja. Si esa suma es exactamente 0, muestra el aviso con el texto "NO INGRESOS NINGUN PESO, INGRESE LOS PESOS Y TRATE NUEVAMENTE" y el título "PESOS VACIOS", y no cambia nada. No pide confirmación. Un peso en blanco se divide como vacío y queda escrito como 0. Un peso con texto produce un error de tipo del código al llegar a ese renglón, cuando los renglones anteriores ya se dividieron (inferido de las instrucciones, no observado). Valores no tiene Prorratear porque no tiene pesos.
+   - Regresar no funciona igual en todas las hojas, y la Inception dijo que sí. En Misión, Visión y Valores copia el promedio a la clasificación (o calificación) solo si el promedio no está vacío, y no pide confirmación. En EFI y EFE los procedimientos son compartidos: Regresar pide confirmación con el texto "Los valores de la clasificación se perderán" y, en otra línea, "¿Está seguro que desea continuar?" (por defecto No), y si se confirma copia el promedio a la clasificación de todos los factores, también cuando el promedio está vacío, lo que deja esa clasificación vacía. EFI y EFE tienen además un botón "Cancelar" que sale de la pantalla de votación sin copiar nada. Lo que la Inception dijo sobre Prorratear y sobre el semáforo en EFI y EFE sí es cierto; lo de Regresar no.
+   - Votación: cada hoja (Misión, Visión, Valores, EFI, EFE) tiene su propia cuenta de participantes, de 0 a 50, y sus votos. "Más": si no hay criterios no hace nada; si hay menos de 50 participantes agrega uno sin votos; si ya hay 50 muestra "No se puede agregar mas Encuestados" (con "mas" sin tilde, tal como está en el libro). "Menos": si no hay criterios no hace nada; si hay participantes pide confirmación con "¿Está seguro que desea eliminar la votación?" (por defecto No) y quita el último participante con todos sus votos. "Borrar": pide confirmación con el título "BORRADO DE ENCUESTAS" y el texto "EL CONTENIDO DE LAS ENCUESTAS SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN RECUPERARSE" seguido, en otra línea, de "¿DESEA CONTINUAR?" (por defecto No), y vacía todos los votos sin quitar participantes. Al quitar un criterio con "−" se borran sus votos; si ese era el último criterio, la cuenta de participantes vuelve a 0. Las listas de votos aceptan los valores de la lista desplegable: 1 a 4 (1 a 5 en Valores) o vacío (leído en las celdas).
+4. **"Cargar Misión" y "Cargar Visión".** Piden confirmación con "Los datos serán borrados" y, en otra línea, "¿Está seguro que desea continuar?" (por defecto No). Si se confirma: borran todos los criterios de esa hoja, cargan nueve criterios de una tabla de ejemplo copiando solo la descripción (los pesos y las clasificaciones quedan vacíos), ponen la cuenta de participantes en 0 y borran los votos. Los textos de la tabla de ejemplo vienen de una base reconstruida (punto P4 de la Inception) y no se copian a este documento (leído en el código VBA, no ejecutado).
+5. **Objetivos generales: "−" y "Eliminar" por renglón.** La Inception mencionó el "Eliminar" por renglón pero no el "−" de los objetivos generales; ambos existen. "−" quita siempre el último y pide confirmación con "¿Está seguro que desea eliminar el Objetivo?"; "Eliminar" quita ese renglón con la misma confirmación y los siguientes pasan a tener un número menos. Los criterios, los valores y los factores no tienen "Eliminar" por renglón. En Información General, "Borrar datos" pide confirmación con "Todos los datos serán borrados y no podrán recuperarse" y, en otra línea, "¿Desea Continuar?" (por defecto No); si se confirma vacía los once campos y devuelve las cuatro etiquetas renombrables a sus textos por defecto (la del campo de institución, que en Mtx dice "Institución o empresa:", y "Cargo 1:", "Cargo 2:" y "Cargo 3:"). Los textos de confirmación de "−" en las demás listas son "¿Está seguro que desea eliminar el Criterio?" (Misión; en Visión dice "criterio" con minúscula), "¿Está seguro que desea eliminar el Valor?" y "¿Está seguro que desea eliminar el Factor?" (EFI; en EFE dice "factor") (leído en el código VBA, no ejecutado).
+6. **El libro no avisa al llegar al máximo de las listas.** Con 50 objetivos generales, 10 criterios, 20 valores o 50 factores, el "+" no hace nada y no avisa. Solo la votación avisa (punto 3 de esta lista). La Inception no lo dijo (leído en el código VBA, no ejecutado).
+7. **El libro no tiene guarda del semáforo sin datos.** El libro dibuja el semáforo solo cuando se pulsa el botón de la gráfica y no tiene ninguna guarda: con un total de 0 (sin criterios, o sin clasificaciones) muestra "LIMITACIONES MAYORES" en rojo con el marcador en 1. La etiqueta y el color usan el total sin limitar; solo la posición del marcador se limita a de 1 a 4 (leído en el código VBA, no ejecutado). La Inception no describió este caso.
+8. **Promedio ponderado del EFI: 2.525 y el libro lo muestra como 2.53.** El valor exacto es 2.525 y el libro, con formato de dos decimales, lo muestra como 2.53 (leído en las celdas; recalculado por el juez en el caso de la Inception). Los encabezados de las tablas muestran además la cuenta y los totales entre paréntesis: en Misión, la columna de criterios dice "Debe ser … (n)" y las columnas de peso, ponderado y promedio muestran la suma de pesos (1.00), el total ponderado (3.00) y el promedio ponderado de los votos (2.93); en Valores, "Valores (n)"; en EFI, "Factores Internos Claves (n)", Peso 1.00, Ponderado 2.75 y Promedio 2.53; en EFE, "Factores Externos Claves (n)", Peso 1.00, Ponderado 2.40 y Promedio 0.00 sin votos. La distribución visual es de diseño; las pruebas fijan los números.
+9. **La línea 3 de este documento quedó desactualizada.** Dice que PE-BSC "no ha empezado", y ya tiene su Inception de la Parte A (y esta fase). No se reescribe: se deja anotada para actualizarla en la fase que registre los casos manuales de esta parte.
+
+### Convenciones de esta sección
+
+- La numeración es "Prueba PA.n" (PA por Parte A). El prefijo no existía en este documento (comprobado con una búsqueda: ninguna coincidencia con "PA." como numeración de pruebas antes de esta sección), y no choca con PI.n, AE.n ni RE.n.
+- Las hojas se llaman por su nombre en la interfaz: Misión, Visión, Valores, EFI, EFE, Resumen de variables, Información General y Objetivos generales. Los criterios, factores y valores se identifican por su número de renglón (criterio 1, factor 3, valor 2) y no por el texto de su descripción, por la misma razón que en el Módulo 4: dos descripciones pueden repetirse. En los datos comunes, C1 a C4 son los criterios, F1 a F5 los factores de EFI, X1 a X3 los de EFE y V1 a V3 los valores.
+- Los valores se comparan con dos decimales (los pesos con los que se escribieron), y con cuatro cuando la prueba cita un promedio. El cálculo usa los valores sin redondear. Donde una prueba cita un valor sin redondear (por ejemplo 3.6667) es para que se vea de dónde sale el redondeado.
+- Las fechas se escriben dd/mm/aaaa, que es como las muestra la interfaz. Son fechas de calendario sin hora ni zona horaria.
+- Los literales del libro se comparan tal cual. Son los de la lista de precisiones de arriba (el aviso y el título de Prorratear con suma 0; las confirmaciones de Regresar, de "Menos", de "Borrar" votos, de "Cargar Misión" y "Cargar Visión", de "Borrar datos" de Información General y de "−" y "Eliminar" de cada lista), el aviso "No se puede agregar mas Encuestados" (con su "mas" sin tilde) y las etiquetas del semáforo: "MISIÓN CON …", "VISIÓN CON …" y "ORGANIZACIÓN CON …" seguidas de "FORTALEZAS MAYORES", "FORTALEZAS MENORES", "LIMITACIONES MENORES" o "LIMITACIONES MAYORES" (en EFE, "OPORTUNIDADES" y "RIESGOS" en lugar de "FORTALEZAS" y "LIMITACIONES"). Los demás avisos (de máximo en las listas, de "sin evaluar", de advertencias y de errores) solo fijan qué dicen en esencia y se redactan en el diseño.
+- Las pruebas no nombran funciones, componentes ni estructuras de datos de Mtx, ni la forma en que se guarda la información. Dicen qué ve y qué obtiene el estudiante.
+- Datos comunes. Criterios de Misión y de Visión en los casos base: C1 "Clientes y usuarios", C2 "Productos y servicios", C3 "Mercados" y C4 "Tecnología". Factores de EFI: F1 "Personal capacitado", F2 "Marca reconocida", F3 "Procesos lentos", F4 "Poca liquidez" y F5 "Buena ubicación". Factores de EFE: X1 "Competencia agresiva", X2 "Demanda creciente" y X3 "Regulación nueva". Valores: V1 "Respeto", V2 "Innovación" y V3 "Honestidad". "Estado de PA.n" es el estado que deja esa prueba al terminar.
+- Las marcas [VERIFICAR] señalan lo que no midió el constructor o lo que depende de lo que diga el profesor; [PENDIENTE VERIFICAR] señala una referencia académica que no se pudo comprobar. Se consolidan en "Puntos de esta corrida".
+
+### Fórmulas y reglas fijadas
+
+Estas fórmulas y reglas las fijan la Inception y las decisiones de esta corrida. Las pruebas no las rederivan.
+
+De la Inception (leído en las celdas; recalculado por el juez con las fórmulas reales del Excel en LibreOffice, salvo donde dice que se leyó en el código VBA):
+
+- El ponderado de un criterio o factor es su clasificación por su peso. Queda vacío si la multiplicación da error (por ejemplo, un peso escrito como texto), y es 0 si la clasificación está vacía.
+- La suma de pesos es la suma de los pesos que son números (un texto no cuenta). El total ponderado es la suma de los ponderados. Los totales no se normalizan: con pesos que no suman 1 el total puede quedar fuera del rango de 1 a 4.
+- En Misión y Visión, la marca "Fortaleza" aparece si la clasificación está entre 2.5 y 4 inclusive, y la marca "Limitación" si es mayor que 0 y menor que 2.5. Una clasificación de 0, de 7 o vacía no recibe ninguna marca. En EFI el tipo de un factor es F si su clasificación es 2.5 o más y L si es menor; en EFE, O si es 2.5 o más y R si es menor; el tipo queda vacío si la clasificación está vacía.
+- Valores no tiene pesos. Su símbolo sale de la calificación y no del promedio de votos: L si es menor que 2.5, K si es menor que 3.5, J si es menor que 4.5 y JJ si no (leído en las celdas y en el código VBA, no ejecutado). Los colores siguen los mismos cuatro tramos.
+- El promedio de un criterio, factor o valor es el promedio de los votos no vacíos y queda vacío si no hay votos. El promedio ponderado es la suma de promedio por peso, y un promedio vacío cuenta como 0.
+- Semáforo (leído en el código VBA, no ejecutado). Con rojo, amarillo y verde los tres umbrales de la hoja (2.5, 3 y 3.5 por defecto) y t el total: la etiqueta es "LIMITACIONES MAYORES" (en EFE, "RIESGOS MAYORES") si t es menor o igual que la mitad del umbral rojo; "LIMITACIONES MENORES" si es mayor que esa mitad y menor o igual que rojo; "FORTALEZAS MENORES" si es mayor que rojo y menor o igual que amarillo; y "FORTALEZAS MAYORES" si es mayor que amarillo. El color es rojo si t es menor o igual que rojo, amarillo si es mayor que rojo y menor o igual que amarillo, verde si es mayor que amarillo y menor o igual que verde, y azul si es mayor que verde. Por eso la etiqueta no distingue el verde del azul y el color sí. La etiqueta y el color usan t sin limitar; solo la posición del marcador se limita a un mínimo de 1 y un máximo de 4.
+
+De esta corrida:
+
+- Una fila cuenta para el total del semáforo si tiene peso numérico y clasificación numérica. Si no hay ninguna fila así, la hoja está "sin evaluar" (decisión E7).
+- Redondeo antes de comparar (E7). Antes de comparar el total con los umbrales y con la mitad del umbral rojo, el total se redondea a 6 decimales, como hace el Módulo 1 antes de clasificar (línea 978 de este documento, sección "1. Resumen de lo implementado y lo pendiente" de la Construction II del Módulo 1). Es para que el ruido de punto flotante no cambie un tramo. El constructor lo midió en JavaScript sumando renglón por renglón: con pesos 0.2, 0.4 y 0.4 y clasificaciones 3, 3 y 3 el total exacto es 3 y la suma da 3.0000000000000004; con pesos 0.3, 0.3 y 0.4 y clasificaciones 3, 4 y 1 el total exacto es 2.5 y la suma da 2.4999999999999996.
+- Prorratear (E3). Cada peso se divide entre la suma de pesos de la hoja (en Misión, Visión, EFI y EFE). Si la suma es exactamente 0, muestra el aviso y el título de la precisión 3 y no cambia nada. Un peso en blanco sigue en blanco. Si algún peso no es un número, no se ejecuta nada y se avisa en qué renglón está. Con la suma ya en 1, pulsarlo otra vez no cambia nada.
+- "Usar promedios" (E5). Con confirmación, copia el promedio de cada criterio, factor o valor que tenga promedio a su clasificación (calificación en Valores); los que no tienen promedio conservan la suya. Cancelar la confirmación no cambia nada.
+- Participantes y votos (E6). De 0 a 50 participantes por hoja. Quitar el último criterio deja los participantes en 0. Los votos son 1 a 4 (1 a 5 en Valores) o vacío.
+- Umbrales (E8). Tres por hoja con semáforo (Misión, Visión, EFI y EFE), cada hoja con los suyos. Un valor nuevo debe ser un número mayor o igual que 0; el semáforo aplica la regla tal cual aunque estén fuera de orden.
+- Resumen de variables (E12). Corte fijo de 2.5, independiente de los umbrales: un factor con clasificación numérica de 2.5 o más va a FORTALEZAS (EFI) u OPORTUNIDADES (EFE), y uno con menos va a LIMITACIONES o RIESGOS. Un factor sin clasificación numérica no aparece en ninguna lista [VERIFICAR].
+- Redondeo de presentación (E11). Dos decimales. Los empates exactos de redondeo no se piden en las pruebas.
+
+### Decisiones de esta corrida
+
+Son decisiones del juez, ya tomadas y confirmadas por Gerson, dueño del proyecto, antes de escribir esta fase. Se registran aquí con su razón y no se discuten en este documento.
+
+- **E1. Listas.** En objetivos generales, criterios, valores y factores, "+" agrega un renglón vacío al final y "−" quita siempre el último, con confirmación (textos de la precisión 5; Mtx usa un solo texto para Misión y Visión y uno para EFI y EFE, con la palabra con mayúscula inicial). Los objetivos generales tienen además "Eliminar" por renglón, que renumera los siguientes. Al llegar al máximo, "+" no agrega nada y Mtx avisa que se llegó al máximo; el libro no avisa, y la redacción del aviso es de diseño. Un renglón sin descripción es un estado permitido y no muestra error. Razón: seguir los botones y las confirmaciones del libro, y evitar que el estudiante crea que un "+" que no hace nada está roto. Resuelve el patrón de listas de los requisitos no funcionales.
+- **E2. Advertencias que no bloquean.** El cálculo sigue a las fórmulas del libro en todos los casos, incluidos los casos límite (a) y (b) de la Inception: lo que el libro calcula, Mtx lo calcula igual. Mtx además marca con una advertencia visible, sin bloquear ni cambiar ningún resultado: un peso que no es un número o es negativo, una clasificación o calificación fuera de rango (1 a 4, o 1 a 5 en Valores), un voto fuera de rango, una suma de pesos distinta de 1, un criterio, factor o valor sin descripción, y umbrales fuera de orden. Un criterio o factor sin descripción cuenta en los cálculos como en el libro. El dato escrito siempre se conserva. Razón: fidelidad al libro (D4 de la Inception) sin dejar que un error de captura pase sin avisar. Resuelve los puntos de desarrollo a, b y d.
+- **E3. Prorratear.** Replica la división del libro (precisión 3) en Misión, Visión, EFI y EFE, con tres diferencias que no cambian ningún cálculo y se registran como [VERIFICAR]: un peso en blanco sigue en blanco (el libro escribe 0); si hay un peso que no es un número, Mtx no ejecuta nada y avisa en qué renglón está (el libro se detiene a la mitad con un error del código, con unos renglones ya divididos); y la suma exactamente 0 muestra el aviso con el texto literal del libro y no cambia nada. Su rótulo dice lo que hace (D7 de la Inception). Razón: no dejar datos a medio dividir.
+- **E4. Clasificación y votos.** La clasificación (calificación en Valores) se escribe eligiendo un valor de 1 a 4 (1 a 5 en Valores), como la lista desplegable del libro. Tras "Usar promedios" puede ser un número real entre 1 y 4 (1 y 5). Un valor guardado fuera de rango o no numérico se calcula como lo calcularía el libro (un número se usa tal cual; un texto cuenta como vacío) y lleva advertencia. Los votos son 1 a 4 (1 a 5 en Valores) o vacío. Razón: igualar la entrada del libro y, a la vez, no perder datos alterados.
+- **E5. "Usar promedios" (el "Regresar" del libro).** Como Mtx no tiene una pantalla de votación a la que volver, el botón se llama por lo que hace (D7). En las cinco hojas pide confirmación con el texto de la precisión 3 (en Valores, "calificación" en lugar de "clasificación"), y si se confirma copia el promedio de cada criterio, factor o valor que tenga promedio a su clasificación; los que no tienen promedio conservan la suya. Esto sigue la regla de Misión, Visión y Valores y se aparta de EFI y EFE, que dejan vacía la clasificación de un factor sin votos (punto P14). Cancelar la confirmación no cambia nada. No existe un botón "Cancelar" de la pantalla de votación: no hace falta. Razón: una sola regla para las cinco hojas, y no borrar una clasificación por falta de votos.
+- **E6. Participantes y votos.** Cada hoja tiene de 0 a 50 participantes. "Más" agrega un participante sin votos (no hace nada si no hay criterios; con 50 muestra el texto literal de la precisión 3). "Menos" quita el último participante y sus votos, con la confirmación de la precisión 3. "Borrar votos" vacía todos los votos conservando los participantes, con la confirmación de la precisión 3. Quitar el último criterio deja la cuenta de participantes en 0. El promedio de un criterio ignora los votos vacíos y queda vacío si no hay votos; el promedio ponderado trata un promedio vacío como 0 (Inception). Razón: replicar el comportamiento del libro. Resuelve la parte de votación del punto de desarrollo c.
+- **E7. Semáforo.** Aplica la regla de etiqueta, color y marcador de la Inception (D6) con una precisión: antes de comparar el total con los umbrales (y con la mitad del umbral rojo) se redondea a 6 decimales, como hace el Módulo 1 antes de clasificar, para que el ruido de punto flotante no cambie un tramo. Solo se muestra cuando hay al menos un renglón con peso numérico y clasificación numérica; si no, la hoja muestra el estado "sin evaluar", sin etiqueta, sin color y sin marcador. El libro no tiene esa guarda (precisión 7): ahí un total 0 se vería como limitaciones mayores. La redacción de "sin evaluar" es de diseño. Razón: no presentar como diagnóstico un total que sale de no tener datos. Resuelve el punto de desarrollo j y registra el punto P15.
+- **E8. Umbrales.** Cada hoja con semáforo (Misión, Visión, EFI y EFE) tiene sus tres umbrales editables, que se guardan por hoja. Un valor nuevo debe ser un número mayor o igual que 0 (el 0 es válido); si no lo es, se rechaza, se conserva el anterior y se avisa. Umbrales fuera de orden se aceptan con advertencia y el semáforo aplica la regla tal cual (mecánica, sin reordenar). Un umbral guardado que no sea un número válido se trata como el valor por defecto (2.5, 3 y 3.5) y se avisa, conservando el dato guardado. Razón: el libro solo exige que sean mayores o iguales que 0. Resuelve el punto de desarrollo d.
+- **E9. "Cargar Misión" y "Cargar Visión".** Con la confirmación de la precisión 4, reemplazan todos los criterios por nueve criterios de ejemplo sin pesos ni clasificaciones, y dejan en 0 los participantes y sin votos. Los nueve textos de cada hoja los redacta Mtx por sí mismo (los nueve componentes de la misión que describe Fred David y nueve características de una visión), son editables y su origen es [PENDIENTE VERIFICAR] (punto P4 de la Inception). Las pruebas fijan la cuenta (9), que no tienen pesos ni clasificaciones y el efecto sobre votos y participantes; no fijan los textos, y este documento no los copia de la tabla de ejemplo del libro. Razón: ofrecer el ejemplo del libro sin copiar textos de una base reconstruida cuyo origen no se pudo comprobar.
+- **E10. Información General.** Once campos y cuatro etiquetas renombrables que se guardan. "Borrar datos" con la confirmación de la precisión 5, que vacía los once campos y devuelve las cuatro etiquetas a sus textos por defecto. La fecha de fundación se trata como fecha de calendario: se guarda como texto AAAA-MM-DD, se muestra dd/mm/aaaa, sin hora ni zona horaria (D9 de la Inception). Una fecha guardada que no sea una fecha real del calendario se muestra tal como está guardada, con un error visible, y se conserva. Razón: que una fecha no cambie de día según la zona horaria, y no perder un dato mal escrito. Resuelve el punto de desarrollo i.
+- **E11. Redondeo de presentación.** Dos decimales (D4 de la Inception). Los empates exactos de redondeo no se piden en las pruebas: el promedio ponderado 2.525 del EFI se compara sin redondear, porque el libro lo muestra como 2.53 y un redondeo simple de JavaScript puede dar 2.52 (el constructor midió que una forma común de redondear a dos decimales da 2.52 y otra da 2.53). Cómo se muestra un empate exacto es de diseño (punto P18). Razón: que ninguna prueba dependa de una forma de redondear.
+- **E12. Resumen de variables.** Un factor con clasificación numérica va a FORTALEZAS u OPORTUNIDADES si es 2.5 o más y a LIMITACIONES o RIESGOS si es menos, con el corte fijo de D5 de la Inception. Un factor sin clasificación numérica no aparece en ninguna lista (la consulta del libro no se recuperó, según la Inception; [VERIFICAR]). Cada entrada muestra el número y la descripción del factor. Razón: seguir el corte fijo del libro sin inventar una lista para lo que no tiene clasificación.
+
+### Historia 1: Identidad, misión, visión y valores
+
+**Prueba PA.1: Objetivos generales con "+", "−" y "Eliminar"**
+
+- Dado el módulo sin datos: cero objetivos generales y el botón "−" deshabilitado
+- Cuando el estudiante pulsa "+" cuatro veces y escribe, en orden, G1 "Crecer en ventas", G2 "Mejorar la calidad", G3 "Reducir costos" y G4 "Fortalecer la marca"
+- Entonces la lista muestra cuatro renglones numerados 1 a 4 en el orden en que se agregaron. Cada "+" agrega un renglón vacío al final y no cambia los anteriores.
+- Cuando pulsa "−" y cancela la confirmación
+- Entonces siguen los cuatro objetivos.
+- Cuando pulsa "−" y confirma
+- Entonces quedan G1, G2 y G3: se quitó el último, nunca uno del medio.
+- Cuando pulsa "+" y vuelve a escribir G4 "Fortalecer la marca"
+- Entonces hay otra vez cuatro objetivos y "Reducir costos" no cambió de lugar.
+- Cuando pulsa "Eliminar" en el renglón 2 y cancela la confirmación
+- Entonces siguen los cuatro objetivos.
+- Cuando pulsa "Eliminar" en el renglón 2 y confirma
+- Entonces desaparece "Mejorar la calidad" y quedan 1 "Crecer en ventas", 2 "Reducir costos" y 3 "Fortalecer la marca": los renglones siguientes pasan a tener un número menos.
+- Las dos confirmaciones, la de "−" y la de "Eliminar", dicen "¿Está seguro que desea eliminar el Objetivo?".
+- Máximo. Dado que hay 49 objetivos, cuando pulsa "+", entonces se agrega el objetivo 50. Dado que hay 50, cuando pulsa "+", entonces no se agrega nada, se muestra un aviso de que se llegó al máximo (la redacción es del diseño; el libro no avisa, precisión 6) y sigue habiendo 50. Cuando quita uno con "−" confirmando y pulsa "+", entonces el "+" vuelve a funcionar.
+- Renglón vacío. Un objetivo sin descripción es un estado permitido: no se muestra ningún error.
+- Texto tal como se escribe (D9 de la Inception). Cuando el estudiante escribe en un objetivo el texto Primera línea, un salto de línea y el texto Segunda línea con "comillas" y d'apóstrofe (que lleva comillas dobles y un apóstrofe)
+- Entonces el sistema muestra y conserva exactamente ese texto, sin sustituir ningún carácter por ´.
+
+**Prueba PA.2: Información General**
+
+- Dado que el estudiante escribe: Institución "Instituto Demo del Sur", Siglas "IDS", Fecha de fundación 15/03/1998, Cargo 1 "Director General", Cargo 2 "Jefe de Planeamiento", Cargo 3 "Jefe de Marketing", Dirección "Av. Los Pinos 123", Central telefónica "01 555 0100", Web "www.ids.example", E-Mail "info@ids.example" y Lema "Formar para el futuro"
+- Cuando el estudiante mira la hoja
+- Entonces los once campos se muestran con sus datos, y la fecha se ve 15/03/1998 (guardada como 1998-03-15).
+- Etiquetas. Dado el estado inicial, las cuatro etiquetas renombrables dicen "Institución o empresa:", "Cargo 1:", "Cargo 2:" y "Cargo 3:". Cuando el estudiante renombra la de Cargo 1 como "Rector:", entonces la etiqueta nueva se ve y sigue ahí después de recargar la página.
+- Cuando pulsa "Borrar datos" y cancela la confirmación
+- Entonces todo sigue igual: los once campos con sus datos y la etiqueta "Rector:".
+- Cuando pulsa "Borrar datos" y confirma (la confirmación dice "Todos los datos serán borrados y no podrán recuperarse" y, en otra línea, "¿Desea Continuar?")
+- Entonces los once campos quedan vacíos y las cuatro etiquetas vuelven a sus textos por defecto ("Institución o empresa:", "Cargo 1:", "Cargo 2:" y "Cargo 3:").
+- Fecha que no existe. Dado que la fecha de fundación guardada es 1998-02-30 (un día que no existe) y los demás campos tienen los datos de arriba
+- Entonces el campo de fecha muestra "1998-02-30" tal cual, con un error visible, el dato se conserva y los otros diez campos no cambian.
+- Fecha vacía. Cuando la fecha de fundación está vacía, entonces no se muestra ningún error.
+
+**Prueba PA.3: Misión y Visión, caso base**
+
+- Dado, en Misión, los criterios C1 a C4 con pesos 0.4, 0.3, 0.2 y 0.1 y clasificaciones 4, 3, 2 y 1 (el caso de referencia de la Inception, recalculado por el juez)
+- Cuando el sistema calcula la hoja
+- Entonces se cumple todo lo siguiente:
+  - Ponderados: 1.60, 0.90, 0.40 y 0.10.
+  - Suma de pesos 1.00 y total ponderado 3.00.
+  - Marcas: Fortaleza en C1 y C2, Limitación en C3 y C4.
+  - Los encabezados muestran la cuenta de criterios (4), la suma de pesos (1.00) y el total ponderado (3.00); el promedio ponderado de los votos es 0.00 mientras no haya votos.
+  - El texto del umbral verde se ve como "> 3.50".
+  - Semáforo: "MISIÓN CON FORTALEZAS MENORES", amarillo, marcador en 3 (3.0 es mayor que 2.5 y menor o igual que 3).
+- Visión. Cuando el estudiante escribe los mismos datos en Visión
+- Entonces los resultados son los mismos y el semáforo dice "VISIÓN CON FORTALEZAS MENORES".
+- Independencia. Cuando cambia después un dato de Misión (por ejemplo la clasificación de C1 a 2)
+- Entonces nada cambia en Visión, que conserva sus cifras. Después restaura el 4.
+
+**Prueba PA.4: Lista de criterios y "Cargar"**
+
+- Dado el estado de PA.3 en Misión
+- Cuando el estudiante pulsa "−" y cancela la confirmación
+- Entonces siguen los cuatro criterios.
+- Cuando pulsa "−" y confirma (la confirmación dice "¿Está seguro que desea eliminar el Criterio?")
+- Entonces quedan C1 a C3 y se quitó C4. Suma de pesos 0.90 y total 2.90; marcas: Fortaleza en C1 y C2 y Limitación en C3; semáforo "MISIÓN CON FORTALEZAS MENORES" (2.9 es mayor que 2.5 y menor o igual que 3).
+- Cuando pulsa "+"
+- Entonces se agrega un renglón vacío al final y no cambia ninguna cifra.
+- Máximo. Dado que hay 9 criterios, cuando pulsa "+", entonces se agrega el criterio 10. Dado que hay 10, cuando pulsa "+", entonces no se agrega nada, se muestra un aviso de que se llegó al máximo (redacción de diseño) y siguen 10.
+- Cargar Misión. Dado el estado de PA.3 en Misión, con tres participantes y los votos de PA.14
+- Cuando pulsa "Cargar Misión" y cancela la confirmación
+- Entonces todo sigue igual: los cuatro criterios, sus pesos y clasificaciones, los tres participantes y los votos.
+- Cuando pulsa "Cargar Misión" y confirma (la confirmación dice "Los datos serán borrados" y, en otra línea, "¿Está seguro que desea continuar?")
+- Entonces quedan exactamente nueve criterios, todos sin peso y sin clasificación; suma de pesos 0.00 y total 0.00; el semáforo muestra "sin evaluar"; los participantes son 0 y no hay votos. Los textos de los nueve criterios no se fijan (E9; su origen es [PENDIENTE VERIFICAR]).
+- Cuando el estudiante edita uno de los criterios cargados y le escribe un peso
+- Entonces el cambio se acepta y se calcula como en cualquier criterio.
+- Cargar Visión. Cuando pulsa "Cargar Visión" en Visión y confirma
+- Entonces Visión queda con nueve criterios sin peso ni clasificación, con sus participantes en 0 y sin votos, y Misión no cambia. Y al revés: "Cargar Misión" no toca Visión.
+
+**Prueba PA.5: Prorratear**
+
+- Caso A (Misión). Dado que los criterios tienen pesos 2, 3 y 5 y clasificaciones 4, 3 y 2
+- Cuando el sistema calcula la hoja antes de pulsar nada
+- Entonces la suma de pesos es 10.00 y el total ponderado 27.00; el semáforo es azul "MISIÓN CON FORTALEZAS MAYORES" con el marcador limitado a 4.
+- Cuando pulsa "Prorratear"
+- Entonces los pesos son 0.20, 0.30 y 0.50; suma de pesos 1.00; ponderados 0.80, 0.90 y 1.00; total 2.70; semáforo amarillo "MISIÓN CON FORTALEZAS MENORES".
+- Cuando pulsa "Prorratear" otra vez
+- Entonces no cambia nada.
+- Caso B (Misión; caso límite (b) de la Inception). Dado que los criterios tienen pesos 0.2 y 0.2 y clasificaciones 4 y 3
+- Entonces antes de pulsar: suma de pesos 0.40, total 1.40, semáforo rojo "MISIÓN CON LIMITACIONES MENORES".
+- Cuando pulsa "Prorratear"
+- Entonces los pesos son 0.50 y 0.50; suma 1.00; total 3.50; semáforo verde "MISIÓN CON FORTALEZAS MAYORES".
+- Caso C (suma exactamente 0). Dado que no hay ningún peso escrito, o que los pesos son 1 y -1
+- Cuando pulsa "Prorratear"
+- Entonces aparece el aviso con el texto "NO INGRESOS NINGUN PESO, INGRESE LOS PESOS Y TRATE NUEVAMENTE" y el título "PESOS VACIOS", sin pedir confirmación, y no cambia nada.
+- Caso D (peso en blanco). Dado que los pesos son 1, vacío y 3
+- Cuando pulsa "Prorratear"
+- Entonces quedan 0.25, vacío y 0.75: el peso en blanco sigue en blanco. [VERIFICAR: el libro lo escribe como 0, E3 y P16.]
+- Caso E (peso con texto). Dado que los pesos son 0.5, "abc" y 0.5
+- Cuando pulsa "Prorratear"
+- Entonces no se ejecuta nada, se avisa que el renglón 2 no tiene un peso numérico (redacción de diseño) y los tres pesos quedan como estaban. [VERIFICAR: el libro se detiene a la mitad con un error del código, con unos renglones ya divididos, E3 y P16.]
+- Caso F (EFI). Dado que los factores F1 a F5 tienen pesos 20, 15, 25, 20 y 20 y clasificaciones 4, 3, 2, 1 y 4
+- Entonces antes de pulsar: suma de pesos 100.00 y total ponderado 275.00.
+- Cuando pulsa "Prorratear"
+- Entonces los pesos son 0.20, 0.15, 0.25, 0.20 y 0.20; total 2.75; semáforo amarillo "ORGANIZACIÓN CON FORTALEZAS MENORES".
+- Visión, EFI y EFE tienen el mismo botón y se comportan igual. Valores no tiene "Prorratear", porque no tiene pesos.
+
+**Prueba PA.6: Totales sin normalizar y advertencias**
+
+En los cuatro casos el cálculo sigue al libro y las advertencias no bloquean ni cambian ningún resultado. En todos los casos los datos escritos se conservan.
+
+- Caso (a), peso con texto y clasificación vacía. Dado, en Misión, C1 con peso 0.5 y clasificación 4, C2 con peso 0.5 y sin clasificación, y C3 con el peso escrito como texto "abc" y clasificación 3
+- Cuando el sistema calcula la hoja
+- Entonces los ponderados son 2.00, 0.00 y vacío; la suma de pesos es 1.00 (el texto no cuenta); el total es 2.00; la marca Fortaleza aparece en C1 y en C3 y ninguna en C2; C3 lleva una advertencia de peso no numérico; el semáforo es rojo "MISIÓN CON LIMITACIONES MENORES".
+- Caso (b), pesos que no suman 1. Dado, en Misión, dos criterios con pesos 0.2 y 0.2 y clasificaciones 4 y 3
+- Entonces la suma de pesos es 0.40 y el total 1.40 (los totales no se normalizan); hay una advertencia del estilo "los pesos suman 0.40 y no 1" (redacción de diseño); el semáforo es rojo "MISIÓN CON LIMITACIONES MENORES".
+- Caso (c), peso negativo. Dado, en Misión, dos criterios con pesos -0.5 y 1.5 y clasificaciones 4 y 4
+- Entonces los ponderados son -2.00 y 6.00; la suma de pesos es 1.00; el total es 4.00; el criterio 1 lleva una advertencia de peso negativo; el semáforo es azul "MISIÓN CON FORTALEZAS MAYORES" con el marcador limitado a 4.
+- Caso (d), sin descripción. Dado, en Misión, un criterio con peso y clasificación pero sin descripción
+- Entonces cuenta en el total como cualquier otro criterio (su ponderado entra en la suma, como en el libro) y lleva una advertencia de falta de descripción.
+
+**Prueba PA.7: Umbrales editables**
+
+- Dado que en las cuatro hojas con semáforo (Misión, Visión, EFI y EFE) los tres umbrales valen 2.5, 3 y 3.5 por defecto
+- Cuando el estudiante mira cada hoja
+- Entonces cada una muestra sus umbrales por defecto.
+- Cuando, en Misión, escribe un criterio con peso 2.2 y clasificación 1 (total 2.20)
+- Entonces con los umbrales por defecto el semáforo es rojo "MISIÓN CON LIMITACIONES MENORES".
+- Cuando cambia los umbrales de Misión a 2, 3 y 4
+- Entonces el semáforo es amarillo "MISIÓN CON FORTALEZAS MENORES" y el texto del umbral verde pasa a "> 4.00".
+- Cuando, con los umbrales 2, 3 y 4, el total es 3.20
+- Entonces el semáforo es verde "MISIÓN CON FORTALEZAS MAYORES".
+- Valores no válidos. Cuando escribe como umbral "-1", "abc" o vacío
+- Entonces se rechaza, se conserva el valor anterior y se avisa. Cuando escribe "0", entonces se acepta (el 0 es válido).
+- Umbrales fuera de orden. Cuando los umbrales son 3, 2 y 1 y el total es 2.50
+- Entonces se aceptan con una advertencia y el semáforo aplica la regla tal cual: rojo "MISIÓN CON LIMITACIONES MENORES" (2.5 es mayor que 1.5, la mitad del umbral rojo, y menor o igual que 3).
+- Independencia y guardado. Cuando cambia los umbrales de Misión
+- Entonces los de Visión, EFI y EFE no cambian, y después de recargar la página los umbrales de cada hoja siguen como se dejaron.
+
+**Prueba PA.8: Semáforo, bordes, límites y estado "sin evaluar"**
+
+- Dado, con los umbrales por defecto (2.5, 3 y 3.5), Misión con un solo criterio de clasificación 1 y peso igual al valor deseado (la advertencia de suma de pesos se ignora en esta prueba), y EFE con un solo factor igual
+- Cuando el total toma cada valor de la tabla
+- Entonces el semáforo muestra:
+
+  | Total | Etiqueta en Misión | Etiqueta en EFE | Color | Posición del marcador |
+  |---|---|---|---|---|
+  | 1.25 | LIMITACIONES MAYORES | RIESGOS MAYORES | rojo | 1.25 |
+  | 2.5 | LIMITACIONES MENORES | RIESGOS MENORES | rojo | 2.5 |
+  | 3 | FORTALEZAS MENORES | OPORTUNIDADES MENORES | amarillo | 3 |
+  | 3.5 | FORTALEZAS MAYORES | OPORTUNIDADES MAYORES | verde | 3.5 |
+  | 4.2 | FORTALEZAS MAYORES | OPORTUNIDADES MAYORES | azul | 4 (limitado) |
+  | 0.5 | LIMITACIONES MAYORES | RIESGOS MAYORES | rojo | 1 (limitado) |
+  | 8 | FORTALEZAS MAYORES | OPORTUNIDADES MAYORES | azul | 4 (limitado) |
+
+- La etiqueta y el color usan el total sin limitar; solo el marcador se limita. Las etiquetas completas son, por ejemplo, "MISIÓN CON LIMITACIONES MAYORES" y "ORGANIZACIÓN CON RIESGOS MAYORES".
+- Punto flotante (E7). Dado, en Misión, pesos 0.2, 0.4 y 0.4 y clasificaciones 3, 3 y 3
+- Entonces el total es 3.00 y el semáforo es amarillo "MISIÓN CON FORTALEZAS MENORES". Sin el redondeo a 6 decimales, la suma en doble precisión da 3.0000000000000004 y el semáforo saldría verde: esta prueba separa los dos comportamientos.
+- Dado, en Misión, pesos 0.3, 0.3 y 0.4 y clasificaciones 3, 4 y 1
+- Entonces el total es 2.50 y el semáforo es rojo "MISIÓN CON LIMITACIONES MENORES". En este caso la suma sin redondear da 2.4999999999999996 y el tramo sería el mismo con o sin redondeo: el caso no separa los dos comportamientos, y se deja como segundo dato medido.
+- Sin evaluar. Dado Misión sin criterios, o Misión con criterios con peso pero sin ninguna clasificación
+- Entonces en ambos casos el total es 0.00 y la hoja muestra "sin evaluar", sin etiqueta, sin color y sin marcador (el libro mostraría "LIMITACIONES MAYORES" en rojo con el marcador en 1, precisión 7; punto P15).
+- Peso 0. Dado, en Misión, un criterio con peso 0 y clasificación 3
+- Entonces sí es evaluable: total 0.00, semáforo rojo "MISIÓN CON LIMITACIONES MAYORES" y marcador en 1.
+
+**Prueba PA.9: Valores**
+
+- Dado V1 "Respeto" con calificación 3, V2 "Innovación" con 5 y V3 "Honestidad" con 2
+- Cuando el sistema calcula la hoja
+- Entonces los símbolos son K, JJ y L (cada uno se entiende sin la fuente Wingdings, por texto además de color; la forma es de diseño) y el encabezado dice "Valores (3)".
+- Calificaciones enteras. Cuando la calificación de un valor es 1, 2, 3, 4 o 5
+- Entonces el símbolo es L, L, K, J y JJ, respectivamente, y el color tiene cuatro estados distintos, uno por tramo: de 4.5 en adelante, de 3.5 a menos de 4.5, de 2.5 a menos de 3.5, y menos de 2.5. El 1 y el 2 comparten tramo, y por lo tanto símbolo y color.
+- Calificaciones reales por votos. Dado que dos participantes votan V1 con 2 y 3, V2 con 3 y 4, y V3 con 4 y 5
+- Entonces los promedios son 2.50, 3.50 y 4.50. Cuando el estudiante usa los promedios y confirma, los símbolos son K, J y JJ (los bordes caen en el tramo de arriba).
+- La calificación elige el símbolo, no el promedio. Antes de usar los promedios, los símbolos siguen siendo los que da la calificación que ya tenía cada valor (por ejemplo K, JJ y L con las calificaciones 3, 5 y 2 del primer caso), aunque los promedios sean otros.
+- Lista de valores. Cuando pulsa "−" en Valores, entonces se pide la confirmación "¿Está seguro que desea eliminar el Valor?"; "+" agrega un valor vacío al final; con 20 valores, "+" no agrega nada y avisa que se llegó al máximo (redacción de diseño).
+- Valores no tiene pesos ni "Prorratear".
+
+### Historia 2: EFI, EFE y resumen de variables
+
+**Prueba PA.10: EFI**
+
+- Dado que los factores F1 a F5 tienen pesos 0.20, 0.15, 0.25, 0.20 y 0.20 y clasificaciones 4, 3, 2, 1 y 4 (el caso de referencia de la Inception, recalculado por el juez)
+- Cuando el sistema calcula la hoja
+- Entonces se cumple todo lo siguiente:
+  - Tipos: F, F, L, L y F.
+  - Ponderados: 0.80, 0.45, 0.50, 0.20 y 0.80.
+  - Suma de pesos 1.00 y total ponderado 2.75.
+  - El encabezado de la columna de factores dice "Factores Internos Claves (5)".
+  - Semáforo amarillo "ORGANIZACIÓN CON FORTALEZAS MENORES", marcador en 2.75.
+  - Sin votos, el promedio ponderado es 0.00.
+- Caso límite (d). Dado un EFI con tres factores: el primero con peso 0.5 y clasificación 4; el segundo con peso 0.5 y sin clasificación; el tercero con peso 0.2, clasificación 2 y dos participantes cuyos votos para ese factor son 2 y 3 (los demás factores no tienen votos)
+- Cuando el estudiante usa los promedios y confirma
+- Entonces la clasificación del tercero pasa a 2.5 y las otras dos no cambian (decisión E5; el libro dejaría vacía la del segundo, punto P14). Los ponderados son 2.00, 0.00 y 0.50; los tipos son F, vacío y F (con 2.5 el tipo es F); la suma de pesos es 1.20; el total es 2.50; el promedio ponderado es 0.50 (solo el tercero tiene promedio, 2.5 por 0.2; los vacíos cuentan 0); el semáforo es rojo "ORGANIZACIÓN CON LIMITACIONES MENORES".
+- Sin factores. Dado un EFI sin ningún factor
+- Entonces el total es 0.00 y el semáforo muestra "sin evaluar".
+
+**Prueba PA.11: EFE**
+
+- Dado que los factores X1 a X3 tienen pesos 0.5, 0.3 y 0.2 y clasificaciones 2, 4 y 1 (el caso de referencia de la Inception, recalculado por el juez)
+- Cuando el sistema calcula la hoja
+- Entonces los tipos son R, O y R; los ponderados 1.00, 1.20 y 0.20; la suma de pesos 1.00; el total 2.40; el encabezado de la columna de factores dice "Factores Externos Claves (3)"; y el semáforo es rojo "ORGANIZACIÓN CON RIESGOS MENORES" (2.4 es mayor que 1.25 y menor o igual que 2.5).
+- Independencia. EFE no comparte factores, umbrales ni votos con EFI: cambiar una cifra o un umbral en una hoja no cambia nada en la otra.
+
+**Prueba PA.12: Lista de factores**
+
+- Dado el estado de PA.10 (EFI con cinco factores) y, en EFE, el estado de PA.11
+- Cuando el estudiante pulsa "−" en EFI y cancela la confirmación
+- Entonces siguen los cinco factores.
+- Cuando pulsa "−" en EFI y confirma (la confirmación dice "¿Está seguro que desea eliminar el Factor?", el mismo texto en EFE, E1)
+- Entonces se quita F5 y quedan cuatro factores; la suma de pesos es 0.80; los ponderados son 0.80, 0.45, 0.50 y 0.20; el total es 1.95 (mayor que 1.25 y menor o igual que 2.5); el semáforo es rojo "ORGANIZACIÓN CON LIMITACIONES MENORES"; y el encabezado dice "Factores Internos Claves (4)". EFE sigue con sus tres factores y el encabezado "Factores Externos Claves (3)".
+- Cuando pulsa "+" en EFI
+- Entonces se agrega un factor vacío al final y el encabezado pasa a (5); EFE no cambia.
+- Votos. Dado que F5 tenía los votos de dos participantes de la prueba PA.16 (4 y 4), cuando se quita F5 y se vuelve a agregar un factor, entonces el factor nuevo no tiene votos ni promedio: los votos del factor quitado no reaparecen.
+- Máximo, en EFI y en EFE por separado. Dado que hay 49 factores, cuando pulsa "+", entonces se agrega el 50. Dado que hay 50, cuando pulsa "+", entonces no se agrega nada, se muestra un aviso de que se llegó al máximo (redacción de diseño) y siguen 50. Tener 50 factores en EFI no impide agregar en EFE, y al revés.
+
+**Prueba PA.13: Resumen de variables**
+
+- Dado el EFI de PA.10 y el EFE de PA.11
+- Cuando el estudiante abre el Resumen de variables
+- Entonces se cumple todo lo siguiente:
+  - FORTALEZAS (3): los factores 1, 2 y 5 del EFI.
+  - LIMITACIONES (2): los factores 3 y 4 del EFI.
+  - OPORTUNIDADES (1): el factor 2 del EFE.
+  - RIESGOS (2): los factores 1 y 3 del EFE.
+  - Cada entrada muestra su número y su descripción, y cada lista muestra su cuenta.
+- Cuando cambia la clasificación de F3 de 2 a 3
+- Entonces F3 pasa de LIMITACIONES a FORTALEZAS al instante: FORTALEZAS queda en 4 (factores 1, 2, 3 y 5) y LIMITACIONES en 1 (factor 4). Después restaura el 2.
+- Cuando cambia el umbral rojo del EFI a 3.2
+- Entonces las listas no cambian: el corte es 2.5 y no depende de los umbrales.
+- Cuando la clasificación de un factor del EFI es 2.5 (por ejemplo la de F4)
+- Entonces va a FORTALEZAS (y deja de estar en LIMITACIONES).
+- Cuando un factor no tiene clasificación
+- Entonces no aparece en ninguna lista. [VERIFICAR: la consulta del libro no se recuperó, E12.]
+- La hoja es de solo lectura: no ofrece campos para escribir.
+
+La Historia 3 no tiene pruebas en esta corrida: van en la segunda.
+
+### Historia 4: Votación de varias personas
+
+**Prueba PA.14: Votación en Misión**
+
+- Dado, en Misión, los criterios de PA.3 (pesos 0.4, 0.3, 0.2 y 0.1; clasificaciones 4, 3, 2 y 1) y tres participantes, con los votos C1 (4, 3, 4), C2 (3, 3, 2), C3 (2, 3, 3) y C4 (1, 1, 2), donde el primer valor es del participante 1, el segundo del participante 2 y el tercero del participante 3
+- Cuando el sistema calcula la hoja
+- Entonces los promedios son 3.67, 2.67, 2.67 y 1.33 (3.6667, 2.6667, 2.6667 y 1.3333 sin redondear) y el promedio ponderado es 2.93 (2.9333). La clasificación y el total ponderado (3.00) no cambian solos.
+- Cuando el estudiante pulsa "Usar promedios" y cancela la confirmación
+- Entonces no cambia nada. La confirmación dice "Los valores de la clasificación se perderán" y, en otra línea, "¿Está seguro que desea continuar?".
+- Cuando pulsa "Usar promedios" y confirma
+- Entonces las clasificaciones pasan a 3.67, 2.67, 2.67 y 1.33; el total ponderado es 2.93 (2.9333); el semáforo es amarillo "MISIÓN CON FORTALEZAS MENORES"; y las marcas son Fortaleza en C1, C2 y C3 y Limitación en C4.
+- Caso límite (c). Dado, en Misión, pesos 0.6 y 0.4; el criterio 1 con tres participantes cuyos votos son 4, vacío y 2; y el criterio 2 sin votos
+- Entonces los promedios son 3.00 y vacío, y el promedio ponderado es 1.80 (el promedio vacío cuenta como 0).
+- Cuando usa los promedios y confirma
+- Entonces la clasificación del criterio 1 queda en 3 y la del criterio 2 queda como estaba.
+- Independencia. Cuando el estudiante escribe votos en Visión, entonces los votos, los promedios y los participantes de Misión no cambian, y al revés.
+
+**Prueba PA.15: Participantes**
+
+- Dado el estado de PA.14 con tres participantes y sus votos
+- Cuando el estudiante pulsa "Menos" y cancela la confirmación
+- Entonces siguen los tres participantes.
+- Cuando pulsa "Menos" y confirma (la confirmación dice "¿Está seguro que desea eliminar la votación?")
+- Entonces quedan dos participantes y sus votos; los promedios son 3.50, 3.00, 2.50 y 1.00 y el promedio ponderado es 2.90.
+- Cuando pulsa "Más"
+- Entonces se agrega un participante 3 sin votos; los votos que se quitaron no reaparecen.
+- Cuando pulsa "Borrar votos" y cancela la confirmación
+- Entonces no cambia nada.
+- Cuando pulsa "Borrar votos" y confirma (el título es "BORRADO DE ENCUESTAS" y el texto, "EL CONTENIDO DE LAS ENCUESTAS SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN RECUPERARSE" y, en otra línea, "¿DESEA CONTINUAR?")
+- Entonces todos los votos quedan vacíos y siguen los participantes; los promedios quedan vacíos; el promedio ponderado es 0.00; y las clasificaciones (4, 3, 2 y 1) y el total (3.00) no cambian.
+- Máximo. Dado que hay 50 participantes, cuando pulsa "Más", entonces se muestra "No se puede agregar mas Encuestados" y siguen 50.
+- Sin criterios. Dado que no hay criterios, cuando pulsa "Más" o "Menos", entonces no pasa nada.
+- Quitar el último criterio. Cuando quita con "−" el último criterio que queda, entonces la cuenta de participantes queda en 0. Cuando agrega un criterio nuevo, entonces no reaparecen ni votos ni participantes.
+- Independencia. Los participantes y los votos de cada hoja (Misión, Visión, Valores, EFI y EFE) son independientes de los de las demás.
+
+**Prueba PA.16: Votación en EFI y en Valores**
+
+- Dado el EFI de PA.10 con dos participantes: P1 (4, 3, 2, 1, 4) y P2 (3, 3, 1, 1, 4), uno por factor en orden
+- Cuando el sistema calcula la hoja
+- Entonces los promedios son 3.50, 3.00, 1.50, 1.00 y 4.00 y el promedio ponderado es 2.525, que se compara sin redondear (E11; el libro lo muestra como 2.53).
+- Cuando el estudiante usa los promedios y confirma (el texto es el de la prueba PA.14)
+- Entonces las clasificaciones pasan a 3.50, 3.00, 1.50, 1.00 y 4.00; los tipos son F, F, L, L y F; el total ponderado es 2.525; y el semáforo es amarillo "ORGANIZACIÓN CON FORTALEZAS MENORES".
+- Valores. Dado Valores con tres participantes: P1 (4, 1, 3), P2 (4, 2, 4) y P3 (5, 2, 3), uno por valor en orden
+- Entonces los promedios son 4.33, 1.67 y 3.33 (4.3333, 1.6667 y 3.3333).
+- Cuando usa los promedios y confirma (el texto dice "calificación" en lugar de "clasificación")
+- Entonces los símbolos son J, L y K.
+- EFE. En EFE no existe un botón "Cancelar" y "Usar promedios" funciona igual que en EFI.
+
+**Prueba PA.17: "Usar promedios", reglas**
+
+- Dado un EFI con tres factores de clasificaciones 4, 3 y 2, y los votos F1 (3, 3), F2 sin votos y F3 (1, 2)
+- Cuando el sistema calcula la hoja
+- Entonces los promedios son 3.00, vacío y 1.50.
+- Cuando el estudiante pulsa "Usar promedios" y cancela la confirmación
+- Entonces no cambia nada.
+- Cuando pulsa "Usar promedios" y confirma
+- Entonces las clasificaciones quedan en 3.00, 3 (la del F2 no se toca, aunque en el libro EFI quedaría vacía; punto P14, [VERIFICAR]) y 1.50, y los tipos son F, F y L.
+- Cuando pulsa "Usar promedios" y confirma otra vez
+- Entonces no cambia nada: cada promedio es exactamente igual a la clasificación actual.
+- Decimales guardados. Cuando recarga la página, entonces la clasificación 1.50 se conserva sin redondear.
+- Misión, Visión y Valores se comportan igual (con calificaciones de 1 a 5 en Valores).
+
+### Pruebas transversales
+
+**Prueba PA.18: Los datos siguen al recargar**
+
+- Dado el estado con los datos de PA.2, PA.3, PA.7 (con los umbrales 2, 3 y 4), PA.9, PA.10, PA.11 y PA.14 (con sus participantes, votos y clasificaciones decimales, y con textos con saltos de línea y comillas)
+- Cuando el estudiante recarga la página o vuelve a abrir el archivo
+- Entonces todo queda igual: las etiquetas renombradas, los umbrales, los participantes, los votos, los textos con saltos de línea y comillas tal cual, y la clasificación 3.6667 sin redondear (el total sigue siendo 2.9333 y se ve 2.93).
+- Fecha. La fecha de fundación se ve igual (15/03/1998) con la zona horaria del equipo en varias zonas, por ejemplo America/Lima, Pacific/Auckland y UTC.
+
+**Prueba PA.19: Independencia entre hojas**
+
+- Dado datos distintos en Misión, Visión, Valores, EFI y EFE
+- Cuando el estudiante cambia un criterio, un valor, un factor, un umbral, un participante o un voto en una hoja
+- Entonces no cambia nada en las otras: las cinco hojas no comparten criterios, valores, factores, umbrales, participantes ni votos.
+- La cuenta de factores de EFI no afecta a la de EFE.
+
+**Prueba PA.20: Datos guardados inválidos**
+
+El mecanismo por el cual un valor inválido puede llegar al sistema (datos guardados alterados) se define en el diseño. Esta prueba solo fija la respuesta del sistema si llega. En todos los casos el dato se conserva y el resto de la hoja sigue calculando.
+
+- (i) Dado, en Misión, un criterio con peso 0.5 y clasificación 7
+- Entonces el ponderado es 3.50, no recibe ninguna marca (7 no está entre 2.5 y 4 ni entre 0 y 2.5), lleva una advertencia de clasificación fuera de 1 a 4 y el dato se conserva.
+- (ii) Dado un criterio con clasificación 0
+- Entonces el ponderado es 0.00, no recibe ninguna marca (0 no es mayor que 0) y lleva una advertencia.
+- (iii) Dado un voto 9 en un criterio de Misión
+- Entonces cuenta en el promedio y lleva una advertencia.
+- (iv) Dado un voto de texto
+- Entonces cuenta como vacío.
+- (v) Dado un umbral guardado "abc"
+- Entonces el semáforo lo trata como el valor por defecto (2.5, 3 o 3.5, el que corresponda a ese umbral), se avisa y el dato guardado se conserva.
+- (vi) En todos los casos anteriores, el resto de la hoja sigue calculando.
+
+### Resumen de esta corrida
+
+| Prueba | Qué verifica | Estado |
+|---|---|---|
+| PA.1 | Objetivos generales: "+", "−" y "Eliminar" por renglón con renumeración, máximo de 50, renglón vacío y texto tal como se escribe | Con prueba concreta |
+| PA.2 | Información General: once campos, etiquetas renombrables, "Borrar datos" y fecha de fundación inválida | Con prueba concreta |
+| PA.3 | Misión y Visión, caso base: ponderados, suma, total, marcas, encabezados y semáforo | Con prueba concreta, verificada por el juez |
+| PA.4 | Lista de criterios, máximo de 10 y "Cargar Misión" y "Cargar Visión" | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.5 | Prorratear en Misión y en EFI: suma 0, peso en blanco, peso con texto | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.6 | Totales sin normalizar y advertencias: peso con texto, suma distinta de 1, peso negativo, sin descripción | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.7 | Umbrales editables, valores no válidos, umbrales fuera de orden e independencia por hoja | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.8 | Semáforo: bordes, límites del marcador, redondeo a 6 decimales y estado "sin evaluar" | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.9 | Valores: símbolos, tramos de color, calificación frente a promedio y lista de valores | Con prueba concreta, verificada por el juez |
+| PA.10 | EFI: tipos, ponderados, total, semáforo, caso límite (d) y sin factores | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.11 | EFE: tipos, ponderados, total y semáforo | Con prueba concreta, verificada por el juez |
+| PA.12 | Lista de factores en EFI y en EFE: "+", "−", máximo de 50 e independencia | Con prueba concreta |
+| PA.13 | Resumen de variables: cuatro listas con corte fijo de 2.5 y factor sin clasificación | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.14 | Votación en Misión: promedios, promedio ponderado, "Usar promedios" y caso límite (c) | Con prueba concreta, verificada por el juez |
+| PA.15 | Participantes: "Más", "Menos", "Borrar votos", máximo de 50 y quitar el último criterio | Con prueba concreta |
+| PA.16 | Votación en EFI y en Valores: promedios y "Usar promedios" | Con prueba concreta, verificada por el juez |
+| PA.17 | "Usar promedios": cancelar, factor sin votos, promedio igual y decimales guardados | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.18 | Los datos siguen al recargar, incluida la independencia de la zona horaria | Con prueba concreta |
+| PA.19 | Independencia entre las cinco hojas | Con prueba concreta |
+| PA.20 | Datos guardados inválidos: clasificación fuera de rango, voto fuera de rango, voto de texto y umbral inválido | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+
+Total: 20 pruebas Given-When-Then en esta corrida (las de la Historia 3 y el resumen de toda la fase quedan para la segunda).
+
+### Puntos de esta corrida
+
+1. **Puntos de desarrollo de la Inception resueltos por el juez** (confirmados por Gerson, dueño del proyecto), cada uno con la decisión y la prueba que lo fija:
+   - a. **Validación de pesos.** Pesos no numéricos, negativos o que no suman 1, y qué muestra Prorratear con suma 0. Decisiones E2 y E3. Lo fijan las pruebas PA.5, PA.6 y PA.20.
+   - b. **Clasificaciones fuera de 1 a 4 y criterios o factores sin descripción.** Decisiones E2 y E4. Lo fijan las pruebas PA.6 y PA.20.
+   - c. **Votación** (la parte de la votación; el punto no tenía otra). Votos parciales, "Usar promedios" con promedio vacío y qué pasa al quitar un participante. Decisiones E5 y E6. Lo fijan las pruebas PA.14 a PA.17.
+   - d. **Umbrales fuera de orden.** Decisión E8. Lo fija la prueba PA.7.
+   - i. **Fecha de fundación inválida.** Decisión E10. Lo fija la prueba PA.2.
+   - j. **Semáforo sin datos** (lo agregó el juez a esta corrida). Decisión E7. Lo fija la prueba PA.8.
+   - Quedan para la segunda corrida los puntos de desarrollo e, f, g y h.
+2. **Puntos [VERIFICAR] nuevos para el profesor**, numerados a continuación de P13 de la Inception (con la base de cada uno):
+   - **P14.** Regresar en EFI y EFE deja vacía la clasificación de un factor sin votos; en Misión, Visión y Valores no. Mtx aplica en las cinco hojas la regla de Misión, Visión y Valores (leído en el código VBA, no ejecutado; E5; pruebas PA.10 y PA.17).
+   - **P15.** Con total 0 por falta de datos, el libro muestra "LIMITACIONES MAYORES" en rojo y Mtx muestra "sin evaluar" (leído en el código VBA, no ejecutado; E7; prueba PA.8).
+   - **P16.** Prorratear con un peso en blanco (el libro lo escribe como 0, Mtx lo deja en blanco) o con un peso con texto (el libro se detiene a mitad con un error del código; Mtx no ejecuta nada y avisa el renglón) (leído en el código VBA, no ejecutado; el efecto de un peso con texto está inferido de las instrucciones, no observado; E3; prueba PA.5).
+   - **P17.** Al quitar un objetivo general del medio con "Eliminar", los siguientes se renumeran, y no se sabe si los alineamientos del libro sobreviven a ese cambio (leído en el código VBA, no ejecutado; se revisa en la segunda corrida, con los alineamientos con los objetivos generales; prueba PA.1).
+   - **P18.** Redondeo de un empate exacto, como el 2.525 que el libro muestra como 2.53 (leído en las celdas; E11; prueba PA.16). Una forma común de redondear a dos decimales en el navegador da 2.52 y otra da 2.53 (medido por el constructor en JavaScript).
+   - Los textos de las tablas de ejemplo de Misión y Visión ya los cubre P4 de la Inception y no llevan punto nuevo.
+3. **Decisiones y convenciones del juez a confirmar.** Las doce decisiones E1 a E12 son del juez y Gerson las confirmó; las que se apartan del libro y dependen de lo que diga el profesor son E3 (tres diferencias de Prorratear), E5 (Usar promedios con una sola regla), E7 (estado "sin evaluar" y redondeo a 6 decimales antes de comparar), E9 (los textos de los criterios de ejemplo los redacta Mtx) y E12 (un factor sin clasificación fuera de las listas). Las convenciones de esta sección (nombrar por número de renglón, comparar con dos decimales y cuatro en promedios, literales del libro frente a avisos de diseño) también son del juez.
+4. **Redacción y mecanismos que se definen en el diseño.** El texto de los avisos de máximo de las listas, de "sin evaluar", de las advertencias (peso no numérico o negativo, clasificación fuera de rango, voto fuera de rango, suma de pesos distinta de 1, falta de descripción, umbrales fuera de orden) y de los errores (fecha de fundación inválida, peso con texto en Prorratear, umbral rechazado); cómo se pide la clasificación (una lista de 1 a 4, o 1 a 5 en Valores) y cómo se ofrece cuando es un número real tras usar los promedios; cómo llegan los datos inválidos de la prueba PA.20; la forma visual de los símbolos de Valores y de los cuatro estados de color; y cómo se muestra un empate exacto de redondeo.
+5. **Lo que no se cubre a propósito y lo que queda para la segunda corrida.**
+   - No se cubre a propósito: el formulario de calendario del libro (D9 de la Inception); la pantalla de votación del libro con sus botones de navegación ("Votación", "Regresar" y, en EFI y EFE, "Cancelar"), porque Mtx no tiene una pantalla a la que volver (E5); la gráfica del semáforo como paso manual (D9); y los textos de las tablas de ejemplo (E9).
+   - Datos que el catálogo no trae y que esta corrida no inventa: el caso (d) de PA.6 (un criterio sin descripción) no lleva cifras, porque el catálogo del juez no las da; la prueba fija solo que cuenta en el total y lleva advertencia. La segunda prueba de punto flotante de PA.8 (pesos 0.3, 0.3 y 0.4) da el mismo tramo con y sin redondeo, y se deja como dato medido.
+   - Queda para la segunda corrida: la Historia 3 completa (objetivos estratégicos con "+", "−" y "Eliminar", análisis FLOR, ADN de misión y de visión, validación y alineamiento, SÍ o NO de cada ADN, objetivos finales y alineamiento con los objetivos generales, con los puntos de desarrollo e, f, g y h) y el resumen de toda la fase.
+   - La Construction de la Parte A espera, por decisión del juez, a que los commits del requisito transversal de formato estén publicados. Esta fase no toca nada de eso ni lo da por hecho.
