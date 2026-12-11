@@ -2045,6 +2045,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // Colores de estado de RADAR (commit 4): el estado del cálculo de cada componente (no el texto de la celda) y el color de arriba que le toca.
       estadosRADAR: { completo: 'verde', incompleto: 'amarillo', 'vacío': 'amarillo', 'inválido': 'rojo' },
       primerLugar: { relleno: 'FFE699', texto: '7F6000' },
+      // Formato de número de los grupos con algún no entero (regla de decimales por columna, commit 5: ver celdasConFormatoDecimal).
       formatoDecimal: '0.00',
       anchoMinimo: 10,
       anchoMaximo: 46,
@@ -2078,10 +2079,37 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return letras;
     }
 
-    // Lo que se ve de un valor: el texto, el entero tal cual o el decimal con dos decimales (el formato de número que se le aplica).
-    function largoVisibleExportacion(valor) {
-      if (typeof valor === 'number') return (Number.isInteger(valor) ? String(valor) : valor.toFixed(2)).length;
+    // Lo que se ve de un valor: el texto, o el número con dos decimales si lleva el formato de número (todo no entero lo lleva, y también el entero
+    // que está en un grupo con formato: "conFormato"), o el entero tal cual si no.
+    function largoVisibleExportacion(valor, conFormato) {
+      if (typeof valor === 'number') return (conFormato || !Number.isInteger(valor) ? valor.toFixed(2) : String(valor)).length;
       return String(valor).length;
+    }
+
+    // Regla de decimales por columna (requisito de formato de las exportaciones, Construction II, commit 5; decisión de Gerson del 2026-12-11): dentro
+    // de un grupo de números, si alguno no es entero todos llevan el formato 0.00 (y conservan su valor completo); si todos son enteros ninguno lo
+    // lleva. Un grupo es una columna del cuerpo de un bloque (desde la fila siguiente al encabezado hasta su última fila, con las líneas de resumen
+    // que caigan ahí) o, aparte, una columna de las líneas de resumen sueltas del bloque (las que quedan debajo de su última fila, después de una
+    // fila en blanco), para que un total o un corte no contagie a la columna de la tabla ni al revés. Dos bloques no se mezclan aunque compartan la
+    // letra de columna. Solo cuentan las celdas con un número finito: los encabezados, los textos, las celdas sin valor y los números no finitos
+    // (ya convertidos en texto) no cuentan y nunca llevan formato. Todo sale de la posición y de la descripción de bloques, nunca del texto de una
+    // celda. Función pura: devuelve las direcciones que llevan el formato ({ B2: true, ... }); la usan los dos mapas y el cálculo de anchos.
+    function celdasConFormatoDecimal(filas, bloques) {
+      const conFormato = {};
+      const esNumero = (fila, columna) => filas[fila - 1] !== undefined && typeof filas[fila - 1][columna] === 'number' && Number.isFinite(filas[fila - 1][columna]);
+      const marcarGrupo = (listaDeFilas, columnas) => {
+        for (let columna = 0; columna < columnas; columna++) {
+          const numericas = listaDeFilas.filter((fila) => esNumero(fila, columna));
+          if (numericas.some((fila) => !Number.isInteger(filas[fila - 1][columna]))) numericas.forEach((fila) => { conFormato[letraDeColumnaExcel(columna) + fila] = true; });
+        }
+      };
+      bloques.forEach((bloque) => {
+        const cuerpo = [];
+        for (let fila = bloque.filaEncabezado + 1; fila <= bloque.ultimaFila; fila++) cuerpo.push(fila);
+        marcarGrupo(cuerpo, bloque.columnas);
+        marcarGrupo((bloque.resumen || []).filter((fila) => fila > bloque.ultimaFila), bloque.columnas);
+      });
+      return conFormato;
     }
 
     // Bordes finos del color de borde en los cuatro lados (cuerpo y encabezados de las tablas).
@@ -2113,6 +2141,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const direccion = (fila, columna) => letraDeColumnaExcel(columna) + fila;
       const columnasDeLaHoja = filas.reduce((mayor, fila) => Math.max(mayor, fila.length), 0);
       const mayorLargo = Array.from({ length: columnasDeLaHoja }, () => 0);
+      const conFormato = celdasConFormatoDecimal(filas, bloques);
       const bordesFinos = bordesFinosExportacion;
       bloques.forEach((bloque) => {
         const parte = (K.bloquesPI[hoja] || {})[bloque.titulo];
@@ -2134,7 +2163,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           for (let columna = 0; columna < bloque.columnas; columna++) {
             if (!hayDato(fila, columna)) continue;
             const valor = filas[fila - 1][columna];
-            mayorLargo[columna] = Math.max(mayorLargo[columna], largoVisibleExportacion(valor));
+            mayorLargo[columna] = Math.max(mayorLargo[columna], largoVisibleExportacion(valor, conFormato[direccion(fila, columna)] === true));
             if (colores === undefined) continue;
             let estilo;
             if (esEncabezado) {
@@ -2158,7 +2187,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 estilo.texto = K.primerLugar.texto;
                 estilo.negrita = true;
               }
-              if (typeof valor === 'number' && !Number.isInteger(valor)) estilo.formato = K.formatoDecimal;
+              if (conFormato[direccion(fila, columna)]) estilo.formato = K.formatoDecimal;
             }
             if (K.columnasCentradas.includes(bloque.encabezado[columna])) estilo.horizontal = 'center';
             celdas[direccion(fila, columna)] = estilo;
@@ -2173,7 +2202,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // "bloques" la descripción de sus tablas (ver hojasExportacion), que decide todo por posición: ningún estilo depende del texto de una celda,
     // porque esos textos los escribe la persona. Encabezado: relleno oscuro de su parte, texto blanco y negrita. Cuerpo: texto ajustado, arriba y
     // bordes finos. Líneas de resumen: negrita, relleno claro azul y borde superior grueso. Primer lugar (ranking de MPC) y estado (RADAR) como en PI.
-    // Sin alturas ni combinadas. Solo se estilan celdas que existen.
+    // Formato de número y anchos por la regla de decimales por columna (celdasConFormatoDecimal). Sin alturas ni combinadas. Solo se estilan celdas que existen.
     function mapaHojaTablas(filas, bloques) {
       const K = ESTILOS_EXPORTACION;
       const celdas = {};
@@ -2181,17 +2210,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const direccion = (fila, columna) => letraDeColumnaExcel(columna) + fila;
       const columnasDeLaHoja = filas.reduce((mayor, fila) => Math.max(mayor, fila.length), 0);
       const mayorLargo = Array.from({ length: columnasDeLaHoja }, () => 0);
-      filas.forEach((fila) => fila.forEach((valor, columna) => {
-        if (valor !== null && valor !== undefined) mayorLargo[columna] = Math.max(mayorLargo[columna], largoVisibleExportacion(valor));
+      const conFormato = celdasConFormatoDecimal(filas, bloques);
+      filas.forEach((fila, indice) => fila.forEach((valor, columna) => {
+        if (valor !== null && valor !== undefined) mayorLargo[columna] = Math.max(mayorLargo[columna], largoVisibleExportacion(valor, conFormato[direccion(indice + 1, columna)] === true));
       }));
-      const cuerpo = (valor, centrada) => {
+      const cuerpo = (fila, columna, centrada) => {
         const estilo = { ajustar: true, vertical: 'top', bordes: bordesFinosExportacion() };
-        if (typeof valor === 'number' && !Number.isInteger(valor)) estilo.formato = K.formatoDecimal;
+        if (conFormato[direccion(fila, columna)]) estilo.formato = K.formatoDecimal;
         if (centrada) estilo.horizontal = 'center';
         return estilo;
       };
-      const resumen = (valor) => {
-        const estilo = cuerpo(valor, false);
+      const resumen = (fila, columna) => {
+        const estilo = cuerpo(fila, columna, false);
         estilo.negrita = true;
         estilo.relleno = K.partes.casa.claro;
         estilo.bordes.arriba = { estilo: 'thick', color: K.partes.casa.oscuro };
@@ -2210,13 +2240,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
               estilo = { relleno: oscuro, texto: K.textoBanda, negrita: true, ajustar: true, vertical: 'center', bordes: bordesFinosExportacion() };
               if (centrada) estilo.horizontal = 'center';
             } else {
-              estilo = (bloque.resumen || []).includes(fila) ? resumen(valor) : cuerpo(valor, centrada);
+              estilo = (bloque.resumen || []).includes(fila) ? resumen(fila, columna) : cuerpo(fila, columna, centrada);
               if (centrada && estilo.horizontal === undefined) estilo.horizontal = 'center';
               if (columna === bloque.columnaPrimerLugar && valor === K.primerLugarPI.valor) {
                 // La fila entera del primer lugar (puede haber empate).
                 for (let c = 0; c < bloque.columnas; c++) {
                   if (!hayDato(fila, c)) continue;
-                  const e = cuerpo(filas[fila - 1][c], centradas.includes(c));
+                  const e = cuerpo(fila, c, centradas.includes(c));
                   e.relleno = K.primerLugar.relleno;
                   e.texto = K.primerLugar.texto;
                   e.negrita = true;
@@ -2234,7 +2264,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         }
         // Líneas de resumen que quedan debajo de la tabla, después de una fila en blanco.
         (bloque.resumen || []).forEach((fila) => (filas[fila - 1] || []).forEach((valor, columna) => {
-          if (valor !== null && valor !== undefined && celdas[direccion(fila, columna)] === undefined) celdas[direccion(fila, columna)] = resumen(valor);
+          if (valor !== null && valor !== undefined && celdas[direccion(fila, columna)] === undefined) celdas[direccion(fila, columna)] = resumen(fila, columna);
         }));
       });
       return { celdas, columnas: mayorLargo.map(anchoDeColumnaExportacion), filas: {}, combinadas: [] };

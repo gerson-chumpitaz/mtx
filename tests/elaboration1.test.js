@@ -5022,7 +5022,30 @@ const celdasExistentes = (filas) => {
   filas.forEach((fila, r) => fila.forEach((valor, c) => { if (!sinNulos(valor)) lista.push({ direccion: direccionDe(r + 1, c), fila: r + 1, columna: c, valor }); }));
   return lista;
 };
-const largoVisible = (valor) => (typeof valor === 'number' ? (Number.isInteger(valor) ? String(valor) : valor.toFixed(2)) : String(valor)).length;
+// Construction II, commit 5 (regla de decimales por columna, FE.16): oráculo propio de las pruebas. Un grupo es una lista de filas (desde 1) de una
+// misma columna; si alguna celda numérica finita del grupo no es entera, todas las numéricas del grupo muestran 0.00. Las regiones salen de las
+// cantidades reales de cada matriz (regionesDe8, con el diseño de disenoDe8) o de los bloques hallados en las filas (regionesDePI), nunca de la
+// propiedad bloques del código ni del texto de una celda. Una región son las filas del cuerpo de una tabla o las de sus líneas de resumen sueltas.
+const rangoDeFilas = (desde, hasta) => Array.from({ length: Math.max(0, hasta - desde + 1) }, (_, i) => desde + i);
+function celdasConFormatoEsperadas(filas, regiones) {
+  const conFormato = new Set();
+  regiones.forEach((region) => {
+    for (let c = 0; c < region.columnas; c++) {
+      const numericas = region.filas.filter((r) => filas[r - 1] !== undefined && typeof filas[r - 1][c] === 'number' && Number.isFinite(filas[r - 1][c]));
+      if (numericas.some((r) => !Number.isInteger(filas[r - 1][c]))) numericas.forEach((r) => conFormato.add(direccionDe(r, c)));
+    }
+  });
+  return conFormato;
+}
+const regionesDePI = (filas) => bloquesDeLasFilas(filas).map((b) => ({ filas: rangoDeFilas(b.primeraFila, b.ultimaFila), columnas: b.columnas }));
+function regionesDe8(hoja) {
+  const regiones = hoja.tablas.map((tabla) => ({ filas: rangoDeFilas(tabla.enc + 1, tabla.ult), columnas: tabla.cols }));
+  const sueltas = hoja.resumen.filter((r) => !hoja.tablas.some((tabla) => r >= tabla.enc && r <= tabla.ult));
+  if (sueltas.length > 0) regiones.push({ filas: sueltas, columnas: hoja.tablas[0].cols });
+  return regiones;
+}
+// Largo del texto que se ve: un número de un grupo con formato se ve con dos decimales, sea entero o no; un no entero siempre; lo demás, su texto.
+const largoVisible = (valor, conFormato) => (typeof valor === 'number' ? (conFormato || !Number.isInteger(valor) ? valor.toFixed(2) : String(valor)) : String(valor)).length;
 const canonicoEstilo = (v) => JSON.stringify(v, (clave, valor) => (valor !== null && typeof valor === 'object' && !Array.isArray(valor)
   ? Object.keys(valor).sort().reduce((salida, k) => { salida[k] = valor[k]; return salida; }, {}) : valor));
 
@@ -5259,11 +5282,12 @@ prueba('X.54', 'Estilos de PI (FE.6): los dos totales de la Casa llevan negrita,
   esperar(maxPrimeras >= 2, 'debía haber un caso con empate en la posición 1 (dos o más filas) y el máximo es ' + maxPrimeras);
 });
 
-prueba('X.55', 'Estilos de PI (FE.7): formato 0.00 solo en los números no enteros, con el valor completo igual al de la instantánea', (esperar) => {
+prueba('X.55', 'Estilos de PI (FE.7): formato 0.00 en todo número de una columna de un bloque si alguno de ellos no es entero (y solo entonces), con el valor completo igual al de la instantánea', (esperar) => {
   recorrerEstilos(esperar, ({ filas, mapaHoja, caso, hoja, fallar }) => {
+    const formateadas = celdasConFormatoEsperadas(filas, regionesDePI(filas));
     celdasExistentes(filas).forEach((c) => {
       const e = estiloDe(mapaHoja, c.direccion) || {};
-      const esperado = typeof c.valor === 'number' && !Number.isInteger(c.valor) ? '0.00' : undefined;
+      const esperado = typeof c.valor === 'number' && formateadas.has(c.direccion) ? '0.00' : undefined;
       if (e.formato !== esperado) fallar('celda ' + c.direccion + ' (valor ' + JSON.stringify(c.valor) + '): se esperaba el formato ' + JSON.stringify(esperado) + ' y salió ' + JSON.stringify(e.formato));
     });
   });
@@ -5295,12 +5319,13 @@ prueba('X.56', 'Estilos de PI (FE.8): anchos entre 10 y 46, bandas combinadas a 
   recorrerEstilos(esperar, ({ filas, mapaHoja, bloques, fallar }) => {
     // Anchos: el texto más largo de la columna sin contar las filas de título, más 3, entre 10 y 46.
     const titulos = new Set(bloques.map((b) => b.filaTitulo));
+    const formateadas = celdasConFormatoEsperadas(filas, regionesDePI(filas));
     const columnas = filas.reduce((m, f) => Math.max(m, f.length), 0);
     const anchos = mapaHoja.columnas || [];
     if (anchos.length !== columnas) fallar('el mapa trae ' + anchos.length + ' anchos de columna y la hoja tiene ' + columnas + ' columnas');
     for (let c = 0; c < columnas; c++) {
       let mayor = 0;
-      filas.forEach((fila, r) => { if (!titulos.has(r + 1) && !sinNulos(fila[c])) mayor = Math.max(mayor, largoVisible(fila[c])); });
+      filas.forEach((fila, r) => { if (!titulos.has(r + 1) && !sinNulos(fila[c])) mayor = Math.max(mayor, largoVisible(fila[c], formateadas.has(direccionDe(r + 1, c)))); });
       const esperado = Math.min(46, Math.max(10, mayor + 3));
       if (anchos[c] !== esperado) fallar('columna ' + letraDeColumna(c) + ': se esperaba el ancho ' + esperado + ' y salió ' + JSON.stringify(anchos[c]));
       if (typeof anchos[c] === 'number') { anchoMinimo = Math.min(anchoMinimo, anchos[c]); anchoMaximo = Math.max(anchoMaximo, anchos[c]); }
@@ -5739,9 +5764,10 @@ function disenoDe8(matriz, datos, resultado) {
 // Estilo esperado de cada celda existente: { dirección: { rol, estilo } }, con el rol encabezado, cuerpo, resumen, primer o estado.
 function celdasEsperadas8(hoja, filas) {
   const celdas = {};
-  const base = (valor, c, tabla) => {
+  const formateadas = celdasConFormatoEsperadas(filas, regionesDe8(hoja));
+  const base = (r, c, tabla) => {
     const estilo = { ajustar: true, vertical: 'top', bordes: FINO8() };
-    if (typeof valor === 'number' && !Number.isInteger(valor)) estilo.formato = '0.00';
+    if (formateadas.has(direccionDe(r, c))) estilo.formato = '0.00';
     if ((tabla.centradas || []).includes(c)) estilo.horizontal = 'center';
     return estilo;
   };
@@ -5758,7 +5784,7 @@ function celdasEsperadas8(hoja, filas) {
           estilo = { relleno: tabla.oscuro || '1F4E79', texto: 'FFFFFF', negrita: true, ajustar: true, vertical: 'center', bordes: FINO8() };
           if ((tabla.centradas || []).includes(c)) estilo.horizontal = 'center';
         } else {
-          estilo = base(valor, c, tabla);
+          estilo = base(r, c, tabla);
           if (hoja.resumen.includes(r)) { rol = 'resumen'; resumir(estilo); }
           if ((tabla.primer || []).includes(r)) { rol = 'primer'; estilo.relleno = 'FFE699'; estilo.texto = '7F6000'; estilo.negrita = true; }
           if (tabla.columnaEstado === c) {
@@ -5776,18 +5802,19 @@ function celdasEsperadas8(hoja, filas) {
       const d = direccionDe(r, c);
       if (sinNulos(valor) || celdas[d] !== undefined) return;
       const estilo = resumir({ ajustar: true, vertical: 'top', bordes: FINO8() });
-      if (typeof valor === 'number' && !Number.isInteger(valor)) estilo.formato = '0.00';
+      if (formateadas.has(d)) estilo.formato = '0.00';
       celdas[d] = { rol: 'resumen', estilo };
     });
   });
   return celdas;
 }
-// Anchos esperados: texto visible más largo de cada columna más 3, entre 10 y 46.
-function anchosEsperados8(filas) {
+// Anchos esperados: texto visible más largo de cada columna más 3, entre 10 y 46 (un número de un grupo con formato se ve con dos decimales).
+function anchosEsperados8(filas, hoja) {
+  const formateadas = celdasConFormatoEsperadas(filas, regionesDe8(hoja));
   const columnas = filas.reduce((mayor, fila) => Math.max(mayor, fila.length), 0);
   return Array.from({ length: columnas }, (_, c) => {
     let largo = 0;
-    filas.forEach((fila) => { if (!sinNulos(fila[c])) largo = Math.max(largo, largoVisible(fila[c])); });
+    filas.forEach((fila, r) => { if (!sinNulos(fila[c])) largo = Math.max(largo, largoVisible(fila[c], formateadas.has(direccionDe(r + 1, c)))); });
     return Math.min(46, Math.max(10, largo + 3));
   });
 }
@@ -5973,13 +6000,14 @@ prueba('X.66', 'Estilos de las otras ocho (FE.6): las líneas de resumen de D4 l
   }
 });
 
-prueba('X.67', 'Estilos de las otras ocho (FE.7): toda celda numérica no entera lleva el formato 0.00, ningún entero ni texto lo lleva, y el valor del libro es el completo de la fila', (esperar) => {
+prueba('X.67', 'Estilos de las otras ocho (FE.7): todo número de una columna de una tabla (o de sus líneas de resumen sueltas) con algún no entero lleva el formato 0.00, ningún otro número ni texto lo lleva, y el valor del libro es el completo de la fila', (esperar) => {
   let decimales = 0;
   recorrerOcho(esperar, ({ caso, filas, mapaHoja, hoja, fallar }) => {
+    const formateadas = celdasConFormatoEsperadas(filas, regionesDe8(caso.diseno[hoja]));
     celdasExistentes(filas).forEach((c) => {
       const e = estiloDe(mapaHoja, c.direccion);
-      const debeTener = typeof c.valor === 'number' && !Number.isInteger(c.valor);
-      if (debeTener) decimales++;
+      const debeTener = typeof c.valor === 'number' && formateadas.has(c.direccion);
+      if (debeTener && !Number.isInteger(c.valor)) decimales++;
       if (e === undefined) return;
       if (debeTener && e.formato !== '0.00') fallar('celda ' + c.direccion + ' (valor ' + c.valor + '): debía llevar el formato 0.00 y lleva ' + JSON.stringify(e.formato));
       if (!debeTener && e.formato !== undefined) fallar('celda ' + c.direccion + ' (valor ' + JSON.stringify(c.valor) + '): no debía llevar formato y lleva ' + JSON.stringify(e.formato));
@@ -5997,7 +6025,7 @@ prueba('X.67', 'Estilos de las otras ocho (FE.7): toda celda numérica no entera
 
 prueba('X.68', 'Estilos de las otras ocho (FE.8): anchos entre 10 y 46 según el texto visible más largo más 3, sin combinadas ni alturas de fila', (esperar) => {
   recorrerOcho(esperar, ({ caso, filas, mapaHoja, hoja, fallar }) => {
-    const esperados = anchosEsperados8(filas);
+    const esperados = anchosEsperados8(filas, caso.diseno[hoja]);
     if (JSON.stringify(mapaHoja.columnas) !== JSON.stringify(esperados)) fallar('anchos de columna: se esperaba ' + JSON.stringify(esperados) + ' y salió ' + JSON.stringify(mapaHoja.columnas));
     (mapaHoja.columnas || []).forEach((w, i) => { if (!(w >= 10 && w <= 46)) fallar('columna ' + (i + 1) + ': el ancho ' + w + ' está fuera de 10 a 46'); });
     if (Object.keys(mapaHoja.filas || {}).length !== 0) fallar('no debía fijar alturas de fila y fija ' + JSON.stringify(mapaHoja.filas));
@@ -6063,7 +6091,7 @@ function verificarLibro8(caso, donde, fallas) {
       if (celda.z !== esperada.estilo.formato) fallas.push(en + ', celda ' + c.direccion + ': se esperaba el formato ' + JSON.stringify(esperada.estilo.formato) + ' y salió ' + JSON.stringify(celda.z));
     });
     const anchos = JSON.stringify((h['!cols'] || []).map((k) => k.wch));
-    if (anchos !== JSON.stringify(anchosEsperados8(filas))) fallas.push(en + ', !cols: se esperaba ' + JSON.stringify(anchosEsperados8(filas)) + ' y salió ' + anchos);
+    if (anchos !== JSON.stringify(anchosEsperados8(filas, caso.diseno[hoja]))) fallas.push(en + ', !cols: se esperaba ' + JSON.stringify(anchosEsperados8(filas, caso.diseno[hoja])) + ' y salió ' + anchos);
     if (h['!rows'] !== undefined) fallas.push(en + ': trae !rows');
     if (h['!merges'] !== undefined) fallas.push(en + ': trae !merges');
   });
@@ -6140,6 +6168,366 @@ prueba('X.71', 'Barrido de las otras ocho (FE.15, semilla 20261220): al menos 20
   informarLimitado(esperar, fallas);
   esperar(exportados >= 200, 'debían exportarse al menos 200 libros y se exportaron ' + exportados + ' (' + JSON.stringify(porMatriz) + ')');
   MATRICES8.forEach((m) => esperar((porMatriz[m] || 0) >= 10, m + ': debían exportarse al menos 10 variantes y se exportaron ' + (porMatriz[m] || 0)));
+});
+
+// ---------------------------------------------------------------------------
+// Requisito transversal "formato de las exportaciones a Excel", Construction II, commit 5: formato de decimales por columna en las nueve
+// matrices, pruebas X.72 a X.75 (FE.16 de VUP.md). Regla (decisión de Gerson, 2026-12-11): dentro de un grupo de números, si alguno no es
+// entero todos llevan 0.00 y conservan su valor; si todos son enteros ninguno lleva formato. Un grupo es una columna del cuerpo de una tabla (o
+// de un bloque de PI) o una columna de las líneas de resumen sueltas de una hoja; no cuentan encabezados, textos ni números no finitos. Los
+// valores esperados se escriben aquí a mano (tabla de grupos mixtos, direcciones, anchos) o salen del oráculo de cantidades de arriba
+// (celdasConFormatoEsperadas con regionesDe8 y regionesDePI), nunca de index.html ni del texto de una celda.
+// ---------------------------------------------------------------------------
+
+// Grupos que mezclan enteros y no enteros en los 28 casos de la instantánea (hecho H3 del commit 5, reproducido): [matriz, comienzo del nombre
+// del caso, hoja, grupo, letras de columna]. El grupo es "t1" o "t2" (primera o segunda tabla de la hoja, de la fila siguiente al encabezado a su
+// última fila), "resumen" (las líneas de resumen sueltas, debajo de una fila en blanco) o el título de un bloque de PI. Todo número de esas
+// columnas lleva 0.00. En los demás grupos solo lleva 0.00 el número no entero, como antes.
+const GRUPOS_MIXTOS5 = [
+  ['BCG', 'Borde', 'Datos', 't1', ['B', 'C', 'E']],
+  ['BCG', 'Textos con aspecto', 'Datos', 't1', ['D']],
+  ['BCG', 'Textos con aspecto', 'Resultados', 't1', ['C']],
+  ['EFI', 'Guía 2.1', 'Resultados', 'resumen', ['B']],
+  ['EFI', 'Borde', 'Resultados', 'resumen', ['B']],
+  ['EFE', 'Guía 2.2', 'Resultados', 't1', ['E']],
+  ['EFE', 'Guía 2.2', 'Resultados', 'resumen', ['B']],
+  ['EFE', 'Borde', 'Resultados', 'resumen', ['B']],
+  ['MPC', 'Guía 3.1', 'Resultados', 't1', ['B', 'C', 'E']],
+  ['MPC', 'Guía 3.1', 'Resultados', 't2', ['B']],
+  ['MPC', 'Borde', 'Resultados', 't1', ['B']],
+  ['PEYEA', 'Borde', 'Datos', 't1', ['C']],
+  ['PEYEA', 'Borde', 'Resultados', 'resumen', ['B']],
+  ['AE', 'Guía X.6', 'Resultados', 't1', ['E', 'F']],
+  ['AE', 'Borde', 'Resultados', 't1', ['E', 'F']],
+  ['AE', 'Borde', 'Resultados', 'resumen', ['B']],
+  ['AE', 'Ancho', 'Resultados', 't1', ['E', 'F']],
+  ['AE', 'Sin ninguna marca', 'Resultados', 't1', ['E', 'F']],
+  ['AE', 'Marcas mezcladas', 'Resultados', 't1', ['E', 'F']],
+  ['RADAR', 'Completo', 'Resultados', 't1', ['E']],
+  ['RADAR', 'Mixto', 'Resultados', 't1', ['E']],
+  ['RADAR', 'Una calificación', 'Resultados', 't1', ['E']],
+  ['RADAR', 'Valores inválidos', 'Datos', 't1', ['E']],
+  ['PI', 'Guía D-PI4', 'Resultados', 'Casa', ['B']],
+  ['PI', 'CP-180 paso 3', 'Resultados', 'Casa', ['B']],
+  ['PI', 'Errores mixtos', 'Resultados', 'Casa', ['B']]
+];
+// Enteros que ganan el formato en los 28 casos, por matriz (H3 del commit 5; total 88).
+const ENTEROS_CON_FORMATO5 = { BCG: 8, EFI: 2, EFE: 3, MPC: 6, PEYEA: 6, MIE: 0, AE: 35, RADAR: 25, PI: 3 };
+
+// Los 28 casos de la instantánea con la misma forma: matriz, nombre, hojas, mapa, libro y, en las ocho, el diseño por cantidades.
+function casosInstantanea5() {
+  const ocho = CASOS8.filter((c) => !/^Trampa/.test(c.nombre));
+  const pi = casosPIDeEstilos.filter((c) => c.instantanea).map((c) => Object.assign({ matriz: 'PI' }, c));
+  return ocho.concat(pi);
+}
+// Filas (desde 1) de un grupo de una hoja de un caso.
+function filasDeGrupo5(caso, clave, hoja, grupo) {
+  if (caso.matriz === 'PI') {
+    const bloque = bloquesDeLasFilas(caso.hojas[clave]).find((b) => b.titulo === grupo);
+    return bloque === undefined ? [] : rangoDeFilas(bloque.primeraFila, bloque.ultimaFila);
+  }
+  const diseno = caso.diseno[hoja];
+  if (grupo === 'resumen') return diseno.resumen.filter((r) => !diseno.tablas.some((t) => r >= t.enc && r <= t.ult));
+  const tabla = diseno.tablas[Number(grupo.slice(1)) - 1];
+  return tabla === undefined ? [] : rangoDeFilas(tabla.enc + 1, tabla.ult);
+}
+// Celdas que deben llevar 0.00 según la tabla escrita a mano: todo número finito de las columnas listadas y todo número no entero.
+function formateadasPorTabla5(caso, hoja, clave) {
+  const filas = caso.hojas[clave];
+  const set = new Set();
+  GRUPOS_MIXTOS5.filter((g) => g[0] === caso.matriz && caso.nombre.startsWith(g[1]) && g[2] === hoja).forEach(([, , , grupo, letras]) => {
+    filasDeGrupo5(caso, clave, hoja, grupo).forEach((r) => letras.forEach((letra) => {
+      const c = letraDeColumna0(letra + '1');
+      const v = filas[r - 1] === undefined ? undefined : filas[r - 1][c];
+      if (typeof v === 'number' && Number.isFinite(v)) set.add(direccionDe(r, c));
+    }));
+  });
+  celdasExistentes(filas).forEach((c) => { if (typeof c.valor === 'number' && Number.isFinite(c.valor) && !Number.isInteger(c.valor)) set.add(c.direccion); });
+  return set;
+}
+
+prueba('X.72', 'Formato de decimales por columna (FE.16, la regla): en los 28 casos todo número de un grupo con algún no entero lleva 0.00 (enteros incluidos), ningún otro entero, texto ni celda vacía lo lleva, el valor es el de la fila y el cálculo de los grupos no modifica las hojas ni sus bloques', (esperar) => {
+  esperar(errorCasos8 === null && errorCasosEstilos === null, 'no se pudieron armar los casos: ' + errorCasos8 + ' ' + errorCasosEstilos);
+  if (errorCasos8 !== null || errorCasosEstilos !== null) return;
+  const casos = casosInstantanea5();
+  esperar(casos.length === 28, 'debían recorrerse los 28 casos de la instantánea y se recorrieron ' + casos.length);
+  // Todo grupo de la tabla escrita a mano encuentra su caso.
+  GRUPOS_MIXTOS5.forEach(([matriz, prefijo, hoja, grupo]) => esperar(casos.some((c) => c.matriz === matriz && c.nombre.startsWith(prefijo)), 'la tabla de grupos mixtos nombra ' + matriz + ' / ' + prefijo + ' (' + hoja + ', ' + grupo + ') y no hay tal caso'));
+  const fallas = [];
+  const ganan = {};
+  casos.forEach((caso) => HOJAS_DE_ESTILO.forEach(([hoja, clave]) => {
+    const filas = caso.hojas[clave];
+    const donde = caso.matriz + ' / ' + caso.nombre + ', hoja ' + hoja;
+    const mapaHoja = caso.mapa === null ? undefined : caso.mapa[hoja];
+    if (mapaHoja === undefined) { fallas.push(donde + ': el mapa de estilos no trae la hoja'); return; }
+    const formateadas = formateadasPorTabla5(caso, hoja, clave);
+    celdasExistentes(filas).forEach((c) => {
+      const esperado = formateadas.has(c.direccion) ? '0.00' : undefined;
+      const e = estiloDe(mapaHoja, c.direccion);
+      const celda = caso.libro.Sheets[hoja][c.direccion];
+      if (e === undefined || celda === undefined) { fallas.push(donde + ', celda ' + c.direccion + ': falta el estilo del mapa o la celda del libro'); return; }
+      if (esperado === '0.00' && Number.isInteger(c.valor)) ganan[caso.matriz] = (ganan[caso.matriz] || 0) + 1;
+      const que = esperado === undefined ? 'no debía llevar formato' : 'debía llevar el formato 0.00';
+      if (e.formato !== esperado) fallas.push(donde + ', celda ' + c.direccion + ' (valor ' + JSON.stringify(c.valor) + '): ' + que + ' y el mapa trae ' + JSON.stringify(e.formato));
+      if (celda.z !== esperado) fallas.push(donde + ', celda ' + c.direccion + ' (valor ' + JSON.stringify(c.valor) + '): ' + que + ' y el libro trae ' + JSON.stringify(celda.z));
+      if (celda.v !== c.valor) fallas.push(donde + ', celda ' + c.direccion + ': el libro debía traer el valor completo ' + JSON.stringify(c.valor) + ' y trae ' + JSON.stringify(celda.v));
+    });
+  }));
+  // Pureza: con hojas recién armadas (aún sin pasar por mapaDeEstilos), la función no modifica las filas ni la descripción de bloques de ninguna de las nueve matrices.
+  entornoEstilos.libros.forEach((l) => {
+    const hojas = entornoEstilos.app.hojasExportacion(l.matriz, l.datos, l.resultado);
+    const instantanea = () => JSON.stringify([hojas.entrada, hojas.salida, hojas.entrada.bloques, hojas.salida.bloques, hojas.bloques]);
+    const antes = instantanea();
+    entornoEstilos.app.mapaDeEstilos(l.matriz, hojas);
+    if (antes !== instantanea()) fallas.push(l.matriz + ' / ' + l.caso + ': mapaDeEstilos modificó las hojas o sus bloques');
+  });
+  informarLimitado(esperar, fallas);
+  Object.keys(ENTEROS_CON_FORMATO5).forEach((m) => esperar((ganan[m] || 0) === ENTEROS_CON_FORMATO5[m], m + ': debían ganar el formato ' + ENTEROS_CON_FORMATO5[m] + ' números enteros en los casos de la instantánea y ganan ' + (ganan[m] || 0)));
+});
+
+prueba('X.73', 'Formato de decimales por columna (FE.16, sin contagio): Posición, Motricidad, Clasificación, N.º y los textos de trampa no se contagian de la columna de al lado, y cada línea de resumen forma su propio grupo', (esperar) => {
+  esperar(errorCasos8 === null && errorCasosEstilos === null && errorEntorno3 === null, 'no se pudieron armar los casos: ' + errorCasos8 + ' ' + errorCasosEstilos + ' ' + errorEntorno3);
+  if (errorCasos8 !== null || errorCasosEstilos !== null || errorEntorno3 !== null) return;
+  const casos = casosInstantanea5();
+  const fallas = [];
+  const rango = (letra, desde, hasta) => rangoDeFilas(desde, hasta).map((r) => letra + r);
+  const exigir = (caso, hoja, direcciones, conFormato, etiqueta) => direcciones.forEach((d) => {
+    const celda = caso.libro.Sheets[hoja][d];
+    const donde = caso.matriz + ' / ' + caso.nombre + ', hoja ' + hoja + ', celda ' + d + ' (' + etiqueta + ')';
+    if (celda === undefined) { fallas.push(donde + ': la celda no existe'); return; }
+    const e = estiloDe(caso.mapa[hoja] || {}, d);
+    const esperado = conFormato ? '0.00' : undefined;
+    const que = conFormato ? 'debía llevar el formato 0.00' : 'no debía llevar formato';
+    if (e === undefined || e.formato !== esperado) fallas.push(donde + ', valor ' + JSON.stringify(celda.v) + ': ' + que + ' y el mapa trae ' + JSON.stringify(e === undefined ? '(sin estilo)' : e.formato));
+    if (celda.z !== esperado) fallas.push(donde + ', valor ' + JSON.stringify(celda.v) + ': ' + que + ' y el libro trae ' + JSON.stringify(celda.z));
+  });
+  const caso = (matriz, prefijo) => { const c = casos.find((x) => x.matriz === matriz && x.nombre.startsWith(prefijo)); if (c === undefined) fallas.push('falta el caso ' + matriz + ' / ' + prefijo); return c; };
+  const con = (c, f) => { if (c !== undefined) f(c); };
+  // (1) MPC: la Posición del ranking comparte la letra C con "Mi empresa (ponderado)", que tiene decimales; los pesos y los ponderados, con la fila Total, sí.
+  con(caso('MPC', 'Guía 3.1'), (c) => {
+    exigir(c, 'Resultados', rango('C', 2, 6), true, 'Mi empresa (ponderado), con su Total');
+    exigir(c, 'Resultados', rango('C', 9, 11), false, 'Posición del ranking');
+    exigir(c, 'Resultados', rango('B', 2, 6), true, 'Peso, con su Total de 1');
+    exigir(c, 'Resultados', rango('B', 9, 11), true, 'Total del ranking (3.1, 3 y 2.9)');
+    exigir(c, 'Datos', rango('B', 2, 5), true, 'Peso de Datos');
+  });
+  // (2) AE: los dos cortes (4.5 y 4) forman su grupo; Motricidad y Dependencia (enteros) no se contagian aunque comparten la letra B.
+  con(caso('AE', 'Borde'), (c) => {
+    exigir(c, 'Resultados', ['B8', 'B9'], true, 'Corte Y y Corte X');
+    exigir(c, 'Resultados', rango('B', 2, 6), false, 'Motricidad');
+    exigir(c, 'Resultados', rango('C', 2, 6), false, 'Dependencia');
+    exigir(c, 'Resultados', rango('E', 2, 6), true, 'Proyección x, con sus enteros');
+    exigir(c, 'Resultados', rango('F', 2, 6), true, 'Proyección y, con sus enteros');
+    exigir(c, 'Datos', rango('B', 3, 6), false, 'matriz de influencias (enteros; B2 es la diagonal y no existe)');
+  });
+  // (3) PI Casa: el Total de importancias (10) y la Suma de los puntajes ponderados (11.4) comparten la columna Valor; con los dos, el 10 lleva 0.00; con solo el 10, no.
+  const filaDe = (c, etiqueta) => { const filas = c.hojas.salida; const r = filas.findIndex((f) => f[0] === etiqueta); return r < 0 ? 0 : r + 1; };
+  con(caso('PI', 'Guía D-PI4'), (c) => {
+    const total = filaDe(c, 'Total de importancias (E4)');
+    const suma = filaDe(c, 'Suma de los puntajes ponderados (F108)');
+    esperar(total > 0 && suma > 0 && c.hojas.salida[total - 1][1] === 10 && c.hojas.salida[suma - 1][1] === 11.4, 'PI / guía: el Total de importancias debía valer 10 y la Suma de los puntajes ponderados 11.4');
+    if (total > 0 && suma > 0) exigir(c, 'Resultados', ['B' + total, 'B' + suma], true, 'Total de importancias (10) y Suma de los puntajes ponderados (11.4)');
+  });
+  con(caso('PI', 'Casa sin orden'), (c) => {
+    const total = filaDe(c, 'Total de importancias (E4)');
+    const suma = filaDe(c, 'Suma de los puntajes ponderados (F108)');
+    esperar(total > 0 && c.hojas.salida[total - 1][1] === 10 && (suma === 0 || typeof c.hojas.salida[suma - 1][1] !== 'number'), 'PI / Casa sin orden: la Casa debía traer solo el Total de importancias (10) como número');
+    if (total > 0) exigir(c, 'Resultados', ['B' + total], false, 'Total de importancias (10), único número de la columna Valor de la Casa');
+  });
+  // (4) EFI y EFE: Clasificación (enteros) al lado de Peso y Ponderado (decimales) no se contagia.
+  ['EFI', 'EFE'].forEach((m) => con(caso(m, 'Guía'), (c) => {
+    exigir(c, 'Datos', rango('C', 2, 7), true, 'Peso de Datos');
+    exigir(c, 'Datos', rango('D', 2, 7), false, 'Clasificación de Datos');
+    exigir(c, 'Resultados', rango('C', 2, 7), true, 'Peso');
+    exigir(c, 'Resultados', rango('D', 2, 7), false, 'Clasificación');
+    exigir(c, 'Resultados', rango('E', 2, 7), true, 'Ponderado');
+  }));
+  // (5) PI: las columnas N.º y Posición nunca llevan formato.
+  casos.filter((c) => c.matriz === 'PI').forEach((c) => HOJAS_DE_ESTILO.forEach(([hoja, clave]) => bloquesDeLasFilas(c.hojas[clave]).forEach((b) => b.encabezado.forEach((titulo, k) => {
+    if (titulo !== 'N.º' && titulo !== 'Posición') return;
+    exigir(c, hoja, rangoDeFilas(b.primeraFila, b.ultimaFila).filter((r) => hayDato(c.hojas[clave], r, k)).map((r) => direccionDe(r, k)), false, 'columna ' + titulo + ' de "' + b.titulo + '"');
+  }))));
+  // (6) Trampas de texto: una empresa llamada "Peso" y otra "Total" con calificaciones enteras, y una división llamada "Total ingresos" con totales enteros.
+  const mpc = armarCaso8('MPC', 'Trampa de formato: empresas llamadas Peso y Total con calificaciones enteras', { MPC: {
+    factores: [{ nombre: 'Calidad', peso: 0.6 }, { nombre: 'Precio', peso: 0.4 }],
+    empresas: [{ nombre: 'Peso', clasificaciones: [4, 3] }, { nombre: 'Total', clasificaciones: [2, 4] }]
+  } });
+  esperar(mpc !== null, 'el caso de trampa de MPC (empresas Peso y Total) no llega al Exportador');
+  if (mpc !== null) {
+    mpc.matriz = 'MPC';
+    exigir(mpc, 'Datos', ['B2', 'B3'], true, 'Peso de Datos (0.6 y 0.4)');
+    exigir(mpc, 'Datos', ['C2', 'C3'], false, 'calificaciones de la empresa llamada "Peso"');
+    exigir(mpc, 'Datos', ['D2', 'D3'], false, 'calificaciones de la empresa llamada "Total"');
+    exigir(mpc, 'Datos', ['A1', 'B1', 'C1', 'D1'], false, 'encabezados de Datos, entre ellos los nombres "Peso" y "Total"');
+  }
+  const bcg = armarCaso8('BCG', 'Trampa de formato: división llamada Total ingresos con totales enteros', { BCG: { tamanoPor: 'ingresos', divisiones: ['Total ingresos', 'B', 'C', 'D'].map((nombre, i) => ({
+    nombre, ingresos: String([500, 300, 150, 50][i]), utilidades: String([100, 30, 60, 10][i]), participacionRelativa: ['1.80', '0.40', '1.50', '0.30'][i], crecimiento: String([15, 12, 4, 2][i])
+  })) } });
+  esperar(bcg !== null, 'el caso de trampa de BCG (división Total ingresos) no llega al Exportador');
+  if (bcg !== null) {
+    exigir(bcg, 'Datos', rango('D', 2, 5), true, 'Participación relativa, con decimales');
+    exigir(bcg, 'Datos', rango('B', 2, 5), false, 'Ingresos enteros');
+    exigir(bcg, 'Datos', rango('E', 2, 5), false, 'Crecimiento entero');
+    exigir(bcg, 'Resultados', ['B7', 'B8'], false, 'Total ingresos y Total utilidades enteros');
+    exigir(bcg, 'Resultados', rango('C', 2, 5), false, '% de ingresos enteros');
+  }
+  informarLimitado(esperar, fallas);
+});
+
+prueba('X.74', 'Formato de decimales por columna (FE.16, anchos): el ancho sigue el texto que se ve (un entero de un grupo con formato cuenta con dos decimales), en los 28 casos y en un caso con un entero de nueve dígitos junto a un decimal', (esperar) => {
+  esperar(errorCasos8 === null && errorCasosEstilos === null && errorEntorno3 === null, 'no se pudieron armar los casos: ' + errorCasos8 + ' ' + errorCasosEstilos + ' ' + errorEntorno3);
+  if (errorCasos8 !== null || errorCasosEstilos !== null || errorEntorno3 !== null) return;
+  // Ancho esperado de cada columna: texto visible más largo (sin las filas de título de PI) más 3, entre 10 y 46.
+  const anchosDe = (filas, formateadas, filasTitulo) => {
+    const columnas = filas.reduce((m, f) => Math.max(m, f.length), 0);
+    return Array.from({ length: columnas }, (_, c) => {
+      let mayor = 0;
+      filas.forEach((fila, r) => { if (!filasTitulo.has(r + 1) && !sinNulos(fila[c])) mayor = Math.max(mayor, largoVisible(fila[c], formateadas.has(direccionDe(r + 1, c)))); });
+      return Math.min(46, Math.max(10, mayor + 3));
+    });
+  };
+  const fallas = [];
+  casosInstantanea5().forEach((caso) => HOJAS_DE_ESTILO.forEach(([hoja, clave]) => {
+    const filas = caso.hojas[clave];
+    const donde = caso.matriz + ' / ' + caso.nombre + ', hoja ' + hoja;
+    const titulos = new Set(caso.matriz === 'PI' ? bloquesDeLasFilas(filas).map((b) => b.filaTitulo) : []);
+    const esperados = anchosDe(filas, formateadasPorTabla5(caso, hoja, clave), titulos);
+    const mapa = caso.mapa === null || caso.mapa[hoja] === undefined ? undefined : caso.mapa[hoja].columnas;
+    if (JSON.stringify(mapa) !== JSON.stringify(esperados)) fallas.push(donde + ': anchos del mapa, se esperaba ' + JSON.stringify(esperados) + ' y salió ' + JSON.stringify(mapa));
+    const libro = JSON.stringify((caso.libro.Sheets[hoja]['!cols'] || []).map((k) => k.wch));
+    if (libro !== JSON.stringify(esperados)) fallas.push(donde + ': !cols del libro, se esperaba ' + JSON.stringify(esperados) + ' y salió ' + libro);
+  }));
+  informarLimitado(esperar, fallas);
+  // En los 28 casos ninguna columna se ensancha por el formato (sus encabezados ya son más largos); el caso construido de abajo sí la ensancha.
+  // Caso construido: un entero de nueve dígitos junto a un decimal en la columna Ingresos de Datos de BCG: "123456789.00" mide 12 y la columna 15 (y no 12).
+  const ancho = armarCaso8('BCG', 'Ancho: ingresos de nueve dígitos junto a un decimal', { BCG: { tamanoPor: 'ingresos', divisiones: [['A', '123456789'], ['B', '300.5'], ['C', '150'], ['D', '50']].map(([nombre, ingresos], i) => ({
+    nombre, ingresos, utilidades: String([100, 30, 60, 10][i]), participacionRelativa: ['1.80', '0.40', '1.50', '0.30'][i], crecimiento: String([15, 12, 4, 2][i])
+  })) } });
+  esperar(ancho !== null, 'el caso de ingresos de nueve dígitos no llega al Exportador');
+  if (ancho !== null) {
+    const datos = ancho.mapa.Datos;
+    esperar(ancho.hojas.entrada[1][1] === 123456789 && ancho.hojas.entrada[2][1] === 300.5, 'BCG / ancho: Datos B2 debía valer 123456789 y B3 300.5 y valen ' + JSON.stringify([ancho.hojas.entrada[1][1], ancho.hojas.entrada[2][1]]));
+    esperar(datos.columnas[1] === 15, 'BCG / ancho, hoja Datos, columna B (Ingresos): el entero de nueve dígitos se ve "123456789.00" (12 caracteres), así que debía medir 15 y mide ' + datos.columnas[1]);
+    esperar((ancho.libro.Sheets.Datos['!cols'] || [])[1] !== undefined && ancho.libro.Sheets.Datos['!cols'][1].wch === 15, 'BCG / ancho, hoja Datos: el !cols del libro debía traer 15 en la columna B');
+    // Las columnas de enteros sin decimales no cambian: Utilidades (C) y Crecimiento (E) miden lo del texto más largo más 3, con mínimo 10 (los encabezados "Utilidades" y "Crecimiento del mercado (%)" ya fijan sus anchos).
+    esperar(datos.columnas[2] === 13 && datos.columnas[4] === 30, 'BCG / ancho, hoja Datos: las columnas C y E (enteros sin decimales) debían medir 13 y 30 y miden ' + JSON.stringify([datos.columnas[2], datos.columnas[4]]));
+  }
+});
+
+// Exporta PI por el camino real y devuelve el libro capturado y las filas de las dos hojas (para el barrido de X.75).
+function exportarPI5(modificar) {
+  const a = entorno3.app;
+  const pi = instantaneaExportacion.piD4();
+  modificar(pi);
+  a.fijarEstado({ datos: { PI: pi } });
+  const exportacion = a.evaluarExportacionPI(pi);
+  if (exportacion.vacio) return null;
+  const n = entorno3.capturas.length;
+  a.Exportador.exportarXLSX('PI', pi, exportacion);
+  if (entorno3.capturas.length !== n + 1) throw new Error('PI: el Exportador no llamó una vez a XLSX.writeFile');
+  return { libro: entorno3.capturas[n].libro, hojas: a.hojasExportacion('PI', pi, exportacion) };
+}
+// Cuenta los grupos de una hoja: los que llevan formato (algún no entero) y los que no, y los enteros que llevan formato.
+function contarGrupos5(filas, regiones, cuenta) {
+  regiones.forEach((region) => {
+    for (let c = 0; c < region.columnas; c++) {
+      const numeros = region.filas.map((r) => (filas[r - 1] === undefined ? undefined : filas[r - 1][c])).filter((v) => typeof v === 'number' && Number.isFinite(v));
+      if (numeros.length === 0) continue;
+      if (numeros.some((v) => !Number.isInteger(v))) { cuenta.conFormato++; cuenta.enterosFormateados += numeros.filter((v) => Number.isInteger(v)).length; } else cuenta.sinFormato++;
+    }
+  });
+}
+
+prueba('X.75', 'Barrido de decimales por columna (FE.16, semilla 20261221): al menos 200 libros de las ocho y 60 de PI, con enteros solos, decimales mezclados y nombres iguales a etiquetas, cumplen la regla, los anchos y los valores por posición', (esperar) => {
+  esperar(errorEntorno3 === null && errorCasos8 === null, 'no se pudo cargar el entorno: ' + errorEntorno3 + ' ' + errorCasos8);
+  if (errorEntorno3 !== null || errorCasos8 !== null) return;
+  const azar = generador3(20261221);
+  const entero = (min, max) => min + Math.floor(azar() * (max - min + 1));
+  const elegir = (lista) => lista[Math.floor(azar() * lista.length)];
+  const nombres = ['Completo', 'Incompleto', 'Vacío', 'Inválido', 'Total', 'Peso', 'Total ingresos', 'Diagnóstico', 'Cuadrante', 'Corte Y', 'Posición', 'N.º', 'Estado', '1', '', 'A', 'Factor largo '.repeat(6)];
+  const pesos = (n) => { const partes = Array(n).fill(1); for (let i = n; i < 20; i++) partes[entero(0, n - 1)]++; return partes.map((p) => p * 0.05); };
+  const factores = (n, tipos) => pesos(n).map((peso, i) => ({ nombre: elegir(nombres), tipo: tipos[i % 2 === 0 || i < 2 ? i % 2 : entero(0, 1)], peso, clasificacion: entero(1, 4) }));
+  const generar = {
+    BCG: (solos) => ({ BCG: { tamanoPor: elegir(['ingresos', 'utilidades']), divisiones: Array.from({ length: entero(2, 5) }, () => ({
+      nombre: elegir(nombres), ingresos: elegir(solos ? ['500', '300', '150', '50', '1000'] : ['500', '1234,56', '0.5', '75.333', '123456789']), utilidades: elegir(solos ? ['100', '30', '0', '-5'] : ['100', '45.5', '0,125', '-5']),
+      participacionRelativa: elegir(solos ? ['1', '2', '3'] : ['1.80', '0.4', '2,5', '1']), crecimiento: elegir(solos ? ['15', '12', '0', '4'] : ['15', '-3.5', '0', '4.25'])
+    })) } }),
+    EFI: () => ({ EFI: { factores: factores(entero(4, 7), ['fortaleza', 'debilidad']) } }),
+    EFE: () => ({ EFE: { factores: factores(entero(4, 7), ['oportunidad', 'amenaza']) } }),
+    MPC: () => { const f = entero(2, 5); return { MPC: { factores: pesos(f).map((peso) => ({ nombre: elegir(nombres), peso })), empresas: Array.from({ length: entero(2, 4) }, () => ({ nombre: elegir(nombres), clasificaciones: Array.from({ length: f }, () => entero(1, 4)) })) } }; },
+    PEYEA: (solos) => { const eje = (min, max) => Array.from({ length: entero(2, 5) }, () => ({ nombre: elegir(nombres), valor: solos ? String(entero(min, max)) : elegir([String(entero(min, max)), String(entero(min, max)) + '.5', String(entero(min, max))]) })); return { PEYEA: { FF: eje(1, 6), FI: eje(1, 6), VC: eje(-6, -1), EE: eje(-6, -1) } }; },
+    MIE: () => ({ EFI: { factores: factores(entero(4, 6), ['fortaleza', 'debilidad']) }, EFE: { factores: factores(entero(4, 6), ['oportunidad', 'amenaza']) } }),
+    AE: () => { const n = entero(3, 7); return { AE: { variables: Array.from({ length: n }, () => elegir(nombres)), matriz: Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? null : String(entero(0, 4))))), marcas: Array.from({ length: n }, () => elegir(['SI', 'NO', null])) } }; },
+    RADAR: (solos) => ({ RADAR: { calificaciones: Array.from({ length: 56 }, () => elegir(solos ? [null, '0', '1', '2', '3', '4', '5'] : [null, '0', '1', '2', '3', '4', '5', '2.5', '4.5', 'abc'])) } })
+  };
+  const fallas = [];
+  const cuenta = { conFormato: 0, sinFormato: 0, enterosFormateados: 0 };
+  const porMatriz = {};
+  MATRICES8.forEach((matriz) => {
+    for (let i = 1; i <= 80; i++) {
+      const caso = armarCaso8(matriz, 'variante ' + i, generar[matriz](azar() < 0.4));
+      if (caso === null) continue;
+      porMatriz[matriz] = (porMatriz[matriz] || 0) + 1;
+      verificarLibro8(caso, matriz + ', variante ' + i, fallas);
+      HOJAS_DE_ESTILO.forEach(([hoja, clave]) => contarGrupos5(caso.hojas[clave], regionesDe8(caso.diseno[hoja]), cuenta));
+    }
+  });
+  // PI: valores enteros solos o decimales en importancias, duraciones, avances y escala, y objetivos con nombres iguales a etiquetas.
+  const importancias = ['1', '2', '3', '4', '5', '2,5', '3.5', 'abc', ''];
+  const duraciones = ['5', '10', '30', '12.5', '7.25', 'abc'];
+  const avances = ['0', '10', '25.5', '50', '100', 'abc', ''];
+  const escalas = [[9, 5, 3], [3, 2, 1], [9, 3, 1], [2.5, 1.5, 0.5], [1, 1, 1], [4, 2, 1]];
+  let exportadasPI = 0;
+  for (let i = 1; i <= 100; i++) {
+    const salida = exportarPI5((pi) => {
+      const solos = azar() < 0.4;
+      pi.objetivos.forEach((o) => { if (azar() < 0.6) o.importancia = solos ? elegir(['1', '2', '3', '4', '5']) : elegir(importancias); if (azar() < 0.3) o.descripcion = elegir(nombres); });
+      pi.iniciativas[0].actividades.forEach((act) => {
+        if (azar() < 0.5) act.duracion = solos ? elegir(['5', '10', '30']) : elegir(duraciones);
+        act.avances.forEach((av) => { if (azar() < 0.5) av.porcentaje = solos ? elegir(['0', '10', '50', '100']) : elegir(avances); });
+      });
+      if (azar() < 0.5) { const e = elegir(escalas); pi.escala = { fuerte: e[0], moderada: e[1], debil: e[2] }; }
+    });
+    if (salida === null) continue;
+    exportadasPI++;
+    const donde = 'PI, variante ' + i;
+    HOJAS_DE_ESTILO.forEach(([hoja, clave]) => {
+      const filas = salida.hojas[clave];
+      const h = salida.libro.Sheets[hoja];
+      const en = donde + ', hoja ' + hoja;
+      const regiones = regionesDePI(filas);
+      const formateadas = celdasConFormatoEsperadas(filas, regiones);
+      contarGrupos5(filas, regiones, cuenta);
+      const existentes = celdasExistentes(filas);
+      if (Object.keys(h).filter((d) => d[0] !== '!').length !== existentes.length) fallas.push(en + ': debía tener ' + existentes.length + ' celdas y tiene ' + Object.keys(h).filter((d) => d[0] !== '!').length);
+      existentes.forEach((c) => {
+        const celda = h[c.direccion];
+        if (celda === undefined) { fallas.push(en + ', celda ' + c.direccion + ': falta la celda'); return; }
+        const tipo = typeof c.valor === 'number' ? 'n' : (typeof c.valor === 'boolean' ? 'b' : 's');
+        if (celda.t !== tipo || celda.v !== c.valor) fallas.push(en + ', celda ' + c.direccion + ': se esperaba ' + JSON.stringify(c.valor) + ' (tipo ' + tipo + ') y salió ' + JSON.stringify(celda.v) + ' (tipo ' + celda.t + ')');
+        if (celda.t === 's' && celda.v === '' && celda.s !== undefined) fallas.push(en + ', celda ' + c.direccion + ': es una celda de texto vacía con estilo');
+        const esperado = formateadas.has(c.direccion) ? '0.00' : undefined;
+        if (celda.z !== esperado) fallas.push(en + ', celda ' + c.direccion + ' (valor ' + JSON.stringify(c.valor) + '): se esperaba el formato ' + JSON.stringify(esperado) + ' y salió ' + JSON.stringify(celda.z));
+      });
+      const titulos = new Set(bloquesDeLasFilas(filas).map((b) => b.filaTitulo));
+      const columnas = filas.reduce((m, f) => Math.max(m, f.length), 0);
+      const esperados = Array.from({ length: columnas }, (_, c) => {
+        let mayor = 0;
+        filas.forEach((fila, r) => { if (!titulos.has(r + 1) && !sinNulos(fila[c])) mayor = Math.max(mayor, largoVisible(fila[c], formateadas.has(direccionDe(r + 1, c)))); });
+        return Math.min(46, Math.max(10, mayor + 3));
+      });
+      const anchos = JSON.stringify((h['!cols'] || []).map((k) => k.wch));
+      if (anchos !== JSON.stringify(esperados)) fallas.push(en + ', !cols: se esperaba ' + JSON.stringify(esperados) + ' y salió ' + anchos);
+    });
+  }
+  informarLimitado(esperar, fallas);
+  const exportadas8 = MATRICES8.reduce((suma, m) => suma + (porMatriz[m] || 0), 0);
+  if (process.env.MTX_INFORME) console.log('X.75: ' + exportadas8 + ' libros de las ocho ' + JSON.stringify(porMatriz) + ', ' + exportadasPI + ' de PI, grupos con formato ' + cuenta.conFormato + ', sin formato ' + cuenta.sinFormato + ', enteros con formato ' + cuenta.enterosFormateados);
+  esperar(exportadas8 >= 200, 'debían exportarse al menos 200 libros de las ocho y se exportaron ' + exportadas8 + ' (' + JSON.stringify(porMatriz) + ')');
+  MATRICES8.forEach((m) => esperar((porMatriz[m] || 0) >= 10, m + ': debían exportarse al menos 10 variantes y se exportaron ' + (porMatriz[m] || 0)));
+  esperar(exportadasPI >= 60, 'debían exportarse al menos 60 libros de PI y se exportaron ' + exportadasPI);
+  esperar(cuenta.conFormato >= 1 && cuenta.sinFormato >= 1, 'el barrido debía traer grupos con formato y sin formato y trajo ' + cuenta.conFormato + ' y ' + cuenta.sinFormato);
+  esperar(cuenta.enterosFormateados >= 1000, 'debían formatearse al menos 1000 celdas enteras y se formatearon ' + cuenta.enterosFormateados);
 });
 
 // ---------------------------------------------------------------------------
