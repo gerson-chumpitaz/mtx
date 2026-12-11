@@ -1,9 +1,13 @@
 'use strict';
-// Instantánea de lo que escribe el Exportador a Excel (requisito transversal "formato de las exportaciones a Excel", Construction I, commit 1).
-// Es la línea base "antes" de cambiar la librería de hojas de cálculo: guarda, de cada hoja de cada caso, el rango "!ref", cada celda existente
+// Instantánea de lo que escribe el Exportador a Excel (requisito transversal "formato de las exportaciones a Excel", Construction I, commit 1;
+// desde la Construction II, commit 1, con 28 casos). Es la línea base de lo que se escribe: se generó con la librería de hojas anterior (SheetJS
+// 0.20.3) y los valores de las celdas siguen siendo los mismos con la actual (xlsx-js-style 1.2.0) y con la capa de estilos de PI (Construction II,
+// commit 2; el JSON no se regenera con ella, ver la regla H4 en tests/elaboration1.test.js). Guarda, de cada hoja de cada caso, el rango "!ref", cada celda existente
 // con su dirección, su tipo "t" y su valor "v" (y el formato "z" solo si existe), cualquier otra propiedad de la hoja que empiece con "!"
 // (por ejemplo "!cols" o "!merges"), el orden de los nombres de hoja y el nombre de archivo que recibe XLSX.writeFile. Una celda sin dato no
 // existe en el libro y no se serializa; una celda de texto con valor vacío es un defecto y las pruebas la rechazan.
+// Aviso: con la capa de estilos de PI, "--escribir" guardaría también z, !cols, !rows y !merges en los seis casos de PI; el JSON de hoy no los tiene a
+// propósito y la suite no los compara en PI. No lo regenere sin decidir antes qué hacer con ellos.
 //
 // Uso:
 //   node tests/instantanea_exportacion.js --escribir   escribe tests/instantanea_exportacion.json (con la librería que tenga index.html)
@@ -35,7 +39,7 @@ function cargarEntorno() {
   contextoXLSX.XLSX.writeFile = (libro, nombre) => { capturas.push({ libro, nombre }); };
   const contexto = vm.createContext({ console, XLSX: contextoXLSX.XLSX });
   const app = vm.runInContext(
-    scriptPorId(html, 'app') + '\n;({ Exportador, evaluarMatriz, evaluarExportacionPI, piVacio, fijarEstado: (nuevo) => { estado = nuevo; } });',
+    scriptPorId(html, 'app') + '\n;({ Exportador, evaluarMatriz, evaluarExportacionPI, piVacio, hojasExportacion, mapaDeEstilos: mapaDeEstilos, aplicarEstilos: aplicarEstilos, ESTILOS_EXPORTACION: ESTILOS_EXPORTACION, fijarEstado: (nuevo) => { estado = nuevo; } });',
     contexto
   );
   return { app, capturas, XLSX: contextoXLSX.XLSX };
@@ -321,6 +325,7 @@ function generarInstantanea(opciones) {
   const exportar = (matriz, caso, datos, resultado) => {
     const antes = capturas.length;
     const nombre = app.Exportador.exportarXLSX(matriz, datos, resultado);
+    if (opciones && opciones.alCapturar) opciones.alCapturar({ matriz, caso, datos, resultado, libro: capturas[capturas.length - 1] && capturas[capturas.length - 1].libro, app });
     if (capturas.length !== antes + 1) throw new Error(matriz + ' / ' + caso + ': el Exportador no llamó una vez a XLSX.writeFile');
     const captura = capturas[capturas.length - 1];
     if (captura.nombre !== nombre) throw new Error(matriz + ' / ' + caso + ': el nombre devuelto (' + nombre + ') no es el que recibió writeFile (' + captura.nombre + ')');
@@ -355,6 +360,15 @@ function generarInstantanea(opciones) {
   return { casos };
 }
 
+// Los libros que recibe writeFile, sin serializar, de los mismos 28 casos y en el mismo orden, junto con los datos y el resultado con que se
+// armaron y la aplicación cargada (para probar las funciones de estilo del Exportador, Construction II, commit 2). No cambia la instantánea.
+function generarLibros() {
+  const libros = [];
+  let app = null;
+  generarInstantanea({ alCapturar: (info) => { app = info.app; libros.push({ matriz: info.matriz, caso: info.caso, datos: info.datos, resultado: info.resultado, libro: info.libro }); } });
+  return { app, libros };
+}
+
 // La instantánea del archivo ya escrito y vuelto a leer (ver generarInstantanea).
 function generarInstantaneaArchivo(tipo) {
   return generarInstantanea({ idaYVuelta: tipo || 'binary' });
@@ -381,7 +395,7 @@ function tablaDeCobertura(instantanea) {
 // Identificación de cada caso, en el orden del JSON, sin ejecutarlos: la suite la usa para exigir que el JSON y la regeneración los traigan todos.
 const CASOS = MATRICES_CON_DATOS.concat(CASOS_PI, CASOS_AE_SIN_MARCA).map(([matriz, caso]) => ({ matriz, caso }));
 
-module.exports = { generarInstantanea, generarInstantaneaArchivo, serializar, tablaDeCobertura, CASOS, RUTA_JSON };
+module.exports = { generarInstantanea, generarInstantaneaArchivo, generarLibros, cargarEntorno, piD4, serializar, tablaDeCobertura, CASOS, RUTA_JSON };
 
 if (require.main === module) {
   const instantanea = generarInstantanea();

@@ -5987,7 +5987,7 @@ Los casos CP-176 a CP-181 y las pruebas automáticas del Exportador se vuelven a
 1. **[VERIFICAR] Excel de escritorio con los archivos de la nueva librería.** No probado: la apertura sin reparación, los colores, el texto ajustado, los dos decimales y las celdas combinadas. Se verifica en la Construction I y en la Transition.
 2. **[VERIFICAR] Versión base 0.18.5 frente a 0.20.3.** Lo de M4 es recuerdo del juez [PENDIENTE VERIFICAR]; la fuente y la comprobación de integridad del archivo que se incrustará se fijan en la Construction I.
 3. **[VERIFICAR] Peso real de `index.html` tras el cambio.** Solo hay la estimación de D3.
-4. **[VERIFICAR] Colores, medidas y lista de textos de estado.** Son provisionales (los de D4); la lista exacta de textos de estado de cada matriz se toma del Exportador en la Construction II.
+4. **[VERIFICAR] Colores, medidas y lista de textos de estado.** Son provisionales (los de D4); la lista exacta de textos de estado de cada matriz se toma del Exportador en la Construction II. [ATENDIDO para PI en la Construction II, commit 2, 2026-12-10: la lista de textos de estado de PI se tomó de `ETIQUETAS_EXPORTAR_PI` y quedó en la tabla del commit 2; los colores y las medidas siguen siendo provisionales y las otras ocho matrices siguen sin estilos hasta el commit siguiente.]
 5. **[VERIFICAR] Paneles inmovilizados.** Descartados por la librería de D3: Gerson aceptó renunciar a ellos en este trabajo (D2). Si el curso los necesita, exigirían ExcelJS o modificar el XML; sobre eso no hay decisión.
 6. **[VERIFICAR] GE: sin exportación.** Queda fuera hasta que exista la matriz.
 
@@ -6117,4 +6117,94 @@ Los 26 casos anteriores del JSON son idénticos a los de HEAD (comparación prof
 1. **[VERIFICAR] Excel de escritorio.** No se abrió en Excel un archivo de AE con variables sin marca: que una columna sin celdas se muestre como vacía es lo que se espera de un libro sin esas celdas, no algo comprobado en Excel. Lo hace Gerson tras la verificación del juez.
 2. **[VERIFICAR] Alcance de la auditoría.** Son 30 variantes con semilla fija por matriz; no prueba que no exista otro estado alcanzable con una celda de texto vacía.
 3. **[VERIFICAR] Fecha de Lima.** `TZ=America/Lima date +%F` en Git Bash imprimió 2026-12-11 (la zona no se aplicó: la salida decía GMT y las 03:42); con PowerShell y la zona "SA Pacific Standard Time" la fecha de Lima es 2026-12-10, la que se usó en los marcadores de este archivo.
-4. **[VERIFICAR] Comentarios con "26 casos".** El comentario del bloque X.43 a X.47 de `tests/elaboration1.test.js` sigue diciendo "26 casos" y el encabezado de `tests/instantanea_exportacion.js` habla de la línea base de la Construction I; no se tocaron por estar fuera del alcance de este commit.
+4. **[VERIFICAR] Comentarios con "26 casos".** El comentario del bloque X.43 a X.47 de `tests/elaboration1.test.js` sigue diciendo "26 casos" y el encabezado de `tests/instantanea_exportacion.js` habla de la línea base de la Construction I; no se tocaron por estar fuera del alcance de este commit. [RESUELTO en la Construction II, commit 2, 2026-12-10: el comentario del bloque X.43 a X.47 ahora dice "28 casos" y el encabezado de `tests/instantanea_exportacion.js` describe la instantánea actual.]
+
+### Commit 2: capa de estilos de PI
+
+Solo PI recibe estilos. Las otras ocho matrices (BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR) reciben un mapa vacío y se escriben exactamente como antes; sus estilos vienen en el commit siguiente. Mediciones de Claude Code del 2026-12-10.
+
+**Cómo quedó dividido el código** (todo en `index.html`, entre `hojasExportacion` y el objeto `Exportador`, más las funciones de PI de la tarea 1):
+
+| Pieza | Qué hace |
+|---|---|
+| `apilarBloquesPI` | Sigue devolviendo las filas, y además el arreglo trae la propiedad `bloques`: la descripción de cada bloque apilado (título, fila del título, fila del encabezado, primera y última fila de datos, número de columnas y textos del encabezado, filas desde 1). Una propiedad del arreglo no cambia ni un valor ni una posición. |
+| `hojasExportacion` | Solo para PI devuelve además el campo `bloques` con la descripción de las dos hojas (`entrada` para Datos y `salida` para Resultados). Las otras ocho matrices no tienen ese campo. |
+| `ESTILOS_EXPORTACION` | Un solo objeto con toda la paleta y las medidas: colores por parte (`casa`, `cronograma`, `seguimiento`, `errores`, cada uno con oscuro y claro), colores de estado, primer lugar, bordes, altura de banda, anchos, formato decimal, columnas centradas, la parte de cada bloque de PI por hoja y título, y dónde están los estados, los totales y el primer lugar. Para el Módulo 5 se agrega una parte nueva en `partes` y sus bloques en la tabla de bloques. |
+| `mapaDeEstilos(matriz, hojas)` | Función pura, sin librería ni DOM. Para PI devuelve `{ Datos, Resultados }`; para las otras matrices, `{}`. |
+| `mapaHojaPI` | Arma el mapa de una hoja: `celdas` (estilo neutro de cada celda existente por dirección), `columnas` (anchos), `filas` (alturas, por número de fila) y `combinadas` (rangos). |
+| `colorDeEstadoPI` | Da el color de un texto de estado, buscándolo en `ETIQUETAS_EXPORTAR_PI`. |
+| `estiloParaLibreria` y `aplicarEstilos` | Traducen el mapa de una hoja al formato de la librería embebida (propiedad `s` de cada celda, `z`, `!cols`, `!rows` y `!merges`). Solo escriben en celdas que existen. |
+| `Exportador.exportarXLSX` | Arma las hojas, calcula el mapa, lo aplica a cada hoja y después las agrega al libro y lo escribe. |
+
+Un estilo del mapa es un objeto neutro con las claves `relleno`, `texto`, `negrita`, `ajustar`, `vertical`, `horizontal`, `formato` y `bordes` (arriba, abajo, izquierda y derecha, cada uno con `estilo` y `color`).
+
+**Textos de estado y su color (provisional).** Se aplican solo en la hoja Resultados, en la celda Valor de la fila "Estado" del bloque Casa y en las columnas "Estado del rango" (Cronograma por iniciativa), "Estado" (Cronograma por actividad) y "Estado del seguimiento" (Seguimiento). Ningún otro texto recibe color de estado, aunque coincida.
+
+| Color | Relleno y texto | Textos |
+|---|---|---|
+| Verde | C6EFCE y 006100 | Completa, Válido, Calculado |
+| Rojo | FFC7CE y 9C0006 | Inválida, Fecha inicial inválida, Fecha final inválida, Invertido, Excede 365 días, Porcentaje inválido |
+| Amarillo | FFEB9C y 9C5700 | Vacía, Sin orden, Sin rango, Incompleta |
+
+Los textos no se escriben dos veces: cada color lista referencias a `ETIQUETAS_EXPORTAR_PI` (por ejemplo `['rango', 'valido']`), de modo que el color sigue a la etiqueta si esta cambia. La columna "Avisos" de Seguimiento no lleva color de estado.
+
+**Rojo previo.** Con la descripción de bloques de la tarea 1 hecha y antes de escribir `mapaDeEstilos` y `aplicarEstilos`, se corrieron las siete pruebas nuevas: 147 de 154. Fallaron X.52 a X.58, las siete con el mensaje "falta la función mapaDeEstilos en index.html" (X.58, "falta la función aplicarEstilos en index.html"), es decir, por la razón correcta y no por un error de las pruebas.
+
+**Pruebas nuevas.** Usan los seis casos de PI de la instantánea y ocho casos extra que arman con el estado y la evaluación reales (trampa con textos iguales a un estado, empate en el primer lugar, textos muy largos, sin actividades, sin iniciativas, sin objetivos, un solo objetivo y una sola iniciativa, y una iniciativa sin descripción). Los valores esperados se escriben en las pruebas, sin leerlos de las constantes de `index.html`, y los bloques se buscan en las filas, sin leerlos de la descripción de bloques (X.52 comprueba que coinciden). Resultado final: 154 de 154.
+
+| Prueba | Qué comprueba |
+|---|---|
+| X.52 (FE.4) | Los cuatro colores por parte, Errores en rojo, filas de los bloques tomadas de las filas, toda celda existente con estilo y ninguna inexistente con él, también con casos que omiten bloques. |
+| X.53 (FE.5) | Cada texto de estado con su color solo en sus columnas: una hoja Resultados armada a mano con los trece textos y varios textos iguales a un estado en otras columnas, y los casos reales, incluida la trampa en Datos y en Resultados. |
+| X.54 (FE.6) | Los dos totales de la Casa (etiqueta y valor) y todas las filas con Posición 1, con un caso de empate. |
+| X.55 (FE.7) | Formato 0.00 solo en no enteros, con el valor igual al de la instantánea y al del libro. |
+| X.56 (FE.8) | Anchos entre 10 y 46 (el menor medido llega a 10 y el mayor a 46), una banda combinada por bloque de más de una columna, ninguna combinada de una celda ni solapada, y alturas solo en las filas de título. |
+| X.57 (FE.9) | Las columnas N.º y Posición centradas y ninguna otra. |
+| X.58 (aplicación) | En el libro que recibe `writeFile`, cada celda lleva el estilo y el formato del mapa, `!cols`, `!rows` y `!merges` coinciden, ninguna otra celda lleva estilo, y los 22 casos de las otras ocho matrices no traen ningún estilo ni esas tres propiedades. |
+
+**Comparaciones de la instantánea (regla H4).** En los casos de PI, las comparaciones de X.43.21 a X.43.26, X.48 y X.50 dejaron de mirar el formato `z` y las propiedades `!` distintas de `!ref`; siguen mirando existencia de celdas, tipo, valor y rango. En los 22 casos de las otras ocho matrices siguen mirando todo y pasan sin cambios. El JSON no se regeneró. Con esos cambios las seis X.43 de PI y X.50 pasaron de fallar (por `!cols`, `!rows`, `!merges` y `z`) a pasar. También se corrigieron los dos comentarios desactualizados ("26 casos" y el encabezado del generador, que ahora lo dice con su aviso sobre `--escribir`).
+
+**Verificación por acción** (copias temporales fuera del repositorio):
+
+| Cambio hecho | Prueba que falla y celda que nombra |
+|---|---|
+| Color oscuro de la parte Casa de 1F4E79 a 1F4E7A | X.52 (Guía D-PI4, hoja Datos, celda A1, título "Objetivos") y X.54 (hoja Resultados, celda A4, total) |
+| Sin la combinada del bloque Escala | X.56 (Guía D-PI4, hoja Datos: se esperaba A19:B19 y no salió) |
+| Formato 0.00 en todo número | X.55 (Guía D-PI4, hoja Datos, celda A3, valor 1) |
+| El mapa pinta un estado en cualquier columna | X.53 (celdas de la hoja armada a mano y las de la trampa en Datos: B3 "Completa", B4 "Válido", B5 "Calculado") |
+| Combinada de una sola celda (también se combinan los bloques de una columna) | X.56 (Guía D-PI4, hoja Datos: sale A25:A25) |
+
+Con cada cambio falló solo lo indicado (X.52 y X.54 en el primero) y el resto pasó. Las copias se descartaron.
+
+**Propiedades sobre muestras.** Con un script temporal fuera del repositorio y la semilla 20261211, se generaron 48 variantes de PI por el camino real (nombres en blanco y de solo espacios, textos iguales a un estado, fichas vacías, sin actividades, sin avances, sin objetivos, sin iniciativas, rangos invertidos, porcentajes inválidos, valoraciones nulas y todas fuertes) y se compararon con el libro que arma `index.html` de HEAD para los mismos datos. Las 48 se exportaron. Hallazgos: ninguno. En las 48: mismos tipo, valor, número de celdas y rango que HEAD; 10 404 celdas con estilo, todas con valor; ninguna celda de texto vacía; formato 0.00 en todo número no entero y solo en ellos; anchos entre 10 y 46; 520 combinadas, ninguna de una celda, ninguna solapada, ninguna que oculte una celda con dato y cada una con su celda inicial; `!cols` con tantos anchos como columnas. Dos corridas seguidas dieron la misma salida.
+
+**Escritura y relectura.** Los seis casos de PI se escribieron con `XLSX.write` (tipos `binary` y `array`) y se releyeron con `XLSX.read` sin error (12 de 12), con el mismo rango en cada hoja. Los 22 casos de las otras ocho matrices siguen coincidiendo con la instantánea con `z` y propiedades `!` incluidos (X.43.1 a X.43.20, X.43.27 y X.43.28, y X.48 a X.50). Se abrió el `.xlsx` de un caso de PI como archivo comprimido y su `styles.xml` trae los colores, los bordes (grueso y fino), el formato de número 2 (que es 0.00), la alineación con texto ajustado y centrada, y su hoja trae las columnas con ancho, las filas de 22 puntos y las celdas combinadas (por ejemplo `A1:F1`).
+
+**Hallazgo de la librería que cambió el código.** La librería antepone FF al color de relleno al escribirlo, pero escribe tal cual el color de la fuente y el de los bordes: con seis dígitos salía `rgb="006100"` y con ocho, `rgb="FF006100"`. El formato del archivo espera ocho dígitos (ARGB), así que `estiloParaLibreria` escribe el relleno con seis y la fuente y los bordes con ocho.
+
+**Decisiones de implementación.** (a) `apilarBloquesPI` devuelve las filas con la propiedad `bloques` y no una estructura nueva, y el caso `'PI'` de `hojasExportacion` no cambió: las pruebas X.40 y X.41 comparan la salida exacta de `apilarBloquesPI` y el texto exacto de ese caso, y no se podían cambiar. (b) Los textos de estado se referencian en `ETIQUETAS_EXPORTAR_PI` y no se repiten: X.41 exige que "Porcentaje inválido" aparezca una vez en el script. (c) El ancho usa la longitud del texto tal como está (un salto de línea cuenta como un carácter), más 3, entre 10 y 46; el ancho de un texto con saltos de línea puede ser mayor que el de su línea más larga. (d) Las filas de título llevan alineación vertical al centro y los datos arriba. (e) El borde de las filas de total conserva el fino BFBFBF en tres lados y el grueso del color oscuro arriba.
+
+**Revisión adversarial antes de confirmar.** Un subagente con contexto nuevo, al que se le dieron D1 a D4 de este archivo, H1 a H3, la función del mapa y la lista de pruebas, informó que ningún caso de PI alcanzable rompe las reglas a a k de la tarea 4 ni las invariantes (pureza, celdas que existen, nada oculto por una combinada, rango y valores intactos). Lo sustentó con un verificador propio sobre D-PI4 y unos 1 800 estados de PI generados al azar (0 fallas y 0 excepciones; en 1 500 de ellos aparecieron los 7 bloques de Datos y los 8 de Resultados y hubo 74 empates en el primer lugar), con casos extremos a mano (30 iniciativas, un objetivo y una iniciativa, tres iniciativas empatadas, textos de 5 000 caracteres y de 900 saltos de línea) y con la ida y vuelta. Es un informe del subagente, no una medición propia de Claude Code; no se cambió nada a raíz de la revisión.
+
+**Hallazgo existente que no se corrige aquí.** El mismo subagente reportó, y se reprodujo, que un valor numérico demasiado largo llega al libro como número infinito: partiendo de la guía D-PI4, con `objetivos[0].importancia` igual a 400 nueves, `aNumero` devuelve `Infinity`, `hojasExportacionPI` lo escribe y la celda C3 de la hoja Datos sale con `v` igual a `Infinity` (la hoja Resultados no trae ninguna celda no finita). No lo causa esta fase: `hojasExportacionPI` no cambió y el campo no tiene longitud máxima. La capa de estilos solo le pone el formato 0.00 y mide su ancho como "Infinity" (8 caracteres). [VERIFICAR] qué hace Excel con un archivo que trae `Infinity` como valor numérico; el generador de la instantánea rechaza celdas no finitas, pero ningún caso las produce. Propuesta: tratarlo en un commit aparte, que escriba el texto en lugar del número cuando el valor no sea finito.
+
+**Lo que no cambió.** El contenido del script `sheetjs` (SHA-256 `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c`); ningún valor, posición de celda ni rango de ningún caso (lo comprueban la instantánea y la comparación con HEAD de arriba); las otras ocho matrices (sin estilos, sin anchos, sin combinadas); `tests/instantanea_exportacion.json` (SHA-256 `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1`, 28 casos); las pruebas existentes salvo las comparaciones de la regla H4 y los dos comentarios. No hay paneles inmovilizados.
+
+**Cifras.**
+
+| Qué | Antes (3d6c4f0) | Después |
+|---|---|---|
+| Suite `node tests/elaboration1.test.js` | 147 de 147 | 154 de 154 |
+| Tamaño de `index.html` | 663 711 bytes | 677 604 bytes (más 13 893 bytes frente a 663 711, un 2,1 %) |
+| SHA-256 de `index.html` | `b1cf5bccfd47f48194956293af7751a10569d76f26380d5eaf2e4da41a3f5685` | `961e221444f0630c48a9336036204efb8459107f96a1926e9894f8ef8b7c4e25` |
+
+**Puntos [VERIFICAR] de este commit.**
+
+1. **[VERIFICAR] Colores y medidas provisionales.** Son los de D4 y las propuestas del juez para los textos de estado; falta la aprobación de Gerson tras ver los archivos.
+2. **[VERIFICAR] Bordes solo en celdas con dato.** Una celda sin valor no existe y no se pinta: en un bloque, una celda vacía de una fila de datos queda sin borde ni relleno, y en las filas de Errores y de primer lugar el relleno no cubre las celdas sin dato.
+3. **[VERIFICAR] Altura de las filas con texto ajustado.** Solo se fija la de las filas de título (22 puntos); la de las demás la calcula Excel al abrir el archivo, y no se probó que lo haga bien.
+4. **[VERIFICAR] Combinada de una celda.** Es un recuerdo del juez, no comprobado en Excel, que una combinada de una sola celda puede hacer que Excel pida reparar el archivo; por eso nunca se genera, y X.56 lo vigila.
+5. **[VERIFICAR] Columna Avisos sin color.** La columna "Avisos" de Seguimiento no lleva color de estado; es una propuesta del juez.
+6. **[VERIFICAR] Excel de escritorio.** No se abrió ningún archivo en Excel. Solo se comprobó que la librería escribe y relee los libros, y el contenido de `styles.xml` y de la hoja de un caso.
+7. **[VERIFICAR] Textos de estado de D4.** D4 nombraba "Inválido" entre los textos en rojo, y el Exportador de PI no escribe ese texto (escribe "Inválida" y los demás de la tabla); la lista de arriba es la que sale de `ETIQUETAS_EXPORTAR_PI` y de la propuesta del juez.
+8. **[VERIFICAR] El JSON de la instantánea no tiene los formatos ni las propiedades de hoja de PI.** Quien regenere el JSON con `--escribir` los guardará en los seis casos de PI; el aviso está en el encabezado del generador.

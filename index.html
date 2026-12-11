@@ -1961,7 +1961,208 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         default:
           throw new Error('No se puede exportar la matriz ' + matriz + '.');
       }
+      // Solo PI describe sus bloques: las filas de entrada y de salida traen la propiedad "bloques" (ver apilarBloquesPI).
+      if (matriz === 'PI') return { entrada, salida, bloques: { entrada: entrada.bloques, salida: salida.bloques } };
       return { entrada, salida };
+    }
+
+    // ---------------------------------------------------------------------------
+    // Estilos de las exportaciones (requisito transversal "formato de las exportaciones a Excel", Construction II, commit 2). Por ahora solo
+    // PI: las otras ocho matrices reciben un mapa vacío y se escriben como antes. Tres piezas: ESTILOS_EXPORTACION (toda la paleta y las
+    // medidas, con la parte del módulo como clave), mapaDeEstilos (función pura: de las hojas y su descripción de bloques saca, por hoja, el
+    // estilo de cada celda existente, los anchos de columna, las alturas de fila y los rangos combinados) y aplicarEstilos (traduce ese mapa al
+    // formato de la librería). Un estilo del mapa es un objeto neutro con las claves relleno, texto, negrita, ajustar, vertical, horizontal,
+    // formato y bordes (arriba, abajo, izquierda y derecha, cada uno con estilo y color). Los valores son provisionales (D4 de VUP.md).
+    // Solo se estilan celdas que existen: una celda con estilo y sin valor no se escribe, y no se crean celdas de texto vacías para pintarlas.
+    // ---------------------------------------------------------------------------
+
+    const ESTILOS_EXPORTACION = {
+      // Para el Módulo 5: una parte nueva se agrega aquí y en bloquesPI (o en la tabla de bloques de su módulo).
+      partes: {
+        casa: { oscuro: '1F4E79', claro: 'DDEBF7' },
+        cronograma: { oscuro: '548235', claro: 'E2EFDA' },
+        seguimiento: { oscuro: 'C55A11', claro: 'FCE4D6' },
+        errores: { oscuro: 'C00000', claro: 'FFC7CE' }
+      },
+      textoBanda: 'FFFFFF',
+      altoBanda: 22,
+      filaDeError: 'FDECEC',
+      colorBorde: 'BFBFBF',
+      // Provisional. Cada color de estado lista los textos de estado que puede escribir el Exportador de PI, como referencias [grupo, clave] a
+      // ETIQUETAS_EXPORTAR_PI (así el color sigue a la etiqueta si esta cambia y el texto no se escribe dos veces). Se resuelven al usarlos.
+      estados: {
+        verde: { relleno: 'C6EFCE', texto: '006100', etiquetas: [['casa', 'completa'], ['rango', 'valido'], ['actividad', 'completa'], ['seguimiento', 'ok']] },
+        rojo: {
+          relleno: 'FFC7CE', texto: '9C0006',
+          etiquetas: [['casa', 'invalida'], ['rango', 'fechaInicialInvalida'], ['rango', 'fechaFinalInvalida'], ['rango', 'invertido'], ['rango', 'excede365'], ['actividad', 'invalida'], ['seguimiento', 'invalido']]
+        },
+        amarillo: { relleno: 'FFEB9C', texto: '9C5700', etiquetas: [['casa', 'vacia'], ['casa', 'sinOrden'], ['rango', 'sinRango'], ['actividad', 'incompleta']] }
+      },
+      primerLugar: { relleno: 'FFE699', texto: '7F6000' },
+      formatoDecimal: '0.00',
+      anchoMinimo: 10,
+      anchoMaximo: 46,
+      margenAncho: 3,
+      columnasCentradas: ['N.º', 'Posición'],
+      // Parte de cada bloque de PI, por hoja y título (los títulos Objetivos e Iniciativas existen en las dos hojas).
+      bloquesPI: {
+        Datos: { Objetivos: 'casa', Iniciativas: 'casa', Valoraciones: 'casa', Escala: 'casa', 'Iniciativa elegida': 'cronograma', Actividades: 'cronograma', Avances: 'seguimiento' },
+        Resultados: {
+          Casa: 'casa', Objetivos: 'casa', Iniciativas: 'casa', 'Orden de prioridad': 'casa', 'Cronograma por iniciativa': 'cronograma',
+          'Cronograma por actividad': 'cronograma', Seguimiento: 'seguimiento', Errores: 'errores'
+        }
+      },
+      // Dónde están los textos de estado (solo en la hoja Resultados): en el bloque Casa, el valor de la fila cuya etiqueta es "Estado"; en los
+      // otros tres, la columna con ese encabezado. Ningún otro texto recibe color de estado, aunque coincida.
+      estadosPI: {
+        Resultados: { Casa: { etiquetaDeFila: 'Estado' }, 'Cronograma por iniciativa': { columna: 'Estado del rango' }, 'Cronograma por actividad': { columna: 'Estado' }, Seguimiento: { columna: 'Estado del seguimiento' } }
+      },
+      totalesPI: { Casa: ['Total de importancias (E4)', 'Suma de los puntajes ponderados (F108)'] },
+      primerLugarPI: { bloque: 'Orden de prioridad', columna: 'Posición', valor: 1 }
+    };
+
+    function letraDeColumnaExcel(columna) {
+      let n = columna + 1;
+      let letras = '';
+      while (n > 0) {
+        const resto = (n - 1) % 26;
+        letras = String.fromCharCode(65 + resto) + letras;
+        n = Math.floor((n - 1) / 26);
+      }
+      return letras;
+    }
+
+    // Lo que se ve de un valor: el texto, el entero tal cual o el decimal con dos decimales (el formato de número que se le aplica).
+    function largoVisibleExportacion(valor) {
+      if (typeof valor === 'number') return (Number.isInteger(valor) ? String(valor) : valor.toFixed(2)).length;
+      return String(valor).length;
+    }
+
+    // PI: el color de estado (relleno y texto) de un texto de estado, o undefined si el texto no es ninguno de los de ETIQUETAS_EXPORTAR_PI.
+    function colorDeEstadoPI(texto) {
+      const colores = ESTILOS_EXPORTACION.estados;
+      const nombre = Object.keys(colores).find((clave) => colores[clave].etiquetas.some(([grupo, etiqueta]) => ETIQUETAS_EXPORTAR_PI[grupo][etiqueta] === texto));
+      return nombre === undefined ? undefined : colores[nombre];
+    }
+
+    // PI: el mapa de una hoja. "filas" son las filas de la hoja y "bloques" su descripción (ver apilarBloquesPI); las filas se numeran desde 1.
+    function mapaHojaPI(hoja, filas, bloques) {
+      const K = ESTILOS_EXPORTACION;
+      const celdas = {};
+      const alturas = {};
+      const combinadas = [];
+      const hayDato = (fila, columna) => filas[fila - 1] !== undefined && filas[fila - 1][columna] !== null && filas[fila - 1][columna] !== undefined;
+      const direccion = (fila, columna) => letraDeColumnaExcel(columna) + fila;
+      const columnasDeLaHoja = filas.reduce((mayor, fila) => Math.max(mayor, fila.length), 0);
+      const mayorLargo = Array.from({ length: columnasDeLaHoja }, () => 0);
+      const bordesFinos = () => ({
+        arriba: { estilo: 'thin', color: K.colorBorde }, abajo: { estilo: 'thin', color: K.colorBorde },
+        izquierda: { estilo: 'thin', color: K.colorBorde }, derecha: { estilo: 'thin', color: K.colorBorde }
+      });
+      bloques.forEach((bloque) => {
+        const parte = (K.bloquesPI[hoja] || {})[bloque.titulo];
+        const colores = parte === undefined ? undefined : K.partes[parte];
+        const estados = (K.estadosPI[hoja] || {})[bloque.titulo];
+        const totales = K.totalesPI[bloque.titulo] || [];
+        const columnaEstado = estados && estados.columna !== undefined ? bloque.encabezado.indexOf(estados.columna) : -1;
+        const columnaPosicion = bloque.titulo === K.primerLugarPI.bloque ? bloque.encabezado.indexOf(K.primerLugarPI.columna) : -1;
+        // Banda de título: relleno oscuro, texto blanco en negrita, 22 puntos de alto y combinada a lo ancho del bloque (sin combinar si tiene una columna).
+        if (colores !== undefined) {
+          celdas[direccion(bloque.filaTitulo, 0)] = { relleno: colores.oscuro, texto: K.textoBanda, negrita: true, vertical: 'center' };
+          alturas[bloque.filaTitulo] = K.altoBanda;
+          if (bloque.columnas > 1) combinadas.push(direccion(bloque.filaTitulo, 0) + ':' + direccion(bloque.filaTitulo, bloque.columnas - 1));
+        }
+        for (let fila = bloque.filaEncabezado; fila <= bloque.ultimaFila; fila++) {
+          const esEncabezado = fila === bloque.filaEncabezado;
+          const esPrimerLugar = !esEncabezado && columnaPosicion >= 0 && filas[fila - 1][columnaPosicion] === K.primerLugarPI.valor;
+          const esTotal = !esEncabezado && totales.includes(filas[fila - 1][0]);
+          for (let columna = 0; columna < bloque.columnas; columna++) {
+            if (!hayDato(fila, columna)) continue;
+            const valor = filas[fila - 1][columna];
+            mayorLargo[columna] = Math.max(mayorLargo[columna], largoVisibleExportacion(valor));
+            if (colores === undefined) continue;
+            let estilo;
+            if (esEncabezado) {
+              estilo = { relleno: colores.claro, negrita: true, ajustar: true, bordes: { abajo: { estilo: 'thick', color: colores.oscuro } } };
+            } else {
+              estilo = { ajustar: true, vertical: 'top', bordes: bordesFinos() };
+              if (parte === 'errores') estilo.relleno = K.filaDeError;
+              if (esTotal) {
+                estilo.negrita = true;
+                estilo.relleno = colores.claro;
+                estilo.bordes.arriba = { estilo: 'thick', color: colores.oscuro };
+              }
+              const esCeldaDeEstado = estados !== undefined && (estados.etiquetaDeFila !== undefined ? columna === 1 && filas[fila - 1][0] === estados.etiquetaDeFila : columna === columnaEstado);
+              const colorDeEstado = esCeldaDeEstado ? colorDeEstadoPI(valor) : undefined;
+              if (colorDeEstado !== undefined) {
+                estilo.relleno = colorDeEstado.relleno;
+                estilo.texto = colorDeEstado.texto;
+              }
+              if (esPrimerLugar) {
+                estilo.relleno = K.primerLugar.relleno;
+                estilo.texto = K.primerLugar.texto;
+                estilo.negrita = true;
+              }
+              if (typeof valor === 'number' && !Number.isInteger(valor)) estilo.formato = K.formatoDecimal;
+            }
+            if (K.columnasCentradas.includes(bloque.encabezado[columna])) estilo.horizontal = 'center';
+            celdas[direccion(fila, columna)] = estilo;
+          }
+        }
+      });
+      const columnas = mayorLargo.map((largo) => Math.min(K.anchoMaximo, Math.max(K.anchoMinimo, largo + K.margenAncho)));
+      return { celdas, columnas, filas: alturas, combinadas };
+    }
+
+    // Función pura, sin librería ni DOM. "hojas" es lo que devuelve hojasExportacion. Solo PI tiene estilos; las demás matrices: mapa vacío.
+    function mapaDeEstilos(matriz, hojas) {
+      if (matriz !== 'PI' || !hojas.bloques) return {};
+      return { Datos: mapaHojaPI('Datos', hojas.entrada, hojas.bloques.entrada), Resultados: mapaHojaPI('Resultados', hojas.salida, hojas.bloques.salida) };
+    }
+
+    // Traduce un estilo neutro del mapa al objeto de estilo de la librería embebida (xlsx-js-style). El relleno va con seis dígitos (la librería
+    // le antepone FF al escribirlo); el color de la fuente y el de los bordes van con ocho (FF y los seis), porque la librería los escribe tal cual
+    // y el formato del archivo espera ARGB (medido: con seis dígitos escribía rgb="006100", y con ocho rgb="FF006100").
+    function estiloParaLibreria(estilo) {
+      const salida = {};
+      if (estilo.relleno) salida.fill = { patternType: 'solid', fgColor: { rgb: estilo.relleno } };
+      if (estilo.texto || estilo.negrita) {
+        salida.font = {};
+        if (estilo.negrita) salida.font.bold = true;
+        if (estilo.texto) salida.font.color = { rgb: 'FF' + estilo.texto };
+      }
+      if (estilo.bordes) {
+        salida.border = {};
+        [['arriba', 'top'], ['abajo', 'bottom'], ['izquierda', 'left'], ['derecha', 'right']].forEach(([lado, clave]) => {
+          if (estilo.bordes[lado]) salida.border[clave] = { style: estilo.bordes[lado].estilo, color: { rgb: 'FF' + estilo.bordes[lado].color } };
+        });
+      }
+      if (estilo.ajustar || estilo.vertical || estilo.horizontal) {
+        salida.alignment = {};
+        if (estilo.ajustar) salida.alignment.wrapText = true;
+        if (estilo.vertical) salida.alignment.vertical = estilo.vertical;
+        if (estilo.horizontal) salida.alignment.horizontal = estilo.horizontal;
+      }
+      return salida;
+    }
+
+    // Escribe el mapa de una hoja en la hoja de la librería: estilo y formato solo en las celdas que existen, anchos, alturas y combinadas.
+    function aplicarEstilos(hoja, mapaHoja) {
+      if (!mapaHoja) return;
+      Object.keys(mapaHoja.celdas).forEach((direccion) => {
+        const celda = hoja[direccion];
+        if (celda === undefined) return;
+        celda.s = estiloParaLibreria(mapaHoja.celdas[direccion]);
+        if (mapaHoja.celdas[direccion].formato) celda.z = mapaHoja.celdas[direccion].formato;
+      });
+      if (mapaHoja.columnas.length > 0) hoja['!cols'] = mapaHoja.columnas.map((ancho) => ({ wch: ancho }));
+      const filasConAltura = Object.keys(mapaHoja.filas);
+      if (filasConAltura.length > 0) {
+        const alturas = [];
+        filasConAltura.forEach((fila) => { alturas[Number(fila) - 1] = { hpt: mapaHoja.filas[fila] }; });
+        hoja['!rows'] = alturas;
+      }
+      if (mapaHoja.combinadas.length > 0) hoja['!merges'] = mapaHoja.combinadas.map((rango) => XLSX.utils.decode_range(rango));
     }
 
     const Exportador = {
@@ -1972,9 +2173,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           throw new Error('La librería de Excel no está disponible.');
         }
         const hojas = hojasExportacion(matriz, datos, resultado);
+        const estilos = mapaDeEstilos(matriz, hojas);
         const libro = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(libro, XLSX.utils.aoa_to_sheet(hojas.entrada), 'Datos');
-        XLSX.utils.book_append_sheet(libro, XLSX.utils.aoa_to_sheet(hojas.salida), 'Resultados');
+        const hojaDatos = XLSX.utils.aoa_to_sheet(hojas.entrada);
+        const hojaResultados = XLSX.utils.aoa_to_sheet(hojas.salida);
+        aplicarEstilos(hojaDatos, estilos.Datos);
+        aplicarEstilos(hojaResultados, estilos.Resultados);
+        XLSX.utils.book_append_sheet(libro, hojaDatos, 'Datos');
+        XLSX.utils.book_append_sheet(libro, hojaResultados, 'Resultados');
         const nombreArchivo = 'Mtx-' + matriz + '.xlsx';
         XLSX.writeFile(libro, nombreArchivo);
         return nombreArchivo;
@@ -2691,13 +2897,23 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
 
     // PI: apila los bloques de una hoja, cada uno [título, encabezado, filas]. Omite los que no tienen filas y deja una fila vacía entre
-    // un bloque y el siguiente, sin filas vacías al principio ni al final.
+    // un bloque y el siguiente, sin filas vacías al principio ni al final. Devuelve las filas; además, el arreglo lleva la propiedad
+    // "bloques" con la descripción de cada bloque apilado (la capa de estilos la usa para ubicarlos): título, número de fila (desde 1) del
+    // título y del encabezado, primera y última fila de datos, número de columnas y textos del encabezado. Una propiedad del arreglo no
+    // cambia ni un valor ni una posición de las filas.
     function apilarBloquesPI(bloques) {
       const filas = [];
+      const descripcion = [];
       bloques.filter((bloque) => bloque[2].length > 0).forEach((bloque, i) => {
         if (i > 0) filas.push([]);
+        const filaTitulo = filas.length + 1;
         filas.push([bloque[0]], bloque[1], ...bloque[2]);
+        descripcion.push({
+          titulo: bloque[0], filaTitulo, filaEncabezado: filaTitulo + 1, primeraFila: filaTitulo + 2, ultimaFila: filaTitulo + 1 + bloque[2].length,
+          columnas: bloque[1].length, encabezado: bloque[1].slice()
+        });
       });
+      filas.bloques = descripcion;
       return filas;
     }
 
