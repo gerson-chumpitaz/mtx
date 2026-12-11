@@ -1871,7 +1871,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     };
 
     // ---------------------------------------------------------------------------
-    // Exportador (SheetJS Community Edition, embebido arriba)
+    // Exportador (xlsx-js-style 1.2.0, base SheetJS Community Edition 0.18.5, embebida arriba)
     // ---------------------------------------------------------------------------
 
     function hojasExportacion(matriz, datos, resultado) {
@@ -1927,7 +1927,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             .concat(datos.matriz.map((fila, i) => [nombres[i]].concat(fila.map((celda, j) => (i === j ? null : n(celda))))));
           salida = [['Variable', 'Motricidad', 'Dependencia', 'Cuadrante', 'Proyección x', 'Proyección y', 'Marca']]
             .concat(resultado.variables.map((v) => [v.nombre, v.motricidad, v.dependencia, v.cuadrante, v.proyeccion.x, v.proyeccion.y,
-              v.marca === 'SI' ? 'SÍ' : (v.marca === 'NO' ? 'NO' : '')]))
+              v.marca === 'SI' ? 'SÍ' : (v.marca === 'NO' ? 'NO' : null)]))
             .concat([[], ['Corte Y', resultado.corteY], ['Corte X', resultado.corteX]]);
           break;
         }

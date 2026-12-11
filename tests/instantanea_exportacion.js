@@ -191,14 +191,17 @@ const matrizAE2 = () => [
 const enTexto = (matriz) => matriz.map((fila) => fila.map((v) => (v === null ? null : String(v))));
 const datosAE = () => ({ variables: ['V1', 'V2', 'V3', 'V4'], matriz: enTexto(matrizAE1()), marcas: ['SI', 'NO', 'NO', 'SI'] });
 // Borde de AE: las calificaciones solo pueden ser enteros de 0 a 4 (calificacionAEValida), así que no admite decimales; los decimales de la
-// hoja Resultados (motricidad, dependencia y proyecciones) sí se ejercitan. Cinco variables y una sin nombre. Todas llevan marca: una variable sin
-// marca (null) hace que el Exportador escriba una celda de texto vacía en la columna Marca de Resultados, que es el defecto que esta instantánea
-// rechaza; ese caso no se incluye en la línea base y queda anotado como hallazgo.
+// hoja Resultados (motricidad, dependencia y proyecciones) sí se ejercitan. Cinco variables y una sin nombre. Todas llevan marca. El caso de AE sin
+// marca (null, el estado normal hasta que el usuario elige SÍ o NO) ya está incluido: son los dos casos de CASOS_AE_SIN_MARCA, más abajo, que
+// vigilan que la columna Marca de Resultados no tenga celdas de texto vacías (requisito transversal de formato, Construction II, commit 1).
 const datosBordeAE = () => ({
   variables: [NOMBRE_ENIE, '', TEXTO_LARGO, 'Capacitación del año', 'Gestión ñ'],
   matriz: enTexto(matrizAE2()),
   marcas: ['SI', 'NO', 'NO', 'SI', 'NO']
 });
+
+// Las cuatro variables y la matriz de la prueba X.6, con las marcas que se indiquen (null = sin marca).
+const datosAESinMarca = (marcas) => ({ variables: ['V1', 'V2', 'V3', 'V4'], matriz: enTexto(matrizAE1()), marcas });
 
 const datosAnchoAE = () => ({ variables: Array.from({ length: MARCAS_ANCHO }, () => ''), matriz: enTexto(matrizAEAncho()), marcas: Array.from({ length: MARCAS_ANCHO }, (_, i) => (i % 2 === 0 ? 'SI' : 'NO')) });
 
@@ -298,6 +301,13 @@ const CASOS_PI = [
   ['PI', 'Errores mixtos (% abc, fecha inexistente, rango invertido, duración en texto)', () => piErroresMixtos()]
 ];
 
+// Requisito transversal de formato, Construction II, commit 1: AE con variables sin marca. Se procesan después de CASOS_PI para que el orden de los
+// 26 casos anteriores y sus números X.43.1 a X.43.26 no cambien (estos son X.43.27 y X.43.28).
+const CASOS_AE_SIN_MARCA = [
+  ['AE', 'Sin ninguna marca (cuatro variables, la columna Marca de Resultados sin celdas)', () => ({ AE: datosAESinMarca([null, null, null, null]) })],
+  ['AE', 'Marcas mezcladas (SÍ, sin marca, NO, sin marca)', () => ({ AE: datosAESinMarca(['SI', null, 'NO', null]) })]
+];
+
 // ---------------------------------------------------------------------------
 
 // Sin argumento: serializa el libro en memoria que recibe writeFile. Con { idaYVuelta: tipo }: escribe ese libro con XLSX.write (type: tipo, por
@@ -322,13 +332,15 @@ function generarInstantanea(opciones) {
     casos.push(Object.assign({ matriz, caso }, serializarLibro(libro, captura.nombre)));
   };
 
-  MATRICES_CON_DATOS.forEach(([matriz, caso, fabrica]) => {
+  const exportarConDatos = ([matriz, caso, fabrica]) => {
     app.fijarEstado({ datos: fabrica() });
     const evaluacion = app.evaluarMatriz(matriz);
     // Solo se incluyen casos que llegan al Exportador: exportarActiva exporta únicamente con el estado "ok".
     if (evaluacion.estado !== 'ok') throw new Error(matriz + ' / ' + caso + ': no llega al Exportador (estado ' + evaluacion.estado + '): ' + JSON.stringify(evaluacion.errores));
     exportar(matriz, caso, evaluacion.datos, evaluacion.resultado);
-  });
+  };
+
+  MATRICES_CON_DATOS.forEach(exportarConDatos);
 
   CASOS_PI.forEach(([matriz, caso, fabrica]) => {
     const pi = fabrica ? fabrica() : piCP181(app.piVacio);
@@ -337,6 +349,8 @@ function generarInstantanea(opciones) {
     if (exportacion.vacio) throw new Error(matriz + ' / ' + caso + ': el módulo está vacío y no se exporta');
     exportar(matriz, caso, pi, exportacion);
   });
+
+  CASOS_AE_SIN_MARCA.forEach(exportarConDatos);
 
   return { casos };
 }
@@ -365,7 +379,7 @@ function tablaDeCobertura(instantanea) {
 }
 
 // Identificación de cada caso, en el orden del JSON, sin ejecutarlos: la suite la usa para exigir que el JSON y la regeneración los traigan todos.
-const CASOS = MATRICES_CON_DATOS.concat(CASOS_PI).map(([matriz, caso]) => ({ matriz, caso }));
+const CASOS = MATRICES_CON_DATOS.concat(CASOS_PI, CASOS_AE_SIN_MARCA).map(([matriz, caso]) => ({ matriz, caso }));
 
 module.exports = { generarInstantanea, generarInstantaneaArchivo, serializar, tablaDeCobertura, CASOS, RUTA_JSON };
 

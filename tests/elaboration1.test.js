@@ -1658,8 +1658,8 @@ prueba('X.3', 'Límites documentados como [VERIFICAR]: la Vista puede avisarlos'
   esperar(bcgLimite.divisiones[0].cuadrante === 'Estrella' && bcgLimite.divisiones[0].enLimite === true, 'BCG en el umbral: Estrella y enLimite');
 });
 
-// Exportador: se prueba con la copia de SheetJS que está embebida en index.html.
-prueba('X.4', 'Exportador: genera las hojas "Datos" y "Resultados" con SheetJS embebido', (esperar, igual) => {
+// Exportador: se prueba con la copia de la librería de hojas que está embebida en index.html.
+prueba('X.4', 'Exportador: genera las hojas "Datos" y "Resultados" con la librería embebida (xlsx-js-style)', (esperar, igual) => {
   const contexto = vm.createContext({ console });
   vm.runInContext(scriptPorId('sheetjs'), contexto);
   esperar(contexto.XLSX && contexto.XLSX.version === '0.18.5' && contexto.XLSX.style_version === '1.2.0', 'xlsx-js-style 1.2.0 (base SheetJS 0.18.5) debía cargarse desde el script embebido: XLSX.version "0.18.5" y XLSX.style_version "1.2.0"');
@@ -4927,6 +4927,45 @@ prueba('X.50', 'Escritura de la librería (FE.3): el rango !ref de cada hoja de 
   if (guia === undefined) return;
   const refs = guia.hojas.map((h) => h.nombre + ' ' + h.ref);
   esperar(JSON.stringify(refs) === JSON.stringify(['Datos A1:J45', 'Resultados A1:I47']), 'PI / Guía D-PI4 completo: se esperaba ["Datos A1:J45","Resultados A1:I47"] y salió ' + JSON.stringify(refs));
+});
+
+// ---------------------------------------------------------------------------
+// Requisito transversal "formato de las exportaciones a Excel", Construction II, commit 1: AE sin marca (X.51). Una variable sin marca (null, el
+// estado normal hasta que el usuario elige SÍ o NO) no debe escribir nada en la columna Marca (G) de Resultados: una celda sin dato no existe
+// (CP-179). Antes del arreglo, el Exportador escribía una celda de texto con valor vacío. Los dos casos son los últimos de la instantánea
+// (X.43.27 y X.43.28); sus marcas se repiten aquí a propósito, para que el valor esperado no salga del propio generador.
+// ---------------------------------------------------------------------------
+
+prueba('X.51', 'AE sin marca: la columna Marca de Resultados no tiene celda en las variables sin marca y trae SÍ o NO en las demás, en el JSON y en la regeneración', (esperar) => {
+  esperar(errorInstantaneaEsperada === null, 'no se pudo leer tests/instantanea_exportacion.json: ' + errorInstantaneaEsperada);
+  esperar(errorInstantaneaObtenida === null, 'no se pudo regenerar la instantánea: ' + errorInstantaneaObtenida);
+  if (errorInstantaneaEsperada !== null || errorInstantaneaObtenida !== null) return;
+  const casosAE = [
+    { matriz: 'AE', caso: 'Sin ninguna marca (cuatro variables, la columna Marca de Resultados sin celdas)', marcas: [null, null, null, null] },
+    { matriz: 'AE', caso: 'Marcas mezcladas (SÍ, sin marca, NO, sin marca)', marcas: ['SI', null, 'NO', null] }
+  ];
+  const origenes = [['JSON', instantaneaEsperada], ['regeneración', instantaneaObtenida]];
+  casosAE.forEach((definicion) => origenes.forEach(([origen, instantanea]) => {
+    const donde = definicion.matriz + ' / ' + definicion.caso + ' (' + origen + ')';
+    const caso = casoDe(instantanea, definicion);
+    esperar(caso !== undefined, donde + ': no trae el caso');
+    if (caso === undefined) return;
+    const hoja = caso.hojas.find((h) => h.nombre === 'Resultados');
+    esperar(hoja !== undefined, donde + ': falta la hoja Resultados');
+    if (hoja === undefined) return;
+    const en = donde + ', hoja Resultados';
+    esperar(hoja.ref === 'A1:G8', en + ', rango !ref: se esperaba "A1:G8" y salió ' + JSON.stringify(hoja.ref));
+    const esperadas = { G1: { t: 's', v: 'Marca' } };
+    definicion.marcas.forEach((marca, i) => {
+      if (marca !== null) esperadas['G' + (i + 2)] = { t: 's', v: marca === 'SI' ? 'SÍ' : 'NO' };
+    });
+    Object.keys(esperadas).forEach((d) => {
+      esperar(JSON.stringify(hoja.celdas[d]) === JSON.stringify(esperadas[d]), en + ', celda ' + d + ': se esperaba ' + verCelda(esperadas[d]) + ' y salió ' + verCelda(hoja.celdas[d]));
+    });
+    Object.keys(hoja.celdas).filter((d) => d[0] === 'G' && !(d in esperadas)).forEach((d) => {
+      esperar(false, en + ', celda ' + d + ': se esperaba ' + verCelda(undefined) + ' y salió ' + verCelda(hoja.celdas[d]) + ' (una variable sin marca no debe escribir celda)');
+    });
+  }));
 });
 
 // ---------------------------------------------------------------------------

@@ -6023,7 +6023,7 @@ Se obtuvo con `npm pack xlsx-js-style@1.2.0` en una carpeta temporal nueva fuera
 | Aviso de derechos dentro de `xlsx.min.js` | ninguno; solo el banner |
 | `LICENSE` del paquete | 11 355 bytes, Apache-2.0, "Copyright (C) 2012-present SheetJS LLC"; `package.json` declara `"license": "Apache-2.0"` |
 
-Lo que se incrustó: el contenido del script `sheetjs` ahora es un comentario de procedencia de 12 líneas (1 192 bytes) y las dos primeras líneas de `dist/xlsx.min.js`, sin la tercera (la del mapa de fuente) y sin ninguna otra modificación. El script conserva su id y sus etiquetas. Todo el texto de `index.html` anterior a la etiqueta de apertura del script `sheetjs` y posterior a su cierre quedó byte por byte igual: SHA-256 del texto anterior `7a03f8b8a3386f817e8dada092ec58cc3784efdcd42374c1a0548c3ac9f5382c` y del posterior `b07d480aedd6903bf07fe81275d448d6785929de44f5216bb53aadbe4b354195`, iguales en HEAD y después del cambio. El SHA-256 del código incrustado (`1148841e4349d9faed31de694003fd696fb34a249e9d0db53985da57c83b9fae`) es el de las dos primeras líneas de `dist/xlsx.min.js`.
+Lo que se incrustó: el contenido del script `sheetjs` ahora es un comentario de procedencia de 12 líneas (1 192 bytes) y las dos primeras líneas de `dist/xlsx.min.js`, sin la tercera (la del mapa de fuente) y sin ninguna otra modificación. El script conserva su id y sus etiquetas. Todo el texto de `index.html` anterior a la etiqueta de apertura del script `sheetjs` y posterior a su cierre quedó byte por byte igual: SHA-256 del texto anterior `7a03f8b8a3386f817e8dada092ec58cc3784efdcd42374c1a0548c3ac9f5382c` y del posterior `b07d480aedd6903bf07fe81275d448d6785929de44f5216bb53aadbe4b354195`, iguales en HEAD y después del cambio. El SHA-256 del código incrustado (`1148841e4349d9faed31de694003fd696fb34a249e9d0db53985da57c83b9fae`) es el de las dos primeras líneas de `dist/xlsx.min.js`. [CORREGIDO en la Construction II, 2026-12-10: entre `/*` y `*/` hay 1 190 bytes; los 1 192 incluyen los dos saltos de línea que rodean el comentario (el que sigue a la etiqueta de apertura y el que sigue a `*/`). Medido sobre el bloque `sheetjs` de HEAD.]
 
 ### Tamaño de `index.html`
 
@@ -6033,7 +6033,7 @@ Lo que se incrustó: el contenido del script `sheetjs` ahora es un comentario de
 | Después | 663 676 |
 | Diferencia | menos 525 998 (44,2 %) |
 
-El bloque del script `sheetjs`, de la etiqueta de apertura a la de cierre, pasó de 952 202 a 426 204 bytes. D3 de la Elaboration daba 952 205 bytes para el SheetJS embebido y estimaba "unos 662 000" para `index.html`; antes de esta fase el juez precisó la estimación en 662 000 a 663 000. Lo medido es 3 bytes menos en el bloque anterior (no se investigó de dónde sale la diferencia) y 676 bytes más que el extremo alto de la estimación (1 676 más que 662 000); el comentario de procedencia nuevo mide 1 192 bytes. El bloque ocupa ahora las líneas 238 a 253 (antes 238 a 268), por eso lo que sigue se desplazó 15 líneas.
+El bloque del script `sheetjs`, de la etiqueta de apertura a la de cierre, pasó de 952 202 a 426 204 bytes. D3 de la Elaboration daba 952 205 bytes para el SheetJS embebido y estimaba "unos 662 000" para `index.html`; antes de esta fase el juez precisó la estimación en 662 000 a 663 000. Lo medido es 3 bytes menos en el bloque anterior (no se investigó de dónde sale la diferencia) y 676 bytes más que el extremo alto de la estimación (1 676 más que 662 000); el comentario de procedencia nuevo mide 1 192 bytes. El bloque ocupa ahora las líneas 238 a 253 (antes 238 a 268), por eso lo que sigue se desplazó 15 líneas. [CORREGIDO en la Construction II, 2026-12-10: la diferencia de 3 bytes sí se investigó. Los 952 205 bytes de D3 son las líneas 238 a 268 de `index.html` con su sangría de dos espacios y su salto de línea final; los 952 202 son de etiqueta a etiqueta; los 3 bytes son esa sangría y ese salto. Medido sobre `git show 8519c20:index.html`. Y el comentario de procedencia mide 1 190 bytes entre `/*` y `*/`; los 1 192 de este párrafo incluyen los dos saltos de línea que lo rodean.]
 
 ### Pruebas
 
@@ -6050,12 +6050,12 @@ La Elaboration pedía FE.1 "en las nueve matrices exportables y en casos complet
 
 ### Hallazgo existente que no se corrige aquí
 
-En `hojasExportacion`, una variable de AE sin marca (`null`) escribe una cadena vacía en la columna Marca de Resultados: una celda de texto vacía, el defecto que CP-179 y X.45 rechazan. Reproducción hecha con la librería nueva: AE con las cuatro variables de la prueba X.6 y ninguna marca llega al Exportador con estado "ok", la hoja Resultados mide A1:G8 y las celdas G2, G3, G4 y G5 salen como `{"v":"","t":"s"}`. El juez la había reproducido antes (celdas G2 y G3 de Resultados, según su constancia; no se repitió con la librería anterior). La instantánea no incluye ese caso. Propuesta: corregirlo como primer commit de la Construction II, de modo que una variable sin marca no escriba ninguna celda, y agregar entonces el caso a la instantánea.
+En `hojasExportacion`, una variable de AE sin marca (`null`) escribe una cadena vacía en la columna Marca de Resultados: una celda de texto vacía, el defecto que CP-179 y X.45 rechazan. Reproducción hecha con la librería nueva: AE con las cuatro variables de la prueba X.6 y ninguna marca llega al Exportador con estado "ok", la hoja Resultados mide A1:G8 y las celdas G2, G3, G4 y G5 salen como `{"v":"","t":"s"}`. El juez la había reproducido antes (celdas G2 y G3 de Resultados, según su constancia; no se repitió con la librería anterior). La instantánea no incluye ese caso. Propuesta: corregirlo como primer commit de la Construction II, de modo que una variable sin marca no escriba ninguna celda, y agregar entonces el caso a la instantánea. [RESUELTO en la Construction II, 2026-12-10: corregido en el commit 1 de la Construction II, que escribe `null` en lugar de la cadena vacía y agrega los dos casos a la instantánea. Ver la sección "Construction II del requisito transversal".]
 
 ### Lo que no se cambió
 
-- **El comentario de `index.html` "Exportador (SheetJS Community Edition, embebido arriba)"** (línea 1889 en HEAD, línea 1874 después del cambio) queda como está: esta fase solo puede tocar el script `sheetjs`. Ahora es inexacto, porque la librería embebida es xlsx-js-style 1.2.0 (base SheetJS Community 0.18.5); se corrige en la Construction II.
-- El título de la prueba X.4 sigue diciendo "con SheetJS embebido".
+- **El comentario de `index.html` "Exportador (SheetJS Community Edition, embebido arriba)"** (línea 1889 en HEAD, línea 1874 después del cambio) queda como está: esta fase solo puede tocar el script `sheetjs`. Ahora es inexacto, porque la librería embebida es xlsx-js-style 1.2.0 (base SheetJS Community 0.18.5); se corrige en la Construction II. [RESUELTO en la Construction II, 2026-12-10: el comentario ahora dice "Exportador (xlsx-js-style 1.2.0, base SheetJS Community Edition 0.18.5, embebida arriba)".]
+- El título de la prueba X.4 sigue diciendo "con SheetJS embebido". [RESUELTO en la Construction II, 2026-12-10: el título ahora es "Exportador: genera las hojas "Datos" y "Resultados" con la librería embebida (xlsx-js-style)" y el comentario previo a X.4 ya no nombra a SheetJS.]
 - `tests/instantanea_exportacion.json`, `hojasExportacion` y `Exportador`.
 
 ### Puntos [VERIFICAR] de esta fase
@@ -6065,3 +6065,56 @@ En `hojasExportacion`, una variable de AE sin marca (`null`) escribe una cadena 
 3. **[VERIFICAR] Excel de escritorio.** Falta abrir un archivo exportado con la librería nueva en Excel de escritorio: lo hace Gerson tras la verificación del juez.
 4. **[VERIFICAR] El escritor en un navegador real.** X.48 a X.50 escriben y leen con la misma librería dentro de Node; no se probó todavía la descarga ni la escritura en un navegador real: lo hace el juez.
 5. De la lista de la Elaboration, el punto 2 (fuente e integridad de la librería) y el punto 3 (peso real de `index.html`) quedan atendidos con las tablas de esta sección; los demás siguen abiertos.
+
+## Construction II del requisito transversal: formato de las exportaciones a Excel
+
+Objetivo de esta fase: agregar el formato (estilos, anchos y colores) a las exportaciones sin cambiar los valores que se escriben. El commit 1 no agrega ningún estilo: corrige un defecto del Exportador de AE y lo deja vigilado por la instantánea. Las mediciones son de Claude Code, hechas el 2026-12-10 con las herramientas de la sesión.
+
+### Commit 1: arreglo de AE sin marca y vigilancia en la instantánea
+
+**El defecto y su corrección.** En `hojasExportacion`, rama AE, la columna Marca de la hoja Resultados se armaba con `v.marca === 'SI' ? 'SÍ' : (v.marca === 'NO' ? 'NO' : '')`. Una variable sin marca (`null`, el estado normal hasta que el usuario elige SÍ o NO) escribía una cadena vacía, y `aoa_to_sheet` la convertía en una celda de texto con valor vacío, que CP-179 y la prueba X.45 rechazan. Ahora la expresión termina en `null`: la celda no existe. Es el único cambio de lógica de `index.html` (línea 1930); el otro es el comentario de la línea 1874, que ahora dice "Exportador (xlsx-js-style 1.2.0, base SheetJS Community Edition 0.18.5, embebida arriba)". Con `null` y no con `undefined`: se comprobó ejecutando contra el script `sheetjs` embebido que `aoa_to_sheet([['a'], ['x', null]])` mide A1:B2 y con `undefined` mide A1:A2, y que `aoa_to_sheet([['a'], [null]])` mide A1:A2 y con `undefined` mide A1. Con `null` el rango se conserva y la celda no existe; con `undefined` el rango podía encogerse.
+
+**Los dos casos nuevos de la instantánea.** Se agregan en una tercera lista del generador (`CASOS_AE_SIN_MARCA`) que se procesa después de los de PI, de modo que los 26 casos anteriores conservan su orden y sus números X.43.1 a X.43.26. Los dos usan las cuatro variables V1 a V4 y la matriz de la prueba X.6, por el camino real (`evaluarMatriz` y `Exportador.exportarXLSX`).
+
+| Prueba | Caso | Marcas | Resultados | Columna G de Resultados |
+|---|---|---|---|---|
+| X.43.27 | AE, "Sin ninguna marca (cuatro variables, la columna Marca de Resultados sin celdas)" | ninguna | A1:G8, 35 celdas | solo G1 "Marca" |
+| X.43.28 | AE, "Marcas mezcladas (SÍ, sin marca, NO, sin marca)" | SÍ, sin marca, NO, sin marca | A1:G8, 37 celdas | G1 "Marca", G2 "SÍ" y G4 "NO" |
+
+Los dos miden A1:E5 en Datos con 21 celdas. Se agrega además la prueba X.51, que para los dos casos, tanto en el JSON como en la regeneración, comprueba el rango A1:G8, que las filas sin marca no tienen celda en la columna G y que las que tienen marca la tienen con el texto "SÍ" o "NO" (y que no sobra ninguna otra celda de la columna G). Los valores esperados de X.51 se repiten a propósito en la prueba y no salen del generador. En el generador se actualizó el comentario de `datosBordeAE`, que decía que el caso de AE sin marca no se incluía en la línea base.
+
+**Rojo antes del verde.** En una copia temporal fuera del repositorio se agregaron los dos casos al generador sin corregir `index.html`, se regeneró el JSON con el código sin arreglar y se corrió la suite: 142 de 146, con cuatro fallas. Mensajes (recortados):
+
+- X.43.27: `AE / Sin ninguna marca (...), hoja Resultados, celda G2: celda de texto con valor vacío (defecto: una celda sin dato no debe existir)`, y lo mismo en G3, G4 y G5.
+- X.43.28: la misma falla en las celdas G3 y G5.
+- X.45: `... hoja Resultados, celda G2: celda de texto con valor vacío`, y lo mismo en G3, G4 y G5 del primer caso y en G3 y G5 del segundo (seis celdas en total).
+- X.49: `... celda G2: se esperaba una celda con dato y salió {"t":"s","v":""} (celda de texto con valor vacío)`, en las cuatro celdas del primer caso.
+
+En esa copia la hoja Resultados medía A1:G8 en los dos casos y las celdas vacías salían como `{"t":"s","v":""}`. Con la corrección, la suite da 147 de 147 (144 más X.43.27, X.43.28 y X.51). La copia se descartó. X.51 no existía en la copia roja, así que la falla de X.51 sin corrección se midió aparte, en la verificación por acción.
+
+**Verificación por acción** (copias temporales fuera del repositorio). (i) Cambiar en el JSON el valor de G2 del caso "Marcas mezcladas" de "SÍ" a "NO" hace fallar X.43.28 (`celda G2: se esperaba {"t":"s","v":"NO"} y salió {"t":"s","v":"SÍ"}`), X.48 y X.51; la suite da 144 de 147. (ii) Revertir la línea 1930 en una copia de `index.html`, con el JSON ya correcto, hace fallar X.43.27, X.43.28, X.49 y X.51 (143 de 147); X.51 nombra las celdas G2 a G5 del primer caso y G3 y G5 del segundo (`se esperaba (sin celda) y salió {"t":"s","v":""}`). X.45 no falla en este caso, y es lo esperado: X.45 lee solo el JSON, que en esta prueba estaba correcto; X.45 falló en el rojo de arriba, donde el JSON se regeneró con el defecto. Las copias se descartaron y el estado del repositorio no cambió.
+
+**Auditoría de solo lectura (tarea F).** Con un script temporal fuera del repositorio (no se confirma) y la semilla fija 20261210, para cada una de las nueve matrices se generaron variantes por el camino real (`evaluarMatriz`, y `evaluarExportacionPI` para PI) hasta tener 30 que llegaran al Exportador, y se buscó en el libro en memoria cualquier celda de tipo "s" con valor vacío (y, de paso, celdas de tipo error o número no finito). Las variantes incluyen nombres en blanco o de solo espacios, textos con `&`, `<` y eñe, marcas de AE ausentes, RADAR con componentes completos, incompletos y vacíos (y algunas calificaciones inválidas), y PI con fichas vacías, sin actividades, sin avances, sin objetivos, sin iniciativas, sin fechas y con valoraciones nulas. Variantes corridas por matriz: 30 en BCG, EFI, EFE, PEYEA, MIE, AE, RADAR y PI, y 36 en MPC (seis quedaron inválidas y no llegan al Exportador); en total 270 llegaron al Exportador. **Hallazgos con la corrección: ninguno.** Dos corridas seguidas dieron la misma salida. Para comprobar que el script sí detecta el defecto, se corrió contra una copia del código de HEAD (sin la corrección): encontró 91 celdas de texto vacías, todas en AE, hoja Resultados, columna G (por ejemplo la variante 0 de AE con la semilla 20261210, celdas G2 a G6), y ninguna en las otras ocho matrices. La auditoría no cubre todos los estados posibles, solo esas variantes.
+
+**Cifras nuevas.**
+
+| Qué | Antes (HEAD) | Después |
+|---|---|---|
+| Casos de la instantánea | 26 | 28 |
+| Celdas del JSON | 4 694 | 4 808 (114 más: 72 de Resultados y 42 de Datos de los dos casos) |
+| Tamaño de `tests/instantanea_exportacion.json` | 456 931 bytes | 467 367 bytes |
+| SHA-256 del JSON | `364bfa9fee1585c050162601460d6a8ec3c49f85eb3af9061153d827674c14cd` | `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1` |
+| Suite `node tests/elaboration1.test.js` | 144 de 144 | 147 de 147 |
+
+Los 26 casos anteriores del JSON son idénticos a los de HEAD (comparación profunda al parsear, en el mismo orden); solo se agregaron los dos nuevos al final. Dos generaciones seguidas del JSON dan el mismo SHA-256. De las pruebas existentes cambió el texto de una sola, el título de X.4, que ahora dice `Exportador: genera las hojas "Datos" y "Resultados" con la librería embebida (xlsx-js-style)`; el comentario de la línea 1661 pasó a "Exportador: se prueba con la copia de la librería de hojas que está embebida en index.html.".
+
+**Lo que no cambió.** El contenido del script `sheetjs` de `index.html` es idéntico al de HEAD (el SHA-256 del contenido entre las etiquetas es `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c`, 426 174 bytes). El texto que va hasta la etiqueta de apertura incluida sigue teniendo el SHA-256 `7a03f8b8a3386f817e8dada092ec58cc3784efdcd42374c1a0548c3ac9f5382c`; el que va desde la etiqueta de cierre cambió, de `b07d480aedd6903bf07fe81275d448d6785929de44f5216bb53aadbe4b354195` a `7ccdbd293ae77287671597c165b2f9ca9b3914cfad4570d8a445cc98fb689009`, porque ahí están los dos cambios. No se agregó ningún estilo, ancho ni color, ni se tocó otra rama de `hojasExportacion`, el `Exportador` ni las demás pruebas.
+
+**Revisión adversarial antes de confirmar.** Un subagente con contexto nuevo, al que se le dio el defecto, la corrección, el diff de index.html, los dos casos y la tabla de cobertura, informó que ningún estado de AE alcanzable desde la pantalla deja una celda de texto vacía ni cambia el rango tras la corrección: lo sustentó con la lectura del validador y de nombreVariableAE y con 20 000 estados aleatorios de 1 a 6 variables, de los cuales 16 729 llegaron a "ok" y se exportaron sin celdas de texto vacías, sin valores nulos ni no finitos y con rangos A1 hasta N+1 columnas por N+1 filas en Datos y A1:G(N+4) en Resultados. Es un informe del subagente, no una medición propia de Claude Code; no se corrigió nada a raíz de la revisión. Observó, sin ser defecto de esta corrección, que un nombre de variable hecho solo de un espacio de ancho cero no se recorta con trim y se exporta como texto no vacío.
+
+**Puntos [VERIFICAR] de este commit.**
+
+1. **[VERIFICAR] Excel de escritorio.** No se abrió en Excel un archivo de AE con variables sin marca: que una columna sin celdas se muestre como vacía es lo que se espera de un libro sin esas celdas, no algo comprobado en Excel. Lo hace Gerson tras la verificación del juez.
+2. **[VERIFICAR] Alcance de la auditoría.** Son 30 variantes con semilla fija por matriz; no prueba que no exista otro estado alcanzable con una celda de texto vacía.
+3. **[VERIFICAR] Fecha de Lima.** `TZ=America/Lima date +%F` en Git Bash imprimió 2026-12-11 (la zona no se aplicó: la salida decía GMT y las 03:42); con PowerShell y la zona "SA Pacific Standard Time" la fecha de Lima es 2026-12-10, la que se usó en los marcadores de este archivo.
+4. **[VERIFICAR] Comentarios con "26 casos".** El comentario del bloque X.43 a X.47 de `tests/elaboration1.test.js` sigue diciendo "26 casos" y el encabezado de `tests/instantanea_exportacion.js` habla de la línea base de la Construction I; no se tocaron por estar fuera del alcance de este commit.
