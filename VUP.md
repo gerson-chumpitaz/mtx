@@ -6454,8 +6454,8 @@ El comando `--tabla` de la instantánea se corrió dos veces con la misma salida
 **Decisiones.** D1 es de Gerson (2026-12-11). La definición de grupo de D2 y la regla de ancho de D3 son del juez y no se consultaron con Gerson. [VERIFICAR]
 
 - **D1. La regla (Gerson).** Dentro de un grupo de números, si al menos uno no es entero, todos llevan el formato 0.00 y conservan su valor completo; si todos son enteros, ninguno lleva formato. Un entero formateado sigue siendo el mismo número.
-- **D2. Qué es un grupo (juez).** Por bloque y por columna, el cuerpo del bloque (desde la fila siguiente al encabezado hasta `ultimaFila`, con las filas de resumen que caigan ahí, como la fila Total de MPC); y aparte, por bloque y por columna, las líneas de resumen sueltas (BCG, EFI, EFE, PEYEA y AE), para que un total o un corte no contagie a la columna de la tabla ni al revés. Dos bloques no se mezclan aunque compartan letra de columna. Solo cuentan las celdas con un número finito; encabezados, textos, celdas sin valor y números no finitos convertidos en texto no cuentan y nunca llevan formato. Rige en Datos y en Resultados de las nueve matrices. Todo sale de la posición y de la descripción de bloques, nunca del texto de una celda ni de un encabezado. Una celda numérica que no pertenezca a ningún bloque conservaría la regla anterior; no existe ninguna (todas las celdas existentes pertenecen a un bloque, y X.64 y X.52 vigilan que todas tengan estilo).
-- **D3. Anchos (juez).** El texto visible de un número de un grupo con formato es su valor con dos decimales, entero o no; el de cualquier otro valor es el de antes. La regla (entre 10 y 46, texto visible más largo más 3, contando todas las celdas de la letra de columna) no cambia, ni tampoco que no hay `!rows` ni `!merges` nuevos.
+- **D2. Qué es un grupo (juez).** Por bloque y por columna, el cuerpo del bloque (desde la fila siguiente al encabezado hasta `ultimaFila`, con las filas de resumen que caigan ahí, como la fila Total de MPC); y aparte, por bloque y por columna, las líneas de resumen sueltas (BCG, EFI, EFE, PEYEA y AE), para que un total o un corte no contagie a la columna de la tabla ni al revés. Dos bloques no se mezclan aunque compartan letra de columna. Solo cuentan las celdas con un número finito; encabezados, textos, celdas sin valor y números no finitos convertidos en texto no cuentan y nunca llevan formato. Rige en Datos y en Resultados de las nueve matrices. Todo sale de la posición y de la descripción de bloques, nunca del texto de una celda ni de un encabezado. Una celda numérica que no pertenezca a ningún bloque conservaría la regla anterior; no existe ninguna (todas las celdas existentes pertenecen a un bloque, y X.64 y X.52 vigilan que todas tengan estilo). [CONFIRMADO por Gerson el 2026-12-11]
+- **D3. Anchos (juez).** El texto visible de un número de un grupo con formato es su valor con dos decimales, entero o no; el de cualquier otro valor es el de antes. La regla (entre 10 y 46, texto visible más largo más 3, contando todas las celdas de la letra de columna) no cambia, ni tampoco que no hay `!rows` ni `!merges` nuevos. [CONFIRMADO por Gerson el 2026-12-11]
 - **D4. Una sola decisión.** La función pura `celdasConFormatoDecimal(filas, bloques)` decide qué celdas llevan el formato y la usan `mapaHojaPI`, `mapaHojaTablas` y el cálculo de anchos de los dos. `ESTILOS_EXPORTACION.formatoDecimal` sigue siendo la única fuente del texto 0.00, `mapaDeEstilos` sigue siendo pura, `aplicarEstilos` y `estiloParaLibreria` no cambiaron de contrato y los descriptores de bloque no necesitaron ningún dato nuevo (las líneas sueltas se reconocen por ser mayores que `ultimaFila`).
 - **D5. Lo que no se toca.** Valores, tipos, posiciones, orden de celdas y rangos de las nueve matrices; todo estilo distinto de `z`; `!rows` y `!merges`. Solo cambian `z` en celdas enteras de grupos con algún no entero y `!cols` donde ese texto visible ensancha la columna. Todo número no entero sigue llevando 0.00. La instantánea no cambia.
 - **D6. Pruebas existentes que cambian.** Pasan a la regla nueva, con los valores esperados escritos en la prueba: X.55 y X.56 (PI, con el oráculo `celdasConFormatoEsperadas` y `regionesDePI` hallados en las filas), X.67 y X.68 (las ocho, con `regionesDe8`, que sale de las cantidades de cada caso) y los oráculos `celdasEsperadas8` y `anchosEsperados8`, que usan X.64, X.66, X.70 y X.71; el ayudante `largoVisible` recibe ahora si la celda lleva formato. X.58 y X.52, X.53, X.54 y X.57 no cambiaron: X.58 compara el libro con el mapa y no repite la regla, y las otras no miran el formato.
@@ -6866,3 +6866,255 @@ Puntos nuevos de este commit, numerados a continuación de los del commit 6:
 3. Que el juez verifique los resultados en un navegador real y en los archivos de Gerson, y decida qué hacer con los puntos 39 y 43 de la lista.
 4. Que el juez autorice el push de los siete commits locales (3d6c4f0, 478b42a, 536126f, 0b96a0c, 69d2669, 6f2a70e y el de este cierre) y que Gerson lo ejecute.
 5. Que se verifique el sitio publicado después del push.
+
+## Inception del Módulo 5, Parte A: Plan Estratégico (PE-BSC)
+
+Objetivo de la fase: abrir un quinto ciclo VUP dentro de este mismo documento, para la Parte A de PE-BSC, con la misma estructura de la Inception original y de las de los Módulos 2, 3 y 4. Esta fase no escribe código, no define firmas de componentes ni pruebas Given-When-Then (eso es Elaboration I de esta parte) y no modifica `index.html` ni `tests/`. El módulo reutiliza la visión, la justificación y los requisitos no funcionales generales de la Inception original; aquí solo se agrega lo que es propio de esta parte. PE-BSC es el modelo más grande del profesor: un libro de 34 hojas que va de la misión de una institución hasta un tablero de indicadores con metas y semáforos. Por eso se construye en dos ciclos VUP completos, de siete fases cada uno: la Parte A (Plan Estratégico, 21 hojas) y después la Parte B (Balanced Scorecard, 13 hojas), que arranca de la lista de objetivos finales que entrega la Parte A. La razón es que el propio libro está organizado así, en dos portadas y en dos recorridos que se hacen en orden, y que 34 hojas con reglas encadenadas no caben en un solo ciclo manejable. Esta Inception se redactó mientras la Transition del requisito transversal de formato de las exportaciones a Excel seguía abierta, y no afirma nada sobre ella: la Construction de esta parte espera, por decisión del juez, a que los siete commits de ese requisito estén publicados.
+
+Esta sección retoma lo que la Inception original dejó anotado sobre PE-BSC: la línea 19 de este documento dice que replicar el modelo completo queda para una fase posterior (esa fase empieza aquí), y las líneas 48 y 1497, junto con la 50, anotan el riesgo de terminología ambigua (análisis FLOR, ADN de misión y visión) y el de fidelidad a D'Alessio. Esas líneas no se reescriben. Cuáles de esos riesgos se confirmaron se dice en "Riesgos de desarrollo y puntos [VERIFICAR] de esta parte".
+
+### Nombre del módulo
+
+PE-BSC, Parte A: Plan Estratégico (el libro lo presenta en su portada con el título "PLAN ESTRATÉGICO" dentro del modelo "PE-BSC").
+
+### Alcance v1
+
+Esta parte es una herramienta que se recorre en orden y que va de la identidad de la institución hasta la lista de objetivos finales. Los hallazgos los midió el juez el 2026-12-11 sobre el libro "Soft PE-BSC.xlsm", la base "data-pe-bsc.mdb" y los tres PDF del profesor (ver "Fuentes consultadas"). Cada hallazgo dice de dónde salió, con una de estas bases: leído en las celdas (valores, fórmulas, validaciones y formatos del Excel); recalculado por el juez con las fórmulas reales del Excel en LibreOffice; leído en el código VBA, no ejecutado (el código VBA no se puede ejecutar fuera de Excel para Windows); dicho por la guía (o por el manual técnico); leído en la base; o inferido, no comprobado.
+
+El libro tiene 34 hojas. Las 21 de la Parte A, en el orden de sus pestañas, son: PortadaPE, ObjetivosI, EmpresaPE, MisionPE, VisionPE, ValoresPE, Grafica, EFIPE, EFEPE, VariablesPE, DObjPE, CrucePE, ADNMisionPE, ADNVisionPE, ValidacionPE, AlinearPE, ADNsPE, ObjetivosFinalesPE, ObjetivosFinalesPEA, AlinearPEA y FinPE. Las 13 de la Parte B son PortadaBSC, PerspectivasBSC, ObjetivosBSC, MapaBSC, TableroBSC, FOBJBSC, FINDBSC, FINIBSC, ControlBSC, MetasBSC, GraficoBSC, CompararBSC y DatosCompararBSC; no se tocan en esta parte (leído en las celdas). La guía de uso describe la Parte A en once etapas: A1 Objetivos Generales, A2 Información General, A3 Misión, A4 Visión, A5 Valores, A6 EFI, A7 EFE, A8 Objetivos Estratégicos, A9 ADN de Misión y Visión, A10 Validación y Alineamiento y A11 Objetivos Finales. Dice que el modelo se hace en orden, que cada etapa usa lo cargado en la anterior y que, si se salta una, las hojas siguientes aparecen vacías (dicho por la guía). Tres hojas no son etapas: Grafica es una hoja auxiliar compartida por los semáforos de Misión, Visión, EFI y EFE; VariablesPE es un resumen de solo lectura; y FinPE es una hoja final con el texto "Listo para Operativizar el Plan Estratégico" que lleva a la Parte B (leído en las celdas). El libro guarda sus datos en una base Access (32 tablas en uso para PE-BSC, según el manual técnico); eso es lo que Mtx reemplaza con el guardado del navegador.
+
+**Parte 1. Identidad: objetivos generales e información general.**
+
+- **Objetivos Generales (hoja ObjetivosI, etapa A1).** Es una lista de textos libres. El botón "+" agrega un renglón y cada renglón tiene un botón "Eliminar". El máximo es 50 (leído en las celdas y en el código VBA, no ejecutado).
+- **Información General (hoja EmpresaPE, etapa A2).** Once campos de texto libre: Institución o empresa, Siglas, Fecha de fundación, Cargo 1, Cargo 2, Cargo 3, Dirección, Central telefónica, Web, E-Mail y Lema. Cuatro etiquetas se pueden renombrar y el nombre nuevo se guarda: la de Institución o empresa y las tres de Cargo. La fecha tiene validación de fecha y, con doble clic, abre un calendario propio del libro (leído en las celdas y en el código VBA, no ejecutado). La portada (PortadaPE) presenta el modelo.
+
+**Parte 2. Misión, Visión y Valores: criterios, pesos, marcas, semáforo y votación.**
+
+- **Misión (hoja MisionPE, etapa A3) y Visión (hoja VisionPE, etapa A4).** Las dos tienen la misma estructura. Arriba, un cuadro con el texto de la misión (o de la visión). Abajo, una tabla de criterios de evaluación con hasta 10 criterios (el botón "+" compara con 10). Cada criterio tiene descripción, peso (sin validación en la celda), clasificación (lista desplegable 1, 2, 3 o 4), las marcas "Fortaleza" y "Limitación", el ponderado y el promedio de votos. Tres umbrales editables (decimal mayor o igual que 0), con 2.5, 3 y 3.5 por defecto, que se guardan y que el código llama rojo, amarillo y verde; una celda muestra el texto "> 3.50" (mayor que el umbral verde). Los botones son "Prorratear", "Votación", "Más Encuesta", "Regresar", "Cargar Misión" o "Cargar Visión" (cargan los criterios de ejemplo) y el de la gráfica del semáforo (leído en las celdas y en el código VBA, no ejecutado).
+- **Valores (hoja ValoresPE, etapa A5).** Hasta 20 valores. Cada uno tiene nombre, descripción, calificación (lista 1 a 5) y un símbolo calculado que se dibuja con la fuente Wingdings (las letras L, K, J y JJ son, en esa fuente, caras triste, neutra, sonriente y muy sonriente); también tiene promedio de votos. Los colores de la calificación y del promedio siguen cuatro tramos: 4.5 o más, de 3.5 a menos de 4.5, de 2.5 a menos de 3.5 y menos de 2.5 (leído en las celdas y en el código VBA, no ejecutado).
+- **Reglas de cálculo de Misión y Visión** (leído en las celdas; recalculado por el juez con las fórmulas reales del Excel en LibreOffice). El ponderado de cada criterio es la clasificación por el peso (queda vacío si la multiplicación da error, y es 0 si la clasificación está vacía). El total ponderado es la suma de los ponderados. La suma de pesos es la suma de los pesos de los 10 renglones (el texto no cuenta). La marca "Fortaleza" (X) aparece si la clasificación está entre 2.5 y 4 inclusive; la marca "Limitación" (X), si es mayor que 0 y menor que 2.5. El promedio del criterio es el promedio de los votos no vacíos de sus columnas (E1 a E50, hasta 50 participantes) y queda vacío si no hay votos. El "promedio ponderado" de los votos es la suma de promedio por peso, y un promedio vacío cuenta como 0 en esa suma. Los totales no se normalizan: con pesos que no suman 1 el total puede quedar fuera del rango de 1 a 4.
+- **Reglas de cálculo de Valores** (leído en las celdas y en el código VBA, no ejecutado). El símbolo sale de la calificación y no del promedio: L si es menor que 2.5, K si es menor que 3.5, J si es menor que 4.5 y JJ si no. El promedio es el promedio de los votos (hasta 50 participantes, columnas H a BE).
+- **Prorratear** (leído en el código VBA, no ejecutado). Divide cada peso entre la suma de los pesos de la hoja, es decir, los normaliza para que sumen 1; si la suma es 0 avisa que no hay ningún peso y no hace nada. No reparte "en partes iguales", que es lo que dice la guía (ver P1).
+- **Votación.** Los botones "Votación" y "Más Encuesta" son los de la votación de varios participantes, y "Regresar" copia el promedio a la clasificación cuando el promedio no está vacío (leído en las celdas y en el código VBA, no ejecutado).
+- **Semáforo** (leído en el código VBA, no ejecutado). El valor que se grafica es el total ponderado (la celda de total, no el promedio de votos). Con rojo, amarillo y verde los tres umbrales de la hoja, la etiqueta de posición es "Limitaciones mayores" (en EFE, "Riesgos mayores") si el valor es menor o igual que la mitad del umbral rojo; "Limitaciones menores" (en EFE, "Riesgos menores") si es mayor que esa mitad y menor o igual que rojo; "Fortalezas menores" (en EFE, "Oportunidades menores") si es mayor que rojo y menor o igual que amarillo; y "Fortalezas mayores" (en EFE, "Oportunidades mayores") si es mayor que amarillo. Se muestra como "ORGANIZACIÓN CON ..." en EFI y EFE y como "MISIÓN CON ..." o "VISIÓN CON ..." en las otras dos. El color es rojo si el valor es menor o igual que rojo, amarillo si es mayor que rojo y menor o igual que amarillo, verde si es mayor que amarillo y menor o igual que verde, y azul si es mayor que verde. Por eso la etiqueta no distingue el verde del azul y el color sí. Solo para ubicar el marcador sobre la barra el valor se limita a un mínimo de 1 y un máximo de 4; la etiqueta y el color usan el valor sin limitar. Las cuatro hojas con semáforo (Misión, Visión, EFI y EFE) tienen cada una sus tres umbrales, que se guardan por hoja.
+
+**Parte 3. Diagnóstico: EFI, EFE y resumen de variables.**
+
+- **EFI (hoja EFIPE, etapa A6) y EFE (hoja EFEPE, etapa A7).** Las dos tienen la misma estructura. Hasta 50 factores. Cada factor tiene una descripción en la columna C (la única que se guarda de texto), peso, clasificación (lista 1 a 4), ponderado, promedio de votos y una letra de tipo. Tres umbrales editables (celdas F2, F3 y F4, decimal mayor o igual que 0; 2.5, 3 y 3.5 por defecto) y los botones "Prorratear", "Votación", "Más Encuesta", "Regresar" y el de la gráfica. En EFI el tipo es "F" (fortaleza) o "L" (limitación); en EFE es "O" (oportunidad) o "R" (riesgo) (leído en las celdas y en el código VBA, no ejecutado).
+- **Reglas de cálculo** (leído en las celdas; recalculado por el juez con las fórmulas reales del Excel en LibreOffice). El ponderado es peso por clasificación solo para los renglones hasta la cuenta de factores (los siguientes quedan vacíos; si la multiplicación da error, es 0). La suma de pesos es la suma de los pesos de los 50 renglones y el total ponderado es la suma de los ponderados. El tipo sale de la clasificación: en EFI es "L" si es menor que 2.5 y "F" si no; en EFE es "R" si es menor que 2.5 y "O" si no; queda vacío si la clasificación está vacía. El promedio por factor es el promedio de los votos no vacíos (50 participantes) y el promedio ponderado es la suma de promedio por peso. El encabezado de la columna Peso muestra la suma de pesos con dos decimales y el de Ponderado, el total. Prorratear, Regresar y el semáforo funcionan como en la Parte 2.
+- **Resumen de variables (hoja VariablesPE).** Es de solo lectura y tiene cuatro listas: FORTALEZAS y LIMITACIONES (del EFI) y OPORTUNIDADES y RIESGOS (del EFE), cada una con su cuenta. Un factor va a la lista de fortalezas u oportunidades si su clasificación es 2.5 o más, y a la de limitaciones o riesgos si es menor que 2.5. El valor 2.5 está escrito en el código y no depende de los umbrales editables del semáforo (leído en el código VBA, no ejecutado; ver P6).
+
+**Parte 4. De los objetivos estratégicos a los objetivos finales.**
+
+- **Objetivos Estratégicos (hoja DObjPE, etapa A8).** Lista de textos libres con "+" y "−" (máximo 50; "−" quita el último, con confirmación), con "Eliminar" por renglón y un botón "Análisis FLOR" por renglón. Los encabezados "Dimensión", "Factor" y "Criterio" de esta hoja no se guardan: el código que los manejaba está comentado y solo se guarda la descripción del objetivo (leído en las celdas y en el código VBA, no ejecutado).
+- **Análisis FLOR (hoja CrucePE).** Se abre desde el botón "Análisis FLOR" del renglón de un objetivo estratégico y muestra ese objetivo con cuatro columnas de variables ya clasificadas: FORTALEZAS y LIMITACIONES (del EFI) y OPORTUNIDADES y RIESGOS (del EFE), con el mismo corte de 2.5. Cada variable tiene una casilla; hay botones "Todos" y "Ningunos". Los cruces marcados se guardan por objetivo. Las siglas FLOR son las iniciales de Fortalezas, Limitaciones, Oportunidades y Riesgos, los encabezados de la hoja (leído en las celdas y en el código VBA, no ejecutado; ver P8).
+- **ADN de Misión y de Visión (hojas ADNMisionPE y ADNVisionPE, etapa A9).** Cada una muestra el texto de la misión (o de la visión) y una lista de hasta 10 "ADN", que son ideas fuerza de texto libre extraídas de ese texto. "ADN" es el nombre que el libro les da; la guía las llama "ideas fuerza" (leído en las celdas; dicho por la guía).
+- **Validación y alineamiento (hojas ValidacionPE y AlinearPE, etapa A10).** ValidacionPE tiene una fila por objetivo estratégico con la columna "¿Alineado?" y un enlace "Alinear" que abre AlinearPE. En AlinearPE se elige un objetivo ("Objetivo ▼") y se marcan con casillas los ADN (de misión y de visión) con los que se alinea. Los alineamientos se guardan (leído en las celdas y en el código VBA, no ejecutado).
+- **SÍ o NO de cada ADN (hoja ADNsPE).** Lista los ADN de misión y de visión con la pregunta "¿Desea incorporar estos ADN's?" y una respuesta SÍ o NO por ADN (campo Pasa_ADN). Se llega desde ValidacionPE. Al activarse ejecuta tres consultas guardadas de la base (c022_ActualizarADN, c022_Filtro_ADN y c022_Filtro_ADN_INV) cuyo texto no se recuperó (leído en las celdas y en el código VBA, no ejecutado; ver P3).
+- **Objetivos finales (hoja ObjetivosFinalesPE, etapa A11, parte 1).** Título "Objetivos Estratégicos alineados a la Misión y Visión". Es una lista de objetivos finales de hasta 70 renglones (las filas de la hoja; es 50 objetivos más hasta 20 ADN, inferido; ver P12).
+- **Qué es un objetivo final** (leído en el código VBA, no ejecutado; el texto de las consultas guardadas no se recuperó). La lista une los objetivos estratégicos y los ADN. Un objetivo estratégico es final si tiene al menos un alineamiento con algún ADN (AlinearPE). Un ADN es final si se le marcó SÍ en ADNsPE. Qué ocurre con un objetivo sin alineamiento (si queda fuera de la lista o aparece marcado como suelto) no se pudo comprobar (ver P10).
+- **Alineamiento con los Objetivos Generales (hojas ObjetivosFinalesPEA y AlinearPEA, etapas A10 y A11, parte 2).** ObjetivosFinalesPEA tiene el título "Objetivos Estratégicos Finales y su alineamiento con los Objetivos Generales". Cada objetivo final tiene "¿ALINEADO?" respecto de los objetivos generales, y la hoja "avisa cuáles quedaron sueltos" (dicho por la guía). En AlinearPEA se elige un objetivo final y se marcan con casillas los objetivos generales con los que se alinea; se guarda (leído en las celdas y en el código VBA, no ejecutado).
+- **Cierre (hoja FinPE).** Hoja final con el texto "Listo para Operativizar el Plan Estratégico"; lleva a la Parte B (leído en las celdas; ver el punto de desarrollo h).
+
+### Fuera de alcance (v1) de esta parte
+
+- **La Parte B completa (D10).** Perspectivas, mapa estratégico, tablero, metas, control y gráficos tienen su propio ciclo VUP, que arranca de la lista de objetivos finales que entrega esta parte.
+- **La base Access, las contraseñas, la conexión ADO y la protección de hojas.** Son los mecanismos con los que el libro original guarda y protege sus datos, y son justamente la dependencia que Mtx elimina. Están escritos dentro del código del libro y no se copian (leído en el código VBA, no ejecutado; dicho por el manual técnico). Los datos de esta parte se guardan en el navegador, como en los demás módulos. Las 32 tablas de la base quedan solo como referencia de qué información guarda el modelo.
+- **El formulario de calendario del libro.** Mtx usa el control de fecha del navegador (D9).
+- **El botón "Reiniciar Datos" de la portada,** que borra el tablero y lo recrea.
+- **Los botones de impresión y de navegación entre portadas, y el logo de la portada.**
+- **El mecanismo de período de prueba y de licencia ligado al equipo,** y la referencia a una consultora en un comentario. El mecanismo aparece en tres de los cinco libros del profesor (Matrices de Combinación, Priorización de Iniciativas y PE-BSC) y la referencia a la consultora, en dos (Priorización de Iniciativas y PE-BSC); el libro de Análisis Estructural no tiene ninguno de los dos, y el de Radar Estratégico es un archivo .xls que el juez no revisó en este punto. Mtx no usa nada de eso: replica la lógica de cálculo y no el código ni los textos (ver P13).
+- **El intercambio de datos con otros módulos (D2).** PE-BSC no comparte datos con los otros cuatro módulos; esto no cambia D6 del Módulo 4.
+- **Los procedimientos viejos sin botón (D10).** Dimensiones, Factores y Criterios vienen de una versión anterior del modelo y ya no tienen botón en ninguna de las 34 hojas, según el manual técnico.
+- **Los botones de gráfica y de actualización como pasos manuales (D9).** El resultado se recalcula solo.
+
+### Decisiones de alcance y diferencias deliberadas con el Excel
+
+Son decisiones del juez, ya tomadas. Se registran aquí con su razón y no se discuten en este documento. D10 está en la subsección anterior, "Fuera de alcance (v1) de esta parte", porque es una decisión de exclusión.
+
+- **D1. Alcance v1: toda la Parte A.** Va de la portada a "Objetivos Finales" y a su aviso de alineamiento con los objetivos generales, con sus semáforos. Se escriben cuatro historias de usuario. La cuarta, la votación de varias personas, es la única que no hace falta para llegar a los objetivos finales y es separable de las otras tres si el esfuerzo lo exigiera; esa decisión no se toma ahora. Se replica todo el recorrido, como se hizo con las cuatro etapas de Análisis Estructural y con el flujo completo de Priorización de Iniciativas.
+- **D2. Contrato con la Parte B.** La Parte A entrega la lista de objetivos finales con tres datos por objetivo: su texto, su origen (objetivo estratégico, ADN de misión o ADN de visión) y si quedó alineado con algún objetivo general. La Parte B la leerá en su propio ciclo. Cuando la Parte B exista, lo que la Parte A cambie después se propaga a ella (ver "Contrato con la Parte B"); cómo se hace se decide en las Elaboration de cada parte. Esta decisión no cambia D6 del Módulo 4: PE-BSC no comparte datos con los otros cuatro módulos.
+- **D3. Máximos de v1.** Son los que aplica el código del libro: 50 objetivos generales; 10 criterios de misión y 10 de visión; 20 valores; 50 factores de EFI y 50 de EFE; 50 objetivos estratégicos; 10 ADN de misión y 10 de visión; hasta 50 participantes en cada votación; y hasta 70 objetivos finales (este último es inferido de las filas de la hoja; punto P12).
+- **D4. El cálculo sigue a las fórmulas del libro, no a la descripción de la guía.** Los totales no se normalizan y se muestran con dos decimales. El redondeo es solo de presentación: el cálculo y las clasificaciones usan los valores sin redondear.
+- **D5. El corte de 2.5 queda fijo como en el libro.** Separa fortalezas de limitaciones y oportunidades de riesgos, y es independiente de los umbrales editables del semáforo. Es una decisión de fidelidad y va a P6.
+- **D6. El semáforo replica las reglas del código con sus bordes.** La etiqueta usa los umbrales rojo (y su mitad) y amarillo; el color usa también el verde; el valor no se limita para la etiqueta ni para el color, y se limita a 1 y 4 solo para ubicar un marcador. Cada una de las cuatro hojas (Misión, Visión, EFI y EFE) tiene sus tres umbrales editables, con 2.5, 3 y 3.5 por defecto. La forma visual del semáforo se decide en la Elaboration.
+- **D7. "Prorratear" replica la normalización del libro.** Cada peso se divide entre la suma de los pesos, y su rótulo dice lo que hace. La diferencia con la guía va a P1.
+- **D8. El orden de los pasos sigue el del libro y no la numeración de la guía.** El orden es: ADN de misión y de visión, validación y alineamiento, SÍ o NO de los ADN, objetivos finales y alineamiento con los objetivos generales (ver P2). La Parte A es una secuencia con avisos, no con pasos bloqueados: lo que falte se avisa y las hojas siguientes muestran lo que hay.
+- **D9. Diferencias deliberadas con el Excel.** Todas son mejoras de interfaz y no cambios de cálculo:
+  - El resultado se recalcula solo; los botones de gráfica y de actualización no se replican como pasos manuales.
+  - Mtx arranca vacío, sin los datos residuales de las celdas del libro (ver P11). Los criterios de ejemplo de misión y de visión se cargan con un botón explícito y el estudiante puede editarlos.
+  - Los objetivos se eligen por su número y no por su texto en el FLOR y en los alineamientos, para que dos textos iguales no se confundan.
+  - Los encabezados sin función y la etiqueta "Modelo CONEAU" no se replican (ver P5).
+  - El texto libre se guarda tal como se escribe. El código del libro reemplaza saltos de línea, comillas y apóstrofos por el signo ´ al guardar (leído en el código VBA, no ejecutado).
+  - La fecha de fundación usa el control de fecha del navegador y se trata como fecha de calendario, sin hora ni zona horaria.
+  - Al quitar un objetivo, un ADN o un factor se descartan sus cruces y alineamientos.
+  - Un solo tablero: en el libro el número de tablero está fijo en 1 en la portada.
+
+### Historias de usuario
+
+- **Historia 1.** Como estudiante, quiero registrar los datos de mi institución y sus objetivos generales y evaluar mi misión, mi visión y mis valores con criterios ponderados, para ver con un puntaje y un semáforo qué tan sólidas son.
+- **Historia 2.** Como estudiante, quiero listar los factores internos y externos con su peso y su clasificación, para obtener el total ponderado, la posición de la organización con su semáforo y las listas de fortalezas, limitaciones, oportunidades y riesgos.
+- **Historia 3.** Como estudiante, quiero definir mis objetivos estratégicos, cruzar cada uno con las fortalezas, limitaciones, oportunidades y riesgos, extraer las ideas fuerza de la misión y de la visión, y alinear cada objetivo con ellas y con los objetivos generales, para que el sistema me entregue la lista de objetivos finales y me avise cuáles quedaron sueltos.
+- **Historia 4 (separable, D1).** Como estudiante o docente, quiero que varias personas califiquen cada criterio, factor o valor, para promediar sus votos y usar el promedio como clasificación.
+
+Son cuatro historias y no una porque cada una tiene entradas y salidas propias. La primera recibe textos, pesos y clasificaciones de la misión, la visión y los valores, y entrega sus totales y su semáforo. La segunda recibe factores con peso y clasificación y entrega el total ponderado, la posición de la organización, el semáforo y las cuatro listas de variables. La tercera recibe objetivos estratégicos, cruces, ADN y alineamientos y entrega la lista de objetivos finales con el aviso de los que quedaron sueltos. La cuarta recibe votos de hasta 50 participantes y entrega promedios que sirven como clasificación. La cuarta es la única que no hace falta para llegar a los objetivos finales, y por eso es separable de las otras tres si el esfuerzo lo exigiera (D1); esa decisión no se toma en esta fase.
+
+### Contrato con la Parte B
+
+La Parte A entrega a la Parte B una lista de objetivos finales (D2). Por cada objetivo final se entregan tres datos:
+
+| Dato | Qué es | Valores posibles |
+|---|---|---|
+| Texto | El texto del objetivo final | Texto libre |
+| Origen | De dónde viene el objetivo final | Objetivo estratégico, ADN de misión o ADN de visión |
+| Alineado con un objetivo general | Si el objetivo final quedó alineado con algún objetivo general | Sí o no |
+
+En el libro, si se cambia el texto de un objetivo estratégico o de un ADN que ya es final, el código actualiza el texto de la figura de ese objetivo en el mapa estratégico (hoja MapaBSC). Si se elimina un ADN o un objetivo, si el SÍ de un ADN pasa a NO, o si un objetivo pierde su último alineamiento, el código borra su figura del mapa y le quita la perspectiva asignada (leído en el código VBA, no ejecutado). Es decir: lo que la Parte A cambie después de empezar la Parte B se propaga a la Parte B. Cómo se propaga ese cambio en Mtx es una decisión de las Elaboration de cada parte y no se toma en esta fase (punto de desarrollo g).
+
+### Caso de referencia para validar el cálculo
+
+La guía y el manual del profesor no publican ningún caso resuelto de PE-BSC. Los resultados de abajo los calculó el juez con las fórmulas reales del Excel (recalculadas en LibreOffice, sobre las hojas MisionPE, ValoresPE, EFIPE y EFEPE del libro, con datos puestos por el juez), porque el profesor no publica un caso resuelto. El constructor repitió la aritmética con un cálculo propio, fuera del repositorio, y todas las cifras coinciden con las del juez a cuatro decimales; eso no equivale a haber recalculado nada en el libro. Los valores se escriben sin redondear; en pantalla se muestran con dos decimales (D4).
+
+**Misión** (la visión es igual). Cuatro criterios con sus pesos y clasificaciones:
+
+| Criterio | Peso | Clasificación | Ponderado | Marca |
+|---|---|---|---|---|
+| 1 | 0.4 | 4 | 1.6 | Fortaleza |
+| 2 | 0.3 | 3 | 0.9 | Fortaleza |
+| 3 | 0.2 | 2 | 0.4 | Limitación |
+| 4 | 0.1 | 1 | 0.1 | Limitación |
+
+Suma de pesos 1 y total ponderado 3.0. El texto del umbral verde es "> 3.50". Posición por la regla del código: 3.0 es mayor que 2.5 y menor o igual que 3, así que es amarillo y "FORTALEZAS MENORES" ("MISIÓN CON FORTALEZAS MENORES").
+
+**Misión con votos de tres participantes:**
+
+| Criterio | Votos | Promedio |
+|---|---|---|
+| 1 | 4, 3, 4 | 3.6667 |
+| 2 | 3, 3, 2 | 2.6667 |
+| 3 | 2, 3, 3 | 2.6667 |
+| 4 | 1, 1, 2 | 1.3333 |
+
+El promedio ponderado es 2.9333. Al pulsar "Regresar" las clasificaciones pasan a esos promedios y el total ponderado queda en 2.9333 (amarillo, "FORTALEZAS MENORES").
+
+**Valores.** Calificaciones 3, 5 y 2: símbolos K, JJ y L. Con votos de tres participantes:
+
+| Valor | Votos | Promedio |
+|---|---|---|
+| 1 | 4, 4, 5 | 4.3333 |
+| 2 | 1, 2, 2 | 1.6667 |
+| 3 | 3, 4, 3 | 3.3333 |
+
+**EFI.** Cinco factores:
+
+| Factor | Peso | Clasificación | Tipo | Ponderado |
+|---|---|---|---|---|
+| 1 | 0.20 | 4 | F | 0.80 |
+| 2 | 0.15 | 3 | F | 0.45 |
+| 3 | 0.25 | 2 | L | 0.50 |
+| 4 | 0.20 | 1 | L | 0.20 |
+| 5 | 0.20 | 4 | F | 0.80 |
+
+Suma de pesos 1 y total ponderado 2.75: mayor que 2.5 y menor o igual que 3, así que amarillo y "ORGANIZACIÓN CON FORTALEZAS MENORES". Encabezado de la columna de factores: "Factores Internos Claves (5)". Con votos de dos participantes, los promedios son 3.5, 3, 1.5, 1 y 4 y el promedio ponderado 2.525; tras "Regresar" los tipos son F, F, L, L y F y el total es 2.525 (amarillo).
+
+**EFE.** Tres factores:
+
+| Factor | Peso | Clasificación | Tipo | Ponderado |
+|---|---|---|---|---|
+| 1 | 0.5 | 2 | R | 1.0 |
+| 2 | 0.3 | 4 | O | 1.2 |
+| 3 | 0.2 | 1 | R | 0.2 |
+
+Total ponderado 2.4: es menor o igual que 2.5 y mayor que 1.25 (la mitad del umbral rojo), así que rojo y "ORGANIZACIÓN CON RIESGOS MENORES".
+
+**Casos límite** (recalculados por el juez con las fórmulas reales del Excel):
+
+- **(a) Texto como peso y clasificación vacía.** Misión con un criterio de peso 0.5 y clasificación 4, otro de peso 0.5 sin clasificación y un tercero con peso escrito como texto "abc" y clasificación 3. Ponderados 2, 0 y vacío; suma de pesos 1 (el texto no cuenta); total 2; el tercero muestra la marca "Fortaleza" aunque su peso no sea un número.
+- **(b) Pesos que no suman 1.** Misión con dos criterios de peso 0.2 y clasificaciones 4 y 3. Suma de pesos 0.4 y total ponderado 1.4: los totales no se normalizan.
+- **(c) Voto vacío y criterio sin votos.** Misión con pesos 0.6 y 0.4; el criterio 1 tiene votos 4, vacío y 2; el criterio 2 no tiene votos. Promedios 3 (ignora el voto vacío) y vacío; promedio ponderado 1.8, porque el promedio vacío cuenta como 0.
+- **(d) Clasificación exactamente 2.5 y renglón sin clasificación en EFI.** EFI con tres factores, el primero con peso 0.5 y clasificación 4, el segundo con peso 0.5 sin clasificación y el tercero con peso 0.2 y clasificación 2.5. Ponderados 2, 0 y 0.5; tipos F, vacío y F (con 2.5 el tipo es F); suma de pesos 1.2 y total 2.5. Sin votos, el promedio ponderado es 0.
+
+**Bordes del semáforo.** Con los umbrales por defecto (2.5, 3 y 3.5), un valor igual a un umbral cae en el tramo de abajo. La tabla es lectura del código VBA y no se recalculó en el libro (el constructor aplicó la regla de la sección "Alcance v1" a cada valor):
+
+| Valor | Etiqueta en EFI, Misión y Visión | Etiqueta en EFE | Color | Por qué |
+|---|---|---|---|---|
+| 1.25 | limitaciones mayores | riesgos mayores | rojo | Es igual a la mitad del umbral rojo |
+| 2.5 | limitaciones menores | riesgos menores | rojo | Es igual al umbral rojo |
+| 3 | fortalezas menores | oportunidades menores | amarillo | Es igual al umbral amarillo |
+| 3.5 | fortalezas mayores | oportunidades mayores | verde | La etiqueta cambia solo después del umbral amarillo y el color cambia después de cada umbral |
+| 4.2 | fortalezas mayores | oportunidades mayores | azul | Es mayor que el umbral verde |
+
+### Requisitos no funcionales específicos de la parte
+
+Ya cubiertos por los requisitos no funcionales generales de la Inception original y por lo tanto no se repiten: cálculo íntegro en el navegador, apertura con doble clic sin instalación, interfaz usable por un estudiante sin conocimientos técnicos, y guardado automático del progreso en localStorage. Los que no están cubiertos:
+
+- **Límites de v1 y usabilidad de las listas largas.** La parte debe admitir los máximos de D3. La hoja de votación de 50 participantes y las listas de 50 filas (objetivos generales, factores de EFI y de EFE, objetivos estratégicos) deben seguir siendo usables dentro de una sola página sin backend: el estudiante debe poder recorrerlas sin perder la referencia de a qué criterio, factor o participante corresponde cada celda. No se fija un tiempo de respuesta objetivo, porque no está acordado [VERIFICAR].
+- **Fidelidad a las fórmulas del libro, no a la descripción de la guía.** En esta parte la referencia autoritativa son las fórmulas de las hojas y el código VBA que el juez leyó, como en los Módulos 2, 3 y 4. Donde la guía y el libro difieran, el sistema sigue al libro (Prorratear, totales sin normalizar, tipo por clasificación, semáforo; D4, D6 y D7).
+- **Redondeo solo de presentación.** Los valores se muestran con dos decimales, pero el cálculo, las clasificaciones, los tipos y el semáforo usan los valores sin redondear (D4).
+- **Listas variables con el patrón de "+" y "−".** Los objetivos generales, los criterios, los valores, los factores, los objetivos estratégicos y los ADN son listas de longitud variable con el patrón que usan los Módulos 2 y 4: "+" agrega un renglón al final y "−" quita el último, con confirmación. La forma exacta se define en Elaboration I leyendo el patrón del Módulo 2.
+- **Fechas de calendario, sin zona horaria.** La fecha de fundación se trata como fecha de calendario (día, mes y año), sin hora ni zona horaria, de modo que una fecha guardada no cambie de día según dónde se abra la página (D9).
+- **Semáforo y símbolos que se entiendan sin depender solo del color ni de una fuente.** El semáforo debe poder entenderse por su texto además de por su color (la etiqueta de posición ya existe en el libro y no distingue el verde del azul, que solo se distinguen por color; ver P7). Los símbolos de los valores deben poder entenderse por texto y color, y no solo por el dibujo: el libro los dibuja con la fuente Wingdings, que Mtx no puede suponer instalada en el equipo del estudiante.
+
+### Riesgos de desarrollo y puntos [VERIFICAR] de esta parte
+
+Riesgos:
+
+- La lógica sale de las celdas y del código VBA que el juez leyó y no pudo ejecutar. Los comportamientos que dependen del código (Prorratear, el semáforo, qué es un objetivo final, la propagación a la Parte B) están leídos, no observados.
+- Falta el texto de las consultas guardadas de la base: c012_Variables1, c018_ObjetivosPE, c021_AlineadosPE, c022_ActualizarADN, c022_Filtro_ADN, c022_Filtro_ADN_INV, c023_ObjetivosFinalesPE1 y las de la familia c024. Por eso la regla exacta de qué objetivos son finales, el efecto de las tres consultas de ADNsPE y la lista de la hoja de objetivos finales se leyeron solo en el código del libro. El manual técnico agrega que las tres bases de datos fueron reconstruidas porque las originales no llegaron, y que c022_ActualizarADN es una inferencia a partir del código y no una reconstrucción exacta (dicho por el manual técnico).
+- No hay un caso resuelto por el profesor. Hay que validar con los casos que calculó el juez (ver "Caso de referencia para validar el cálculo").
+- Es el módulo con más hojas y con más reglas encadenadas hasta ahora: los objetivos finales dependen de ADN, alineamientos y del SÍ o NO de cada ADN, y un cambio en una etapa se propaga a las siguientes y, después, a la Parte B.
+- Terminología y fidelidad a D'Alessio. La Inception original anotó dos riesgos sobre PE-BSC. El primero, la terminología ambigua (análisis FLOR, ADN de misión y visión), se confirmó como riesgo: la guía no define FLOR ni ADN, el libro llama "ADN" a lo que la guía llama "ideas fuerza", y FLOR solo se explica por los encabezados de su hoja (Fortalezas, Limitaciones, Oportunidades y Riesgos); de qué texto vienen sigue sin saberse (P8). El segundo, la fidelidad a la terminología exacta de D'Alessio, no se pudo comprobar: los nueve criterios de misión coinciden con los nueve componentes que describe Fred David (conocimiento general del juez, no verificado contra el libro) y los nueve de visión parecen las características de una visión que describe D'Alessio (inferido, no verificado contra el libro) [VERIFICAR, P4].
+
+Puntos [VERIFICAR] para el profesor (entre paréntesis, la base de cada hallazgo):
+
+1. **Prorratear.** La guía dice "reparte los pesos en partes iguales" y el código normaliza cada peso entre la suma de los pesos (dicho por la guía; leído en el código VBA, no ejecutado).
+2. **Orden de A9 y A10.** La guía numera ADN de Misión y Visión con la columna SÍ o NO como A9 y Validación y Alineamiento como A10; el libro recorre ADN de misión, ADN de visión, Validación, ADNsPE (SÍ o NO), Objetivos Finales y Objetivos Finales con alineamiento a los generales (dicho por la guía; leído en las celdas).
+3. **Qué decide el SÍ o NO de cada ADN y qué hacen las tres consultas de ADNsPE.** La guía dice que lo marca el usuario; el código escribe el campo Pasa_ADN y la hoja ADNsPE ejecuta tres consultas al activarse cuyo texto no se recuperó (dicho por la guía; leído en el código VBA, no ejecutado; el texto de las consultas no se recuperó).
+4. **Criterios de ejemplo de misión y de visión.** La guía dice que "ya vienen los 9 clásicos cargados"; el libro los carga con el botón "Cargar Misión" o "Cargar Visión" desde tablas de ejemplo de la base reconstruida. Si son los originales y de qué texto de D'Alessio o de Fred David vienen es [PENDIENTE VERIFICAR] (dicho por la guía; leído en la base; conocimiento general del juez e inferido, no verificados contra el libro).
+5. **"Modelo CONEAU" y los encabezados "Dimensión", "Factor" y "Criterio" sin función.** Los encabezados "Dimensión", "Factor" y "Criterio" (hoja de objetivos estratégicos), "Dimensión" y "Factor" (EFI y EFE) y la etiqueta "Modelo CONEAU" (EFI y EFE) vienen de una versión anterior del modelo; el código que los guardaba está comentado. CONEAU es, según el conocimiento general del juez, una agencia argentina de acreditación universitaria, sin verificar. Hay que preguntar de dónde vienen y si el profesor quiere que el modelo sirva para cualquier institución (leído en las celdas y en el código VBA, no ejecutado; dicho por el manual técnico).
+6. **El corte de 2.5 fijo.** La separación entre fortalezas y limitaciones, y entre oportunidades y riesgos, está escrita en el código y no depende de los umbrales editables del semáforo (leído en el código VBA, no ejecutado; leído en las celdas).
+7. **Reglas de borde del semáforo.** La etiqueta usa el umbral amarillo y no distingue verde de azul, y "mayores" se decide con la mitad del umbral rojo (leído en el código VBA, no ejecutado).
+8. **Terminología.** FLOR frente a la matriz FODA, y ADN como "idea fuerza": si el profesor las toma de un texto concreto (leído en las celdas; dicho por la guía).
+9. **La cuenta de cruces del FLOR por objetivo.** La guía dice que sale sola; el juez no ubicó dónde se muestra esa cuenta en el libro (dicho por la guía; leído en las celdas).
+10. **Qué objetivo es final y qué ocurre con uno sin alineamiento.** La regla sale solo del código; la consulta que arma la lista no se recuperó (leído en el código VBA, no ejecutado; el texto de las consultas no se recuperó).
+11. **Datos residuales en las celdas del libro.** El libro trae textos de prueba (por ejemplo "og1", "o6" o "a" y "ee" en los cruces, y el valor 2.636 en Grafica) que el código reemplaza al activar cada hoja; el estudiante no los ve normalmente (leído en las celdas y en el código VBA, no ejecutado).
+12. **Máximo de objetivos finales.** 70 filas, inferido de las hojas: 50 objetivos más hasta 20 ADN (inferido, no comprobado).
+13. **Período de prueba, licencia y consultora.** Tres de los cinco libros del profesor incluyen un mecanismo de período de prueba y de licencia ligado al equipo, y dos de ellos una referencia a una consultora en un comentario. Hay que confirmar con el profesor que autoriza replicar la lógica de los modelos en una herramienta pública, sin que Mtx use su código ni sus textos. No es una opinión legal; el juez no la ofrece (leído en el código VBA, no ejecutado; dicho por el manual técnico).
+
+Puntos de desarrollo, se resuelven en Elaboration I (no se toma ninguna decisión sobre ellos en esta fase):
+
+a. **Validación de pesos.** Pesos no numéricos, negativos o que no suman 1 (casos límite (a) y (b) del caso de referencia), y qué muestra Prorratear con suma 0.
+
+b. **Clasificaciones fuera de 1 a 4 y criterios o factores sin descripción.**
+
+c. **Votación.** Votos parciales, "Regresar" con promedio vacío (caso límite (c)) y qué pasa al quitar un participante.
+
+d. **Umbrales fuera de orden.** El libro solo exige que sean mayores o iguales que 0.
+
+e. **Objetivos duplicados o vacíos y renombrar un objetivo que ya es final.**
+
+f. **Cruces del FLOR cuando una variable cambia de lista o se elimina.**
+
+g. **Alineamientos cuando se elimina un ADN o un objetivo, y la propagación a la Parte B (D2).**
+
+h. **Qué es "Plan estratégico completo" en la hoja final.** Qué estados distingue.
+
+i. **Fecha de fundación inválida.**
+
+### Fuentes consultadas
+
+Archivos originales del profesor, revisados directamente por el juez y usados aquí como hallazgos verificados, con la base de cada uno indicada en el texto:
+
+- `Soft PE-BSC.xlsm`: el libro de Excel con macros. De él salen las celdas, las fórmulas, las validaciones, los formatos y el código VBA (leído, no ejecutado). Las fórmulas se recalcularon con LibreOffice en un caso de referencia de cuatro hojas (MisionPE, ValoresPE, EFIPE y EFEPE) y en cuatro casos límite, los de la sección "Caso de referencia para validar el cálculo".
+- `data-pe-bsc.mdb`: la base Access. De ella salen las tablas y los nombres de las consultas; el texto de varias consultas no se recuperó.
+- Tres PDF: la guía de uso, el manual técnico y el documento "Qué carga usted y qué sale solo".
+
+Este Inception se escribió a partir de esos hallazgos, tal como los entregó el juez, medidos el 2026-12-11. El constructor no volvió a abrir los archivos originales en esta fase y no probó nada en Excel de escritorio.
+
+### Fases siguientes
+
+- **Elaboration I de la Parte A:** las historias en Given-When-Then, la estructura de datos, los componentes y los casos de prueba.
+- **Elaboration II de la Parte A:** la segunda fase de elaboración, que sigue a Elaboration I como en los módulos anteriores.
+- **Construction de la Parte A:** espera a que los siete commits del requisito transversal de formato estén publicados (decisión del juez).
+- **Transition de la Parte A:** verificación con casos manuales y publicación.
+- **Ciclo de la Parte B (Balanced Scorecard):** su propia Inception, que arranca de la lista de objetivos finales que entrega esta parte.
