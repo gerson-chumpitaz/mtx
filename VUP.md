@@ -5959,7 +5959,7 @@ Pruebas automáticas:
 | FE.9. Alineación | Las columnas N.º y de posición están centradas. |
 | FE.10. Tecleados no finitos | Un valor tecleado que `Number()` vuelve infinito (por ejemplo 401 dígitos) se escribe en Datos como el texto tecleado y no como número; uno finito de 308 dígitos sigue siendo número. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
 | FE.11. RADAR no finito | Una calificación de 401 dígitos con estado ok sale en Datos como el texto tecleado y las otras 55 no cambian. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
-| FE.12. Guardián | Una función recorre las filas de Datos y de Resultados de las nueve matrices y reemplaza en sitio todo número no finito por su texto ("Infinity", "-Infinity" o "NaN"), sin tocar números finitos, textos, null, booleanos ni la propiedad `bloques` de PI, y sin cambiar los datos ni el resultado. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
+| FE.12. Guardián | Una función recorre las filas de Datos y de Resultados de las nueve matrices y reemplaza en sitio todo número no finito por su texto ("Infinity", "-Infinity" o "NaN"), sin tocar números finitos, textos, null, booleanos ni la propiedad `bloques` de PI, y sin cambiar los datos ni el resultado. [AGREGADO en la Construction II, commit 3, 2026-12-10] [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: el hueco lo cierra la prueba X.79; la suite pasa a 175] |
 | FE.13. Ida y vuelta | Esos libros, escritos y releídos, traen las celdas de texto como tipo s, ninguna celda de error y el mismo rango. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
 | FE.14. Barrido | Un barrido con semilla fija de PI y BCG con valores normales y extremos no produce celdas no finitas, de error ni de texto vacío, y en PI toda celda lleva estilo y ninguna combinada es de una celda ni se solapa. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
 | FE.15. Barrido de las otras ocho | Un barrido con semilla fija de BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR, con valores normales y de borde y con nombres iguales a etiquetas y a estados, cumple por posición todas las reglas de estilo de las otras ocho matrices: encabezados, líneas de resumen, primer lugar, color de estado solo en la columna Estado de RADAR, formato de decimales, anchos y ninguna celda vacía con estilo. [AGREGADO en la Construction II, commit 4, 2026-12-11] |
@@ -6269,7 +6269,7 @@ Una corrección a H4: con 401 dígitos en los porcentajes de avance, las celdas 
 |---|---|
 | X.59 (FE.10) | PI con importancia, duración y porcentajes de avance de 401 dígitos: en Datos cada celda es la cadena tecleada (largo 401, tipo s) y ninguna celda del libro es un número no finito ni de error; una importancia de 308 dígitos sigue siendo el número 1e307. |
 | X.60 (FE.11) | RADAR con una calificación de 401 dígitos y estado ok: Datos E2 es el texto tecleado y las otras 55 calificaciones y las demás celdas de Datos quedan iguales. |
-| X.61 (FE.12) | Directa: filas a mano con Infinity, -Infinity, NaN, 1.5, 0, -2, vacío, null, "abc", true y "Infinity" como texto; solo cambian los tres primeros; mismo arreglo, mismas filas y propiedad `bloques` intacta; los finitos muy grandes quedan como números. Por el camino real: PI con las tres importancias, la escala y los porcentajes en 1e308 (con "-Infinity" en % restante) y BCG con ingresos 1e307; ninguna celda no finita y `datos` y `resultado` iguales a la copia previa. |
+| X.61 (FE.12) | Directa: filas a mano con Infinity, -Infinity, NaN, 1.5, 0, -2, vacío, null, "abc", true y "Infinity" como texto; solo cambian los tres primeros; mismo arreglo, mismas filas y propiedad `bloques` intacta; los finitos muy grandes quedan como números. Por el camino real: PI con las tres importancias, la escala y los porcentajes en 1e308 (con "-Infinity" en % restante) y BCG con ingresos 1e307; ninguna celda no finita y `datos` y `resultado` iguales a la copia previa. [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: el hueco lo cierra la prueba X.79; la suite pasa a 175] |
 | X.62 (FE.13) | Los libros de X.59 a X.61 se escriben con `XLSX.write` (binary) y se releen: las celdas de texto vuelven con tipo s y su texto, ninguna celda de tipo e y el mismo rango de cada hoja. |
 | X.63 (FE.14) | Barrido con semilla 20261212: hasta 150 variantes de PI y hasta 150 de BCG (se exportan las que la validación deja pasar; la prueba exige al menos 150 exportadas en total) con valores normales, de 308, 309 y 401 dígitos, negativos, decimales con coma y textos. Ninguna celda no finita ni de error ni de texto vacío; en PI toda celda lleva estilo y ninguna combinada es de una celda ni se solapa. |
 
@@ -6324,7 +6324,7 @@ Diferencias inesperadas: 0. En las 45 variantes con celdas no finitas, la única
 5. **[VERIFICAR] Pantalla.** No se observó cómo muestra la aplicación estos valores; solo se midió el estado de la evaluación de PI (D4).
 6. **[VERIFICAR] La lista de H1.** El enunciado del juez sobre los 309 dígitos se contradice; la medición de arriba es la que vale, y queda por confirmar que el juez la acepta.
 
-**Observaciones del juez sobre este commit que se registraron después.** [AGREGADO en la Construction II, commit 6, 2026-12-11: el juez midió 61 columnas de PI con otro ancho en 150 variantes entre 478b42a y 536126f (el script no se guardó): un texto tecleado de 401 dígitos ahora reemplaza al Infinity y ensancha esa columna de 10 hasta el tope de 46. Claude Code lo repitió con variantes propias (semilla 20270611, 100 con un texto de 401 dígitos en un campo numérico y 50 sin él) y midió 145 columnas con otro ancho en 150 variantes, 99 libros con algún cambio y ninguno sin el texto largo; el orden de magnitud coincide y la cifra difiere porque la composición de las variantes no es la misma.] [AGREGADO en la Construction II, commit 6, 2026-12-11: el juez consideró un mutante equivalente, con [VERIFICAR], quitar la llamada `sanearNoFinitos(entrada)`, porque ninguna fila de entrada podía traer un no finito después de D1. Claude Code lo midió y no lo es: en 15 de 350 variantes exportadas de las nueve matrices, todas de BCG, una fila de entrada trae un número no finito (por ejemplo, `participacionRelativa` de un 1 seguido de 400 ceros) y sin la llamada la celda D2 de Datos sale como número infinito; la suite sigue en 173 de 173 sin la llamada, así que es un hueco de las pruebas, no un equivalente. No se corrige (queda para una decisión del juez y de Gerson); ver el commit 6.]
+**Observaciones del juez sobre este commit que se registraron después.** [AGREGADO en la Construction II, commit 6, 2026-12-11: el juez midió 61 columnas de PI con otro ancho en 150 variantes entre 478b42a y 536126f (el script no se guardó): un texto tecleado de 401 dígitos ahora reemplaza al Infinity y ensancha esa columna de 10 hasta el tope de 46. Claude Code lo repitió con variantes propias (semilla 20270611, 100 con un texto de 401 dígitos en un campo numérico y 50 sin él) y midió 145 columnas con otro ancho en 150 variantes, 99 libros con algún cambio y ninguno sin el texto largo; el orden de magnitud coincide y la cifra difiere porque la composición de las variantes no es la misma.] [AGREGADO en la Construction II, commit 6, 2026-12-11: el juez consideró un mutante equivalente, con [VERIFICAR], quitar la llamada `sanearNoFinitos(entrada)`, porque ninguna fila de entrada podía traer un no finito después de D1. Claude Code lo midió y no lo es: en 15 de 350 variantes exportadas de las nueve matrices, todas de BCG, una fila de entrada trae un número no finito (por ejemplo, `participacionRelativa` de un 1 seguido de 400 ceros) y sin la llamada la celda D2 de Datos sale como número infinito; la suite sigue en 173 de 173 sin la llamada, así que es un hueco de las pruebas, no un equivalente. No se corrige (queda para una decisión del juez y de Gerson); ver el commit 6.] [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: el hueco lo cierra la prueba X.79; la suite pasa a 175]
 
 ### Commit 4: estilos de las otras ocho matrices
 
@@ -6545,7 +6545,7 @@ El comando `--tabla` de la instantánea se corrió dos veces con la misma salida
 | H2. Las celdas "ver el informe del commit" de las tablas de cifras de los commits 4 y 5. | Reproducido y llenado con valores medidos con `git show` (tarea 6c). |
 | H3. Frases que la regla de decimales por columna dejó desactualizadas: FE.7, CP-192, X.55, D8 del commit 4 y X.67. | Confirmadas las cinco en las líneas que el juez dio (5957, 5977, 6169, 6336 y 6349). La búsqueda con grep encontró una más, la frase de los resultados de la revisión de propiedades del commit 4 ("solo en no enteros"), que también se marcó. Quedan sin marcar, por ser historia correcta de lo que se hizo entonces, las tablas de verificación por acción del commit 2 y del commit 4 que nombran la mutación "formato a todo número". |
 | H4. Excel de escritorio, en la computadora de Gerson, con control de pantalla. | Medido por el juez, no reproducido por Claude Code (detalle más abajo). |
-| H5. Observaciones del juez sobre el commit 3 que no estaban en este archivo. | (a) Reproducida en orden de magnitud; (b) no confirmada: la llamada no es equivalente (ver la tabla de mediciones). |
+| H5. Observaciones del juez sobre el commit 3 que no estaban en este archivo. | (a) Reproducida en orden de magnitud; (b) no confirmada: la llamada no es equivalente (ver la tabla de mediciones). [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: el hueco lo cierra la prueba X.79; la suite pasa a 175] |
 | H6. Observaciones del juez sobre el commit 5. | (a) Confirmada, es equivalente; (b) reproducida: existe una exportación de PI en que el ancho depende de un entero formateado, y la prueba X.78 la cubre. |
 | H7. Enteros muy grandes en el ancho. | Reproducido en memoria; lo que mostraría Excel no se midió. Se registra, no se corrige. |
 | H8. Casos manuales CP-176 a CP-181 (Construction III del Módulo 4) y CP-187 a CP-194 (Elaboration del requisito). | Confirmados en las líneas indicadas (5689 a 5694 y 5972 a 5979). |
@@ -6560,7 +6560,7 @@ El comando `--tabla` de la instantánea se corrió dos veces con la misma salida
 | Punto | Medida del juez | Medida de Claude Code |
 |---|---|---|
 | (a) H5(a): columnas de PI con otro ancho entre 478b42a y 536126f cuando un campo numérico trae 401 dígitos | 61 columnas en 150 variantes (el script no se guardó) | 145 columnas con otro ancho en 150 variantes (semilla 20270611; 100 con un texto de 401 dígitos en un campo numérico, 50 sin él), repartidas en 99 libros; en los 50 sin el texto largo y en 1 de los 100 con él ninguna columna cambia. El orden de magnitud coincide (decenas a un par de centenares); la cifra es mayor porque aquí dos de cada tres variantes llevan el texto largo, y la composición de las variantes del juez no se conoce. Ejemplo: el ancho de la columna C de Datos pasa de 31 a 46. |
-| (b) H5(b): quitar la llamada `sanearNoFinitos(entrada)` | Mutante equivalente (con [VERIFICAR]) | No es equivalente, es un hueco. La suite sigue en 173 de 173 sin la llamada, pero en 15 de 350 variantes exportadas de las nueve matrices (todas de BCG) una fila de entrada trae un número no finito. Caso mínimo: BCG con dos divisiones y `participacionRelativa` igual a un 1 seguido de 400 ceros; la evaluación da `ok` y la celda D2 de Datos sale como número con valor Infinity (con la llamada sale como el texto "Infinity"). No se corrige aquí (D8). |
+| (b) H5(b): quitar la llamada `sanearNoFinitos(entrada)` | Mutante equivalente (con [VERIFICAR]) | No es equivalente, es un hueco. La suite sigue en 173 de 173 sin la llamada, pero en 15 de 350 variantes exportadas de las nueve matrices (todas de BCG) una fila de entrada trae un número no finito. Caso mínimo: BCG con dos divisiones y `participacionRelativa` igual a un 1 seguido de 400 ceros; la evaluación da `ok` y la celda D2 de Datos sale como número con valor Infinity (con la llamada sale como el texto "Infinity"). No se corrige aquí (D8). [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: el hueco lo cierra la prueba X.79; la suite pasa a 175] |
 | (b) H6(a): `fila > bloque.ultimaFila` por `fila >= bloque.ultimaFila` | Equivalente | Confirmado. La suite sigue en 173 de 173 y los 477 libros exportados de 830 variantes (semilla 20270613) salen idénticos, celda por celda, con valores, estilos, formatos y anchos. La razón: una fila de resumen que fuera igual a `ultimaFila` formaría un grupo de una sola celda, y si esa celda no es entera ya está en el grupo del cuerpo, que entonces también es mixto; el conjunto de celdas con formato es el mismo. |
 | (c) H6(b): ¿existe una exportación de PI en que el ancho dependa de un entero formateado? | Sin medir | Sí. Con las tres importancias en razón 5:3:2 (50000000000000, 30000000000000 y 20000000000000), descripciones de objetivos, iniciativas y actividades de una letra, el Total de importancias (B4 de Resultados, 100000000000000) comparte columna con la Suma de los puntajes ponderados (B5, 11.4). El código escribe en la columna B de Resultados el ancho 21 (el texto visible es "100000000000000.00", 18 caracteres, más 3); sin tener en cuenta el formato daría 19 (el encabezado "Estado del rango" de 16 caracteres, más 3). Con un total de 14 dígitos (1e13) el código escribe 20 y daría 19; con uno de 15 (1e14), 21 y 19; con uno de 12 (1e11) no hay diferencia. Con los nombres de la guía no hay diferencia (la columna la domina el nombre de 26 caracteres). Es la prueba X.78. Si la persona exporta algo así, el efecto es de uno o dos caracteres de ancho. |
 | (d) H7: enteros de 21 dígitos o más | Cálculo del juez: 25 caracteres para 1e21, sin medir en Excel | Medido en memoria con un BCG con un ingreso de ese valor junto a 300.5 en la columna Ingresos (la validación lo deja pasar y la celda lleva 0.00). Ver la tabla siguiente. Cómo lo muestra Excel no se midió. [VERIFICAR] |
@@ -6665,7 +6665,7 @@ Estados posibles: "confirmada por" una prueba o una medición; "no comprobable e
 | FE.9. Alineación | X.57 (PI); X.69 (MPC) |
 | FE.10. Tecleados no finitos | X.59 |
 | FE.11. RADAR no finito | X.60 |
-| FE.12. Guardián | X.61 (con el hueco de (b) más arriba: ninguna prueba falla sin `sanearNoFinitos(entrada)`) |
+| FE.12. Guardián | X.61 (con el hueco de (b) más arriba: ninguna prueba falla sin `sanearNoFinitos(entrada)`) [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: el hueco lo cierra la prueba X.79; la suite pasa a 175] |
 | FE.13. Ida y vuelta | X.62 |
 | FE.14. Barrido | X.63 |
 | FE.15. Barrido de las otras ocho | X.71 |
@@ -6690,7 +6690,7 @@ El tamaño y el SHA-256 de este mismo `VUP.md` no constan aquí: cambiarían al 
 
 | Origen | Cambio | Resultado | Razón |
 |---|---|---|---|
-| Commit 3 (H5b) | Quitar `sanearNoFinitos(entrada)` | Hueco, no equivalente | Ninguna prueba falla, pero BCG puede dejar un Infinity en la entrada (`participacionRelativa` de 401 dígitos) y la celda saldría como número infinito. Queda para una decisión del juez y de Gerson. |
+| Commit 3 (H5b) | Quitar `sanearNoFinitos(entrada)` | Hueco, no equivalente | Ninguna prueba falla, pero BCG puede dejar un Infinity en la entrada (`participacionRelativa` de 401 dígitos) y la celda saldría como número infinito. Queda para una decisión del juez y de Gerson. [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: el hueco lo cierra la prueba X.79; la suite pasa a 175] |
 | Commit 3 | Quitar `sanearNoFinitos(salida)` | Cubierto | Lo detectan las pruebas del guardián (X.61) y de los barridos. |
 | Commit 5 (H6a) | `fila >= bloque.ultimaFila` en el filtro de las líneas sueltas | Equivalente, confirmado en 477 libros | Una fila de resumen igual a `ultimaFila` forma un grupo de una celda ya incluida en el grupo del cuerpo. |
 | Commit 5 (mutación k) | Marca idempotente sobre `bloques` en la función de grupos | Cubierto desde el commit 5 | X.52 y X.72. |
@@ -6747,7 +6747,7 @@ Quien ejecute CP-176 a CP-181 no debe marcar "No" porque Excel muestre 2.70 dond
 | 34 | Commit 5, punto 5 | Los grupos de Datos de AE son enteros por validación y la regla no se dispara ahí | Abierto. |
 | 35 | Commit 5, punto 7 | Enteros de 21 dígitos o más: `toFixed(2)` da notación científica | Medido en memoria en este commit (tabla de (d)); lo que muestra Excel sigue sin medirse. |
 | 36 | Commit 6 | La versión de Excel de H4 no se anotó y los archivos del juez no están en el repositorio | Abierto. |
-| 37 | Commit 6 | `sanearNoFinitos(entrada)` no es un mutante equivalente: BCG puede dejar un Infinity en la entrada y ninguna prueba falla sin la llamada | Abierto, no corregido (D8). |
+| 37 | Commit 6 | `sanearNoFinitos(entrada)` no es un mutante equivalente: BCG puede dejar un Infinity en la entrada y ninguna prueba falla sin la llamada | Abierto, no corregido (D8). [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: el hueco lo cierra la prueba X.79; la suite pasa a 175] |
 | 38 | Commit 6 | En PI, un entero formateado puede fijar el ancho de una columna (1 o 2 caracteres de diferencia con importancias de 14 o más dígitos) | Cubierto por X.78; no es un defecto. |
 | 39 | Commit 6 | Los enteros de 21 dígitos o más (a partir de 1e21) quedan con un ancho menor que el texto completo; el tramo entre 1e30 y 1e43 es interpolado | Abierto, no corregido (D8). |
 | 40 | Commit 6 | Las celdas que el texto de CP-177 y CP-178 no nombra (numeración, encabezados de la Casa, nombres de actividades y siete renglones de Seguimiento) las escribió Claude Code en X.76 | Abierto: conviene que el juez confirme esa transcripción. |
@@ -6759,5 +6759,110 @@ Quien ejecute CP-176 a CP-181 no debe marcar "No" porque Excel muestre 2.70 dond
 1. Que Gerson ejecute CP-187 a CP-194 en Excel de escritorio y marque sus casillas.
 2. Que Gerson ejecute CP-176 a CP-181 en Excel (con la nota de arriba para leerlos) y marque sus casillas.
 3. Que el juez verifique los resultados en un navegador real y en los archivos de Gerson, y decida qué hacer con los puntos 37 y 39 de la lista.
-4. Que el juez autorice el push de los seis commits locales (3d6c4f0, 478b42a, 536126f, 0b96a0c, 69d2669 y el de este cierre) y que Gerson lo ejecute.
+4. Que el juez autorice el push de los seis commits locales (3d6c4f0, 478b42a, 536126f, 0b96a0c, 69d2669 y el de este cierre) y que Gerson lo ejecute. [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: ahora son siete commits locales (3d6c4f0, 478b42a, 536126f, 0b96a0c, 69d2669, 6f2a70e y el de este cierre); el hueco lo cierra la prueba X.79 y la suite pasa a 175]
+5. Que se verifique el sitio publicado después del push.
+
+### Commit 7: cierre del hueco de pruebas de sanearNoFinitos(entrada)
+
+**Qué hace este commit y qué no.** Cierra el hueco que el commit 6 dejó registrado (punto 37 de la lista consolidada): la llamada `sanearNoFinitos(entrada)` de `hojasExportacion` se podía quitar sin que ninguna prueba fallara. Hace dos cosas: agrega la prueba X.79 a `tests/elaboration1.test.js` (solo líneas agregadas, después de X.78) y actualiza este archivo para que diga que el hueco quedó cerrado. No cambia ningún comportamiento: `index.html`, el JSON de la instantánea y el contenido del script `sheetjs` quedan idénticos a los del commit 6. No se marcó ninguna casilla "¿Pasó?", no se agregó ningún caso manual y no se cambió el texto de ningún caso. Las mediciones son de Claude Code, hechas el 2026-12-11 en memoria, con copias temporales fuera del repositorio. Excel de escritorio no se abrió.
+
+**Hechos de partida**
+
+| Hecho | Estado |
+|---|---|
+| H1. Línea base: HEAD 6f2a70e (padre 69d2669), suite 174 de 174; `index.html` de 690 077 bytes (SHA-256 `0de698bae697bb02942b27c5e6494a5bea2affa0d9389e60e8fd2c64e4d24a60`), `VUP.md` de 969 463 bytes (`6f71d8ac24b1da5bafe4dffb37072169fd06734fabb67bf71b98e56491a7ebc4`), `tests/elaboration1.test.js` de 544 791 bytes (`974f8ec5f58cc5f497da213a464b4d3d015839849008672e5454a429732de343`), JSON de la instantánea `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1`, contenido del script `sheetjs` `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c`. | Reproducido con `git show`: todos los valores coinciden. |
+| H2. Un BCG de dos divisiones con `participacionRelativa` de 401 dígitos en la división A pasa la evaluación (estado ok). Con la llamada, la celda D2 de Datos es el texto "Infinity"; sin ella, el número Infinity, y la suite seguía en 174 de 174. | Reproducido (primera tabla de abajo). |
+| H3. Lo que cubría X.59 a X.63: ninguna prueba hacía llegar un número no finito a la entrada de BCG. | Confirmado leyendo `tests/elaboration1.test.js`: solo X.61 llama a `sanearNoFinitos` de forma directa (con filas a mano), y los desbordes que X.61 provoca por el camino real caen en la salida; X.59 y X.60 conservan en Datos el texto tecleado (PI y RADAR); el barrido de BCG de X.63 usa `participacionRelativa` solo entre "1.80", "0.40", "2,5", "1.5", "0.3" y "0". |
+| H4. Líneas de este archivo que decían que el hueco existe. | Confirmadas con grep: FE.12 de la Elaboration, la fila de X.61 del commit 3, la frase sobre H5(b) del commit 3 y las filas de los puntos de la subsección del commit 6 (H5 de la tabla de hechos, la fila (b) de la tabla de mediciones, la fila de FE.12, la fila de los mutantes y el punto 37). Todas llevan ahora un marcador `[ACTUALIZADO en la Construction II, commit 7]`; el texto original no se tocó. |
+| H5. BCG acepta `participacionRelativa` de 401 dígitos y rechaza esa misma entrada en ingresos, utilidades y crecimiento. | Reproducido (primera tabla). No se sabe si es intencional; la validación de ese campo (línea 453 de `index.html`) solo exige que el número sea mayor que 0 y un Infinity lo cumple. No se corrige (D5). [VERIFICAR] |
+
+**Mediciones de la tarea 1** (en copias de `git show` de `index.html` y de `tests/instantanea_exportacion.js`, fuera del repositorio; los scripts no se guardan en él)
+
+(a) BCG de dos divisiones (A con ingresos 500, utilidades 100, participación relativa 1.80, crecimiento 15; B con 300, 30, 0.40 y 12), cambiando un campo de la división A. Se contaron los números no finitos de las filas que devuelve `hojasExportacion`. "Con la llamada" es el código del repositorio; "sin la llamada" es una copia con esa única línea quitada.
+
+| Caso | Estado de la evaluación | Con las dos llamadas | Sin `sanearNoFinitos(entrada)` | Sin `sanearNoFinitos(salida)` |
+|---|---|---|---|---|
+| participacionRelativa de 401 dígitos | ok | entrada: ningún no finito, el texto "Infinity" en la fila 1 columna 3 (Datos D2); salida: ninguno | entrada: 1 (el número Infinity en la fila 1 columna 3); salida: ninguno | igual que con las dos llamadas |
+| crecimiento de 401 dígitos | inválida ("el crecimiento del mercado (%) debe ser un número mayor o igual a -100") | no llega al Exportador | igual | igual |
+| utilidades de 401 dígitos | inválida ("las utilidades deben ser un número") | no llega | igual | igual |
+| ingresos de 401 dígitos | inválida ("los ingresos deben ser un número mayor o igual a 0") | no llega | igual | igual |
+| ingresos de 1e307 en A y B (utilidades 10) | ok | entrada: ninguno; salida: ninguno, el total aparece como el texto "Infinity" en la fila 4 columna 1 (Resultados B5) | igual que con las dos llamadas | salida: 1 (el número Infinity en esa celda) |
+
+(b) Barrido de un campo a la vez con un valor de 401 dígitos (un 1 seguido de 400 ceros) en el caso guía de cada matriz (BCG 1.1, EFI 2.1, EFE 2.2, MPC 3.1, PEYEA 4.1, MIE 5.1, AE X.6, RADAR completo) y en la guía D-PI4 de PI (las tres importancias, los tres valores de la escala, las duraciones y los porcentajes de avance). Se reemplazó cada campo numérico, o texto numérico, por la cadena de 401 dígitos, uno por vez. "NF" es número no finito en las filas de entrada o de salida, o en una celda del libro.
+
+| Matriz | Variantes | Rechazadas por la evaluación | Llegan al Exportador | Con NF con las dos llamadas | Con NF sin `sanearNoFinitos(entrada)` | Con NF sin `sanearNoFinitos(salida)` |
+|---|---|---|---|---|---|---|
+| BCG | 16 | 12 | 4 (participacionRelativa de cada una de las cuatro divisiones) | 0 | 4, todas en la entrada y el libro | 0 |
+| EFI | 12 | 12 | 0 | 0 | 0 | 0 |
+| EFE | 12 | 12 | 0 | 0 | 0 | 0 |
+| MPC | 16 | 16 | 0 | 0 | 0 | 0 |
+| PEYEA | 16 | 16 | 0 | 0 | 0 | 0 |
+| MIE | 24 | 24 | 0 | 0 | 0 | 0 |
+| AE | 12 | 12 | 0 | 0 | 0 | 0 |
+| RADAR | 56 | 0 | 56 | 0 | 0 | 0 |
+| PI | 17 | 0 | 17 | 0 | 0 | 0 |
+
+No hay otro camino que `participacionRelativa` de BCG (D4): en RADAR y PI el texto tecleado llega a Datos como texto por el código de esas dos matrices (X.59 y X.60), y las demás matrices rechazan el valor. Quitar las dos llamadas a la vez da el mismo resultado que quitar solo la de la entrada en este barrido. El barrido no incluye desbordes de la salida, que X.61 cubre con PI y BCG de 1e307 (última fila de la tabla (a)), ni combinaciones de varios campos, ni otras longitudes. [VERIFICAR]
+
+(c) Lo que cubría cada prueba, leído de `tests/elaboration1.test.js`:
+
+| Prueba | Llama a `sanearNoFinitos` | Hace llegar un no finito a la entrada | Hace llegar un no finito a la salida |
+|---|---|---|---|
+| X.61 | De forma directa (filas a mano) y por el camino real | No | Sí: PI con importancias, escala y porcentajes de 1e308, y BCG con ingresos de 1e307 |
+| X.59, X.60, X.62 y X.63 | Por el camino real | No: X.59 y X.60 comprueban el texto tecleado en Datos (PI y RADAR); X.62 relee los libros de X.59 a X.61; X.63 barre valores de hasta 309 dígitos en los campos de BCG y de PI (401 en PI) | Cuáles de sus variantes dan un no finito en la salida no se midió; quitar la llamada de la salida hace fallar a X.59, X.62 y X.63 (verificación (b) de abajo). [VERIFICAR] |
+| X.79 (nueva) | Por el camino real | Sí: BCG con `participacionRelativa` de 401 dígitos | No |
+
+**La prueba nueva X.79 (FE.12)**
+
+Escrita a mano, sin leer los valores esperados de `index.html`, de la instantánea ni de `ESTILOS_EXPORTACION`. Comprueba dos niveles: las filas que devuelve `hojasExportacion('BCG', ...)` y el libro que escribe `Exportador.exportarXLSX` por el camino real (con `XLSX.writeFile` capturado, el estado y la evaluación reales). Reutiliza los ayudantes de X.59 a X.61. Tres casos, todos con las divisiones A (500, 100, 15) y B (300, 30, 0.40 y 12):
+
+- **Caso A, el hueco.** `participacionRelativa` de A de 401 dígitos. La evaluación da ok; en las filas de `hojasExportacion` no hay números no finitos ni en la entrada ni en la salida y la fila 1 columna 3 de la entrada es el texto "Infinity"; en el libro, Datos D2 es el texto "Infinity" (tipo s), A2 y A3 son "A" y "B", y B2, C2, E2, B3, C3, D3 y E3 son los números 500, 100, 15, 300, 30, 0.4 y 12 (tipo n); en Resultados, A es "Estrella" y B "Interrogante", Total ingresos 800 (B5) y Total utilidades 130 (B6); ninguna celda no finita ni de tipo error; datos y resultado quedan iguales a su copia previa.
+- **Caso B, control de finitos grandes.** `participacionRelativa` de 309 dígitos (1e308, finito). La evaluación da ok (no hizo falta bajar a 1e300) y Datos D2 sigue siendo el número 1e308 (tipo n). Cómo trata Excel un número de esa magnitud no se midió. [VERIFICAR]
+- **Caso C, control normal.** `participacionRelativa` de "1.80". Datos D2 es el número 1.8 (tipo n) y la hoja Resultados es idéntica, celda por celda en valor y tipo, a la del caso A (en los dos casos la división A supera 1 y se clasifica igual); los rangos de las dos hojas son A1:E3 (Datos) y A1:D6 (Resultados), iguales en A y C. Esta es la única comparación entre dos salidas del código y está justificada porque los dos casos clasifican igual.
+
+Pasó de inmediato (175 de 175), como se esperaba: describe un comportamiento que ya existía y la llamada está puesta. Su valor se demuestra con la verificación por acción:
+
+| Cambio hecho (solo en la copia de `index.html`) | Resultado | Qué nombra |
+|---|---|---|
+| (a) Quitar la línea `sanearNoFinitos(entrada)` | Falla solo X.79 (174 de 175): confirma que antes del commit el hueco era real y que X.79 es la única prueba que lo vigila | "caso A, filas de hojasExportacion (entrada): no debía haber números no finitos y hay [1][3] = Infinity"; "la celda D2 de Datos debía ser el texto "Infinity" y es Infinity (number)"; "caso A, hoja Datos, celda D2: se esperaba el texto "Infinity" (tipo s) y salió el valor Infinity (tipo n)" |
+| (b) Quitar la línea `sanearNoFinitos(salida)` | Fallan X.59, X.61, X.62 y X.63 (171 de 175); X.79 no la detecta, porque el caso A no tiene no finitos en la salida | X.61: "PI, las tres importancias en 1e308, hoja Resultados, celda B4: se esperaba el texto "Infinity" (tipo s) y salió el valor Infinity (tipo n)" |
+| (c) El guardián escribe "inf" en lugar de "Infinity" | Fallan X.61, X.62 y X.79 (172 de 175) | X.79: "caso A, hoja Datos, celda D2: se esperaba el texto "Infinity" (tipo s) y salió un texto de 3 caracteres ("inf") (tipo s)"; X.61: "la fila mezclada debía quedar como ["Infinity","-Infinity","NaN", ...] y quedó como ["inf", ...]" |
+| (d) El guardián también convierte en texto los números finitos de más de 1e300 | Fallan X.59, X.61, X.62 y X.79 (171 de 175) | X.79: "caso B, hoja Datos, celda D2: se esperaba el número 1e+308 (tipo n) y salió un texto de 6 caracteres ("1e+308") (tipo s)"; X.61: "los números finitos (también los muy grandes y los negativos) debían quedar como números sin cambio" |
+| (e) `Exportador.exportarXLSX` reescribe Datos D2 de BCG como el número Infinity después de armar la hoja (línea agregada en la copia, solo si la celda vale "Infinity") | Falla solo X.79 (174 de 175), y solo la parte del libro: las filas que devuelve `hojasExportacion` siguen bien, lo que demuestra que los dos niveles son independientes | "caso A, hoja Datos, celda D2: se esperaba el texto "Infinity" (tipo s) y salió el valor Infinity (tipo n)" y "es un número no finito (Infinity, tipo n)" |
+
+Ninguna mutación pasó sin hacer fallar la prueba que corresponde: X.79 no es decorativa. La mutación (e) es una alteración artificial para separar los dos niveles, no un defecto probable.
+
+**Cobertura de FE.12 ahora.** X.61 (el guardián con filas a mano y los desbordes de la salida por el camino real) y X.79 (la entrada de BCG por el camino real, en las filas y en el libro), con X.59, X.60, X.62 y X.63 como apoyo. Cada una de las dos llamadas de `hojasExportacion` tiene ahora una prueba que falla si se quita: la de la entrada, X.79; la de la salida, X.59, X.61, X.62 y X.63.
+
+**Cifras de este commit.** `index.html`, el JSON de la instantánea y el contenido del script `sheetjs` quedan sin cambio (mismos tamaños y SHA-256 que en H1). `tests/elaboration1.test.js` solo recibió líneas agregadas (la prueba X.79); ninguna prueba existente ni su título cambió. La suite pasa de 174 a 175 comprobaciones, todas correctas. `VUP.md` del commit 6 (el archivo antes de escribir esta subsección): 969 463 bytes, SHA-256 `6f71d8ac24b1da5bafe4dffb37072169fd06734fabb67bf71b98e56491a7ebc4`. El tamaño y el SHA-256 de este mismo `VUP.md` no constan aquí: cambiarían al escribirlos; los entrega el informe del commit.
+
+**Fila del commit 7 para la cadena de commits.** La tabla "Los seis commits locales de la Construction II" de la subsección del commit 6 no se reescribe; esta fila la continúa.
+
+| Commit | Resumen | Suite al terminar | `index.html`: bytes y SHA-256 | JSON de la instantánea | Contenido de `sheetjs` |
+|---|---|---|---|---|---|
+| 6f2a70e (commit 6) | Pruebas finales y registro de cierre | 174 de 174 | 690 077; `0de698bae697bb02942b27c5e6494a5bea2affa0d9389e60e8fd2c64e4d24a60` | `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1` | `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c` |
+| Commit 7 (este) | Prueba X.79 y actualización del registro | 175 de 175 | 690 077, sin cambio; el mismo SHA-256 | el mismo | el mismo |
+
+**Puntos [VERIFICAR] que cambian.** En la lista consolidada de la subsección del commit 6:
+
+- **Punto 37 (`sanearNoFinitos(entrada)` sin prueba): cerrado.** Lo cubre X.79 (verificación (a) de arriba).
+- **Punto 38 (ancho de PI con un entero formateado): sin cambio.** Sigue cubierto por X.78.
+- **Puntos 36 y 39 a 42: sin cambio.**
+
+Puntos nuevos de este commit, numerados a continuación de los del commit 6:
+
+| N.º | Origen | Asunto | Estado |
+|---|---|---|---|
+| 43 | Commit 7 | H5: BCG acepta `participacionRelativa` de 401 dígitos (la validación solo exige un número mayor que 0, y Infinity lo es) y rechaza esa misma entrada en ingresos, utilidades y crecimiento | Abierto, no corregido (D5): no se sabe si es intencional; decide el juez con Gerson. |
+| 44 | Commit 7 | En Datos de BCG, una participación relativa de 401 dígitos sale como el texto "Infinity" y no como el texto tecleado (de 401 caracteres), a diferencia de PI y RADAR, donde Datos conserva lo tecleado (X.59 y X.60) | Abierto: lo fija X.79 tal como es hoy; si se quisiera conservar lo tecleado, sería otra decisión. |
+| 45 | Commit 7 | Cómo trata Excel un número de 1e308 en una celda (caso B de X.79); no se midió | Abierto. |
+| 46 | Commit 7 | El barrido de la tarea 1(b) cubre un campo a la vez, con 401 dígitos y en el caso guía de cada matriz; combinaciones de campos, otras longitudes y otros casos no se midieron | Abierto. |
+| 47 | Commit 7 | La mutación (e) de la verificación de X.79 es una línea artificial agregada en la copia; demuestra que los dos niveles son independientes, no que ese defecto sea probable | Informativo. |
+
+**Pasos pendientes de la Transition (sin resultado todavía).** Ninguno de estos pasos se hizo:
+
+1. Que Gerson ejecute CP-187 a CP-194 en Excel de escritorio y marque sus casillas.
+2. Que Gerson ejecute CP-176 a CP-181 en Excel (con la nota "Cómo leer CP-176 a CP-181 con el formato nuevo" de la subsección del commit 6) y marque sus casillas.
+3. Que el juez verifique los resultados en un navegador real y en los archivos de Gerson, y decida qué hacer con los puntos 39 y 43 de la lista.
+4. Que el juez autorice el push de los siete commits locales (3d6c4f0, 478b42a, 536126f, 0b96a0c, 69d2669, 6f2a70e y el de este cierre) y que Gerson lo ejecute.
 5. Que se verifique el sitio publicado después del push.

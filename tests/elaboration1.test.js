@@ -6789,6 +6789,91 @@ prueba('X.78', 'Ancho de PI con un entero formateado (FE.16): con importancias d
   esperar(columnas[0] !== undefined && columnas[0].wch === 41, 'Resultados, columna A: debía medir 41 y mide ' + (columnas[0] && columnas[0].wch));
 });
 
+// Construction II, commit 7: la llamada sanearNoFinitos(entrada) de hojasExportacion. X.61 cubre el guardián con filas a mano y los desbordes que caen
+// en la salida; ninguna prueba hacía llegar un número no finito a la ENTRADA (hoja Datos). En BCG, participacionRelativa es el único campo numérico
+// por el que un texto de 401 dígitos pasa la evaluación (estado ok) y llega al Exportador como Infinity. Los valores esperados se escriben a mano.
+// Dos niveles: las filas que devuelve hojasExportacion y el libro que escribe el Exportador por el camino real (con el estado y la evaluación reales).
+prueba('X.79', 'Guardián de números no finitos en la entrada (FE.12): un BCG con participacionRelativa de 401 dígitos (estado ok) sale en Datos D2 como el texto "Infinity", sin números no finitos en las filas ni en el libro; 1e308 sigue siendo número; el caso normal sale igual', (esperar) => {
+  esperar(errorEntorno3 === null, 'no se pudo cargar el entorno: ' + errorEntorno3);
+  if (errorEntorno3 !== null) return;
+  const bcg = (participacionA) => ({ tamanoPor: 'ingresos', divisiones: [
+    { nombre: 'A', ingresos: '500', utilidades: '100', participacionRelativa: participacionA, crecimiento: '15' },
+    { nombre: 'B', ingresos: '300', utilidades: '30', participacionRelativa: '0.40', crecimiento: '12' }
+  ] });
+  const fallas = [];
+  const hay = (condicion, mensaje) => { if (!condicion) fallas.push(mensaje); };
+  const noFinitosEn = (filas) => {
+    const lista = [];
+    filas.forEach((fila, i) => fila.forEach((x, j) => { if (typeof x === 'number' && !Number.isFinite(x)) lista.push('[' + i + '][' + j + '] = ' + String(x)); }));
+    return lista;
+  };
+  const celdaDe = (libro, hoja, direccion) => (libro.Sheets[hoja] === undefined ? undefined : libro.Sheets[hoja][direccion]);
+  const filasDe = (participacionA) => {
+    const a = entorno3.app;
+    a.fijarEstado({ datos: { BCG: bcg(participacionA) } });
+    const evaluacion = a.evaluarMatriz('BCG');
+    return evaluacion.estado === 'ok' ? { estado: 'ok', hojas: a.hojasExportacion('BCG', evaluacion.datos, evaluacion.resultado) } : { estado: evaluacion.estado, hojas: null };
+  };
+
+  // Caso A, el hueco: participacionRelativa de 401 dígitos en la división A.
+  const A = exportarMatriz3('BCG', bcg(DIGITOS_401));
+  hay(A.estado === 'ok', 'caso A: la evaluación debía dar el estado ok y dio ' + A.estado);
+  const filasA = filasDe(DIGITOS_401);
+  if (filasA.hojas !== null) {
+    hay(noFinitosEn(filasA.hojas.entrada).length === 0, 'caso A, filas de hojasExportacion (entrada): no debía haber números no finitos y hay ' + noFinitosEn(filasA.hojas.entrada).join(', '));
+    hay(noFinitosEn(filasA.hojas.salida).length === 0, 'caso A, filas de hojasExportacion (salida): no debía haber números no finitos y hay ' + noFinitosEn(filasA.hojas.salida).join(', '));
+    hay(filasA.hojas.entrada[1] !== undefined && filasA.hojas.entrada[1][3] === 'Infinity', 'caso A, filas de hojasExportacion: la fila 1 columna 3 de la entrada (celda D2 de Datos) debía ser el texto "Infinity" y es ' + String(filasA.hojas.entrada[1] && filasA.hojas.entrada[1][3]) + ' (' + typeof (filasA.hojas.entrada[1] && filasA.hojas.entrada[1][3]) + ')');
+  } else {
+    hay(false, 'caso A: no se pudieron obtener las filas (estado ' + filasA.estado + ')');
+  }
+  if (A.libro !== null) {
+    comprobarTexto3(fallas, 'caso A', A.libro, 'Datos', 'D2', 'Infinity');
+    [['A2', 'A'], ['A3', 'B']].forEach(([d, texto]) => comprobarTexto3(fallas, 'caso A', A.libro, 'Datos', d, texto));
+    [['B2', 500], ['C2', 100], ['E2', 15], ['B3', 300], ['C3', 30], ['D3', 0.4], ['E3', 12]].forEach(([d, n]) => comprobarNumero3(fallas, 'caso A', A.libro, 'Datos', d, n));
+    comprobarTexto3(fallas, 'caso A', A.libro, 'Resultados', 'A2', 'A');
+    comprobarTexto3(fallas, 'caso A', A.libro, 'Resultados', 'B2', 'Estrella');
+    comprobarTexto3(fallas, 'caso A', A.libro, 'Resultados', 'A3', 'B');
+    comprobarTexto3(fallas, 'caso A', A.libro, 'Resultados', 'B3', 'Interrogante');
+    comprobarTexto3(fallas, 'caso A', A.libro, 'Resultados', 'A5', 'Total ingresos');
+    comprobarNumero3(fallas, 'caso A', A.libro, 'Resultados', 'B5', 800);
+    comprobarTexto3(fallas, 'caso A', A.libro, 'Resultados', 'A6', 'Total utilidades');
+    comprobarNumero3(fallas, 'caso A', A.libro, 'Resultados', 'B6', 130);
+    celdasMalas3(A.libro, 'caso A').forEach((f) => fallas.push(f));
+    hay(A.intactos, 'caso A: el Exportador cambió los datos o el resultado');
+  }
+
+  // Caso B, control de finitos grandes: 1e308 (309 dígitos) es finito y se queda como número.
+  const B = exportarMatriz3('BCG', bcg(DIGITOS_309));
+  hay(B.estado === 'ok', 'caso B: la evaluación debía dar el estado ok y dio ' + B.estado + '; si no deja pasar 1e308, usar 1e300');
+  if (B.libro !== null) {
+    comprobarNumero3(fallas, 'caso B', B.libro, 'Datos', 'D2', 1e308);
+    celdasMalas3(B.libro, 'caso B').forEach((f) => fallas.push(f));
+    hay(B.intactos, 'caso B: el Exportador cambió los datos o el resultado');
+  }
+
+  // Caso C, control normal: 1.80. Su hoja Resultados debe ser idéntica a la del caso A (en los dos la división A supera 1 y se clasifica igual).
+  const C = exportarMatriz3('BCG', bcg('1.80'));
+  hay(C.estado === 'ok', 'caso C: la evaluación debía dar el estado ok y dio ' + C.estado);
+  if (C.libro !== null) {
+    comprobarNumero3(fallas, 'caso C', C.libro, 'Datos', 'D2', 1.8);
+    celdasMalas3(C.libro, 'caso C').forEach((f) => fallas.push(f));
+    hay(C.intactos, 'caso C: el Exportador cambió los datos o el resultado');
+  }
+  if (A.libro !== null && C.libro !== null) {
+    ['Datos', 'Resultados'].forEach((hoja) => {
+      const a = A.libro.Sheets[hoja], c = C.libro.Sheets[hoja];
+      hay(a['!ref'] === 'A1:' + (hoja === 'Datos' ? 'E3' : 'D6') && c['!ref'] === a['!ref'], hoja + ': el rango debía ser ' + (hoja === 'Datos' ? 'A1:E3' : 'A1:D6') + ' en los casos A y C y es ' + a['!ref'] + ' y ' + c['!ref']);
+    });
+    const hojaA = A.libro.Sheets.Resultados, hojaC = C.libro.Sheets.Resultados;
+    const direcciones = Object.keys(hojaA).concat(Object.keys(hojaC)).filter((d) => d[0] !== '!');
+    new Set(direcciones).forEach((d) => {
+      const a = hojaA[d], c = hojaC[d];
+      if (a === undefined || c === undefined || a.t !== c.t || a.v !== c.v) fallas.push('hoja Resultados, celda ' + d + ': los casos A y C debían ser iguales y son ' + describirCelda3(a) + ' y ' + describirCelda3(c));
+    });
+  }
+  informarLimitado(esperar, fallas);
+});
+
 // ---------------------------------------------------------------------------
 let fallidas = 0;
 resultados.forEach((r) => {
