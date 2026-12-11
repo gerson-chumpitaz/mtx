@@ -1893,6 +1893,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const n = aNumero;
       const capitalizar = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
       const nombreDe = (fila, prefijo, i) => (typeof fila.nombre === 'string' && fila.nombre.trim() !== '' ? fila.nombre.trim() : prefijo + ' ' + (i + 1));
+      // Descripción de las tablas de una hoja (requisito de formato de las exportaciones, Construction II, commit 4): se calcula aquí, donde se
+      // arman las filas, a partir de las cantidades reales (divisiones, factores, empresas, variables) y nunca buscando textos en las celdas, porque
+      // esos textos los escribe la persona. Una tabla trae su fila de encabezado, su primera y su última fila (desde 1) y su número de columnas;
+      // además, según el caso, "resumen" (filas de las líneas de resumen, dentro de la tabla o debajo de ella), "parteEncabezado" (la parte de
+      // color del encabezado, azul si falta), "columnasCentradas" y "columnaPrimerLugar" (índices de columna desde 0), y "columnaEstado" con el
+      // "estados" del cálculo de cada fila de la tabla (solo RADAR). Las hojas de estas ocho matrices no tienen fila de título.
+      const tabla = (filaEncabezado, filas, columnas, extra) => Object.assign({ filaEncabezado, primeraFila: filaEncabezado + 1, ultimaFila: filaEncabezado + filas, columnas }, extra || {});
       let entrada, salida;
       switch (matriz) {
         case 'BCG':
@@ -1901,6 +1908,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           salida = [['División', 'Cuadrante', '% de ingresos', '% de utilidades']]
             .concat(resultado.divisiones.map((d, i) => [nombreDe(d, 'División', i), d.cuadrante, d.porcentajeIngresos, d.porcentajeUtilidades]))
             .concat([[], ['Total ingresos', resultado.totalIngresos], ['Total utilidades', resultado.totalUtilidades]]);
+          entrada.bloques = [tabla(1, datos.divisiones.length, 5)];
+          salida.bloques = [tabla(1, resultado.divisiones.length, 4, { resumen: [resultado.divisiones.length + 3, resultado.divisiones.length + 4] })];
           break;
         case 'EFI':
         case 'EFE':
@@ -1909,6 +1918,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           salida = [['Tipo', 'Factor', 'Peso', 'Clasificación', 'Ponderado']]
             .concat(resultado.factores.map((f, i) => [capitalizar(f.tipo), nombreDe(f, 'Factor', i), f.peso, f.clasificacion, f.ponderado]))
             .concat([[], ['Suma de pesos', resultado.sumaPesos], ['Total ' + matriz, resultado.total], ['Diagnóstico', capitalizar(resultado.diagnostico)]]);
+          entrada.bloques = [tabla(1, datos.factores.length, 4)];
+          salida.bloques = [tabla(1, resultado.factores.length, 5, { resumen: [resultado.factores.length + 3, resultado.factores.length + 4, resultado.factores.length + 5] })];
           break;
         case 'MPC':
           entrada = [['Factor crítico', 'Peso'].concat(datos.empresas.map((e, j) => nombreDe(e, 'Empresa', j)))]
@@ -1918,6 +1929,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             .concat([['Total', resultado.sumaPesos].concat(resultado.empresas.map((e) => e.total))])
             .concat([[], ['Empresa', 'Total', 'Posición']])
             .concat(resultado.ranking.map((r) => [nombreDe(r, 'Empresa', r.indice), r.total, r.posicion]));
+          entrada.bloques = [tabla(1, datos.factores.length, 2 + datos.empresas.length)];
+          // Primera tabla: los factores y la fila Total (que es su línea de resumen); segunda: el ranking, con Posición centrada y su primer lugar.
+          salida.bloques = [
+            tabla(1, resultado.factores.length + 1, 2 + resultado.empresas.length, { resumen: [resultado.factores.length + 2] }),
+            tabla(resultado.factores.length + 4, resultado.ranking.length, 3, { parteEncabezado: 'cronograma', columnasCentradas: [2], columnaPrimerLugar: 2 })
+          ];
           break;
         case 'PEYEA': {
           const ejes = [['FF', 'Fuerza financiera'], ['FI', 'Fuerza de la industria'], ['VC', 'Ventaja competitiva'], ['EE', 'Estabilidad del entorno']];
@@ -1926,12 +1943,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           salida = [['Eje', 'Promedio']]
             .concat(ejes.map(([clave, titulo]) => [titulo + ' (' + clave + ')', resultado.promedios[clave]]))
             .concat([[], ['X (VC + FI)', resultado.x], ['Y (EE + FF)', resultado.y], ['Cuadrante', capitalizar(resultado.cuadrante)]]);
+          entrada.bloques = [tabla(1, entrada.length - 1, 3)];
+          salida.bloques = [tabla(1, ejes.length, 2, { resumen: [ejes.length + 3, ejes.length + 4, ejes.length + 5] })];
           break;
         }
         case 'MIE':
           entrada = [['Dato', 'Valor'], ['Total EFI', n(datos.totalEFI)], ['Total EFE', n(datos.totalEFE)]];
           salida = [['Resultado', 'Valor'], ['Nivel EFI', capitalizar(resultado.nivelEFI)], ['Nivel EFE', capitalizar(resultado.nivelEFE)],
                     ['Celda', resultado.celda], ['Zona', capitalizar(resultado.zona)]];
+          entrada.bloques = [tabla(1, 2, 2)];
+          salida.bloques = [tabla(1, 4, 2, { resumen: [4, 5] })];
           break;
         case 'AE': {
           // [VERIFICAR] Elaboration II del Módulo 2, escenario AE-3: estructura provisional, sin poder compararla con el Excel original
@@ -1944,6 +1965,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             .concat(resultado.variables.map((v) => [v.nombre, v.motricidad, v.dependencia, v.cuadrante, v.proyeccion.x, v.proyeccion.y,
               v.marca === 'SI' ? 'SÍ' : (v.marca === 'NO' ? 'NO' : null)]))
             .concat([[], ['Corte Y', resultado.corteY], ['Corte X', resultado.corteX]]);
+          entrada.bloques = [tabla(1, nombres.length, nombres.length + 1)];
+          salida.bloques = [tabla(1, resultado.variables.length, 7, { resumen: [resultado.variables.length + 3, resultado.variables.length + 4] })];
           break;
         }
         case 'RADAR': {
@@ -1965,6 +1988,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           salida = [['Etapa', 'Componente', 'Título del componente', 'Estado', 'Puntaje']]
             .concat(resultado.map((c, k) => [ESTRUCTURA_RADAR[k].etapa, ESTRUCTURA_RADAR[k].nombre, ESTRUCTURA_RADAR[k].titulo, capitalizar(c.estado),
               c.estado === 'completo' ? c.puntaje : null]));
+          entrada.bloques = [tabla(1, entrada.length - 1, 5)];
+          salida.bloques = [tabla(1, resultado.length, 5, { columnaEstado: 3, estados: resultado.map((c) => c.estado) })];
           break;
         }
         case 'PI': {
@@ -1980,17 +2005,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // Guardián final (Construction II, commit 3): ninguna celda numérica sale con un valor que no es número.
       sanearNoFinitos(entrada);
       sanearNoFinitos(salida);
-      // Solo PI describe sus bloques: las filas de entrada y de salida traen la propiedad "bloques" (ver apilarBloquesPI).
-      if (matriz === 'PI') return { entrada, salida, bloques: { entrada: entrada.bloques, salida: salida.bloques } };
-      return { entrada, salida };
+      // Las nueve matrices describen sus bloques: las filas de entrada y de salida traen la propiedad "bloques" (en PI la arma apilarBloquesPI) y
+      // se devuelven también aparte para la capa de estilos.
+      return { entrada, salida, bloques: { entrada: entrada.bloques, salida: salida.bloques } };
     }
 
     // ---------------------------------------------------------------------------
-    // Estilos de las exportaciones (requisito transversal "formato de las exportaciones a Excel", Construction II, commit 2). Por ahora solo
-    // PI: las otras ocho matrices reciben un mapa vacío y se escriben como antes. Tres piezas: ESTILOS_EXPORTACION (toda la paleta y las
-    // medidas, con la parte del módulo como clave), mapaDeEstilos (función pura: de las hojas y su descripción de bloques saca, por hoja, el
-    // estilo de cada celda existente, los anchos de columna, las alturas de fila y los rangos combinados) y aplicarEstilos (traduce ese mapa al
-    // formato de la librería). Un estilo del mapa es un objeto neutro con las claves relleno, texto, negrita, ajustar, vertical, horizontal,
+    // Estilos de las exportaciones (requisito transversal "formato de las exportaciones a Excel", Construction II, commits 2 y 4). PI (commit 2) y
+    // las otras ocho matrices (commit 4, tablas sin fila de título: ver mapaHojaTablas) llevan estilos; una matriz sin descripción de bloques recibe
+    // un mapa vacío. Tres piezas: ESTILOS_EXPORTACION (toda la paleta y las medidas, con la parte del módulo como clave), mapaDeEstilos (función
+    // pura: de las hojas y su descripción de bloques saca, por hoja, el estilo de cada celda existente, los anchos de columna, las alturas de fila
+    // y los rangos combinados) y aplicarEstilos (traduce ese mapa al formato de la librería). Un estilo del mapa es un objeto neutro con las claves relleno, texto, negrita, ajustar, vertical, horizontal,
     // formato y bordes (arriba, abajo, izquierda y derecha, cada uno con estilo y color). Los valores son provisionales (D4 de VUP.md).
     // Solo se estilan celdas que existen: una celda con estilo y sin valor no se escribe, y no se crean celdas de texto vacías para pintarlas.
     // ---------------------------------------------------------------------------
@@ -2017,6 +2042,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         },
         amarillo: { relleno: 'FFEB9C', texto: '9C5700', etiquetas: [['casa', 'vacia'], ['casa', 'sinOrden'], ['rango', 'sinRango'], ['actividad', 'incompleta']] }
       },
+      // Colores de estado de RADAR (commit 4): el estado del cálculo de cada componente (no el texto de la celda) y el color de arriba que le toca.
+      estadosRADAR: { completo: 'verde', incompleto: 'amarillo', 'vacío': 'amarillo', 'inválido': 'rojo' },
       primerLugar: { relleno: 'FFE699', texto: '7F6000' },
       formatoDecimal: '0.00',
       anchoMinimo: 10,
@@ -2057,6 +2084,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return String(valor).length;
     }
 
+    // Bordes finos del color de borde en los cuatro lados (cuerpo y encabezados de las tablas).
+    function bordesFinosExportacion() {
+      const lado = () => ({ estilo: 'thin', color: ESTILOS_EXPORTACION.colorBorde });
+      return { arriba: lado(), abajo: lado(), izquierda: lado(), derecha: lado() };
+    }
+
+    // Ancho de una columna a partir de su texto visible más largo: entre el mínimo y el máximo, con el margen.
+    function anchoDeColumnaExportacion(largo) {
+      const K = ESTILOS_EXPORTACION;
+      return Math.min(K.anchoMaximo, Math.max(K.anchoMinimo, largo + K.margenAncho));
+    }
+
     // PI: el color de estado (relleno y texto) de un texto de estado, o undefined si el texto no es ninguno de los de ETIQUETAS_EXPORTAR_PI.
     function colorDeEstadoPI(texto) {
       const colores = ESTILOS_EXPORTACION.estados;
@@ -2074,10 +2113,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const direccion = (fila, columna) => letraDeColumnaExcel(columna) + fila;
       const columnasDeLaHoja = filas.reduce((mayor, fila) => Math.max(mayor, fila.length), 0);
       const mayorLargo = Array.from({ length: columnasDeLaHoja }, () => 0);
-      const bordesFinos = () => ({
-        arriba: { estilo: 'thin', color: K.colorBorde }, abajo: { estilo: 'thin', color: K.colorBorde },
-        izquierda: { estilo: 'thin', color: K.colorBorde }, derecha: { estilo: 'thin', color: K.colorBorde }
-      });
+      const bordesFinos = bordesFinosExportacion;
       bloques.forEach((bloque) => {
         const parte = (K.bloquesPI[hoja] || {})[bloque.titulo];
         const colores = parte === undefined ? undefined : K.partes[parte];
@@ -2129,14 +2165,87 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           }
         }
       });
-      const columnas = mayorLargo.map((largo) => Math.min(K.anchoMaximo, Math.max(K.anchoMinimo, largo + K.margenAncho)));
+      const columnas = mayorLargo.map(anchoDeColumnaExportacion);
       return { celdas, columnas, filas: alturas, combinadas };
     }
 
-    // Función pura, sin librería ni DOM. "hojas" es lo que devuelve hojasExportacion. Solo PI tiene estilos; las demás matrices: mapa vacío.
+    // Las otras ocho matrices (commit 4): el mapa de una hoja hecha de tablas apiladas sin fila de título. "filas" son las filas de la hoja y
+    // "bloques" la descripción de sus tablas (ver hojasExportacion), que decide todo por posición: ningún estilo depende del texto de una celda,
+    // porque esos textos los escribe la persona. Encabezado: relleno oscuro de su parte, texto blanco y negrita. Cuerpo: texto ajustado, arriba y
+    // bordes finos. Líneas de resumen: negrita, relleno claro azul y borde superior grueso. Primer lugar (ranking de MPC) y estado (RADAR) como en PI.
+    // Sin alturas ni combinadas. Solo se estilan celdas que existen.
+    function mapaHojaTablas(filas, bloques) {
+      const K = ESTILOS_EXPORTACION;
+      const celdas = {};
+      const hayDato = (fila, columna) => filas[fila - 1] !== undefined && filas[fila - 1][columna] !== null && filas[fila - 1][columna] !== undefined;
+      const direccion = (fila, columna) => letraDeColumnaExcel(columna) + fila;
+      const columnasDeLaHoja = filas.reduce((mayor, fila) => Math.max(mayor, fila.length), 0);
+      const mayorLargo = Array.from({ length: columnasDeLaHoja }, () => 0);
+      filas.forEach((fila) => fila.forEach((valor, columna) => {
+        if (valor !== null && valor !== undefined) mayorLargo[columna] = Math.max(mayorLargo[columna], largoVisibleExportacion(valor));
+      }));
+      const cuerpo = (valor, centrada) => {
+        const estilo = { ajustar: true, vertical: 'top', bordes: bordesFinosExportacion() };
+        if (typeof valor === 'number' && !Number.isInteger(valor)) estilo.formato = K.formatoDecimal;
+        if (centrada) estilo.horizontal = 'center';
+        return estilo;
+      };
+      const resumen = (valor) => {
+        const estilo = cuerpo(valor, false);
+        estilo.negrita = true;
+        estilo.relleno = K.partes.casa.claro;
+        estilo.bordes.arriba = { estilo: 'thick', color: K.partes.casa.oscuro };
+        return estilo;
+      };
+      bloques.forEach((bloque) => {
+        const oscuro = K.partes[bloque.parteEncabezado || 'casa'].oscuro;
+        const centradas = bloque.columnasCentradas || [];
+        for (let fila = bloque.filaEncabezado; fila <= bloque.ultimaFila; fila++) {
+          for (let columna = 0; columna < bloque.columnas; columna++) {
+            if (!hayDato(fila, columna)) continue;
+            const valor = filas[fila - 1][columna];
+            const centrada = centradas.includes(columna);
+            let estilo;
+            if (fila === bloque.filaEncabezado) {
+              estilo = { relleno: oscuro, texto: K.textoBanda, negrita: true, ajustar: true, vertical: 'center', bordes: bordesFinosExportacion() };
+              if (centrada) estilo.horizontal = 'center';
+            } else {
+              estilo = (bloque.resumen || []).includes(fila) ? resumen(valor) : cuerpo(valor, centrada);
+              if (centrada && estilo.horizontal === undefined) estilo.horizontal = 'center';
+              if (columna === bloque.columnaPrimerLugar && valor === K.primerLugarPI.valor) {
+                // La fila entera del primer lugar (puede haber empate).
+                for (let c = 0; c < bloque.columnas; c++) {
+                  if (!hayDato(fila, c)) continue;
+                  const e = cuerpo(filas[fila - 1][c], centradas.includes(c));
+                  e.relleno = K.primerLugar.relleno;
+                  e.texto = K.primerLugar.texto;
+                  e.negrita = true;
+                  celdas[direccion(fila, c)] = e;
+                }
+                continue;
+              }
+              if (columna === bloque.columnaEstado) {
+                const color = K.estados[K.estadosRADAR[bloque.estados[fila - bloque.primeraFila]]];
+                if (color !== undefined) { estilo.relleno = color.relleno; estilo.texto = color.texto; }
+              }
+            }
+            if (celdas[direccion(fila, columna)] === undefined) celdas[direccion(fila, columna)] = estilo;
+          }
+        }
+        // Líneas de resumen que quedan debajo de la tabla, después de una fila en blanco.
+        (bloque.resumen || []).forEach((fila) => (filas[fila - 1] || []).forEach((valor, columna) => {
+          if (valor !== null && valor !== undefined && celdas[direccion(fila, columna)] === undefined) celdas[direccion(fila, columna)] = resumen(valor);
+        }));
+      });
+      return { celdas, columnas: mayorLargo.map(anchoDeColumnaExportacion), filas: {}, combinadas: [] };
+    }
+
+    // Función pura, sin librería ni DOM. "hojas" es lo que devuelve hojasExportacion. PI tiene bloques con título y las otras ocho, tablas sin
+    // título; sin descripción de bloques, mapa vacío.
     function mapaDeEstilos(matriz, hojas) {
-      if (matriz !== 'PI' || !hojas.bloques) return {};
-      return { Datos: mapaHojaPI('Datos', hojas.entrada, hojas.bloques.entrada), Resultados: mapaHojaPI('Resultados', hojas.salida, hojas.bloques.salida) };
+      if (!hojas.bloques) return {};
+      const hoja = matriz === 'PI' ? mapaHojaPI : (nombre, filas, bloques) => mapaHojaTablas(filas, bloques);
+      return { Datos: hoja('Datos', hojas.entrada, hojas.bloques.entrada), Resultados: hoja('Resultados', hojas.salida, hojas.bloques.salida) };
     }
 
     // Traduce un estilo neutro del mapa al objeto de estilo de la librería embebida (xlsx-js-style). El relleno va con seis dígitos (la librería

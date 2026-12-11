@@ -5962,6 +5962,7 @@ Pruebas automáticas:
 | FE.12. Guardián | Una función recorre las filas de Datos y de Resultados de las nueve matrices y reemplaza en sitio todo número no finito por su texto ("Infinity", "-Infinity" o "NaN"), sin tocar números finitos, textos, null, booleanos ni la propiedad `bloques` de PI, y sin cambiar los datos ni el resultado. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
 | FE.13. Ida y vuelta | Esos libros, escritos y releídos, traen las celdas de texto como tipo s, ninguna celda de error y el mismo rango. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
 | FE.14. Barrido | Un barrido con semilla fija de PI y BCG con valores normales y extremos no produce celdas no finitas, de error ni de texto vacío, y en PI toda celda lleva estilo y ninguna combinada es de una celda ni se solapa. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
+| FE.15. Barrido de las otras ocho | Un barrido con semilla fija de BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR, con valores normales y de borde y con nombres iguales a etiquetas y a estados, cumple por posición todas las reglas de estilo de las otras ocho matrices: encabezados, líneas de resumen, primer lugar, color de estado solo en la columna Estado de RADAR, formato de decimales, anchos y ninguna celda vacía con estilo. [AGREGADO en la Construction II, commit 4, 2026-12-11] |
 
 Casos manuales:
 
@@ -5992,7 +5993,7 @@ Los casos CP-176 a CP-181 y las pruebas automáticas del Exportador se vuelven a
 1. **[VERIFICAR] Excel de escritorio con los archivos de la nueva librería.** No probado: la apertura sin reparación, los colores, el texto ajustado, los dos decimales y las celdas combinadas. Se verifica en la Construction I y en la Transition.
 2. **[VERIFICAR] Versión base 0.18.5 frente a 0.20.3.** Lo de M4 es recuerdo del juez [PENDIENTE VERIFICAR]; la fuente y la comprobación de integridad del archivo que se incrustará se fijan en la Construction I.
 3. **[VERIFICAR] Peso real de `index.html` tras el cambio.** Solo hay la estimación de D3.
-4. **[VERIFICAR] Colores, medidas y lista de textos de estado.** Son provisionales (los de D4); la lista exacta de textos de estado de cada matriz se toma del Exportador en la Construction II. [ATENDIDO para PI en la Construction II, commit 2, 2026-12-10: la lista de textos de estado de PI se tomó de `ETIQUETAS_EXPORTAR_PI` y quedó en la tabla del commit 2; los colores y las medidas siguen siendo provisionales y las otras ocho matrices siguen sin estilos hasta el commit siguiente.]
+4. **[VERIFICAR] Colores, medidas y lista de textos de estado.** Son provisionales (los de D4); la lista exacta de textos de estado de cada matriz se toma del Exportador en la Construction II. [ATENDIDO para PI en la Construction II, commit 2, 2026-12-10: la lista de textos de estado de PI se tomó de `ETIQUETAS_EXPORTAR_PI` y quedó en la tabla del commit 2; los colores y las medidas siguen siendo provisionales y las otras ocho matrices siguen sin estilos hasta el commit siguiente.] [ATENDIDO para las otras ocho matrices en la Construction II, commit 4, 2026-12-11: las ocho llevan estilos; la lista de textos de estado de RADAR (Completo, Incompleto, Vacío e Inválido) se midió en la instantánea y en el cálculo, y los colores y las medidas siguen siendo provisionales.]
 5. **[VERIFICAR] Paneles inmovilizados.** Descartados por la librería de D3: Gerson aceptó renunciar a ellos en este trabajo (D2). Si el curso los necesita, exigirían ExcelJS o modificar el XML; sobre eso no hay decisión.
 6. **[VERIFICAR] GE: sin exportación.** Queda fuera hasta que exista la matriz.
 
@@ -6075,7 +6076,7 @@ En `hojasExportacion`, una variable de AE sin marca (`null`) escribe una cadena 
 
 Objetivo de esta fase: agregar el formato (estilos, anchos y colores) a las exportaciones sin cambiar los valores que se escriben. El commit 1 no agrega ningún estilo: corrige un defecto del Exportador de AE y lo deja vigilado por la instantánea. Las mediciones son de Claude Code, hechas el 2026-12-10 con las herramientas de la sesión.
 
-**Nota sobre el plan de la fase.** El plan de la Construction II pasó de cuatro a cinco commits. El commit 1 (arreglo de AE sin marca y vigilancia en la instantánea) y el commit 2 (capa de estilos de PI) están hechos. El commit 3 corrige los números no finitos, un defecto que ya existía y que el juez reprodujo. El commit 4 aplica los estilos a las otras ocho matrices. El commit 5 reúne las pruebas finales y el registro. El texto de "Fases siguientes" de la Elaboration no se cambió.
+**Nota sobre el plan de la fase.** El plan de la Construction II pasó de cuatro a cinco commits. El commit 1 (arreglo de AE sin marca y vigilancia en la instantánea) y el commit 2 (capa de estilos de PI) están hechos. El commit 3 corrige los números no finitos, un defecto que ya existía y que el juez reprodujo. El commit 4 aplica los estilos a las otras ocho matrices. El commit 5 reúne las pruebas finales y el registro. El texto de "Fases siguientes" de la Elaboration no se cambió. [HECHO el commit 4, 2026-12-11: los estilos de las otras ocho matrices están aplicados; queda el commit 5.]
 
 ### Commit 1: arreglo de AE sin marca y vigilancia en la instantánea
 
@@ -6305,3 +6306,113 @@ Diferencias inesperadas: 0. En las 45 variantes con celdas no finitas, la única
 4. **[VERIFICAR] Las demás matrices con cálculos que desborden.** Por el camino real solo se probaron PI y BCG con entradas finitas que desbordan. Las otras matrices solo se barrieron con entradas que la validación deja pasar (sin celdas no finitas en ninguna). Que ningún cálculo de EFI, EFE, MPC, PEYEA, MIE o AE pueda desbordar con entradas válidas es una lectura, no una medición.
 5. **[VERIFICAR] Pantalla.** No se observó cómo muestra la aplicación estos valores; solo se midió el estado de la evaluación de PI (D4).
 6. **[VERIFICAR] La lista de H1.** El enunciado del juez sobre los 309 dígitos se contradice; la medición de arriba es la que vale, y queda por confirmar que el juez la acepta.
+
+### Commit 4: estilos de las otras ocho matrices
+
+Aplica la capa de estilos a BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR. No cambia ningún valor, tipo, posición ni rango de ninguna celda de ninguna matriz: solo agrega estilo, formato de número, anchos de columna y la descripción de tablas que lo hace posible. No cambia ninguna pantalla, ningún cálculo, la instantánea, el script de la librería ni los libros de PI. Las mediciones son de Claude Code, hechas el 2026-12-11 con las herramientas de la sesión; Excel de escritorio no se abrió.
+
+**Qué se reprodujo de los hechos del juez**
+
+| Hecho | Resultado de la reproducción |
+|---|---|
+| H1. Estructura de las tablas | Se reproduce en los 22 casos de la instantánea que no son de PI. No hay filas de título: la primera fila de cada tabla es su encabezado y las filas en blanco no tienen celdas. BCG: Datos A1:E(k+1); Resultados A1:D8 con k igual a 4, fila 6 en blanco y las filas "Total ingresos" y "Total utilidades" en 7 y 8. EFI y EFE con seis factores: Resultados A1:E11, fila 8 en blanco, filas 9 (Suma de pesos), 10 (Total) y 11 (Diagnóstico). MPC con cuatro factores y tres empresas: Resultados A1:E11, fila 6 "Total", fila 7 en blanco, encabezado del ranking en la fila 8 y ranking en 9 a 11. PEYEA: Resultados siempre A1:B9, fila 6 en blanco, filas 7 a 9 (X, Y y Cuadrante). MIE: Datos A1:B3 y Resultados A1:B5 sin fila en blanco (Celda y Zona en 4 y 5). AE con cuatro variables: Datos A1:E5, Resultados A1:G8, fila 6 en blanco, Corte Y y Corte X en 7 y 8; con 27 variables Datos A1:AB28 y Resultados A1:G31. RADAR: Datos A1:E57 y Resultados A1:E15 sin filas en blanco. |
+| H2. Estados de RADAR | Se reproduce: la columna Estado de Resultados trae "Completo", "Incompleto", "Vacío" e "Inválido"; el cálculo los entrega como `'completo'`, `'incompleto'`, `'vacío'` e `'inválido'` y `hojasExportacion` los capitaliza. |
+| H3. Los textos tecleados viven en los nombres | Se confirma leyendo el código y con las pruebas de trampa de más abajo: los nombres de divisiones, factores, empresas, variables y componentes son texto libre y pueden valer "Completo", "Total", "Corte Y" o "Posición". Por eso ningún estilo se decide por el texto de una celda. |
+| H4. La clase `.diagnostico` de la pantalla | Se confirma: existe `.diagnostico { font-weight: 600; }` en el CSS; no se usó para decidir las líneas de resumen (D4), que se deciden por posición. |
+| H5. `mapaDeEstilos`, `mapaHojaPI`, `estiloParaLibreria` y `aplicarEstilos` | Se confirma leyendo el código: antes de este commit `mapaDeEstilos` devolvía `{}` salvo en PI, y `aplicarEstilos` solo escribe `s` y `z` en celdas que existen. Su contrato no cambió. |
+| H6. Celdas sin valor no se pintan | Se reproduce: la diagonal de Datos de AE (B2, C3, D4 y E5 no existen), las calificaciones vacías de RADAR (22, 39 y 36 filas de Datos sin celda de calificación en los tres casos que traen vacíos, y 8, 11 y 12 filas de Resultados sin Puntaje) y el Puntaje no calculado no tienen celda y quedan sin pintar. La Marca vacía de AE no tiene celda por el arreglo del commit 1, que vigila X.45; en la guía X.6 las cuatro marcas están elegidas, así que ese hueco no se reprodujo aparte (los casos de trampa y de barrido de este commit sí traen marcas vacías y no producen ninguna celda de texto vacío). |
+| H7 y H8 | No medibles aquí: el aspecto en Excel de escritorio y la línea base. La línea base se confirmó: suite 159 de 159, `index.html` de 679 138 bytes con el SHA-256 de abajo y `VUP.md` de 880 279 bytes. [VERIFICAR] |
+
+**Decisiones.** D2, D3, D4 y D5 (colores y detalles de formato, la lista de líneas de resumen y el uso de los colores de estado de PI para RADAR) son decisiones del juez que no se consultaron con Gerson. [VERIFICAR]
+
+- **D1. Descripción de tablas.** Las filas de entrada y de salida de las nueve matrices llevan la propiedad `bloques` y `hojasExportacion` la devuelve también aparte para las nueve. La descripción de cada tabla (fila de encabezado, primera y última fila, número de columnas y, según el caso, filas de resumen, parte de color del encabezado, columnas centradas, columna de primer lugar y columna de estado con el estado del cálculo de cada fila) se arma donde se arman las filas, con las cantidades reales (divisiones, factores, empresas, variables, componentes) y nunca buscando textos en las celdas. En RADAR cada fila de la tabla lleva el estado del cálculo, no el texto de la celda.
+- **D2. Encabezados.** Relleno azul oscuro 1F4E79 (el de PI), texto blanco, negrita, ajustado, centrado en vertical y bordes finos BFBFBF. El encabezado del ranking de MPC va en verde 548235. Sin altura de fila fija.
+- **D3. Cuerpo.** Texto ajustado, arriba y bordes finos. Los números no enteros llevan el formato 0.00 y conservan su valor completo; los enteros no llevan formato.
+- **D4. Líneas de resumen.** BCG: las dos líneas Total de Resultados. EFI y EFE: Suma de pesos, Total y Diagnóstico. MPC: la fila Total de la primera tabla. PEYEA: X, Y y Cuadrante. MIE: Celda y Zona. AE: Corte Y y Corte X. RADAR: ninguna. Negrita, relleno azul claro DDEBF7, borde superior grueso 1F4E79 y bordes finos; se aplican a las celdas existentes de esa fila.
+- **D5. Color de estado.** Solo en la columna Estado de Resultados de RADAR, solo en filas de la tabla: Completo verde, Incompleto y Vacío amarillo, Inválido rojo, con los colores de `ESTILOS_EXPORTACION.estados` (los de PI); no se repitió ningún código de color fuera de ese objeto. Ninguna otra celda de ninguna matriz lleva color de estado aunque su texto coincida.
+- **D6. Primer lugar.** En el ranking de MPC, toda fila cuya posición vale 1 lleva el relleno FFE699, el texto 7F6000 y negrita (en un empate, todas). Nada más lo lleva. La condición reutiliza el valor 1 de `primerLugarPI`.
+- **D7. Alineación.** Solo la columna Posición del ranking de MPC (encabezado y datos) va centrada, decidido por la descripción de la tabla y no por el texto del encabezado.
+- **D8. Anchos.** La misma regla de PI: entre 10 y 46, el texto visible más largo más 3 (los no enteros se miden con dos decimales). Sin `!rows` y sin `!merges`. Las celdas sin dato siguen sin existir.
+- **D9. PI.** Los libros de PI son idénticos a los de 536126f en todo. En las otras ocho solo se agregan `s`, `z` y `!cols`.
+- **D10. Pruebas existentes que se aflojaron (y nada más).** En `tests/elaboration1.test.js`, `comparableDe` y `diferenciasDeCaso` miran solo existencia de celdas, tipo, valor y rango en las nueve matrices (la regla H4 del commit 2 se extiende a todas), se quitó de X.50 la comparación de propiedades con signo de exclamación fuera de PI, y de X.58 se quitó la cláusula "las otras ocho matrices no llevan ningún estilo" del título y su comprobación; se actualizaron los comentarios. En `index.html` se actualizó el comentario que decía "por ahora solo PI".
+
+**Cambios en `index.html`** (nada más): el comentario y la constante `estadosRADAR` de `ESTILOS_EXPORTACION`, dos ayudantes pequeños nuevos (`bordesFinosExportacion` y `anchoDeColumnaExportacion`, que `mapaHojaPI` ahora también usa sin cambiar lo que produce), la función nueva `mapaHojaTablas`, `mapaDeEstilos` (que elige entre `mapaHojaPI` y `mapaHojaTablas`) y `hojasExportacion` (la descripción de tablas de cada rama y el `return` que devuelve `bloques` siempre). El texto de `case 'PI'`, `aplicarEstilos`, `estiloParaLibreria`, `sanearNoFinitos`, el script `sheetjs`, `MotorCalculo`, `Validador`, `redondear`, `aNumero` y las pantallas no cambiaron.
+
+**Pruebas nuevas.** Escriben los valores esperados a mano, a partir de las cantidades y del cálculo (por ejemplo `resultado.ranking[i].posicion` y el estado de cada componente de RADAR) y no de `ESTILOS_EXPORTACION` ni de la función bajo prueba; usan el estado y la evaluación reales, los 22 casos de la instantánea que no son de PI y casos de trampa armados con `evaluarMatriz`.
+
+| Prueba | Qué comprueba |
+|---|---|
+| X.64 (FE.4) | El mapa es puro (no modifica las hojas ni sus bloques; el código no nombra la librería, `document` ni `window`); toda celda existente tiene estilo y ninguna inexistente lo tiene; encabezados 1F4E79 con texto blanco y negrita (548235 en el ranking de MPC); cuerpo con bordes finos y sin relleno salvo D4, D5 y D6; `hojas.bloques` presente en las ocho. |
+| X.65 (FE.5) | Colores de estado de RADAR C6EFCE y 006100, FFEB9C y 9C5700, FFC7CE y 9C0006 solo en la columna Estado; trampas: una división de BCG llamada "Completo", un factor de EFI llamado "Inválido", una empresa de MPC llamada "Vacío" y una variable de AE llamada "Incompleto" no reciben color; Diagnóstico, Cuadrante, Zona, Marca y Tipo tampoco. |
+| X.66 (FE.6) | Las líneas de resumen de D4, por dirección, en negrita con DDEBF7 y borde superior grueso 1F4E79, y solo ellas; nada más en negrita salvo encabezados y primer lugar; primer lugar de MPC (con un caso de empate) FFE699, 7F6000 y negrita; trampas: división llamada "Total ingresos", factor de EFI "Diagnóstico", factor de MPC "Total", factor de PEYEA "Cuadrante", variable de AE "Corte Y" y el peso 1 de la fila Total de MPC. |
+| X.67 (FE.7) | Formato 0.00 solo en números no enteros; ningún entero ni texto lo lleva; el valor de la celda es el de la fila, sin redondeo. |
+| X.68 (FE.8) | `!cols` según la regla con una función propia de largo visible, entre 10 y 46 (una variable de AE de 60 caracteres da 46 en la columna A de Resultados); sin `!merges` y sin `!rows`. |
+| X.69 (FE.9) | Solo la columna Posición del ranking de MPC va centrada (16 celdas en los casos de MPC); trampa con empresas llamadas "Posición" y "N.º" en Datos: no se centran. |
+| X.70 (aplicación) | El libro de la librería lleva el estilo, el formato y `!cols` del mapa y nada más; PI conserva X.58; escrito con `XLSX.write` y releído conserva rango, valores y tipos. |
+| X.71 (FE.15) | Barrido con semilla 20261220: 70 variantes por matriz de las ocho, al menos 200 libros exportados por el camino real (`Exportador.exportarXLSX` con `writeFile` capturado), valores normales y de borde y nombres iguales a etiquetas y estados; todas las reglas por posición. |
+
+**Rojo previo.** Con las pruebas escritas y sin tocar `index.html` la suite dio 159 de 167: fallaron X.64 a X.71 y las 159 anteriores pasaron (incluidas las cambiadas por D10, que solo aflojan la comparación). Mensajes, con matriz, caso, hoja y celda: X.64, "BCG / Guía 1.1, hoja Datos: el mapa de estilos no trae la hoja" (y lo mismo para cada caso y hoja que recorre; la prueba muestra doce y cuenta el resto); X.65, la misma falta y "debían comprobarse celdas de estado de RADAR de los cuatro estados y se comprobaron 0"; X.66, la misma falta y "falta el caso o su mapa" para los ocho casos de la guía; X.67, "debían comprobarse al menos 100 celdas con decimales y se comprobaron 0"; X.68 y X.69, la misma falta (X.69 también "debían centrarse 16 celdas y se centraron 0"); X.70 y X.71, "hoja Datos, celda A1 (encabezado): se esperaba el estilo" con el JSON del estilo esperado.
+
+**Verificación por acción** (copias temporales fuera del repositorio, con `VUP.md` y `tests` copiados; en cada una fallan solo pruebas que corresponden; ninguna mutación pasó sin que fallara algo):
+
+| Cambio hecho | Pruebas que fallan y qué nombran |
+|---|---|
+| (a) El relleno de los encabezados de las ocho pasa a 1F4E7A | X.64, X.70 y X.71: BCG, hoja Datos, celda A1 (encabezado), se esperaba 1F4E79 |
+| (b) El encabezado del ranking de MPC va en azul | X.64, X.70 y X.71: MPC, hoja Resultados, celda A8 (encabezado), se esperaba 548235 |
+| (c) Las líneas de resumen se detectan por el texto de la etiqueta (y no por la posición) | X.64, X.66, X.70 y X.71: MIE, hoja Datos, celda A2 (valor "Total EFI"), está en negrita y no es encabezado, resumen ni primer lugar |
+| (d) El color de estado se aplica a todo texto Completo o Inválido de cualquier columna | X.64, X.65, X.70 y X.71: BCG con la división "Completo", hoja Datos, celda A2, lleva color de estado y no es la columna Estado de RADAR |
+| (e) Se centra toda columna cuyo encabezado diga Posición o N.º | X.64, X.69, X.70 y X.71: MPC de trampa, hoja Datos, celda D1 (valor "Posición"), no debía llevar alineación horizontal |
+| (f) Los encabezados llevan 22 puntos de altura | X.68, X.70 y X.71: BCG, hoja Datos, "no debía fijar alturas de fila y fija {1:22}" |
+| (g) El formato 0.00 se aplica también a los enteros | X.64, X.66, X.67, X.70 y X.71: BCG, hoja Datos, celda B2 (valor 500), no debía llevar formato y lleva "0.00" |
+| (h) La diagonal de AE se escribe como texto vacío para pintarla | X.6, X.43.14, X.43.15, X.43.16, X.43.27, X.43.28, X.49, X.70 y X.71: AE, hoja Datos, celda B2, se esperaba (sin celda) y salió un texto vacío |
+| (i) `mapaDeEstilos` modifica la propiedad `bloques` de las hojas | Solo X.64: "mapaDeEstilos modificó las hojas o sus bloques" |
+| (j) Un color compartido cambia (el color de los bordes finos pasa a BFBFC0 en el ayudante que usan PI y las otras ocho) | X.52, X.64, X.65, X.66, X.70 y X.71: PI, hoja Datos, celda A3 (datos de "Objetivos"), borde arriba, se esperaba BFBFBF y salió BFBFC0 |
+
+La mutación (j) se interpretó así: como `mapaHojaPI` ahora usa el ayudante compartido de bordes, se cambió el color en ese ayudante y se comprobó que los libros de PI lo notan; no se hizo una mutación aparte que sustituya un color de PI por otro ayudante.
+
+**Revisión de propiedades.** Semilla 20270410, 100 variantes por matriz de las ocho y 30 de PI, por el camino real, con valores normales y de borde, decimales, negativos, vacíos y, en las ocho, nombres cambiados al azar por etiquetas y estados ("Completo", "Inválido", "Total", "Corte Y", "Posición", "N.º", "1", cadena vacía, un nombre de más de 100 caracteres). Cada libro se comparó con el que arma 536126f (copia de `git archive` fuera del repositorio) para los mismos datos.
+
+| Matriz | Variantes | Exportadas | Rechazadas por la validación | Celdas comparadas | Celdas con formato 0.00 |
+|---|---|---|---|---|---|
+| BCG | 100 | 76 | 24 | 3 040 | 678 |
+| EFI | 100 | 40 | 60 | 2 760 | 759 |
+| EFE | 100 | 38 | 62 | 2 622 | 683 |
+| MPC | 100 | 38 | 62 | 2 014 | 652 |
+| PEYEA | 100 | 42 | 58 | 1 806 | 329 |
+| MIE | 100 | 42 | 58 | 672 | 83 |
+| AE | 100 | 61 | 39 | 3 660 | 315 |
+| RADAR | 100 | 100 | 0 | 34 476 | 666 |
+| PI | 30 | 30 | 0 | idénticos en todo | no aplica |
+| Total | 830 | 467 | 363 | 51 050 (las ocho) | 4 165 |
+
+Diferencias inesperadas: 0. En las ocho, mismas celdas en el mismo orden, mismo tipo y valor y mismo rango en las 437 variantes exportadas; las únicas diferencias son `s` (todas las celdas existentes llevan estilo), `z` (solo en no enteros, siempre 0.00, ningún decimal sin formato) y `!cols`; ninguna hoja trae `!rows` ni `!merges` y ninguna celda es de texto vacío. En PI, las 30 variantes salen idénticas (valores, tipos, estilos, formatos, anchos, alturas y combinadas).
+
+**Inspección de los archivos.** Un caso de cada una de las ocho (guías 1.1, 2.1, 2.2, 3.1, 4.1, 5.1 y X.6, y el caso mixto de RADAR), escrito con `XLSX.write`, descomprimido con PowerShell y leídos `xl/styles.xml`, `xl/worksheets/sheet1.xml` y `sheet2.xml`. En styles.xml aparecen los rellenos FF1F4E79 en las ocho, FFDDEBF7 donde hay líneas de resumen, FF548235 y FFFFE699 solo en MPC, y FFC6EFCE y FFFFEB9C en RADAR (el caso mixto no trae Inválido, así que FFFFC7CE no aparece). El formato `numFmtId 2` está exactamente en las celdas con número no entero (desajustes 0 en las 16 hojas) y en ninguna otra. Las `<cols>` de cada hoja tienen tantas columnas como el mapa y su ancho es el del mapa más 0.83 (la librería agrega un relleno al escribir; por ejemplo 11 pasa a 11.83); ninguna hoja trae `mergeCells`, alturas de fila ni paneles. En MPC, el encabezado del ranking (A8) es verde, el primer lugar (A9) FFE699 y la fila Total (A6) DDEBF7. No se agregó a las pruebas.
+
+**Cifras.**
+
+| Qué | Antes (536126f) | Después |
+|---|---|---|
+| Suite `node tests/elaboration1.test.js` | 159 de 159 | 167 de 167 |
+| Tamaño de `index.html` | 679 138 bytes | 687 272 bytes (más 8 134 bytes) |
+| SHA-256 de `index.html` | `fbaaa3aa528168d466fe004b4d16ab974def8564f3fc3658cd5cc3eb2038fe15` | `00892b08d6a152f3a01ecfc72cbc5c8a77ea2c3af528ec57e16e7c04cc4e6bba` |
+| Tamaño de `VUP.md` | 880 279 bytes | ver el informe del commit (este archivo cambia al escribir esta sección) |
+| SHA-256 de `VUP.md` | `ce8392732316e29be926b6daf9f735b7fc21d08f2fb34ec218b01bc57b64db1f` | ver el informe del commit |
+| SHA-256 de `tests/instantanea_exportacion.json` | `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1` | el mismo (28 casos, no se regeneró) |
+| SHA-256 del contenido del script `sheetjs` | `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c` | el mismo |
+
+El comando `--tabla` de la instantánea se corrió dos veces con la misma salida y no se usó `--escribir`.
+
+**Qué prueba cubre cada regla de las otras ocho.** FE.4: X.64. FE.5: X.65. FE.6: X.66. FE.7: X.67. FE.8: X.68. FE.9: X.69. La aplicación con la librería: X.70. El barrido: X.71 (FE.15). Las filas FE.4 a FE.9 de la Elaboration no se cambiaron.
+
+**Lo que no cambió.** El script de la librería, `MotorCalculo`, `Validador`, `redondear`, `aNumero`, `sanearNoFinitos`, las pantallas, el JSON de la instantánea, los libros de PI y los valores, tipos, posiciones y rangos de las celdas de las nueve matrices.
+
+**Puntos [VERIFICAR] de este commit.**
+
+1. **[VERIFICAR] Excel de escritorio.** No se abrió ningún libro en Excel: el aspecto, la altura automática de las filas y el texto ajustado no se midieron. Las mediciones son del contenido de los archivos (estilos, formatos y anchos), no de cómo se ven.
+2. **[VERIFICAR] Colores y medidas provisionales.** Siguen siendo los de la Elaboration; las decisiones D2 y D3 de este commit son del juez y no se consultaron con Gerson.
+3. **[VERIFICAR] Lista de líneas de resumen (D4).** Es una decisión del juez que no se consultó con Gerson; RADAR quedó sin líneas de resumen y los Datos de ninguna matriz llevan resumen.
+4. **[VERIFICAR] Huecos sin pintar (H6).** La diagonal de Datos de AE, las calificaciones vacías de RADAR, la Marca vacía de AE y el Puntaje no calculado no tienen celda, así que la tabla se ve con huecos sin borde ni relleno. Cómo se ve no se midió.
+5. **[VERIFICAR] Columna ancha en Datos de AE.** Un nombre largo de variable ensancha hasta 46 la columna A de Resultados de AE y el mismo nombre, como encabezado de columna en Datos, ensancha la columna de números que le corresponde; no se midió cómo se ve en Excel.
+6. **[VERIFICAR] Colores de estado de RADAR (D5).** Reutilizan la paleta de estado de PI (verde, amarillo y rojo); Vacío e Incompleto comparten el amarillo.
+7. **[VERIFICAR] La instantánea no guarda formatos ni propiedades de hoja de ninguna de las nueve matrices.** Quien la regenere con `--escribir` guardará los de ese momento; hasta entonces las pruebas X.64 a X.71 son las que vigilan los estilos de las ocho.
