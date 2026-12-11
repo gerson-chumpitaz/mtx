@@ -5637,7 +5637,7 @@ En los casos de rendimiento (CP-149 y CP-182 a CP-184) anote además lo que la p
 
 #### 3. Casos de prueba (CP-131 a CP-186)
 
-Los casos continúan la numeración del Módulo 3 (CP-78 a CP-130). Cada caso parte de un RD, salvo que su precondición diga otra cosa, y comprueba una sola cosa. Los casos de disposición y de medición suponen una ventana de 1366 por 768 salvo que digan otro tamaño. Cuando un caso dice "cargue D-PI1" se refiere a cargarlo escribiendo (CA-G) y, cuando dice "cargue D-PI4", a pegar SC-1; si un caso admite el procedimiento de escritura y el script, lo dice.
+Los casos continúan la numeración del Módulo 3 (CP-78 a CP-130). Cada caso parte de un RD, salvo que su precondición diga otra cosa, y comprueba una sola cosa. Los casos de disposición y de medición suponen una ventana de 1366 por 768 salvo que digan otro tamaño. Cuando un caso dice "cargue D-PI1" se refiere a cargarlo escribiendo (CA-G) y, cuando dice "cargue D-PI4", a pegar SC-1; si un caso admite el procedimiento de escritura y el script, lo dice. [AGREGADO en la Construction II, commit 6, 2026-12-11: los casos CP-176 a CP-181 se leen con el formato nuevo del Exportador (dos decimales por columna, colores y anchos); ver la nota "Cómo leer CP-176 a CP-181 con el formato nuevo" en la subsección "Commit 6: cierre de la Construction II" de la Construction II del requisito transversal de formato de las exportaciones]
 
 | N.º | Origen | Precondición | Pasos | Resultado esperado | ¿Pasó? |
 |---|---|---|---|---|---|
@@ -5954,7 +5954,7 @@ Pruebas automáticas:
 | FE.4. Mapa de estilos | Una función pura recibe la matriz y las hojas y devuelve el estilo de cada celda sin usar la librería; se prueba que PI usa los cuatro colores por parte, que Errores va en rojo y que las demás matrices usan azul y verde según D5. Se prueba también con un caso incompleto, en el que faltan bloques. |
 | FE.5. Estados | Cada texto de estado recibe el color que le corresponde (D4) y ningún otro texto lo recibe. |
 | FE.6. Totales y primer lugar | Las líneas de total, diagnóstico y cuadrante llevan negrita y borde; la fila de posición 1 del orden de prioridad (PI y MPC) lleva el relleno de primer lugar. |
-| FE.7. Decimales | Toda celda con valor no entero lleva formato de dos decimales y conserva su valor completo; los enteros no llevan formato de decimales. |
+| FE.7. Decimales | Toda celda con valor no entero lleva formato de dos decimales y conserva su valor completo; los enteros no llevan formato de decimales. [PRECISADO en la Construction II, commit 6, 2026-12-11: la regla de formato pasó de "solo los no enteros" a "todo el grupo si alguno no es entero", ver el commit 5] |
 | FE.8. Anchos y combinadas | Cada columna mide entre 10 y 46 caracteres; en PI las bandas de título están combinadas a lo ancho de su bloque; en las demás matrices no hay celdas combinadas. Se prueba también con un caso incompleto, en el que faltan bloques. |
 | FE.9. Alineación | Las columnas N.º y de posición están centradas. |
 | FE.10. Tecleados no finitos | Un valor tecleado que `Number()` vuelve infinito (por ejemplo 401 dígitos) se escribe en Datos como el texto tecleado y no como número; uno finito de 308 dígitos sigue siendo número. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
@@ -5964,6 +5964,7 @@ Pruebas automáticas:
 | FE.14. Barrido | Un barrido con semilla fija de PI y BCG con valores normales y extremos no produce celdas no finitas, de error ni de texto vacío, y en PI toda celda lleva estilo y ninguna combinada es de una celda ni se solapa. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
 | FE.15. Barrido de las otras ocho | Un barrido con semilla fija de BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR, con valores normales y de borde y con nombres iguales a etiquetas y a estados, cumple por posición todas las reglas de estilo de las otras ocho matrices: encabezados, líneas de resumen, primer lugar, color de estado solo en la columna Estado de RADAR, formato de decimales, anchos y ninguna celda vacía con estilo. [AGREGADO en la Construction II, commit 4, 2026-12-11] |
 | FE.16. Decimales por columna | En las nueve matrices, dentro de un grupo de números (una columna del cuerpo de una tabla o de un bloque, o una columna de las líneas de resumen sueltas), si alguno no es entero todos llevan el formato 0.00 y conservan su valor; si todos son enteros ninguno lo lleva. Los encabezados, los textos y las celdas sin valor nunca lo llevan, y el ancho de la columna sigue el texto que se ve. [AGREGADO en la Construction II, commit 5, 2026-12-11] |
+| FE.17. Casos CP-176 a CP-181 | El Exportador sigue cumpliendo lo que describen CP-176 a CP-181: el libro del caso completo de PI (nombre, hojas, rangos, celdas, valores y tipos) y los de los casos con errores y con la Casa incompleta coinciden con el texto de esos casos, con valores transcritos a mano del texto y no del código. Pruebas X.76 y X.77. [AGREGADO en la Construction II, commit 6, 2026-12-11] |
 
 Casos manuales:
 
@@ -5974,9 +5975,24 @@ Casos manuales:
 | CP-189 | Bandas de color y texto ajustado de la hoja "Datos" de PI (D1 y D4) | RD. D-PI4 cargado (SC-1). Excel de escritorio disponible. | 1. Exporte PI y abra la hoja "Datos".<br>2. Mire los siete bloques de arriba abajo.<br>3. Mire la celda D4 y los textos largos. | Los siete bloques llevan el color de su parte: Objetivos, Iniciativas, Valoraciones y Escala en azul; Iniciativa elegida y Actividades en verde; Avances en naranja. La celda D4 se ve en dos líneas y ningún texto aparece cortado. | ☐ Sí<br>☐ No |
 | CP-190 | Estados con color (D2 y D4) | RD. D-PI4 cargado (SC-1). Para el rojo, el caso de CP-180. Excel de escritorio disponible. | 1. Exporte el caso completo y mire los estados de la hoja "Resultados".<br>2. Exporte el caso de CP-180 y mire el estado de la parte con el error. | Completa, Válido y Calculado en verde; Sin rango en amarillo; Inválida en rojo (caso de CP-180). | ☐ Sí<br>☐ No |
 | CP-191 | Totales y primer lugar (D2 y D4) | RD. D-PI4 cargado (SC-1). Excel de escritorio disponible. | 1. Exporte PI y abra la hoja "Resultados".<br>2. Mire "Total de importancias" y "Suma de los puntajes ponderados".<br>3. Mire el bloque "Orden de prioridad". | "Total de importancias" y "Suma de los puntajes ponderados" en negrita con borde; la fila de posición 1 del orden de prioridad en dorado. | ☐ Sí<br>☐ No |
-| CP-192 | Dos decimales con el valor completo (D6) | RD. D-PI4 cargado (SC-1). Excel de escritorio disponible. | 1. Exporte PI y abra la hoja "Resultados".<br>2. Mire el 47.368421 y el 11.4 de B5.<br>3. Seleccione cada una de esas celdas y mire la barra de fórmulas.<br>4. Mire las cifras enteras.<br>5. Seleccione varias celdas con decimales y mire la suma en la barra de estado. | 47.368421 se ve 47.37 y 11.4 se ve 11.40; la barra de fórmulas muestra el valor completo; los enteros no llevan decimales; la suma de la barra de estado es exacta. | ☐ Sí<br>☐ No |
-| CP-193 | Las otras ocho matrices (D5) | RD. Un caso completo cargado en cada una de BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR. Excel de escritorio disponible. | 1. Exporte cada matriz y abra el archivo.<br>2. Mire el encabezado de la tabla, las líneas de total y de diagnóstico y la celda A1. | El encabezado va en azul oscuro con texto blanco; los totales y diagnósticos, en negrita con borde; A1 sigue siendo la primera celda del encabezado (no hay fila agregada). | ☐ Sí<br>☐ No |
+| CP-192 | Dos decimales con el valor completo (D6) | RD. D-PI4 cargado (SC-1). Excel de escritorio disponible. | 1. Exporte PI y abra la hoja "Resultados".<br>2. Mire el 47.368421 y el 11.4 de B5.<br>3. Seleccione cada una de esas celdas y mire la barra de fórmulas.<br>4. Mire las cifras enteras.<br>5. Seleccione varias celdas con decimales y mire la suma en la barra de estado. | 47.368421 se ve 47.37 y 11.4 se ve 11.40 (D16 y B5 de Resultados); la barra de fórmulas muestra el valor completo; en la guía D-PI4 llevan el formato de dos decimales once celdas de Resultados: B4 (el 10 se ve 10.00, porque comparte columna con el 11.4), B5, C15 a C17 (2.70, 5.40 y 3.30), D15 a D17 (23.68, 47.37 y 28.95) y D21 a D23 (47.37, 28.95 y 23.68); los demás números, enteros en columnas sin decimales (importancias 5, 3 y 2; pesos 50, 30 y 20; valor máximo, suma bruta, posiciones, duraciones y porcentajes del seguimiento), se ven sin decimales, y la hoja Datos no lleva ningún formato de decimales; la suma de D21 a D23 en la barra de estado es exacta (100). [CORREGIDO en la Construction II, commit 6, 2026-12-11: antes decía "47.368421 se ve 47.37 y 11.4 se ve 11.40; la barra de fórmulas muestra el valor completo; los enteros no llevan decimales; la suma de la barra de estado es exacta"; las celdas se midieron en memoria, no en Excel [VERIFICAR]] | ☐ Sí<br>☐ No |
+| CP-193 | Las otras ocho matrices (D5) | RD. Un caso completo cargado en cada una de BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR. Excel de escritorio disponible. | 1. Exporte cada matriz y abra el archivo.<br>2. Mire el encabezado de la tabla, las líneas de total y de diagnóstico y la celda A1. | Cada matriz sale como lo describe la tabla "Referencia de CP-193", debajo de esta tabla: encabezado en azul oscuro con texto blanco (el del ranking de MPC, en verde); líneas de resumen (totales, diagnósticos, cortes, cuadrante, celda y zona) en negrita con borde; columnas con dos decimales cuando alguna de sus cifras no es entera; primer lugar del ranking de MPC en dorado; colores de estado en la columna Estado de RADAR; A1 sigue siendo la primera celda del encabezado (no hay fila agregada). [CORREGIDO en la Construction II, commit 6, 2026-12-11: antes decía "El encabezado va en azul oscuro con texto blanco; los totales y diagnósticos, en negrita con borde; A1 sigue siendo la primera celda del encabezado (no hay fila agregada)"] | ☐ Sí<br>☐ No |
 | CP-194 | Anchos y paneles (D2 y D4) | Archivos de CP-187 abiertos en Excel. | 1. En cada archivo recorra las hojas y mire las columnas.<br>2. Desplace la hoja hacia abajo y hacia la derecha. | Ningún texto aparece cortado ni se ve "####". No hay paneles inmovilizados: al desplazarse, la primera fila y la primera columna se mueven como las demás (decisión de D2). | ☐ Sí<br>☐ No |
+
+**Referencia de CP-193.** Lo que el código escribe en el archivo de cada una de las ocho matrices con el caso de ejemplo que usa el plan de su módulo (CP-41, CP-40, CP-42, CP-43, CP-44, CP-45, CP-74 y CP-122, confirmados leyendo esos casos). Salió de exportar cada caso con el estado y la evaluación reales, en memoria, y leer el libro; no se abrió en Excel. [VERIFICAR] Convenciones: encabezado azul oscuro es el relleno 1F4E79 con texto blanco y negrita; una línea de resumen va con relleno claro DDEBF7, negrita y borde superior grueso; "con 0.00" quiere decir que la celda lleva el formato de dos decimales (su columna, o su grupo, tiene algún número no entero) y conserva su valor completo; las celdas de texto y las vacías nunca lo llevan. [AGREGADO en la Construction II, commit 6, 2026-12-11]
+
+| Matriz y caso de ejemplo | Encabezado | Líneas de resumen (hoja "Resultados") | Celdas con 0.00 | Enteras clave sin formato | Colores especiales |
+|---|---|---|---|---|---|
+| BCG, CP-41 (D1: A, B, C y D) | Azul oscuro: A1 a E1 en Datos y A1 a D1 en Resultados | A7 y B7: "Total ingresos" 1000; A8 y B8: "Total utilidades" 200 | Datos D2 a D5 (Participación relativa: 1.80, 0.40, 1.50 y 0.30) | Datos B, C y E (ingresos, utilidades y crecimiento); Resultados C y D (50, 30, 15 y 5; 50, 15, 30 y 5); B7 (1000) y B8 (200) | Ninguno |
+| EFI, CP-40 (D2, seis factores) | Azul oscuro: A1 a D1 en Datos y A1 a E1 en Resultados | A9 y B9: "Suma de pesos" 1; A10 y B10: "Total EFI" 2.45; A11 y B11: "Diagnóstico" "Posición interna débil" | Datos C2 a C7 (pesos); Resultados C2 a C7 (pesos), E2 a E7 (ponderados 0.80, 0.60, 0.25, 0.40, 0.30 y 0.10), B9 (1.00) y B10 (2.45) | Clasificación: Datos D2 a D7 y Resultados D2 a D7 (4, 4, 1, 2, 3 y 1) | Ninguno |
+| EFE, CP-42 (D3, seis factores) | Azul oscuro, como EFI | A9 y B9: "Suma de pesos" 1; A10 y B10: "Total EFE" 2.9; A11 y B11: "Diagnóstico" con el texto largo | Datos C2 a C7; Resultados C2 a C7, E2 a E7 (1.00, 0.60, 0.75, 0.30, 0.20 y 0.05), B9 (1.00) y B10 (2.90) | Clasificación: Datos D2 a D7 y Resultados D2 a D7 (4, 3, 3, 2, 2 y 1) | Ninguno |
+| MPC, CP-43 (D4, tres empresas, cuatro factores) | Azul oscuro: A1 a E1 en Datos y en la primera tabla de Resultados; el encabezado del ranking (A8 a C8) va en verde 548235 con texto blanco | Fila 6, "Total" (A6 a E6): 1, 3, 3.1 y 2.9 en B6, C6, D6 y E6 | Datos B2 a B5 (pesos); Resultados B2 a E5 (pesos y ponderados), B6 a E6 (1.00, 3.00, 3.10 y 2.90) y B9 a B11 (Total del ranking: 3.10, 3.00 y 2.90) | Datos C2 a E5 (calificaciones); Resultados C9 a C11 (Posición 1, 2 y 3, centrada) | Ranking con encabezado verde; fila de primer lugar (A9 a C9, "Competidor A" 3.10 y 1) con relleno FFE699, texto 7F6000 y negrita |
+| PEYEA, CP-44 (D5, caso 4.1) | Azul oscuro: A1 a C1 en Datos y A1 a B1 en Resultados | A7 y B7: "X (VC + FI)" 2; A8 y B8: "Y (EE + FF)" 1; A9 y B9: "Cuadrante" "Agresivo" | Ninguna (todos los números son enteros) | Todas: valores de Datos (5, 4, 4, 3 ...), promedios 4, 4, -2 y -3, X 2 e Y 1 | Ninguno |
+| MIE, CP-45 (EFI de D2 y EFE de D3) | Azul oscuro: A1 y B1 en Datos ("Dato", "Valor") y en Resultados ("Resultado", "Valor") | A4 y B4: "Celda" "V"; A5 y B5: "Zona" "Retener y mantener" | Datos B2 (2.45) y B3 (2.90) | Ninguna: Resultados solo trae texto | Ninguno |
+| AE, CP-74 (D-AE1 con marcas SÍ, NO, SÍ y SÍ) | Azul oscuro: A1 a E1 en Datos y A1 a G1 en Resultados | A7 y B7: "Corte Y" 4; A8 y B8: "Corte X" 4 | Resultados E2 a F5 (Proyección x: 3.50, 0.00, -0.50 y -3.00; Proyección y: 4.95, 0.00, 0.71 y 4.24) | Datos B2 a E5 (calificaciones); Resultados B2 a C5 (Motricidad 8, 7, 1 y 2; Dependencia 1, 7, 2 y 8) y los cortes B7 y B8 (4 y 4) | Ninguno |
+| RADAR, CP-122 (D-RA2, 14 componentes completos) | Azul oscuro: A1 a E1 en Datos y en Resultados | Ninguna | Resultados E2 a E15 (Puntaje: 2.00, 0.75, 4.25, 2.60, 1.25, 2.33, 4.75, 0.25, 3.00, 1.75, 4.50, 0.50, 2.75 y 1.50) | Datos E2 a E57 (calificaciones 0 a 5) | Columna Estado (D2 a D15, todos "Completo"): relleno C6EFCE y texto 006100; Incompleto y Vacío en amarillo FFEB9C y texto 9C5700, e Inválido en rojo FFC7CE y texto 9C0006 (con otros datos) |
+
+Notas de la tabla: EFI y EFE se armaron en el orden de creación que describen CP-40 y CP-42 (F1, F2, D1, D2, F3 y D3; O1, O2, A1, A2, O3 y A3); PEYEA usa los valores del caso 4.1 de D5 y los nombres "Factor n" que da el Exportador, porque CP-44 no los nombra; MIE se armó con EFI de D2 y EFE de D3. En todas, A1 es la primera celda del encabezado y no se agregó ninguna fila ni columna.
 
 ### Fases siguientes
 
@@ -5984,14 +6000,14 @@ Cada paso espera la confirmación de Gerson antes del siguiente.
 
 1. **Paso 1. Elaboration** (esta sección). Checkpoint: el juez verifica la entrega antes de que Gerson haga el push.
 2. **Paso 2. Construction I: cambio de librería sin tocar el aspecto.** Incluye una prueba automática de que los valores exportados no cambian en ninguna matriz. Checkpoint: el juez mide el tamaño real de `index.html`, y Gerson abre un archivo en Excel para confirmar que no pide reparación.
-3. **Paso 3. Construction II: estilos.** Los estilos de PI y luego los de las otras ocho matrices, con sus pruebas. Checkpoint: la confirmación de Gerson.
+3. **Paso 3. Construction II: estilos.** Los estilos de PI y luego los de las otras ocho matrices, con sus pruebas. Checkpoint: la confirmación de Gerson. [HECHO el commit 6, 2026-12-11: la Construction II del requisito está completa; queda la Transition]
 4. **Paso 4. Transition.** Gerson abre las exportaciones en Excel, el juez las verifica en un navegador real y Gerson hace el push solo cuando el juez lo autoriza.
 
-Los casos CP-176 a CP-181 y las pruebas automáticas del Exportador se vuelven a ejecutar al terminar la Construction II.
+Los casos CP-176 a CP-181 y las pruebas automáticas del Exportador se vuelven a ejecutar al terminar la Construction II. [ACTUALIZADO en la Construction II, commit 6, 2026-12-11: las pruebas automáticas se volvieron a ejecutar (suite de 174) y los casos se re-ejecutaron en memoria hasta donde se puede; la ejecución en Excel queda para la Transition; ver el commit 6]
 
 ### Puntos [VERIFICAR] de este requisito
 
-1. **[VERIFICAR] Excel de escritorio con los archivos de la nueva librería.** No probado: la apertura sin reparación, los colores, el texto ajustado, los dos decimales y las celdas combinadas. Se verifica en la Construction I y en la Transition.
+1. **[VERIFICAR] Excel de escritorio con los archivos de la nueva librería.** No probado: la apertura sin reparación, los colores, el texto ajustado, los dos decimales y las celdas combinadas. Se verifica en la Construction I y en la Transition. [ACTUALIZADO en la Construction II, commit 6, 2026-12-11: el juez abrió archivos en Excel de escritorio (22 exportados en el commit 4 y seis de los 27 del commit 5), sin aviso de reparación y con el aspecto esperado; medido por el juez y no reproducido por Claude Code; ver H4 del commit 6]
 2. **[VERIFICAR] Versión base 0.18.5 frente a 0.20.3.** Lo de M4 es recuerdo del juez [PENDIENTE VERIFICAR]; la fuente y la comprobación de integridad del archivo que se incrustará se fijan en la Construction I.
 3. **[VERIFICAR] Peso real de `index.html` tras el cambio.** Solo hay la estimación de D3.
 4. **[VERIFICAR] Colores, medidas y lista de textos de estado.** Son provisionales (los de D4); la lista exacta de textos de estado de cada matriz se toma del Exportador en la Construction II. [ATENDIDO para PI en la Construction II, commit 2, 2026-12-10: la lista de textos de estado de PI se tomó de `ETIQUETAS_EXPORTAR_PI` y quedó en la tabla del commit 2; los colores y las medidas siguen siendo provisionales y las otras ocho matrices siguen sin estilos hasta el commit siguiente.] [ATENDIDO para las otras ocho matrices en la Construction II, commit 4, 2026-12-11: las ocho llevan estilos; la lista de textos de estado de RADAR (Completo, Incompleto, Vacío e Inválido) se midió en la instantánea y en el cálculo, y los colores y las medidas siguen siendo provisionales.]
@@ -6077,7 +6093,7 @@ En `hojasExportacion`, una variable de AE sin marca (`null`) escribe una cadena 
 
 Objetivo de esta fase: agregar el formato (estilos, anchos y colores) a las exportaciones sin cambiar los valores que se escriben. El commit 1 no agrega ningún estilo: corrige un defecto del Exportador de AE y lo deja vigilado por la instantánea. Las mediciones son de Claude Code, hechas el 2026-12-10 con las herramientas de la sesión.
 
-**Nota sobre el plan de la fase.** El plan de la Construction II pasó de cuatro a cinco commits. El commit 1 (arreglo de AE sin marca y vigilancia en la instantánea) y el commit 2 (capa de estilos de PI) están hechos. El commit 3 corrige los números no finitos, un defecto que ya existía y que el juez reprodujo. El commit 4 aplica los estilos a las otras ocho matrices. El commit 5 reúne las pruebas finales y el registro. El texto de "Fases siguientes" de la Elaboration no se cambió. [HECHO el commit 4, 2026-12-11: los estilos de las otras ocho matrices están aplicados; queda el commit 5.] [CAMBIO en el commit 5, 2026-12-11: el plan pasó de cinco a seis commits; el commit 5 aplica los decimales por columna y el commit 6 reúne las pruebas finales y el registro]
+**Nota sobre el plan de la fase.** El plan de la Construction II pasó de cuatro a cinco commits. El commit 1 (arreglo de AE sin marca y vigilancia en la instantánea) y el commit 2 (capa de estilos de PI) están hechos. El commit 3 corrige los números no finitos, un defecto que ya existía y que el juez reprodujo. El commit 4 aplica los estilos a las otras ocho matrices. El commit 5 reúne las pruebas finales y el registro. El texto de "Fases siguientes" de la Elaboration no se cambió. [HECHO el commit 4, 2026-12-11: los estilos de las otras ocho matrices están aplicados; queda el commit 5.] [CAMBIO en el commit 5, 2026-12-11: el plan pasó de cinco a seis commits; el commit 5 aplica los decimales por columna y el commit 6 reúne las pruebas finales y el registro] [HECHO el commit 6, 2026-12-11: la Construction II del requisito está completa; queda la Transition]
 
 ### Commit 1: arreglo de AE sin marca y vigilancia en la instantánea
 
@@ -6166,7 +6182,7 @@ Los textos no se escriben dos veces: cada color lista referencias a `ETIQUETAS_E
 | X.52 (FE.4) | Los cuatro colores por parte, Errores en rojo, filas de los bloques tomadas de las filas, toda celda existente con estilo y ninguna inexistente con él, también con casos que omiten bloques. |
 | X.53 (FE.5) | Cada texto de estado con su color solo en sus columnas: una hoja Resultados armada a mano con los trece textos y varios textos iguales a un estado en otras columnas, y los casos reales, incluida la trampa en Datos y en Resultados. |
 | X.54 (FE.6) | Los dos totales de la Casa (etiqueta y valor) y todas las filas con Posición 1, con un caso de empate. |
-| X.55 (FE.7) | Formato 0.00 solo en no enteros, con el valor igual al de la instantánea y al del libro. |
+| X.55 (FE.7) | Formato 0.00 solo en no enteros, con el valor igual al de la instantánea y al del libro. [PRECISADO en la Construction II, commit 6, 2026-12-11: la regla de formato pasó de "solo los no enteros" a "todo el grupo si alguno no es entero", ver el commit 5] |
 | X.56 (FE.8) | Anchos entre 10 y 46 (el menor medido llega a 10 y el mayor a 46), una banda combinada por bloque de más de una columna, ninguna combinada de una celda ni solapada, y alturas solo en las filas de título. |
 | X.57 (FE.9) | Las columnas N.º y Posición centradas y ninguna otra. |
 | X.58 (aplicación) | En el libro que recibe `writeFile`, cada celda lleva el estilo y el formato del mapa, `!cols`, `!rows` y `!merges` coinciden, ninguna otra celda lleva estilo, y los 22 casos de las otras ocho matrices no traen ningún estilo ni esas tres propiedades. |
@@ -6308,6 +6324,8 @@ Diferencias inesperadas: 0. En las 45 variantes con celdas no finitas, la única
 5. **[VERIFICAR] Pantalla.** No se observó cómo muestra la aplicación estos valores; solo se midió el estado de la evaluación de PI (D4).
 6. **[VERIFICAR] La lista de H1.** El enunciado del juez sobre los 309 dígitos se contradice; la medición de arriba es la que vale, y queda por confirmar que el juez la acepta.
 
+**Observaciones del juez sobre este commit que se registraron después.** [AGREGADO en la Construction II, commit 6, 2026-12-11: el juez midió 61 columnas de PI con otro ancho en 150 variantes entre 478b42a y 536126f (el script no se guardó): un texto tecleado de 401 dígitos ahora reemplaza al Infinity y ensancha esa columna de 10 hasta el tope de 46. Claude Code lo repitió con variantes propias (semilla 20270611, 100 con un texto de 401 dígitos en un campo numérico y 50 sin él) y midió 145 columnas con otro ancho en 150 variantes, 99 libros con algún cambio y ninguno sin el texto largo; el orden de magnitud coincide y la cifra difiere porque la composición de las variantes no es la misma.] [AGREGADO en la Construction II, commit 6, 2026-12-11: el juez consideró un mutante equivalente, con [VERIFICAR], quitar la llamada `sanearNoFinitos(entrada)`, porque ninguna fila de entrada podía traer un no finito después de D1. Claude Code lo midió y no lo es: en 15 de 350 variantes exportadas de las nueve matrices, todas de BCG, una fila de entrada trae un número no finito (por ejemplo, `participacionRelativa` de un 1 seguido de 400 ceros) y sin la llamada la celda D2 de Datos sale como número infinito; la suite sigue en 173 de 173 sin la llamada, así que es un hueco de las pruebas, no un equivalente. No se corrige (queda para una decisión del juez y de Gerson); ver el commit 6.]
+
 ### Commit 4: estilos de las otras ocho matrices
 
 Aplica la capa de estilos a BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR. No cambia ningún valor, tipo, posición ni rango de ninguna celda de ninguna matriz: solo agrega estilo, formato de número, anchos de columna y la descripción de tablas que lo hace posible. No cambia ninguna pantalla, ningún cálculo, la instantánea, el script de la librería ni los libros de PI. Las mediciones son de Claude Code, hechas el 2026-12-11 con las herramientas de la sesión; Excel de escritorio no se abrió.
@@ -6333,7 +6351,7 @@ Aplica la capa de estilos a BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR. No cambi
 - **D5. Color de estado.** Solo en la columna Estado de Resultados de RADAR, solo en filas de la tabla: Completo verde, Incompleto y Vacío amarillo, Inválido rojo, con los colores de `ESTILOS_EXPORTACION.estados` (los de PI); no se repitió ningún código de color fuera de ese objeto. Ninguna otra celda de ninguna matriz lleva color de estado aunque su texto coincida.
 - **D6. Primer lugar.** En el ranking de MPC, toda fila cuya posición vale 1 lleva el relleno FFE699, el texto 7F6000 y negrita (en un empate, todas). Nada más lo lleva. La condición reutiliza el valor 1 de `primerLugarPI`.
 - **D7. Alineación.** Solo la columna Posición del ranking de MPC (encabezado y datos) va centrada, decidido por la descripción de la tabla y no por el texto del encabezado.
-- **D8. Anchos.** La misma regla de PI: entre 10 y 46, el texto visible más largo más 3 (los no enteros se miden con dos decimales). Sin `!rows` y sin `!merges`. Las celdas sin dato siguen sin existir.
+- **D8. Anchos.** La misma regla de PI: entre 10 y 46, el texto visible más largo más 3 (los no enteros se miden con dos decimales). Sin `!rows` y sin `!merges`. Las celdas sin dato siguen sin existir. [PRECISADO en la Construction II, commit 6, 2026-12-11: la regla de formato pasó de "solo los no enteros" a "todo el grupo si alguno no es entero", ver el commit 5]
 - **D9. PI.** Los libros de PI son idénticos a los de 536126f en todo. En las otras ocho solo se agregan `s`, `z` y `!cols`.
 - **D10. Pruebas existentes que se aflojaron (y nada más).** En `tests/elaboration1.test.js`, `comparableDe` y `diferenciasDeCaso` miran solo existencia de celdas, tipo, valor y rango en las nueve matrices (la regla H4 del commit 2 se extiende a todas), se quitó de X.50 la comparación de propiedades con signo de exclamación fuera de PI, y de X.58 se quitó la cláusula "las otras ocho matrices no llevan ningún estilo" del título y su comprobación; se actualizaron los comentarios. En `index.html` se actualizó el comentario que decía "por ahora solo PI".
 
@@ -6346,7 +6364,7 @@ Aplica la capa de estilos a BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR. No cambi
 | X.64 (FE.4) | El mapa es puro (no modifica las hojas ni sus bloques; el código no nombra la librería, `document` ni `window`); toda celda existente tiene estilo y ninguna inexistente lo tiene; encabezados 1F4E79 con texto blanco y negrita (548235 en el ranking de MPC); cuerpo con bordes finos y sin relleno salvo D4, D5 y D6; `hojas.bloques` presente en las ocho. |
 | X.65 (FE.5) | Colores de estado de RADAR C6EFCE y 006100, FFEB9C y 9C5700, FFC7CE y 9C0006 solo en la columna Estado; trampas: una división de BCG llamada "Completo", un factor de EFI llamado "Inválido", una empresa de MPC llamada "Vacío" y una variable de AE llamada "Incompleto" no reciben color; Diagnóstico, Cuadrante, Zona, Marca y Tipo tampoco. |
 | X.66 (FE.6) | Las líneas de resumen de D4, por dirección, en negrita con DDEBF7 y borde superior grueso 1F4E79, y solo ellas; nada más en negrita salvo encabezados y primer lugar; primer lugar de MPC (con un caso de empate) FFE699, 7F6000 y negrita; trampas: división llamada "Total ingresos", factor de EFI "Diagnóstico", factor de MPC "Total", factor de PEYEA "Cuadrante", variable de AE "Corte Y" y el peso 1 de la fila Total de MPC. |
-| X.67 (FE.7) | Formato 0.00 solo en números no enteros; ningún entero ni texto lo lleva; el valor de la celda es el de la fila, sin redondeo. |
+| X.67 (FE.7) | Formato 0.00 solo en números no enteros; ningún entero ni texto lo lleva; el valor de la celda es el de la fila, sin redondeo. [PRECISADO en la Construction II, commit 6, 2026-12-11: la regla de formato pasó de "solo los no enteros" a "todo el grupo si alguno no es entero", ver el commit 5] |
 | X.68 (FE.8) | `!cols` según la regla con una función propia de largo visible, entre 10 y 46 (una variable de AE de 60 caracteres da 46 en la columna A de Resultados); sin `!merges` y sin `!rows`. |
 | X.69 (FE.9) | Solo la columna Posición del ranking de MPC va centrada (16 celdas en los casos de MPC); trampa con empresas llamadas "Posición" y "N.º" en Datos: no se centran. |
 | X.70 (aplicación) | El libro de la librería lleva el estilo, el formato y `!cols` del mapa y nada más; PI conserva X.58; escrito con `XLSX.write` y releído conserva rango, valores y tipos. |
@@ -6386,7 +6404,7 @@ La mutación (j) se interpretó así: como `mapaHojaPI` ahora usa el ayudante co
 | PI | 30 | 30 | 0 | idénticos en todo | no aplica |
 | Total | 830 | 467 | 363 | 51 050 (las ocho) | 4 165 |
 
-Diferencias inesperadas: 0. En las ocho, mismas celdas en el mismo orden, mismo tipo y valor y mismo rango en las 437 variantes exportadas; las únicas diferencias son `s` (todas las celdas existentes llevan estilo), `z` (solo en no enteros, siempre 0.00, ningún decimal sin formato) y `!cols`; ninguna hoja trae `!rows` ni `!merges` y ninguna celda es de texto vacío. En PI, las 30 variantes salen idénticas (valores, tipos, estilos, formatos, anchos, alturas y combinadas).
+Diferencias inesperadas: 0. En las ocho, mismas celdas en el mismo orden, mismo tipo y valor y mismo rango en las 437 variantes exportadas; las únicas diferencias son `s` (todas las celdas existentes llevan estilo), `z` (solo en no enteros, siempre 0.00, ningún decimal sin formato) y `!cols`; ninguna hoja trae `!rows` ni `!merges` y ninguna celda es de texto vacío. En PI, las 30 variantes salen idénticas (valores, tipos, estilos, formatos, anchos, alturas y combinadas). [PRECISADO en la Construction II, commit 6, 2026-12-11: la regla de formato pasó de "solo los no enteros" a "todo el grupo si alguno no es entero", ver el commit 5]
 
 **Inspección de los archivos.** Un caso de cada una de las ocho (guías 1.1, 2.1, 2.2, 3.1, 4.1, 5.1 y X.6, y el caso mixto de RADAR), escrito con `XLSX.write`, descomprimido con PowerShell y leídos `xl/styles.xml`, `xl/worksheets/sheet1.xml` y `sheet2.xml`. En styles.xml aparecen los rellenos FF1F4E79 en las ocho, FFDDEBF7 donde hay líneas de resumen, FF548235 y FFFFE699 solo en MPC, y FFC6EFCE y FFFFEB9C en RADAR (el caso mixto no trae Inválido, así que FFFFC7CE no aparece). El formato `numFmtId 2` está exactamente en las celdas con número no entero (desajustes 0 en las 16 hojas) y en ninguna otra. Las `<cols>` de cada hoja tienen tantas columnas como el mapa y su ancho es el del mapa más 0.83 (la librería agrega un relleno al escribir; por ejemplo 11 pasa a 11.83); ninguna hoja trae `mergeCells`, alturas de fila ni paneles. En MPC, el encabezado del ranking (A8) es verde, el primer lugar (A9) FFE699 y la fila Total (A6) DDEBF7. No se agregó a las pruebas.
 
@@ -6397,8 +6415,8 @@ Diferencias inesperadas: 0. En las ocho, mismas celdas en el mismo orden, mismo 
 | Suite `node tests/elaboration1.test.js` | 159 de 159 | 167 de 167 |
 | Tamaño de `index.html` | 679 138 bytes | 687 272 bytes (más 8 134 bytes) |
 | SHA-256 de `index.html` | `fbaaa3aa528168d466fe004b4d16ab974def8564f3fc3658cd5cc3eb2038fe15` | `00892b08d6a152f3a01ecfc72cbc5c8a77ea2c3af528ec57e16e7c04cc4e6bba` |
-| Tamaño de `VUP.md` | 880 279 bytes | ver el informe del commit (este archivo cambia al escribir esta sección) |
-| SHA-256 de `VUP.md` | `ce8392732316e29be926b6daf9f735b7fc21d08f2fb34ec218b01bc57b64db1f` | ver el informe del commit |
+| Tamaño de `VUP.md` | 880 279 bytes | 900 280 bytes [LLENADO en la Construction II, commit 6, 2026-12-11: medido con `git show`] |
+| SHA-256 de `VUP.md` | `ce8392732316e29be926b6daf9f735b7fc21d08f2fb34ec218b01bc57b64db1f` | `5664d4f2c669a8d68ceb78c4b94cfab1a58a39d830256d6b9bdb38ca2ab99739` [LLENADO en la Construction II, commit 6, 2026-12-11: medido con `git show`] |
 | SHA-256 de `tests/instantanea_exportacion.json` | `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1` | el mismo (28 casos, no se regeneró) |
 | SHA-256 del contenido del script `sheetjs` | `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c` | el mismo |
 
@@ -6410,7 +6428,7 @@ El comando `--tabla` de la instantánea se corrió dos veces con la misma salida
 
 **Puntos [VERIFICAR] de este commit.**
 
-1. **[VERIFICAR] Excel de escritorio.** No se abrió ningún libro en Excel: el aspecto, la altura automática de las filas y el texto ajustado no se midieron. Las mediciones son del contenido de los archivos (estilos, formatos y anchos), no de cómo se ven.
+1. **[VERIFICAR] Excel de escritorio.** No se abrió ningún libro en Excel: el aspecto, la altura automática de las filas y el texto ajustado no se midieron. Las mediciones son del contenido de los archivos (estilos, formatos y anchos), no de cómo se ven. [ACTUALIZADO en la Construction II, commit 6, 2026-12-11: el juez abrió archivos en Excel de escritorio (22 exportados en el commit 4 y seis de los 27 del commit 5), sin aviso de reparación y con el aspecto esperado; medido por el juez y no reproducido por Claude Code; ver H4 del commit 6]
 2. **[VERIFICAR] Colores y medidas provisionales.** Siguen siendo los de la Elaboration; las decisiones D2 y D3 de este commit son del juez y no se consultaron con Gerson.
 3. **[VERIFICAR] Lista de líneas de resumen (D4).** Es una decisión del juez que no se consultó con Gerson; RADAR quedó sin líneas de resumen y los Datos de ninguna matriz llevan resumen.
 4. **[VERIFICAR] Huecos sin pintar (H6).** La diagonal de Datos de AE, las calificaciones vacías de RADAR, la Marca vacía de AE y el Puntaje no calculado no tienen celda, así que la tabla se ve con huecos sin borde ni relleno. Cómo se ve no se midió.
@@ -6498,8 +6516,8 @@ Diferencias inesperadas: 0, en 60 382 celdas comparadas. Mismas celdas en el mis
 | Suite `node tests/elaboration1.test.js` | 167 de 167 | 171 de 171 |
 | Tamaño de `index.html` | 687 272 bytes | 690 077 bytes (más 2 805 bytes) |
 | SHA-256 de `index.html` | `00892b08d6a152f3a01ecfc72cbc5c8a77ea2c3af528ec57e16e7c04cc4e6bba` | `0de698bae697bb02942b27c5e6494a5bea2affa0d9389e60e8fd2c64e4d24a60` |
-| Tamaño de `VUP.md` | 900 280 bytes | ver el informe del commit (este archivo cambia al escribir esta sección) |
-| SHA-256 de `VUP.md` | `5664d4f2c669a8d68ceb78c4b94cfab1a58a39d830256d6b9bdb38ca2ab99739` | ver el informe del commit |
+| Tamaño de `VUP.md` | 900 280 bytes | 920 339 bytes [LLENADO en la Construction II, commit 6, 2026-12-11: medido con `git show`] |
+| SHA-256 de `VUP.md` | `5664d4f2c669a8d68ceb78c4b94cfab1a58a39d830256d6b9bdb38ca2ab99739` | `8ed857382df91d9e81e54b8fa791c93989176db141f215642b244251f7e4ffb3` [LLENADO en la Construction II, commit 6, 2026-12-11: medido con `git show`] |
 | SHA-256 de `tests/instantanea_exportacion.json` | `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1` | el mismo (28 casos, no se regeneró) |
 | SHA-256 del contenido del script `sheetjs` | `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c` | el mismo |
 
@@ -6507,10 +6525,239 @@ El comando `--tabla` de la instantánea se corrió dos veces con la misma salida
 
 **Puntos [VERIFICAR] de este commit.**
 
-1. **[VERIFICAR] Excel de escritorio.** No se abrió ningún libro: el aspecto con los números enteros mostrados como 1.00, si con los anchos nuevos aparecen almohadillas (###) y cómo se ve un entero muy grande (por ejemplo 1e307, que con la regla lleva 0.00 cuando comparte grupo con un decimal) no se midieron.
+1. **[VERIFICAR] Excel de escritorio.** No se abrió ningún libro: el aspecto con los números enteros mostrados como 1.00, si con los anchos nuevos aparecen almohadillas (###) y cómo se ve un entero muy grande (por ejemplo 1e307, que con la regla lleva 0.00 cuando comparte grupo con un decimal) no se midieron. [ACTUALIZADO en la Construction II, commit 6, 2026-12-11: el juez abrió archivos en Excel de escritorio (22 exportados en el commit 4 y seis de los 27 del commit 5), sin aviso de reparación y con el aspecto esperado; medido por el juez y no reproducido por Claude Code; ver H4 del commit 6]
 2. **[VERIFICAR] Definición de grupo (D2).** Es decisión del juez y no se consultó con Gerson; igual que la regla de ancho de D3.
 3. **[VERIFICAR] Líneas de resumen sueltas.** Forman su propio grupo por columna, aparte de la tabla que tienen encima; y las filas del bloque Casa de PI, que mezclan totales de distinta naturaleza (por ejemplo 10 y 11.4), forman un solo grupo por columna.
 4. **[VERIFICAR] Decimales muy pequeños.** Un decimal como 0.004 sigue viéndose 0.00 aunque su valor guardado es completo.
 5. **[VERIFICAR] Datos de AE.** Los grupos de Datos de AE son enteros por validación y la regla no se dispara ahí.
 6. **[VERIFICAR] La instantánea.** El JSON de la instantánea no guarda formatos; quien lo regenere con `--escribir` los guardará.
 7. **[VERIFICAR] Ancho del caso límite.** El ancho de un entero formateado se mide con `toFixed(2)`; para valores de 21 dígitos o más ese texto es de notación científica y su largo no se corresponde con lo que mostraría Excel. No se midió.
+
+### Commit 6: cierre de la Construction II
+
+**Qué hace este commit y qué no.** Cierra la Construction II del requisito transversal. No cambia ningún comportamiento: `index.html`, el JSON de la instantánea y el script `sheetjs` quedan idénticos a los del commit 5. Hace tres cosas: agrega las pruebas finales que anclan el Exportador al texto de los casos manuales CP-176 a CP-181 (X.76 y X.77) y una prueba de ancho de PI que faltaba (X.78); vuelve a ejecutar esos casos y los casos CP-187 a CP-194 hasta donde se puede sin Excel (tabla de re-ejecución más abajo); y completa el registro de este archivo (cifras que habían quedado sin llenar, frases desactualizadas por la regla de decimales por columna, lista consolidada de los puntos [VERIFICAR] y pasos pendientes de la Transition). No se marcó ninguna casilla "¿Pasó?" (las marca Gerson), no se agregó ningún caso manual y no se cambió el texto de CP-176 a CP-181. Las mediciones son de Claude Code, hechas el 2026-12-11 con las herramientas de la sesión; Excel de escritorio no se abrió. Lo que el juez midió en Excel va marcado como medido por el juez y no reproducido por Claude Code.
+
+**Hechos de partida y su estado**
+
+| Hecho | Estado |
+|---|---|
+| H1. Línea base: HEAD 69d2669, suite 171 de 171, `index.html` de 690 077 bytes (SHA-256 `0de698bae697bb02942b27c5e6494a5bea2affa0d9389e60e8fd2c64e4d24a60`), `VUP.md` de 920 339 bytes (`8ed857382df91d9e81e54b8fa791c93989176db141f215642b244251f7e4ffb3`), JSON `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1`, contenido del script `sheetjs` `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c`. | Reproducido: todos los valores coinciden. |
+| H2. Las celdas "ver el informe del commit" de las tablas de cifras de los commits 4 y 5. | Reproducido y llenado con valores medidos con `git show` (tarea 6c). |
+| H3. Frases que la regla de decimales por columna dejó desactualizadas: FE.7, CP-192, X.55, D8 del commit 4 y X.67. | Confirmadas las cinco en las líneas que el juez dio (5957, 5977, 6169, 6336 y 6349). La búsqueda con grep encontró una más, la frase de los resultados de la revisión de propiedades del commit 4 ("solo en no enteros"), que también se marcó. Quedan sin marcar, por ser historia correcta de lo que se hizo entonces, las tablas de verificación por acción del commit 2 y del commit 4 que nombran la mutación "formato a todo número". |
+| H4. Excel de escritorio, en la computadora de Gerson, con control de pantalla. | Medido por el juez, no reproducido por Claude Code (detalle más abajo). |
+| H5. Observaciones del juez sobre el commit 3 que no estaban en este archivo. | (a) Reproducida en orden de magnitud; (b) no confirmada: la llamada no es equivalente (ver la tabla de mediciones). |
+| H6. Observaciones del juez sobre el commit 5. | (a) Confirmada, es equivalente; (b) reproducida: existe una exportación de PI en que el ancho depende de un entero formateado, y la prueba X.78 la cubre. |
+| H7. Enteros muy grandes en el ancho. | Reproducido en memoria; lo que mostraría Excel no se midió. Se registra, no se corrige. |
+| H8. Casos manuales CP-176 a CP-181 (Construction III del Módulo 4) y CP-187 a CP-194 (Elaboration del requisito). | Confirmados en las líneas indicadas (5689 a 5694 y 5972 a 5979). |
+
+**H4. Lo que el juez midió en Excel de escritorio (medido por el juez, no reproducido por Claude Code).** Fue el 2026-12-11 (2026-12-11), en la computadora de Gerson con control de pantalla. Los archivos salieron de exportar por la interfaz en Chromium y el juez los copió a una carpeta fuera del repositorio: no están en el repositorio y no se pueden volver a abrir desde él. La versión exacta de Excel no se anotó. [VERIFICAR]
+
+- Commit 4: se exportaron 22 archivos y el juez abrió al menos MPC, BCG con textos que parecen números, EFI, PEYEA, MIE, AE de 27 variables y RADAR con estados mezclados e inválidos, sin aviso de reparación y con el aspecto esperado: encabezados azul oscuro con texto blanco, líneas de resumen, encabezado verde del ranking de MPC con el primer lugar dorado, Posición centrada y los colores de estado de RADAR. Ahí vio columnas que mezclaban enteros y decimales, origen del commit 5.
+- Commit 5: se exportaron 27 archivos (los 22 más 5 de PI) y el juez abrió seis, sin aviso de reparación y sin almohadillas. MPC de la guía: en Datos, pesos 0.30, 0.25, 0.25 y 0.20 con dos decimales y calificaciones enteras sin decimales; en Resultados, Peso total 1.00, "Mi empresa (ponderado)" 3.00, "Competidor A (ponderado)" 3.10, ranking con Total 3.10, 3.00 y 2.90 y Posición 1, 2 y 3 sin decimales, y el primer lugar dorado. RADAR con estados mezclados: Puntaje 1.50, 3.00, 3.50 y 4.00. RADAR inválido: un único puntaje 3 sin decimales y Calificación de Datos con 0.00, 1.00, 2.00 y 6.00, porque la columna tiene un decimal más abajo. AE de cinco variables: Proyección x e y con dos decimales, Motricidad y Dependencia enteras, Corte Y 4.50 y Corte X 4.00. BCG de textos que parecen números: Participación relativa de 0.50 a 2.25 y porcentajes de Resultados con dos decimales; Total ingresos 1500 y Total utilidades 108 sin decimales. PI de la guía: en la Casa, Total de importancias 10.00 y Suma de los puntajes ponderados 11.40; Importancia 5, 3 y 2 y Peso (%) 50, 30 y 20 sin decimales; Puntaje ponderado 2.70, 5.40 y 3.30; Porcentaje 23.68, 47.37 y 28.95; Valor máximo, Suma bruta y Posición sin decimales; y el primer lugar de Orden de prioridad en dorado.
+
+**Mediciones de la tarea 1** (con scripts temporales fuera del repositorio y copias de `git archive` o de `git show`; no se agregaron a las pruebas, salvo lo que dice cada fila)
+
+| Punto | Medida del juez | Medida de Claude Code |
+|---|---|---|
+| (a) H5(a): columnas de PI con otro ancho entre 478b42a y 536126f cuando un campo numérico trae 401 dígitos | 61 columnas en 150 variantes (el script no se guardó) | 145 columnas con otro ancho en 150 variantes (semilla 20270611; 100 con un texto de 401 dígitos en un campo numérico, 50 sin él), repartidas en 99 libros; en los 50 sin el texto largo y en 1 de los 100 con él ninguna columna cambia. El orden de magnitud coincide (decenas a un par de centenares); la cifra es mayor porque aquí dos de cada tres variantes llevan el texto largo, y la composición de las variantes del juez no se conoce. Ejemplo: el ancho de la columna C de Datos pasa de 31 a 46. |
+| (b) H5(b): quitar la llamada `sanearNoFinitos(entrada)` | Mutante equivalente (con [VERIFICAR]) | No es equivalente, es un hueco. La suite sigue en 173 de 173 sin la llamada, pero en 15 de 350 variantes exportadas de las nueve matrices (todas de BCG) una fila de entrada trae un número no finito. Caso mínimo: BCG con dos divisiones y `participacionRelativa` igual a un 1 seguido de 400 ceros; la evaluación da `ok` y la celda D2 de Datos sale como número con valor Infinity (con la llamada sale como el texto "Infinity"). No se corrige aquí (D8). |
+| (b) H6(a): `fila > bloque.ultimaFila` por `fila >= bloque.ultimaFila` | Equivalente | Confirmado. La suite sigue en 173 de 173 y los 477 libros exportados de 830 variantes (semilla 20270613) salen idénticos, celda por celda, con valores, estilos, formatos y anchos. La razón: una fila de resumen que fuera igual a `ultimaFila` formaría un grupo de una sola celda, y si esa celda no es entera ya está en el grupo del cuerpo, que entonces también es mixto; el conjunto de celdas con formato es el mismo. |
+| (c) H6(b): ¿existe una exportación de PI en que el ancho dependa de un entero formateado? | Sin medir | Sí. Con las tres importancias en razón 5:3:2 (50000000000000, 30000000000000 y 20000000000000), descripciones de objetivos, iniciativas y actividades de una letra, el Total de importancias (B4 de Resultados, 100000000000000) comparte columna con la Suma de los puntajes ponderados (B5, 11.4). El código escribe en la columna B de Resultados el ancho 21 (el texto visible es "100000000000000.00", 18 caracteres, más 3); sin tener en cuenta el formato daría 19 (el encabezado "Estado del rango" de 16 caracteres, más 3). Con un total de 14 dígitos (1e13) el código escribe 20 y daría 19; con uno de 15 (1e14), 21 y 19; con uno de 12 (1e11) no hay diferencia. Con los nombres de la guía no hay diferencia (la columna la domina el nombre de 26 caracteres). Es la prueba X.78. Si la persona exporta algo así, el efecto es de uno o dos caracteres de ancho. |
+| (d) H7: enteros de 21 dígitos o más | Cálculo del juez: 25 caracteres para 1e21, sin medir en Excel | Medido en memoria con un BCG con un ingreso de ese valor junto a 300.5 en la columna Ingresos (la validación lo deja pasar y la celda lleva 0.00). Ver la tabla siguiente. Cómo lo muestra Excel no se midió. [VERIFICAR] |
+| (e) H3: frases desactualizadas | Cinco frases | Las cinco confirmadas, más una en la revisión de propiedades del commit 4 (ver la fila H3 de la tabla de hechos). |
+
+Tabla de (d): ancho que escribe el código frente al texto completo. El valor es un 1 seguido de e ceros, el texto completo es el entero con ".00" (por ejemplo, 1e21 se escribe 1000000000000000000000.00) y el ancho completo es su largo más 3, con tope de 46.
+
+| e | Largo de `valor.toFixed(2)` | Largo del texto completo | Ancho completo (tope 46) | Ancho que escribe el código en Datos, columna B |
+|---|---|---|---|---|
+| 20 | 24 | 24 | 27 | 27 |
+| 21 | 5 ("1e+21") | 25 | 28 | 11 |
+| 22 | 5 | 26 | 29 | 11 |
+| 30 | 5 | 34 | 37 | 11 |
+| 43 | 5 | 47 | 46 (el texto pediría 50) | 11 |
+| 44 | 5 | 48 | 46 (el texto pediría 51) | 11 |
+
+El ancho escrito queda por debajo del texto completo desde 1e21 (22 dígitos); el escrito es el que da el encabezado "Ingresos" (11), no el del número. El máximo de 46 no topa el ancho completo hasta 1e39 (largo 43 más 3 es 46) por cálculo, y desde 1e40 lo topa; lo medido son los valores de la tabla, el tramo entre 1e30 y 1e43 es interpolado. [VERIFICAR] Es un caso que exige que una persona escriba un número de 22 a 44 dígitos entero junto a un decimal en la misma columna.
+
+**Pruebas nuevas**
+
+| Prueba | Qué comprueba | Rojo previo |
+|---|---|---|
+| X.76 (FE.17, CP-176 a CP-179) | El libro del caso completo de PI contra una tabla escrita a mano del texto de CP-177 y CP-178: el nombre `Mtx-PI.xlsx`, las hojas "Datos" y "Resultados" en ese orden, los rangos A1:J45 y A1:I47, cada celda con su valor y su tipo, ninguna celda de más (las que el texto da en blanco no existen), ningún bloque "Errores", ningún texto en blanco, ningún formato de porcentaje, y los tipos de CP-179 (importancias, duraciones, posiciones y cifras como número; fechas `dd/mm/aaaa` como texto; porcentajes en unidades de porcentaje, 50 y 23.684211; estados como texto). | No aplica: describe un comportamiento que ya existía y pasó de inmediato; su valor se demuestra con las once mutaciones de abajo. |
+| X.77 (FE.17, CP-180 y CP-181) | CP-180 paso 1 (importancia "abc"): Datos C4 conserva "abc" como texto, la Casa trae solo Estado e Inválida y el bloque "Errores" cierra la hoja con Parte, Iniciativa y Error y la fila "Casa", vacío y el mensaje del caso; el texto del aviso para la parte "Casa". Pasos 3 y 4 (importancia 3 y Fecha Final 20/12/2026): "Cronograma por iniciativa" con la iniciativa 1 en "Invertido" y la duración ausente, el bloque "Errores" con "Cronograma", "Iniciativa 1: Plan de expansión" y el mensaje, y el texto del aviso para "Cronograma". CP-181 (un objetivo "Reducir tiempo de atención" con importancia 5): Resultados dice "Estado" y "Vacía" y, en la fila siguiente, "Falta completar" e "Iniciativas"; Datos trae el objetivo 1 y la escala (9, 5 y 3); no hay partes con error, así que no hay aviso. | Igual que X.76. |
+| X.78 (FE.16, ancho de PI) | El caso construido de la tarea 1(c): la columna B de Resultados mide 21 (texto visible de B4 de 18 caracteres más 3) y no 19; el Total de importancias lleva 0.00 y la columna A mide 41. | Con la mutación "el ancho de PI ignora el formato" solo falla X.78: antes de esta prueba ninguna fallaba (H6b). |
+
+Lo que el texto de los casos no nombra y se escribió a mano en las pruebas, y se dice en su comentario: la numeración N.º, los encabezados "Dato" y "Valor" de la Casa, los nombres "Actividad n: descripción" de las hojas de actividades y avances (salen del renglón 38 de CP-177) y los siete primeros renglones de "Seguimiento" de CP-178 (los acumulados salen de CP-167 y CP-170: 20, 20 y 50; 30, 75 y 100; y de la suma 60 y 130 de Pruebas). La parte de CP-176 sobre "los tres archivos iguales" no se escribió como prueba, porque el Exportador no recibe la pantalla de origen; se midió aparte (ver la re-ejecución).
+
+**Verificación por acción de X.76, X.77 y X.78** (copias temporales fuera del repositorio; cada cambio se aplicó solo a `index.html` de la copia)
+
+| Cambio hecho | Pruebas nuevas que fallan y qué nombran | Otras pruebas que fallan |
+|---|---|---|
+| (a) El nombre del archivo pasa de `Mtx-PI.xlsx` a `Mtx_PI.xlsx` | X.76: "CP-176: el nombre del archivo debía ser Mtx-PI.xlsx y es Mtx_PI.xlsx" | X.4, X.6, X.7, X.40, X.41, X.43.1 a X.43.28 |
+| (b) Se invierte el orden de las dos hojas | X.76: "CP-176: las hojas debían ser Datos y Resultados, en ese orden" | X.4, X.6, X.7, X.40, X.43.1 a X.43.28, X.50 |
+| (c) Una fecha se escribe como valor de fecha de Excel | X.76: "CP-177, hoja Datos, celda I9: debía ser de tipo s y es n" | X.40, X.41, X.43.21 a X.43.23, X.43.25, X.43.26, X.48, X.55, X.72, X.75 |
+| (d) Una celda sin dato se escribe como texto en blanco | X.76 y X.77: "celda D3: es un texto en blanco y las celdas sin dato no deben existir" | X.40, X.43.21 a X.43.26, X.49, X.55, X.63, X.75 |
+| (e) Un porcentaje se escribe como fracción | X.76: "CP-178, hoja Resultados, celda D9: debía valer 50 y vale 0.5" | X.40, X.42, X.43.21, X.43.23, X.43.25, X.43.26, X.48, X.55 |
+| (f) Una celda de Resultados (D9) recibe formato de porcentaje | X.76: "celda D9: lleva el formato de porcentaje "0%" y no debía" | X.58, X.70, X.71, X.72, X.75 |
+| (g) Se agrega un bloque "Errores" al caso completo | X.76: "el rango debía ser A1:I47 y es A1:I51" y "celda A49 (valor "Errores"): no debía existir"; X.77 igual en CP-181 (A1:B4 contra A1:C8) | X.40, X.42, X.43.21, X.43.24, X.43.25, X.49, X.50, X.55 |
+| (h) Se quita la fila "Falta completar" del caso incompleto | X.77: "CP-181, hoja Resultados, celda A4: debía existir con el valor "Falta completar" y no existe" | X.40, X.42, X.43.24, X.48, X.50 |
+| (i) El estado "Completa" pasa a "Completo" | X.76: "celda B3: debía valer "Completa" y vale "Completo""; X.77: "CP-180 paso 4: la Casa seguía completa"; X.78: "la Casa debía salir Completa" | X.40, X.42, X.43.21, X.43.23, X.43.26, X.48, X.53, X.55 |
+| (j) Una fila baja un lugar en las dos hojas (una fila vacía de más tras el primer bloque) | X.76: "CP-177, hoja Datos: el rango debía ser A1:J45 y es A1:J46" y "celda A7: debía existir con el valor "Iniciativas""; X.77 igual en CP-181 | X.40, X.42, X.43.21 a X.43.26, X.48, X.49, X.50, X.55, X.59, X.61, X.62 |
+| (k) Cambia el mensaje de error de la Casa | X.77: "CP-180 paso 2: el bloque "Errores" debía cerrar la hoja con sus encabezados y la fila de la Casa" | PI.13, X.15, X.18, X.40, X.43.22, X.48, X.55 |
+| (X.78) El ancho de PI ignora el formato (el largo de un entero formateado se mide sin decimales) | X.78: "Resultados, columna B: el texto visible de B4 es "100000000000000.00" (18 caracteres), así que debía medir 21 y mide 19" | Ninguna |
+
+Ninguna mutación pasó sin hacer fallar una prueba nueva: no hay prueba decorativa. (a) solo la nombra X.76, porque X.77 no mira el nombre; (h) solo X.77, porque el caso incompleto es de X.77.
+
+**Re-ejecución de los casos CP-176 a CP-181 y CP-187 a CP-194** (en memoria, con el estado real, la evaluación real y las hojas y el mapa de estilos reales; no se abrió Excel ni se usó el navegador)
+
+Estados posibles: "confirmada por" una prueba o una medición; "no comprobable en memoria" cuando exige Excel, la Vista protegida, el aviso en pantalla, una descarga o los ojos de una persona.
+
+| Caso | Qué afirma | Estado |
+|---|---|---|
+| CP-176 | Ningún aviso en pantalla | Parcial: X.76 confirma que el caso completo no trae partes con error ni está vacío, que es la condición del aviso; el aviso en pantalla no es comprobable en memoria. |
+| CP-176 | El archivo se llama `Mtx-PI.xlsx` | Confirmada por X.76 (y por X.47 en los 28 casos). Los "(1)" y "(2)" de Windows: no comprobable en memoria. |
+| CP-176 | Dos hojas, "Datos" y "Resultados", en ese orden | Confirmada por X.76 (y por X.46). |
+| CP-176 | Abre sin pedir reparaciones | No comprobable en memoria. Lo que se puede: los libros se escriben con `XLSX.write` y se releen sin error (X.48, X.62 y X.70). El juez abrió el PI de la guía en Excel sin aviso de reparación (H4, medido por el juez, no reproducido). |
+| CP-176 | Los tres archivos (Casa, Cronograma, Seguimiento) tienen el mismo contenido | No se escribió como prueba (el Exportador no recibe la pantalla de origen). Medición de esta tarea: tres exportaciones del mismo estado dan libros idénticos en celdas, valores, estilos y propiedades. Que el botón de cada pantalla llame al mismo Exportador es cableado de pantalla: X.41 comprueba el cableado de la exportación de PI en el código, pero no se probó cada una de las tres pantallas por separado, y el efecto en pantalla no es comprobable en memoria. [VERIFICAR] |
+| CP-177 | Hoja "Datos" de A1 a J45, los siete bloques y cada celda que nombra | Confirmada por X.76. |
+| CP-178 | Hoja "Resultados" de A1 a I47, los siete bloques y cada celda que nombra, sin bloque "Errores" | Confirmada por X.76. Desactualizada en lo que se ve (ver abajo). |
+| CP-179 | Importancias, duraciones, posiciones y cifras como número; fechas como texto; porcentajes en unidades de porcentaje; estados como texto; celdas sin dato vacías | Confirmada por X.76. |
+| CP-179 | Las celdas no llevan formato de porcentaje | Confirmada por X.76 (llevan el formato de dos decimales o ninguno). |
+| CP-179 | "Anote cómo muestra Excel cada una de esas celdas" | No comprobable en memoria (es una observación en Excel). |
+| CP-180 | Paso 1: el archivo se descarga y aparece el aviso con el texto "El archivo se exportó, pero hay datos con errores en: Casa. La hoja Resultados muestra el estado de cada parte." | El texto del aviso, confirmado por X.77 (por la función que lo arma, sin eventos). Que se muestre en pantalla y la descarga: no comprobable en memoria. |
+| CP-180 | Paso 2: Datos C4 conserva "abc" como texto; la Casa trae solo Estado e Inválida; el bloque "Errores" con Parte, Iniciativa y Error y la fila de la Casa | Confirmada por X.77. |
+| CP-180 | Pasos 3 y 4: aviso con "Cronograma"; la iniciativa 1 con rango "Invertido" y la duración en blanco; bloque "Errores" con la iniciativa 1 y "La Fecha Inicial es Mayor que la Fecha Final" | Confirmada por X.77 (el texto del aviso por la función; su aparición en pantalla: no comprobable en memoria). |
+| CP-181 | El archivo se descarga sin ningún aviso | Parcial: X.77 confirma que no hay partes con error ni módulo vacío; el aviso y la descarga son de pantalla. |
+| CP-181 | Resultados: Casa con "Estado", "Vacía" y, en la fila siguiente, "Falta completar" e "Iniciativas"; Datos con el objetivo 1 y la escala | Confirmada por X.77. |
+| CP-187 | Los archivos de las nueve matrices se abren en Excel sin mensaje de reparación tras "Habilitar edición" | No comprobable en memoria. Ida y vuelta con la librería: X.48, X.62 y X.70. El juez abrió archivos de MPC, BCG, EFI, PEYEA, MIE, AE, RADAR y PI sin aviso de reparación (H4, medido por el juez, no reproducido). No consta que se haya abierto EFE. [VERIFICAR] |
+| CP-188 | Bandas de la hoja "Resultados" de PI: azules (Casa, Objetivos, Iniciativas, Orden de prioridad), verdes (los dos Cronogramas), naranja (Seguimiento), roja (Errores), a todo lo ancho de su bloque | Confirmada contra el mapa y el libro: A1, A7, A13 y A19 con relleno 1F4E79; A25 y A31 con 548235; A38 con C55A11; la banda "Errores" con C00000 en los casos de CP-180; combinadas A1:B1, A7:D7, A13:G13, A19:D19, A25:E25, A31:D31 y A38:I38 (X.52, X.56 y X.58 las vigilan). Cómo se ven en Excel: no comprobable en memoria. |
+| CP-189 | Hoja "Datos" de PI: siete bloques con el color de su parte; D4 en dos líneas; ningún texto cortado | Colores confirmados (A1, A7, A13 y A19 azules; A25 y A29 verdes; A36 naranja). D4 lleva texto ajustado en el estilo; que se vea en dos líneas y que nada se corte: no comprobable en memoria. |
+| CP-190 | Completa, Válido y Calculado en verde; Sin rango en amarillo; Inválida en rojo | Confirmada: B3, B27, C33 y C40 con relleno C6EFCE y texto 006100; B29 ("Sin rango") con FFEB9C y 9C5700; B3 "Inválida" del caso de CP-180 con FFC7CE y 9C0006 (X.53 lo vigila). |
+| CP-191 | "Total de importancias" y "Suma de los puntajes ponderados" en negrita con borde; posición 1 del orden de prioridad en dorado | Confirmada: A4:B5 con negrita, relleno DDEBF7 y borde superior grueso 1F4E79; A21:D21 con FFE699, texto 7F6000 y negrita (X.54). |
+| CP-192 | 47.368421 se ve 47.37, 11.4 se ve 11.40, la barra de fórmulas muestra el valor completo, los enteros no llevan decimales, la suma de la barra de estado es exacta | Desactualizada en "los enteros no llevan decimales": B4 (10) se ve 10.00. Corregida (ver abajo). El valor guardado es completo (D16 vale 47.368421) y la suma de D21 a D23 da 100; cómo lo muestra Excel: no comprobable en memoria (el juez midió los valores mostrados, H4). |
+| CP-193 | Ocho matrices: encabezado azul oscuro con texto blanco; totales y diagnósticos en negrita con borde; A1 es la primera celda del encabezado | Incompleta: A1 es el encabezado y el relleno es 1F4E79 en las 44 hojas de las ocho (confirmado en los 22 casos de la instantánea), pero el ranking de MPC va en verde, el primer lugar en dorado, RADAR trae colores de estado y hay columnas a dos decimales. Corregida con la tabla "Referencia de CP-193". |
+| CP-194 | Ningún texto cortado ni "####"; sin paneles inmovilizados | Anchos: de 10 a 46 en las 56 hojas de los 28 casos (X.56, X.68, X.74). Sin paneles: ninguna de las 56 hojas trae propiedades de hoja distintas de rango, anchos, alturas y combinadas. Que no haya texto cortado ni almohadillas: no comprobable en memoria (el juez no vio almohadillas en los seis archivos del commit 5, H4). Casos con riesgo: los de H6(b) y H7. |
+
+**Afirmaciones desactualizadas o incompletas**
+
+1. **CP-178 (se lee distinto, el texto no cambia).** Sus valores son los guardados (2.7, 23.684211, 5.4, 47.368421, 3.3, 28.947368, 10 y 11.4) y Excel ahora muestra 2.70, 23.68, 5.40, 47.37, 3.30, 28.95, 10.00 y 11.40. Ver la nota "Cómo leer CP-176 a CP-181 con el formato nuevo".
+2. **CP-178 no nombra** los encabezados "Dato" y "Valor" de la Casa ni los nombres "Actividad n: descripción" de los dos cronogramas ni los siete primeros renglones de Seguimiento; el libro los trae. Incompleta, no contradictoria. No se cambió.
+3. **CP-179** dice que las celdas no llevan formato de porcentaje, y es cierto; no dice que algunas llevan dos decimales. Incompleta. No se cambió.
+4. **CP-192** decía que los enteros no llevan decimales. Desactualizada. Corregida con [CORREGIDO] dentro de su celda.
+5. **CP-193** describía solo el encabezado y los totales. Incompleta. Corregida con [CORREGIDO] y la tabla "Referencia de CP-193".
+6. **FE.7 de la tabla de pruebas de la Elaboration** decía que los enteros no llevan formato de decimales. Desactualizada. Marcada con [PRECISADO], igual que X.55, D8 del commit 4, X.67 y los resultados de la revisión de propiedades del commit 4.
+7. **CP-190** no menciona que "Invertido" (casos de CP-180, pasos 3 y 4) sale en rojo. Incompleta. No se cambió (no es una afirmación desactualizada).
+8. **CP-176**: "los tres archivos tienen exactamente el mismo contenido" es cierto en memoria, pero ninguna prueba lo ejercita con la pantalla de origen.
+9. Ninguna otra celda de CP-187 a CP-194 resultó desactualizada.
+
+**Cobertura de FE.1 a FE.17** (por número y título de prueba, leídos de `tests/elaboration1.test.js`; todas las filas tienen prueba)
+
+| Fila | Pruebas |
+|---|---|
+| FE.1. Valores intactos | X.48 (valores y tipos tras escribir y volver a leer, en los casos de la instantánea); X.43.1 a X.43.28 (los 28 casos contra la instantánea); X.70 |
+| FE.2. Celdas vacías | X.49; X.45 |
+| FE.3. Sin filas ni columnas nuevas | X.50; X.70 |
+| FE.4. Mapa de estilos | X.52 (PI); X.64 (las otras ocho); X.58 y X.70 (aplicación); X.63 y X.71 (barridos) |
+| FE.5. Estados | X.53 (PI); X.65 (RADAR) |
+| FE.6. Totales y primer lugar | X.54 (PI); X.66 (las otras ocho) |
+| FE.7. Decimales | X.55 (PI); X.67 (las otras ocho); y, con la regla por columna, X.72 a X.75 |
+| FE.8. Anchos y combinadas | X.56 (PI); X.68 (las otras ocho); X.74 y X.78 (ancho del texto visible) |
+| FE.9. Alineación | X.57 (PI); X.69 (MPC) |
+| FE.10. Tecleados no finitos | X.59 |
+| FE.11. RADAR no finito | X.60 |
+| FE.12. Guardián | X.61 (con el hueco de (b) más arriba: ninguna prueba falla sin `sanearNoFinitos(entrada)`) |
+| FE.13. Ida y vuelta | X.62 |
+| FE.14. Barrido | X.63 |
+| FE.15. Barrido de las otras ocho | X.71 |
+| FE.16. Decimales por columna | X.72, X.73, X.74, X.75 y X.78 |
+| FE.17. Casos CP-176 a CP-181 | X.76 y X.77 |
+
+**Los seis commits locales de la Construction II.** Medidos con `git show` en copias temporales fuera del repositorio, con cada archivo tomado sin conversión de saltos de línea (un `git archive` en esta máquina entrega `index.html` con CRLF y hace fallar cinco pruebas de código; no es un defecto de los commits). La suite es la de cada commit.
+
+| Commit | Resumen | Suite al terminar | `index.html`: bytes y SHA-256 | JSON de la instantánea | Contenido de `sheetjs` |
+|---|---|---|---|---|---|
+| 7c7ef96 (base, ya publicado, Construction I commit 2) | Librería xlsx-js-style 1.2.0 | 144 de 144 | 663 676; `6ea6bccb69754069107ea7b7b50a5fc8b2ecbb97ca39b7e784971e2af7b31fc7` | `364bfa9fee1585c050162601460d6a8ec3c49f85eb3af9061153d827674c14cd` | `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c` |
+| 3d6c4f0 (commit 1) | Arreglo de AE sin marca y vigilancia en la instantánea | 147 de 147 | 663 711; `b1cf5bccfd47f48194956293af7751a10569d76f26380d5eaf2e4da41a3f5685` | `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1` | el mismo |
+| 478b42a (commit 2) | Capa de estilos de PI | 154 de 154 | 677 604; `961e221444f0630c48a9336036204efb8459107f96a1926e9894f8ef8b7c4e25` | el mismo | el mismo |
+| 536126f (commit 3) | Los números no finitos se escriben como texto | 159 de 159 | 679 138; `fbaaa3aa528168d466fe004b4d16ab974def8564f3fc3658cd5cc3eb2038fe15` | el mismo | el mismo |
+| 0b96a0c (commit 4) | Estilos de las otras ocho matrices | 167 de 167 | 687 272; `00892b08d6a152f3a01ecfc72cbc5c8a77ea2c3af528ec57e16e7c04cc4e6bba` | el mismo | el mismo |
+| 69d2669 (commit 5) | Formato de decimales por columna | 171 de 171 | 690 077; `0de698bae697bb02942b27c5e6494a5bea2affa0d9389e60e8fd2c64e4d24a60` | el mismo | el mismo |
+| Commit 6 (este) | Pruebas finales y registro de cierre | 174 de 174 | 690 077, sin cambio; el mismo SHA-256 que 69d2669 | el mismo | el mismo |
+
+El tamaño y el SHA-256 de este mismo `VUP.md` no constan aquí: cambiarían al escribirlos; los entrega el informe del commit. La rama master de origin sigue en 7c7ef96 y ningún commit de la Construction II se ha publicado.
+
+**Mutantes equivalentes y huecos conocidos**
+
+| Origen | Cambio | Resultado | Razón |
+|---|---|---|---|
+| Commit 3 (H5b) | Quitar `sanearNoFinitos(entrada)` | Hueco, no equivalente | Ninguna prueba falla, pero BCG puede dejar un Infinity en la entrada (`participacionRelativa` de 401 dígitos) y la celda saldría como número infinito. Queda para una decisión del juez y de Gerson. |
+| Commit 3 | Quitar `sanearNoFinitos(salida)` | Cubierto | Lo detectan las pruebas del guardián (X.61) y de los barridos. |
+| Commit 5 (H6a) | `fila >= bloque.ultimaFila` en el filtro de las líneas sueltas | Equivalente, confirmado en 477 libros | Una fila de resumen igual a `ultimaFila` forma un grupo de una celda ya incluida en el grupo del cuerpo. |
+| Commit 5 (mutación k) | Marca idempotente sobre `bloques` en la función de grupos | Cubierto desde el commit 5 | X.52 y X.72. |
+| Commit 5 (H6b) | El ancho de PI ignora el formato | Era un hueco; cerrado en este commit | X.78. |
+
+**Cómo leer CP-176 a CP-181 con el formato nuevo.** El texto de esos casos no cambia; lo que cambia es cómo se ve el archivo en Excel desde las Construction I y II del requisito transversal. Los valores guardados son los mismos y la barra de fórmulas sigue mostrando el valor completo. Qué cambia a la vista:
+
+- **Números con dos decimales cuando su columna lleva algún decimal.** Una columna de números en la que alguno no es entero se ve con dos decimales en todas sus celdas. En CP-178 (hoja "Resultados"): 2.7, 5.4 y 3.3 se ven 2.70, 5.40 y 3.30; 23.684211, 47.368421 y 28.947368 se ven 23.68, 47.37 y 28.95 (en el bloque "Iniciativas" y en "Orden de prioridad"); 11.4 se ve 11.40; y el 10 de "Total de importancias" se ve 10.00, porque comparte columna con el 11.4. Lo que el caso dice con otros enteros no cambia: 5, 3 y 2; 50, 30 y 20; 9, 27, 54 y 33; las posiciones; las duraciones; los porcentajes del seguimiento y el -30 se ven sin decimales. La hoja "Datos" no lleva ningún formato de decimales. CP-179 (porcentajes de D15 a D17 y 11.4 de B5): se ven 23.68, 47.37, 28.95 y 11.40; el -30 de H47 se ve -30.
+- **Encabezados y bandas con color.** Cada bloque lleva su título en una banda de color (azul, verde, naranja o rojo) y los encabezados de las tablas van con relleno, negrita y borde; los totales de la Casa, en negrita con borde; el primer lugar del orden de prioridad, en dorado.
+- **Estados con color.** Completa, Válido y Calculado en verde; Sin rango en amarillo; Inválida e Invertido en rojo.
+- **Anchos de columna.** Cada columna mide entre 10 y 46 caracteres según su texto, y los textos largos se ajustan en varias líneas. Ya no hay paneles inmovilizados ni se agregan filas: la celda A1 sigue siendo la primera del primer bloque.
+
+Quien ejecute CP-176 a CP-181 no debe marcar "No" porque Excel muestre 2.70 donde el caso dice 2.7, ni por el color. Marcar "No" corresponde a que el valor completo de la barra de fórmulas difiera del que dice el caso, a que falte o sobre una celda, o a que el tipo sea otro. Los números de esta nota salen de la medición del caso completo (hoja "Resultados": once celdas con formato, B4, B5, C15 a C17, D15 a D17 y D21 a D23) y de X.76; cómo los muestra Excel no se midió. [VERIFICAR]
+
+**Cifras de este commit.** `index.html`, el JSON de la instantánea y el contenido del script `sheetjs` quedan sin cambio (los valores están en la tabla de los seis commits). `tests/elaboration1.test.js` solo recibió líneas agregadas (las pruebas X.76 a X.78 y sus ayudantes); ninguna prueba existente ni su título cambió. La suite pasa de 171 a 174 comprobaciones, todas correctas.
+
+**Lista consolidada de puntos [VERIFICAR] de la Construction II** (commits 1 a 6 y los de la Elaboration; ninguno se pierde). Estado: "abierto" salvo donde se indica.
+
+| N.º | Origen | Asunto | Estado |
+|---|---|---|---|
+| 1 | Elaboration, punto 1 (y commit 4, punto 1) | Excel de escritorio con los archivos de la nueva librería: apertura sin reparación, colores, texto ajustado, dos decimales y combinadas | Parcial: el juez abrió 22 archivos del commit 4 (al menos siete) y seis del commit 5 sin aviso de reparación (H4, medido por el juez); la Transition lo completa. La versión de Excel no se anotó. |
+| 2 | Elaboration, punto 2 | Versión base 0.18.5 frente a 0.20.3 (recuerdo del juez, [PENDIENTE VERIFICAR]) | Abierto. |
+| 3 | Elaboration, punto 3 | Peso real de `index.html` tras el cambio | Medido en la Construction I y en los commits (tabla de arriba); la estimación de D3 de la Elaboration quedó superada. |
+| 4 | Elaboration, punto 4 (y commit 4, punto 2) | Colores y medidas provisionales | Abierto: falta la aprobación de Gerson tras ver los archivos; la lista de textos de estado de PI y de RADAR se atendió en los commits 2 y 4. |
+| 5 | Elaboration, punto 5 | Paneles inmovilizados (descartados por la librería, aceptado por Gerson) | Abierto, sin decisión nueva. |
+| 6 | Elaboration, punto 6 | GE sin exportación | Abierto: queda fuera hasta que exista la matriz. |
+| 7 | Commit 1, punto 1 | AE con variables sin marca no se abrió en Excel (una columna sin celdas se ve vacía) | Abierto; el juez abrió AE de 27 variables y AE de cinco variables, no el de sin marca. |
+| 8 | Commit 1, punto 2 | Alcance de la auditoría (30 variantes por matriz, semilla fija) | Abierto. |
+| 9 | Commit 1, punto 3 | Fecha de Lima en Git Bash | Resuelto en la práctica: las fechas de los marcadores salen de PowerShell con la zona "SA Pacific Standard Time". |
+| 10 | Commit 1, punto 4 | Comentarios con "26 casos" | Resuelto en el commit 2. |
+| 11 | Commit 2, punto 1 | Colores y medidas provisionales | Es el punto 4 de esta lista. |
+| 12 | Commit 2, punto 2 | Bordes solo en celdas con dato | Abierto. |
+| 13 | Commit 2, punto 3 | Altura de las filas con texto ajustado (solo se fija la de los títulos) | Abierto; el juez no vio texto cortado en los archivos que abrió, pero no consta qué filas miró. |
+| 14 | Commit 2, punto 4 | Una combinada de una sola celda puede pedir reparación en Excel (recuerdo del juez) | Abierto; nunca se genera y X.56 lo vigila. |
+| 15 | Commit 2, punto 5 | La columna Avisos de Seguimiento no lleva color | Abierto (propuesta del juez). |
+| 16 | Commit 2, punto 6 | Excel de escritorio sin abrir | Parcial, ver el punto 1. |
+| 17 | Commit 2, punto 7 | Texto de estado "Inválido" de D4 frente a "Inválida" del Exportador | Abierto. |
+| 18 | Commit 2, punto 8 | El JSON de la instantánea no guarda formatos ni propiedades de hoja | Abierto: quien lo regenere con `--escribir` los guardará. Vale para las nueve matrices (commits 4 y 5). |
+| 19 | Commit 3, punto 1 | Cómo reacciona Excel a `Infinity` y a un texto de 401 caracteres | Abierto. |
+| 20 | Commit 3, punto 2 | Redacción del texto de reemplazo ("Infinity", "-Infinity", "NaN") | Abierto. |
+| 21 | Commit 3, punto 3 | `redondear` desborda desde unos 1.8e302 | Abierto, no corregido. |
+| 22 | Commit 3, punto 4 | Cálculos que desborden en EFI, EFE, MPC, PEYEA, MIE y AE | Abierto. |
+| 23 | Commit 3, punto 5 | Pantalla con valores que desbordan | Abierto. |
+| 24 | Commit 3, punto 6 | La lista de H1 (309 dígitos) | Abierto, queda por confirmar que el juez acepta la medición. |
+| 25 | Commit 4, punto 2 | Las decisiones D2 y D3 del commit 4 son del juez y no se consultaron con Gerson | Abierto. |
+| 26 | Commit 4, punto 3 | Lista de líneas de resumen (D4): RADAR sin líneas y los Datos sin resumen | Abierto. |
+| 27 | Commit 4, punto 4 | Huecos sin pintar (diagonal de Datos de AE, calificaciones vacías de RADAR, Marca vacía, Puntaje no calculado) | Abierto. |
+| 28 | Commit 4, punto 5 | Columna ancha en Datos de AE por un nombre largo | Abierto. |
+| 29 | Commit 4, punto 6 | Colores de estado de RADAR (Vacío e Incompleto comparten el amarillo) | Abierto; el juez vio los colores de RADAR con estados mezclados e inválidos (H4) y no se registró objeción. |
+| 30 | Commit 5, punto 1 | Aspecto de los enteros mostrados como 1.00, almohadillas con los anchos nuevos y un entero muy grande | Parcial: el juez no vio almohadillas en seis archivos (H4); el entero muy grande no se midió en Excel. |
+| 31 | Commit 5, punto 2 | La definición de grupo (D2) y la regla de ancho (D3) del commit 5 son del juez y no se consultaron con Gerson | Abierto. |
+| 32 | Commit 5, punto 3 | Las líneas de resumen sueltas forman su propio grupo y las filas de la Casa de PI forman un solo grupo por columna | Abierto; el juez vio 10.00 junto a 11.40 en la Casa de PI (H4). |
+| 33 | Commit 5, punto 4 | Un decimal muy pequeño (0.004) se ve 0.00 aunque su valor guardado es completo | Abierto. |
+| 34 | Commit 5, punto 5 | Los grupos de Datos de AE son enteros por validación y la regla no se dispara ahí | Abierto. |
+| 35 | Commit 5, punto 7 | Enteros de 21 dígitos o más: `toFixed(2)` da notación científica | Medido en memoria en este commit (tabla de (d)); lo que muestra Excel sigue sin medirse. |
+| 36 | Commit 6 | La versión de Excel de H4 no se anotó y los archivos del juez no están en el repositorio | Abierto. |
+| 37 | Commit 6 | `sanearNoFinitos(entrada)` no es un mutante equivalente: BCG puede dejar un Infinity en la entrada y ninguna prueba falla sin la llamada | Abierto, no corregido (D8). |
+| 38 | Commit 6 | En PI, un entero formateado puede fijar el ancho de una columna (1 o 2 caracteres de diferencia con importancias de 14 o más dígitos) | Cubierto por X.78; no es un defecto. |
+| 39 | Commit 6 | Los enteros de 21 dígitos o más (a partir de 1e21) quedan con un ancho menor que el texto completo; el tramo entre 1e30 y 1e43 es interpolado | Abierto, no corregido (D8). |
+| 40 | Commit 6 | Las celdas que el texto de CP-177 y CP-178 no nombra (numeración, encabezados de la Casa, nombres de actividades y siete renglones de Seguimiento) las escribió Claude Code en X.76 | Abierto: conviene que el juez confirme esa transcripción. |
+| 41 | Commit 6 | La Referencia de CP-193 sale de lo que el código escribe con el estado en memoria (EFI y EFE en el orden de creación de CP-40 y CP-42; PEYEA con los valores de D5 4.1 y nombres "Factor n" porque CP-44 no los nombra); no se abrió en Excel | Abierto. |
+| 42 | Commit 6 | Lo que no se puede comprobar en memoria: avisos en pantalla, descarga, Vista protegida y el aspecto en Excel | Abierto: es la Transition. |
+
+**Pasos pendientes de la Transition (sin resultado todavía).** Ninguno de estos pasos se hizo:
+
+1. Que Gerson ejecute CP-187 a CP-194 en Excel de escritorio y marque sus casillas.
+2. Que Gerson ejecute CP-176 a CP-181 en Excel (con la nota de arriba para leerlos) y marque sus casillas.
+3. Que el juez verifique los resultados en un navegador real y en los archivos de Gerson, y decida qué hacer con los puntos 37 y 39 de la lista.
+4. Que el juez autorice el push de los seis commits locales (3d6c4f0, 478b42a, 536126f, 0b96a0c, 69d2669 y el de este cierre) y que Gerson lo ejecute.
+5. Que se verifique el sitio publicado después del push.

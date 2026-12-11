@@ -6531,6 +6531,265 @@ prueba('X.75', 'Barrido de decimales por columna (FE.16, semilla 20261221): al m
 });
 
 // ---------------------------------------------------------------------------
+// Construction II del requisito transversal "formato de las exportaciones a Excel", commit 6: pruebas finales de los casos manuales CP-176 a
+// CP-181 (X.76 y X.77, FE.17 de VUP.md). Los valores esperados se transcribieron a mano del texto de esos casos en VUP.md, no de index.html, de la
+// instantánea ni de ESTILOS_EXPORTACION. El texto de los casos no nombra algunas celdas: la numeración N.º (1, 2, 3), los encabezados "Dato" y "Valor"
+// de la Casa, los nombres "Actividad n: ..." de las hojas de actividades y de avances (salen del renglón 38 de CP-177) y los siete primeros renglones de
+// "Seguimiento" (los acumulados salen de CP-167 y CP-170: 20, 20, 50; 30, 75, 100; y de la suma 60 y 130 de las pruebas). Esas celdas se escribieron aquí
+// a mano y se dicen en el comentario de cada caso. Lo que depende de la pantalla (avisos que se muestran, la Vista protegida, la apariencia en Excel) no se
+// comprueba en memoria: queda para la Transition. El Exportador no recibe la pantalla de origen, así que la parte de CP-176 sobre los tres archivos iguales
+// (exportar desde la Casa, el Cronograma y el Seguimiento) no se prueba aquí.
+// ---------------------------------------------------------------------------
+
+const LETRAS6 = 'ABCDEFGHIJ';
+// Compara una hoja con una tabla escrita a mano: filas[r][c] es el valor esperado (texto o número) o null/undefined si la celda no existe.
+function compararHoja6(esperar, hoja, filas, ref, etiqueta) {
+  esperar(hoja !== undefined, etiqueta + ': la hoja no existe');
+  if (hoja === undefined) return;
+  esperar(hoja['!ref'] === ref, etiqueta + ': el rango debía ser ' + ref + ' y es ' + hoja['!ref']);
+  const esperadas = {};
+  filas.forEach((fila, r) => (fila || []).forEach((valor, c) => {
+    if (valor === null || valor === undefined) return;
+    esperadas[LETRAS6[c] + (r + 1)] = valor;
+  }));
+  Object.keys(esperadas).forEach((direccion) => {
+    const celda = hoja[direccion];
+    if (celda === undefined) { esperar(false, etiqueta + ', celda ' + direccion + ': debía existir con el valor ' + JSON.stringify(esperadas[direccion]) + ' y no existe'); return; }
+    const tipo = typeof esperadas[direccion] === 'number' ? 'n' : 's';
+    esperar(celda.t === tipo, etiqueta + ', celda ' + direccion + ': debía ser de tipo ' + tipo + ' y es ' + celda.t);
+    esperar(celda.v === esperadas[direccion], etiqueta + ', celda ' + direccion + ': debía valer ' + JSON.stringify(esperadas[direccion]) + ' y vale ' + JSON.stringify(celda.v));
+  });
+  Object.keys(hoja).filter((clave) => clave[0] !== '!').forEach((direccion) => {
+    esperar(Object.prototype.hasOwnProperty.call(esperadas, direccion), etiqueta + ', celda ' + direccion + ' (valor ' + JSON.stringify(hoja[direccion].v) + '): no debía existir (el texto del caso la da en blanco o no la nombra)');
+    esperar(!(hoja[direccion].t === 's' && hoja[direccion].v === ''), etiqueta + ', celda ' + direccion + ': es un texto en blanco y las celdas sin dato no deben existir');
+    esperar(typeof hoja[direccion].z !== 'string' || hoja[direccion].z.indexOf('%') === -1, etiqueta + ', celda ' + direccion + ': lleva el formato de porcentaje "' + hoja[direccion].z + '" y no debía');
+  });
+}
+const PI_C6 = instantaneaExportacion.piD4;
+
+prueba('X.76', 'Los casos CP-176 a CP-179 contra el libro (FE.17): el caso completo de PI sale con el nombre, las dos hojas, los rangos, cada celda que describen CP-177 y CP-178 con su valor y su tipo, sin bloque de errores y con los tipos de CP-179', (esperar) => {
+  const E = cargarExportadorPI();
+  const r = libroDePI(E, PI_C6());
+  // CP-176 (lo que se puede comprobar en memoria): nombre y orden de las hojas.
+  esperar(r.nombre === 'Mtx-PI.xlsx', 'CP-176: el nombre del archivo debía ser Mtx-PI.xlsx y es ' + r.nombre);
+  esperar(r.nombreEscrito === 'Mtx-PI.xlsx', 'CP-176: el libro debía escribirse con el nombre Mtx-PI.xlsx y se escribió como ' + r.nombreEscrito);
+  exactoPI(esperar, r.libro.SheetNames, ['Datos', 'Resultados'], 'CP-176: las hojas debían ser Datos y Resultados, en ese orden');
+  // Resumen de partes: el estado completo no trae ninguna parte con error y no está vacío.
+  const exportacion = E.evaluarExportacionPI(PI_C6());
+  esperar(exportacion.vacio === false && exportacion.partesConErrores.length === 0, 'CP-176: el estado completo no debía estar vacío ni traer partes con errores');
+  // CP-177: la hoja Datos, de A1 a J45.
+  const T = (...c) => c; // una fila
+  const datos = [
+    T('Objetivos'),
+    T('N.º', 'Objetivo', 'Importancia', 'Definición', 'Medición', 'Responsable(s)'),
+    T(1, 'Reducir tiempo de atención', 5),
+    T(2, 'Ampliar cobertura', 3, 'Llegar a más clientes\nSin perder calidad', 'Número de sucursales'),
+    T(3, 'Mejorar clima laboral', 2),
+    [],
+    T('Iniciativas'),
+    T('N.º', 'Iniciativa', 'Por qué', 'Dónde', 'Cuándo', 'Quién', 'Cómo', 'Costo', 'Inicio del rango', 'Fin del rango'),
+    T(1, 'Plan de expansión', null, null, null, null, null, null, '28/12/2026', '10/01/2027'),
+    T(2, 'Portal autoservicio', null, null, null, null, null, null, '01/02/2027', '10/02/2027'),
+    T(3, 'Capacitación', 'Para elevar el clima laboral', null, null, null, null, 'S/ 12000'),
+    [],
+    T('Valoraciones'),
+    T('Objetivo', 'I1 Plan de expansión', 'I2 Portal autoservicio', 'I3 Capacitación'),
+    T('O1 Reducir tiempo de atención', null, 'Fuerte', 'Débil'),
+    T('O2 Ampliar cobertura', 'Fuerte', 'Débil'),
+    T('O3 Mejorar clima laboral', null, null, 'Fuerte'),
+    [],
+    T('Escala'),
+    T('Nivel', 'Valor'),
+    T('Fuerte', 9),
+    T('Moderada', 5),
+    T('Débil', 3),
+    [],
+    T('Iniciativa elegida'),
+    T('Iniciativa'),
+    T('Iniciativa 1: Plan de expansión'),
+    [],
+    T('Actividades'),
+    T('Iniciativa', 'N.º', 'Actividad', 'Responsable', 'Inicio', 'Duración (días)'),
+    T(I1, 1, 'Diseño', 'Ana', '28/12/2026', 3),
+    T(I1, 2, 'Desarrollo', 'Luis', '31/12/2026', 5),
+    T(I1, 3, 'Pruebas', 'Rosa', '08/01/2027', 6),
+    T(I2, 1, 'Otra', null, '01/02/2027', 2),
+    [],
+    T('Avances'),
+    T('Iniciativa', 'Actividad', 'N.º', 'Fecha', 'Comentario', '% ejecutado'),
+    T(I1, 'Actividad 1: Diseño', 1, '30/12/2026', 'Revisión', 20),
+    T(I1, 'Actividad 1: Diseño', 2, '28/12/2026', 'Sin dato'),
+    T(I1, 'Actividad 1: Diseño', 3, '29/12/2026', 'Entrega', 30),
+    T(I1, 'Actividad 2: Desarrollo', 1, '01/01/2027', 'Primera entrega', 30),
+    T(I1, 'Actividad 2: Desarrollo', 2, '02/01/2027', 'Segunda entrega', 45),
+    T(I1, 'Actividad 2: Desarrollo', 3, '04/01/2027', 'Cierre', 25),
+    T(I1, 'Actividad 3: Pruebas', 1, '09/01/2027', 'Primera', 60),
+    T(I1, 'Actividad 3: Pruebas', 2, '12/01/2027', 'Segunda', 70)
+  ];
+  compararHoja6(esperar, r.libro.Sheets.Datos, datos, 'A1:J45', 'CP-177, hoja Datos');
+  // CP-178: la hoja Resultados, de A1 a I47.
+  const resultados = [
+    T('Casa'),
+    T('Dato', 'Valor'),
+    T('Estado', 'Completa'),
+    T('Total de importancias (E4)', 10),
+    T('Suma de los puntajes ponderados (F108)', 11.4),
+    [],
+    T('Objetivos'),
+    T('N.º', 'Objetivo', 'Importancia', 'Peso (%)'),
+    T(1, 'Reducir tiempo de atención', 5, 50),
+    T(2, 'Ampliar cobertura', 3, 30),
+    T(3, 'Mejorar clima laboral', 2, 20),
+    [],
+    T('Iniciativas'),
+    T('N.º', 'Iniciativa', 'Puntaje ponderado (fila 108)', 'Porcentaje (fila 109, %)', 'Valor máximo asignado (fila 110)', 'Suma bruta', 'Posición'),
+    T(1, 'Plan de expansión', 2.7, 23.684211, 9, 27, 3),
+    T(2, 'Portal autoservicio', 5.4, 47.368421, 9, 54, 1),
+    T(3, 'Capacitación', 3.3, 28.947368, 9, 33, 2),
+    [],
+    T('Orden de prioridad'),
+    T('Posición', 'N.º', 'Iniciativa', 'Porcentaje (%)'),
+    T(1, 2, 'Portal autoservicio', 47.368421),
+    T(2, 3, 'Capacitación', 28.947368),
+    T(3, 1, 'Plan de expansión', 23.684211),
+    [],
+    T('Cronograma por iniciativa'),
+    T('Iniciativa', 'Estado del rango', 'Duración (días)', 'Inicio más temprano', 'Fin más tardío'),
+    T(I1, 'Válido', 14, '28/12/2026', '13/01/2027'),
+    T(I2, 'Válido', 10, '01/02/2027', '02/02/2027'),
+    T(I3, 'Sin rango'),
+    [],
+    T('Cronograma por actividad'),
+    T('Iniciativa', 'Actividad', 'Estado', 'Fecha de fin'),
+    T(I1, 'Actividad 1: Diseño', 'Completa', '30/12/2026'),
+    T(I1, 'Actividad 2: Desarrollo', 'Completa', '04/01/2027'),
+    T(I1, 'Actividad 3: Pruebas', 'Completa', '13/01/2027'),
+    T(I2, 'Actividad 1: Otra', 'Completa', '02/02/2027'),
+    [],
+    T('Seguimiento'),
+    T('Iniciativa', 'Actividad', 'Estado del seguimiento', 'N.º', 'Fecha', '% ejecutado', '% acumulado', '% restante', 'Avisos'),
+    T(I1, 'Actividad 1: Diseño', 'Calculado', 1, '30/12/2026', 20, 20, 80),
+    T(I1, 'Actividad 1: Diseño', 'Calculado', 2, '28/12/2026', null, 20, 80),
+    T(I1, 'Actividad 1: Diseño', 'Calculado', 3, '29/12/2026', 30, 50, 50),
+    T(I1, 'Actividad 2: Desarrollo', 'Calculado', 1, '01/01/2027', 30, 30, 70),
+    T(I1, 'Actividad 2: Desarrollo', 'Calculado', 2, '02/01/2027', 45, 75, 25),
+    T(I1, 'Actividad 2: Desarrollo', 'Calculado', 3, '04/01/2027', 25, 100, 0),
+    T(I1, 'Actividad 3: Pruebas', 'Calculado', 1, '09/01/2027', 60, 60, 40),
+    T(I1, 'Actividad 3: Pruebas', 'Calculado', 2, '12/01/2027', 70, 130, -30, 'El acumulado pasa de 100 %.')
+  ];
+  compararHoja6(esperar, r.libro.Sheets.Resultados, resultados, 'A1:I47', 'CP-178, hoja Resultados');
+  // CP-178: no hay un bloque "Errores".
+  ['Datos', 'Resultados'].forEach((hoja) => Object.keys(r.libro.Sheets[hoja]).filter((k) => k[0] !== '!').forEach((k) => esperar(r.libro.Sheets[hoja][k].v !== 'Errores', 'CP-178, hoja ' + hoja + ', celda ' + k + ': el caso completo no debía traer un bloque "Errores"')));
+  // CP-179: tipos. Importancias C3:C5 (suma 10), fechas como texto dd/mm/aaaa, porcentajes en unidades de porcentaje, estados como texto.
+  const D = r.libro.Sheets.Datos, R = r.libro.Sheets.Resultados;
+  esperar(['C3', 'C4', 'C5'].every((d) => D[d].t === 'n') && D.C3.v + D.C4.v + D.C5.v === 10, 'CP-179: las importancias C3 a C5 debían ser números que suman 10');
+  const fecha = /^\d\d\/\d\d\/\d{4}$/;
+  [['Datos', D], ['Resultados', R]].forEach(([nombre, hoja]) => Object.keys(hoja).filter((k) => k[0] !== '!' && typeof hoja[k].v === 'string' && fecha.test(hoja[k].v)).forEach((k) => esperar(hoja[k].t === 's', 'CP-179, hoja ' + nombre + ', celda ' + k + ': la fecha debía ser texto y es de tipo ' + hoja[k].t)));
+  esperar(D.I9.t === 's' && D.I9.v === '28/12/2026' && D.J9.t === 's' && D.J9.v === '10/01/2027', 'CP-179: las fechas I9 y J9 debían ser texto dd/mm/aaaa');
+  esperar(R.D9.v === 50 && R.D15.v === 23.684211 && R.D16.v === 47.368421 && R.D17.v === 28.947368, 'CP-179: los porcentajes debían estar en unidades de porcentaje (50, 23.684211, 47.368421, 28.947368) y son ' + JSON.stringify([R.D9.v, R.D15.v, R.D16.v, R.D17.v]));
+  esperar(R.H47.t === 'n' && R.H47.v === -30 && R.B5.t === 'n' && R.B5.v === 11.4, 'CP-179: H47 debía ser el número -30 y B5 el número 11.4');
+  esperar(['B3', 'B27', 'B28', 'C33', 'C40'].every((d) => R[d].t === 's'), 'CP-179: los estados (Completa, Válido, Calculado) debían ser texto');
+  const duraciones = ['F31', 'F32', 'F33', 'F34'].every((d) => D[d].t === 'n') && ['C27', 'C28'].every((d) => R[d].t === 'n') && ['G15', 'G16', 'G17'].every((d) => R[d].t === 'n');
+  esperar(duraciones, 'CP-179: las duraciones y las posiciones debían ser números');
+  // Las celdas sin dato no existen (nunca texto en blanco): lo comprueba compararHoja6 en las dos hojas; aquí un par de ejemplos nombrados por el texto.
+  esperar(D.F39 === undefined && D.A15 !== undefined && D.B15 === undefined && R.I40 === undefined, 'CP-178 y CP-179: el % de la fila 39, B15 y los avisos sin texto debían estar ausentes');
+});
+
+prueba('X.77', 'Los casos CP-180 y CP-181 contra el libro (FE.17): importancia "abc", rango invertido y Casa incompleta, con el bloque "Errores", el estado de las partes y el texto del aviso', (esperar) => {
+  const E = cargarExportadorPI();
+  const T = (...c) => c;
+  const celdaDe = (hoja, direccion) => hoja[direccion];
+  // CP-180, pasos 1 y 2: importancia "abc" en el objetivo 2.
+  let pi = PI_C6();
+  pi.objetivos[1].importancia = 'abc';
+  let r = libroDePI(E, pi);
+  let exportacion = E.evaluarExportacionPI(pi);
+  exactoPI(esperar, exportacion.partesConErrores, ['casa'], 'CP-180 paso 1: la parte con error debía ser la Casa');
+  esperar(E.mensajeExportarConErroresPI(exportacion.partesConErrores) === 'El archivo se exportó, pero hay datos con errores en: Casa. La hoja Resultados muestra el estado de cada parte.', 'CP-180 paso 1: el aviso era otro: ' + E.mensajeExportarConErroresPI(exportacion.partesConErrores));
+  const D1 = r.libro.Sheets.Datos, R1 = r.libro.Sheets.Resultados;
+  esperar(D1.C4 !== undefined && D1.C4.t === 's' && D1.C4.v === 'abc', 'CP-180 paso 2, hoja Datos, celda C4: debía conservar abc como texto y trae ' + JSON.stringify(D1.C4));
+  // La hoja Resultados: la Casa trae solo el estado Inválida, y al final el bloque Errores.
+  const filas1 = r.resultados;
+  exactoPI(esperar, filas1[0], ['Casa'], 'CP-180 paso 2: la primera fila de Resultados debía ser el título Casa');
+  esperar(filas1[2] !== undefined && filas1[2][0] === 'Estado' && filas1[2][1] === 'Inválida', 'CP-180 paso 2: la fila 3 de Resultados debía decir Estado e Inválida y dice ' + JSON.stringify(filas1[2]));
+  esperar(filas1[3] !== undefined && filas1[3].length === 0, 'CP-180 paso 2: la Casa debía traer solo el Estado (sin cifras ni tablas) y la fila 4 trae ' + JSON.stringify(filas1[3]));
+  ['Total de importancias (E4)', 'Suma de los puntajes ponderados (F108)', 'Objetivos', 'Iniciativas', 'Orden de prioridad'].forEach((texto) => esperar(!filas1.some((f) => f[0] === texto), 'CP-180 paso 2: la Casa inválida no debía traer "' + texto + '"'));
+  const ultima1 = filas1.length;
+  exactoPI(esperar, [filas1[ultima1 - 3], filas1[ultima1 - 2], filas1[ultima1 - 1]], [['Errores'], ['Parte', 'Iniciativa', 'Error'], ['Casa', null, 'Objetivo 2: la importancia debe ser un número mayor o igual que 0.']], 'CP-180 paso 2: el bloque "Errores" debía cerrar la hoja con sus encabezados y la fila de la Casa (Iniciativa en blanco)');
+  esperar(R1['B' + ultima1] === undefined, 'CP-180 paso 2: la celda Iniciativa de la fila de la Casa debía estar ausente, no en blanco');
+  esperar(filas1.filter((f) => f[0] === 'Errores').length === 1, 'CP-180 paso 2: debía haber un solo bloque "Errores"');
+  // CP-180, pasos 3 y 4: importancia 3 y Fecha Final 20/12/2026.
+  pi = PI_C6();
+  pi.objetivos[1].importancia = '3';
+  pi.iniciativas[0].rango.final = '2026-12-20';
+  r = libroDePI(E, pi);
+  exportacion = E.evaluarExportacionPI(pi);
+  exactoPI(esperar, exportacion.partesConErrores, ['cronograma'], 'CP-180 paso 3: la parte con error debía ser el Cronograma');
+  esperar(E.mensajeExportarConErroresPI(exportacion.partesConErrores) === 'El archivo se exportó, pero hay datos con errores en: Cronograma. La hoja Resultados muestra el estado de cada parte.', 'CP-180 paso 3: el aviso era otro: ' + E.mensajeExportarConErroresPI(exportacion.partesConErrores));
+  const filas3 = r.resultados;
+  const inicio3 = filas3.findIndex((f) => f.length === 1 && f[0] === 'Cronograma por iniciativa');
+  esperar(inicio3 >= 0, 'CP-180 paso 4: debía existir el bloque "Cronograma por iniciativa"');
+  exactoPI(esperar, filas3[inicio3 + 2], [I1, 'Invertido', null, '28/12/2026', '13/01/2027'], 'CP-180 paso 4: la iniciativa 1 debía tener Estado del rango "Invertido" y la duración en blanco');
+  const hoja3 = r.libro.Sheets.Resultados;
+  esperar(hoja3['C' + (inicio3 + 3)] === undefined, 'CP-180 paso 4: la celda de la duración de la iniciativa 1 debía estar ausente, no en blanco');
+  const ultima3 = filas3.length;
+  exactoPI(esperar, [filas3[ultima3 - 3], filas3[ultima3 - 2], filas3[ultima3 - 1]], [['Errores'], ['Parte', 'Iniciativa', 'Error'], ['Cronograma', I1, 'La Fecha Inicial es Mayor que la Fecha Final']], 'CP-180 paso 4: el bloque "Errores" debía traer Cronograma, la iniciativa 1 y el mensaje del caso');
+  esperar(filas3[2][0] === 'Estado' && filas3[2][1] === 'Completa', 'CP-180 paso 4: la Casa seguía completa');
+  // CP-181: una Casa incompleta, con un solo objetivo "Reducir tiempo de atención" de importancia 5.
+  pi = { objetivos: [{ descripcion: 'Reducir tiempo de atención', ficha: { definicion: '', medicion: '', responsables: '' }, importancia: '5' }], iniciativas: [], valoraciones: [], escala: { fuerte: 9, moderada: 5, debil: 3 }, iniciativaElegida: null };
+  r = libroDePI(E, pi);
+  exportacion = E.evaluarExportacionPI(pi);
+  esperar(exportacion.vacio === false && exportacion.partesConErrores.length === 0, 'CP-181: con un objetivo el módulo no está vacío y no debía haber partes con errores (así no sale ningún aviso)');
+  const resultados181 = [
+    T('Casa'),
+    T('Dato', 'Valor'),
+    T('Estado', 'Vacía'),
+    T('Falta completar', 'Iniciativas')
+  ];
+  compararHoja6(esperar, r.libro.Sheets.Resultados, resultados181, 'A1:B4', 'CP-181, hoja Resultados');
+  const datos181 = [
+    T('Objetivos'),
+    T('N.º', 'Objetivo', 'Importancia', 'Definición', 'Medición', 'Responsable(s)'),
+    T(1, 'Reducir tiempo de atención', 5),
+    [],
+    T('Escala'),
+    T('Nivel', 'Valor'),
+    T('Fuerte', 9),
+    T('Moderada', 5),
+    T('Débil', 3)
+  ];
+  compararHoja6(esperar, r.libro.Sheets.Datos, datos181, 'A1:F9', 'CP-181, hoja Datos');
+  esperar(celdaDe(r.libro.Sheets.Resultados, 'A4') !== undefined, 'CP-181: la fila "Falta completar" debía existir');
+});
+
+prueba('X.78', 'Ancho de PI con un entero formateado (FE.16): con importancias de 14 dígitos en razón 5:3:2 y nombres cortos, la columna B de Resultados mide 21 porque el Total de importancias se ve "100000000000000.00", y no 19', (esperar) => {
+  // Caso construido (VUP.md, commit 6, tarea 1c): el Total de importancias (entero) comparte grupo con la Suma de los puntajes ponderados (11.4, no entero),
+  // así que el total lleva 0.00 y se ve con 18 caracteres. El texto más largo de las demás celdas de la columna B es el encabezado "Estado del rango"
+  // (16 caracteres): sin tener en cuenta el formato, el total mediría 15 y la columna 19 (16 más 3); con el formato mide 18 más 3, es decir, 21.
+  const E = cargarExportadorPI();
+  const pi = instantaneaExportacion.piD4();
+  pi.objetivos.forEach((objetivo, i) => { objetivo.descripcion = ['a', 'b', 'c'][i]; });
+  pi.iniciativas.forEach((iniciativa, i) => {
+    iniciativa.descripcion = ['x', 'y', 'z'][i];
+    iniciativa.actividades.forEach((actividad, j) => { actividad.descripcion = ['D', 'E', 'F'][j]; });
+  });
+  pi.objetivos[0].importancia = '50000000000000';
+  pi.objetivos[1].importancia = '30000000000000';
+  pi.objetivos[2].importancia = '20000000000000';
+  const r = libroDePI(E, pi);
+  const hoja = r.libro.Sheets.Resultados;
+  esperar(hoja.B3 !== undefined && hoja.B3.v === 'Completa', 'la Casa debía salir Completa');
+  esperar(hoja.B4 !== undefined && hoja.B4.t === 'n' && hoja.B4.v === 100000000000000, 'Resultados B4 debía ser el número 100000000000000 y es ' + JSON.stringify(hoja.B4));
+  esperar(hoja.B4 !== undefined && hoja.B4.z === '0.00', 'Resultados B4 (entero) debía llevar el formato 0.00 por compartir grupo con B5 y lleva ' + (hoja.B4 && hoja.B4.z));
+  esperar(hoja.B5 !== undefined && hoja.B5.v === 11.4 && hoja.B5.z === '0.00', 'Resultados B5 debía valer 11.4 con el formato 0.00');
+  const columnas = hoja['!cols'] || [];
+  esperar(columnas[1] !== undefined && columnas[1].wch === 21, 'Resultados, columna B: el texto visible de B4 es "100000000000000.00" (18 caracteres), así que debía medir 21 y mide ' + (columnas[1] && columnas[1].wch));
+  esperar(!(columnas[1] !== undefined && columnas[1].wch === 19), 'Resultados, columna B: no debía medir 19, que es lo que daría ignorar el formato (15 caracteres del entero y 16 del encabezado "Estado del rango", más 3)');
+  // Las columnas que no dependen de un entero formateado quedan como siempre: A mide 41 ("Suma de los puntajes ponderados (F108)", 38 más 3).
+  esperar(columnas[0] !== undefined && columnas[0].wch === 41, 'Resultados, columna A: debía medir 41 y mide ' + (columnas[0] && columnas[0].wch));
+});
+
+// ---------------------------------------------------------------------------
 let fallidas = 0;
 resultados.forEach((r) => {
   console.log((r.ok ? 'OK    ' : 'FALLA ') + r.id.padEnd(4) + ' ' + r.descripcion);
