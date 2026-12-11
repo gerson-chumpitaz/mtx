@@ -7569,3 +7569,416 @@ Total: 20 pruebas Given-When-Then en esta corrida (las de la Historia 3 y el res
    - Datos que el catálogo no trae y que esta corrida no inventa: el caso (d) de PA.6 (un criterio sin descripción) no lleva cifras, porque el catálogo del juez no las da; la prueba fija solo que cuenta en el total y lleva advertencia. La segunda prueba de punto flotante de PA.8 (pesos 0.3, 0.3 y 0.4) da el mismo tramo con y sin redondeo, y se deja como dato medido.
    - Queda para la segunda corrida: la Historia 3 completa (objetivos estratégicos con "+", "−" y "Eliminar", análisis FLOR, ADN de misión y de visión, validación y alineamiento, SÍ o NO de cada ADN, objetivos finales y alineamiento con los objetivos generales, con los puntos de desarrollo e, f, g y h) y el resumen de toda la fase.
    - La Construction de la Parte A espera, por decisión del juez, a que los commits del requisito transversal de formato estén publicados. Esta fase no toca nada de eso ni lo da por hecho.
+
+## Elaboration I del Módulo 5, Parte A: Plan Estratégico (PE-BSC), segunda corrida
+
+Objetivo de la fase: definir las pruebas de aceptación en formato Given-When-Then (Dado, Cuando, Entonces) de la Historia 3 de la Inception de la Parte A (objetivos estratégicos, análisis FLOR, ADN de misión y de visión, validación y alineamiento, SÍ o NO de cada ADN, objetivos finales, alineamiento con los objetivos generales y hoja final), más un complemento de la Historia 1 que la primera corrida dejó sin cubrir (PA.21), con valores exactos y resultado esperado exacto. No hay código en esta fase: las pruebas no nombran funciones, componentes ni estructuras de datos, y dicen qué ve y qué obtiene el estudiante. Los resultados esperados los calculó el juez con un modelo propio de las reglas, en JavaScript, a partir de lo que leyó en el código del libro, y se transcriben tal cual. Ese cálculo no se recalculó en el libro y no se probó nada en Excel de escritorio. El constructor repitió la aritmética con su propio modelo, escrito a partir del texto de las reglas y no de las cifras del juez y guardado fuera del repositorio, y todas las cifras del catálogo coinciden con las del juez; eso no equivale a haber recalculado nada en el libro. Esta corrida resuelve los puntos de desarrollo e, f, g y h de la Inception de esta parte, resuelve el punto P17 de la primera corrida (todavía [VERIFICAR] en cuanto a la intención del profesor) y cierra la Elaboration I de la Parte A: con ella la fase queda completa en dos corridas, y esta sección incluye el resumen de las 35 pruebas. Se redactó mientras la Transition del requisito transversal de formato de las exportaciones a Excel seguía abierta, y no afirma nada sobre ella: la Construction de esta parte espera, por decisión del juez, a que los commits de ese requisito estén publicados. Los hallazgos que se usan aquí los midió el juez el 2026-12-11 sobre el libro "Soft PE-BSC.xlsm" y la base "data-pe-bsc.mdb", y conservan las bases de la Inception: leído en las celdas, leído en el código VBA (no ejecutado), dicho por la guía e inferido. El constructor no abrió los archivos originales en esta fase y no probó nada en Excel de escritorio.
+
+### Correcciones y precisiones a la Inception y a la primera corrida
+
+Estas correcciones y precisiones salen de hallazgos que el juez midió después de redactar la Inception y la primera corrida. Ni el texto de la Inception ni el de la primera corrida se modifican: lo que sigue los complementa y, donde hay diferencia, rige esta sección. Se numeran del 1 al 11 dentro de esta sección; las nueve de la primera corrida siguen vigentes, y entre las dos corridas suman veinte.
+
+1. **Cómo marca el libro lo que es final.** La Inception dijo que la regla de qué es un objetivo final salía solo del código y que la consulta que arma la lista no se recuperó. Lo segundo sigue siendo cierto; lo primero se precisa. El código de la hoja de objetivos finales sí contiene el procedimiento. Al activarse, la hoja agrega una fila de control por cada objetivo estratégico que todavía no la tenga y otra por cada ADN que todavía no la tenga. Marca como que pasa, con "SI", a cada objetivo estratégico que figura en algún alineamiento guardado (con cualquier ADN, sin importar la respuesta de ese ADN) y con "NO" a los demás. Marca con "SI" a cada ADN cuya respuesta es "SI" y con "NO" a los que tienen otra respuesta; un ADN sin respuesta queda sin marcar. Después lee la lista con la consulta c023 y escribe el número y la descripción de cada objetivo final. Lo que no se recuperó es el texto de esa consulta: el orden de la lista y si filtra exactamente por la marca "SI" no están comprobados. Precisa los puntos 3, 10 y 12 de la Inception, y registra el punto P21 y el punto P22 de esta corrida (leído en el código VBA, no ejecutado).
+2. **El libro guarda las marcas solo al pulsar el botón de regreso.** El análisis FLOR, el alineamiento de un objetivo con los ADN y el alineamiento de un objetivo final con los objetivos generales guardan sus casillas únicamente cuando se pulsa el botón de regreso de cada hoja: ese botón borra las marcas guardadas del objetivo, guarda las que están marcadas y vuelve a la lista. No se encontró otra salida que guarde (leído en las celdas y en el código VBA, no ejecutado; punto P23).
+3. **El FLOR identifica las variables por su tipo y su número, y sus cuentas son las de variables.** La hoja del análisis FLOR identifica cada variable por su tipo (EFI o EFE) y su número, no por su texto. Las cuentas que muestra encima de cada columna son de variables de esa columna, no de cruces marcados por objetivo. No se encontró dónde se muestra una cuenta de cruces por objetivo, que la guía dice que sale sola (punto 9 de la Inception; leído en las celdas y en el código VBA, no ejecutado).
+4. **Objetivos estratégicos: "−" y "Eliminar" por renglón.** El "−" quita siempre el último y pide la confirmación "¿Está seguro que desea eliminar el Objetivo?" (por defecto No); "Eliminar", por renglón, pide la misma confirmación y hace que los siguientes pasen a tener un número menos. El encabezado de la columna se arma con la cuenta ("Objetivo Estratégico (n)"). El "+" agrega un renglón vacío hasta 50 y en 50 no hace nada ni avisa. No hay ninguna validación de texto vacío ni repetido. Cuando el objetivo es final y se cambia su texto, el código actualiza el texto de su figura en el mapa estratégico de la Parte B; cuando es final y se quita con "Eliminar", el código borra esa figura; el "−" no lo hace en el código leído (leído en las celdas y en el código VBA, no ejecutado).
+5. **ADN: "−" y "Eliminar" por renglón, con dos textos de confirmación distintos, y sin aviso en el máximo.** La Inception solo decía lista de hasta 10. El "−" quita el último con "¿Desea eliminar el ADN?" (por defecto No) y "Eliminar" quita el renglón con "¿Está seguro que desea eliminar el ADN?" (por defecto No) y renumera los siguientes. En 10, el "+" no hace nada ni avisa. Los encabezados de las listas son "ADN's de Misión" y "ADN's de Visión". Si el ADN es final y se cambia su texto, el código actualiza su figura del mapa; si se quita con "Eliminar", la borra (leído en las celdas y en el código VBA, no ejecutado).
+6. **La pantalla de alineamiento se abre desde la fila y no tiene selector de objetivo.** La Inception dijo "se elige un objetivo". En el libro, la hoja de validación tiene un enlace "Alinear" por fila que abre la hoja de alineamiento pasándole el número y el texto de ese objetivo; no hay lista desplegable de objetivos, y la etiqueta "Objetivo ▼" de esa hoja es solo un rótulo. Lo mismo vale para el alineamiento de un objetivo final con los objetivos generales (leído en las celdas y en el código VBA, no ejecutado).
+7. **Los procedimientos que quitan elementos no tocan cruces, alineamientos ni respuestas.** En las hojas con "Eliminar" (objetivos generales, valores, factores de EFI y de EFE, objetivos estratégicos y ADN), el código borra el elemento y resta 1 al número de los siguientes; el "−" de cada lista borra el último. En ninguno de esos procedimientos se borra ni se renumera un cruce del FLOR, un alineamiento con los ADN, una respuesta de ADN ni un alineamiento con los objetivos generales. Si la base lo hace en cascada, no se observó. El efecto inferido, no comprobado, es que al quitar un elemento del medio las marcas hechas con los números de los siguientes quedarían apuntando al elemento anterior, y las del elemento quitado quedarían huérfanas. Precisa D9 de la Inception ("al quitar un objetivo, un ADN o un factor se descartan sus cruces y alineamientos" es una decisión de Mtx y no un comportamiento del libro) y el punto P17 de la primera corrida (leído en el código VBA, no ejecutado; punto P19).
+8. **El libro escribe "SI" sin tilde.** En la columna "¿Alineado?" de la validación, en la columna "¿ALINEADO?" de los objetivos finales y en la lista de respuestas de los ADN, el libro escribe "SI" y "NO", sin tilde, tal como está en las celdas. Mtx escribe SÍ con tilde; es una diferencia de presentación (leído en las celdas y en el código VBA, no ejecutado).
+9. **La hoja final no tiene código ni fórmulas.** El texto "Listo para Operativizar el Plan Estratégico" es una figura fija que se ve siempre, sin comprobar nada: el libro no distingue estados. Precisa el punto de desarrollo h de la Inception (leído en las celdas y en el código VBA, no ejecutado; punto P24).
+10. **Las 70 filas de la hoja de objetivos finales quedan confirmadas.** El código escribe la lista de la fila 9 a la 78 (70 filas) y el encabezado muestra la cuenta. Que 70 sea 50 objetivos más 20 ADN sigue siendo inferido (punto 12 de la Inception; leído en el código VBA, no ejecutado). La hoja muestra solo el número y la descripción: no tiene columna de alineamiento.
+11. **La primera corrida no probó tres textos de la Historia 1.** La misión y la visión son cada una un cuadro de texto libre que se guarda al escribirlo (vaciarlo guarda vacío), y las hojas de ADN lo muestran. Cada valor tiene tres campos de texto libre o elegible: nombre, descripción y calificación; la primera corrida probó el nombre y la calificación (PA.9) y no la descripción. La prueba PA.21 los cubre (leído en las celdas y en el código VBA, no ejecutado).
+
+### Convenciones de esta corrida
+
+Las convenciones de la primera corrida siguen vigentes: la numeración "Prueba PA.n", las hojas por su nombre en la interfaz, los elementos por su número y no por su texto, los valores con dos decimales, los literales del libro comparados tal cual, las pruebas sin nombrar componentes ni estructuras de datos y las marcas [VERIFICAR] y [PENDIENTE VERIFICAR]. Esta corrida agrega solo lo siguiente:
+
+- **Numeración.** Sigue en PA.21 y llega a PA.35. Una búsqueda previa, hecha por el constructor sobre las líneas 6869 a 7571 de este documento, no encontró "PA.21" a "PA.35" como numeración de pruebas ni "P19" a "P24" como puntos de esta parte.
+- **Nombres de los elementos.** Los objetivos estratégicos son OE1 a OE4, los ADN de misión AM1 a AM3, los ADN de visión AV1 y AV2 y los objetivos generales G1 a G4. Cada uno se identifica por su número dentro de su lista y no por su texto, por la misma razón de siempre: dos textos pueden repetirse. Los objetivos finales se identifican por su origen y por su número en su lista de origen (por ejemplo "ADN de misión 3"), no por su posición en la lista de finales.
+- **Literales del libro que se comparan tal cual.** "¿Está seguro que desea eliminar el Objetivo?"; "¿Está seguro que desea eliminar el ADN?" (en Mtx, para el "−" y para "Eliminar"; el libro usa otro texto para el "−", precisión 5); "Objetivo Estratégico (n)"; "Análisis FLOR"; los cuatro encabezados FORTALEZAS, LIMITACIONES, OPORTUNIDADES y RIESGOS; "Todos"; "Ningunos"; "Alinear"; "¿Alineado?"; "¿ALINEADO?"; "¿Desea incorporar estos ADN's?"; "ADN's de Misión"; "ADN's de Visión"; "Listo para Operativizar el Plan Estratégico"; y los títulos de las hojas: "Alineamiento de Objetivos Estratégicos con la Misión y la Visión" (validación), "Alinear Objetivos Estratégicos con la Misión y la Visión" (alineamiento con los ADN), "Objetivos Estratégicos alineados a la Misión y Visión" (objetivos finales), "Objetivos Estratégicos Finales y su alineamiento con los Objetivos Generales" (alineamiento de los finales) y "Alinear Objetivos Estratégicos con los Objetivos Generales" (su pantalla de alineamiento). Las listas de casillas de la pantalla de alineamiento con los ADN se rotulan "ADN's de la Misión" y "ADN's de la Visión", como en el libro.
+- **SÍ con tilde.** En Mtx el afirmativo es SÍ con tilde y el libro escribe SI sin tilde (precisión 8). Las pruebas usan SÍ y NO.
+- **Avisos, advertencias y textos de estado.** Los avisos, las advertencias y los textos "sin descripción" y "sin responder" solo fijan qué dicen en esencia; su redacción se define en el diseño.
+- **Sueltos.** Un objetivo final suelto es un objetivo final que no está alineado con ningún objetivo general.
+- **Datos comunes de la Historia 3.**
+  - Objetivos generales: G1 "Crecer en ventas", G2 "Mejorar la calidad", G3 "Reducir costos" y G4 "Fortalecer la marca".
+  - EFI y EFE: los de PA.10 y PA.11 (clasificaciones del EFI 4, 3, 2, 1 y 4; del EFE 2, 4 y 1; factores F1 a F5 y X1 a X3 con las descripciones de la primera corrida). Con el corte de 2.5: FORTALEZAS (3) son los factores 1, 2 y 5 del EFI; LIMITACIONES (2) los factores 3 y 4; OPORTUNIDADES (1) el factor 2 del EFE; RIESGOS (2) los factores 1 y 3 (igual que PA.13).
+  - Objetivos estratégicos: OE1 "Aumentar la participación de mercado", OE2 "Mejorar la satisfacción de los clientes", OE3 "Optimizar los procesos internos" y OE4 "Fortalecer la liquidez de la institución".
+  - Texto de la misión: "Formar profesionales competentes y comprometidos con su entorno." Texto de la visión: "Ser la institución de referencia de la región en 2030."
+  - ADN de misión: AM1 "Formación de calidad", AM2 "Compromiso social" y AM3 "Innovación". ADN de visión: AV1 "Liderazgo regional" y AV2 "Excelencia académica".
+  - Marcas del FLOR: OE1 tiene marcadas las variables F1, F4, F5 (EFI) y X1, X2 (EFE), 5 marcas; OE2 tiene F2 y X2, 2 marcas; OE3 ninguna, 0; OE4 tiene F3, 1 marca.
+  - Alineamientos con los ADN: OE1 con AM1, AM3 y AV1; OE2 con AV2; OE3 con ninguno; OE4 con AM2.
+  - Respuestas: AM1 SÍ, AM2 NO, AM3 SÍ, AV1 NO y AV2 SÍ.
+  - Alineamientos de los finales con los objetivos generales: OE1 con G1 y G2; OE2 con G2; OE4 con ninguno; AM1 con G1; AM3 con ninguno; AV2 con G3 y G4.
+- **Estado base de la Historia 3.** Es todo lo anterior, con los textos de la misión y de la visión escritos. Su resultado es: validación OE1 SÍ, OE2 SÍ, OE3 NO y OE4 SÍ; objetivos finales (6), en este orden, 1 OE1 (objetivo estratégico), 2 OE2 (objetivo estratégico), 3 OE4 (objetivo estratégico), 4 AM1 (ADN de misión), 5 AM3 (ADN de misión) y 6 AV2 (ADN de visión); "¿ALINEADO?" de esas seis filas SÍ, SÍ, NO, SÍ, NO y SÍ; finales sueltos (2), el 3 (OE4, "Fortalecer la liquidez de la institución") y el 5 (AM3, "Innovación"); estado de la hoja final: con avisos. Las pruebas que dependen de otro estado lo dicen.
+- **Marcas [VERIFICAR].** Señalan lo que no midió el constructor o lo que depende de lo que diga el profesor, y se consolidan en "Puntos de la fase". Los resultados de PA.23, PA.26 y PA.29 los verificó el juez con un modelo propio y siguen las reglas leídas en el código del libro, no ejecutadas.
+
+### Fórmulas y reglas fijadas de esta corrida
+
+Estas reglas las fijan los hallazgos del juez (leídos en las celdas y en el código VBA, no ejecutados) y las decisiones E13 a E22 de esta corrida. Las pruebas no las rederivan.
+
+- **(a) Columnas del FLOR y corte fijo.** Las cuatro columnas son FORTALEZAS (variables del EFI con clasificación de 2.5 o más), LIMITACIONES (EFI con menos de 2.5), OPORTUNIDADES (EFE con 2.5 o más) y RIESGOS (EFE con menos de 2.5). El corte es fijo (D5 de la Inception), independiente de los umbrales de los semáforos. Un factor sin clasificación numérica no aparece en ninguna columna, igual que en el resumen de variables [VERIFICAR]. Hasta 50 variables por columna. Cada columna muestra su cuenta de variables y cada variable su número, su descripción y su casilla (E14).
+- **(b) Las marcas pertenecen a su elemento (E15).** Los cruces del FLOR, los alineamientos de un objetivo con los ADN, las respuestas de los ADN y los alineamientos de los objetivos finales con los objetivos generales pertenecen al elemento al que se hicieron (la variable, el objetivo, el ADN, el objetivo final o el objetivo general) y no a su número. Al quitar un elemento se descartan sus marcas y las de los demás siguen con su elemento aunque su número cambie. Un elemento nuevo no hereda nada, aunque ocupe el número de uno quitado. Si un elemento deja de mostrarse sin quitarse (un factor al que se le borra la clasificación, un ADN al que se le cambia la respuesta a NO, un objetivo que pierde su último alineamiento y por eso deja de ser final), sus marcas se conservan ocultas. Las marcas visibles son las de elementos que se están mostrando, y son las únicas que cuentan; las ocultas no cuentan y reaparecen si el elemento vuelve a mostrarse. La cuenta de marcas de un objetivo en el FLOR es la de sus marcas visibles.
+- **(c) Objetivo alineado.** Un objetivo estratégico está alineado (la columna "¿Alineado?" de la validación dice SÍ) si tiene al menos una marca con un ADN que existe; si no, dice NO (E17). La respuesta de ese ADN, sea SÍ, NO o sin responder, no cambia esto (E19).
+- **(d) Objetivo final y ADN final, orden y máximo (E19).** Un objetivo estratégico es final si está alineado en el sentido de (c), sin importar la respuesta del ADN con el que se alineó (así lo hace el código del libro; punto P22). Un ADN es final si su respuesta es SÍ, tenga o no objetivos alineados; un ADN sin responder se trata como NO. El orden es: los objetivos estratégicos por número, después los ADN de misión por número y después los ADN de visión por número [VERIFICAR, punto P21]. El máximo es 70 (50 más 10 más 10, inferido). Un final con texto vacío aparece con la indicación "sin descripción".
+- **(e) "¿ALINEADO?" y finales sueltos (E20).** Un objetivo final está alineado con los objetivos generales (SÍ) si tiene al menos una marca con un objetivo general que existe, y no lo está (NO) si no. Un final no alineado es un final suelto. Si no hay objetivos generales, todos los finales son sueltos. Los alineamientos siguen al objetivo general y no a su número.
+- **(f) Estados de la hoja final (E21).** "Sin objetivos finales" si la cuenta de finales es 0; "con avisos" si hay al menos un final y al menos uno suelto; "listo" si hay al menos un final y ninguno suelto. Solo el estado "listo" muestra el texto literal "Listo para Operativizar el Plan Estratégico". Los estados se recalculan solos y no bloquean nada.
+- **(g) Identificación de cada final y contrato (E22).** Cada final se identifica por su origen y su número dentro de su lista de origen, no por su posición en la lista de finales. La lista de finales con su texto, su origen y su alineamiento con los objetivos generales es derivada y siempre vigente, y es lo que la Parte A entrega a la Parte B (D2 de la Inception).
+- **(h) Comparación de textos repetidos (E13).** Dos o más objetivos (o ADN) con el mismo texto se comparan sin distinguir mayúsculas ni espacios de los extremos. Un texto repetido, como un texto vacío, se permite y lleva una advertencia que no bloquea ni cambia ningún resultado; cada uno cuenta por separado en todo y el texto se conserva tal como se escribió.
+
+### Decisiones de esta corrida
+
+Son decisiones del juez que Gerson, dueño del proyecto, recibió junto con el prompt de esta corrida; el constructor las ejecuta tal como llegaron. Se registran aquí con su razón y no se discuten en este documento. Siguen la numeración de la primera corrida (E1 a E12). E13 a E22 resuelven los puntos de desarrollo e, f, g y h de la Inception (e: E13; f: E14 y E15; g: E15, E20 y E22; h: E21) y dejan resuelto P17 de la primera corrida (E15 y E20).
+
+- **E13. Objetivos estratégicos.** "+" agrega un renglón vacío al final, "−" quita siempre el último con la confirmación "¿Está seguro que desea eliminar el Objetivo?", y cada renglón tiene "Eliminar", con la misma confirmación, que renumera los siguientes. El máximo es 50: al llegar a 50, "+" no agrega nada y Mtx avisa (el libro no avisa; la redacción es de diseño). El encabezado muestra la cuenta: "Objetivo Estratégico (n)". Un renglón sin descripción se permite: cuenta como objetivo (se numera, se puede cruzar, alinear y ser final) y lleva una advertencia de falta de descripción. Dos o más objetivos con el mismo texto, comparado sin distinguir mayúsculas ni espacios de los extremos, se permiten y cada uno lleva una advertencia de texto repetido; cada uno cuenta por separado en todo. Las advertencias no bloquean ni cambian ningún resultado, y el texto se guarda tal como se escribe (D9 de la Inception). Razón: seguir al libro, que no valida nada, sin dejar pasar sin aviso lo que luego llegaría vacío o repetido a la lista de objetivos finales. Resuelve el punto e en lo que toca a vacíos y duplicados.
+- **E14. Análisis FLOR.** Se abre con "Análisis FLOR" desde el renglón de un objetivo y muestra el número y el texto de ese objetivo, las cuatro columnas FORTALEZAS, LIMITACIONES, OPORTUNIDADES y RIESGOS con el corte fijo de 2.5 (D5 de la Inception, independiente de los umbrales de los semáforos) y la cuenta de variables de cada columna; cada variable muestra su número, su descripción y su casilla. Un factor sin clasificación numérica no aparece. "Todos" y "Ningunos" marcan o desmarcan todas las variables que se están listando, solo del objetivo abierto. Cada marca se guarda al instante: no hay un paso de "grabar" (el libro guarda al pulsar el botón de regreso; punto P23). La hoja muestra además la cuenta de marcas visibles del objetivo (el libro no la muestra; punto P9 de la Inception). Con el EFI y el EFE vacíos las columnas quedan en cero y "Todos" y "Ningunos" no hacen nada. Razón: que el estudiante no pierda marcas por salir de la hoja de otra manera, y resolver P9 con una cuenta visible.
+- **E15. Las marcas pertenecen a su elemento.** Los cruces del FLOR, los alineamientos de un objetivo con los ADN, las respuestas de los ADN y los alineamientos de los objetivos finales con los objetivos generales pertenecen al elemento al que se hicieron (la variable, el objetivo, el ADN, el objetivo final o el objetivo general) y no a su número. Por lo tanto: (1) al quitar un elemento, con "−" o con "Eliminar", se descartan sus marcas (D9 de la Inception) y las marcas de los demás siguen con su elemento aunque su número cambie; (2) un elemento nuevo, aunque ocupe el número de uno quitado, no hereda nada; (3) si un elemento deja de mostrarse sin quitarse (un factor al que se le borra la clasificación, un ADN al que se le cambia la respuesta a NO, un objetivo que pierde su último alineamiento y por eso deja de ser final), sus marcas se conservan ocultas, no cuentan mientras estén ocultas y reaparecen si el elemento vuelve a mostrarse. Razón: el código del libro renumera sin tocar las marcas (precisión 7; punto P19), lo que dejaría marcas apuntando al elemento equivocado; esta regla evita ese riesgo y no pierde trabajo por un cambio temporal. Resuelve el punto f y la parte de alineamientos del punto g.
+- **E16. ADN de misión y de visión.** Son dos listas independientes de hasta 10 ADN de texto libre. "+" agrega un renglón vacío, "−" quita el último y "Eliminar" quita el renglón elegido y renumera los siguientes, con una sola confirmación en Mtx, "¿Está seguro que desea eliminar el ADN?" (el libro usa dos textos distintos; la diferencia es de presentación). Al llegar a 10, "+" no agrega nada y Mtx avisa (el libro no avisa). Cada hoja muestra arriba, de solo lectura, el texto de la misión o de la visión escrito en las hojas Misión y Visión, y se actualiza al instante; si está vacío, la hoja lo señala con un aviso (redacción de diseño). Un ADN vacío o repetido se trata como en E13 (permitido, con advertencia). Razón: replicar las listas del libro con el mismo patrón que las demás.
+- **E17. Validación y alineamiento con los ADN.** La hoja de validación muestra una fila por objetivo estratégico con su número, su texto y "¿Alineado?" con SÍ o NO, y un enlace "Alinear" por fila. Un objetivo está alineado si tiene al menos una marca con un ADN que existe. "Alinear" abre la pantalla de ese objetivo con dos listas de casillas (los ADN de la misión y los de la visión, cada uno con su número y su texto), "Todos" y "Ningunos". Cada marca se guarda al instante y el "¿Alineado?" de la fila se actualiza sin pasos manuales. No hay selector de objetivo en esa pantalla: se llega desde la fila, como en el libro. Sin objetivos o sin ADN las hojas quedan vacías y avisan (D8 de la Inception: secuencia con avisos, no con pasos bloqueados). Razón: seguir el recorrido del libro (fila con enlace "Alinear") sin pasos manuales para actualizar el resultado.
+- **E18. SÍ o NO de cada ADN.** Cada ADN, de misión o de visión, tiene una respuesta que puede ser SÍ, NO o sin responder; sin responder es el valor inicial. Sin responder se trata como NO para la lista de objetivos finales, y la hoja avisa cuántos ADN faltan por responder. Mtx lista todos los ADN, alineados o no (el libro puede listar solo algunos; punto P20). La pregunta se muestra como "¿Desea incorporar estos ADN's?". Cada respuesta se guarda al instante. En Mtx el afirmativo se escribe SÍ con tilde; el libro lo escribe SI sin tilde (diferencia de presentación). Razón: no dar por incorporado un ADN que nadie decidió.
+- **E19. Objetivos finales.** La lista final se deriva sola y es de solo lectura. Un objetivo estratégico es final si tiene al menos un alineamiento con un ADN que existe, sin importar la respuesta de ese ADN (así lo hace el código del libro; punto P22). Un ADN es final si su respuesta es SÍ, tenga o no objetivos alineados. El orden es: primero los objetivos estratégicos por número, después los ADN de misión por número y después los ADN de visión por número (el orden del libro no se pudo comprobar; punto P21). Hasta 70 finales (50 más 10 más 10, inferido; punto 12 de la Inception). La lista muestra el número de la fila, el texto y el origen (objetivo estratégico, ADN de misión o ADN de visión), y su cuenta. Un final con texto vacío aparece con la indicación "sin descripción" y su advertencia. Sin finales, la lista queda vacía con un aviso. Razón: seguir la regla que el código del libro aplica a lo que marca como final, con un orden claro y estable.
+- **E20. Alineamiento con los objetivos generales.** La hoja repite la lista de finales con "¿ALINEADO?" (SÍ si el final tiene al menos una marca con un objetivo general que existe, NO si no) y un enlace "Alinear" por fila. "Alinear" abre la lista de los objetivos generales, cada uno con su número y su texto y una casilla, con "Todos" y "Ningunos". Cada marca se guarda al instante. Un final no alineado es un final suelto. La hoja avisa cuántos finales quedaron sueltos y cuáles, por su número y su texto (redacción de diseño). Si no hay objetivos generales, todos los finales son sueltos y la hoja lo avisa. Los alineamientos siguen al objetivo general y no a su número (E15). Un objetivo general vacío puede marcarse y se muestra como "sin descripción". Razón: el libro "avisa cuáles quedaron sueltos" solo en el sentido de que muestran NO; Mtx hace ese aviso explícito. Resuelve P17 de la primera corrida y el punto g en lo que toca a los objetivos generales.
+- **E21. Hoja final (punto h).** El libro muestra siempre el texto "Listo para Operativizar el Plan Estratégico" sin comprobar nada (hoja sin código ni fórmulas). Mtx distingue tres estados, sin bloquear nada. "Sin objetivos finales": la cuenta de finales es 0; la hoja dice que todavía no hay objetivos finales y no muestra el texto de listo. "Con avisos": hay al menos un final y al menos uno suelto; dice cuántos finales hay y cuántos están sueltos, los nombra y no muestra el texto de listo. "Listo": hay al menos un final y ninguno suelto; muestra el texto literal "Listo para Operativizar el Plan Estratégico" y la cuenta de finales. Los estados se recalculan solos. Razón: que el mensaje de cierre diga la verdad sobre el estado del plan.
+- **E22. Contrato con la Parte B (punto g).** La Parte A entrega la lista de objetivos finales con tres datos por final: su texto, su origen (objetivo estratégico, ADN de misión o ADN de visión) y si está alineado con algún objetivo general (sí o no) (D2 de la Inception). La lista es derivada y siempre vigente: cualquier cambio (un texto, un alineamiento, una respuesta, un elemento quitado) se refleja al instante, sin pasos manuales. Cada final se identifica por su origen y su número dentro de su lista de origen (por ejemplo "ADN de misión 3"), no por su posición en la lista de finales. Un final que deja de serlo sale de la lista. Cómo la Parte B copia o consulta esa lista, y qué hace con lo que ya usó cuando un final cambia o sale (en el libro, el código actualiza o borra la figura del mapa estratégico y le quita la perspectiva), se decide en las Elaboration de la Parte B. Razón: la Parte A fija qué entrega y no cómo se consume.
+
+### Complemento de la Historia 1
+
+**Prueba PA.21: Textos de la Historia 1 que alimentan la Historia 3 (complemento de PA.3 y PA.9)**
+
+- Dado el estado de PA.3 en Misión y en Visión (total 3.00, semáforo amarillo "MISIÓN CON FORTALEZAS MENORES" y "VISIÓN CON FORTALEZAS MENORES", marcador en 3) y los cuadros del texto de la misión y del texto de la visión vacíos
+- Cuando el estudiante escribe en Misión el texto "Formar profesionales competentes y comprometidos con su entorno." y en Visión el texto "Ser la institución de referencia de la región en 2030."
+- Entonces cada texto se guarda y se ve tal cual en su hoja, y son independientes: cambiar el de la misión no cambia el de la visión, y al revés.
+- Texto tal como se escribe. Cuando escribe en la misión Primera línea, un salto de línea y Segunda línea con "comillas" y d'apóstrofe (que lleva comillas dobles y un apóstrofo), y lo mismo con su propio texto en la visión
+- Entonces cada hoja muestra y conserva exactamente ese texto, sin sustituir ningún carácter.
+- Vaciar. Cuando el estudiante vacía el cuadro de la misión
+- Entonces queda vacío (se guarda vacío) y el de la visión no cambia. Lo mismo al revés.
+- Sin efecto en los cálculos. Cuando escribe, cambia o vacía cualquiera de los dos textos
+- Entonces el total ponderado, las marcas y el semáforo de PA.3 no cambian en ninguna de las dos hojas.
+- (b) Valores. Dado V1 "Respeto", V2 "Innovación" y V3 "Honestidad" con las calificaciones 3, 5 y 2 de PA.9
+- Cuando el estudiante escribe las descripciones V1 "Tratamos a todos con consideración", V2 "Buscamos mejores maneras de hacer las cosas" y V3 "Actuamos con transparencia"
+- Entonces cada valor muestra su nombre, su descripción y su calificación. El nombre y la descripción se guardan tal cual, también con saltos de línea y comillas dobles, y los símbolos siguen siendo K, JJ y L: escribir o cambiar nombres o descripciones no cambia ningún símbolo.
+- (c) Las hojas de ADN. Cuando el estudiante abre la hoja de ADN de misión y la de ADN de visión
+- Entonces la de misión muestra de solo lectura el texto de la misión y la de visión el texto de la visión, sin campo para escribirlos ahí. Si el estudiante cambia el texto en Misión, la hoja de ADN de misión muestra el texto nuevo al instante, y lo mismo con la visión. Si el texto de la misión (o de la visión) está vacío, la hoja correspondiente muestra el espacio vacío y un aviso de que falta escribirlo.
+- (d) Recarga. Cuando recarga la página
+- Entonces los dos textos, los nombres y las descripciones de los valores siguen ahí tal como se escribieron.
+
+### Historia 3: Objetivos estratégicos, análisis FLOR, ADN, validación y objetivos finales
+
+**Prueba PA.22: Objetivos estratégicos**
+
+- Dado el módulo sin datos: cero objetivos estratégicos, el encabezado dice "Objetivo Estratégico (0)" y "−" no tiene efecto
+- Cuando el estudiante pulsa "+" cuatro veces y escribe, en orden, OE1 "Aumentar la participación de mercado", OE2 "Mejorar la satisfacción de los clientes", OE3 "Optimizar los procesos internos" y OE4 "Fortalecer la liquidez de la institución"
+- Entonces la lista muestra cuatro renglones numerados 1 a 4, el encabezado dice "Objetivo Estratégico (4)" y cada renglón tiene "Análisis FLOR" y "Eliminar".
+- Cuando pulsa "−" y cancela la confirmación
+- Entonces siguen los cuatro objetivos.
+- Cuando pulsa "−" y confirma (la confirmación dice "¿Está seguro que desea eliminar el Objetivo?")
+- Entonces quedan OE1, OE2 y OE3 y el encabezado dice "Objetivo Estratégico (3)": se quitó el último.
+- Cuando pulsa "+" y vuelve a escribir OE4 "Fortalecer la liquidez de la institución"
+- Entonces hay otra vez cuatro objetivos y los tres primeros no cambiaron de lugar.
+- Cuando pulsa "Eliminar" en el renglón 2 y cancela la confirmación
+- Entonces siguen los cuatro objetivos.
+- Cuando pulsa "Eliminar" en el renglón 2 y confirma (con la misma confirmación)
+- Entonces desaparece OE2 y quedan 1 OE1, 2 OE3 y 3 OE4, con el encabezado "Objetivo Estratégico (3)": los siguientes pasan a tener un número menos.
+- Máximo. Dado que hay 49 objetivos, cuando pulsa "+", entonces se agrega el objetivo 50. Dado que hay 50, cuando pulsa "+", entonces no se agrega nada, se muestra un aviso de que se llegó al máximo (la redacción es del diseño; el libro no avisa) y siguen 50. Cuando quita uno y pulsa "+", entonces el "+" vuelve a funcionar.
+- Renglón vacío (E13). Un objetivo sin descripción es un estado permitido: se numera, cuenta como objetivo y lleva una advertencia de falta de descripción. La advertencia no bloquea ninguna acción ni cambia ningún resultado.
+- Repetidos (E13). Dado que dos objetivos tienen los textos "Optimizar los procesos internos" y "  optimizar los procesos internos " (con espacios en los extremos y otra mayúscula)
+- Entonces cada uno lleva una advertencia de texto repetido, los dos cuentan por separado (la cuenta del encabezado los incluye a ambos) y los dos textos se conservan tal como se escribieron. La advertencia no bloquea nada.
+- Texto tal como se escribe. Cuando el estudiante escribe en un objetivo Primera línea, un salto de línea y Segunda línea con "comillas" y d'apóstrofe
+- Entonces el sistema muestra y conserva exactamente ese texto, sin sustituir ningún carácter por ´.
+- Independencia. Cuando cambia los objetivos estratégicos, entonces los objetivos generales no cambian, y al revés.
+
+**Prueba PA.23: Análisis FLOR**
+
+- Dado el estado base de la Historia 3, con el EFI y el EFE de PA.10 y PA.11
+- Cuando el estudiante pulsa "Análisis FLOR" en OE1
+- Entonces la hoja muestra el número y el texto del objetivo y las cuatro columnas con su cuenta: FORTALEZAS (3), LIMITACIONES (2), OPORTUNIDADES (1) y RIESGOS (2).
+  - FORTALEZAS: 1 "Personal capacitado", 2 "Marca reconocida" y 5 "Buena ubicación".
+  - LIMITACIONES: 3 "Procesos lentos" y 4 "Poca liquidez".
+  - OPORTUNIDADES: 2 "Demanda creciente".
+  - RIESGOS: 1 "Competencia agresiva" y 3 "Regulación nueva".
+  - Cada variable muestra su número, su descripción y una casilla.
+- Entonces las marcas de OE1 son F1, F4, F5, X1 y X2, y la cuenta de marcas del objetivo es 5.
+- Independencia entre objetivos. Cuando abre OE2
+- Entonces están marcadas F2 y X2 y su cuenta es 2, y OE1 sigue con sus 5. Cuando marca X3 en OE2, entonces OE2 queda en 3 y OE1 sigue en 5.
+- "Todos" y "Ningunos". Cuando pulsa "Todos" en OE3
+- Entonces se marcan las 8 variables que se están listando (3 más 2 más 1 más 2) y la cuenta de OE3 es 8. Cuando pulsa "Ningunos", entonces la cuenta de OE3 es 0. Ninguna de las dos acciones toca las marcas de OE1.
+- Guardado (E14). Cuando sale de la hoja con el botón de regreso o recarga la página
+- Entonces todas las marcas siguen como estaban: no hay un paso de grabar.
+- Sin variables. Dado el EFI y el EFE vacíos
+- Entonces las cuatro columnas quedan en cero, "Todos" y "Ningunos" no hacen nada y no hay error.
+- Objetivo sin texto. Dado un objetivo con el texto vacío, cuando el estudiante pulsa "Análisis FLOR" en su renglón
+- Entonces la hoja se abre, muestra su número y la indicación "sin descripción".
+
+**Prueba PA.24: El FLOR frente a cambios del EFI y del EFE**
+
+Cada caso parte del estado base de la Historia 3.
+
+- Caso 1, una variable cambia de lista. Cuando la clasificación de F4 pasa de 1 a 3
+- Entonces FORTALEZAS queda en (4), con los factores 1, 2, 4 y 5, y LIMITACIONES en (1), con el factor 3. La marca de OE1 sobre F4 se ve ahora en FORTALEZAS y la cuenta de OE1 sigue en 5.
+- Caso 2, una variable pierde la clasificación. Cuando se borra la clasificación de F5
+- Entonces FORTALEZAS queda en (2), con los factores 1 y 2; F5 no aparece en ninguna columna y OE1 muestra 4 marcas (la de F5 está oculta y no cuenta). Cuando vuelve a escribir la clasificación 4, entonces F5 reaparece en FORTALEZAS con su marca y OE1 vuelve a 5 (E15).
+- Caso 3, una variable se quita. Cuando pulsa "−" en el EFI y confirma, se quita F5 (el último)
+- Entonces su marca en OE1 se descarta, FORTALEZAS queda en (2) y OE1 en 4. Cuando pulsa "+" y agrega un factor nuevo con clasificación 4, entonces FORTALEZAS queda en (3), con los factores 1, 2 y el nuevo 5, que aparece sin marca, y OE1 sigue en 4: el factor nuevo no hereda la marca del quitado.
+- Caso 4. Cuando pulsa "−" en el EFE y confirma, se quita X3
+- Entonces RIESGOS queda en (1), con X1, y OE1 sigue en 5 (X3 no estaba marcada).
+- Caso 5, el corte. Cuando la clasificación de F4 es exactamente 2.5
+- Entonces F4 pasa a FORTALEZAS. Cuando cambia el umbral rojo del EFI, entonces las columnas no cambian: el corte es fijo.
+- Caso 6. Cuando cambia la descripción de F3
+- Entonces el cambio se ve al instante en la columna y no cambia ninguna marca.
+
+**Prueba PA.25: ADN de misión y de visión**
+
+- Dado el módulo sin datos
+- Cuando el estudiante abre las hojas de ADN
+- Entonces ambas listas están vacías y, arriba, la de misión muestra el texto de la misión y la de visión el texto de la visión.
+- Cuando pulsa "+" tres veces en la de misión y escribe AM1 "Formación de calidad", AM2 "Compromiso social" y AM3 "Innovación", y pulsa "+" dos veces en la de visión y escribe AV1 "Liderazgo regional" y AV2 "Excelencia académica"
+- Entonces los ADN de misión están numerados 1 a 3 y los de visión 1 y 2, y las dos listas son independientes: lo que se haga en una no cambia la otra.
+- Cuando pulsa "−" y cancela la confirmación
+- Entonces siguen igual. Cuando pulsa "−" y confirma (la confirmación dice "¿Está seguro que desea eliminar el ADN?"), entonces se quita el último ADN de esa lista.
+- Cuando, con AM1, AM2 y AM3, pulsa "Eliminar" en el renglón 2 de la lista de misión y cancela la confirmación
+- Entonces siguen los tres. Cuando confirma, entonces quedan 1 AM1 y 2 AM3.
+- Máximo. Dado que hay 9 ADN en una lista, cuando pulsa "+", entonces se agrega el 10. Dado que hay 10, cuando pulsa "+", entonces no se agrega nada, se muestra un aviso de que se llegó al máximo (redacción de diseño) y siguen 10. Los máximos son por lista: tener 10 en misión no impide agregar en visión.
+- Vacío o repetido (E16). Un ADN sin texto, o con el mismo texto que otro de su lista (mismo criterio de comparación que en PA.22), lleva su advertencia y no bloquea nada.
+- Texto tal como se escribe. Cuando escribe Primera línea, un salto de línea y Segunda línea con "comillas" y d'apóstrofe
+- Entonces el sistema muestra y conserva exactamente ese texto.
+- Texto de la misión. Cuando cambia el texto de la misión en la hoja Misión
+- Entonces el cambio se ve al instante arriba en la lista de ADN de misión, y lo mismo con la visión.
+
+**Prueba PA.26: Validación y alineamiento con los ADN**
+
+- Dado el estado base de la Historia 3
+- Cuando el estudiante abre la validación
+- Entonces la hoja tiene el título "Alineamiento de Objetivos Estratégicos con la Misión y la Visión", cuatro filas con la columna "¿Alineado?" (OE1 SÍ, OE2 SÍ, OE3 NO y OE4 SÍ) y un "Alinear" en cada fila.
+- Cuando pulsa "Alinear" en OE1
+- Entonces se abre la pantalla "Alinear Objetivos Estratégicos con la Misión y la Visión" con el número y el texto del objetivo y dos listas con casilla, "ADN's de la Misión" (AM1, AM2, AM3) y "ADN's de la Visión" (AV1, AV2). Están marcados AM1, AM3 y AV1.
+- Cuando marca AM2
+- Entonces OE1 sigue en SÍ.
+- Cuando desmarca AM1, AM2, AM3 y AV1 (ninguna marca)
+- Entonces OE1 queda en NO. Cuando marca AV2, entonces queda en SÍ.
+- "Todos" y "Ningunos". Cuando pulsa "Todos" en OE3
+- Entonces se marcan los 5 ADN y OE3 queda en SÍ. Cuando pulsa "Ningunos", entonces OE3 queda en NO.
+- OE4. Con AM2 marcado, OE4 es SÍ; cuando lo desmarca, entonces OE4 es NO.
+- Guardado (E17). Cada marca se guarda al instante y el "¿Alineado?" de la fila cambia sin ningún paso manual.
+- Independencia. Marcar o desmarcar en un objetivo no cambia a los demás.
+- Sin ADN. Dado que no hay ADN
+- Entonces la pantalla de alineamiento muestra las listas vacías y avisa, y el objetivo queda en NO.
+- Sin objetivos. Dado que no hay objetivos estratégicos
+- Entonces la hoja de validación queda vacía y avisa.
+
+**Prueba PA.27: SÍ o NO de cada ADN**
+
+- Dado el estado base de la Historia 3 con las cinco respuestas sin responder
+- Cuando el estudiante abre la hoja de respuestas
+- Entonces la hoja muestra "¿Desea incorporar estos ADN's?" con "ADN's de Misión" (AM1, AM2, AM3) y "ADN's de Visión" (AV1, AV2); las 5 respuestas están sin responder y la hoja avisa que faltan 5.
+- Cuando responde AM1 SÍ, AM2 NO, AM3 SÍ, AV1 NO y AV2 SÍ
+- Entonces ya no falta ninguna y el aviso desaparece.
+- Cada respuesta se guarda al instante y puede cambiarse. Los valores posibles son SÍ, NO o sin responder.
+- Cuando las 5 respuestas son SÍ, entonces los ADN finales son 5. Cuando las 5 están sin responder, entonces los ADN finales son 0 (sin responder se trata como NO).
+- Sin ADN. Dado que no hay ADN, entonces la hoja queda vacía y avisa.
+- Las respuestas siguen con su ADN cuando se quita otro (ver PA.31).
+
+**Prueba PA.28: Objetivos finales**
+
+- Dado el estado base de la Historia 3
+- Cuando el estudiante abre la lista de objetivos finales
+- Entonces la hoja tiene el título "Objetivos Estratégicos alineados a la Misión y Visión", la cuenta 6 y estas filas, en este orden: 1 OE1 "Aumentar la participación de mercado" (objetivo estratégico), 2 OE2 "Mejorar la satisfacción de los clientes" (objetivo estratégico), 3 OE4 "Fortalecer la liquidez de la institución" (objetivo estratégico), 4 AM1 "Formación de calidad" (ADN de misión), 5 AM3 "Innovación" (ADN de misión) y 6 AV2 "Excelencia académica" (ADN de visión).
+- Reglas:
+  - (i) OE3 no aparece porque no tiene alineamientos.
+  - (ii) OE4 aparece aunque su único alineamiento sea con AM2, que tiene NO, y AM2 no aparece [VERIFICAR, punto P22].
+  - (iii) AV1 no aparece (tiene NO) aunque OE1 esté alineado con él.
+  - (iv) Un ADN con SÍ aparece aunque ningún objetivo esté alineado con él: cuando desmarca AM3 en OE1, AM3 sigue en la lista y OE1 sigue final por AM1 y AV1.
+  - (v) Con todas las respuestas sin responder quedan 3 finales: OE1, OE2 y OE4, los alineados.
+  - (vi) Con todas las respuestas SÍ quedan 8 finales: 3 objetivos más 5 ADN (OE1, OE2, OE4, AM1, AM2, AM3, AV1 y AV2). Con los alineamientos con los objetivos generales del estado base, los sueltos serían OE4, AM2, AM3 y AV1 (cálculo del constructor con su modelo propio).
+  - (vii) Sin finales (sin alineamientos y sin respuestas SÍ): la cuenta es 0, no hay filas y se muestra un aviso.
+  - (viii) Con el texto de OE1 vacío, OE1 sigue siendo final y su fila dice "sin descripción" con su advertencia.
+  - (ix) Máximo. Con 50 objetivos alineados, cada uno con algún ADN, 10 ADN de misión y 10 de visión con SÍ, la lista tiene 70 filas y su cuenta es 70.
+  - (x) Orden. Los objetivos por número, luego los ADN de misión por número y luego los ADN de visión por número [VERIFICAR, punto P21].
+  - (xi) La hoja es de solo lectura y no ofrece campos para escribir.
+
+**Prueba PA.29: Alineamiento de los finales con los objetivos generales**
+
+- Dado el estado base de la Historia 3
+- Cuando el estudiante abre la hoja de alineamiento de los finales
+- Entonces la hoja tiene el título "Objetivos Estratégicos Finales y su alineamiento con los Objetivos Generales", las 6 filas de PA.28 y la columna "¿ALINEADO?": SÍ, SÍ, NO, SÍ, NO y SÍ. Avisa que hay 2 finales sueltos y los nombra: el 3, "Fortalecer la liquidez de la institución", y el 5, "Innovación".
+- Cuando pulsa "Alinear" en el final 1 (OE1)
+- Entonces se abre "Alinear Objetivos Estratégicos con los Objetivos Generales" con el número y el texto del final y los objetivos generales G1 a G4 con casilla. Están marcados G1 y G2.
+- Cuando pulsa "Todos"
+- Entonces se marcan los 4 y el final 1 sigue en SÍ.
+- Cuando pulsa "Ningunos"
+- Entonces el final 1 queda en NO y los sueltos pasan a 3 (los finales 1, 3 y 5).
+- El final 6 (AV2) tiene G3 y G4. Cuando desmarca G3, entonces queda en SÍ; cuando desmarca también G4, entonces queda en NO.
+- Completar. Cuando marca G3 en el final 3 (OE4) y G4 en el final 5 (AM3)
+- Entonces los 6 finales quedan en SÍ y ningún final queda suelto.
+- Sin objetivos generales. Dado que no hay objetivos generales
+- Entonces la lista de casillas queda vacía y avisa, los 6 finales quedan en NO y los 6 son sueltos.
+- Sin texto. Un objetivo general sin texto se puede marcar y se muestra como "sin descripción".
+- Guardado (E20). Cada marca se guarda al instante. Marcar en un final no cambia a los otros.
+
+**Prueba PA.30: Cambios que se propagan a la lista final**
+
+Cada caso parte del estado base de la Historia 3.
+
+- (a) Cuando renombra OE2 como "Elevar la satisfacción de los clientes"
+- Entonces la fila 2 de la lista final dice ese texto; su origen, su "¿ALINEADO?" SÍ, sus marcas del FLOR, sus alineamientos y la cuenta 6 no cambian.
+- (b) Cuando renombra AM1 como "Formación integral"
+- Entonces la fila 4 dice ese texto, y lo mismo en la hoja de ADN, en la de SÍ o NO y en la pantalla de alineamiento.
+- (c) Cuando la respuesta de AV2 pasa de SÍ a NO
+- Entonces la lista queda en 5 (OE1, OE2, OE4, AM1 y AM3), los sueltos siguen siendo OE4 y AM3 y OE2 sigue en SÍ en la validación porque su alineamiento con AV2 se conserva. Cuando AV2 vuelve a SÍ, entonces reaparece como la fila 6, con G3 y G4 todavía marcados y "¿ALINEADO?" SÍ: sus marcas ocultas reaparecen (E15).
+- (d) Cuando OE4 desmarca AM2 (pierde su último alineamiento)
+- Entonces su "¿Alineado?" pasa a NO y sale de la lista (5 finales: OE1, OE2, AM1, AM3 y AV2), los sueltos pasan a ser solo AM3 y su marca de F3 en el FLOR se conserva. Cuando vuelve a marcar AM2, entonces OE4 regresa como la fila 3.
+- (e) Cuando la respuesta de AM3 pasa de SÍ a NO
+- Entonces la lista queda en 5 (OE1, OE2, OE4, AM1 y AV2), el único suelto es OE4 y OE1 sigue alineado con AM3 (su marca se conserva).
+- (f) Cuando todas las respuestas pasan a NO
+- Entonces la lista queda en 3 (OE1, OE2 y OE4) y el único suelto es OE4.
+- (g) Cuando OE1 queda con el texto vacío
+- Entonces sigue siendo final y su fila dice "sin descripción".
+
+**Prueba PA.31: Quitar elementos**
+
+Cada caso parte del estado base de la Historia 3 (punto g, E15 y punto P19).
+
+- (a) Cuando pulsa "Eliminar" en OE2 (renglón 2 de 4) y confirma
+- Entonces los objetivos son 1 OE1, 2 OE3 y 3 OE4. La validación dice OE1 SÍ, OE3 NO y OE4 SÍ y su encabezado dice (3). La lista final tiene 5 filas: 1 OE1, 2 OE4 (ahora objetivo 3), 3 AM1, 4 AM3 y 5 AV2; los sueltos son el final 2 (OE4) y el 4 (AM3). Las marcas de OE1 (5) y sus alineamientos con AM1, AM3 y AV1 no cambian; el objetivo que ahora es el 3 (antes OE4) conserva su alineamiento con AM2 y su marca de F3. Las marcas del FLOR de OE2 (F2 y X2), su alineamiento con AV2 y su alineamiento con G2 se descartan. AV2 sigue siendo final (su respuesta es SÍ). Un objetivo agregado después con "+" empieza sin marcas y sin alineamientos, y no es final.
+- (b) Cuando pulsa "Eliminar" en AM2 (renglón 2 de 3) y confirma
+- Entonces los ADN de misión son 1 AM1 y 2 AM3; las respuestas siguen con su ADN (AM1 SÍ y AM3 SÍ). OE1 sigue alineado con los ADN de misión 1 y 2 (AM1 y AM3) y con AV1. OE4 pierde su único alineamiento (con AM2), pasa a NO y sale de la lista. La lista final tiene 5 filas: OE1, OE2, AM1, AM3 (ahora ADN de misión 2) y AV2; el único suelto es AM3. La validación dice OE1 SÍ, OE2 SÍ, OE3 NO y OE4 NO. Un ADN agregado después empieza sin respuesta y sin alineamientos.
+- (c) Cuando pulsa "Eliminar" en G2 (renglón 2 de 4) y confirma
+- Entonces los objetivos generales son 1 G1, 2 G3 y 3 G4. OE1 conserva G1 (pierde G2) y sigue en SÍ; OE2, cuyo único alineamiento era con G2, pasa a NO en "¿ALINEADO?"; AM1 sigue con G1; AV2 sigue alineado con "Reducir costos" y "Fortalecer la marca" (que ahora son los objetivos generales 2 y 3). La lista final sigue con 6 filas y los sueltos pasan a ser 3: OE2, OE4 y AM3.
+- (d) Cuando pulsa "−" en los ADN de visión y confirma, se quita AV2 (el último)
+- Entonces se descartan su respuesta, su alineamiento con OE2 y sus alineamientos con G3 y G4. OE2 pasa a NO en la validación. La lista final queda en 4 filas (OE1, OE4, AM1 y AM3) y los sueltos son OE4 y AM3. La validación dice OE1 SÍ, OE2 NO, OE3 NO y OE4 SÍ.
+- (e) Quitar un factor del EFI o del EFE descarta sus marcas del FLOR (ver PA.24, casos 3 y 4).
+
+**Prueba PA.32: Contrato con la Parte B**
+
+- Dado el estado base de la Historia 3
+- Cuando la Parte A entrega la lista de objetivos finales a la Parte B (E22)
+- Entonces entrega tres datos por final:
+
+  | Final | Texto | Origen | Alineado con un objetivo general |
+  |---|---|---|---|
+  | 1 | Aumentar la participación de mercado | Objetivo estratégico 1 | Sí |
+  | 2 | Mejorar la satisfacción de los clientes | Objetivo estratégico 2 | Sí |
+  | 3 | Fortalecer la liquidez de la institución | Objetivo estratégico 4 | No |
+  | 4 | Formación de calidad | ADN de misión 1 | Sí |
+  | 5 | Innovación | ADN de misión 3 | No |
+  | 6 | Excelencia académica | ADN de visión 2 | Sí |
+
+- La lista es derivada y siempre vigente: después de cualquier cambio de PA.30 o de PA.31 muestra el estado nuevo sin pasos manuales.
+- Un final que deja de serlo sale de la lista y reaparece si vuelve a serlo.
+- Cada final se identifica por su origen y su número en su lista de origen. En PA.31 (a), el tercer final pasa a ser "Objetivo estratégico 3" aunque siga siendo el mismo objetivo.
+- Sin finales, la lista está vacía.
+- Esta prueba no fija cómo la Parte B copia o consulta la lista.
+
+**Prueba PA.33: Hoja final**
+
+- (a) Dado que no hay objetivos finales (cuenta 0)
+- Cuando el estudiante abre la hoja final
+- Entonces la hoja dice que todavía no hay objetivos finales y no muestra el texto "Listo para Operativizar el Plan Estratégico".
+- (b) Dado el estado base (6 finales, 2 sueltos)
+- Entonces el estado es "con avisos": dice que hay 6 finales y 2 sueltos, los nombra (OE4 "Fortalecer la liquidez de la institución" y AM3 "Innovación") y no muestra el texto de listo.
+- (c) Dado que G3 está marcado en el final 3 y G4 en el final 5 (6 finales, 0 sueltos)
+- Entonces el estado es "listo": muestra "Listo para Operativizar el Plan Estratégico" y la cuenta 6.
+- (d) Los estados cambian solos. Dado el caso (c), cuando desmarca G4 en el final 5
+- Entonces pasa a "con avisos" con 1 suelto. Cuando vuelve a marcarlo, entonces pasa a "listo".
+- (e) Dado que no hay objetivos generales y sí hay finales
+- Entonces el estado es "con avisos" y todos los finales son sueltos.
+- (f) La hoja no bloquea ninguna otra hoja ni ninguna acción.
+
+### Pruebas transversales de la Historia 3
+
+**Prueba PA.34: Los datos de la Historia 3 siguen al recargar**
+
+- Dado el estado base de la Historia 3
+- Cuando el estudiante recarga la página o vuelve a abrir el archivo
+- Entonces todo queda igual: los objetivos estratégicos con sus textos (con saltos de línea y comillas), los ADN, los textos de la misión y de la visión, las marcas del FLOR de los cuatro objetivos (5, 2, 0 y 1), los alineamientos con los ADN, las respuestas, los alineamientos con los objetivos generales, y la lista final idéntica (6 filas, en el mismo orden, con "¿ALINEADO?" SÍ, SÍ, NO, SÍ, NO y SÍ).
+- Marcas ocultas. También se conservan las marcas ocultas de PA.24 (caso 2) y de PA.30 (c) y (d), y reaparecen cuando su elemento vuelve a mostrarse.
+
+**Prueba PA.35: Datos guardados inválidos de la Historia 3**
+
+El mecanismo por el cual un dato inválido puede llegar al sistema (datos guardados alterados) se define en el diseño. Esta prueba solo fija la respuesta del sistema si llega. En todos los casos el dato se conserva y el resto de la hoja sigue calculando.
+
+- (i) Dada una marca del FLOR guardada para el factor 9 del EFI cuando el EFI tiene 5
+- Entonces se ignora: no se cuenta ni se muestra y no hay error.
+- (ii) Dado un alineamiento de un objetivo con el ADN de misión 7 cuando hay 3
+- Entonces se ignora; si era el único alineamiento del objetivo, el objetivo queda en NO.
+- (iii) Dado un alineamiento guardado para el objetivo estratégico 9 cuando hay 4
+- Entonces se ignora y no aparece nada nuevo en la lista final.
+- (iv) Dada una respuesta de ADN guardada con un valor que no es SÍ ni NO (por ejemplo "TAL VEZ")
+- Entonces se trata como sin responder, con una advertencia, y se conserva.
+- (v) Dado un alineamiento de un final con el objetivo general 9 cuando hay 4
+- Entonces se ignora; si era el único, el final queda en NO.
+- (vi) En todos los casos anteriores, el resto de las hojas sigue calculando.
+
+### Resumen de la fase
+
+Las 35 pruebas de la Elaboration I de esta parte, PA.1 a PA.20 (primera corrida) y PA.21 a PA.35 (esta corrida). Para PA.1 a PA.20 las columnas "Qué verifica" y "Estado" son las de la tabla "Resumen de esta corrida" de la primera corrida, sin cambios.
+
+| Prueba | Historia | Qué verifica | Estado |
+|---|---|---|---|
+| PA.1 | Historia 1 | Objetivos generales: "+", "−" y "Eliminar" por renglón con renumeración, máximo de 50, renglón vacío y texto tal como se escribe | Con prueba concreta |
+| PA.2 | Historia 1 | Información General: once campos, etiquetas renombrables, "Borrar datos" y fecha de fundación inválida | Con prueba concreta |
+| PA.3 | Historia 1 | Misión y Visión, caso base: ponderados, suma, total, marcas, encabezados y semáforo | Con prueba concreta, verificada por el juez |
+| PA.4 | Historia 1 | Lista de criterios, máximo de 10 y "Cargar Misión" y "Cargar Visión" | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.5 | Historia 1 | Prorratear en Misión y en EFI: suma 0, peso en blanco, peso con texto | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.6 | Historia 1 | Totales sin normalizar y advertencias: peso con texto, suma distinta de 1, peso negativo, sin descripción | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.7 | Historia 1 | Umbrales editables, valores no válidos, umbrales fuera de orden e independencia por hoja | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.8 | Historia 1 | Semáforo: bordes, límites del marcador, redondeo a 6 decimales y estado "sin evaluar" | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.9 | Historia 1 | Valores: símbolos, tramos de color, calificación frente a promedio y lista de valores | Con prueba concreta, verificada por el juez |
+| PA.10 | Historia 2 | EFI: tipos, ponderados, total, semáforo, caso límite (d) y sin factores | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.11 | Historia 2 | EFE: tipos, ponderados, total y semáforo | Con prueba concreta, verificada por el juez |
+| PA.12 | Historia 2 | Lista de factores en EFI y en EFE: "+", "−", máximo de 50 e independencia | Con prueba concreta |
+| PA.13 | Historia 2 | Resumen de variables: cuatro listas con corte fijo de 2.5 y factor sin clasificación | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.14 | Historia 4 | Votación en Misión: promedios, promedio ponderado, "Usar promedios" y caso límite (c) | Con prueba concreta, verificada por el juez |
+| PA.15 | Historia 4 | Participantes: "Más", "Menos", "Borrar votos", máximo de 50 y quitar el último criterio | Con prueba concreta |
+| PA.16 | Historia 4 | Votación en EFI y en Valores: promedios y "Usar promedios" | Con prueba concreta, verificada por el juez |
+| PA.17 | Historia 4 | "Usar promedios": cancelar, factor sin votos, promedio igual y decimales guardados | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.18 | Transversal | Los datos siguen al recargar, incluida la independencia de la zona horaria | Con prueba concreta |
+| PA.19 | Transversal | Independencia entre las cinco hojas | Con prueba concreta |
+| PA.20 | Transversal | Datos guardados inválidos: clasificación fuera de rango, voto fuera de rango, voto de texto y umbral inválido | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.21 | Historia 1 (complemento) | Textos de la misión y de la visión, descripción de cada valor, hojas de ADN de solo lectura y recarga | Con prueba concreta |
+| PA.22 | Historia 3 | Objetivos estratégicos: "+", "−", "Eliminar", máximo de 50, renglón vacío, repetidos, texto tal como se escribe e independencia | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.23 | Historia 3 | Análisis FLOR: cuatro columnas con cuentas, marcas por objetivo, "Todos" y "Ningunos", guardado al instante y sin variables | Con prueba concreta, verificada por el juez con un modelo propio; reglas leídas en el código VBA, no ejecutadas [VERIFICAR] |
+| PA.24 | Historia 3 | El FLOR frente a cambios del EFI y del EFE: variable que cambia de lista, pierde la clasificación, se quita o está en 2.5 | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.25 | Historia 3 | ADN de misión y de visión: listas independientes, "+", "−", "Eliminar", máximo de 10, vacío o repetido y texto de la misión | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.26 | Historia 3 | Validación y alineamiento con los ADN: "¿Alineado?", pantalla de alineamiento, "Todos", "Ningunos", sin ADN y sin objetivos | Con prueba concreta, verificada por el juez con un modelo propio; reglas leídas en el código VBA, no ejecutadas [VERIFICAR] |
+| PA.27 | Historia 3 | SÍ o NO de cada ADN: respuestas sin responder, aviso de las que faltan e independencia de las respuestas | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.28 | Historia 3 | Objetivos finales: qué entra, orden, ADN con SÍ sin alineamientos, vacío, máximo de 70 y solo lectura | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.29 | Historia 3 | Alineamiento de los finales con los objetivos generales: "¿ALINEADO?", sueltos, "Todos", "Ningunos" y sin objetivos generales | Con prueba concreta, verificada por el juez con un modelo propio; reglas leídas en el código VBA, no ejecutadas [VERIFICAR] |
+| PA.30 | Historia 3 | Cambios que se propagan a la lista final: renombrar, respuestas, alineamientos perdidos y marcas ocultas que reaparecen | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.31 | Historia 3 | Quitar un objetivo, un ADN, un objetivo general o un factor: las marcas siguen a su elemento y las del quitado se descartan | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.32 | Historia 3 | Contrato con la Parte B: texto, origen y alineamiento de cada final, lista siempre vigente e identificación por origen y número | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.33 | Historia 3 | Hoja final: sin objetivos finales, con avisos y listo, con cambio de estado automático y sin bloqueos | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+| PA.34 | Transversal de la Historia 3 | Los datos de la Historia 3 siguen al recargar, incluidas las marcas ocultas | Con prueba concreta |
+| PA.35 | Transversal de la Historia 3 | Datos guardados inválidos de la Historia 3: marcas de elementos que no existen y respuesta de ADN inválida | Con prueba concreta, criterio del juez, pendiente de confirmar con el profesor [VERIFICAR] |
+
+Total: 35 pruebas Given-When-Then en la Elaboration I de esta parte (20 de la primera corrida y 15 de esta), 22 decisiones (E1 a E22), 20 correcciones y precisiones (9 de la primera corrida y 11 de esta) y 11 puntos nuevos para el profesor (P14 a P24).
+
+### Puntos de la fase
+
+1. **Los diez puntos de desarrollo de la Inception, resueltos por el juez** (decisiones que Gerson, dueño del proyecto, recibió con los prompts de las dos corridas), cada uno con su decisión y su prueba:
+   - a. **Validación de pesos.** Decisiones E2 y E3. Lo fijan las pruebas PA.5, PA.6 y PA.20.
+   - b. **Clasificaciones fuera de 1 a 4 y criterios o factores sin descripción.** Decisiones E2 y E4. Lo fijan las pruebas PA.6 y PA.20.
+   - c. **Votación.** Decisiones E5 y E6. Lo fijan las pruebas PA.14 a PA.17.
+   - d. **Umbrales fuera de orden.** Decisión E8. Lo fija la prueba PA.7.
+   - e. **Objetivos duplicados o vacíos y renombrar un objetivo que ya es final.** Decisión E13. Lo fijan las pruebas PA.22, PA.28 y PA.30.
+   - f. **Cruces del FLOR cuando una variable cambia de lista o se elimina.** Decisiones E14 y E15. Lo fijan las pruebas PA.23, PA.24 y PA.31.
+   - g. **Alineamientos cuando se elimina un ADN o un objetivo, y la propagación a la Parte B.** Decisiones E15, E20 y E22. Lo fijan las pruebas PA.30 a PA.32.
+   - h. **Qué es "Plan estratégico completo" en la hoja final.** Decisión E21. Lo fija la prueba PA.33.
+   - i. **Fecha de fundación inválida.** Decisión E10. Lo fija la prueba PA.2.
+   - j. **Semáforo sin datos** (lo agregó el juez a la primera corrida). Decisión E7. Lo fija la prueba PA.8.
+   - El punto P17 de la primera corrida (qué pasa con los alineamientos al quitar un objetivo general del medio) queda resuelto por E15 y E20, y lo fijan las pruebas PA.29 y PA.31 (c). Sigue [VERIFICAR] en cuanto a la intención del profesor (punto P19).
+2. **Puntos [VERIFICAR] nuevos para el profesor**, numerados a continuación de P18 de la primera corrida (con la base de cada uno):
+   - **P19.** Quitar un elemento del medio (un objetivo estratégico, un ADN, un objetivo general o un factor) no toca las marcas en el código del libro, y el efecto real en la base no se observó. Mtx hace que las marcas sigan a su elemento (leído en el código VBA, no ejecutado; el efecto sobre las marcas es inferido, no comprobado; E15; prueba PA.31).
+   - **P20.** Qué ADN lista la hoja de SÍ o NO (todos, o solo los alineados) y cuál es la respuesta inicial de un ADN recién creado siguen sin saberse, porque el texto de las consultas c022 no se recuperó (complementa el punto 3 de la Inception). Mtx lista todos y trata la respuesta inicial como sin responder, que cuenta como NO (leído en el código VBA, no ejecutado; E18; prueba PA.27).
+   - **P21.** El orden de la lista de objetivos finales y si la consulta c023 filtra exactamente por la marca de que pasa no se recuperaron. Mtx ordena los objetivos por número, luego los ADN de misión y luego los de visión (leído en el código VBA, no ejecutado; E19; prueba PA.28).
+   - **P22.** Un objetivo alineado solo con ADN a los que se respondió NO sigue siendo final según el código del libro. Mtx lo replica (leído en el código VBA, no ejecutado; E19; prueba PA.28).
+   - **P23.** El libro guarda las marcas del FLOR y de los alineamientos solo al pulsar el botón de regreso de cada hoja. Mtx las guarda al instante (leído en las celdas y en el código VBA, no ejecutado; E14, E17 y E20; pruebas PA.23, PA.26 y PA.29).
+   - **P24.** La hoja final del libro muestra siempre "Listo para Operativizar el Plan Estratégico". Mtx distingue tres estados: sin objetivos finales, con avisos y listo (leído en las celdas y en el código VBA, no ejecutado; E21; prueba PA.33).
+   - El punto 9 de la Inception (la cuenta de cruces del FLOR por objetivo) lo resuelve E14 con una cuenta visible de marcas del objetivo; el libro no la muestra, y sigue siendo [VERIFICAR] qué espera el profesor.
+3. **Decisiones y convenciones del juez a confirmar.** Las diez decisiones E13 a E22 son del juez y Gerson las recibió con el prompt de esta corrida. Se apartan del libro, y dependen de lo que diga el profesor: E13 (advertencias de vacío y de repetido, y aviso de máximo), E14 (marcas guardadas al instante y cuenta visible de marcas), E15 (las marcas siguen a su elemento y las ocultas se conservan), E18 (se listan todos los ADN, SÍ con tilde y aviso de los que faltan por responder), E20 (aviso explícito de los finales sueltos) y E21 (tres estados de la hoja final). Siguen al libro en lo que calculan, con las diferencias de presentación ya registradas (aviso de máximo, un solo texto de confirmación para los ADN, SÍ con tilde): E16, E17, E19 y E22. Las convenciones de esta corrida (nombrar por número dentro de la lista y no por texto, identificar los finales por su origen y su número de origen, definir "sueltos") también son del juez.
+4. **Redacción y mecanismos que se definen en el diseño.** El texto de los avisos de máximo (objetivos estratégicos y ADN), de "sin descripción", de "sin responder" y de cuántos ADN faltan, de los finales sueltos y de que no hay objetivos generales, de la misión o la visión vacías, de los estados de la hoja final y de lista vacía; las advertencias de vacíos y repetidos; cómo se muestra la cuenta de marcas del FLOR; cómo llegan los datos inválidos de la prueba PA.35; y la forma de las casillas y de los estados de la hoja final.
+5. **Lo que no se cubre a propósito y lo que queda para las fases siguientes.**
+   - No se cubre a propósito: la figura del mapa estratégico y la perspectiva asignada, que son de la Parte B; las diferencias de presentación del libro (el formulario de calendario, la pantalla de votación y sus botones de navegación, los dos textos de confirmación de los ADN); datos guardados con más elementos que el máximo; y cómo la Parte B consume la lista de objetivos finales (E22).
+   - Datos que el catálogo no trae y que esta corrida no inventa: el texto de los avisos y de las advertencias. Los sueltos de PA.28 (vi) son un cálculo del constructor y no una cifra del juez.
+   - Quedan para las fases siguientes: la estructura de datos, los componentes y la forma visual de la Parte A (Elaboration II), su construcción (Construction), su verificación con casos manuales (Transition) y el ciclo de la Parte B.
+6. **Qué recibe la Elaboration II de esta parte**, dicho en palabras y sin nombrar componentes: las reglas de cálculo de las columnas del FLOR y de las marcas visibles; la regla de derivación de la lista de objetivos finales (qué entra, en qué orden, con qué máximo) y la de los finales sueltos; la regla de que las marcas pertenecen a su elemento y no a su número, con las marcas ocultas que se conservan; el guardado al instante de cada marca y de cada respuesta; los avisos y las advertencias que no bloquean; los tres estados de la hoja final; y el contrato con la Parte B (texto, origen y alineamiento de cada final, identificados por su origen y su número de origen, en una lista derivada y siempre vigente).
+7. **Estado de la fase.** La Elaboration I de la Parte A queda completa en dos corridas: la primera cubrió las Historias 1, 2 y 4 (PA.1 a PA.20) y esta cubre la Historia 3 y un complemento de la Historia 1 (PA.21 a PA.35). La Construction de la Parte A sigue esperando, por decisión del juez, a que los commits del requisito transversal de formato estén publicados. Esta fase no toca nada de eso ni lo da por hecho, no modifica el código ni las pruebas automáticas del proyecto y no agrega casos manuales: los casos manuales se escriben en la Transition.
