@@ -1874,6 +1874,21 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Exportador (xlsx-js-style 1.2.0, base SheetJS Community Edition 0.18.5, embebida arriba)
     // ---------------------------------------------------------------------------
 
+    // Guardián de números no finitos (requisito transversal de formato de las exportaciones, Construction II, commit 3). Un cálculo con entradas
+    // finitas pero enormes (por ejemplo 1e308) puede desbordar y dar Infinity, -Infinity o NaN, y la librería escribiría eso en una celda
+    // numérica. Recorre las filas y reemplaza, en sitio, todo valor de tipo number que no sea finito por su texto ("Infinity", "-Infinity" o
+    // "NaN"). No toca números finitos (incluidos 0 y los negativos), textos, null ni booleanos. Modifica las mismas filas y devuelve el mismo
+    // arreglo (sin .map: las filas de PI traen la propiedad "bloques", que un arreglo nuevo perdería).
+    function sanearNoFinitos(filas) {
+      filas.forEach((fila) => {
+        for (let i = 0; i < fila.length; i++) {
+          const valor = fila[i];
+          if (typeof valor === 'number' && !Number.isFinite(valor)) fila[i] = String(valor);
+        }
+      });
+      return filas;
+    }
+
     function hojasExportacion(matriz, datos, resultado) {
       const n = aNumero;
       const capitalizar = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
@@ -1941,9 +1956,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
               const valor = datos.calificaciones[i];
               const numero = n(valor);
               // Un valor que no es un número (por ejemplo "abc") se exporta como el texto escrito, no como NaN, que SheetJS escribiría como
-              // una celda de error de hoja de cálculo.
+              // una celda de error de hoja de cálculo. Lo mismo vale para un valor que Number() vuelve infinito (401 dígitos): solo se escribe
+              // como número si el número convertido es finito (requisito de formato de las exportaciones, Construction II, commit 3).
               entrada.push([componente.etapa, componente.nombre, 'Característica ' + (i - componente.desde + 1), componente.afirmaciones[i - componente.desde],
-                esVacio(valor) ? null : (Number.isNaN(numero) ? String(valor) : numero)]);
+                esVacio(valor) ? null : (Number.isFinite(numero) ? numero : String(valor))]);
             }
           });
           salida = [['Etapa', 'Componente', 'Título del componente', 'Estado', 'Puntaje']]
@@ -1961,6 +1977,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         default:
           throw new Error('No se puede exportar la matriz ' + matriz + '.');
       }
+      // Guardián final (Construction II, commit 3): ninguna celda numérica sale con un valor que no es número.
+      sanearNoFinitos(entrada);
+      sanearNoFinitos(salida);
       // Solo PI describe sus bloques: las filas de entrada y de salida traen la propiedad "bloques" (ver apilarBloquesPI).
       if (matriz === 'PI') return { entrada, salida, bloques: { entrada: entrada.bloques, salida: salida.bloques } };
       return { entrada, salida };
@@ -2924,7 +2943,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const numero = (valor) => {
         if (esVacio(valor)) return null;
         const convertido = aNumero(valor);
-        return Number.isNaN(convertido) ? String(valor) : convertido;
+        // Solo un número finito sale como número: un tecleado de 401 dígitos da Infinity y sale como el texto escrito (Construction II, commit 3).
+        return Number.isFinite(convertido) ? convertido : String(valor);
       };
       const fecha = (valor) => {
         if (esVacio(valor)) return null;

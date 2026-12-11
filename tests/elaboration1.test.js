@@ -5413,6 +5413,303 @@ prueba('X.58', 'Estilos de PI (FE.9, aplicación): el libro de PI lleva el estil
 });
 
 // ---------------------------------------------------------------------------
+// Requisito transversal "formato de las exportaciones a Excel", Construction II, commit 3: los números no finitos (X.59 a X.63, pruebas FE.10 a
+// FE.14 de VUP.md). Un valor tecleado de 309 o más dígitos (por ejemplo 1 seguido de 400 ceros) pasa aNumero y Number() lo vuelve Infinity; y
+// valores finitos muy grandes (1e308) desbordan los cálculos y dan Infinity o -Infinity. El Exportador no debe escribir en una celda numérica un
+// valor que no es un número: en Datos conserva lo tecleado como texto y, en cualquier hoja, el guardián sanearNoFinitos deja el texto "Infinity",
+// "-Infinity" o "NaN". Los valores esperados se escriben aquí a propósito, sin leerlos de index.html. Todo va por el camino real
+// (Exportador.exportarXLSX con XLSX.writeFile capturado) y con el estado y la evaluación reales de la aplicación.
+// ---------------------------------------------------------------------------
+
+const DIGITOS_401 = '1' + '0'.repeat(400);   // 401 dígitos: Number() da Infinity
+const DIGITOS_309 = '1' + '0'.repeat(308);   // 309 dígitos: 1e308, finito
+const DIGITOS_308 = '1' + '0'.repeat(307);   // 308 dígitos: 1e307, finito
+let entorno3 = null;
+let errorEntorno3 = null;
+try { entorno3 = instantaneaExportacion.cargarEntorno(); } catch (error) { errorEntorno3 = error.message; }
+const librosDe3 = [];   // los libros de X.59 a X.61 con las celdas de texto que se esperan en ellos, para la ida y vuelta de X.62
+
+// Copia en texto que distingue Infinity, -Infinity y NaN (JSON los vuelve null): sirve para comprobar que datos y resultado no cambian.
+const copiaDe3 = (valor) => JSON.stringify(valor, (clave, x) => (typeof x === 'number' && !Number.isFinite(x) ? '#' + String(x) : x));
+const celdasDe3 = (libro) => {
+  const lista = [];
+  libro.SheetNames.forEach((hoja) => Object.keys(libro.Sheets[hoja]).filter((d) => d[0] !== '!').forEach((d) => lista.push({ hoja, direccion: d, celda: libro.Sheets[hoja][d] })));
+  return lista;
+};
+const describirCelda3 = (celda) => {
+  if (celda === undefined) return 'ninguna celda';
+  if (typeof celda.v === 'string') return 'un texto de ' + celda.v.length + ' caracteres' + (celda.v.length <= 20 ? ' ("' + celda.v + '")' : '') + ' (tipo ' + celda.t + ')';
+  return 'el valor ' + String(celda.v) + ' (tipo ' + celda.t + ')';
+};
+const describirEsperado3 = (texto) => (texto.length <= 20 ? 'el texto "' + texto + '"' : 'el texto tecleado de ' + texto.length + ' caracteres');
+// Lo que debe cumplir todo libro: ninguna celda numérica no finita y ninguna de tipo error.
+function celdasMalas3(libro, donde) {
+  const fallas = [];
+  celdasDe3(libro).forEach((c) => {
+    if (typeof c.celda.v === 'number' && !Number.isFinite(c.celda.v)) fallas.push(donde + ', hoja ' + c.hoja + ', celda ' + c.direccion + ': es un número no finito (' + String(c.celda.v) + ', tipo ' + c.celda.t + ')');
+    if (c.celda.t === 'e') fallas.push(donde + ', hoja ' + c.hoja + ', celda ' + c.direccion + ': es una celda de error');
+  });
+  return fallas;
+}
+// Exporta PI por el camino real: devuelve el libro capturado y si datos y resultado quedaron iguales.
+function exportarPI3(modificar) {
+  const a = entorno3.app;
+  const pi = instantaneaExportacion.piD4();
+  modificar(pi);
+  a.fijarEstado({ datos: { PI: pi } });
+  const exportacion = a.evaluarExportacionPI(pi);
+  if (exportacion.vacio) return null;
+  const antes = copiaDe3([pi, exportacion]);
+  const n = entorno3.capturas.length;
+  a.Exportador.exportarXLSX('PI', pi, exportacion);
+  if (entorno3.capturas.length !== n + 1) throw new Error('PI: el Exportador no llamó una vez a XLSX.writeFile');
+  return { libro: entorno3.capturas[n].libro, intactos: antes === copiaDe3([pi, exportacion]) };
+}
+// Exporta otra matriz por el camino real; null si la validación no la deja llegar al Exportador.
+function exportarMatriz3(matriz, datos) {
+  const a = entorno3.app;
+  a.fijarEstado({ datos: { [matriz]: datos } });
+  const evaluacion = a.evaluarMatriz(matriz);
+  if (evaluacion.estado !== 'ok') return { estado: evaluacion.estado, libro: null, intactos: true };
+  const antes = copiaDe3([evaluacion.datos, evaluacion.resultado]);
+  const n = entorno3.capturas.length;
+  a.Exportador.exportarXLSX(matriz, evaluacion.datos, evaluacion.resultado);
+  if (entorno3.capturas.length !== n + 1) throw new Error(matriz + ': el Exportador no llamó una vez a XLSX.writeFile');
+  return { estado: 'ok', libro: entorno3.capturas[n].libro, intactos: antes === copiaDe3([evaluacion.datos, evaluacion.resultado]) };
+}
+// Comprueba que una celda es exactamente este texto (tipo "s") o este número (tipo "n").
+function comprobarTexto3(fallas, donde, libro, hoja, direccion, texto) {
+  const celda = libro.Sheets[hoja] === undefined ? undefined : libro.Sheets[hoja][direccion];
+  if (celda === undefined || celda.t !== 's' || celda.v !== texto) fallas.push(donde + ', hoja ' + hoja + ', celda ' + direccion + ': se esperaba ' + describirEsperado3(texto) + ' (tipo s) y salió ' + describirCelda3(celda));
+}
+function comprobarNumero3(fallas, donde, libro, hoja, direccion, numero) {
+  const celda = libro.Sheets[hoja] === undefined ? undefined : libro.Sheets[hoja][direccion];
+  if (celda === undefined || celda.t !== 'n' || celda.v !== numero) fallas.push(donde + ', hoja ' + hoja + ', celda ' + direccion + ': se esperaba el número ' + numero + ' (tipo n) y salió ' + describirCelda3(celda));
+}
+// Registra un libro y sus celdas de texto esperadas para X.62.
+const guardarLibro3 = (nombre, libro, textos, numeros) => librosDe3.push({ nombre, libro, textos, numeros: numeros || [] });
+
+prueba('X.59', 'Exportador de PI (FE.10): un valor tecleado de 401 dígitos (importancia, duración, % de avance) sale en Datos como el texto tecleado y no como Infinity; el de 308 dígitos sigue siendo número', (esperar) => {
+  esperar(errorEntorno3 === null, 'no se pudo cargar el entorno: ' + errorEntorno3);
+  if (errorEntorno3 !== null) return;
+  const fallas = [];
+  const casos = [
+    { nombre: 'importancia de 401 dígitos en el objetivo 1', modificar: (pi) => { pi.objetivos[0].importancia = DIGITOS_401; }, textos: [['Datos', 'C3', DIGITOS_401]], numeros: [] },
+    { nombre: 'duración de 401 dígitos en la actividad 1 de la iniciativa 1', modificar: (pi) => { pi.iniciativas[0].actividades[0].duracion = DIGITOS_401; }, textos: [['Datos', 'F31', DIGITOS_401]], numeros: [] },
+    {
+      // La columna % ejecutado de Resultados sale de la misma conversión que Datos: también ahí queda el texto tecleado.
+      nombre: 'porcentajes de avance de 401 dígitos en la actividad 1 de la iniciativa 1',
+      modificar: (pi) => { pi.iniciativas[0].actividades[0].avances.forEach((avance) => { avance.porcentaje = DIGITOS_401; }); },
+      textos: [['Datos', 'F38', DIGITOS_401], ['Datos', 'F39', DIGITOS_401], ['Datos', 'F40', DIGITOS_401], ['Resultados', 'F40', DIGITOS_401], ['Resultados', 'F41', DIGITOS_401], ['Resultados', 'F42', DIGITOS_401]],
+      numeros: []
+    },
+    { nombre: 'importancia de 308 dígitos (1e307, finita) en el objetivo 1', modificar: (pi) => { pi.objetivos[0].importancia = DIGITOS_308; }, textos: [], numeros: [['Datos', 'C3', 1e307]] }
+  ];
+  casos.forEach((caso) => {
+    const donde = 'PI / ' + caso.nombre;
+    const salida = exportarPI3(caso.modificar);
+    if (salida === null) { fallas.push(donde + ': el módulo está vacío y no se exporta'); return; }
+    caso.textos.forEach(([hoja, direccion, texto]) => comprobarTexto3(fallas, donde, salida.libro, hoja, direccion, texto));
+    caso.numeros.forEach(([hoja, direccion, numero]) => comprobarNumero3(fallas, donde, salida.libro, hoja, direccion, numero));
+    celdasMalas3(salida.libro, donde).forEach((f) => fallas.push(f));
+    if (!salida.intactos) fallas.push(donde + ': el Exportador cambió los datos o el resultado');
+    guardarLibro3(donde, salida.libro, caso.textos, caso.numeros);
+  });
+  informarLimitado(esperar, fallas);
+});
+
+prueba('X.60', 'Exportador de RADAR (FE.11): una calificación de 401 dígitos (estado ok) sale en Datos como el texto tecleado; las otras 55 calificaciones no cambian', (esperar) => {
+  esperar(errorEntorno3 === null, 'no se pudo cargar el entorno: ' + errorEntorno3);
+  if (errorEntorno3 !== null) return;
+  const tamanos = [4, 4, 4, 5, 4, 3, 4, 4, 4, 4, 4, 4, 4, 4];
+  const calificaciones = (primera) => {
+    const lista = [];
+    tamanos.forEach((tamano, k) => { for (let i = 0; i < tamano; i++) lista.push(String((k * 2 + i * 3 + 1) % 6)); });
+    if (primera !== null) lista[0] = primera;
+    return { calificaciones: lista };
+  };
+  const base = exportarMatriz3('RADAR', calificaciones(null));
+  const grande = exportarMatriz3('RADAR', calificaciones(DIGITOS_401));
+  esperar(base.estado === 'ok', 'RADAR completo debía llegar al Exportador y su estado es ' + base.estado);
+  esperar(grande.estado === 'ok', 'RADAR con una calificación de 401 dígitos debía llegar al Exportador (estado ok) y su estado es ' + grande.estado);
+  if (base.libro === null || grande.libro === null) return;
+  const fallas = [];
+  const donde = 'RADAR / calificación 1 de 401 dígitos';
+  comprobarTexto3(fallas, donde, grande.libro, 'Datos', 'E2', DIGITOS_401);
+  const hojaBase = base.libro.Sheets.Datos;
+  const hojaGrande = grande.libro.Sheets.Datos;
+  const direcciones = Object.keys(hojaBase).filter((d) => d[0] !== '!');
+  esperar(Object.keys(hojaGrande).filter((d) => d[0] !== '!').length === direcciones.length, donde + ': Datos debía tener ' + direcciones.length + ' celdas y tiene ' + Object.keys(hojaGrande).filter((d) => d[0] !== '!').length);
+  let iguales = 0;
+  direcciones.filter((d) => d !== 'E2').forEach((d) => {
+    const a = hojaBase[d];
+    const b = hojaGrande[d];
+    if (b === undefined || a.t !== b.t || a.v !== b.v) fallas.push(donde + ', hoja Datos, celda ' + d + ': debía quedar igual (' + describirCelda3(a) + ') y salió ' + describirCelda3(b));
+    else iguales++;
+  });
+  esperar(['E3', 'E4', 'E57'].every((d) => hojaGrande[d] !== undefined && hojaGrande[d].t === 'n'), donde + ': las calificaciones E3, E4 y E57 debían seguir siendo números');
+  const calificacionesIguales = Array.from({ length: 55 }, (_, i) => 'E' + (i + 3)).filter((d) => hojaBase[d] !== undefined && hojaGrande[d] !== undefined && hojaBase[d].v === hojaGrande[d].v && hojaBase[d].t === hojaGrande[d].t).length;
+  esperar(calificacionesIguales === 55, donde + ': debían quedar iguales las 55 calificaciones restantes (E3 a E57) y quedaron ' + calificacionesIguales);
+  celdasMalas3(grande.libro, donde).forEach((f) => fallas.push(f));
+  if (!grande.intactos) fallas.push(donde + ': el Exportador cambió los datos o el resultado');
+  informarLimitado(esperar, fallas);
+  guardarLibro3(donde, grande.libro, [['Datos', 'E2', DIGITOS_401]]);
+});
+
+prueba('X.61', 'Guardián de números no finitos (FE.12): reemplaza Infinity, -Infinity y NaN por su texto, en sitio y sin tocar nada más; y por el camino real, los desbordes de PI y BCG salen como texto', (esperar) => {
+  esperar(errorEntorno3 === null, 'no se pudo cargar el entorno: ' + errorEntorno3);
+  if (errorEntorno3 !== null) return;
+  const sanear = entorno3.app.sanearNoFinitos;
+  esperar(typeof sanear === 'function', 'falta la función sanearNoFinitos en index.html');
+  if (typeof sanear === 'function') {
+    const mezcla = [Infinity, -Infinity, NaN, 1.5, 0, -2, '', null, 'abc', true, 'Infinity'];
+    const esperada = ['Infinity', '-Infinity', 'NaN', 1.5, 0, -2, '', null, 'abc', true, 'Infinity'];
+    const grandes = [1e308, 1e16, -1e16, 123456789012345680000, Number.MAX_VALUE, Number.MIN_VALUE, 1e15 + 2, -0.5];
+    const filas = [mezcla, [], grandes, ['Infinity', 'x']];
+    filas.bloques = [{ titulo: 'Bloque', filaTitulo: 1 }];
+    const referencias = filas.slice();
+    const bloques = filas.bloques;
+    const bloque0 = filas.bloques[0];
+    const devuelto = sanear(filas);
+    esperar(devuelto === filas, 'sanearNoFinitos debía devolver el mismo arreglo de filas y devolvió otro objeto');
+    esperar(filas.length === 4 && referencias.every((f, i) => filas[i] === f), 'cada fila debía seguir siendo el mismo objeto (se modifica en sitio, sin .map)');
+    esperar(filas.bloques === bloques && filas.bloques[0] === bloque0 && filas.bloques.length === 1, 'la propiedad bloques del arreglo debía sobrevivir intacta');
+    esperar(mezcla.length === esperada.length && esperada.every((valor, i) => Object.is(mezcla[i], valor)),
+      'la fila mezclada debía quedar como ' + JSON.stringify(esperada) + ' y quedó como ' + JSON.stringify(mezcla.map((x) => (typeof x === 'number' && !Number.isFinite(x) ? String(x) + ' (número)' : x))));
+    esperar(filas[1].length === 0, 'una fila vacía debía seguir vacía');
+    const grandesEsperadas = [1e308, 1e16, -1e16, 123456789012345680000, Number.MAX_VALUE, Number.MIN_VALUE, 1e15 + 2, -0.5];
+    esperar(grandes.length === 8 && grandesEsperadas.every((valor, i) => typeof grandes[i] === 'number' && Object.is(grandes[i], valor)), 'los números finitos (también los muy grandes y los negativos) debían quedar como números sin cambio, y quedaron ' + JSON.stringify(grandes));
+    esperar(filas[3][0] === 'Infinity' && filas[3][1] === 'x', 'el texto "Infinity" ya escrito debía quedar igual');
+  }
+  const bcg = (ingresos) => ({ tamanoPor: 'ingresos', divisiones: [
+    { nombre: 'A', ingresos, utilidades: '10', participacionRelativa: '1.5', crecimiento: '5' },
+    { nombre: 'B', ingresos, utilidades: '10', participacionRelativa: '0.5', crecimiento: '5' }
+  ] });
+  const casos = [
+    { nombre: 'PI, las tres importancias en 1e308', exportar: () => exportarPI3((pi) => { pi.objetivos.forEach((o) => { o.importancia = DIGITOS_309; }); }), textos: ['B4', 'C9', 'C10', 'C11', 'F15', 'F16', 'F17'].map((d) => ['Resultados', d, 'Infinity']) },
+    { nombre: 'PI, los tres valores de la escala en 1e308', exportar: () => exportarPI3((pi) => { pi.escala = { fuerte: 1e308, moderada: 1e308, debil: 1e308 }; }), textos: ['B5', 'C15', 'E15', 'F15', 'C16', 'E16', 'F16', 'C17', 'E17', 'F17'].map((d) => ['Resultados', d, 'Infinity']) },
+    {
+      nombre: 'PI, porcentajes de avance en 1e308 (la columna % restante da -Infinity)',
+      exportar: () => exportarPI3((pi) => { pi.iniciativas[0].actividades[0].avances.forEach((avance) => { avance.porcentaje = DIGITOS_309; }); }),
+      textos: [['Resultados', 'G40', 'Infinity'], ['Resultados', 'G41', 'Infinity'], ['Resultados', 'G42', 'Infinity'], ['Resultados', 'H40', '-Infinity'], ['Resultados', 'H41', '-Infinity'], ['Resultados', 'H42', '-Infinity']]
+    },
+    { nombre: 'BCG, dos divisiones con ingresos de 1e307 (el total da Infinity)', exportar: () => exportarMatriz3('BCG', bcg(DIGITOS_308)), textos: [['Resultados', 'B5', 'Infinity']] }
+  ];
+  const fallas = [];
+  casos.forEach((caso) => {
+    const salida = caso.exportar();
+    if (salida === null || salida.libro === null) { fallas.push(caso.nombre + ': no llegó al Exportador'); return; }
+    caso.textos.forEach(([hoja, direccion, texto]) => comprobarTexto3(fallas, caso.nombre, salida.libro, hoja, direccion, texto));
+    celdasMalas3(salida.libro, caso.nombre).forEach((f) => fallas.push(f));
+    if (!salida.intactos) fallas.push(caso.nombre + ': el Exportador cambió los datos o el resultado');
+    guardarLibro3(caso.nombre, salida.libro, caso.textos);
+  });
+  informarLimitado(esperar, fallas);
+});
+
+prueba('X.62', 'Ida y vuelta (FE.13): los libros de X.59 a X.61 se escriben con XLSX.write y se releen con las celdas de texto como tipo s, sin celdas de error y con el mismo rango', (esperar) => {
+  esperar(errorEntorno3 === null, 'no se pudo cargar el entorno: ' + errorEntorno3);
+  if (errorEntorno3 !== null) return;
+  esperar(librosDe3.length >= 9, 'debía haber al menos 9 libros de X.59 a X.61 y hay ' + librosDe3.length);
+  const XLSX = entorno3.XLSX;
+  const fallas = [];
+  let textosLeidos = 0;
+  librosDe3.forEach((registro) => {
+    let leido;
+    try { leido = XLSX.read(XLSX.write(registro.libro, { bookType: 'xlsx', type: 'binary' }), { type: 'binary' }); } catch (error) { fallas.push(registro.nombre + ': no se pudo escribir y releer: ' + error.message); return; }
+    registro.textos.forEach(([hoja, direccion, texto]) => { comprobarTexto3(fallas, registro.nombre + ' (releído)', leido, hoja, direccion, texto); textosLeidos++; });
+    registro.numeros.forEach(([hoja, direccion, numero]) => comprobarNumero3(fallas, registro.nombre + ' (releído)', leido, hoja, direccion, numero));
+    celdasMalas3(leido, registro.nombre + ' (releído)').forEach((f) => fallas.push(f));
+    esperar(JSON.stringify(leido.SheetNames) === JSON.stringify(registro.libro.SheetNames), registro.nombre + ': las hojas releídas son ' + JSON.stringify(leido.SheetNames));
+    registro.libro.SheetNames.forEach((hoja) => {
+      const antes = registro.libro.Sheets[hoja]['!ref'];
+      const despues = leido.Sheets[hoja] === undefined ? undefined : leido.Sheets[hoja]['!ref'];
+      if (antes !== despues) fallas.push(registro.nombre + ', hoja ' + hoja + ': el rango era ' + antes + ' y al releer es ' + despues);
+    });
+  });
+  informarLimitado(esperar, fallas);
+  esperar(textosLeidos >= 25, 'debían releerse al menos 25 celdas de texto y se releyeron ' + textosLeidos);
+});
+
+// Barrido con semilla fija: valores normales, de 308, 309 y 401 dígitos, negativos, decimales con coma y textos, en PI y en BCG.
+function generador3(semilla) {
+  let a = semilla >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const solapadas3 = (a, b) => a.s.r <= b.e.r && b.s.r <= a.e.r && a.s.c <= b.e.c && b.s.c <= a.e.c;
+
+prueba('X.63', 'Barrido de PI y BCG (FE.14, semilla 20261212): ninguna celda no finita ni de error ni de texto vacío, y en PI toda celda lleva estilo y ninguna combinada es de una celda ni se solapa', (esperar) => {
+  esperar(errorEntorno3 === null, 'no se pudo cargar el entorno: ' + errorEntorno3);
+  if (errorEntorno3 !== null) return;
+  const azar = generador3(20261212);
+  const elegir = (lista) => lista[Math.floor(azar() * lista.length)];
+  const valoresPI = ['5', '12.5', '0', '-3', '2,5', '7.25', '100', 'abc', '', DIGITOS_308, DIGITOS_309, DIGITOS_401];
+  const escalas = [9, 5, 3, 1, 2.5, 0, -1, 1e307, 1e308];
+  const ingresos = ['500', '300', '150', '50', '1234,56', '0', DIGITOS_308, DIGITOS_309, '-3'];
+  const utilidades = ['100', '30', '-5', '0', '0,125', DIGITOS_308, DIGITOS_309];
+  const participaciones = ['1.80', '0.40', '2,5', '1.5', '0.3', '0'];
+  const crecimientos = ['15', '12', '-3.5', '0', '4', DIGITOS_308];
+  const fallas = [];
+  let exportadas = 0;
+  let conExtremos = 0;
+  const comprobarPI = (libro, donde) => {
+    celdasDe3(libro).forEach((c) => {
+      if (c.celda.s === undefined || c.celda.s === null || typeof c.celda.s !== 'object') fallas.push(donde + ', hoja ' + c.hoja + ', celda ' + c.direccion + ': no lleva estilo');
+    });
+    libro.SheetNames.forEach((hoja) => {
+      const combinadas = libro.Sheets[hoja]['!merges'] || [];
+      combinadas.forEach((m, i) => {
+        if (m.s.r === m.e.r && m.s.c === m.e.c) fallas.push(donde + ', hoja ' + hoja + ': hay una combinada de una celda (fila ' + (m.s.r + 1) + ', columna ' + (m.s.c + 1) + ')');
+        combinadas.slice(i + 1).forEach((otra) => { if (solapadas3(m, otra)) fallas.push(donde + ', hoja ' + hoja + ': dos combinadas se solapan (filas ' + (m.s.r + 1) + ' y ' + (otra.s.r + 1) + ')'); });
+      });
+    });
+  };
+  const comprobarLibro = (libro, donde) => {
+    celdasMalas3(libro, donde).forEach((f) => fallas.push(f));
+    celdasDe3(libro).forEach((c) => { if (c.celda.t === 's' && c.celda.v === '') fallas.push(donde + ', hoja ' + c.hoja + ', celda ' + c.direccion + ': es una celda de texto vacía'); });
+  };
+  for (let i = 1; i <= 150; i++) {
+    const usados = [];
+    const pon = (lista, prob) => { if (azar() < prob) { const v = elegir(lista); usados.push(v); return v; } return undefined; };
+    const donde = 'PI, variante ' + i;
+    const salida = exportarPI3((pi) => {
+      pi.objetivos.forEach((o) => { const v = pon(valoresPI, 0.35); if (v !== undefined) o.importancia = v; });
+      pi.iniciativas[0].actividades.forEach((act) => {
+        const d = pon(valoresPI, 0.3); if (d !== undefined) act.duracion = d;
+        act.avances.forEach((av) => { const p = pon(valoresPI, 0.3); if (p !== undefined) av.porcentaje = p; });
+      });
+      const f = pon(escalas, 0.2); if (f !== undefined) pi.escala = { fuerte: f, moderada: elegir(escalas), debil: elegir(escalas) };
+    });
+    if (salida === null) continue;
+    exportadas++;
+    if (usados.some((v) => typeof v === 'string' && v.length >= 308)) conExtremos++;
+    comprobarLibro(salida.libro, donde);
+    comprobarPI(salida.libro, donde);
+    if (!salida.intactos) fallas.push(donde + ': el Exportador cambió los datos o el resultado');
+  }
+  let exportadasBCG = 0;
+  for (let i = 1; i <= 150; i++) {
+    const usados = [];
+    const pon = (lista) => { const v = elegir(lista); usados.push(v); return v; };
+    const cuantas = 2 + Math.floor(azar() * 3);
+    const datos = { tamanoPor: elegir(['ingresos', 'utilidades']), divisiones: Array.from({ length: cuantas }, (_, k) => ({
+      nombre: 'D' + (k + 1), ingresos: pon(ingresos), utilidades: pon(utilidades), participacionRelativa: pon(participaciones), crecimiento: pon(crecimientos)
+    })) };
+    const donde = 'BCG, variante ' + i;
+    const salida = exportarMatriz3('BCG', datos);
+    if (salida.libro === null) continue;
+    exportadasBCG++;
+    if (usados.some((v) => v.length >= 308)) conExtremos++;
+    comprobarLibro(salida.libro, donde);
+    if (!salida.intactos) fallas.push(donde + ': el Exportador cambió los datos o el resultado');
+  }
+  informarLimitado(esperar, fallas);
+  esperar(exportadas + exportadasBCG >= 150, 'debían exportarse al menos 150 variantes y se exportaron ' + (exportadas + exportadasBCG) + ' (PI ' + exportadas + ', BCG ' + exportadasBCG + ')');
+  esperar(exportadas >= 100 && exportadasBCG >= 30, 'el barrido debía cubrir al menos 100 variantes de PI y 30 de BCG y cubrió ' + exportadas + ' y ' + exportadasBCG);
+  esperar(conExtremos >= 60, 'debían usarse valores de 308 o más dígitos en al menos 60 variantes y se usaron en ' + conExtremos);
+});
+
+// ---------------------------------------------------------------------------
 let fallidas = 0;
 resultados.forEach((r) => {
   console.log((r.ok ? 'OK    ' : 'FALLA ') + r.id.padEnd(4) + ' ' + r.descripcion);

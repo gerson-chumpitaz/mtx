@@ -5957,6 +5957,11 @@ Pruebas automáticas:
 | FE.7. Decimales | Toda celda con valor no entero lleva formato de dos decimales y conserva su valor completo; los enteros no llevan formato de decimales. |
 | FE.8. Anchos y combinadas | Cada columna mide entre 10 y 46 caracteres; en PI las bandas de título están combinadas a lo ancho de su bloque; en las demás matrices no hay celdas combinadas. Se prueba también con un caso incompleto, en el que faltan bloques. |
 | FE.9. Alineación | Las columnas N.º y de posición están centradas. |
+| FE.10. Tecleados no finitos | Un valor tecleado que `Number()` vuelve infinito (por ejemplo 401 dígitos) se escribe en Datos como el texto tecleado y no como número; uno finito de 308 dígitos sigue siendo número. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
+| FE.11. RADAR no finito | Una calificación de 401 dígitos con estado ok sale en Datos como el texto tecleado y las otras 55 no cambian. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
+| FE.12. Guardián | Una función recorre las filas de Datos y de Resultados de las nueve matrices y reemplaza en sitio todo número no finito por su texto ("Infinity", "-Infinity" o "NaN"), sin tocar números finitos, textos, null, booleanos ni la propiedad `bloques` de PI, y sin cambiar los datos ni el resultado. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
+| FE.13. Ida y vuelta | Esos libros, escritos y releídos, traen las celdas de texto como tipo s, ninguna celda de error y el mismo rango. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
+| FE.14. Barrido | Un barrido con semilla fija de PI y BCG con valores normales y extremos no produce celdas no finitas, de error ni de texto vacío, y en PI toda celda lleva estilo y ninguna combinada es de una celda ni se solapa. [AGREGADO en la Construction II, commit 3, 2026-12-10] |
 
 Casos manuales:
 
@@ -6069,6 +6074,8 @@ En `hojasExportacion`, una variable de AE sin marca (`null`) escribe una cadena 
 ## Construction II del requisito transversal: formato de las exportaciones a Excel
 
 Objetivo de esta fase: agregar el formato (estilos, anchos y colores) a las exportaciones sin cambiar los valores que se escriben. El commit 1 no agrega ningún estilo: corrige un defecto del Exportador de AE y lo deja vigilado por la instantánea. Las mediciones son de Claude Code, hechas el 2026-12-10 con las herramientas de la sesión.
+
+**Nota sobre el plan de la fase.** El plan de la Construction II pasó de cuatro a cinco commits. El commit 1 (arreglo de AE sin marca y vigilancia en la instantánea) y el commit 2 (capa de estilos de PI) están hechos. El commit 3 corrige los números no finitos, un defecto que ya existía y que el juez reprodujo. El commit 4 aplica los estilos a las otras ocho matrices. El commit 5 reúne las pruebas finales y el registro. El texto de "Fases siguientes" de la Elaboration no se cambió.
 
 ### Commit 1: arreglo de AE sin marca y vigilancia en la instantánea
 
@@ -6186,7 +6193,7 @@ Con cada cambio falló solo lo indicado (X.52 y X.54 en el primero) y el resto p
 
 **Revisión adversarial antes de confirmar.** Un subagente con contexto nuevo, al que se le dieron D1 a D4 de este archivo, H1 a H3, la función del mapa y la lista de pruebas, informó que ningún caso de PI alcanzable rompe las reglas a a k de la tarea 4 ni las invariantes (pureza, celdas que existen, nada oculto por una combinada, rango y valores intactos). Lo sustentó con un verificador propio sobre D-PI4 y unos 1 800 estados de PI generados al azar (0 fallas y 0 excepciones; en 1 500 de ellos aparecieron los 7 bloques de Datos y los 8 de Resultados y hubo 74 empates en el primer lugar), con casos extremos a mano (30 iniciativas, un objetivo y una iniciativa, tres iniciativas empatadas, textos de 5 000 caracteres y de 900 saltos de línea) y con la ida y vuelta. Es un informe del subagente, no una medición propia de Claude Code; no se cambió nada a raíz de la revisión.
 
-**Hallazgo existente que no se corrige aquí.** El mismo subagente reportó, y se reprodujo, que un valor numérico demasiado largo llega al libro como número infinito: partiendo de la guía D-PI4, con `objetivos[0].importancia` igual a 400 nueves, `aNumero` devuelve `Infinity`, `hojasExportacionPI` lo escribe y la celda C3 de la hoja Datos sale con `v` igual a `Infinity` (la hoja Resultados no trae ninguna celda no finita). No lo causa esta fase: `hojasExportacionPI` no cambió y el campo no tiene longitud máxima. La capa de estilos solo le pone el formato 0.00 y mide su ancho como "Infinity" (8 caracteres). [VERIFICAR] qué hace Excel con un archivo que trae `Infinity` como valor numérico; el generador de la instantánea rechaza celdas no finitas, pero ningún caso las produce. Propuesta: tratarlo en un commit aparte, que escriba el texto en lugar del número cuando el valor no sea finito.
+**Hallazgo existente que no se corrige aquí.** El mismo subagente reportó, y se reprodujo, que un valor numérico demasiado largo llega al libro como número infinito: partiendo de la guía D-PI4, con `objetivos[0].importancia` igual a 400 nueves, `aNumero` devuelve `Infinity`, `hojasExportacionPI` lo escribe y la celda C3 de la hoja Datos sale con `v` igual a `Infinity` (la hoja Resultados no trae ninguna celda no finita). No lo causa esta fase: `hojasExportacionPI` no cambió y el campo no tiene longitud máxima. La capa de estilos solo le pone el formato 0.00 y mide su ancho como "Infinity" (8 caracteres). [VERIFICAR] qué hace Excel con un archivo que trae `Infinity` como valor numérico; el generador de la instantánea rechaza celdas no finitas, pero ningún caso las produce. Propuesta: tratarlo en un commit aparte, que escriba el texto en lugar del número cuando el valor no sea finito. [RESUELTO en la Construction II, commit 3, 2026-12-10: los tecleados no finitos se escriben como texto en Datos y un guardián final deja el texto "Infinity", "-Infinity" o "NaN" en cualquier celda no finita; ver el commit 3 más abajo.]
 
 **Lo que no cambió.** El contenido del script `sheetjs` (SHA-256 `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c`); ningún valor, posición de celda ni rango de ningún caso (lo comprueban la instantánea y la comparación con HEAD de arriba); las otras ocho matrices (sin estilos, sin anchos, sin combinadas); `tests/instantanea_exportacion.json` (SHA-256 `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1`, 28 casos); las pruebas existentes salvo las comparaciones de la regla H4 y los dos comentarios. No hay paneles inmovilizados.
 
@@ -6208,3 +6215,93 @@ Con cada cambio falló solo lo indicado (X.52 y X.54 en el primero) y el resto p
 6. **[VERIFICAR] Excel de escritorio.** No se abrió ningún archivo en Excel. Solo se comprobó que la librería escribe y relee los libros, y el contenido de `styles.xml` y de la hoja de un caso.
 7. **[VERIFICAR] Textos de estado de D4.** D4 nombraba "Inválido" entre los textos en rojo, y el Exportador de PI no escribe ese texto (escribe "Inválida" y los demás de la tabla); la lista de arriba es la que sale de `ETIQUETAS_EXPORTAR_PI` y de la propuesta del juez.
 8. **[VERIFICAR] El JSON de la instantánea no tiene los formatos ni las propiedades de hoja de PI.** Quien regenere el JSON con `--escribir` los guardará en los seis casos de PI; el aviso está en el encabezado del generador.
+
+### Commit 3: números no finitos
+
+Corrige un defecto que ya existía, que el juez reprodujo y que el commit 2 dejó registrado como hallazgo: el Exportador podía escribir `Infinity`, `-Infinity` o `NaN` en una celda numérica. No cambia ninguna pantalla, ningún cálculo, la instantánea, los estilos de PI ni el script de la librería. Las mediciones son de Claude Code, del 2026-12-10, con un script temporal fuera del repositorio sobre 478b42a (copia de `git archive`) y sobre el árbol de trabajo.
+
+**Qué se reprodujo de los hechos del juez**
+
+| Hecho | Resultado de la reproducción |
+|---|---|
+| H1. `aNumero` convierte con `Number()` cualquier cadena de dígitos | Se reproduce, con un matiz. Medido: 1 seguido de 307 ceros (308 dígitos) da 1e+307; 1 seguido de 308 ceros (309 dígitos, 1e308) da 1e+308, finito; 1 seguido de 309 ceros (310 dígitos) da Infinity; 2 seguido de 308 ceros (309 dígitos) da Infinity; 401 dígitos da Infinity. El límite lo marca el valor (cerca de 1.797693e308) y no la cantidad de dígitos: el enunciado de H1 decía a la vez que 309 dígitos dan Infinity y que 1e308, de 309 dígitos, es finito. |
+| H2. Dos lugares escriben ese Infinity como número | Se reproduce: la función local `numero` de `hojasExportacionPI` (celda C3 de Datos con una importancia de 401 dígitos) y la rama RADAR de `hojasExportacion` (celda E2 de Datos con una calificación de 401 dígitos). |
+| H3. `redondear` desborda con entradas finitas | Se reproduce: `redondear(2e307, 6)` da Infinity, `redondear(1.79e302, 6)` da 1.79e+302 y `redondear(1.8e302, 6)` da Infinity; el umbral medido queda entre 1.79e302 y 1.8e302. No se corrige. |
+| H4. Celdas no finitas por caso | Se reproducen las diez filas. PI con 401 dígitos en la importancia: Datos C3. PI con importancia 1e308 en el objetivo 1: Resultados B4, C9, F16 y F17. PI con las tres importancias en 1e308: B4, C9, C10, C11, F15, F16 y F17. PI con la escala en 1e308: diez celdas de Resultados (B5, C15, E15, F15, C16, E16, F16, C17, E17 y F17). PI con porcentajes de avance en 1e308: G40, G41 y G42 dan Infinity y H40, H41 y H42 dan -Infinity. PI con esos porcentajes en 401 dígitos: Datos F38, F39 y F40 y Resultados F40, F41 y F42. PI con duración de 401 dígitos: Datos F31. BCG con dos divisiones de ingresos 1e307: Resultados B5. RADAR con 401 dígitos: Datos E2. Sin celdas no finitas: PI base, PI con duración 1e308 y BCG con ingresos 100. Todas con tipo n. |
+| H5. Las demás matrices no llegan al Exportador con entradas no finitas | Se reproduce. Con 401 dígitos en cada campo numérico, una a una, la evaluación da el estado `invalida` y la matriz no llega al Exportador: EFI (12 campos: peso y clasificación de seis factores), EFE (12), MPC (12: cuatro pesos y ocho clasificaciones), PEYEA (8 valores), MIE (24 campos de sus dos tablas) y AE (12 celdas de la matriz). Lo que no se midió: si algún cálculo de esas matrices puede desbordar con entradas válidas. |
+| H6. La instantánea no tiene celdas no finitas | Se confirma: los 28 casos siguen coincidiendo y el JSON no cambió. |
+| H7. Un `.map` pierde la propiedad `bloques` | Se confirma con la mutación (e) de más abajo: con `.map` la exportación de PI falla con "Cannot read properties of undefined (reading 'forEach')". |
+| H8. Reacción de Excel de escritorio a `<v>Infinity</v>` | No medida. [VERIFICAR] |
+
+Una corrección a H4: con 401 dígitos en los porcentajes de avance, las celdas F40, F41 y F42 de Resultados valían Infinity, y con este commit llevan el texto tecleado (no "Infinity"), porque la columna "% ejecutado" de Resultados sale de la misma función `numero` que Datos. La primera corrida verde (157 de 159) lo mostró: la expectativa de X.59 estaba mal escrita y se corrigió; no era un defecto del arreglo.
+
+**Decisiones**
+
+- **D1. Valores tecleados.** `numero` de `hojasExportacionPI` y la rama RADAR de `hojasExportacion` escriben un número solo si el número convertido es finito (`Number.isFinite`); en cualquier otro caso escriben el texto tecleado, como ya hacían con "abc". Datos conserva lo escrito. Las demás matrices no cambian.
+- **D2. Guardián final.** La función `sanearNoFinitos(filas)` recorre cada fila y reemplaza, en sitio, todo valor de tipo number que no sea finito por su texto (`String(valor)`: "Infinity", "-Infinity" o "NaN"). Se llama sobre `entrada` y sobre `salida` al final de `hojasExportacion`, antes del `return`, para las nueve matrices; por eso corre antes de que `exportarXLSX` calcule el mapa de estilos. No toca números finitos (el 0 y los negativos incluidos), textos, null, booleanos ni las propiedades del arreglo (la propiedad `bloques` de PI), y devuelve el mismo arreglo. No usa `.map`. Las filas de las nueve matrices se arman nuevas dentro de `hojasExportacion` (se leyó el código), y X.61 comprueba que `datos` y `resultado` quedan iguales a una copia hecha antes.
+- **D3. Texto de reemplazo.** No se traduce ni se explica: "Infinity", no "Infinito". Es la salida más simple y predecible.
+- **D4. Pantallas y cálculos.** No se cambió ninguna. Observación: la evaluación de PI da `casa.estado` igual a `invalida` con la importancia de 401 dígitos y `ok` con 1e308. Cómo se ve en pantalla no se observó, porque no se abrió el navegador.
+- **D5.** Ninguno de los 28 casos de la instantánea cambia, ni sus formatos, ni los estilos de PI.
+
+**Cambios en `index.html`** (cuatro lugares, nada más): la función nueva `sanearNoFinitos` (antes de `hojasExportacion`), la rama RADAR de `hojasExportacion` (comentario y condición), las dos llamadas al guardián al final de `hojasExportacion`, y la función local `numero` de `hojasExportacionPI`. `tests/instantanea_exportacion.js` solo agrega `sanearNoFinitos` a la lista que `cargarEntorno` expone a las pruebas (con guarda, para que sin la función la suite falle en una prueba y no en todas).
+
+**Pruebas nuevas.** Usan el estado y la evaluación reales y escriben los valores esperados a mano, sin leerlos de `index.html`.
+
+| Prueba | Qué comprueba |
+|---|---|
+| X.59 (FE.10) | PI con importancia, duración y porcentajes de avance de 401 dígitos: en Datos cada celda es la cadena tecleada (largo 401, tipo s) y ninguna celda del libro es un número no finito ni de error; una importancia de 308 dígitos sigue siendo el número 1e307. |
+| X.60 (FE.11) | RADAR con una calificación de 401 dígitos y estado ok: Datos E2 es el texto tecleado y las otras 55 calificaciones y las demás celdas de Datos quedan iguales. |
+| X.61 (FE.12) | Directa: filas a mano con Infinity, -Infinity, NaN, 1.5, 0, -2, vacío, null, "abc", true y "Infinity" como texto; solo cambian los tres primeros; mismo arreglo, mismas filas y propiedad `bloques` intacta; los finitos muy grandes quedan como números. Por el camino real: PI con las tres importancias, la escala y los porcentajes en 1e308 (con "-Infinity" en % restante) y BCG con ingresos 1e307; ninguna celda no finita y `datos` y `resultado` iguales a la copia previa. |
+| X.62 (FE.13) | Los libros de X.59 a X.61 se escriben con `XLSX.write` (binary) y se releen: las celdas de texto vuelven con tipo s y su texto, ninguna celda de tipo e y el mismo rango de cada hoja. |
+| X.63 (FE.14) | Barrido con semilla 20261212: hasta 150 variantes de PI y hasta 150 de BCG (se exportan las que la validación deja pasar; la prueba exige al menos 150 exportadas en total) con valores normales, de 308, 309 y 401 dígitos, negativos, decimales con coma y textos. Ninguna celda no finita ni de error ni de texto vacío; en PI toda celda lleva estilo y ninguna combinada es de una celda ni se solapa. |
+
+**Rojo previo.** Con las pruebas escritas y sin tocar `index.html`, la suite dio 154 de 159. Fallaron X.59 a X.63 y las 154 anteriores pasaron. Mensajes: X.59, "hoja Datos, celda C3: se esperaba el texto tecleado de 401 caracteres (tipo s) y salió el valor Infinity (tipo n)"; X.60, lo mismo en la celda E2; X.61, "falta la función sanearNoFinitos en index.html" y las celdas de Resultados con "se esperaba el texto "Infinity" (tipo s) y salió el valor Infinity (tipo n)"; X.62, las mismas celdas ya releídas; X.63, "PI, variante 1, hoja Datos, celda C3: es un número no finito (Infinity, tipo n)" y 427 diferencias más. Después del arreglo y de corregir la expectativa de F40 a F42 en X.59, la suite da 159 de 159 en tres corridas seguidas.
+
+**Verificación por acción** (copias temporales fuera del repositorio; en cada una fallan solo las pruebas que corresponden):
+
+| Cambio hecho | Pruebas que fallan y qué nombran |
+|---|---|
+| (a) PI vuelve a escribir Infinity como número | X.59 y X.62: Datos C3, se esperaba el texto tecleado de 401 caracteres y salió el texto "Infinity" (el guardián lo atrapa, pero ya no es lo tecleado) |
+| (b) RADAR vuelve a escribir Infinity como número | X.60 y X.62: Datos E2, con el mismo mensaje |
+| (c) Se quita la llamada al guardián | X.59, X.61, X.62 y X.63: Resultados B4 con el valor Infinity de tipo n; X.63, variante 3, Resultados G42 |
+| (d) El guardián convierte también números finitos mayores que 1e15 | X.59, X.61 y X.62: Datos C3 sale como el texto "1e+307" en lugar del número; X.61, los finitos grandes salieron como texto |
+| (e) El guardián crea arreglos nuevos con `.map` y se usa lo que devuelve | 46 pruebas fallan (113 de 159): X.40 a X.42, las 28 de X.43 y X.48 a X.63 salvo X.60, con "Cannot read properties of undefined (reading 'forEach')": se pierde `bloques` y la exportación de PI se rompe, y la instantánea entera no se puede regenerar |
+| (e2) Variante de (e) que conserva `bloques` pero devuelve arreglos nuevos | Solo X.61: "sanearNoFinitos debía devolver el mismo arreglo de filas y devolvió otro objeto" |
+
+**Revisión de propiedades.** Semilla 20270101, 100 variantes por matriz de las nueve (900 en total), con valores extremos (308, 309 y 401 dígitos, negativos, decimales con coma, textos y vacíos) mezclados en 0 a 3 campos numéricos de PI y en 0 a 2 de cada una de las otras, por el camino real. Cada libro se comparó con el que arma 478b42a para los mismos datos (celda por celda: tipo, valor, formato, estilo, rango, anchos, alturas, combinadas y nombre de archivo). Llegaron al Exportador 517 variantes; las 383 restantes las rechaza la validación, igual que antes. Resultado:
+
+| Matriz | Exportadas | Sin no finitas en 478b42a (idénticas ahora) | Con no finitas en 478b42a | Celdas que pasaron de número a texto |
+|---|---|---|---|---|
+| BCG | 72 | 67 de 67 | 5 | 5 |
+| EFI | 40 | 40 de 40 | 0 | 0 |
+| EFE | 38 | 38 de 38 | 0 | 0 |
+| MPC | 39 | 39 de 39 | 0 | 0 |
+| PEYEA | 39 | 39 de 39 | 0 | 0 |
+| MIE | 35 | 35 de 35 | 0 | 0 |
+| AE | 54 | 54 de 54 | 0 | 0 |
+| RADAR | 100 | 82 de 82 | 18 | 18 |
+| PI | 100 | 78 de 78 | 22 | 126 |
+| Total | 517 | 472 de 472 | 45 | 149 |
+
+Diferencias inesperadas: 0. En las 45 variantes con celdas no finitas, la única diferencia es que esas 149 celdas pasaron de número no finito a texto (el texto tecleado o "Infinity", "-Infinity", "NaN"), el rango no cambió en ninguna hoja de ninguna variante, y en las hojas donde no cambió ninguna celda tampoco cambiaron anchos, alturas ni combinadas.
+
+**Cifras.**
+
+| Qué | Antes (478b42a) | Después |
+|---|---|---|
+| Suite `node tests/elaboration1.test.js` | 154 de 154 | 159 de 159 |
+| Tamaño de `index.html` | 677 604 bytes | 679 138 bytes (más 1 534 bytes) |
+| SHA-256 de `index.html` | `961e221444f0630c48a9336036204efb8459107f96a1926e9894f8ef8b7c4e25` | `fbaaa3aa528168d466fe004b4d16ab974def8564f3fc3658cd5cc3eb2038fe15` |
+| SHA-256 de `tests/instantanea_exportacion.json` | `47a56ec1cda9540da28558ac7e6eefd02871e25dca2b4d164f955134db06ebe1` | el mismo (28 casos, no se regeneró) |
+| SHA-256 del contenido del script `sheetjs` | `575d383e327c74ae406ccb2d88edb050acdc5dc0fff9929ce3e070ccbf4f200c` | el mismo |
+
+**Lo que no cambió.** El script de la librería, `MotorCalculo`, `Validador`, `redondear`, `aNumero`, las pantallas, el JSON de la instantánea (el comando `--tabla` de la instantánea se corrió dos veces con la misma salida, y no se usó `--escribir`), los estilos de PI y las otras ocho matrices.
+
+**Puntos [VERIFICAR] de este commit.**
+
+1. **[VERIFICAR] Excel de escritorio.** Cómo reacciona a `<v>Infinity</v>` no se midió y ya no se escribe. Tampoco se probó en Excel un libro con una celda de texto de 401 caracteres ni con los textos "Infinity" y "-Infinity". No se abrió ningún archivo en Excel.
+2. **[VERIFICAR] Redacción del texto de reemplazo (D3).** Queda "Infinity", "-Infinity" y "NaN"; la redacción que prefiera la persona está por decidir.
+3. **[VERIFICAR] `redondear` desborda.** Con valores desde unos 1.8e302 `redondear(valor, 6)` da Infinity (medido entre 1.79e302 y 1.8e302). No se corrigió, por estar fuera del alcance; los cálculos de Resultados siguen dando Infinity en esos casos y ahora el libro lo escribe como texto.
+4. **[VERIFICAR] Las demás matrices con cálculos que desborden.** Por el camino real solo se probaron PI y BCG con entradas finitas que desbordan. Las otras matrices solo se barrieron con entradas que la validación deja pasar (sin celdas no finitas en ninguna). Que ningún cálculo de EFI, EFE, MPC, PEYEA, MIE o AE pueda desbordar con entradas válidas es una lectura, no una medición.
+5. **[VERIFICAR] Pantalla.** No se observó cómo muestra la aplicación estos valores; solo se midió el estado de la evaluación de PI (D4).
+6. **[VERIFICAR] La lista de H1.** El enunciado del juez sobre los 309 dígitos se contradice; la medición de arriba es la que vale, y queda por confirmar que el juez la acepta.

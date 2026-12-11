@@ -39,7 +39,7 @@ function cargarEntorno() {
   contextoXLSX.XLSX.writeFile = (libro, nombre) => { capturas.push({ libro, nombre }); };
   const contexto = vm.createContext({ console, XLSX: contextoXLSX.XLSX });
   const app = vm.runInContext(
-    scriptPorId(html, 'app') + '\n;({ Exportador, evaluarMatriz, evaluarExportacionPI, piVacio, hojasExportacion, mapaDeEstilos: mapaDeEstilos, aplicarEstilos: aplicarEstilos, ESTILOS_EXPORTACION: ESTILOS_EXPORTACION, fijarEstado: (nuevo) => { estado = nuevo; } });',
+    scriptPorId(html, 'app') + '\n;({ Exportador, evaluarMatriz, evaluarExportacionPI, piVacio, hojasExportacion, mapaDeEstilos: mapaDeEstilos, aplicarEstilos: aplicarEstilos, ESTILOS_EXPORTACION: ESTILOS_EXPORTACION, sanearNoFinitos: (typeof sanearNoFinitos === "function" ? sanearNoFinitos : undefined), fijarEstado: (nuevo) => { estado = nuevo; } });',
     contexto
   );
   return { app, capturas, XLSX: contextoXLSX.XLSX };
