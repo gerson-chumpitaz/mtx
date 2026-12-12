@@ -720,6 +720,14 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       <div class="resultados"></div>
       <div class="grafico"></div>
     </section>
+
+    <section id="matriz-pe" class="matriz" data-matriz="PE" hidden>
+      <h2>PE</h2>
+      <div class="formulario"></div>
+      <div class="errores"></div>
+      <div class="resultados"></div>
+      <div class="grafico"></div>
+    </section>
   </main>
 
   <!-- Construction III: librería de generación de .xlsx embebida aquí, sin CDN [VERIFICAR] -->
@@ -744,6 +752,18 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
     }
 
     function esPorcentajeValido(valor) {
+      // Construction II/III
+    }
+
+    // Ayudantes compartidos de PE (Construction II/III): los usan el Validador y el Motor de Cálculo, para que no puedan discrepar.
+    // ladoDelCorte aplica el corte fijo de 2.5 y devuelve "alto" (2.5 o más), "bajo" (un número menor que 2.5) o null (sin clasificación numérica);
+    // lo usan calcularVariables y calcularFLOR. umbralPorDefecto devuelve 2.5 para "rojo", 3 para "amarillo" y 3.5 para "verde";
+    // lo usan calcularSemaforo y listarAdvertencias
+    function ladoDelCorte(clasificacion) {
+      // Construction II/III
+    }
+
+    function umbralPorDefecto(color) {
       // Construction II/III
     }
 
@@ -787,6 +807,9 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       },
       validarEntrada(campo, valor, contexto) {
         // Construction II/III (devuelve un ResultadoEntrada { valido, mensaje }; campo es "escala", "duracion", "fechaAvance" o "porcentajeAvance"; ver "Forma de ResultadoEntrada" en Construction I del Módulo 4)
+      },
+      listarAdvertencias(hoja, datos) {
+        // Construction II/III (devuelve un ResultadoAdvertencias, que incluye los errores visibles de un dato guardado con nivel "error"; ver "Forma de ResultadoAdvertencias" en Construction I del Módulo 5, Parte A)
       }
     };
 
@@ -826,6 +849,33 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       },
       calcularSeguimiento(actividad, avances) {
         // Construction II/III (devuelve un ResultadoSeguimiento; ver "Forma de ResultadoSeguimiento" en Construction I del Módulo 4)
+      },
+      calcularEvaluacion(hoja, datos) {
+        // Construction II/III (devuelve un ResultadoEvaluacion de una de las hojas Misión, Visión, Valores, EFI o EFE; ver "Forma de ResultadoEvaluacion" en Construction I del Módulo 5, Parte A)
+      },
+      calcularSemaforo(total, umbrales, tipo) {
+        // Construction II/III (devuelve un ResultadoSemaforo; ver "Forma de ResultadoSemaforo" en Construction I del Módulo 5, Parte A)
+      },
+      prorratear(pesos) {
+        // Construction II/III (devuelve un ResultadoProrrateo y no guarda nada; ver "Forma de ResultadoProrrateo" en Construction I del Módulo 5, Parte A)
+      },
+      usarPromedios(filas) {
+        // Construction II/III (devuelve un ResultadoPromedios y no guarda nada; ver "Forma de ResultadoPromedios" en Construction I del Módulo 5, Parte A)
+      },
+      calcularVariables(efi, efe) {
+        // Construction II/III (devuelve un ResultadoVariables para el Resumen de variables; ver "Forma de ResultadoVariables" en Construction I del Módulo 5, Parte A)
+      },
+      calcularFLOR(objetivo, efi, efe, cruces) {
+        // Construction II/III (devuelve un ResultadoFLOR de un objetivo estratégico; ver "Forma de ResultadoFLOR" en Construction I del Módulo 5, Parte A)
+      },
+      calcularValidacion(objetivos, adn, alineamientos) {
+        // Construction II/III (devuelve un ResultadoValidacionADN; ver "Forma de ResultadoValidacionADN" en Construction I del Módulo 5, Parte A)
+      },
+      calcularFinales(objetivos, adn, alineamientos, generales, alineamientosGenerales) {
+        // Construction II/III (devuelve un ResultadoFinales; ver "Forma de ResultadoFinales" en Construction I del Módulo 5, Parte A)
+      },
+      calcularEstadoFinal(finales) {
+        // Construction II/III (devuelve un ResultadoEstadoFinal; ver "Forma de ResultadoEstadoFinal" en Construction I del Módulo 5, Parte A)
       }
     };
 
@@ -850,6 +900,9 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       },
       dibujarCronograma(resultado) {
         // Construction II/III (solo pinta lo que trae ResultadoCronograma: encabezados, domingos en rojo, barras ya recortadas y resaltado de la fila resumen)
+      },
+      dibujarSemaforo(resultado) {
+        // Construction II/III (solo pinta lo que trae ResultadoSemaforo y no dibuja nada con estado "sinEvaluar")
       }
     };
 
@@ -861,6 +914,7 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
         // Construction II/III (si el estado guardado no trae datos.AE, devolver AE vacío; sin cambio de versión del formato)
         // Construction II/III (igual para RADAR: si el estado guardado no trae datos.RADAR, devolver RADAR con 56 null)
         // Construction II/III (igual para PI: si el estado guardado no trae datos.PI, o lo trae dañado, devolver piVacio(); normalizar datos.PI.iniciativaElegida a null; sin cambio de versión del formato)
+        // Construction II/III (igual para PE: si el estado guardado no trae datos.PE, devolver peVacio(); si trae datos.PE.parteA dañada (peValido comprueba solo la forma), reemplazarla por la Parte A vacía sin tocar los otros módulos; normalizar etapaActiva a 1 si no es un número de 1 a 11; corregir siguienteId al mayor identificador más 1 si es menor o igual que algún identificador existente; sin cambio de versión del formato)
       },
       limpiar() {
         // Construction II/III
@@ -919,6 +973,53 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
 
     function guardarEstado(estado) {
       // Construction II/III (aviso provisional si falla: "No se pudo guardar; exporte sus datos antes de cerrar")
+    }
+
+    // Auxiliares privadas de la Vista para PE (Construction II/III). Hay una función de renderizado por familia de pantallas y no una por etapa (CD2 y CD16):
+    // formularioIdentidad dibuja Objetivos Generales e Información General (A1 y A2); formularioEvaluacion y resultadosEvaluacion sirven a Misión, Visión, Valores, EFI y EFE,
+    // con el parámetro hoja; resultadosVariables construye el Resumen de variables; formularioLista dibuja los objetivos estratégicos y los dos ADN;
+    // formularioFLOR dibuja el Análisis FLOR; formularioAlineamiento dibuja los alineamientos y las respuestas de A9 a A11;
+    // pantallaFinal dibuja la lista final y la hoja final, de solo lectura. evaluarPE reemplaza a evaluarMatriz para PE: llama a listarAdvertencias y al Motor de Cálculo por hoja.
+    // quitarElemento es la función pura de CD7: devuelve un estado nuevo sin el elemento y sin sus marcas, sin modificar el recibido; tipo es "criterioMision", "criterioVision",
+    // "valor", "factorEFI", "factorEFE", "objetivoGeneral", "objetivoEstrategico", "adnMision" o "adnVision", e indice es la posición del elemento en su lista, desde 0
+    function formularioIdentidad(datos) {
+      // Construction II/III
+    }
+
+    function formularioEvaluacion(hoja, datos) {
+      // Construction II/III
+    }
+
+    function resultadosEvaluacion(hoja, resultado) {
+      // Construction II/III
+    }
+
+    function resultadosVariables(resultado) {
+      // Construction II/III
+    }
+
+    function formularioLista(hoja, datos) {
+      // Construction II/III
+    }
+
+    function formularioFLOR(datos, resultado) {
+      // Construction II/III
+    }
+
+    function formularioAlineamiento(hoja, datos, resultado) {
+      // Construction II/III
+    }
+
+    function pantallaFinal(datos, resultado) {
+      // Construction II/III
+    }
+
+    function evaluarPE(estado) {
+      // Construction II/III
+    }
+
+    function quitarElemento(estado, tipo, indice) {
+      // Construction II/III
     }
 
     // La Vista es el único orquestador: llama a los otros cinco objetos.
@@ -9398,3 +9499,94 @@ Esta corrida deja las decisiones CD1 a CD13, la corrección 6, las pruebas PA.36
 No se modificó `index.html` ni `tests`. La suite (`node tests/elaboration1.test.js`, sobre el árbol de trabajo) da 174 de 175 comprobaciones correctas y el único fallo es X.1, que compara el primer diagrama de clases de este documento con `index.html`; la Elaboration II de la Parte A lo editó y es el estado esperado. X.1 sigue en rojo durante toda la Construction I y vuelve a verde en la Construction II, cuando se implementen los métodos (CD1). Esta sección no agrega bloques mermaid.
 
 Estado de la publicación, según el juez: la Inception (26ab300), la primera corrida (01e0402) y la segunda corrida (29afdd6) de la Elaboration I están publicadas, y el sitio sirve c9edbe6. Hay cuatro commits locales sin publicar: 326ecde (el registro de la publicación del requisito), 2b3a023 y f34c747 (las dos corridas de la Elaboration II de la Parte A) y el de esta corrida, cuyo hash no se escribe aquí porque aún no existe.
+
+## Construction I del Módulo 5, Parte A: Plan Estratégico (PE-BSC), segunda corrida
+
+Objetivo de la fase: cerrar la Construction I de la Parte A de PE-BSC. Esta segunda corrida extiende con stubs, sin comportamiento real, el esqueleto de la Construction I del Módulo 1 y registra las decisiones CD14 a CD22, con la resolución de los puntos 21 a 34 que la primera corrida dejó abiertos. Como la primera, es solo documentación en este archivo: no escribe código y no toca `index.html` ni la carpeta `tests`, y el esqueleto sigue viviendo dentro de este documento. Cumple CD1 y CD12: los stubs y esta sección van en un commit (el A) y la sincronización de las secciones anteriores va en otro (el B), que sigue a este. Las decisiones CD14 a CD22 son del juez y las aprobó Gerson, dueño del proyecto; aquí se registran con su razón y no se discuten. Lo que esta fase no resuelve se marca [VERIFICAR] y se consolida en "Puntos nuevos marcados [VERIFICAR] en esta fase".
+
+### Decisiones de esta corrida
+
+Siguen el prefijo CD de la primera corrida y su numeración, que llegó a CD13.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Cómo se parte la segunda corrida? | **CD14.** Dos commits. El A agrega los stubs al esqueleto de la Construction I del Módulo 1 (solo inserciones, salvo la coma que gana el cierre del método anterior en los tres objetos donde se agrega un método al final) y la sección nueva al final del documento. El B hace ediciones puntuales de secciones anteriores y de la línea 3. Ninguno toca `index.html` ni `tests`. Razón: es el precedente del Módulo 4 (346750b y a55b489) y cada commit queda revisable por separado. |
+| ¿Qué stubs agrega la Parte A? | **CD15.** 24 stubs y un comentario, todos con cuerpo vacío y el marcador "// Construction II/III". Van en la tabla "Dónde en el esqueleto, stub nuevo y tipo" de la subsección "2. Esqueleto del proyecto" de esta corrida. `peVacio` y `peValido` no llevan stub, como `piVacio` y `piValido`: se escriben en la Construction II junto con `cargar`. `guardarEstado` ya existe desde el Módulo 4 y se reutiliza. El Exportador no cambia, porque el contenido del Excel sigue abierto para la Construction II (CD10). Razón: es el patrón de la Construction I del Módulo 4. |
+| ¿Cómo se llaman las funciones de la Vista para PE? | **CD16.** Diez funciones sueltas, con estos nombres y parámetros definitivos: `formularioIdentidad(datos)` para A1 y A2; `formularioEvaluacion(hoja, datos)` y `resultadosEvaluacion(hoja, resultado)` para Misión, Visión, Valores, EFI y EFE; `resultadosVariables(resultado)` para el Resumen de variables; `formularioLista(hoja, datos)` para los objetivos estratégicos y los dos ADN; `formularioFLOR(datos, resultado)`; `formularioAlineamiento(hoja, datos, resultado)` para los alineamientos y las respuestas de A9 a A11; `pantallaFinal(datos, resultado)` para la lista final y la hoja final, de solo lectura; `evaluarPE(estado)`; y `quitarElemento(estado, tipo, indice)`, la función pura de CD7, que vive aquí porque solo la llama la Vista. Razón: CD2 pide funciones de renderizado por familia y no por etapa, y el nombre sigue la convención `formularioX` y `resultadosX` del Módulo 4. |
+| Puntos 27, 29, 30, 31 y 34. ¿Qué se decide sobre cada uno? | **CD17.** Punto 27: `ladoDelCorte` y `umbralPorDefecto` quedan como nombres definitivos. Punto 29: las casillas del FLOR y de los alineamientos usan `data-campo` con identificadores y no con posiciones: `flor.<idObjetivo>.<idVariable>`, `alineamientos.<idObjetivo>.<idAdn>` y `alineamientosGenerales.<idOrigen>.<idGeneral>`; el valor es booleano y la Vista agrega o quita el identificador de la lista; es la única excepción a los índices desde 0. Punto 30: el tipo de retorno de `calcularValidacion` pasa a llamarse `ResultadoValidacionADN` y `validar` conserva `ResultadoValidacion`; el diagrama se edita en el commit B. Punto 31: `validar` no tiene caso `"PE"`; `evaluarPE` llama a `listarAdvertencias` y al Motor por hoja, y los errores viajan por `listarAdvertencias` (CD5). Punto 34: `cargar` corrige un `siguienteId` menor o igual que algún identificador existente, dejándolo en el mayor identificador más 1 y sin descartar nada; si `siguienteId` no es un número, es forma dañada y se aplica CD6. Razón: son decisiones de diseño que no dependen de pantallas ni del libro. |
+| ¿Qué puntos siguen abiertos y adónde van? | **CD18.** Los puntos 22, 23 y 24 se contrastan con el libro, no con el profesor. Los puntos 25, 26, 32 y 33 son de diseño de pantallas y se resuelven en la Construction II. El punto 28 se mide en la Construction III. Siguen abiertos también los puntos 11, 13, 17 y 18 de la Elaboration II. Los puntos nuevos de esta corrida se numeran desde 35. Razón: cada uno depende de algo que esta fase no tiene: el libro, las pantallas o la medición en un navegador. |
+| Punto 21. ¿Se guarda `etapaActiva`? | **CD19.** Sí. Se mantiene en la forma del estado guardado y su normalización a 1 cuando no es un número de 1 a 11 (CD6). Razón: es un solo número, evita volver siempre a la etapa 1 tras recargar y sigue el precedente de `matrizActiva` y de `iniciativaElegida` (D7 del Módulo 4). |
+| ¿Qué se sincroniza en el commit B? | **CD20.** Catorce sustituciones exactas: la línea 3; en el Módulo 1, el comentario de navegación, los dos bullets de la correspondencia, el punto 6 y el comentario del stub de `validarEntrada`; la línea de `calcularValidacion` del diagrama de clases y el bullet de notas que habla de las firmas de la Parte A; cuatro textos de la primera corrida (la fila CD12, el ejemplo de Valores, la fila de la tabla de métodos con el encabezado de su forma, y el punto 30); y la frase de criterios, valores y factores del escenario PA-7 de la Elaboration II. E1, la precisión 5 y la corrección 3 no se tocan: son historia, y rige la corrección 6 (ED6). Razón: es el patrón del commit de sincronización del Módulo 4. |
+| ¿Cómo queda registrado lo que se corrige de la primera corrida? | **CD21.** En la subsección "Correcciones a la primera corrida", con dos entradas: la fila CD12 decía "una" y es "once" (error del juez), y el ejemplo de Valores de PA.9 hablaba de votos y mostraba promedio null. Las correcciones se aplican en el commit B. Razón: dejar rastro de qué se cambió y por qué. |
+| ¿Qué pasa con la suite? | **CD22.** Sigue en 174 de 175 con X.1 como único fallo, antes y después de cada commit. El commit B edita una línea del diagrama de clases, pero solo un tipo de retorno, y X.1 compara los nombres de método y el número de parámetros, no los tipos de retorno. Vuelve a verde en la Construction II (CD1). Razón: el cambio de nombre del tipo de retorno no altera lo que X.1 compara. |
+
+### 2. Esqueleto del proyecto
+
+No hay un bloque de código nuevo. Se extendió el esqueleto de la Construction I del Módulo 1 (arriba, en este documento) agregando solo estos stubs, en el lugar de cada componente que corresponde y con la convención de nombres ya usada (`calcularRadar`, `erroresRadar`, `formularioRadar`, `resultadosRadar`). Cada cuerpo queda vacío con el marcador "// Construction II/III". Son 24 stubs, más un comentario en `Persistencia.cargar`.
+
+| Dónde en el esqueleto | Stub nuevo | Tipo |
+|---|---|---|
+| `<main>`, después de la sección PI | `<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>` con el título "PE" y los cuatro contenedores `formulario`, `errores`, `resultados` y `grafico` | Contenedor HTML |
+| Después de `esPorcentajeValido` y antes de `erroresAE` | `ladoDelCorte(clasificacion)` y `umbralPorDefecto(color)` | Ayudantes compartidos (funciones sueltas): los usan `calcularVariables` y `calcularFLOR` el primero, y `calcularSemaforo` y `listarAdvertencias` el segundo |
+| `Validador`, después de `validarEntrada` | `listarAdvertencias(hoja, datos)` | Método público, ya definido en la Elaboration II de esta parte |
+| `MotorCalculo`, después de `calcularSeguimiento` | `calcularEvaluacion(hoja, datos)`, `calcularSemaforo(total, umbrales, tipo)`, `prorratear(pesos)`, `usarPromedios(filas)`, `calcularVariables(efi, efe)`, `calcularFLOR(objetivo, efi, efe, cruces)`, `calcularValidacion(objetivos, adn, alineamientos)`, `calcularFinales(objetivos, adn, alineamientos, generales, alineamientosGenerales)` y `calcularEstadoFinal(finales)` | Métodos públicos, ya definidos en la Elaboration II de esta parte |
+| `MotorGraficos`, después de `dibujarCronograma` | `dibujarSemaforo(resultado)` | Método público, ya definido en la Elaboration II de esta parte |
+| `Persistencia.cargar` | Solo un comentario: devolver `peVacio()` si el estado guardado no trae `datos.PE`, reemplazar una `datos.PE.parteA` dañada por la Parte A vacía, normalizar `etapaActiva` a 1 y corregir `siguienteId`, sin cambio de versión | Comentario |
+| Antes de `Vista`, después de `guardarEstado` | `formularioIdentidad(datos)`, `formularioEvaluacion(hoja, datos)`, `resultadosEvaluacion(hoja, resultado)`, `resultadosVariables(resultado)`, `formularioLista(hoja, datos)`, `formularioFLOR(datos, resultado)`, `formularioAlineamiento(hoja, datos, resultado)`, `pantallaFinal(datos, resultado)`, `evaluarPE(estado)` y `quitarElemento(estado, tipo, indice)` | Auxiliares privadas de la Vista (CD16) |
+
+Lo que no cambia en el esqueleto: los seis objetos y sus firmas públicas ya están en el diagrama de clases de la Elaboration II de la Parte A, y los stubs de `listarAdvertencias`, de los nueve métodos nuevos del Motor de Cálculo y de `dibujarSemaforo` las copian sin ninguna diferencia (CD4). `Vista`, `Persistencia` y `Exportador` no suman ningún método público. Las auxiliares privadas y los ayudantes compartidos son funciones sueltas del script, igual que `erroresAE` y `formularioAE`: no son métodos de los objetos y no modifican sus firmas. `peVacio` y `peValido` no llevan stub: se escriben en la Construction II junto con `cargar`, igual que `piVacio` y `piValido`. Las ediciones del diagrama de clases, de su nota y de las demás secciones anteriores se hacen en el commit de sincronización que sigue a esta fase.
+
+Dos detalles de los comentarios de los stubs. Los de los métodos del Motor de Cálculo remiten a la forma de su resultado en la primera corrida ("Forma de ResultadoX" en la Construction I del Módulo 5, Parte A); el de `calcularValidacion` remite a "Forma de ResultadoValidacionADN", cuyo encabezado se renombra en el commit de sincronización (CD17, punto 30). Y el comentario de `Persistencia.cargar` repite lo que ya dicen la forma del estado guardado de la primera corrida y CD6, CD17 y CD19, sin agregar ninguna regla nueva.
+
+### Correcciones a la primera corrida
+
+Dos textos de la primera corrida estaban equivocados. Se corrigen en el commit de sincronización, y esta subsección deja rastro de qué se cambió y por qué (CD21).
+
+1. **Fila CD12.** Decía que la cuenta de siglas pasa de diez a "una" donde corresponda. Debe decir "once": el discriminador `matriz` queda con once valores y la sigla nueva es `"PE"` (CD2). Fue un error del juez en la primera corrida.
+2. **Ejemplo de Valores de la prueba PA.9 en la forma de `ResultadoEvaluacion`.** Hablaba de votos y mostraba el promedio en null: con los votos de esa prueba los promedios no serían null, y sin votos el ejemplo no debía hablar de ellos. El texto corregido dice que el ejemplo es el de Valores sin votos, y pone entre paréntesis lo que pasaría con los votos de la prueba (promedios 2.5, 3.5 y 4.5, y los símbolos K, JJ y L sin cambio hasta que se usen los promedios).
+
+Además, el commit de sincronización pone al día tres textos de la primera corrida que hablaban del punto 30 como abierto: la fila de `calcularValidacion` de la tabla de métodos, el encabezado de su forma y el propio punto 30. No son correcciones sino la consecuencia de CD17, que lo resuelve.
+
+### Resolución de los puntos 21 a 34
+
+La tabla dice cómo queda cada punto [VERIFICAR] de la primera corrida de esta fase y dónde está lo que lo resuelve.
+
+| Punto | Resolución | Dónde |
+|---|---|---|
+| 21. `etapaActiva` en el estado guardado | Se guarda; se mantiene en la forma del estado y se normaliza a 1 si no es un número de 1 a 11. | CD19 |
+| 22. Textos de confirmación de "Eliminar" en el libro | Abierto; se contrasta con el libro, no con el profesor. | CD18 |
+| 23. Votos al eliminar un renglón en el libro | Abierto; se contrasta con el libro, no con el profesor. | CD18 |
+| 24. La macro de "Eliminar" de los criterios | Abierto; se contrasta con el libro, no con el profesor. | CD18 |
+| 25. Textos y colores de los símbolos de Valores | Abierto para la Construction II, con el diseño de pantallas. | CD18 |
+| 26. Cuenta de participantes en 0 al eliminar el único renglón | Abierto para la Construction II, con el diseño de pantallas. | CD18 |
+| 27. Nombres de las dos funciones compartidas | Resuelto: `ladoDelCorte` y `umbralPorDefecto` son definitivos. | CD17 |
+| 28. Capacidad: estimación frente a medición | Abierto; se mide en la Construction III. | CD18 |
+| 29. Ruta de las casillas en `data-campo` | Resuelto: identificadores y no posiciones, con valor booleano (la excepción se marca en el punto 36). | CD17 |
+| 30. Nombre repetido `ResultadoValidacion` | Resuelto: `calcularValidacion` devuelve `ResultadoValidacionADN` y `validar` conserva `ResultadoValidacion`. | CD17 |
+| 31. `validar` y la Parte A | Resuelto: `validar` no tiene caso `"PE"`; `evaluarPE` llama a `listarAdvertencias` y al Motor por hoja. | CD17 |
+| 32. Criterios de CD8 que ninguna prueba fija | Abierto para la Construction II, con el diseño de pantallas. | CD18 |
+| 33. Detalles de forma que ninguna prueba fija | Abierto para la Construction II, con el diseño de pantallas. | CD18 |
+| 34. `siguienteId` alterado | Resuelto: `cargar` lo corrige al mayor identificador más 1, sin descartar nada; si no es un número, es forma dañada (CD6). | CD17 |
+
+Siguen abiertos también los puntos 11, 13, 17 y 18 de la Elaboration II (CD18).
+
+### Puntos nuevos marcados [VERIFICAR] en esta fase
+
+Siguen la numeración de la primera corrida, que llegó al 34. Cada uno lleva su razón.
+
+35. **Parámetros y valores de `hoja` de las diez funciones de la Vista.** Los nombres de las diez funciones son definitivos (CD16), pero los parámetros y los valores que toma `hoja` en `formularioEvaluacion`, `resultadosEvaluacion`, `formularioLista` y `formularioAlineamiento` son provisionales hasta diseñar las pantallas en la Construction II. Razón: CD16 los fija sin pantallas que los pongan a prueba, de modo que el nombre es definitivo y el parámetro puede afinarse al diseñar las pantallas; afinar un parámetro no cambia ninguna decisión.
+36. **Excepción de `data-campo` con identificadores, y cómo el manejador de eventos valida el identificador que recibe.** Las casillas del FLOR y de los alineamientos se nombran con identificadores y no con posiciones (CD17), y es la única excepción a los índices desde 0. Qué hace el manejador de eventos cuando el identificador que lee de `data-campo` ya no pertenece a un elemento existente (por ejemplo, una pantalla que quedó vieja tras quitar un elemento) no está fijado por ninguna decisión ni prueba y se resuelve en la Construction II, con el diseño de pantallas. Razón: PA.35 fija qué hace el Motor con una marca que apunta a un elemento que no existe, no qué hace la Vista al recibir un identificador así.
+37. **Qué identificadores cuenta `cargar` para calcular el mayor.** CD17 dice que `cargar` deja `siguienteId` en el mayor identificador más 1, pero no dice si el mayor se busca solo entre los elementos de las listas o también entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, que pueden apuntar a elementos que ya no existen (PA.35). Razón: ninguna decisión ni prueba lo fija; se define en la Construction II, junto con `cargar`.
+38. **Qué devuelve `evaluarPE(estado)`.** CD16 la define como el evaluador propio de PE, que llama a `listarAdvertencias` y al Motor por hoja (CD17), pero ni esta fase ni la primera fijan la forma de lo que devuelve, como pasó con `evaluarPI` en el Módulo 4. Razón: depende del diseño de las pantallas y se define en la Construction II.
+
+Puntos para el profesor. Esta corrida no agrega ninguno: los puntos nuevos son de diseño y ninguna respuesta depende de lo que diga el profesor. Siguen abiertos P1 a P24 de la Inception y de la Elaboration I. Si alguno dependiera de él, se numeraría desde P25.
+
+### Estado de la fase
+
+La Construction I de la Parte A queda completa en dos corridas y sigue la Construction II. Esta corrida deja las decisiones CD14 a CD22, los 24 stubs y el comentario de `Persistencia.cargar` en el esqueleto de la Construction I del Módulo 1, las dos correcciones a la primera corrida, la resolución de los puntos 21 a 34 y los puntos nuevos 35 a 38. No se modificó `index.html` ni `tests`.
+
+La suite (`node tests/elaboration1.test.js`, sobre el árbol de trabajo) da 174 de 175 comprobaciones correctas y el único fallo es X.1, que compara los nombres de método y el número de parámetros del primer diagrama de clases de este documento con `index.html`; la Elaboration II de la Parte A lo editó y es el estado esperado. X.1 sigue en rojo durante toda la Construction I y vuelve a verde en la Construction II, cuando se implementen los métodos (CD1 y CD22).
+
+El commit de sincronización que sigue a esta fase edita una línea del diagrama de clases, el tipo de retorno de `calcularValidacion`. El constructor no pudo renderizar el diagrama porque `mmdc` no estaba disponible en su entorno y no se instaló; lo renderiza el juez. Esta sección no agrega bloques mermaid ni otros bloques de código.
+
+Estado de la publicación, según el juez: la Inception (26ab300), la primera corrida (01e0402) y la segunda corrida (29afdd6) de la Elaboration I están publicadas, y el sitio sirve c9edbe6. Hay seis commits locales sin publicar: 326ecde (el registro de la publicación del requisito), 2b3a023 y f34c747 (las dos corridas de la Elaboration II de la Parte A), 066f4cf (la primera corrida de la Construction I de la Parte A) y los dos de esta corrida, cuyos hashes no se escriben aquí porque aún no existen.
