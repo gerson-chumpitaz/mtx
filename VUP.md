@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0 y se verificó en esa dirección, según su Transition. El requisito transversal de formato de las exportaciones a Excel completó su Elaboration, su Construction I y su Construction II y está en su Transition. El repositorio tiene once commits locales sin publicar (los del requisito, los de la Parte A del Módulo 5 y el de este registro) y el sitio sigue en 7c7ef96. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A tiene registradas la Inception y la Elaboration I, en dos corridas, y sigue la Elaboration II; la Parte B no ha empezado.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada abiertos como límites conocidos. El repositorio tiene un commit local sin publicar, el de este registro, y el sitio sirve el contenido de c9edbe6. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A tiene registradas la Inception y la Elaboration I, en dos corridas, y sigue la Elaboration II; la Parte B no ha empezado.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -6749,7 +6749,7 @@ Quien ejecute CP-176 a CP-181 no debe marcar "No" porque Excel muestre 2.70 dond
 | 36 | Commit 6 | La versión de Excel de H4 no se anotó y los archivos del juez no están en el repositorio | Abierto. [ACTUALIZADO en la Transition del requisito, 2026-12-12: se registra la versión de Excel de la ejecución del 2026-12-12 (Microsoft 365 para empresas, versión 2611, compilación 20625.20174); la versión de Excel de la revisión de los archivos generados con Node (H4 de ese commit) sigue sin constar y los archivos siguen fuera del repositorio] |
 | 37 | Commit 6 | `sanearNoFinitos(entrada)` no es un mutante equivalente: BCG puede dejar un Infinity en la entrada y ninguna prueba falla sin la llamada | Abierto, no corregido (D8). [ACTUALIZADO en la Construction II, commit 7, 2026-12-11: el hueco lo cierra la prueba X.79; la suite pasa a 175] |
 | 38 | Commit 6 | En PI, un entero formateado puede fijar el ancho de una columna (1 o 2 caracteres de diferencia con importancias de 14 o más dígitos) | Cubierto por X.78; no es un defecto. |
-| 39 | Commit 6 | Los enteros de 21 dígitos o más (a partir de 1e21) quedan con un ancho menor que el texto completo; el tramo entre 1e30 y 1e43 es interpolado | Abierto, no corregido (D8). |
+| 39 | Commit 6 | Los enteros de 21 dígitos o más (a partir de 1e21) quedan con un ancho menor que el texto completo; el tramo entre 1e30 y 1e43 es interpolado | Abierto, no corregido (D8). [ACTUALIZADO en la parte 8 de la Transition del requisito, 2026-12-12: Gerson aceptó la recomendación del juez y lo deja como límite conocido, abierto, que no bloquea la publicación] |
 | 40 | Commit 6 | Las celdas que el texto de CP-177 y CP-178 no nombra (numeración, encabezados de la Casa, nombres de actividades y siete renglones de Seguimiento) las escribió Claude Code en X.76 | Abierto: conviene que el juez confirme esa transcripción. |
 | 41 | Commit 6 | La Referencia de CP-193 sale de lo que el código escribe con el estado en memoria (EFI y EFE en el orden de creación de CP-40 y CP-42; PEYEA con los valores de D5 4.1 y nombres "Factor n" porque CP-44 no los nombra); no se abrió en Excel | Abierto. [ACTUALIZADO en la Transition del requisito, 2026-12-12: el juez abrió en Excel los ocho archivos de las matrices de Gerson el 2026-12-12 sin mensaje de reparación, y la Referencia de CP-193 no se comparó línea por línea con lo visto; abierto en parte] |
 | 42 | Commit 6 | Lo que no se puede comprobar en memoria: avisos en pantalla, descarga, Vista protegida y el aspecto en Excel | Abierto: es la Transition. [ACTUALIZADO en la Transition del requisito, 2026-12-12: cubierto, con el alcance de la sección "Transition del requisito transversal: formato de las exportaciones a Excel", para Chrome (versión no registrada) y Excel 2611 por la ejecución del 2026-12-12; Edge y Firefox siguen sin cubrir] |
@@ -6853,7 +6853,7 @@ Puntos nuevos de este commit, numerados a continuación de los del commit 6:
 
 | N.º | Origen | Asunto | Estado |
 |---|---|---|---|
-| 43 | Commit 7 | H5: BCG acepta `participacionRelativa` de 401 dígitos (la validación solo exige un número mayor que 0, y Infinity lo es) y rechaza esa misma entrada en ingresos, utilidades y crecimiento | Abierto, no corregido (D5): no se sabe si es intencional; decide el juez con Gerson. |
+| 43 | Commit 7 | H5: BCG acepta `participacionRelativa` de 401 dígitos (la validación solo exige un número mayor que 0, y Infinity lo es) y rechaza esa misma entrada en ingresos, utilidades y crecimiento | Abierto, no corregido (D5): no se sabe si es intencional; decide el juez con Gerson. [ACTUALIZADO en la parte 8 de la Transition del requisito, 2026-12-12: Gerson aceptó la recomendación del juez y lo deja como límite conocido, abierto, que no bloquea la publicación] |
 | 44 | Commit 7 | En Datos de BCG, una participación relativa de 401 dígitos sale como el texto "Infinity" y no como el texto tecleado (de 401 caracteres), a diferencia de PI y RADAR, donde Datos conserva lo tecleado (X.59 y X.60) | Abierto: lo fija X.79 tal como es hoy; si se quisiera conservar lo tecleado, sería otra decisión. |
 | 45 | Commit 7 | Cómo trata Excel un número de 1e308 en una celda (caso B de X.79); no se midió | Abierto. |
 | 46 | Commit 7 | El barrido de la tarea 1(b) cubre un campo a la vez, con 401 dígitos y en el caso guía de cada matriz; combinaciones de campos, otras longitudes y otros casos no se midieron | Abierto. |
@@ -6867,7 +6867,7 @@ Puntos nuevos de este commit, numerados a continuación de los del commit 6:
 4. Que el juez autorice el push de los siete commits locales (3d6c4f0, 478b42a, 536126f, 0b96a0c, 69d2669, 6f2a70e y el de este cierre) y que Gerson lo ejecute.
 5. Que se verifique el sitio publicado después del push.
 
-**Estado de estos pasos al 2026-12-12 [ACTUALIZADO en la Transition del requisito].** Los pasos 1 y 2 se ejecutaron, con el alcance de la sección "Transition del requisito transversal: formato de las exportaciones a Excel" y sin Sí o No caso por caso: Gerson ejecutó la parte de navegador y dio una sola frase para los 14 casos, y el juez abrió los archivos en Excel. El paso 3 se hizo en Chromium y en los archivos de Gerson, y la decisión sobre los puntos 39 y 43 de la lista sigue pendiente. Los pasos 4 y 5 siguen pendientes, y los commits locales por publicar son once: los diez que lista esa sección más el de este registro.
+**Estado de estos pasos al 2026-12-12 [ACTUALIZADO en la Transition del requisito].** Los pasos 1 y 2 se ejecutaron, con el alcance de la sección "Transition del requisito transversal: formato de las exportaciones a Excel" y sin Sí o No caso por caso: Gerson ejecutó la parte de navegador y dio una sola frase para los 14 casos, y el juez abrió los archivos en Excel. El paso 3 se hizo en Chromium y en los archivos de Gerson, y la decisión sobre los puntos 39 y 43 de la lista sigue pendiente. Los pasos 4 y 5 siguen pendientes, y los commits locales por publicar son once: los diez que lista esa sección más el de este registro. [ACTUALIZADO en la parte 8, 2026-12-12: la decisión sobre los puntos 39 y 43 se tomó (límites conocidos, abiertos); los pasos 4 y 5 de la lista "Pasos pendientes de la Transition" que está justo encima de este párrafo (el paso 4 es el push y el paso 5 la verificación del sitio) se hicieron el 2026-12-12 según la parte 8; los once commits que este párrafo menciona quedaron publicados y el único commit local pendiente es el del registro de la parte 8.]
 
 ## Inception del Módulo 5, Parte A: Plan Estratégico (PE-BSC)
 
@@ -7991,7 +7991,7 @@ Objetivo de la fase: verificar el formato nuevo de las exportaciones en un naveg
 
 ### 1. Estado de la publicación
 
-Hay diez commits locales sin publicar, que Claude Code leyó el 2026-12-12 con `git log --oneline -10`, de más nuevo a más antiguo. El commit que agrega esta sección es el undécimo. `origin/master` local apunta a `7c7ef962b8bd88019fac5910920e741f8d38aca1` (7c7ef96) y `git rev-list --count origin/master..HEAD` dio 10 antes de ese commit; no se ejecutó `git fetch`. El sitio publicado sigue en 7c7ef96. El push está pendiente de la autorización del juez y esta fase no lo hizo.
+Hay diez commits locales sin publicar, que Claude Code leyó el 2026-12-12 con `git log --oneline -10`, de más nuevo a más antiguo. El commit que agrega esta sección es el undécimo. `origin/master` local apunta a `7c7ef962b8bd88019fac5910920e741f8d38aca1` (7c7ef96) y `git rev-list --count origin/master..HEAD` dio 10 antes de ese commit; no se ejecutó `git fetch`. El sitio publicado sigue en 7c7ef96. El push está pendiente de la autorización del juez y esta fase no lo hizo. [ACTUALIZADO en la parte 8, 2026-12-12: el push se hizo; los once commits (los diez de este párrafo y c9edbe6) quedaron publicados y el sitio sirve c9edbe6.]
 
 | Commit | Asunto |
 |---|---|
@@ -8042,7 +8042,7 @@ Cada dato lleva su fuente: lo que Gerson reportó se escribe como reportado y lo
 
 **Veredicto de Gerson.** El juez le pidió un Sí o No por caso y Gerson respondió en el chat, el 2026-12-12, con una sola frase: "Todo está en orden, en serio, no ha habido ningún error." Es una sola frase para los 14 casos a la vez. Gerson no dio Sí o No caso por caso ni anotaciones celda por celda, y esa frase no es una verificación celda por celda.
 
-**Casillas del plan.** Las 14 casillas "¿Pasó?" (CP-176 a CP-181 y CP-187 a CP-194) las marcó el juez como Sí a partir de esa frase, y no Gerson casilla por casilla; la instrucción de marcarlas es del juez y la escritura de este cambio es de Claude Code. Es la misma práctica con que el juez registró CP-185 en la parte 3 de la Transition del Módulo 4: un Sí del juez apoyado en el relato de Gerson. Hay una diferencia que conviene decir: en aquel caso el juez lo registró en la conversación y la casilla del plan quedó en blanco, y esa parte 3 decía que las casillas son del ejecutor; aquí la casilla del plan sí se marca. [VERIFICAR] Cambiarlas es decisión de Gerson: si prefiere marcarlas él caso por caso, basta con dejarlas otra vez con las dos opciones sin marcar.
+**Casillas del plan.** Las 14 casillas "¿Pasó?" (CP-176 a CP-181 y CP-187 a CP-194) las marcó el juez como Sí a partir de esa frase, y no Gerson casilla por casilla; la instrucción de marcarlas es del juez y la escritura de este cambio es de Claude Code. Es la misma práctica con que el juez registró CP-185 en la parte 3 de la Transition del Módulo 4: un Sí del juez apoyado en el relato de Gerson. Hay una diferencia que conviene decir: en aquel caso el juez lo registró en la conversación y la casilla del plan quedó en blanco, y esa parte 3 decía que las casillas son del ejecutor; aquí la casilla del plan sí se marca. Cambiarlas es decisión de Gerson: si prefiere marcarlas él caso por caso, basta con dejarlas otra vez con las dos opciones sin marcar.
 
 SC-OCHO carga un caso completo en ocho matrices:
 
@@ -8079,7 +8079,7 @@ Incidente: al cerrar libros con un atajo de teclado, Excel aplicó cuatro cambio
 4. **[VERIFICAR] Archivos de Gerson no conservados ni identificados por hash.** Los 14 archivos de Gerson no están en el repositorio y no se calcularon sus hashes, porque la carpeta Descargas no está conectada a la sesión del juez. Nada permite comprobar después que fueran idénticos a las exportaciones de Chromium.
 5. **[VERIFICAR] SC-OCHO es un script del juez fuera del plan.** El plan pide "un caso completo cargado en cada matriz" sin decir cómo. La carga fue por script y no tecleada, y no se verificó línea por línea que los casos del script equivalgan a los que el plan nombra (D5, CP-40, CP-42 y CP-44).
 6. **[VERIFICAR] CP-185 y CP-186 sin ejecutar, y la redacción del paso 1 de CP-181 sin corregir.** CP-185 (Edge) y CP-186 (Firefox) no se ejecutaron en esta sesión y quedan como dice la Transition del Módulo 4 (puntos 1 y 5 de su parte 3). La regla de RD que abre en BCG ya consta, pero el paso 1 de CP-181 no la nombra ni dice que haya que pulsar "PI"; Gerson reportó que la página abrió en BCG, y la redacción del caso no se corrigió en esta fase.
-7. **[VERIFICAR] Puntos 39, 40 y 43 de la lista consolidada de la Construction II.** Los puntos 39 (enteros de 21 dígitos o más con un ancho menor que el texto completo) y 43 (BCG acepta `participacionRelativa` de 401 dígitos) siguen abiertos y los decide el juez con Gerson. El punto 40 (transcripción de las celdas de CP-177 y CP-178 por Claude Code) lo atiende solo en parte la revisión visual del juez sobre `Mtx-PI.xlsx`, que no recorrió todos los bloques.
+7. **[VERIFICAR] Puntos 39, 40 y 43 de la lista consolidada de la Construction II.** Los puntos 39 (enteros de 21 dígitos o más con un ancho menor que el texto completo) y 43 (BCG acepta `participacionRelativa` de 401 dígitos) siguen abiertos y los decide el juez con Gerson. El punto 40 (transcripción de las celdas de CP-177 y CP-178 por Claude Code) lo atiende solo en parte la revisión visual del juez sobre `Mtx-PI.xlsx`, que no recorrió todos los bloques. [ACTUALIZADO en la parte 8, 2026-12-12: los puntos 39 y 43 se decidieron como límites conocidos, abiertos, y el punto 40 no cambia.]
 
 Ningún punto queda resuelto por completo. Quedan atendidos solo en parte los puntos 2, 3 y 4 de la parte 3 de la Transition del Módulo 4 y los puntos 36, 40, 41 y 42 de la lista consolidada; los puntos 39 y 43 siguen abiertos, y los puntos 1 y 5 de esa parte 3 (Edge y Firefox) no cambian.
 
@@ -8090,4 +8090,48 @@ Ningún punto queda resuelto por completo. Quedan atendidos solo en parte los pu
 3. Que el juez autorice el push de los once commits locales (los diez de la parte 1 y el de este registro) con una referencia explícita, y que Gerson lo ejecute en PowerShell.
 4. Que después del push se verifique el sitio publicado: el hash de `index.html` y el de `VUP.md` servidos, con una espera de unos 75 a 80 segundos tras el push.
 
-Ninguno de estos pasos se ha hecho.
+Ninguno de estos pasos se ha hecho. [ACTUALIZADO en la parte 8, 2026-12-12: los cuatro pasos se hicieron: el juez revisó el commit c9edbe6, decidió con Gerson los puntos 39 y 43, autorizó el push, que Gerson ejecutó, y verificó el sitio con una espera de unos 50 segundos y no de 75 a 80.]
+
+### 8. Publicación y verificación del sitio
+
+Los hechos del push y del sitio que se registran aquí son relato del juez y de Gerson. Claude Code comprobó con git solo lo siguiente, el 2026-12-12 y antes de editar: que HEAD y `origin/master` local eran c9edbe6, que el árbol estaba limpio, que 7c7ef96 es ancestro de c9edbe6, que entre ambos hay 11 commits y que `VUP.md` e `index.html` tal como están en c9edbe6 tienen los tamaños y los hashes SHA-256 que figuran en la tabla de verificación del sitio.
+
+**Autorización.** Según el juez, después de comprobar que HEAD era c9edbe6, que el árbol estaba limpio, que 7c7ef96 era ancestro de HEAD (avance rápido) y que `git ls-remote origin refs/heads/master` devolvía 7c7ef96, autorizó el push de los once commits con una referencia explícita.
+
+**Ejecución del push.** Gerson ejecutó en PowerShell `git push origin c9edbe69ead465202f8054f769d38bba2abefce0:refs/heads/master`. Según el juez, la salida informó 56 objetos, 165.66 KiB y la línea `7c7ef96..c9edbe6 c9edbe69ead465202f8054f769d38bba2abefce0 -> master`. También según el juez, después del push `git ls-remote origin refs/heads/master` devolvió `c9edbe69ead465202f8054f769d38bba2abefce0`.
+
+**Los once commits publicados.** La cuenta `git rev-list --count 7c7ef962b8bd88019fac5910920e741f8d38aca1..c9edbe6` dio 11, y eso lo comprobó Claude Code. La tabla los lista del más antiguo al más nuevo, con los asuntos copiados literalmente de `git log`.
+
+| Hash | Asunto |
+|---|---|
+| 3d6c4f0 | Formato de las exportaciones a Excel (Construction II), commit 1: arreglo de AE sin marca y vigilancia en la instantanea |
+| 478b42a | Formato de las exportaciones a Excel (Construction II), commit 2: capa de estilos de PI |
+| 536126f | Exportador: los números no finitos se escriben como texto (Construction II, commit 3) |
+| 0b96a0c | Exportador: estilos de BCG, EFI, EFE, MPC, PEYEA, MIE, AE y RADAR (Construction II, commit 4) |
+| 69d2669 | Exportador: formato de dos decimales por columna en las nueve matrices (Construction II, commit 5) |
+| 6f2a70e | Construction II, commit 6: pruebas finales de CP-176 a CP-181 y registro de cierre del requisito de formato |
+| b8762ad | Construction II, commit 7: prueba de la llamada sanearNoFinitos(entrada) (X.79) y actualización del registro |
+| 26ab300 | Inception del Módulo 5, Parte A (Plan Estratégico de PE-BSC) y confirmación de D2 y D3 del commit 5 |
+| 01e0402 | Elaboration I del Módulo 5, Parte A, primera corrida: pruebas PA.1 a PA.20 de las Historias 1, 2 y 4 |
+| 29afdd6 | Elaboration I del Módulo 5, Parte A, segunda corrida: pruebas PA.21 a PA.35 de la Historia 3 y cierre de la fase |
+| c9edbe6 | Transition del requisito de formato de las exportaciones: registro de CP-176 a CP-181 y CP-187 a CP-194 |
+
+**Verificación del sitio.** Según el juez, desde el navegador integrado de Claude y con la caché desactivada, descargó https://gerson-chumpitaz.github.io/mtx/index.html y https://gerson-chumpitaz.github.io/mtx/VUP.md. Todos los valores de la tabla son relato del juez, salvo la última fila, que comprobó Claude Code.
+
+| Dato | Valor |
+|---|---|
+| Espera tras el push | Unos 50 segundos; el plan decía de 75 a 80. Según el juez. |
+| `git ls-remote origin refs/heads/master` tras el push | c9edbe69ead465202f8054f769d38bba2abefce0. Según el juez. |
+| `index.html` servido | HTTP 200, 690077 bytes, SHA-256 0de698bae697bb02942b27c5e6494a5bea2affa0d9389e60e8fd2c64e4d24a60. Según el juez. |
+| `VUP.md` servido | HTTP 200, 1189457 bytes, SHA-256 937150f4d447fc8951a6f587bee0092428353ffd256f544e743b6eee984df85c. Según el juez. |
+| Last-Modified | "Sat, 12 Dec 2026 16:25:55 GMT" en los dos archivos. Según el juez. |
+| Comprobaciones de la página | Título "Mtx", elemento #app, diez botones de navegación y botón de exportar; están definidos Exportador, Persistencia y XLSX. Según el juez. |
+| Coincidencia con el commit | Claude Code comprobó con `git show c9edbe6:index.html` y `git show c9edbe6:VUP.md` que los tamaños (690077 y 1189457 bytes) y los SHA-256 son los mismos que midió el juez en el sitio. |
+
+**Decisión sobre los puntos 39 y 43.** El juez recomendó dejarlos como límites conocidos, abiertos, sin que bloqueen la publicación. Sus razones: el punto 39 solo se manifiesta con enteros de 21 dígitos o más; el punto 43 solo con una participación relativa de 401 dígitos en BCG, que se exporta como el texto "Infinity"; ninguno aparece en los casos del plan; y corregirlos exige un commit de código y de pruebas. Gerson respondió "ok, lo apruebo". Siguen abiertos en la lista consolidada y no se corrigen en esta fase.
+
+**Lo que no se comprobó.** [VERIFICAR] El estado "built" de la compilación de GitHub Pages no se leyó, porque la consulta a la API de compilaciones respondió 404 desde la página; el contenido servido sí coincide en hash con el del commit. [VERIFICAR] No se exportó ningún archivo desde el sitio publicado, de modo que la igualdad de hash de `index.html` con el commit dice que el código servido es el mismo que se probó, pero no que se haya ejecutado una exportación allí. [VERIFICAR] La espera fue menor que la del plan, de unos 50 segundos frente a 75 a 80, y el contenido servido ya coincidía.
+
+**Estado al cerrar este registro.** El `VUP.md` publicado es el de c9edbe6 y no contiene esta parte 8. Este registro es un commit local sin publicar y saldrá en el próximo push, que autorizará el juez y ejecutará Gerson.
+
+**Siguiente paso.** La Parte A del Módulo 5 (PE-BSC) continúa con su Elaboration II. Según el juez, la Construction de la Parte A esperaba la publicación y esa condición ya se cumplió.
