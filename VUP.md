@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada abiertos como límites conocidos. El repositorio tiene un commit local sin publicar, el de este registro, y el sitio sirve el contenido de c9edbe6. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A tiene registradas la Inception y la Elaboration I, en dos corridas, y sigue la Elaboration II; la Parte B no ha empezado.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada abiertos como límites conocidos. El repositorio tiene dos commits locales sin publicar, el del registro de la publicación del requisito y el de la primera corrida de la Elaboration II de la Parte A, y el sitio sirve el contenido de c9edbe6. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A tiene registradas la Inception, la Elaboration I en dos corridas y la primera corrida de la Elaboration II, y sigue la segunda corrida de la Elaboration II; la Parte B no ha empezado.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -8135,3 +8135,402 @@ Los hechos del push y del sitio que se registran aquí son relato del juez y de 
 **Estado al cerrar este registro.** El `VUP.md` publicado es el de c9edbe6 y no contiene esta parte 8. Este registro es un commit local sin publicar y saldrá en el próximo push, que autorizará el juez y ejecutará Gerson.
 
 **Siguiente paso.** La Parte A del Módulo 5 (PE-BSC) continúa con su Elaboration II. Según el juez, la Construction de la Parte A esperaba la publicación y esa condición ya se cumplió.
+
+## Elaboration II del Módulo 5, Parte A: Plan Estratégico (PE-BSC), primera corrida
+
+Objetivo de la fase: definir qué suma la Parte A de PE-BSC a la arquitectura de seis componentes ya fijada en la Elaboration II del Módulo 1 (Vista, Validador, Motor de Cálculo, Motor de Gráficos, Persistencia y Exportador), con un modelo lógico de datos, escenarios y diagramas, sin escribir código. Las fórmulas, los estados, las reglas de validación y las 35 pruebas PA.1 a PA.35 de la Elaboration I de esta parte no se reinterpretan aquí; los componentes solo las aplican. Esta fase no modifica `index.html` ni la carpeta `tests`, y no afirma nada sobre el estado de otros commits salvo lo que dicen los hechos que el juez dio para este registro (ver "Estado de la fase"). Se escribe en dos corridas, con el mismo corte que la Elaboration I (ED1). Esta primera corrida cubre las decisiones ED1 a ED8, las correcciones a la Elaboration I, los principios de la arquitectura con las precisiones propias de la Parte A, el modelo lógico de datos de toda la Parte A (incluida la Historia 3, porque el estado guardado es uno solo), lo que suma cada componente, la relación con las pruebas PA.1 a PA.20 y los escenarios PA-1 a PA-4 de las Historias 1, 2 y 4, con tres diagramas de secuencia. La segunda corrida cubrirá la cadena de la Historia 3 en el Motor de Cálculo, el contrato con la Parte B, los escenarios PA-5 a PA-9, la edición del diagrama de clases del Módulo 1, la tabla de cobertura completa con las pruebas PA.21 a PA.35 y los puntos consolidados. Lo que esta fase no resuelve se marca [VERIFICAR] y se consolida en "Puntos de esta corrida".
+
+### Decisiones de esta corrida
+
+Son decisiones del juez, ya tomadas y aprobadas por Gerson, dueño del proyecto. Se registran aquí con su razón y no se discuten en este documento. Llevan el prefijo ED (Elaboration, Diseño) para no chocar con las D, E, P y G de otras secciones.
+
+- **ED1. Dos corridas, con el mismo corte que la Elaboration I.** Esta es la primera. Razón: que cada corrida sea revisable; el modelo de datos de esta corrida sostiene a la segunda.
+- **ED2. Modelo de datos solo a nivel lógico.** Entidades, qué se guarda y qué se deriva, y quién es dueño de cada marca, con un diagrama y sin formas de JavaScript ni nombres de claves. Razón: el Módulo 4 difirió el modelo de datos a su Construction I, pero aquí la Elaboration I lo asignó expresamente a esta fase (punto 5 de "Puntos de la fase", línea 7984), y E15 y el contrato con la Parte B dependen de él. Las claves y las formas quedan para la Construction I.
+- **ED3. Identidad interna estable.** Cada elemento de lista (objetivo general, criterio, valor, factor de EFI, factor de EFE, objetivo estratégico, ADN de misión y ADN de visión) recibe al crearse un identificador interno que se guarda y no se reutiliza, ni siquiera tras quitar el elemento. Las marcas (cruces del FLOR, alineamientos con los ADN, respuestas de los ADN y alineamientos de los finales con los objetivos generales) apuntan al identificador; la pantalla muestra el número. Razón: es la forma de cumplir E15. No cambia la versión del formato guardado: misma clave y misma versión 1, como en la D6 del Módulo 4, donde la Persistencia ya completa con vacío lo que falta de un módulo nuevo; la Construction I lo confirma [VERIFICAR]. El contrato con la Parte B sigue siendo origen y número, como fijan E22 y PA.32. Pero la PA.32 (línea 7869, que remite a PA.31 (a)) muestra que el número del mismo objetivo cambia al quitar uno anterior. Se registra como punto de diseño: la Parte B decidirá en su Elaboration si necesita el identificador.
+- **ED4. Reparto de responsabilidades.** Motor de Cálculo: funciones puras sobre lo guardado, sin dependencia del navegador. Roles de esta corrida, con nombres provisionales: `calcularEvaluacion(hoja, datos)` para las cinco hojas Misión, Visión, Valores, EFI y EFE (ponderados, sumas, total, marcas, tipos o símbolos, promedios de votos y promedio ponderado, y el semáforo donde corresponde); `calcularSemaforo(total, umbrales, tipo)` (etiqueta, color, posición del marcador, estado "sin evaluar" y redondeo a 6 decimales según E7), al que llama `calcularEvaluacion`; si queda como método aparte o dentro de aquel se decide en la Construction I [VERIFICAR]; `prorratear(pesos)` y `usarPromedios(filas)`, que devuelven datos nuevos o el motivo del rechazo y no guardan nada, porque la Vista decide guardar; y `calcularVariables(efi, efe)` (las cuatro listas con el corte fijo de 2.5). La cadena de la Historia 3 (marcas visibles del FLOR, validación, finales, sueltos y estado de la hoja final) la define la segunda corrida; en esta solo se dice que existirá. A diferencia de los módulos anteriores, la Parte A no tiene un estado inválido que impida calcular: el cálculo sigue a las fórmulas del libro siempre (E2 y E4) y los problemas llegan como advertencias; la comprobación de esta afirmación contra E2, E4, E8, E10, PA.6 y PA.20 está en "Principios de la arquitectura". Validador: dos salidas distintas, rechazos al escribir (conservan el valor anterior y no se guarda nada, como el nuevo umbral de E8) y advertencias que no bloquean ni cambian ningún resultado (E2, E13); un nombre provisional para la segunda salida, `listarAdvertencias(hoja, datos)`, y la ampliación de `validarEntrada(campo, valor, contexto)` para el umbral. Los errores visibles de datos guardados (la fecha de fundación que no es real, E10, y el umbral guardado inválido, E8) se ubican en la salida que corresponda según el texto de E8 y E10; ese texto no lo dice con claridad [VERIFICAR]. Motor de Gráficos: un método, `dibujarSemaforo(resultado)`. Vista: orquesta, pide las confirmaciones, muestra los avisos de máximo, el recorrido por etapas y los paneles de votación. Persistencia y Exportador: sin métodos nuevos. Nombres y firmas definitivos: Construction I, como en el Módulo 4.
+- **ED5. Forma visual.** La Inception (D6) y la Elaboration I delegaron la forma visual a esta fase. (a) Navegación: un recorrido ordenado de las once etapas del libro (A1 a A11, las que lista la Inception), agrupadas en los cuatro bloques de la Inception (Identidad; Misión, Visión y Valores; Diagnóstico; Objetivos), con el estado de cada etapa visible (vacía, con datos o con avisos) y sin bloquear ninguna, por D8 de la Inception. (b) Semáforo: una barra horizontal con cuatro tramos de color y un marcador entre 1 y 4, siempre acompañada de la etiqueta de texto y del nombre del color (la etiqueta no distingue verde de azul y el color sí, según D6 de la Inception), dibujada por el Motor de Gráficos como un solo dibujo reutilizado por Misión, Visión, EFI y EFE, y sin dibujar nada cuando la hoja está "sin evaluar" (E7). Los símbolos de Valores se presentan por texto y color y no con la fuente Wingdings, según el requisito no funcional de la Inception; el texto exacto de cada tramo lo fija la Construction I [VERIFICAR]. (c) Votación: un panel dentro de cada hoja y no una pantalla aparte (E5 y E6 ya quitaron la pantalla de votación), con la primera columna fija y desplazamiento horizontal para hasta 50 participantes, según el requisito no funcional de no perder la referencia de a qué criterio, factor o participante corresponde cada celda.
+- **ED6. Correcciones a la Elaboration I, registradas sin reescribirla.** Razón: es lo que hicieron las dos corridas de la Elaboration I con la Inception. Van en la subsección siguiente.
+- **ED7. Nueve escenarios con estos números y nombres:** PA-1 Evaluación ponderada con semáforo; PA-2 Entrada rechazada, advertencias y Prorratear; PA-3 Votación y "Usar promedios"; PA-4 Diagnóstico: EFI, EFE y resumen de variables; PA-5 Del FLOR a los ADN y al SÍ o NO; PA-6 Objetivos finales, alineamiento con los generales y hoja final; PA-7 Quitar un elemento y cambios que se propagan; PA-8 Exportación a Excel; PA-9 Recuperación tras recargar. En esta corrida se escriben solo PA-1 a PA-4, con tres diagramas de secuencia (PA-1, PA-2 y PA-3). Asignación de las pruebas: PA.1 en PA-7; PA.2 en PA-2 y PA-7; PA.3 en PA-1; PA.4 en PA-1; PA.5 en PA-2; PA.6 en PA-2; PA.7 en PA-2; PA.8 en PA-1; PA.9 en PA-1; PA.10, PA.11 y PA.13 en PA-4; PA.12 en PA-7; PA.14 a PA.17 en PA-3; y PA.18, PA.19 y PA.20 en PA-9. Se permiten asignaciones secundarias si el texto de la prueba las justifica, y cada prueba PA.1 a PA.20 debe quedar en al menos un escenario.
+- **ED8. Exportación.** El escenario PA-8 (segunda corrida) deja abierto el contenido del Excel de la Parte A, que se cierra en la Construction II, pero parte de una restricción que el Módulo 4 no tenía al diseñarse: el requisito de formato de las exportaciones, ya publicado. En esta corrida, la fila del Exportador de la tabla de componentes dice que su firma no cambia, que el contenido queda para la Construction II y que debe cumplir ese requisito.
+
+### Correcciones y precisiones a la Elaboration I
+
+El texto de la Elaboration I no se modifica: lo que sigue lo complementa y, donde hay diferencia, rige esta sección (ED6).
+
+1. **El botón "−" con la lista vacía.** La PA.1 (línea 7201) dice que con cero objetivos generales el botón "−" está "deshabilitado", y la PA.22 (línea 7671) dice que con cero objetivos estratégicos "−" "no tiene efecto". Se fija el comportamiento: con la lista vacía "−" no cambia nada y no pide confirmación. Si el botón se ve deshabilitado o activo sin efecto es de diseño y lo decide la Construction I. Revisión de todas las pruebas PA.1 a PA.35 en que se pulsa "−" o "Menos" con la lista o los participantes en cero: solo la PA.1 y la PA.22 describen el "−" con la lista en cero, y con dos palabras distintas. La PA.15 (línea 7460) dice que, sin criterios, "Más" o "Menos" "no pasa nada", lo que coincide con esta regla. No hay ninguna prueba de "Menos" con criterios y participantes en cero; la precisión 3 de la primera corrida (línea 7137) solo dice que "Menos" pide confirmación "si hay participantes". Pendiente para la segunda corrida: la redacción de la PA.22, que queda cubierta por esta regla y se revisará junto con el resto de PA.21 a PA.35; en ellas no se encontró otra diferencia de redacción del "−".
+2. **E17 y el momento de guardar las marcas.** El punto 3 de "Puntos de la fase" (línea 7979) pone a E17 entre las decisiones que "Siguen al libro en lo que calculan", junto con E16, E19 y E22. El punto P23 (línea 7976) dice que el libro guarda las marcas al pulsar el botón de regreso y que "Mtx las guarda al instante", y cita E14, E17 y E20. E17 (línea 7639) dice "Cada marca se guarda al instante". Se precisa: E17 sigue al libro en lo que calcula (qué objetivo está alineado) y se aparta en el momento de guardar, como dice P23.
+
+### Principios de la arquitectura
+
+Se mantienen los del Módulo 1, citados de su Elaboration II. La Vista es el único orquestador: recibe los eventos del usuario y llama a los otros cinco componentes, y ningún otro componente llama a otro. El Validador y el Motor de Cálculo no dependen del navegador ni de la interfaz: entran datos y salen resultados. La fuente de verdad es lo que el usuario ingresó, y los totales y las clasificaciones se recalculan cuando hacen falta y no se guardan como datos independientes. El cuarto principio del Módulo 1, guardar cada cambio sea válido o no y calcular solo cuando la validación pasa, se matiza en la tercera y la cuarta precisión. Que `calcularEvaluacion` llame a `calcularSemaforo` es una llamada dentro del Motor de Cálculo y no contradice el primer principio.
+
+Con cinco precisiones propias de la Parte A. Primera, lo ingresado y por tanto guardado: los textos de los objetivos generales; los once campos de Información General (la fecha de fundación como texto AAAA-MM-DD, E10) y los nombres nuevos de sus cuatro etiquetas; el texto de la misión y el de la visión; de cada criterio de Misión y de Visión, su descripción, su peso y su clasificación; de cada valor, su nombre, su descripción y su calificación; de cada factor de EFI y de EFE, su descripción, su peso y su clasificación; los tres umbrales de cada hoja con semáforo; por hoja, la cuenta de participantes y los votos; los textos de los objetivos estratégicos; los cruces del FLOR; los textos de los ADN y su respuesta; los alineamientos de los objetivos con los ADN; los alineamientos de los finales con los objetivos generales; y el identificador interno de cada elemento (ED3). Todo se guarda tal como se escribió (D9 de la Inception), y un dato fuera de rango o con texto se conserva (E4 y PA.20). Una clasificación puede ser un número real si viene de "Usar promedios" (E4): al confirmarse, la copia pasa a ser un dato guardado y deja de ser un valor derivado (PA.17 y PA.18).
+
+Segunda, lo derivado y por tanto no guardado: los ponderados, la suma de pesos y el total ponderado; las marcas "Fortaleza" y "Limitación", los tipos F, L, O y R, y los símbolos y los colores de Valores; el promedio de votos de cada renglón y el promedio ponderado; el semáforo (etiqueta, color, posición del marcador y estado "sin evaluar"); las cuentas de los encabezados; las cuatro listas del Resumen de variables y las cuatro columnas del FLOR con su cuenta de variables y la cuenta de marcas visibles de cada objetivo; el "¿Alineado?" de cada objetivo y el "¿ALINEADO?" de cada final; la lista de objetivos finales con su orden y su origen; los finales sueltos; el estado de la hoja final; las advertencias; y el estado de cada etapa en el recorrido (ED5). Nada de esto queda desactualizado respecto de los datos, porque se recalcula.
+
+Tercera, el cálculo que no se bloquea. En el Módulo 1 los resultados se calculan y se muestran solo cuando la validación pasa, y en el Módulo 4 la Casa tiene cuatro estados, uno de ellos inválido, que corta su cálculo. La Parte A no tiene un estado inválido que impida calcular: el cálculo sigue a las fórmulas del libro en todos los casos (E2 y E4), y los problemas llegan como advertencias que no bloquean ni cambian ningún resultado. La falta de datos tampoco es invalidez: la hoja queda "sin evaluar" (E7) y el total y las demás cifras se calculan igual. Comprobación contra E2, E4, E8, E10, PA.6 y PA.20: E2 dice que el cálculo sigue a las fórmulas "en todos los casos"; E4 calcula un valor guardado fuera de rango o no numérico como lo calcularía el libro; PA.6 conserva los datos y no bloquea; PA.20 dice que "el resto de la hoja sigue calculando"; E10 conserva la fecha mal escrita y solo agrega un error visible. No se encontró ningún texto que impida calcular. Lo más cercano a una excepción es E8 con la PA.20 (v): un umbral guardado que no es un número válido "se trata como el valor por defecto" y se avisa, conservando el dato guardado. No impide calcular, pero el semáforo no usa el dato guardado, y esos textos no dicen qué componente hace la sustitución ni quién produce el aviso [VERIFICAR].
+
+Cuarta, tres clases de salida del Validador. La primera es el rechazo al escribir: el valor escrito se rechaza antes de guardar, se conserva el valor anterior, no se guarda nada y no se invoca el Motor de Cálculo; es el patrón que el Módulo 4 introdujo en su tercera precisión, y su ejemplo en la Parte A es el umbral de la PA.7, donde "-1", "abc" o vacío se rechazan y "0" se acepta. La segunda es el error visible de un dato guardado: el dato se conserva y se muestra tal como está con un error visible; su ejemplo es la fecha de fundación 1998-02-30 de la PA.2 (E10). La tercera es la advertencia: el dato se guarda y el cálculo sigue sin cambiar; su ejemplo es la PA.6 (b), con pesos 0.2 y 0.2 que suman 0.40 y no 1 y un total de 1.40. ED4 da al Validador dos salidas, rechazos y advertencias; en cuál de ellas viaja el error visible de la fecha no lo dice el texto de E10 [VERIFICAR]. Todo lo que no se rechaza al escribir se guarda, sea válido o no, como dice el principio del Módulo 1.
+
+Quinta, identidad estable. Por ED3, cada elemento de lista recibe al crearse un identificador interno que se guarda y no se reutiliza, y las marcas apuntan a ese identificador y no al número que muestra la pantalla. Así se cumple E15: al quitar un elemento se descartan sus marcas, las de los demás siguen con su elemento aunque su número cambie, y un elemento nuevo no hereda nada aunque ocupe el número de uno quitado (PA.24, caso 3, y PA.31 (a)).
+
+### Modelo lógico de datos
+
+El estado guardado de la Parte A es uno solo y cubre las cuatro historias. Este es su modelo lógico (ED2): dice qué entidades hay, qué guarda cada una y a qué se refiere, sin formas de JavaScript ni nombres de claves; los atributos del diagrama son palabras descriptivas y no claves. Los máximos son los de D3 de la Inception. "Identificador" es el identificador interno de ED3. El contrato con la Parte B se detalla en la segunda corrida.
+
+| Entidad | Qué es | Máximo | Qué guarda | A qué se refiere (marcas) |
+|---|---|---|---|---|
+| Objetivo general | Un renglón de la lista de la etapa A1 | 50 | Su identificador y su texto, tal como se escribió | A él apuntan los alineamientos de los finales con los objetivos generales |
+| Información general | Los datos de la institución de la etapa A2 | 1 | Los once campos de texto libre (la fecha de fundación como texto AAAA-MM-DD) y el nombre nuevo de cada una de las cuatro etiquetas renombrables, si se renombró | Ninguna |
+| Texto de la misión y texto de la visión | El cuadro de texto libre de cada hoja | 1 de cada uno | Su texto, tal como se escribió, y vacío si se vació | Ninguna: las hojas de ADN lo muestran de solo lectura y lo actualizan al instante |
+| Criterio de Misión o de Visión | Un renglón de la tabla de criterios de su hoja | 10 por hoja | Su identificador, su descripción, su peso y su clasificación, que puede ser un número real | Los votos de su hoja se refieren a su renglón (ver la fila de la votación) |
+| Valor | Un renglón de la lista de Valores | 20 | Su identificador, su nombre, su descripción y su calificación | Los votos de su hoja se refieren a su renglón (ver la fila de la votación) |
+| Factor de EFI o de EFE | Un renglón de la tabla de factores de su hoja | 50 por hoja | Su identificador, su descripción, su peso y su clasificación | A él apuntan los cruces del FLOR; los votos de su hoja se refieren a su renglón |
+| Umbrales | Los tres umbrales editables de cada hoja con semáforo (Misión, Visión, EFI y EFE) | 4 juegos de 3 | Los tres valores de cada hoja, tal como se escribieron (2.5, 3 y 3.5 por defecto) | Ninguna: son de su hoja |
+| Participantes y votos | La votación de cada hoja (Misión, Visión, Valores, EFI y EFE) | 50 participantes por hoja | La cuenta de participantes, de 0 a 50, y los votos (1 a 4, 1 a 5 en Valores, o vacío; un valor alterado se conserva) | Cada voto se refiere a un renglón de su hoja y a un participante |
+| Objetivo estratégico | Un renglón de la lista de la etapa A8 | 50 | Su identificador y su texto | A él apuntan sus cruces del FLOR, sus alineamientos con los ADN y, si es final, sus alineamientos con los objetivos generales |
+| Cruce del FLOR | La marca de una variable en un objetivo estratégico | 5000 (50 objetivos por 100 variables) | Solo la marca | Un objetivo estratégico y un factor de EFI o de EFE, por su identificador |
+| ADN de misión y ADN de visión | Una idea fuerza de la lista de su hoja | 10 por lista | Su identificador, su texto y su respuesta (afirmativa, negativa o sin responder) | A él apuntan los alineamientos con los ADN y, si es final, los alineamientos con los objetivos generales |
+| Alineamiento con los ADN | La marca de un ADN en un objetivo estratégico | 1000 (50 objetivos por 20 ADN) | Solo la marca | Un objetivo estratégico y un ADN, por su identificador |
+| Alineamiento de un final con un objetivo general | La marca de un objetivo general en un objetivo final | 3500 (70 finales por 50 objetivos generales) | Solo la marca | Un objetivo general, por su identificador, y un objetivo final; el final no se guarda, y que se identifique por el identificador de su elemento de origen queda [VERIFICAR] |
+
+Lo derivado que no se guarda, con la regla que lo fija:
+
+| Derivado | Se calcula a partir de | Regla fijada en |
+|---|---|---|
+| Ponderados, suma de pesos, total ponderado, marcas y tipos | Los pesos y las clasificaciones de la hoja | Fórmulas fijadas, PA.3, PA.10 y PA.11 |
+| Símbolos y colores de Valores | Las calificaciones | Fórmulas fijadas y PA.9 |
+| Promedios de votos y promedio ponderado | Los votos, los participantes y los pesos | E6, PA.14 y PA.16 |
+| Semáforo (etiqueta, color, marcador y "sin evaluar") | El total, los tres umbrales de la hoja y el tipo de hoja | E7, D6 de la Inception y PA.8 |
+| Resumen de variables y columnas del FLOR | Los factores con clasificación numérica, con el corte fijo de 2.5 | E12 y E14, PA.13 |
+| "¿Alineado?" de cada objetivo y lista de objetivos finales, con su orden, su origen y sus sueltos | Los alineamientos, los ADN y sus respuestas | E17, E19 y E20 |
+| Estado de la hoja final | La cuenta de finales y de sueltos | E21 |
+| Cuentas de los encabezados y cuenta de marcas visibles | Las listas y las marcas | PA.3, PA.10 y E14 |
+| Advertencias y errores visibles | Todo lo guardado | E2 y E13 |
+| Estado de cada etapa del recorrido (vacía, con datos o con avisos) | Todo lo guardado | ED5 |
+
+```mermaid
+classDiagram
+    class ObjetivoGeneral {
+        identificador interno
+        texto libre
+    }
+    class InformacionGeneral {
+        once campos de texto libre
+        cuatro etiquetas renombrables
+    }
+    class TextoMision {
+        texto libre
+    }
+    class TextoVision {
+        texto libre
+    }
+    class Criterio {
+        hoja Mision o Vision
+        identificador interno
+        descripcion
+        peso
+        clasificacion
+    }
+    class Valor {
+        identificador interno
+        nombre
+        descripcion
+        calificacion
+    }
+    class Factor {
+        hoja EFI o EFE
+        identificador interno
+        descripcion
+        peso
+        clasificacion
+    }
+    class Umbrales {
+        hoja con semaforo
+        tres valores
+    }
+    class Votacion {
+        hoja
+        cuenta de participantes
+        votos
+    }
+    class ObjetivoEstrategico {
+        identificador interno
+        texto libre
+    }
+    class CruceFLOR {
+        marca
+    }
+    class ADN {
+        lista Mision o Vision
+        identificador interno
+        texto libre
+        respuesta
+    }
+    class AlineamientoADN {
+        marca
+    }
+    class AlineamientoGeneral {
+        marca
+    }
+    CruceFLOR --> ObjetivoEstrategico : marca de
+    CruceFLOR --> Factor : sobre la variable
+    AlineamientoADN --> ObjetivoEstrategico : marca de
+    AlineamientoADN --> ADN : con el ADN
+    AlineamientoGeneral --> ObjetivoEstrategico : final de origen objetivo
+    AlineamientoGeneral --> ADN : final de origen ADN
+    AlineamientoGeneral --> ObjetivoGeneral : con el objetivo general
+    Votacion --> Criterio : votos del renglon
+    Votacion --> Valor : votos del renglon
+    Votacion --> Factor : votos del renglon
+```
+
+Capacidad. En el máximo teórico, las posiciones que guardan marcas y votos son 5000 cruces del FLOR (50 objetivos por la suma de 50 factores de EFI y 50 de EFE), 1000 alineamientos con los ADN (50 por 20), 3500 alineamientos de finales con objetivos generales (70 por 50) y 7000 votos (10 por 50 en Misión, 10 por 50 en Visión, 20 por 50 en Valores, 50 por 50 en EFI y 50 por 50 en EFE), que suman 16500 posiciones. Es la cuenta del juez y el constructor repitió la aritmética. Son posiciones y no caracteres: no cuentan los textos libres ni los demás campos, y esta fase no afirma ningún tamaño en caracteres ni en MiB. El Módulo 4 midió su máximo cerca del límite del almacenamiento local (D6 de su Construction I); la Parte A queda bastante por debajo en posiciones, según el juez. La medición real en el navegador queda para la Construction III [VERIFICAR].
+
+Estado guardado y versión. Por ED3, la Parte A usa la misma clave y la misma versión 1 del formato guardado, como la D6 del Módulo 4 (línea 4523), donde la Persistencia ya completa con vacío lo que falta de un módulo nuevo; que subir la versión descartaría los datos de los demás módulos es la razón que esa D6 da, y la Construction I confirma que aquí también vale [VERIFICAR]. Si guardar falla, el Módulo 4 fijó en su Construction I (línea 4691) una sola ruta de guardado de la Vista que es el único lugar que avisa si guardar falla (D6). La Parte A debe usar esa misma ruta, y que lo haga queda [VERIFICAR] para la Construction I.
+
+### 1. Componentes del framework
+
+No se repite la tabla de los seis componentes del Módulo 1. Solo se agrega lo que la Parte A suma a cada uno. Los nombres de métodos son provisionales; los nombres y las firmas definitivos se fijan en la Construction I, como en el Módulo 4.
+
+| Componente | Qué suma la Parte A |
+|---|---|
+| Vista | Sin firmas decididas en esta fase. Orquesta, pide las confirmaciones (de "−", "Eliminar", "Borrar datos", "Cargar Misión", "Cargar Visión", "Usar promedios", "Menos" y "Borrar votos"), muestra los avisos de máximo y decide guardar lo que devuelven `prorratear` y `usarPromedios`. Suma el recorrido ordenado de las once etapas (A1 a A11), agrupadas en los cuatro bloques de la Inception y con el estado de cada etapa visible, sin bloquear ninguna (ED5 a). Suma el semáforo con su texto y su color, los símbolos de Valores por texto y color y no con la fuente Wingdings (ED5 b), y los paneles de votación dentro de cada hoja, con la primera columna fija y desplazamiento horizontal para hasta 50 participantes (ED5 c). Pregunta abierta para la Construction I: el discriminador de pantalla (ver la consecuencia debajo) [VERIFICAR]. |
+| Validador | Dos salidas distintas (ED4). La primera, los rechazos al escribir, que conservan el valor anterior y no guardan nada: amplía `validarEntrada(campo, valor, contexto)` con el umbral editable (E8, PA.7). La segunda, las advertencias, con el nombre provisional `listarAdvertencias(hoja, datos)`: no bloquean ni cambian ningún resultado (E2, E13). Los errores visibles de datos guardados (la fecha de fundación de E10 y el umbral guardado inválido de E8) van en la salida que corresponda según esos textos, que no lo dicen con claridad [VERIFICAR]. |
+| Motor de Cálculo | Cinco roles, con nombres provisionales y funciones puras sobre lo guardado: `calcularEvaluacion(hoja, datos)` (las cinco hojas Misión, Visión, Valores, EFI y EFE); `calcularSemaforo(total, umbrales, tipo)` (etiqueta, color, posición del marcador, estado "sin evaluar" y redondeo a 6 decimales según E7; lo llama `calcularEvaluacion`, y si queda como método aparte o dentro de aquel se decide en la Construction I [VERIFICAR]); `prorratear(pesos)` y `usarPromedios(filas)` (devuelven datos nuevos o el motivo del rechazo y no guardan nada); y `calcularVariables(efi, efe)` (las cuatro listas con el corte fijo de 2.5). La cadena de la Historia 3 (marcas visibles del FLOR, validación, finales, sueltos y estado de la hoja final) existirá y la define la segunda corrida. |
+| Motor de Gráficos | Un método, `dibujarSemaforo(resultado)`: una barra horizontal con cuatro tramos de color y un marcador entre 1 y 4, dibujada como un solo dibujo reutilizado por Misión, Visión, EFI y EFE. No dibuja nada cuando la hoja está "sin evaluar" (E7). La etiqueta de texto y el nombre del color los muestra la Vista junto al dibujo. Valores no tiene semáforo. |
+| Persistencia | Sin métodos nuevos. Guarda el estado descrito en el modelo lógico, con la misma clave y la misma versión 1 si la Construction I lo confirma (ED3), y completa con vacío lo que falta. Usa la ruta única de guardado de la Vista para avisar si guardar falla [VERIFICAR]. La capacidad en el máximo se mide en la Construction III [VERIFICAR]. |
+| Exportador | Sin métodos nuevos y sin cambios en su firma. Qué contiene el archivo de la Parte A queda abierto en el escenario PA-8 y se cierra en la Construction II. Debe cumplir el requisito de formato de las exportaciones a Excel, que el Módulo 4 no tenía al diseñarse y que ya está publicado (ED8). Lo que dice esa sección: la D8 pone ese trabajo antes del Módulo 5 para que su Exportador nazca con la capa de estilos; la D2 resalta estados y errores con relleno de color, totales y diagnósticos en negrita con borde, el primer lugar del orden de prioridad, anchos de columna ajustados y texto ajustado en las celdas largas, y deja fuera los paneles inmovilizados; la D3 fija la librería de estilos que se usa; la D4 da colores y medidas provisionales; y la D6 aplica el formato de dos decimales a las celdas con valor no entero conservando el valor completo, regla que la Construction II del requisito precisó. De las mediciones, la M1 dice que esa librería no escribe paneles inmovilizados y que una celda con estilo y sin valor no se escribe. Qué parte de esa sección se aplica a las hojas de la Parte A se decide en la Construction II [VERIFICAR]. |
+
+Consecuencia que debe recogerse en la Construction I de esta parte: el discriminador `matriz`, que con `PI` tiene diez valores (Elaboration II del Módulo 4, línea 4267), suma con la Parte A uno o más valores nuevos; cuántos se decide allí. La pregunta de si seguir llamando `matriz` a ese campo se arrastra desde los Módulos 3 y 4 (la Elaboration II del Módulo 4, línea 4260, dice que es la misma pregunta que dejó el Módulo 3). Lo que se decidió en la Construction I del Módulo 4, decisión D1 (línea 4518), es lo siguiente: se mantuvo el nombre con un valor nuevo, porque renombrarlo tocaría los usos del campo en los nueve módulos y en las pruebas sin beneficio para el usuario; las tres pantallas de PI tienen cada una su función de renderizado propia, porque el renderizado genérico supone un formulario y un resultado por matriz; y PI lleva su propio evaluador por la misma razón. Esta fase no decide si lo mismo vale para la Parte A, con sus once etapas y sus cinco hojas de evaluación; queda [VERIFICAR] para la Construction I de esta parte. Como en el Módulo 4, la frase de la Construction I sobre las siglas puede quedar desactualizada y pedir un commit de sincronización, igual que cuando se agregaron `AE` y `RADAR`.
+
+Relación con las pruebas de la Elaboration I de esta parte. Se usa una tabla aparte de la del Módulo 1, porque aquí las pruebas se cruzan contra los métodos nuevos y no contra componentes completos. La columna "Escenario" pone primero los que asigna ED7 y, con "en parte", las asignaciones secundarias que el texto de la prueba justifica.
+
+| Prueba | Escenario | Métodos nuevos que la ejercitan | Otros componentes que la ejercitan |
+|---|---|---|---|
+| PA.1 | PA-7 | No interviene | Vista (lista de objetivos generales, "+", "−", "Eliminar", confirmaciones y máximo de 50) y Persistencia (texto tal como se escribe) |
+| PA.2 | PA-2 y PA-7; en parte PA-9 | No interviene con certeza; dónde viaja el error visible de la fecha es [VERIFICAR] | Vista (once campos, etiquetas, confirmación de "Borrar datos" y fecha) y Persistencia (fecha como texto y etiquetas que siguen tras recargar) |
+| PA.3 | PA-1 | `calcularEvaluacion`, `calcularSemaforo` y `dibujarSemaforo` | Vista y Persistencia (Misión y Visión independientes) |
+| PA.4 | PA-1; en parte PA-7 | `calcularEvaluacion` y `calcularSemaforo` (estado "sin evaluar") | Vista (confirmación de "−", "Cargar Misión" y "Cargar Visión", máximo de 10) y Persistencia |
+| PA.5 | PA-2 | `prorratear`, `calcularEvaluacion` y `calcularSemaforo` | Vista (decide guardar y muestra los avisos) y Persistencia |
+| PA.6 | PA-2 | `calcularEvaluacion`, `calcularSemaforo` y `listarAdvertencias` | Vista (muestra las advertencias) |
+| PA.7 | PA-2; en parte PA-1 y PA-9 | `validarEntrada` (ampliada), `calcularSemaforo`, `listarAdvertencias` (umbrales fuera de orden) y `dibujarSemaforo` | Vista (aviso del rechazo) y Persistencia (umbrales por hoja tras recargar) |
+| PA.8 | PA-1 | `calcularSemaforo`, `calcularEvaluacion` y `dibujarSemaforo` | Vista (estado "sin evaluar") |
+| PA.9 | PA-1; en parte PA-3 y PA-7 | `calcularEvaluacion` (símbolos y colores de Valores) y `usarPromedios` | Vista (símbolos por texto y color, "−", "+" y máximo de 20) |
+| PA.10 | PA-4; en parte PA-3 | `calcularEvaluacion`, `calcularSemaforo`, `usarPromedios` (caso límite d) y `dibujarSemaforo` | Vista (confirmación y estado "sin evaluar" sin factores) |
+| PA.11 | PA-4 | `calcularEvaluacion`, `calcularSemaforo` y `dibujarSemaforo` | Vista |
+| PA.12 | PA-7; en parte PA-4 | `calcularEvaluacion` y `calcularSemaforo` (recalculan tras "−" y "+") | Vista ("+", "−", confirmación y máximo de 50 por hoja) y Persistencia (los votos del factor quitado no reaparecen) |
+| PA.13 | PA-4 | `calcularVariables` | Vista (hoja de solo lectura) |
+| PA.14 | PA-3 | `calcularEvaluacion`, `calcularSemaforo` y `usarPromedios` | Vista (confirmación y panel de votación) y Persistencia |
+| PA.15 | PA-3 | `calcularEvaluacion` | Vista ("Más", "Menos", "Borrar votos", confirmaciones y aviso de 50) y Persistencia |
+| PA.16 | PA-3 | `calcularEvaluacion`, `calcularSemaforo` y `usarPromedios` | Vista (confirmación) |
+| PA.17 | PA-3; en parte PA-9 | `usarPromedios` y `calcularEvaluacion` | Vista (confirmación) y Persistencia (decimales que siguen tras recargar) |
+| PA.18 | PA-9 | `calcularEvaluacion`, `calcularSemaforo` y `dibujarSemaforo` (recalculan lo derivado tras recargar) | Persistencia y Vista |
+| PA.19 | PA-9; en parte PA-1 | `calcularEvaluacion` | Vista y Persistencia |
+| PA.20 | PA-9; en parte PA-2 | `calcularEvaluacion`, `calcularSemaforo` y `listarAdvertencias` | Persistencia (datos guardados inválidos), Validador y Vista |
+
+Las pruebas PA.21 a PA.35 se agregan en la segunda corrida, y los escenarios PA-5 a PA-9 se escriben en ella. Una observación sobre la asignación de ED7: la PA.19 (independencia entre las cinco hojas) no menciona ninguna recarga, y su texto encaja con los escenarios de evaluación; se deja en PA-9, como asigna ED7, y se propone cubrirla también en PA-1, como asignación secundaria. Las demás asignaciones de ED7 encajan con el texto de sus pruebas.
+
+### 2. Escenarios (plays)
+
+**Escenario PA-1: Evaluación ponderada con semáforo**
+
+El estudiante escribe en Misión los criterios C1 a C4 de la prueba PA.3, con pesos 0.4, 0.3, 0.2 y 0.1 y clasificaciones 4, 3, 2 y 1. Con cada cambio, la Vista pide a la Persistencia que guarde, pide al Validador la lista de advertencias y llama al Motor de Cálculo sin esperar a que esa lista esté vacía, porque el cálculo no depende de ella. `calcularEvaluacion` devuelve los ponderados 1.60, 0.90, 0.40 y 0.10, la suma de pesos 1.00, el total ponderado 3.00, las marcas (Fortaleza en C1 y C2, Limitación en C3 y C4) y, por medio de `calcularSemaforo`, la etiqueta "MISIÓN CON FORTALEZAS MENORES", el color amarillo y el marcador en 3. La Vista entrega el semáforo al Motor de Gráficos, que dibuja la barra con el marcador, y muestra además la etiqueta de texto y el nombre del color. Visión, EFI y EFE siguen el mismo camino con sus propios datos: con los mismos datos, Visión da "VISIÓN CON FORTALEZAS MENORES" y no cambia cuando cambia Misión (PA.3). El semáforo usa los umbrales de su hoja: con un criterio de peso 2.2 y clasificación 1, el total 2.20 es rojo con los umbrales por defecto 2.5, 3 y 3.5 y amarillo con los umbrales 2, 3 y 4 (PA.7). Valores usa el mismo camino sin pesos y sin semáforo: las calificaciones 3, 5 y 2 dan los símbolos K, JJ y L y el encabezado "Valores (3)" (PA.9), que la Vista presenta por texto y color y no con la fuente Wingdings.
+
+"Cargar Misión" y "Cargar Visión" (PA.4) piden la confirmación a la Vista; si se confirma, los criterios pasan a ser nueve sin peso ni clasificación y los participantes a 0, y el resultado es suma de pesos 0.00, total 0.00 y estado "sin evaluar", sin etiqueta, sin color y sin marcador, de modo que el Motor de Gráficos no dibuja nada (E7). Los bordes del semáforo (PA.8), con los umbrales por defecto, dan estos resultados: el total 1.25 es "LIMITACIONES MAYORES" en rojo con el marcador en 1.25 (en EFE, "RIESGOS MAYORES"); 2.5 es "LIMITACIONES MENORES" en rojo; 3 es "FORTALEZAS MENORES" en amarillo; 3.5 es "FORTALEZAS MAYORES" en verde; 4.2 es "FORTALEZAS MAYORES" en azul con el marcador limitado a 4; 0.5 es rojo con el marcador limitado a 1, y 8 es azul con el marcador limitado a 4. La etiqueta y el color usan el total sin limitar; solo el marcador se limita. Con el redondeo a 6 decimales antes de comparar (E7), los pesos 0.2, 0.4 y 0.4 con clasificaciones 3, 3 y 3 dan un total de 3.00 y un semáforo amarillo "MISIÓN CON FORTALEZAS MENORES", y no verde. Lo mismo que entre Misión y Visión vale entre las cinco hojas: cambiar un dato de una no cambia nada en las otras (PA.19).
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas PA.3, PA.4, PA.8 y PA.9, y en parte las PA.7 y PA.19.
+
+**Escenario PA-2: Entrada rechazada, advertencias y Prorratear**
+
+Tres caminos que, a diferencia de los módulos anteriores, no cortan el cálculo. Primero, el estudiante cambia un umbral de Misión y escribe "-1", "abc" o lo deja vacío. La Vista pasa el valor escrito al Validador antes de pedir a la Persistencia que guarde; el Validador lo rechaza, la Vista avisa y restituye el valor anterior, no se guarda nada y no se invoca el Motor de Cálculo. Con "0" el valor se acepta (PA.7). Es el contraste con el principio del Módulo 1 de guardar cada cambio sea válido o no: aquí, lo que se rechaza al escribir no se guarda, y lo que no se rechaza se guarda aunque dé una advertencia.
+
+Segundo, las advertencias, que no bloquean ni cambian ningún resultado (E2). En el caso (a) de la PA.6, C1 con peso 0.5 y clasificación 4, C2 con peso 0.5 y sin clasificación, y C3 con el peso escrito como texto "abc" y clasificación 3, `calcularEvaluacion` da los ponderados 2.00, 0.00 y vacío, la suma de pesos 1.00 (el texto no cuenta), el total 2.00 y el semáforo rojo "MISIÓN CON LIMITACIONES MENORES"; `listarAdvertencias` marca el peso no numérico de C3. En el caso (b), con pesos 0.2 y 0.2 y clasificaciones 4 y 3, la suma de pesos es 0.40, el total es 1.40 (los totales no se normalizan) y la advertencia es del estilo "los pesos suman 0.40 y no 1" (redacción de diseño). Una clasificación guardada 7 con peso 0.5 da un ponderado de 3.50, sin marca y con advertencia (PA.20 i). La fecha de fundación guardada 1998-02-30, un día que no existe, se muestra tal cual con un error visible, se conserva y no cambia los otros diez campos (PA.2, E10); qué salida del Validador la lleva es [VERIFICAR].
+
+Tercero, Prorratear (PA.5), cuyos casos se agrupan en tres desenlaces. `prorratear` devuelve pesos nuevos o el motivo del rechazo, y la Vista decide guardar. Caso A, con pesos 2, 3 y 5 y clasificaciones 4, 3 y 2: antes de pulsar, la suma de pesos es 10.00, el total 27.00 y el semáforo azul "MISIÓN CON FORTALEZAS MAYORES" con el marcador limitado a 4; tras pulsar, los pesos son 0.20, 0.30 y 0.50, la suma 1.00, los ponderados 0.80, 0.90 y 1.00, el total 2.70 y el semáforo amarillo "MISIÓN CON FORTALEZAS MENORES", y pulsarlo otra vez no cambia nada. Caso C, con suma exactamente 0: aparece el aviso con el título "PESOS VACIOS" y el texto "NO INGRESOS NINGUN PESO, INGRESE LOS PESOS Y TRATE NUEVAMENTE", sin pedir confirmación, y no cambia nada. Caso E, con pesos 0.5, "abc" y 0.5: no se ejecuta nada, se avisa que el renglón 2 no tiene un peso numérico (redacción de diseño) y los tres pesos quedan como estaban. El peso en blanco (caso D) sigue el primer desenlace y queda en blanco. Las tres diferencias de Prorratear con el libro siguen [VERIFICAR] (E3 y P16).
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas PA.2 (la fecha de fundación inválida), PA.5, PA.6 y PA.7, y en parte la PA.20.
+
+**Escenario PA-3: Votación y "Usar promedios"**
+
+En Misión, con los criterios de la PA.3 y tres participantes con los votos C1 (4, 3, 4), C2 (3, 3, 2), C3 (2, 3, 3) y C4 (1, 1, 2), la votación es un panel dentro de la hoja y no una pantalla aparte. Con cada voto escrito, la Vista guarda, pide las advertencias y llama a `calcularEvaluacion`, que devuelve los promedios 3.67, 2.67, 2.67 y 1.33 (3.6667, 2.6667, 2.6667 y 1.3333 sin redondear) y el promedio ponderado 2.93 (2.9333); la clasificación y el total 3.00 no cambian solos (PA.14). Al pulsar "Usar promedios", la Vista pide la confirmación, que dice "Los valores de la clasificación se perderán" y, en otra línea, "¿Está seguro que desea continuar?". Si se cancela, no cambia nada. Si se confirma, la Vista llama a `usarPromedios`, que devuelve las clasificaciones nuevas sin guardar nada, y la Vista las guarda: las clasificaciones pasan a 3.67, 2.67, 2.67 y 1.33, el total a 2.93 (2.9333), el semáforo sigue amarillo "MISIÓN CON FORTALEZAS MENORES" y las marcas son Fortaleza en C1, C2 y C3 y Limitación en C4. Con el caso límite (c), pesos 0.6 y 0.4 y votos 4, vacío y 2 en el criterio 1 y ninguno en el 2, los promedios son 3.00 y vacío y el promedio ponderado es 1.80; al usar los promedios, la clasificación del criterio 1 queda en 3 y la del 2 queda como estaba.
+
+Los participantes (PA.15) los maneja la Vista con sus confirmaciones. "Menos", con la confirmación "¿Está seguro que desea eliminar la votación?", deja dos participantes con promedios 3.50, 3.00, 2.50 y 1.00 y un promedio ponderado de 2.90; "Más" agrega un participante 3 sin votos; "Borrar votos", con el título "BORRADO DE ENCUESTAS", deja los votos y los promedios vacíos, el promedio ponderado en 0.00 y las clasificaciones 4, 3, 2 y 1 y el total 3.00 sin cambio; con 50 participantes, "Más" muestra "No se puede agregar mas Encuestados". En EFI (PA.16), con P1 (4, 3, 2, 1, 4) y P2 (3, 3, 1, 1, 4), los promedios son 3.50, 3.00, 1.50, 1.00 y 4.00 y el promedio ponderado 2.525, que se compara sin redondear; tras usar los promedios, los tipos son F, F, L, L y F, el total 2.525 y el semáforo amarillo "ORGANIZACIÓN CON FORTALEZAS MENORES". En Valores, con tres participantes, los promedios son 4.33, 1.67 y 3.33 y, tras usarlos, los símbolos son J, L y K; con dos participantes que votan V1 con 2 y 3, V2 con 3 y 4 y V3 con 4 y 5, los promedios son 2.50, 3.50 y 4.50 y los símbolos tras usarlos son K, J y JJ (PA.9). En un EFI con clasificaciones 4, sin clasificación y 2, y votos 2 y 3 solo en el tercer factor, usar los promedios deja el tercero en 2.5 y no cambia los otros dos (PA.10, caso límite d). Las reglas de la PA.17: con clasificaciones 4, 3 y 2 y votos F1 (3, 3), F2 sin votos y F3 (1, 2), los promedios son 3.00, vacío y 1.50 y, tras confirmar, las clasificaciones quedan en 3.00, 3 y 1.50, con los tipos F, F y L, y repetirlo no cambia nada. Cada hoja tiene sus participantes y sus votos, independientes de los de las demás.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas PA.14 a PA.17, y en parte las PA.9 y PA.10.
+
+**Escenario PA-4: Diagnóstico: EFI, EFE y resumen de variables**
+
+El estudiante escribe en EFI los factores F1 a F5 de la prueba PA.10, con pesos 0.20, 0.15, 0.25, 0.20 y 0.20 y clasificaciones 4, 3, 2, 1 y 4. La Vista guarda, pide las advertencias y llama a `calcularEvaluacion`, que devuelve los tipos F, F, L, L y F, los ponderados 0.80, 0.45, 0.50, 0.20 y 0.80, la suma de pesos 1.00, el total ponderado 2.75 y el semáforo amarillo "ORGANIZACIÓN CON FORTALEZAS MENORES" con el marcador en 2.75; el encabezado dice "Factores Internos Claves (5)" y, sin votos, el promedio ponderado es 0.00. La Vista entrega el semáforo al Motor de Gráficos, que lo dibuja como en las demás hojas. En EFE (PA.11), con los factores X1 a X3, pesos 0.5, 0.3 y 0.2 y clasificaciones 2, 4 y 1, el resultado es tipos R, O y R, ponderados 1.00, 1.20 y 0.20, suma de pesos 1.00, total 2.40, encabezado "Factores Externos Claves (3)" y semáforo rojo "ORGANIZACIÓN CON RIESGOS MENORES". EFI y EFE no comparten factores, umbrales ni votos. Sin factores en EFI, el total es 0.00 y el semáforo muestra "sin evaluar" (PA.10).
+
+El Resumen de variables es una hoja de solo lectura que la Vista llena con `calcularVariables`, con el EFI y el EFE de arriba (PA.13): FORTALEZAS (3) son los factores 1, 2 y 5 del EFI; LIMITACIONES (2), los factores 3 y 4; OPORTUNIDADES (1), el factor 2 del EFE; y RIESGOS (2), los factores 1 y 3. Cada entrada muestra su número y su descripción, y cada lista su cuenta. Si la clasificación de F3 pasa de 2 a 3, F3 pasa de LIMITACIONES a FORTALEZAS al instante: FORTALEZAS queda en 4 y LIMITACIONES en 1. Si el umbral rojo del EFI pasa a 3.2, las listas no cambian, porque el corte es 2.5 y no depende de los umbrales. Una clasificación de 2.5 va a FORTALEZAS, y un factor sin clasificación no aparece en ninguna lista [VERIFICAR, E12]. Con "−" en EFI y confirmación se quita F5 y el total pasa a 1.95, con el semáforo rojo "ORGANIZACIÓN CON LIMITACIONES MENORES" y el encabezado en (4) (PA.12); las listas con "+", "−" y "Eliminar" (PA.1 y PA.12) se cubren en el escenario PA-7.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas PA.10, PA.11 y PA.13, y en parte la PA.12.
+
+Los escenarios PA-5 a PA-9 se escriben en la segunda corrida.
+
+Cobertura de componentes por escenario:
+
+| Componente | PA-1 | PA-2 | PA-3 | PA-4 |
+|---|---|---|---|---|
+| Vista | sí | sí | sí | sí |
+| Validador | sí | sí | sí | sí |
+| Motor de Cálculo | sí | sí | sí | sí |
+| Motor de Gráficos | sí | sí | sí | sí |
+| Persistencia | sí | sí | sí | sí |
+| Exportador | no | no | no | no |
+
+### 3. Diagramas
+
+**Diagrama de clases**
+
+No se crea un diagrama nuevo. El `classDiagram` de la Elaboration II del Módulo 1 se edita en la segunda corrida, con los métodos de esta parte. Las clases del diagrama de la subsección "Modelo lógico de datos" no son clases del framework y por eso van en su propio diagrama. Los nombres de métodos de los tres diagramas de secuencia son los provisionales de la tabla de componentes.
+
+**Diagrama de secuencia del escenario PA-1: evaluación ponderada con semáforo**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    participant MG as Motor de Gráficos
+    U->>V: escribe los pesos y las clasificaciones de los criterios de Misión
+    V->>P: guardar(estado)
+    V->>VA: listarAdvertencias(hoja, datos)
+    VA-->>V: advertencias, si las hay
+    V->>MC: calcularEvaluacion(hoja, datos)
+    MC->>MC: calcularSemaforo(total, umbrales, tipo)
+    MC-->>V: ponderados, suma de pesos, total, marcas y semáforo
+    alt hay al menos un renglón con peso y clasificación numéricos
+        V->>MG: dibujarSemaforo(resultado)
+        MG-->>V: barra de cuatro tramos con el marcador
+        V-->>U: muestra la hoja con el semáforo, su etiqueta y su color
+    else ningún renglón, hoja sin evaluar
+        V-->>U: muestra el total 0.00 y sin evaluar, sin dibujar el semáforo
+    end
+```
+
+El Exportador no interviene. En la rama de la hoja sin evaluar tampoco interviene el Motor de Gráficos, y la llamada del Motor de Cálculo a `calcularSemaforo` ocurre dentro del mismo componente.
+
+**Diagrama de secuencia del escenario PA-2: entrada rechazada y advertencias**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    participant MG as Motor de Gráficos
+    U->>V: escribe un umbral nuevo en Misión
+    V->>VA: validarEntrada(campo, valor, contexto)
+    alt el umbral es un número mayor o igual que 0
+        VA-->>V: aceptado
+        V->>P: guardar(estado)
+        V->>MC: calcularEvaluacion(hoja, datos)
+        MC-->>V: resultado con el semáforo nuevo
+        V->>MG: dibujarSemaforo(resultado)
+        MG-->>V: barra con el marcador
+        V-->>U: muestra el semáforo
+    else no es un número o es negativo
+        VA-->>V: rechazado, con el motivo
+        V-->>U: avisa y restituye el valor anterior
+    end
+    U->>V: escribe un peso con texto o pesos que no suman 1
+    V->>P: guardar(estado)
+    V->>VA: listarAdvertencias(hoja, datos)
+    VA-->>V: advertencias que no bloquean
+    V->>MC: calcularEvaluacion(hoja, datos)
+    MC-->>V: resultado con las mismas fórmulas del libro
+    V->>MG: dibujarSemaforo(resultado)
+    MG-->>V: barra con el marcador
+    V-->>U: muestra el resultado junto con las advertencias
+    U->>V: pulsa Prorratear
+    V->>MC: prorratear(pesos)
+    alt la suma no es 0 y ningún peso es texto
+        MC-->>V: pesos nuevos
+        V->>P: guardar(estado)
+        V->>MC: calcularEvaluacion(hoja, datos)
+        MC-->>V: resultado con los pesos nuevos
+        V->>MG: dibujarSemaforo(resultado)
+        MG-->>V: barra con el marcador
+        V-->>U: muestra los pesos nuevos y el semáforo
+    else suma 0 o un peso con texto
+        MC-->>V: motivo del rechazo
+        V-->>U: muestra el aviso y no cambia nada
+    end
+```
+
+El Exportador no interviene. En el rechazo del umbral no intervienen la Persistencia, el Motor de Cálculo ni el Motor de Gráficos, y en el rechazo de Prorratear no intervienen la Persistencia ni el Motor de Gráficos.
+
+**Diagrama de secuencia del escenario PA-3: votación y Usar promedios**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    participant MG as Motor de Gráficos
+    U->>V: escribe los votos de los participantes en el panel de la hoja
+    V->>P: guardar(estado)
+    V->>VA: listarAdvertencias(hoja, datos)
+    VA-->>V: advertencias, si las hay
+    V->>MC: calcularEvaluacion(hoja, datos)
+    MC-->>V: promedios, promedio ponderado, total y semáforo
+    V->>MG: dibujarSemaforo(resultado)
+    MG-->>V: barra con el marcador
+    V-->>U: muestra los promedios sin cambiar las clasificaciones
+    U->>V: pulsa Usar promedios
+    V-->>U: pide la confirmación
+    alt confirma
+        U->>V: confirma
+        V->>MC: usarPromedios(filas)
+        MC-->>V: clasificaciones nuevas
+        V->>P: guardar(estado)
+        V->>VA: listarAdvertencias(hoja, datos)
+        VA-->>V: advertencias, si las hay
+        V->>MC: calcularEvaluacion(hoja, datos)
+        MC-->>V: total y semáforo con las clasificaciones nuevas
+        V->>MG: dibujarSemaforo(resultado)
+        MG-->>V: barra con el marcador
+        V-->>U: muestra las clasificaciones nuevas y el semáforo
+    else cancela
+        U->>V: cancela
+        V-->>U: no cambia nada
+    end
+```
+
+El Exportador no interviene. Si el estudiante cancela, solo interviene la Vista. En Valores, que no tiene semáforo, el Motor de Gráficos tampoco interviene.
+
+### Puntos de esta corrida
+
+Puntos de diseño [VERIFICAR] que quedan para la Construction I, cada uno con su razón:
+
+1. **Discriminador y pantallas.** Cuántos valores nuevos suma la Parte A al discriminador `matriz`, si se sigue llamando así y si las once etapas y las hojas de evaluación necesitan funciones de renderizado y un evaluador propios. Razón: es la pregunta que arrastran los Módulos 3 y 4, y la D1 del Módulo 4 solo la resolvió para PI.
+2. **`calcularSemaforo`, método aparte o interno.** Si queda como método aparte o dentro de `calcularEvaluacion`. Razón: ED4 lo deja abierto y lo llama aquel método.
+3. **Nombres y firmas definitivos.** De `calcularEvaluacion`, `calcularSemaforo`, `prorratear`, `usarPromedios`, `calcularVariables`, `listarAdvertencias`, `dibujarSemaforo` y de la ampliación de `validarEntrada` para el umbral, con la forma de sus resultados. Razón: son provisionales, como en el Módulo 4.
+4. **Dónde van el error visible de la fecha y el aviso del umbral guardado inválido.** En cuál de las dos salidas del Validador, o en qué componente, y quién sustituye el umbral inválido por el valor por defecto. Razón: el texto de E8, de E10 y de PA.20 (v) no lo dice con claridad.
+5. **Textos de los tramos del semáforo y de los símbolos de Valores.** El texto exacto de cada tramo, que la Vista muestra junto al color. Razón: la Inception exige que se entiendan sin depender solo del color ni de la fuente Wingdings, y ED5 delega el texto a la Construction I.
+6. **El botón "−" con la lista vacía.** Si se ve deshabilitado o activo sin efecto. Razón: la corrección 1 fija el comportamiento y deja la forma visual al diseño.
+7. **Versión del formato guardado.** Confirmar que la misma clave y la versión 1 bastan para la Parte A. Razón: ED3 lo propone con la D6 del Módulo 4, pero no se ha probado con el estado de esta parte.
+8. **Ruta única de guardado.** Que la Parte A use la ruta única de guardado de la Vista, que es el único lugar que avisa si guardar falla. Razón: el Módulo 4 la fijó en su Construction I y la Parte A no puede tener otra.
+9. **Medición de la capacidad.** La medición real del estado en el máximo teórico, en el navegador, en la Construction III. Razón: las 16500 posiciones son una cuenta y no una medida.
+10. **Votos y marcas de los finales.** Si los votos apuntan al identificador del renglón o a su posición, y si el objetivo final se identifica, para sus alineamientos con los objetivos generales, por el identificador de su elemento de origen. Razón: ED3 no lista los votos entre las marcas, y el final es derivado y no se guarda.
+11. **Identificador frente al contrato con la Parte B.** Si la Parte B necesita el identificador, dado que el contrato sigue siendo origen y número (E22 y PA.32) y el número del mismo objetivo cambia al quitar uno anterior. Razón: ED3 lo registra como punto de diseño, y la Parte B decide en su Elaboration.
+12. **Estado de cada etapa del recorrido.** Qué hace que una etapa esté vacía, con datos o con avisos. Razón: ED5 pide el estado visible y ninguna prueba lo define.
+13. **Contenido del Excel y requisito de formato.** Qué contiene el archivo de la Parte A y qué parte del requisito de formato de las exportaciones se aplica a sus hojas. Razón: se decide en la Construction II (ED8 y escenario PA-8).
+
+Siguen abiertos para el profesor los puntos P1 a P24 de la Inception y de la Elaboration I. Los puntos nuevos para el profesor, si los hubiera, se numeran desde P25 en la segunda corrida; esta corrida no agrega ninguno.
+
+### Estado de la fase
+
+Esta corrida deja listas las decisiones ED1 a ED8, el modelo lógico de datos, la tabla de lo que suma cada componente y los escenarios PA-1 a PA-4 con tres diagramas de secuencia. Falta la segunda corrida: la cadena de la Historia 3, el contrato con la Parte B, los escenarios PA-5 a PA-9, la edición del diagrama de clases del Módulo 1, la tabla de cobertura completa con las pruebas PA.21 a PA.35 y los puntos consolidados. No se modificó `index.html` ni `tests`. Los cuatro bloques mermaid de esta sección no se renderizaron, porque la herramienta de línea de comandos de Mermaid no estaba disponible para el constructor; los renderiza el juez.
+
+Estado de la publicación, según el juez: la Inception (26ab300), la primera corrida (01e0402) y la segunda corrida (29afdd6) de la Elaboration I están publicadas, y el sitio sirve c9edbe6. Según la parte 8 de la Transition del requisito transversal, la condición de publicación que la Inception de esta parte puso a la Construction se cumplió el 2026-12-12. El registro de esa publicación (commit 326ecde) está local y sin publicar.
