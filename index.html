@@ -706,6 +706,83 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       detalle.push(Object.assign({ unidad, objetivo: null, iniciativa: null, actividad: null, avance: null }, posicion));
     }
 
+    // PE: corte fijo de 2.5, independiente de los umbrales de los semáforos (Inception, D5; E12; PA.10 y PA.13).
+    const CORTE_FIJO_PE = 2.5;
+    // PE: umbrales por defecto de cada color del semáforo (E8, PA.7). Congelada: nadie la modifica.
+    const UMBRALES_POR_DEFECTO_PE = Object.freeze({ rojo: 2.5, amarillo: 3, verde: 3.5 });
+    // PE: las cinco hojas que evalúa calcularEvaluacion.
+    const HOJAS_EVALUACION_PE = ['mision', 'vision', 'valores', 'efi', 'efe'];
+
+    // PE: el número que dice un campo, o null si el campo está vacío o no es un número finito (un texto cuenta como vacío, E4).
+    function numeroPE(valor) {
+      if (esVacio(valor)) return null;
+      const numero = aNumero(valor);
+      return Number.isFinite(numero) ? numero : null;
+    }
+
+    // PE: una lista que falta o no es un arreglo se trata como vacía.
+    function listaPE(valor) {
+      return Array.isArray(valor) ? valor : [];
+    }
+
+    // PE: un valor que no es un objeto (o que es un arreglo) se trata como un objeto vacío.
+    function objetoPE(valor) {
+      return valor !== null && typeof valor === 'object' && !Array.isArray(valor) ? valor : {};
+    }
+
+    // PE: promedio de los votos de un renglón (E6). Cada participante es un arreglo con una posición por renglón; el voto vacío o de texto
+    // no cuenta, y el voto fuera de rango sí (PA.20 iii). Es null si ningún participante votó ese renglón.
+    function promedioDeVotosPE(votos, posicion) {
+      let suma = 0;
+      let cantidad = 0;
+      listaPE(votos).forEach((participante) => {
+        const voto = numeroPE(listaPE(participante)[posicion]);
+        if (voto !== null) {
+          suma += voto;
+          cantidad++;
+        }
+      });
+      return cantidad === 0 ? null : suma/cantidad;
+    }
+
+    // PE: símbolo de un valor, desde su calificación y no desde el promedio (E5, PA.9): L, K, J o JJ; null si no es un número.
+    function simboloValorPE(calificacion) {
+      const numero = numeroPE(calificacion);
+      if (numero === null) return null;
+      if (numero < 2.5) return 'L';
+      if (numero < 3.5) return 'K';
+      return numero < 4.5 ? 'J' : 'JJ';
+    }
+
+    // PE: marca de un criterio de Misión o Visión: "fortaleza" de 2.5 a 4 inclusive, "limitacion" si es mayor que 0 y menor que 2.5, y null
+    // en cualquier otro caso (0, 7, vacía o texto, PA.20 i y ii).
+    function marcaCriterioPE(clasificacion) {
+      const numero = numeroPE(clasificacion);
+      if (numero === null) return null;
+      if (numero >= CORTE_FIJO_PE && numero <= 4) return 'fortaleza';
+      return numero > 0 && numero < CORTE_FIJO_PE ? 'limitacion' : null;
+    }
+
+    // PE: un umbral guardado es válido si es un número mayor o igual que 0 (el 0 es válido); si no, se usa el valor por defecto de su color (CD5).
+    function umbralEfectivoPE(valor, color) {
+      const numero = numeroPE(valor);
+      return numero !== null && numero >= 0 ? numero : umbralPorDefecto(color);
+    }
+
+    // Ayudantes compartidos de PE (Construction II): los usan el Motor de Cálculo y, en un commit posterior, el Validador, para que no puedan discrepar.
+    // ladoDelCorte aplica el corte fijo de 2.5 y devuelve "alto" (2.5 o más), "bajo" (un número menor que 2.5, el 0 y los negativos incluidos) o null
+    // (sin clasificación numérica); lo usan calcularEvaluacion, y en commits posteriores calcularVariables y calcularFLOR. umbralPorDefecto devuelve
+    // 2.5 para "rojo", 3 para "amarillo" y 3.5 para "verde" (y null para cualquier otro valor); lo usan calcularSemaforo y, después, listarAdvertencias
+    function ladoDelCorte(clasificacion) {
+      const numero = numeroPE(clasificacion);
+      if (numero === null) return null;
+      return numero >= CORTE_FIJO_PE ? 'alto' : 'bajo';
+    }
+
+    function umbralPorDefecto(color) {
+      return typeof color === 'string' && Object.prototype.hasOwnProperty.call(UMBRALES_POR_DEFECTO_PE, color) ? UMBRALES_POR_DEFECTO_PE[color] : null;
+    }
+
     // AE: mínimo de dos variables, matriz cuadrada y calificaciones enteras de 0 a 4. La diagonal no cuenta como campo vacío
     // (validar solo le pasa a validarCamposVacios las celdas fuera de la diagonal).
     // [VERIFICAR] Elaboration I del Módulo 2: si una calificación con decimales (por ejemplo 2.5) se rechaza. Aquí sí, como en EFI, EFE y MPC.
@@ -1287,6 +1364,115 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           return { acumulado, restante: 100 - acumulado, pasaDe100: acumulado - 100 > TOLERANCIA_PASA_DE_100_PI, ...marcas };
         });
         return { estado: invalido ? 'invalido' : 'ok', renglones };
+      },
+
+      // PE. hoja: "mision", "vision", "valores", "efi" o "efe" (otra cosa lanza un Error: es un criterio interno y no un dato del usuario);
+      // datos: datos.PE.parteA (se toleran objetos parciales como vacío). Devuelve un ResultadoEvaluacion (Construction I del Módulo 5, Parte A):
+      // { hoja, cuenta, filas, sumaPesos, total, promedioPonderado, semaforo }. No redondea y no modifica los datos.
+      //   filas: mision y vision { ponderado, marca, promedio }; efi y efe { ponderado, tipo, promedio }; valores { simbolo, promedio }.
+      //   ponderado: null si el peso es un texto (aunque la clasificación esté vacía); 0 si la clasificación está vacía o es un texto, o si el
+      //           peso está vacío (el libro lo calcula así, punto 39); si no, peso por clasificación.
+      //   sumaPesos suma los pesos numéricos; total suma los ponderados que no son null; promedioPonderado suma promedio por peso, con un
+      //           promedio null como 0 y un peso no numérico aportando 0. Ninguno se normaliza. En valores los cuatro últimos campos son null.
+      //   semaforo: una fila cuenta si tiene peso y clasificación numéricos (el 0 cuenta); si ninguna cuenta, el total que se pasa es null.
+      calcularEvaluacion(hoja, datos) {
+        if (!HOJAS_EVALUACION_PE.includes(hoja)) {
+          throw new Error('calcularEvaluacion: la hoja ' + (typeof hoja === 'string' ? '"' + hoja + '"' : 'recibida (' + typeof hoja + ')') + ' no es mision, vision, valores, efi ni efe.');
+        }
+        const bloque = objetoPE(objetoPE(datos)[hoja]);
+        const lista = hoja === 'valores' ? bloque.lista : (hoja === 'mision' || hoja === 'vision') ? bloque.criterios : bloque.factores;
+        const renglones = listaPE(lista).map(objetoPE);
+        const promedios = renglones.map((renglon, posicion) => promedioDeVotosPE(bloque.votos, posicion));
+        if (hoja === 'valores') {
+          return {
+            hoja,
+            cuenta: renglones.length,
+            filas: renglones.map((renglon, k) => ({ simbolo: simboloValorPE(renglon.calificacion), promedio: promedios[k] })),
+            sumaPesos: null,
+            total: null,
+            promedioPonderado: null,
+            semaforo: null
+          };
+        }
+        const letras = hoja === 'efi' ? { alto: 'F', bajo: 'L' } : { alto: 'O', bajo: 'R' };
+        let sumaPesos = 0;
+        let total = 0;
+        let promedioPonderado = 0;
+        let cuentanParaSemaforo = 0;
+        const filas = renglones.map((renglon, k) => {
+          const peso = numeroPE(renglon.peso);
+          const clasificacion = numeroPE(renglon.clasificacion);
+          let ponderado;
+          if (peso === null && !esVacio(renglon.peso)) ponderado = null;
+          else if (clasificacion === null || peso === null) ponderado = 0;
+          else ponderado = peso * clasificacion;
+          if (peso !== null) {
+            sumaPesos += peso;
+            promedioPonderado += (promedios[k] === null ? 0 : promedios[k]) * peso;
+          }
+          if (ponderado !== null) total += ponderado;
+          if (peso !== null && clasificacion !== null) cuentanParaSemaforo++;
+          if (hoja === 'mision' || hoja === 'vision') return { ponderado, marca: marcaCriterioPE(renglon.clasificacion), promedio: promedios[k] };
+          const lado = ladoDelCorte(renglon.clasificacion);
+          return { ponderado, tipo: lado === null ? null : letras[lado], promedio: promedios[k] };
+        });
+        return {
+          hoja,
+          cuenta: renglones.length,
+          filas,
+          sumaPesos,
+          total,
+          promedioPonderado,
+          semaforo: MotorCalculo.calcularSemaforo(cuentanParaSemaforo > 0 ? total : null, bloque.umbrales, hoja)
+        };
+      },
+
+      // PE. total: el total ponderado, o null si ninguna fila cuenta; umbrales: { rojo, amarillo, verde } de la hoja; tipo: "mision", "vision",
+      // "efi" o "efe" (es para la Vista y no altera el resultado). Devuelve un ResultadoSemaforo: { estado, etiqueta, color, marcador }.
+      //   estado "sinEvaluar" (etiqueta, color y marcador en null) si el total no es un número finito.
+      //   Cada umbral se valida por separado y uno guardado que no sea un número mayor o igual que 0 se sustituye por el valor por defecto
+      //   de su color; no se reordenan umbrales fuera de orden (E8). Con t el total redondeado a 6 decimales (E7), la etiqueta y el color
+      //   comparan con "menor o igual" (un total igual a un umbral cae en el tramo de abajo) y el marcador es t limitado a [1, 4].
+      calcularSemaforo(total, umbrales, tipo) {
+        const numero = numeroPE(total);
+        if (numero === null) return { estado: 'sinEvaluar', etiqueta: null, color: null, marcador: null };
+        const guardados = objetoPE(umbrales);
+        const rojo = umbralEfectivoPE(guardados.rojo, 'rojo');
+        const amarillo = umbralEfectivoPE(guardados.amarillo, 'amarillo');
+        const verde = umbralEfectivoPE(guardados.verde, 'verde');
+        const t = redondear(numero, 6);
+        let etiqueta;
+        if (t <= rojo * 0.5) etiqueta = 'limitacionesMayores';
+        else if (t <= rojo) etiqueta = 'limitacionesMenores';
+        else etiqueta = t <= amarillo ? 'fortalezasMenores' : 'fortalezasMayores';
+        let color;
+        if (t <= rojo) color = 'rojo';
+        else if (t <= amarillo) color = 'amarillo';
+        else color = t <= verde ? 'verde' : 'azul';
+        return { estado: 'evaluado', etiqueta, color, marcador: Math.min(4, Math.max(1, t)) };
+      },
+
+      // PE. pesos: los pesos tal como están guardados. No guarda nada: la Vista decide. Devuelve un ResultadoProrrateo: { estado, pesos, indice }.
+      //   "pesoNoNumerico" (con el índice, desde 0, del primer peso que no es vacío ni número) tiene precedencia sobre "sumaCero" (suma exacta 0).
+      //   "ok" devuelve cada peso numérico dividido entre la suma, sin redondear, y cada peso vacío sin cambio (E3).
+      prorratear(pesos) {
+        const lista = Array.from(listaPE(pesos));
+        const indice = lista.findIndex((peso) => !esVacio(peso) && numeroPE(peso) === null);
+        if (indice !== -1) return { estado: 'pesoNoNumerico', pesos: null, indice };
+        const suma = lista.reduce((acumulado, peso) => acumulado + (numeroPE(peso) === null ? 0 : numeroPE(peso)), 0);
+        if (suma === 0) return { estado: 'sumaCero', pesos: null, indice: null };
+        return { estado: 'ok', pesos: lista.map((peso) => (numeroPE(peso) === null ? peso : numeroPE(peso)/suma)), indice: null };
+      },
+
+      // PE. filas: [{ clasificacion, promedio }]. No guarda nada ni pide la confirmación (E5). Devuelve un ResultadoPromedios:
+      // { clasificaciones }, con el promedio si el renglón lo tiene (no es null) y su clasificación actual, sin tocar, si no. No redondea.
+      usarPromedios(filas) {
+        return {
+          clasificaciones: Array.from(listaPE(filas), (fila) => {
+            const renglon = objetoPE(fila);
+            return renglon.promedio === null || renglon.promedio === undefined ? renglon.clasificacion : renglon.promedio;
+          })
+        };
       }
     };
 

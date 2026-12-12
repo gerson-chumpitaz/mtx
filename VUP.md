@@ -9590,3 +9590,171 @@ La suite (`node tests/elaboration1.test.js`, sobre el árbol de trabajo) da 174 
 El commit de sincronización que sigue a esta fase edita una línea del diagrama de clases, el tipo de retorno de `calcularValidacion`. El constructor no pudo renderizar el diagrama porque `mmdc` no estaba disponible en su entorno y no se instaló; lo renderiza el juez. Esta sección no agrega bloques mermaid ni otros bloques de código.
 
 Estado de la publicación, según el juez: la Inception (26ab300), la primera corrida (01e0402) y la segunda corrida (29afdd6) de la Elaboration I están publicadas, y el sitio sirve c9edbe6. Hay seis commits locales sin publicar: 326ecde (el registro de la publicación del requisito), 2b3a023 y f34c747 (las dos corridas de la Elaboration II de la Parte A), 066f4cf (la primera corrida de la Construction I de la Parte A) y los dos de esta corrida, cuyos hashes no se escriben aquí porque aún no existen.
+
+## Construction II del Módulo 5, Parte A: Plan Estratégico (PE-BSC)
+
+Objetivo de la fase: implementar la Parte A de PE-BSC en `index.html` (las once etapas, el Resumen de variables y las hojas derivadas), con sus pruebas en `tests/elaboration1.test.js` y su documentación en este archivo, sobre las decisiones CD1 a CD22 de la Construction I. Se hace en trece bloques, un commit por bloque, y no se publica ninguno hasta que cierre la Construction III de la Parte A. Este primer bloque implementa el Motor de evaluación y deja escrito el plan de los trece bloques. Las decisiones CD23 a CD30 las aprobó el estudiante, dueño del proyecto; aquí se registran con su razón y no se discuten. Lo que esta fase no resuelve se marca [VERIFICAR] y se consolida en los puntos nuevos de cada bloque, que siguen la numeración de la Construction I (llegó al 38).
+
+### Plan de la fase
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué abarca la Construction II de la Parte A y cuándo se publica? | **CD23.** La Construction II implementa la Parte A en `index.html` (las once etapas, el Resumen de variables y las hojas derivadas), con sus pruebas en `tests/elaboration1.test.js` y su documentación en `VUP.md`. La Parte B, la medición de capacidad (punto 28) y el plan de pruebas manuales son de la Construction III. Las otras nueve matrices no se tocan. No se publica ningún commit hasta que la Construction III de la Parte A cierre, porque el botón PE mostraría un módulo sin terminar (precedente: Módulo 4). |
+| ¿Cómo se divide la fase? | **CD24.** La fase se divide en trece bloques, un commit por bloque, en el orden de la tabla de bloques. Razón: cada bloque queda verificable por separado, con el patrón de los nueve commits de la Construction II del Módulo 4. |
+| ¿Qué toca cada commit y cómo se documenta? | **CD25.** Cada commit toca `index.html`, las pruebas y `VUP.md`, con el mensaje "Construction II (Modulo 5, Parte A), commit N de 13: ...". El bloque 1 crea en `VUP.md` el encabezado "## Construction II del Módulo 5, Parte A: Plan Estratégico (PE-BSC)" con el plan; cada bloque agrega una subsección con Qué se implementó, Criterios aplicados donde las fases anteriores no fijaban un valor, Verificación y Puntos nuevos marcados [VERIFICAR]; el último bloque actualiza la línea 3 y el estado de la fase. Los valores esperados de las pruebas se transcriben a mano desde `VUP.md` y no se derivan de `index.html`. |
+| ¿Qué verifica el juez en cada bloque? | **CD26.** El juez comprueba hashes, padre y árbol limpio; los archivos tocados; los escaneos de caracteres y de secretos; la suite sobre una copia limpia con la cuenta exacta de pruebas nuevas; sus propias mutaciones; y, en los bloques 4, 6 y 13 (que tratan fechas), las zonas horarias New York, Madrid, Auckland y Lima. La suite no ejecuta eventos: las comprobaciones en un navegador real son el plan manual de la Construction III. |
+| ¿Cuándo vuelve a verde X.1 y cómo se listan los cambios a líneas existentes? | **CD27.** La prueba X.1 sigue en rojo hasta el bloque 7, que agrega el último método pendiente (`dibujarSemaforo`). Su mensaje tras cada bloque debe nombrar solo métodos pendientes. Todo cambio a una línea existente de `index.html` o de las pruebas se lista en el prompt del bloque. Hay dos previstos: el bloque 5 (la línea del botón de exportar en `mostrarMatriz` y la prueba X.21, para deshabilitarlo en PE) y el bloque 13 (que lo deshace). |
+| ¿Qué contiene el Excel de la Parte A? (puntos 13 y 18) | **CD28.** El archivo se llama Mtx-PE.xlsx, con las hojas "Datos" y "Resultados" en bloques apilados (los bloques vacíos se omiten). Tres partes con los colores D1: azul para identidad y diagnóstico (A1 a A7 y Resumen de variables), verde para objetivos estratégicos, FLOR, ADN y alineamiento, naranja para objetivos finales y hoja final; y un bloque rojo para los avisos y errores de `listarAdvertencias`. "Datos" es el respaldo de lo escrito (votos, umbrales, etiquetas renombradas) y "Resultados" es la salida del Motor. Solo se bloquea el módulo vacío; las advertencias no bloquean, y el aviso va en un párrafo estático como en PI. Las fechas salen como texto dd/mm/aaaa y los decimales siguen D6. El contenido exacto es decisión de diseño [VERIFICAR, punto 25 para la profesora]. |
+| ¿Cuándo se resuelve cada punto abierto? | **CD29.** El 37 (identificadores que cuenta `cargar`) se resuelve en el bloque 5; el 38 (retorno de `evaluarPE`) en el 6; el 25 en el 8; el 26 en el 9; el 32 y el 36 en los bloques 10 a 12; el 35 conforme se escriban las funciones; el 33 conforme aparezcan los detalles; el 13 y el 18 en el 13. Siguen abiertos el 22, el 23 y el 24 (contraste con el libro, sin bloquear, con textos por analogía), el 11 (Parte B) y el 17 (transversal, tras la Parte B). El 28 se mide en la Construction III. |
+| ¿Cuándo se parte un bloque? | **CD30.** Los commits grandes del Módulo 4 insertaron entre 570 y 950 líneas. Si un bloque se acerca al doble, se parte y se renumera "commit N de M", avisando antes de entregar el prompt. |
+
+### Los trece bloques
+
+| Bloque | Qué implementa | Pruebas que cubre |
+|---|---|---|
+| 1 | Motor de evaluación: `ladoDelCorte`, `umbralPorDefecto`, `calcularSemaforo`, `prorratear`, `usarPromedios`, `calcularEvaluacion` con las cinco hojas. | PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (parte del Motor). |
+| 2 | Motor de diagnóstico: `calcularVariables` y `calcularFLOR`. | PA.13, PA.23, PA.24. |
+| 3 | Motor de la Historia 3: `calcularValidacion`, `calcularFinales`, `calcularEstadoFinal`. | PA.26 a PA.30, PA.32, PA.33. |
+| 4 | Validador: el campo "umbral" en `validarEntrada` y `listarAdvertencias`. | Partes del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30, PA.35. |
+| 5 | Estado: `peVacio`, `peValido`, `cargar`, `estadoVacio`, "PE" en `MATRICES`, `quitarElemento` y la puerta mínima (sección, botón de navegación, exportar deshabilitado en PE). | PA.18, PA.20, PA.34 (Persistencia), PA.31, PA.35, PA.36 a PA.38 (parte del estado). |
+| 6 | Vista, recorrido de once etapas: estado derivado (CD8), `etapaActiva`, A1, A2 y `evaluarPE`. | PA.1, PA.2, CD8. |
+| 7 | Vista, Misión y Visión, y `dibujarSemaforo`. | PA.3 a PA.8 y PA.36 (Vista). |
+| 8 | Vista, Valores, EFI, EFE y Resumen de variables. | PA.9 a PA.13, PA.37, PA.38 (Vista). |
+| 9 | Vista, votación y "Usar promedios". | PA.14 a PA.17. |
+| 10 | Vista, objetivos estratégicos y FLOR. | PA.22 a PA.24. |
+| 11 | Vista, ADN, validación, alineamiento y SÍ o NO. | PA.21, PA.25 a PA.27. |
+| 12 | Vista, objetivos finales, alineamiento con los generales y hoja final. | PA.28 a PA.30, PA.32 a PA.35 (Vista). |
+| 13 | Exportador. | Pruebas X desde X.80 en adelante (la numeración exacta la fija el prompt de ese bloque). |
+
+### Primer bloque: el Motor de evaluación
+
+Este bloque implementa en `MotorCalculo` los cuatro métodos que evalúan las hojas de Misión, Visión, Valores, EFI y EFE (`calcularEvaluacion`, `calcularSemaforo`, `prorratear` y `usarPromedios`) y los dos ayudantes compartidos (`ladoDelCorte` y `umbralPorDefecto`). Son funciones puras (reciben datos y devuelven datos, sin DOM, sin almacenamiento, sin reloj y sin aleatoriedad, y no modifican lo que reciben), así que se prueban completas con los valores de la Elaboration I antes de que exista una sola pantalla. Todavía ni el Validador ni la Vista conocen "PE": el Motor se prueba solo desde las pruebas automáticas, y nada de esto se ve en pantalla.
+
+#### 1. Qué se implementó
+
+| Pieza | Dónde | Pruebas que la cubren |
+|---|---|---|
+| Constantes `CORTE_FIJO_PE` (2.5), `UMBRALES_POR_DEFECTO_PE` (congelada, con 2.5, 3 y 3.5) y `HOJAS_EVALUACION_PE` | `index.html`, después de `errorPI` y antes del comentario de `erroresAE` | X.80, PA.7, PA.10 |
+| Ayudantes compartidos `ladoDelCorte(clasificacion)` y `umbralPorDefecto(color)` | Mismo lugar, como funciones sueltas. Los usará también el Validador (`umbralPorDefecto`) y `calcularVariables` y `calcularFLOR` (`ladoDelCorte`) | X.80, X.81, PA.7, PA.10, PA.20 |
+| Ayudantes privados `numeroPE`, `listaPE`, `objetoPE`, `promedioDeVotosPE`, `simboloValorPE`, `marcaCriterioPE` y `umbralEfectivoPE` | Mismo lugar. Llevan el sufijo PE y reutilizan `aNumero` y `esVacio` sin duplicar su lógica | Las de los métodos que los usan |
+| `MotorCalculo.calcularEvaluacion(hoja, datos)` | `index.html`, después de `calcularSeguimiento`. Devuelve un `ResultadoEvaluacion` con la forma de la Construction I de esta parte | PA.3, PA.4, PA.6, PA.8 a PA.12, PA.14 a PA.17, PA.19 a PA.21, X.81 |
+| `MotorCalculo.calcularSemaforo(total, umbrales, tipo)` | Mismo lugar. Devuelve un `ResultadoSemaforo` | PA.3, PA.5, PA.7, PA.8, PA.10, PA.20, X.81 |
+| `MotorCalculo.prorratear(pesos)` | Mismo lugar. Devuelve un `ResultadoProrrateo` | PA.5, X.81 |
+| `MotorCalculo.usarPromedios(filas)` | Mismo lugar. Devuelve un `ResultadoPromedios` | PA.9, PA.10, PA.14, PA.16, PA.17, X.81 |
+| Pruebas automáticas | `tests/elaboration1.test.js`: 19 pruebas nuevas, PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor de cada una, 17 pruebas) más X.80 (anclas de los dos ayudantes) y X.81 (pureza con entradas congeladas en profundidad) | Las 19 pasan |
+| Línea existente de `index.html` | El cierre de `calcularSeguimiento` pasa de `      }` a `      },`, porque ya no es el último método de `MotorCalculo`. El último método nuevo cierra sin coma | Cualquier prueba del Motor (si faltara la coma, el script no cargaría) |
+| Líneas existentes de las pruebas | El comentario de la línea 3 (suma las pruebas nuevas) y el objeto que devuelve `cargarApp` (agrega `ladoDelCorte` y `umbralPorDefecto`). Además, una línea nueva `const { ladoDelCorte, umbralPorDefecto } = app;` junto a la desestructuración de los ayudantes de PI, sin editar esa | Cualquier prueba nueva |
+
+Lo que este bloque no hace: no implementa `calcularVariables`, `calcularFLOR`, `calcularValidacion`, `calcularFinales`, `calcularEstadoFinal`, `listarAdvertencias` ni `dibujarSemaforo`, y no toca el Validador, la Persistencia, la Vista, el Exportador, `MATRICES`, el estado, el HTML ni el CSS.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **Hoja que no es una de las cinco.** `calcularEvaluacion` lanza un `Error` con un mensaje en español. Es un criterio interno de quien llama (la Vista) y no un dato del usuario, así que no pasa por el Validador.
+- **Objetos parciales.** Si `datos` no es un objeto se trata como `{}`; una hoja ausente, una lista ausente, unos votos ausentes, un participante que no es un arreglo y una posición de votos que falta se tratan como vacío, y un renglón que no es un objeto se trata como un renglón vacío. La comprobación de forma completa es de `peValido` (bloque 5).
+- **Qué es un campo vacío, numérico o de texto.** Es vacío si `esVacio` lo dice; es numérico si `aNumero` lo lee como un número finito (acepta un número, o un texto con coma decimal); si no es ninguno de los dos es texto. Un texto en una clasificación, una calificación o un voto cuenta como vacío (E4). Un `NaN`, un `Infinity` y un texto que `aNumero` convierte en infinito (por ejemplo, 401 dígitos) son texto.
+- **Precedencia del ponderado.** Un peso de texto da null aunque la clasificación esté vacía (PA.6 caso a); si no, una clasificación vacía o de texto da 0; si no, un peso vacío da 0 (punto 39); si no, el peso por la clasificación, sin redondear. Un peso negativo es un número y multiplica (E2 solo lo avisa, y el aviso es del bloque 4).
+- **Marca, tipo y símbolo.** La marca de Misión y Visión es "fortaleza" de 2.5 a 4 inclusive y "limitacion" si es mayor que 0 y menor que 2.5, y null en cualquier otro caso (0, 7, vacía o de texto). El tipo de EFI (F y L) y de EFE (O y R) sale de `ladoDelCorte` y es null si este da null; el corte es uno solo, fijo en 2.5, y no depende de los umbrales (PA.10, PA.13). El símbolo de Valores sale de la calificación (L menor que 2.5, K menor que 3.5, J menor que 4.5 y JJ si no) y es null si la calificación no es numérica (punto 33).
+- **Promedio.** Es la media de los votos de ese renglón que no son vacíos ni de texto, y null si no queda ninguno. Un voto fuera de rango cuenta (PA.20 iii). Cada hoja lee solo sus votos.
+- **Totales.** `cuenta` es la cantidad de renglones de la lista. `sumaPesos` suma los pesos numéricos (una fila sin clasificación numérica sí aporta su peso). `total` suma los ponderados que no son null. `promedioPonderado` suma, por fila, el promedio por el peso, con un promedio null como 0 y con un peso no numérico aportando 0 (criterio de este bloque, sin prueba que lo fije). Ninguno se normaliza (PA.6). En Valores, `sumaPesos`, `total`, `promedioPonderado` y `semaforo` son null. Con la lista vacía, `cuenta` es 0, `filas` es `[]`, los tres totales valen 0 y el semáforo es "sinEvaluar".
+- **Qué filas cuentan para el semáforo.** Una fila cuenta si tiene peso numérico (el 0 cuenta) y clasificación numérica. Si ninguna cuenta, se pasa null como total y la hoja queda "sinEvaluar" aunque su `total` valga 0 (E7). Una clasificación sin peso, o un peso sin clasificación, no hace evaluable la hoja.
+- **Umbrales.** Cada uno se valida por separado: es válido si no es vacío, `aNumero` lo lee como finito y es mayor o igual que 0 (el 0 es válido); si no, se sustituye por `umbralPorDefecto` de su color. Un `umbrales` null o que no es un objeto equivale a los tres por defecto. No se reordenan los umbrales fuera de orden (E8) y el dato guardado no se toca.
+- **Redondeo del semáforo.** Con `t` el total redondeado a 6 decimales (E7), la etiqueta y el color comparan con "menor o igual" y el marcador es `t` limitado a 1 y 4. Calcular el marcador sobre el total ya redondeado es una elección del punto 33, que sigue abierto; por eso las pruebas comparan el marcador con una tolerancia de 0.000001 y no de 0.000000001. El parámetro `tipo` no altera el resultado.
+- **Prorratear.** Primero se busca el primer peso que no es vacío ni numérico; si lo hay, el estado es "pesoNoNumerico" con su posición desde 0, y eso tiene precedencia sobre la suma 0. Después se suman los pesos numéricos y, si la suma es exactamente 0 en doble precisión (ningún peso, o 1 y -1), el estado es "sumaCero". Una suma que no es exactamente 0 se divide tal cual, aunque sea negativa o tan pequeña como 5.55e-17 (la de 0.1, 0.2 y -0.3). Un peso vacío vuelve con el mismo valor que entró (en blanco, null o undefined). Si `pesos` no es un arreglo se trata como `[]`. Los pesos devueltos no se redondean, porque el redondeo es de presentación (E11): los pesos 1, 1 y 1 dan un tercio cada uno, con todos sus decimales. No hay más reglas.
+- **Usar promedios.** Copia el promedio si el renglón lo tiene (no es null ni undefined) y deja la clasificación actual, sin tocar y con el mismo valor y tipo que traía, si no. No redondea, y aplicarlo sobre su propio resultado con los mismos promedios devuelve lo mismo.
+- **Pureza.** Ningún método ni ayudante modifica sus argumentos, los resultados son objetos y arreglos nuevos, y con las mismas entradas devuelven siempre el mismo resultado. `calcularEvaluacion` llama a `MotorCalculo.calcularSemaforo` por su nombre y no por `this`, para que siga funcionando si la Vista guarda el método en otra variable.
+- **Escritura.** Las divisiones se escriben sin espacios alrededor de la barra (por ejemplo `suma/cantidad`), porque el texto de este proyecto no usa la barra con espacios como conector y el escaneo de caracteres del bloque la busca también en el código.
+- **Comparaciones de las pruebas.** Los valores "sin redondear" se comparan con una tolerancia de 0.000000001 (`SIN_REDONDEAR`); el ayudante `igual` del arnés compara números con 0.005 y no se usa para ellos. Las pruebas con cifras corren dos veces, con los datos como número y como texto con coma decimal.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, sobre el árbol de trabajo. Resultado: 193 de 194 comprobaciones correctas, que son las 175 de antes más las 19 pruebas nuevas, menos X.1. El único fallo es X.1, que compara los nombres de método y el número de parámetros de los diagramas de clases con los objetos de `index.html`. Su mensaje ya no pide ninguno de los cuatro métodos implementados en este bloque y nombra solo métodos pendientes: en `MotorCalculo`, `calcularVariables`, `calcularFLOR`, `calcularValidacion`, `calcularFinales` y `calcularEstadoFinal`; en el `Validador`, `listarAdvertencias`; y en `MotorGraficos`, `dibujarSemaforo`. Sigue en rojo hasta el bloque 7 (CD27). Antes de escribir el código, las 19 pruebas nuevas fallaban todas porque faltaban los métodos (`calcularEvaluacion is not a function` en 18 y `ladoDelCorte is not a function` en X.80), y no por errores de sintaxis.
+
+Qué comprueba cada grupo de pruebas nuevas:
+
+- **Misión y Visión (PA.3 a PA.8).** Los ponderados, la suma, el total, las marcas y la cuenta del caso de referencia, en las dos hojas y con independencia entre ellas; las cifras tras quitar un criterio, agregar un renglón vacío y cargar nueve criterios; Prorratear en sus casos A a F, con la suma 0, el peso en blanco, el peso con texto y la precedencia entre los dos últimos, y la división sin redondear (pesos 1, 1 y 1, y 1 y 2); los casos (a) a (d) de totales sin normalizar; los umbrales propios, los guardados no válidos, el 0 y los umbrales fuera de orden; y la tabla de bordes del semáforo, el punto flotante de E7, el estado "sin evaluar" y el peso 0.
+- **Valores, EFI y EFE (PA.9 a PA.12).** Los símbolos desde la calificación y no desde el promedio, con sus bordes; los tipos y el corte fijo de 2.5; el caso límite (d) de EFI; la independencia de EFI y EFE; y las cifras al quitar y agregar un factor.
+- **Votación (PA.14 a PA.17).** Los promedios, el promedio ponderado (incluido 2.525 sin redondear), el caso límite (c), los participantes, "Borrar votos" y "Usar promedios" en las cinco hojas, con su idempotencia.
+- **Transversales (PA.19 a PA.21).** Cinco cambios distintos en cada hoja no alteran las otras cuatro; los datos guardados inválidos y los objetos parciales; y los textos de Misión y Visión y los nombres y descripciones, que no cambian ninguna cifra.
+- **X.80.** Anclas de `ladoDelCorte` (2.5 alto, 2.4999 bajo, 0 bajo, 7 alto, "2,5" alto; vacío, null, undefined, texto, NaN e Infinity dan null) y de `umbralPorDefecto` (los tres colores y los valores no válidos).
+- **X.81.** Pureza: con entradas congeladas en profundidad, los cuatro métodos y los dos ayudantes no lanzan, no mutan y devuelven lo mismo dos veces, y los resultados son objetos nuevos.
+
+Las pruebas con cifras corren con los datos como número y como texto con coma decimal. Los valores esperados se transcribieron a mano de las pruebas PA.3 a PA.21 de este documento. Ningún valor de este documento contradijo la implementación.
+
+Mutaciones. Cada una se aplicó sobre una copia de `index.html` en un directorio temporal fuera del repositorio (con las pruebas y este documento copiados con la misma estructura), y se corrió la suite de la copia. Una mutación está muerta si falla alguna prueba distinta de X.1. De las 60, 58 quedaron muertas y 2 sobreviven porque son equivalentes (M6b y M43, explicadas después de la tabla). Una mutación (M41) sobrevivió en la primera tanda y se resolvió con una comprobación nueva en PA.14: un renglón con el peso vacío o de texto y con promedio aporta 0 al promedio ponderado. Una segunda (M47) la encontró el juez en su revisión y se resolvió con una comprobación nueva en PA.5: los pesos 1, 1 y 1, y 1 y 2, dan un tercio y dos tercios sin redondear.
+
+| Id | Qué se cambió | Resultado | Pruebas que la matan |
+|---|---|---|---|
+| M1 | semáforo sin redondear el total a 6 decimales | Muerta | PA.8 |
+| M2a | corte de limitacionesMayores con < en lugar de <= | Muerta | PA.8 |
+| M2b | corte de limitacionesMayores con 0.4 en lugar de la mitad | Muerta | PA.8, PA.19 |
+| M3 | marcador sin limitar a [1, 4] | Muerta | PA.5, PA.8, PA.20 |
+| M3b | marcador limitado solo por arriba | Muerta | PA.8, PA.20 |
+| M3c | marcador calculado sobre el total sin redondear | Muerta | PA.8 |
+| M4a | < en lugar de <= en el borde rojo de la etiqueta | Muerta | PA.7, PA.8, PA.10, PA.20 |
+| M4b | < en lugar de <= en el borde amarillo de la etiqueta | Muerta | PA.3, PA.7, PA.8, PA.14, PA.15, PA.20, PA.21 |
+| M4c | < en lugar de <= en el borde rojo del color | Muerta | PA.7, PA.8, PA.10, PA.20 |
+| M4d | < en lugar de <= en el borde amarillo del color | Muerta | PA.3, PA.7, PA.8, PA.14, PA.15, PA.20, PA.21 |
+| M4e | < en lugar de <= en el borde verde del color | Muerta | PA.5, PA.7, PA.8, PA.20 |
+| M5 | símbolo calculado desde el promedio en lugar de la calificación | Muerta | PA.9, PA.16, PA.19 |
+| M6 | promedio null en promedioPonderado sin tratarse como 0 (da NaN) | Muerta | PA.3, PA.10, PA.14, PA.15, PA.20 |
+| M6b | promedio null multiplicado tal cual (null * peso) | Sobrevive (equivalente) | ninguna |
+| M7 | usarPromedios deja null cuando no hay promedio | Muerta | PA.10, PA.14, PA.17 |
+| M8 | prorratear convierte el peso vacío en 0 | Muerta | PA.5 |
+| M9 | prorratear comprueba sumaCero antes que pesoNoNumerico | Muerta | PA.5 |
+| M10 | sumaPesos excluye las filas sin clasificación numérica | Muerta | PA.4, PA.6, PA.8, PA.10 |
+| M11 | guarda de sinEvaluar mirando solo el peso numérico | Muerta | PA.4, PA.8 |
+| M11b | guarda de sinEvaluar mirando solo la clasificación | Muerta | PA.8 |
+| M12a | corte fijo en 2.4 | Muerta | PA.3, PA.10, X.80 |
+| M12b | corte fijo en 2.6 | Muerta | PA.3, PA.10, X.80, X.81 |
+| M12c | tipo con corte en 2.4 (solo ladoDelCorte) | Muerta | PA.10, X.80 |
+| M12d | tipo con corte en 2.6 (solo ladoDelCorte) | Muerta | PA.10, X.80, X.81 |
+| M13 | voto fuera de rango excluido del promedio | Muerta | PA.9, PA.16, PA.20 |
+| M14 | voto de texto contado como 0 | Muerta | PA.20 |
+| M15 | umbral inválido no sustituido (se usa tal cual) | Muerta | PA.7, PA.20 |
+| M15b | umbral negativo no sustituido | Muerta | PA.7 |
+| M16 | marca fortaleza con > 2.5 en lugar de >= 2.5 | Muerta | PA.3 |
+| M16b | marca fortaleza sin tope en 4 | Muerta | PA.20 |
+| M17 | peso 0 que no cuenta para el semáforo | Muerta | PA.8 |
+| M18 | umbral 0 sustituido por el valor por defecto | Muerta | PA.7 |
+| M19 | ponderado de un peso de texto devuelto como 0 en lugar de null | Muerta | PA.6 |
+| M20 | una hoja lee los votos de otra (Visión lee los de Misión) | Muerta | PA.15, PA.17, PA.19 |
+| M20b | EFE lee los votos de EFI | Muerta | PA.11, PA.16, PA.17, PA.19 |
+| M20c | EFI lee los umbrales de EFE | Muerta | PA.7, PA.11, PA.19 |
+| M21 | ladoDelCorte devuelve "bajo" con 2.5 | Muerta | PA.10, X.80, X.81 |
+| M22 | símbolo K con <= 3.5 | Muerta | PA.9 |
+| M22b | símbolo L con <= 2.5 | Muerta | PA.9 |
+| M22c | símbolo J con <= 4.5 | Muerta | PA.9 |
+| M23 | usarPromedios redondea a 2 decimales | Muerta | PA.14, PA.16 |
+| M24 | calcularSemaforo escribe los valores por defecto en los umbrales guardados | Muerta | PA.7, PA.20, X.81 |
+| M26 | ponderado con peso vacío y clasificación numérica da null | Muerta | PA.6 |
+| M30 | el tipo altera el resultado del semáforo (efe suma 0.01) | Muerta | PA.5, PA.7, PA.8, PA.11 |
+| M32 | lectura numérica sin coma decimal | Muerta | PA.3, PA.4, PA.5, PA.6, PA.7, PA.8, PA.9, PA.10, PA.11, PA.12, PA.14, PA.15, PA.16, PA.19, PA.20, PA.21, X.80 |
+| M33 | sinEvaluar sin la guarda (siempre evaluado) | Muerta | PA.4, PA.8, PA.10, PA.15, PA.20 |
+| M34 | marca limitación con 0 | Muerta | PA.20 |
+| M35 | tipo L con clasificación vacía | Muerta | PA.10, PA.12 |
+| M36 | símbolo L sin calificación numérica | Muerta | PA.9 |
+| M37 | prorratear con tolerancia en la suma 0 | Muerta | PA.5 |
+| M38 | prorratear que pasa el peso vacío a null | Muerta | PA.5 |
+| M39 | prorratear que convierte los pesos en texto | Muerta | PA.5 |
+| M40 | umbralPorDefecto sin comprobar propiedad propia | Muerta | X.80 |
+| M41 | promedioPonderado suma el peso no numérico como 0 pero cuenta el promedio de la fila sin peso | Muerta | PA.14 |
+| M42 | cuenta solo los renglones con descripción | Muerta | PA.4, PA.12, PA.20, PA.21 |
+| M43 | el total incluye solo las filas con peso numérico | Sobrevive (equivalente) | ninguna |
+| M44 | la hoja no válida no lanza | Muerta | PA.19 |
+| M45 | el promedio de un renglón sin votos es 0 en lugar de null | Muerta | PA.3, PA.4, PA.9, PA.10, PA.12, PA.14, PA.15, PA.17, PA.20 |
+| M46 | promedio entre el total de participantes y no entre los votos válidos | Muerta | PA.14, PA.15, PA.20 |
+| M47 | prorratear redondea cada peso a 4 decimales (la encontró el juez) | Muerta | PA.5 |
+
+M6b multiplica un promedio null tal cual, y en JavaScript null por un número da 0, que es lo que ya hace el código: es el mismo comportamiento escrito de otra forma. M43 suma al total solo los ponderados de filas con peso numérico; un ponderado distinto de null con peso no numérico es siempre 0 (peso vacío), de modo que el total no cambia. Ninguna de las dos se puede distinguir con una prueba.
+
+Zona horaria: este bloque no trata fechas (CD26 pide las cuatro zonas en los bloques 4, 6 y 13) y el Motor de evaluación no usa `Date`, así que no se repitió la suite por zonas.
+
+Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin BOM y en UTF-8 válido; el texto agregado tiene cero rayas largas (U+2014), cero rayas cortas (U+2013), cero barras con espacios como conector, cero de la combinación de la conjunción y la barra, cero emojis y ninguna palabra de la lista de datos reservados del proyecto, que no deben ir en un repositorio público; los cercos de código de este documento siguen en número par y este bloque no agrega ninguno; `node --check` sobre el script de `index.html` (extraído con el mismo método que usa `cargarApp`) no da errores; y `git status` muestra solo los tres archivos. Además, un contraste de 3000 hojas con datos al azar (números, textos con coma, vacíos, null, undefined, NaN, Infinity y booleanos) contra una implementación independiente escrita desde las reglas de este documento, y otro de 20000 semáforos al azar, dieron cero diferencias, y el dato de entrada no cambió en ningún caso.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos de este bloque siguen la numeración de la Construction I, que llegó al 38.
+
+39. **Peso vacío con clasificación numérica.** El Motor devuelve ponderado 0 cuando el peso está vacío y la clasificación es un número (H6 de este bloque). Es un criterio de esta fase: replica que el libro trata el campo vacío como 0 al multiplicar, pero este bloque no volvió a contrastarlo con el libro y ninguna prueba lo fija. Razón: depende de cómo calcula el libro ese caso. Si el libro dejara el ponderado vacío, cambiarían el total y la suma de pesos en ese caso, y bastaría cambiar una línea de `calcularEvaluacion`.
+
+Este bloque no agrega ningún otro punto: el resto de los criterios de la sección anterior son de diseño y no dependen de un dato del libro ni de la profesora. El punto 33 sigue abierto; este bloque aplicó dos de sus detalles (el símbolo null sin calificación numérica y el marcador calculado sobre el total redondeado) sin resolverlos. Los puntos 22 a 24, 37 y 38 siguen como los dejó la Construction I (CD29).

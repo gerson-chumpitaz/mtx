@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -23,7 +23,7 @@ function scriptPorId(id) {
 function cargarApp(contextoExtra) {
   const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
   return vm.runInContext(
-    scriptPorId('app') + '\n;({ Validador, MotorCalculo, MotorGraficos, Persistencia, Exportador, Vista, evaluarMatriz, tieneDescripcion, aDiaNumero, esDuracionValida, esPorcentajeValido, piVacio, piValido, MATRICES, fijarEstado: (nuevo) => { estado = nuevo; } });',
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, MotorGraficos, Persistencia, Exportador, Vista, evaluarMatriz, tieneDescripcion, aDiaNumero, esDuracionValida, esPorcentajeValido, ladoDelCorte, umbralPorDefecto, piVacio, piValido, MATRICES, fijarEstado: (nuevo) => { estado = nuevo; } });',
     contexto
   );
 }
@@ -739,6 +739,7 @@ prueba('RE.13', 'RADAR: los números de puntaje no se pisan con otro texto ni co
 // Módulo 4, Priorización de Iniciativas (Motor de Cálculo). Los valores esperados se transcriben de "Elaboration I — Módulo 4" de VUP.md
 // (fechas en AAAA-MM-DD; pesos y porcentajes como números de porcentaje, con dos decimales), no se derivan de la aplicación.
 const { tieneDescripcion, aDiaNumero, esDuracionValida, esPorcentajeValido } = app;
+const { ladoDelCorte, umbralPorDefecto } = app;
 
 const DOS_DECIMALES = 0.005;
 const SIN_REDONDEAR = 0.000000001;
@@ -6872,6 +6873,733 @@ prueba('X.79', 'Guardián de números no finitos en la entrada (FE.12): un BCG c
     });
   }
   informarLimitado(esperar, fallas);
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, Motor de evaluación (Construction II, commit 1 de 13). Los valores esperados se transcriben a mano de las pruebas PA.3 a
+// PA.21 de "Elaboration I del Módulo 5, Parte A" de VUP.md; no se derivan de la aplicación. Las cifras sin redondear se comparan con SIN_REDONDEAR
+// (el ayudante igual compara números con 0.005 y aquí no sirve). Las pruebas con cifras corren dos veces: con los datos como número y como texto
+// (con coma decimal). Solo se prueba lo que es del Motor: los rechazos al escribir, los avisos, las confirmaciones y los textos son de la Vista,
+// del Validador y de la Persistencia.
+const UMBRALES_PE = { rojo: 2.5, amarillo: 3, verde: 3.5 };
+const cvPE = (texto) => (n) => (texto && typeof n === 'number' ? String(n).replace('.', ',') : n);
+const copiaPE = (valor) => JSON.parse(JSON.stringify(valor));
+const MODOS_PE = [false, true];
+const nombreModoPE = (texto) => (texto ? 'texto' : 'número');
+
+// Renglones de criterios o de factores: { id, descripcion, peso, clasificacion }; y de valores: { id, nombre, descripcion, calificacion }.
+const filasPE = (pesos, clasificaciones, cv) => pesos.map((peso, k) => ({ id: k + 1, descripcion: 'Renglón ' + (k + 1), peso: cv(peso), clasificacion: cv(clasificaciones[k]) }));
+const valoresPE = (calificaciones, cv) => calificaciones.map((c, k) => ({ id: k + 1, nombre: 'V' + (k + 1), descripcion: '', calificacion: cv(c) }));
+const votosPE = (participantes, cv) => participantes.map((voto) => voto.map((v) => cv(v)));
+const umbralesPE = (cv, rojo, amarillo, verde) => ({ rojo: cv(rojo), amarillo: cv(amarillo), verde: cv(verde) });
+const bloquePE = (hoja, filas, extra) => Object.assign(
+  hoja === 'valores' ? { lista: filas, votos: [] }
+    : (hoja === 'mision' || hoja === 'vision') ? { texto: '', criterios: filas, umbrales: Object.assign({}, UMBRALES_PE), votos: [] }
+      : { factores: filas, umbrales: Object.assign({}, UMBRALES_PE), votos: [] },
+  extra || {}
+);
+const datosPE = (cambios) => Object.assign({
+  mision: bloquePE('mision', []), vision: bloquePE('vision', []), valores: bloquePE('valores', []), efi: bloquePE('efi', []), efe: bloquePE('efe', [])
+}, cambios || {});
+const evalPE = (hoja, filas, extra) => MotorCalculo.calcularEvaluacion(hoja, datosPE({ [hoja]: bloquePE(hoja, filas, extra) }));
+const campoClasificacionPE = (hoja) => (hoja === 'valores' ? 'calificacion' : 'clasificacion');
+
+// esp: [estado, etiqueta, color, marcador], o null cuando la hoja no tiene semáforo (Valores); el resto de los campos se comprueba solo si está en esp.
+const comprobarSemaforoPE = (esperar, s, esp, et) => {
+  if (esp === null) { exactoPI(esperar, s, null, et); return; }
+  exactoPI(esperar, s && s.estado, esp[0], et + ': estado');
+  exactoPI(esperar, s && s.etiqueta, esp[1], et + ': etiqueta');
+  exactoPI(esperar, s && s.color, esp[2], et + ': color');
+  if (esp[3] === null) exactoPI(esperar, s && s.marcador, null, et + ': marcador');
+  else cercaDe(esperar, s && s.marcador, esp[3], 0.000001, et + ': marcador'); // el marcador sale del total redondeado a 6 decimales (punto 33)
+};
+const comprobarEvalPE = (esperar, r, esp, et) => {
+  if ('hoja' in esp) exactoPI(esperar, r.hoja, esp.hoja, et + ': hoja');
+  if ('cuenta' in esp) exactoPI(esperar, r.cuenta, esp.cuenta, et + ': cuenta');
+  if ('ponderados' in esp) listaCerca(esperar, r.filas.map((f) => f.ponderado), esp.ponderados, SIN_REDONDEAR, et + ': ponderados');
+  if ('promedios' in esp) listaCerca(esperar, r.filas.map((f) => f.promedio), esp.promedios, SIN_REDONDEAR, et + ': promedios');
+  if ('marcas' in esp) exactoPI(esperar, r.filas.map((f) => f.marca), esp.marcas, et + ': marcas');
+  if ('tipos' in esp) exactoPI(esperar, r.filas.map((f) => f.tipo), esp.tipos, et + ': tipos');
+  if ('simbolos' in esp) exactoPI(esperar, r.filas.map((f) => f.simbolo), esp.simbolos, et + ': símbolos');
+  ['sumaPesos', 'total', 'promedioPonderado'].forEach((campo) => {
+    if (!(campo in esp)) return;
+    if (esp[campo] === null) exactoPI(esperar, r[campo], null, et + ': ' + campo);
+    else cercaDe(esperar, r[campo], esp[campo], SIN_REDONDEAR, et + ': ' + campo);
+  });
+  if ('semaforo' in esp) comprobarSemaforoPE(esperar, r.semaforo, esp.semaforo, et + ': semáforo');
+};
+// Aplica "Usar promedios" a unos renglones: devuelve la evaluación antes, lo que devuelve usarPromedios, los renglones nuevos y la evaluación después.
+const usarPE = (hoja, filas, extra) => {
+  const campo = campoClasificacionPE(hoja);
+  const antes = evalPE(hoja, filas, extra);
+  const usar = MotorCalculo.usarPromedios(filas.map((f, k) => ({ clasificacion: f[campo], promedio: antes.filas[k].promedio })));
+  const nuevas = filas.map((f, k) => Object.assign({}, f, { [campo]: usar.clasificaciones[k] }));
+  return { antes, usar, nuevas, despues: evalPE(hoja, nuevas, extra) };
+};
+const aplicarPesosPE = (filas, pesos) => filas.map((f, k) => Object.assign({}, f, { peso: pesos[k] }));
+const SEM_AMARILLO_PE = ['evaluado', 'fortalezasMenores', 'amarillo'];
+const SEM_ROJO_MENOR_PE = ['evaluado', 'limitacionesMenores', 'rojo'];
+const SEM_SIN_EVALUAR_PE = ['sinEvaluar', null, null, null];
+
+prueba('PA.3', 'Misión y Visión, caso base: ponderados, suma, total, marcas, cuenta, semáforo e independencia entre hojas (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto);
+    const base = (hoja) => evalPE(hoja, filasPE([0.4, 0.3, 0.2, 0.1], [4, 3, 2, 1], cv));
+    ['mision', 'vision'].forEach((hoja) => {
+      const et = hoja + ' ' + nombreModoPE(texto);
+      const r = base(hoja);
+      comprobarEvalPE(esperar, r, {
+        hoja, cuenta: 4, ponderados: [1.6, 0.9, 0.4, 0.1], marcas: ['fortaleza', 'fortaleza', 'limitacion', 'limitacion'], promedios: [null, null, null, null],
+        sumaPesos: 1, total: 3, promedioPonderado: 0, semaforo: SEM_AMARILLO_PE.concat([3])
+      }, et);
+      exactoPI(esperar, Object.keys(r), ['hoja', 'cuenta', 'filas', 'sumaPesos', 'total', 'promedioPonderado', 'semaforo'], et + ': campos del resultado');
+      exactoPI(esperar, Object.keys(r.filas[0]), ['ponderado', 'marca', 'promedio'], et + ': campos de una fila');
+      exactoPI(esperar, Object.keys(r.semaforo), ['estado', 'etiqueta', 'color', 'marcador'], et + ': campos del semáforo');
+    });
+    // Independencia: cambiar C1 de Misión a clasificación 2 (total 0.8 + 0.9 + 0.4 + 0.1) no cambia nada en Visión; al restaurar el 4 vuelve todo.
+    const visionAntes = JSON.stringify(base('vision'));
+    const datosCambio = datosPE({
+      mision: bloquePE('mision', filasPE([0.4, 0.3, 0.2, 0.1], [2, 3, 2, 1], cv)),
+      vision: bloquePE('vision', filasPE([0.4, 0.3, 0.2, 0.1], [4, 3, 2, 1], cv))
+    });
+    const m = MotorCalculo.calcularEvaluacion('mision', datosCambio);
+    cercaDe(esperar, m.total, 2.2, SIN_REDONDEAR, 'Misión con C1 en 2: total ' + nombreModoPE(texto));
+    exactoPI(esperar, JSON.stringify(MotorCalculo.calcularEvaluacion('vision', datosCambio)), visionAntes, 'Visión no cambia al cambiar Misión ' + nombreModoPE(texto));
+    // Bordes de la marca: 2.5 y 4 son Fortaleza (rango de 2.5 a 4 inclusive), 2.4999 es Limitación.
+    const bordes = evalPE('mision', filasPE([1, 1, 1], [2.5, 4, 2.4999], cv));
+    exactoPI(esperar, bordes.filas.map((f) => f.marca), ['fortaleza', 'fortaleza', 'limitacion'], 'marcas en los bordes ' + nombreModoPE(texto));
+  });
+});
+
+prueba('PA.4', 'Lista de criterios y "Cargar": cifras tras quitar, agregar un renglón vacío y cargar nueve criterios (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    // Tras "−": quedan C1 a C3 (suma 0.90, total 2.90, semáforo amarillo "con fortalezas menores").
+    const tres = filasPE([0.4, 0.3, 0.2], [4, 3, 2], cv);
+    comprobarEvalPE(esperar, evalPE('mision', tres), {
+      cuenta: 3, sumaPesos: 0.9, total: 2.9, marcas: ['fortaleza', 'fortaleza', 'limitacion'], semaforo: SEM_AMARILLO_PE.concat([2.9])
+    }, 'tres criterios ' + et);
+    // "+": un renglón vacío al final no cambia ninguna cifra.
+    const conVacio = tres.concat([{ id: 4, descripcion: '', peso: '', clasificacion: '' }]);
+    comprobarEvalPE(esperar, evalPE('mision', conVacio), {
+      cuenta: 4, sumaPesos: 0.9, total: 2.9, ponderados: [1.6, 0.9, 0.4, 0], marcas: ['fortaleza', 'fortaleza', 'limitacion', null], promedios: [null, null, null, null],
+      semaforo: SEM_AMARILLO_PE.concat([2.9])
+    }, 'con un renglón vacío ' + et);
+    // "Cargar Misión": nueve criterios sin peso ni clasificación y sin participantes: suma 0, total 0 y "sin evaluar".
+    const nueve = Array.from({ length: 9 }, (_, k) => ({ id: k + 1, descripcion: 'Criterio de ejemplo ' + (k + 1), peso: '', clasificacion: '' }));
+    comprobarEvalPE(esperar, evalPE('mision', nueve), {
+      cuenta: 9, sumaPesos: 0, total: 0, promedioPonderado: 0, marcas: nueve.map(() => null), semaforo: SEM_SIN_EVALUAR_PE
+    }, 'nueve criterios cargados ' + et);
+    exactoPI(esperar, evalPE('mision', nueve).semaforo, { estado: 'sinEvaluar', etiqueta: null, color: null, marcador: null }, 'nueve criterios cargados: semáforo ' + et);
+    // Al escribir un peso en uno de los criterios cargados se calcula como en cualquier criterio.
+    const conPeso = nueve.map((f, k) => (k === 0 ? Object.assign({}, f, { peso: cv(0.5) }) : f));
+    const soloPeso = evalPE('mision', conPeso);
+    comprobarEvalPE(esperar, soloPeso, { sumaPesos: 0.5, total: 0, semaforo: SEM_SIN_EVALUAR_PE }, 'solo un peso: sigue sin evaluar ' + et);
+    const conAmbos = conPeso.map((f, k) => (k === 0 ? Object.assign({}, f, { clasificacion: cv(3) }) : f));
+    comprobarEvalPE(esperar, evalPE('mision', conAmbos), { sumaPesos: 0.5, total: 1.5, semaforo: SEM_ROJO_MENOR_PE.concat([1.5]) }, 'peso y clasificación ' + et);
+    // Independencia: Visión sigue con su estado aunque Misión se cargue.
+    const datos = datosPE({ mision: bloquePE('mision', nueve), vision: bloquePE('vision', tres) });
+    comprobarEvalPE(esperar, MotorCalculo.calcularEvaluacion('vision', datos), { cuenta: 3, total: 2.9 }, 'Visión no cambia al cargar Misión ' + et);
+  });
+});
+
+prueba('PA.5', 'Prorratear: casos A a F, suma 0, peso en blanco, peso con texto y precedencia (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    // Caso A (en las cuatro hojas con pesos): pesos 2, 3 y 5 y clasificaciones 4, 3 y 2.
+    ['mision', 'vision', 'efi', 'efe'].forEach((hoja) => {
+      const filas = filasPE([2, 3, 5], [4, 3, 2], cv);
+      comprobarEvalPE(esperar, evalPE(hoja, filas), { sumaPesos: 10, total: 27, semaforo: ['evaluado', 'fortalezasMayores', 'azul', 4] }, 'caso A antes, ' + hoja + ' ' + et);
+      const p = MotorCalculo.prorratear(filas.map((f) => f.peso));
+      exactoPI(esperar, p.estado, 'ok', 'caso A estado ' + hoja + ' ' + et);
+      listaCerca(esperar, p.pesos, [0.2, 0.3, 0.5], SIN_REDONDEAR, 'caso A pesos ' + hoja + ' ' + et);
+      exactoPI(esperar, p.indice, null, 'caso A índice ' + hoja + ' ' + et);
+      const nuevas = aplicarPesosPE(filas, p.pesos);
+      comprobarEvalPE(esperar, evalPE(hoja, nuevas), {
+        sumaPesos: 1, ponderados: [0.8, 0.9, 1.0], total: 2.7, semaforo: SEM_AMARILLO_PE.concat([2.7])
+      }, 'caso A después, ' + hoja + ' ' + et);
+      const otra = MotorCalculo.prorratear(nuevas.map((f) => f.peso));
+      listaCerca(esperar, otra.pesos, [0.2, 0.3, 0.5], SIN_REDONDEAR, 'caso A, segunda vez ' + hoja + ' ' + et);
+    });
+    // Caso B (caso límite b): pesos 0.2 y 0.2, clasificaciones 4 y 3.
+    const b = filasPE([0.2, 0.2], [4, 3], cv);
+    comprobarEvalPE(esperar, evalPE('mision', b), { sumaPesos: 0.4, total: 1.4, semaforo: SEM_ROJO_MENOR_PE.concat([1.4]) }, 'caso B antes ' + et);
+    const pb = MotorCalculo.prorratear(b.map((f) => f.peso));
+    listaCerca(esperar, pb.pesos, [0.5, 0.5], SIN_REDONDEAR, 'caso B pesos ' + et);
+    comprobarEvalPE(esperar, evalPE('mision', aplicarPesosPE(b, pb.pesos)), { sumaPesos: 1, total: 3.5, semaforo: ['evaluado', 'fortalezasMayores', 'verde', 3.5] }, 'caso B después ' + et);
+    // Caso C: ningún peso, o pesos 1 y -1 (suma exactamente 0).
+    exactoPI(esperar, MotorCalculo.prorratear([]), { estado: 'sumaCero', pesos: null, indice: null }, 'caso C sin pesos ' + et);
+    exactoPI(esperar, MotorCalculo.prorratear(['', '', null]), { estado: 'sumaCero', pesos: null, indice: null }, 'caso C pesos vacíos ' + et);
+    exactoPI(esperar, MotorCalculo.prorratear([cv(1), cv(-1)]), { estado: 'sumaCero', pesos: null, indice: null }, 'caso C pesos 1 y -1 ' + et);
+    // Caso D: pesos 1, vacío y 3: queda 0.25, vacío y 0.75 (el vacío sigue vacío, con el mismo valor que entró).
+    const d = MotorCalculo.prorratear([cv(1), '', cv(3)]);
+    exactoPI(esperar, d.estado, 'ok', 'caso D estado ' + et);
+    cercaDe(esperar, d.pesos[0], 0.25, SIN_REDONDEAR, 'caso D peso 1 ' + et);
+    exactoPI(esperar, d.pesos[1], '', 'caso D peso en blanco ' + et);
+    cercaDe(esperar, d.pesos[2], 0.75, SIN_REDONDEAR, 'caso D peso 3 ' + et);
+    exactoPI(esperar, MotorCalculo.prorratear([cv(1), null, cv(3)]).pesos[1], null, 'caso D el null sigue null ' + et);
+    // Caso E: pesos 0.5, "abc" y 0.5: no se ejecuta nada y el renglón 2 (índice 1) no tiene peso numérico.
+    exactoPI(esperar, MotorCalculo.prorratear([cv(0.5), 'abc', cv(0.5)]), { estado: 'pesoNoNumerico', pesos: null, indice: 1 }, 'caso E ' + et);
+    // El peso con texto tiene precedencia sobre la suma 0 (criterio de esta fase).
+    exactoPI(esperar, MotorCalculo.prorratear([cv(1), cv(-1), 'abc']), { estado: 'pesoNoNumerico', pesos: null, indice: 2 }, 'precedencia sobre la suma 0 ' + et);
+    exactoPI(esperar, MotorCalculo.prorratear(['abc']), { estado: 'pesoNoNumerico', pesos: null, indice: 0 }, 'un solo peso con texto ' + et);
+    exactoPI(esperar, MotorCalculo.prorratear([cv(1), 'x', 'y']).indice, 1, 'el índice es el del primer texto ' + et);
+    // Caso F (EFI): pesos 20, 15, 25, 20 y 20 y clasificaciones 4, 3, 2, 1 y 4.
+    const f = filasPE([20, 15, 25, 20, 20], [4, 3, 2, 1, 4], cv);
+    comprobarEvalPE(esperar, evalPE('efi', f), { sumaPesos: 100, total: 275 }, 'caso F antes ' + et);
+    const pf = MotorCalculo.prorratear(f.map((x) => x.peso));
+    listaCerca(esperar, pf.pesos, [0.2, 0.15, 0.25, 0.2, 0.2], SIN_REDONDEAR, 'caso F pesos ' + et);
+    comprobarEvalPE(esperar, evalPE('efi', aplicarPesosPE(f, pf.pesos)), { total: 2.75, semaforo: SEM_AMARILLO_PE.concat([2.75]) }, 'caso F después ' + et);
+    // La suma es exactamente 0 solo si da 0 en doble precisión: 0.1 + 0.2 - 0.3 da 5.55e-17 y se divide tal cual (H11, sin reglas de más).
+    exactoPI(esperar, MotorCalculo.prorratear([0.1, 0.2, -0.3]).estado, 'ok', 'suma que no es exactamente 0 ' + et);
+    // Si pesos no es un arreglo se trata como vacío.
+    exactoPI(esperar, MotorCalculo.prorratear(undefined), { estado: 'sumaCero', pesos: null, indice: null }, 'pesos que no es un arreglo ' + et);
+    // Sin redondear (E11): el redondeo es solo de presentación y la Vista guarda los pesos tal cual los devuelve el Motor.
+    const tercios = MotorCalculo.prorratear([cv(1), cv(1), cv(1)]);
+    exactoPI(esperar, tercios.estado, 'ok', 'pesos 1, 1 y 1 estado ' + et);
+    listaCerca(esperar, tercios.pesos, [1/3, 1/3, 1/3], SIN_REDONDEAR, 'pesos 1, 1 y 1 dan un tercio cada uno ' + et);
+    cercaDe(esperar, tercios.pesos[0] + tercios.pesos[1] + tercios.pesos[2], 1, SIN_REDONDEAR, 'pesos 1, 1 y 1 suman 1 ' + et);
+    const tercioYDos = MotorCalculo.prorratear([cv(1), cv(2)]);
+    exactoPI(esperar, tercioYDos.estado, 'ok', 'pesos 1 y 2 estado ' + et);
+    listaCerca(esperar, tercioYDos.pesos, [1/3, 2/3], SIN_REDONDEAR, 'pesos 1 y 2 dan un tercio y dos tercios ' + et);
+  });
+});
+
+prueba('PA.6', 'Totales sin normalizar (casos a a d): peso con texto, pesos que no suman 1, peso negativo y sin descripción (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    ['mision', 'vision'].forEach((hoja) => {
+      // Caso (a): C1 peso 0.5 y clasificación 4; C2 peso 0.5 y sin clasificación; C3 con el peso "abc" y clasificación 3.
+      const a = evalPE(hoja, [
+        { id: 1, descripcion: 'C1', peso: cv(0.5), clasificacion: cv(4) },
+        { id: 2, descripcion: 'C2', peso: cv(0.5), clasificacion: '' },
+        { id: 3, descripcion: 'C3', peso: 'abc', clasificacion: cv(3) }
+      ]);
+      comprobarEvalPE(esperar, a, {
+        ponderados: [2, 0, null], sumaPesos: 1, total: 2, marcas: ['fortaleza', null, 'fortaleza'], semaforo: SEM_ROJO_MENOR_PE.concat([2])
+      }, 'caso a, ' + hoja + ' ' + et);
+      // Caso (b): pesos 0.2 y 0.2, clasificaciones 4 y 3 (los totales no se normalizan).
+      comprobarEvalPE(esperar, evalPE(hoja, filasPE([0.2, 0.2], [4, 3], cv)), { sumaPesos: 0.4, total: 1.4, semaforo: SEM_ROJO_MENOR_PE.concat([1.4]) }, 'caso b, ' + hoja + ' ' + et);
+      // Caso (c): pesos -0.5 y 1.5, clasificaciones 4 y 4: el peso negativo multiplica.
+      comprobarEvalPE(esperar, evalPE(hoja, filasPE([-0.5, 1.5], [4, 4], cv)), {
+        ponderados: [-2, 6], sumaPesos: 1, total: 4, semaforo: ['evaluado', 'fortalezasMayores', 'azul', 4]
+      }, 'caso c, ' + hoja + ' ' + et);
+      // Caso (d): un criterio con peso y clasificación pero sin descripción cuenta como cualquier otro.
+      const d = evalPE(hoja, [
+        { id: 1, descripcion: '', peso: cv(0.5), clasificacion: cv(4) },
+        { id: 2, peso: cv(0.5), clasificacion: cv(2) }
+      ]);
+      comprobarEvalPE(esperar, d, { ponderados: [2, 1], sumaPesos: 1, total: 3 }, 'caso d, ' + hoja + ' ' + et);
+    });
+    // Un peso con texto con clasificación vacía también da null (el peso con texto va primero); el peso vacío con clasificación da 0.
+    const e = evalPE('mision', [
+      { id: 1, descripcion: '', peso: 'abc', clasificacion: '' },
+      { id: 2, descripcion: '', peso: '', clasificacion: cv(3) },
+      { id: 3, descripcion: '', peso: cv(0.5), clasificacion: 'abc' }
+    ]);
+    exactoPI(esperar, e.filas.map((f) => f.ponderado), [null, 0, 0], 'precedencia del ponderado ' + et);
+    cercaDe(esperar, e.sumaPesos, 0.5, SIN_REDONDEAR, 'solo el peso numérico suma ' + et);
+    cercaDe(esperar, e.total, 0, SIN_REDONDEAR, 'total con ponderados null y 0 ' + et);
+  });
+});
+
+prueba('PA.7', 'Umbrales editables: umbrales propios, valores guardados no válidos, el 0, fuera de orden e independencia entre hojas (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    ['mision', 'vision', 'efi', 'efe'].forEach((hoja) => {
+      const sem = (peso, umbrales) => evalPE(hoja, filasPE([peso], [1], cv), { umbrales }).semaforo;
+      const x = hoja + ' ' + et;
+      // Un criterio con peso 2.2 y clasificación 1 (total 2.20): con los umbrales por defecto el semáforo es rojo, "limitaciones menores".
+      comprobarSemaforoPE(esperar, sem(2.2, umbralesPE(cv, 2.5, 3, 3.5)), SEM_ROJO_MENOR_PE.concat([2.2]), 'por defecto ' + x);
+      // Con los umbrales 2, 3 y 4 el mismo total es amarillo y, con total 3.20, verde "fortalezas mayores".
+      comprobarSemaforoPE(esperar, sem(2.2, umbralesPE(cv, 2, 3, 4)), SEM_AMARILLO_PE.concat([2.2]), 'umbrales 2, 3 y 4 ' + x);
+      comprobarSemaforoPE(esperar, sem(3.2, umbralesPE(cv, 2, 3, 4)), ['evaluado', 'fortalezasMayores', 'verde', 3.2], 'umbrales 2, 3 y 4, total 3.2 ' + x);
+      // Fuera de orden (3, 2 y 1) con total 2.5: se aplica la regla tal cual, rojo "limitaciones menores".
+      comprobarSemaforoPE(esperar, sem(2.5, umbralesPE(cv, 3, 2, 1)), SEM_ROJO_MENOR_PE.concat([2.5]), 'fuera de orden ' + x);
+      // Umbrales guardados no válidos ("-1", "abc" y vacío) se sustituyen cada uno por su valor por defecto (2.5, 3 y 3.5).
+      const malos = { rojo: '-1', amarillo: 'abc', verde: '' };
+      comprobarSemaforoPE(esperar, sem(2.5, malos), SEM_ROJO_MENOR_PE.concat([2.5]), 'no válidos, total 2.5 ' + x);
+      comprobarSemaforoPE(esperar, sem(3, malos), SEM_AMARILLO_PE.concat([3]), 'no válidos, total 3 ' + x);
+      comprobarSemaforoPE(esperar, sem(3.5, malos), ['evaluado', 'fortalezasMayores', 'verde', 3.5], 'no válidos, total 3.5 ' + x);
+      comprobarSemaforoPE(esperar, sem(3.6, malos), ['evaluado', 'fortalezasMayores', 'azul', 3.6], 'no válidos, total 3.6 ' + x);
+      // Cada umbral se valida por separado: solo el no válido se sustituye.
+      comprobarSemaforoPE(esperar, sem(3.2, { rojo: 'abc', amarillo: cv(3), verde: cv(4) }), ['evaluado', 'fortalezasMayores', 'verde', 3.2], 'rojo no válido, los otros válidos ' + x);
+      comprobarSemaforoPE(esperar, sem(2.2, { rojo: cv(2), amarillo: null, verde: cv(4) }), SEM_AMARILLO_PE.concat([2.2]), 'amarillo vacío se sustituye por 3 ' + x);
+      // El 0 es válido: con rojo "0" y total 1 el tramo es "fortalezas menores" y amarillo; si se sustituyera por 2.5 sería rojo.
+      comprobarSemaforoPE(esperar, sem(1, { rojo: '0', amarillo: cv(3), verde: cv(3.5) }), ['evaluado', 'fortalezasMenores', 'amarillo', 1], 'umbral "0" válido ' + x);
+      comprobarSemaforoPE(esperar, sem(1, { rojo: 0, amarillo: cv(3), verde: cv(3.5) }), ['evaluado', 'fortalezasMenores', 'amarillo', 1], 'umbral 0 válido ' + x);
+    });
+    // El dato guardado se conserva: ningún cálculo cambia los umbrales no válidos.
+    const datos = datosPE({ mision: bloquePE('mision', filasPE([2.5], [1], cv), { umbrales: { rojo: '-1', amarillo: 'abc', verde: '' } }) });
+    const antes = JSON.stringify(datos);
+    MotorCalculo.calcularEvaluacion('mision', datos);
+    exactoPI(esperar, JSON.stringify(datos), antes, 'los umbrales guardados no se tocan ' + et);
+    // Independencia: los umbrales de Misión no cambian el resultado de Visión, EFI ni EFE.
+    const base = datosPE({ vision: bloquePE('vision', filasPE([0.5, 0.5], [4, 3], cv)), efi: bloquePE('efi', filasPE([1], [3], cv)), efe: bloquePE('efe', filasPE([1], [2], cv)) });
+    const otras = (d) => ['vision', 'efi', 'efe'].map((h) => JSON.stringify(MotorCalculo.calcularEvaluacion(h, d)));
+    const sinCambio = otras(base);
+    const conCambio = Object.assign({}, base, { mision: bloquePE('mision', filasPE([1], [3], cv), { umbrales: umbralesPE(cv, 1, 2, 3) }) });
+    exactoPI(esperar, otras(conCambio), sinCambio, 'los umbrales de Misión no cambian las otras hojas ' + et);
+  });
+  // calcularSemaforo directo: un umbrales null o que no es un objeto equivale a los tres por defecto; "tipo" no altera el resultado.
+  const esperado = ['evaluado', 'fortalezasMenores', 'amarillo', 3];
+  [null, undefined, 'abc', 7, []].forEach((u) => comprobarSemaforoPE(esperar, MotorCalculo.calcularSemaforo(3, u, 'mision'), esperado, 'umbrales ' + JSON.stringify(u)));
+  ['mision', 'vision', 'efi', 'efe', 'otro', undefined].forEach((tipo) => comprobarSemaforoPE(esperar, MotorCalculo.calcularSemaforo(3, UMBRALES_PE, tipo), esperado, 'tipo ' + tipo));
+});
+
+prueba('PA.8', 'Semáforo: tabla de bordes y límites, punto flotante (E7), "sin evaluar" y peso 0 (Motor)', (esperar) => {
+  // Tabla de la prueba: [total, etiqueta, color, marcador]. En Misión y en EFE la etiqueta es el mismo código; el texto lo pone la Vista.
+  const tabla = [
+    [1.25, 'limitacionesMayores', 'rojo', 1.25],
+    [2.5, 'limitacionesMenores', 'rojo', 2.5],
+    [3, 'fortalezasMenores', 'amarillo', 3],
+    [3.5, 'fortalezasMayores', 'verde', 3.5],
+    [4.2, 'fortalezasMayores', 'azul', 4],
+    [0.5, 'limitacionesMayores', 'rojo', 1],
+    [8, 'fortalezasMayores', 'azul', 4]
+  ];
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    ['mision', 'efe'].forEach((hoja) => {
+      tabla.forEach(([total, etiqueta, color, marcador]) => {
+        const r = evalPE(hoja, filasPE([total], [1], cv));
+        cercaDe(esperar, r.total, total, SIN_REDONDEAR, hoja + ' total ' + total + ' ' + et);
+        comprobarSemaforoPE(esperar, r.semaforo, ['evaluado', etiqueta, color, marcador], hoja + ' total ' + total + ' ' + et);
+      });
+    });
+    // Punto flotante: pesos 0.2, 0.4 y 0.4 con clasificaciones 3, 3 y 3 dan 3.0000000000000004 sin redondear: amarillo y no verde.
+    const pf = evalPE('mision', filasPE([0.2, 0.4, 0.4], [3, 3, 3], cv));
+    comprobarEvalPE(esperar, pf, { total: 3, semaforo: SEM_AMARILLO_PE.concat([3]) }, 'punto flotante ' + et);
+    exactoPI(esperar, pf.semaforo.marcador, 3, 'el marcador sale del total ya redondeado ' + et);
+    // Segundo dato medido: pesos 0.3, 0.3 y 0.4 con clasificaciones 3, 4 y 1: total 2.50 y rojo, "limitaciones menores".
+    comprobarEvalPE(esperar, evalPE('mision', filasPE([0.3, 0.3, 0.4], [3, 4, 1], cv)), { total: 2.5, semaforo: SEM_ROJO_MENOR_PE.concat([2.5]) }, 'segundo dato medido ' + et);
+    // Sin evaluar: sin criterios, o con criterios con peso pero sin ninguna clasificación: total 0 y ni etiqueta, ni color, ni marcador.
+    const sinEvaluar = { estado: 'sinEvaluar', etiqueta: null, color: null, marcador: null };
+    const sinCriterios = evalPE('mision', []);
+    comprobarEvalPE(esperar, sinCriterios, { cuenta: 0, total: 0, sumaPesos: 0, promedioPonderado: 0 }, 'sin criterios ' + et);
+    exactoPI(esperar, sinCriterios.semaforo, sinEvaluar, 'sin criterios: semáforo ' + et);
+    exactoPI(esperar, sinCriterios.filas, [], 'sin criterios: filas ' + et);
+    const sinClasificacion = evalPE('mision', filasPE([0.5, 0.5], ['', ''], cv));
+    comprobarEvalPE(esperar, sinClasificacion, { total: 0, sumaPesos: 1 }, 'peso sin clasificación ' + et);
+    exactoPI(esperar, sinClasificacion.semaforo, sinEvaluar, 'peso sin clasificación: semáforo ' + et);
+    // Una clasificación sin peso tampoco hace evaluable la hoja (cuenta para el semáforo solo con peso y clasificación numéricos).
+    exactoPI(esperar, evalPE('mision', filasPE([''], [3], cv)).semaforo, sinEvaluar, 'clasificación sin peso ' + et);
+    // Peso 0: sí es evaluable, total 0, rojo "limitaciones mayores" y marcador en 1.
+    const peso0 = evalPE('mision', filasPE([0], [3], cv));
+    comprobarEvalPE(esperar, peso0, { total: 0, semaforo: ['evaluado', 'limitacionesMayores', 'rojo', 1] }, 'peso 0 ' + et);
+  });
+  // calcularSemaforo con un total que no se puede leer: sin evaluar y las otras tres en null.
+  const vacio = { estado: 'sinEvaluar', etiqueta: null, color: null, marcador: null };
+  [null, undefined, '', '  ', 'abc', NaN, Infinity, -Infinity].forEach((t) => exactoPI(esperar, MotorCalculo.calcularSemaforo(t, UMBRALES_PE, 'mision'), vacio, 'total ' + String(t)));
+  // Un total igual a cada umbral cae en el tramo de abajo; la mitad del umbral rojo también.
+  const dir = (t) => MotorCalculo.calcularSemaforo(t, UMBRALES_PE, 'efi');
+  exactoPI(esperar, [dir(1.25).etiqueta, dir(1.25001).etiqueta, dir(2.5).color, dir(2.50001).color, dir(3).color, dir(3.00001).color, dir(3.5).color, dir(3.50001).color],
+    ['limitacionesMayores', 'limitacionesMenores', 'rojo', 'amarillo', 'amarillo', 'verde', 'verde', 'azul'], 'el total igual a un umbral cae abajo');
+  // El total 3.0000000000000004 se lee como 3 y un texto con coma decimal también.
+  comprobarSemaforoPE(esperar, dir(3.0000000000000004), SEM_AMARILLO_PE.concat([3]), 'total 3.0000000000000004');
+  comprobarSemaforoPE(esperar, dir('3,2'), ['evaluado', 'fortalezasMayores', 'verde', 3.2], 'total "3,2"');
+});
+
+prueba('PA.9', 'Valores: símbolos desde la calificación (y no desde el promedio), cuenta, bordes y sin pesos ni semáforo (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    // V1 con 3, V2 con 5 y V3 con 2: K, JJ y L; el encabezado dice "Valores (3)".
+    const r = evalPE('valores', valoresPE([3, 5, 2], cv));
+    comprobarEvalPE(esperar, r, { hoja: 'valores', cuenta: 3, simbolos: ['K', 'JJ', 'L'], promedios: [null, null, null], sumaPesos: null, total: null, promedioPonderado: null, semaforo: null }, 'caso base ' + et);
+    exactoPI(esperar, Object.keys(r), ['hoja', 'cuenta', 'filas', 'sumaPesos', 'total', 'promedioPonderado', 'semaforo'], 'campos del resultado ' + et);
+    exactoPI(esperar, Object.keys(r.filas[0]), ['simbolo', 'promedio'], 'campos de una fila ' + et);
+    // Calificaciones enteras 1, 2, 3, 4 y 5: L, L, K, J y JJ.
+    exactoPI(esperar, evalPE('valores', valoresPE([1, 2, 3, 4, 5], cv)).filas.map((f) => f.simbolo), ['L', 'L', 'K', 'J', 'JJ'], 'calificaciones enteras ' + et);
+    // Bordes: 2.5, 3.5 y 4.5 caen en el tramo de arriba; 2.4999, 3.4999 y 4.4999 en el de abajo.
+    exactoPI(esperar, evalPE('valores', valoresPE([2.5, 3.5, 4.5], cv)).filas.map((f) => f.simbolo), ['K', 'J', 'JJ'], 'bordes de arriba ' + et);
+    exactoPI(esperar, evalPE('valores', valoresPE([2.4999, 3.4999, 4.4999], cv)).filas.map((f) => f.simbolo), ['L', 'K', 'J'], 'bordes de abajo ' + et);
+    // Sin calificación numérica el símbolo es null.
+    exactoPI(esperar, evalPE('valores', valoresPE(['', 'abc', null], cv)).filas.map((f) => f.simbolo), [null, null, null], 'sin calificación numérica ' + et);
+    // Calificaciones reales por votos: dos participantes votan V1 con 2 y 3, V2 con 3 y 4 y V3 con 4 y 5: promedios 2.50, 3.50 y 4.50.
+    const lista = valoresPE([3, 5, 2], cv);
+    const extra = { votos: votosPE([[2, 3, 4], [3, 4, 5]], cv) };
+    const u = usarPE('valores', lista, extra);
+    comprobarEvalPE(esperar, u.antes, { promedios: [2.5, 3.5, 4.5], simbolos: ['K', 'JJ', 'L'] }, 'antes de usar los promedios (la calificación elige el símbolo) ' + et);
+    listaCerca(esperar, u.usar.clasificaciones, [2.5, 3.5, 4.5], SIN_REDONDEAR, 'usarPromedios en Valores ' + et);
+    comprobarEvalPE(esperar, u.despues, { simbolos: ['K', 'J', 'JJ'] }, 'después de usar los promedios ' + et);
+    // Cambiar nombres o descripciones no cambia ningún símbolo (PA.21 b); la lista de valores no necesita pesos.
+    const conTextos = lista.map((v) => Object.assign({}, v, { nombre: 'Otro "nombre"', descripcion: 'Línea 1\nLínea 2' }));
+    exactoPI(esperar, JSON.stringify(evalPE('valores', conTextos)), JSON.stringify(r), 'nombres y descripciones no cambian el resultado ' + et);
+  });
+});
+
+prueba('PA.10', 'EFI: caso de referencia, caso límite (d), corte fijo en 2.5 y sin factores (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    const base = filasPE([0.2, 0.15, 0.25, 0.2, 0.2], [4, 3, 2, 1, 4], cv);
+    const r = evalPE('efi', base);
+    comprobarEvalPE(esperar, r, {
+      hoja: 'efi', cuenta: 5, tipos: ['F', 'F', 'L', 'L', 'F'], ponderados: [0.8, 0.45, 0.5, 0.2, 0.8], sumaPesos: 1, total: 2.75, promedioPonderado: 0,
+      semaforo: SEM_AMARILLO_PE.concat([2.75])
+    }, 'caso de referencia ' + et);
+    exactoPI(esperar, Object.keys(r.filas[0]), ['ponderado', 'tipo', 'promedio'], 'campos de una fila ' + et);
+    // Caso límite (d): tres factores; el tercero con peso 0.2, clasificación 2 y dos participantes que votan 2 y 3; los demás sin votos.
+    const filas = [
+      { id: 1, descripcion: '', peso: cv(0.5), clasificacion: cv(4) },
+      { id: 2, descripcion: '', peso: cv(0.5), clasificacion: '' },
+      { id: 3, descripcion: '', peso: cv(0.2), clasificacion: cv(2) }
+    ];
+    const u = usarPE('efi', filas, { votos: votosPE([['', '', 2], ['', '', 3]], cv) });
+    comprobarEvalPE(esperar, u.antes, { promedios: [null, null, 2.5], tipos: ['F', null, 'L'] }, 'antes de usar los promedios ' + et);
+    exactoPI(esperar, u.usar.clasificaciones.length, 3, 'tres clasificaciones ' + et);
+    exactoPI(esperar, u.usar.clasificaciones[0], filas[0].clasificacion, 'la del primero no cambia ' + et);
+    exactoPI(esperar, u.usar.clasificaciones[1], '', 'la del segundo sigue vacía (E5) ' + et);
+    cercaDe(esperar, u.usar.clasificaciones[2], 2.5, SIN_REDONDEAR, 'la del tercero pasa a 2.5 ' + et);
+    comprobarEvalPE(esperar, u.despues, {
+      ponderados: [2, 0, 0.5], tipos: ['F', null, 'F'], sumaPesos: 1.2, total: 2.5, promedioPonderado: 0.5, semaforo: SEM_ROJO_MENOR_PE.concat([2.5])
+    }, 'después de usar los promedios ' + et);
+    // Corte fijo en 2.5: 2.5 es F y 2.4999 es L en EFI, y 2.5 es O y 2.4999 es R en EFE.
+    exactoPI(esperar, evalPE('efi', filasPE([1, 1], [2.5, 2.4999], cv)).filas.map((f) => f.tipo), ['F', 'L'], 'corte en EFI ' + et);
+    exactoPI(esperar, evalPE('efe', filasPE([1, 1], [2.5, 2.4999], cv)).filas.map((f) => f.tipo), ['O', 'R'], 'corte en EFE ' + et);
+    // El corte no depende de los umbrales: con el umbral rojo en 3.2 los tipos no cambian.
+    exactoPI(esperar, evalPE('efi', base, { umbrales: umbralesPE(cv, 3.2, 3.5, 4) }).filas.map((f) => f.tipo), ['F', 'F', 'L', 'L', 'F'], 'umbral rojo 3.2 ' + et);
+    // Sin factores: total 0 y "sin evaluar".
+    const vacio = evalPE('efi', []);
+    comprobarEvalPE(esperar, vacio, { cuenta: 0, total: 0, sumaPesos: 0, promedioPonderado: 0, semaforo: SEM_SIN_EVALUAR_PE }, 'sin factores ' + et);
+  });
+});
+
+prueba('PA.11', 'EFE: caso de referencia e independencia de EFI (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    const r = evalPE('efe', filasPE([0.5, 0.3, 0.2], [2, 4, 1], cv));
+    comprobarEvalPE(esperar, r, {
+      hoja: 'efe', cuenta: 3, tipos: ['R', 'O', 'R'], ponderados: [1.0, 1.2, 0.2], sumaPesos: 1, total: 2.4, semaforo: SEM_ROJO_MENOR_PE.concat([2.4])
+    }, 'caso de referencia ' + et);
+    // EFE no comparte factores, umbrales ni votos con EFI: cambiar cifras, un umbral o votos en una hoja no cambia la otra.
+    const efi = (clasificaciones, umbrales, votos) => bloquePE('efi', filasPE([0.2, 0.15, 0.25, 0.2, 0.2], clasificaciones, cv), { umbrales, votos });
+    const efe = bloquePE('efe', filasPE([0.5, 0.3, 0.2], [2, 4, 1], cv), { votos: votosPE([[1, 2, 3]], cv) });
+    const a = datosPE({ efi: efi([4, 3, 2, 1, 4], umbralesPE(cv, 2.5, 3, 3.5), []), efe });
+    const b = datosPE({ efi: efi([1, 1, 1, 1, 1], umbralesPE(cv, 1, 2, 3), votosPE([[4, 4, 4, 4, 4]], cv)), efe });
+    exactoPI(esperar, JSON.stringify(MotorCalculo.calcularEvaluacion('efe', a)), JSON.stringify(MotorCalculo.calcularEvaluacion('efe', b)), 'EFE no cambia al cambiar EFI ' + et);
+    const c = datosPE({ efi: efi([4, 3, 2, 1, 4], umbralesPE(cv, 2.5, 3, 3.5), []), efe: bloquePE('efe', filasPE([0.5, 0.3, 0.2], [4, 4, 4], cv), { umbrales: umbralesPE(cv, 1, 2, 3) }) });
+    exactoPI(esperar, JSON.stringify(MotorCalculo.calcularEvaluacion('efi', a)), JSON.stringify(MotorCalculo.calcularEvaluacion('efi', c)), 'EFI no cambia al cambiar EFE ' + et);
+  });
+});
+
+prueba('PA.12', 'Lista de factores: cifras tras quitar y agregar un factor, cuentas independientes y votos que no reaparecen (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    const cinco = filasPE([0.2, 0.15, 0.25, 0.2, 0.2], [4, 3, 2, 1, 4], cv);
+    const efe = bloquePE('efe', filasPE([0.5, 0.3, 0.2], [2, 4, 1], cv));
+    // Se quita F5: quedan cuatro factores, suma 0.80 y total 1.95 (rojo, "limitaciones menores").
+    const cuatro = cinco.slice(0, 4);
+    const sinF5 = datosPE({ efi: bloquePE('efi', cuatro), efe });
+    comprobarEvalPE(esperar, MotorCalculo.calcularEvaluacion('efi', sinF5), {
+      cuenta: 4, ponderados: [0.8, 0.45, 0.5, 0.2], sumaPesos: 0.8, total: 1.95, semaforo: SEM_ROJO_MENOR_PE.concat([1.95])
+    }, 'cuatro factores ' + et);
+    comprobarEvalPE(esperar, MotorCalculo.calcularEvaluacion('efe', sinF5), { cuenta: 3, total: 2.4 }, 'EFE sigue con sus tres factores ' + et);
+    // "+" en EFI: un factor vacío al final, la cuenta pasa a 5 y EFE no cambia.
+    const conNuevo = cuatro.concat([{ id: 6, descripcion: '', peso: '', clasificacion: '' }]);
+    const datosNuevo = datosPE({ efi: bloquePE('efi', conNuevo), efe });
+    comprobarEvalPE(esperar, MotorCalculo.calcularEvaluacion('efi', datosNuevo), { cuenta: 5, sumaPesos: 0.8, total: 1.95, tipos: ['F', 'F', 'L', 'L', null] }, 'cinco factores con uno vacío ' + et);
+    exactoPI(esperar, JSON.stringify(MotorCalculo.calcularEvaluacion('efe', datosNuevo)), JSON.stringify(MotorCalculo.calcularEvaluacion('efe', sinF5)), 'EFE no cambia ' + et);
+    // Votos: los participantes ya no tienen la posición del factor quitado; el factor nuevo no tiene votos ni promedio.
+    const r = evalPE('efi', conNuevo, { votos: votosPE([[4, 3, 2, 1, ''], [3, 3, 1, 1, '']], cv) });
+    comprobarEvalPE(esperar, r, { promedios: [3.5, 3, 1.5, 1, null] }, 'el factor nuevo no tiene promedio ' + et);
+    // Cuentas independientes: 50 factores en EFI no cambian la cuenta de EFE.
+    const cincuenta = Array.from({ length: 50 }, (_, k) => ({ id: k + 1, descripcion: '', peso: '', clasificacion: '' }));
+    const grande = datosPE({ efi: bloquePE('efi', cincuenta), efe });
+    exactoPI(esperar, [MotorCalculo.calcularEvaluacion('efi', grande).cuenta, MotorCalculo.calcularEvaluacion('efe', grande).cuenta], [50, 3], 'cuentas independientes ' + et);
+  });
+});
+
+prueba('PA.14', 'Votación en Misión: promedios, promedio ponderado, "Usar promedios" y caso límite (c) (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    // Tres participantes: C1 (4, 3, 4), C2 (3, 3, 2), C3 (2, 3, 3) y C4 (1, 1, 2); el primer valor es del participante 1.
+    const filas = filasPE([0.4, 0.3, 0.2, 0.1], [4, 3, 2, 1], cv);
+    const extra = { votos: votosPE([[4, 3, 2, 1], [3, 3, 3, 1], [4, 2, 3, 2]], cv) };
+    const u = usarPE('mision', filas, extra);
+    // Promedios 3.6667, 2.6667, 2.6667 y 1.3333; promedio ponderado 2.9333; la clasificación y el total (3.00) no cambian solos.
+    comprobarEvalPE(esperar, u.antes, { promedios: [11/3, 8/3, 8/3, 4/3], promedioPonderado: 44/15, total: 3, semaforo: SEM_AMARILLO_PE.concat([3]) }, 'antes de usar los promedios ' + et);
+    listaCerca(esperar, u.usar.clasificaciones, [11/3, 8/3, 8/3, 4/3], SIN_REDONDEAR, 'clasificaciones tras usar los promedios ' + et);
+    // Con las clasificaciones nuevas: total 2.9333, amarillo, Fortaleza en C1, C2 y C3 y Limitación en C4.
+    comprobarEvalPE(esperar, u.despues, {
+      total: 44/15, promedioPonderado: 44/15, marcas: ['fortaleza', 'fortaleza', 'fortaleza', 'limitacion'], semaforo: SEM_AMARILLO_PE.concat([44/15])
+    }, 'después de usar los promedios ' + et);
+    // Caso límite (c): pesos 0.6 y 0.4; el criterio 1 con tres participantes con votos 4, vacío y 2; el criterio 2 sin votos.
+    const c = filasPE([0.6, 0.4], [3, 2], cv);
+    const uc = usarPE('mision', c, { votos: votosPE([[4, ''], ['', ''], [2, '']], cv) });
+    comprobarEvalPE(esperar, uc.antes, { promedios: [3, null], promedioPonderado: 1.8 }, 'caso c, promedios ' + et);
+    cercaDe(esperar, uc.usar.clasificaciones[0], 3, SIN_REDONDEAR, 'caso c, la clasificación del criterio 1 queda en 3 ' + et);
+    exactoPI(esperar, uc.usar.clasificaciones[1], c[1].clasificacion, 'caso c, la del criterio 2 queda como estaba ' + et);
+    // Un renglón con el peso vacío o de texto y con promedio aporta 0 al promedio ponderado (criterio de esta fase); solo suman los pesos numéricos.
+    const sinPeso = [
+      { id: 1, descripcion: '', peso: cv(0.6), clasificacion: cv(3) },
+      { id: 2, descripcion: '', peso: '', clasificacion: cv(2) },
+      { id: 3, descripcion: '', peso: 'abc', clasificacion: cv(2) }
+    ];
+    comprobarEvalPE(esperar, evalPE('mision', sinPeso, { votos: votosPE([[4, 4, 4], [2, 4, 4]], cv) }), { promedios: [3, 4, 4], promedioPonderado: 1.8, sumaPesos: 0.6 }, 'promedios en renglones sin peso numérico ' + et);
+    // Independencia: los votos de Visión no cambian el resultado de Misión.
+    const solo = datosPE({ mision: bloquePE('mision', filas, extra) });
+    const conVision = datosPE({ mision: bloquePE('mision', filas, extra), vision: bloquePE('vision', filas, { votos: votosPE([[1, 1, 1, 1]], cv) }) });
+    exactoPI(esperar, JSON.stringify(MotorCalculo.calcularEvaluacion('mision', conVision)), JSON.stringify(MotorCalculo.calcularEvaluacion('mision', solo)), 'Misión no cambia con los votos de Visión ' + et);
+  });
+});
+
+prueba('PA.15', 'Participantes: cifras con dos participantes, un participante nuevo, votos borrados y sin criterios (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    const filas = filasPE([0.4, 0.3, 0.2, 0.1], [4, 3, 2, 1], cv);
+    const P1 = [4, 3, 2, 1], P2 = [3, 3, 3, 1];
+    // "Menos": quedan dos participantes; promedios 3.50, 3.00, 2.50 y 1.00 y promedio ponderado 2.90.
+    const dos = evalPE('mision', filas, { votos: votosPE([P1, P2], cv) });
+    comprobarEvalPE(esperar, dos, { promedios: [3.5, 3, 2.5, 1], promedioPonderado: 2.9 }, 'dos participantes ' + et);
+    // "Más": un participante nuevo sin votos (posiciones vacías) no cambia nada; los votos quitados no reaparecen.
+    const conNuevo = evalPE('mision', filas, { votos: votosPE([P1, P2, ['', '', '', '']], cv) });
+    exactoPI(esperar, JSON.stringify(conNuevo), JSON.stringify(dos), 'participante nuevo sin votos ' + et);
+    // "Borrar votos": votos vacíos con los participantes: promedios vacíos, promedio ponderado 0, clasificaciones y total (3.00) sin cambio.
+    const borrados = evalPE('mision', filas, { votos: votosPE([['', '', '', ''], ['', '', '', '']], cv) });
+    comprobarEvalPE(esperar, borrados, { promedios: [null, null, null, null], promedioPonderado: 0, total: 3, semaforo: SEM_AMARILLO_PE.concat([3]) }, 'votos borrados ' + et);
+    // Sin criterios: con participantes guardados o sin ellos, el resultado es el de la lista vacía.
+    comprobarEvalPE(esperar, evalPE('mision', [], { votos: [] }), { cuenta: 0, total: 0, promedioPonderado: 0, semaforo: SEM_SIN_EVALUAR_PE }, 'sin criterios ' + et);
+    // Quitar el último criterio deja los participantes en 0 y un criterio nuevo no recibe votos.
+    comprobarEvalPE(esperar, evalPE('mision', filasPE([1], [3], cv), { votos: [] }), { promedios: [null], promedioPonderado: 0 }, 'criterio nuevo sin votos ' + et);
+    // Independencia: los votos de cada hoja son los de esa hoja y no los de otra.
+    const d = datosPE({
+      mision: bloquePE('mision', filas, { votos: votosPE([P1, P2], cv) }),
+      vision: bloquePE('vision', filas, { votos: votosPE([[1, 1, 1, 1]], cv) }),
+      efi: bloquePE('efi', filas, { votos: votosPE([[2, 2, 2, 2]], cv) })
+    });
+    exactoPI(esperar, MotorCalculo.calcularEvaluacion('mision', d).filas.map((f) => f.promedio), [3.5, 3, 2.5, 1], 'Misión usa solo sus votos ' + et);
+    exactoPI(esperar, MotorCalculo.calcularEvaluacion('vision', d).filas.map((f) => f.promedio), [1, 1, 1, 1], 'Visión usa solo sus votos ' + et);
+    exactoPI(esperar, MotorCalculo.calcularEvaluacion('efi', d).filas.map((f) => f.promedio), [2, 2, 2, 2], 'EFI usa solo sus votos ' + et);
+    exactoPI(esperar, MotorCalculo.calcularEvaluacion('efe', d).filas.map((f) => f.promedio), [], 'EFE no tiene filas ' + et);
+  });
+});
+
+prueba('PA.16', 'Votación en EFI y en Valores: promedios, promedio ponderado 2.525 sin redondear y "Usar promedios" (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    // EFI de PA.10 con dos participantes: P1 (4, 3, 2, 1, 4) y P2 (3, 3, 1, 1, 4), uno por factor en orden.
+    const filas = filasPE([0.2, 0.15, 0.25, 0.2, 0.2], [4, 3, 2, 1, 4], cv);
+    const extra = { votos: votosPE([[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]], cv) };
+    const u = usarPE('efi', filas, extra);
+    comprobarEvalPE(esperar, u.antes, { promedios: [3.5, 3, 1.5, 1, 4], promedioPonderado: 2.525 }, 'EFI antes de usar los promedios ' + et);
+    listaCerca(esperar, u.usar.clasificaciones, [3.5, 3, 1.5, 1, 4], SIN_REDONDEAR, 'EFI clasificaciones ' + et);
+    comprobarEvalPE(esperar, u.despues, { tipos: ['F', 'F', 'L', 'L', 'F'], total: 2.525, semaforo: SEM_AMARILLO_PE.concat([2.525]) }, 'EFI después de usar los promedios ' + et);
+    // EFE: "Usar promedios" funciona igual que en EFI.
+    const ue = usarPE('efe', filas, extra);
+    comprobarEvalPE(esperar, ue.despues, { tipos: ['O', 'O', 'R', 'R', 'O'], total: 2.525 }, 'EFE después de usar los promedios ' + et);
+    // Valores con tres participantes: P1 (4, 1, 3), P2 (4, 2, 4) y P3 (5, 2, 3): promedios 4.3333, 1.6667 y 3.3333 y símbolos J, L y K.
+    const v = usarPE('valores', valoresPE([3, 5, 2], cv), { votos: votosPE([[4, 1, 3], [4, 2, 4], [5, 2, 3]], cv) });
+    comprobarEvalPE(esperar, v.antes, { promedios: [13/3, 5/3, 10/3], simbolos: ['K', 'JJ', 'L'] }, 'Valores antes ' + et);
+    listaCerca(esperar, v.usar.clasificaciones, [13/3, 5/3, 10/3], SIN_REDONDEAR, 'Valores calificaciones ' + et);
+    comprobarEvalPE(esperar, v.despues, { simbolos: ['J', 'L', 'K'] }, 'Valores después ' + et);
+  });
+});
+
+prueba('PA.17', 'Usar promedios, reglas: el renglón sin votos conserva su valor, es idempotente y vale en las cinco hojas (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    // Tres renglones con clasificaciones 4, 3 y 2, y votos F1 (3, 3), F2 sin votos y F3 (1, 2): promedios 3.00, vacío y 1.50.
+    const votos = votosPE([[3, '', 1], [3, '', 2]], cv);
+    ['mision', 'vision', 'efi', 'efe', 'valores'].forEach((hoja) => {
+      const x = hoja + ' ' + et;
+      const filas = hoja === 'valores' ? valoresPE([4, 3, 2], cv) : filasPE([0.5, 0.3, 0.2], [4, 3, 2], cv);
+      const u = usarPE(hoja, filas, { votos });
+      comprobarEvalPE(esperar, u.antes, { promedios: [3, null, 1.5] }, 'promedios ' + x);
+      const campo = campoClasificacionPE(hoja);
+      cercaDe(esperar, u.usar.clasificaciones[0], 3, SIN_REDONDEAR, 'primer renglón ' + x);
+      exactoPI(esperar, u.usar.clasificaciones[1], filas[1][campo], 'el renglón sin votos no se toca ' + x);
+      cercaDe(esperar, u.usar.clasificaciones[2], 1.5, SIN_REDONDEAR, 'tercer renglón ' + x);
+      if (hoja === 'efi') comprobarEvalPE(esperar, u.despues, { tipos: ['F', 'F', 'L'] }, 'tipos tras usar los promedios ' + x);
+      if (hoja === 'efe') comprobarEvalPE(esperar, u.despues, { tipos: ['O', 'O', 'R'] }, 'tipos tras usar los promedios ' + x);
+      if (hoja === 'valores') comprobarEvalPE(esperar, u.despues, { simbolos: ['K', 'K', 'L'] }, 'símbolos tras usar los promedios ' + x);
+      // Otra vez: no cambia nada, porque cada promedio es exactamente igual a la clasificación actual.
+      const otra = usarPE(hoja, u.nuevas, { votos });
+      exactoPI(esperar, JSON.stringify(otra.usar.clasificaciones), JSON.stringify(u.usar.clasificaciones), 'aplicarlo otra vez ' + x);
+      exactoPI(esperar, JSON.stringify(otra.despues), JSON.stringify(u.despues), 'resultado tras aplicarlo otra vez ' + x);
+    });
+    // La forma del resultado, con el ejemplo de la Construction I: aplicarlo sobre su propio resultado devuelve lo mismo.
+    const filas = [{ clasificacion: 4, promedio: 3 }, { clasificacion: 3, promedio: null }, { clasificacion: 2, promedio: 1.5 }];
+    const primera = MotorCalculo.usarPromedios(filas);
+    exactoPI(esperar, primera, { clasificaciones: [3, 3, 1.5] }, 'forma del resultado');
+    exactoPI(esperar, MotorCalculo.usarPromedios(primera.clasificaciones.map((c, k) => ({ clasificacion: c, promedio: filas[k].promedio }))), primera, 'idempotencia directa');
+    exactoPI(esperar, MotorCalculo.usarPromedios(undefined), { clasificaciones: [] }, 'filas que no es un arreglo');
+    exactoPI(esperar, MotorCalculo.usarPromedios([{ clasificacion: 'abc', promedio: null }, { clasificacion: '', promedio: 0 }]).clasificaciones, ['abc', 0], 'el promedio 0 es un promedio');
+  });
+});
+
+prueba('PA.19', 'Independencia entre hojas: cambiar un renglón, un voto, un participante, un umbral o la lista de una hoja no cambia las otras cuatro (Motor)', (esperar) => {
+  const HOJAS = ['mision', 'vision', 'valores', 'efi', 'efe'];
+  const lista = (hoja) => (hoja === 'valores' ? 'lista' : (hoja === 'mision' || hoja === 'vision') ? 'criterios' : 'factores');
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    const base = () => datosPE({
+      mision: bloquePE('mision', filasPE([0.4, 0.3, 0.2, 0.1], [4, 3, 2, 1], cv), { votos: votosPE([[4, 3, 2, 1], [3, 3, 3, 1]], cv) }),
+      vision: bloquePE('vision', filasPE([0.5, 0.5], [4, 3], cv), { votos: votosPE([[2, 4]], cv) }),
+      valores: bloquePE('valores', valoresPE([3, 5, 2], cv), { votos: votosPE([[2, 3, 4], [3, 4, 5]], cv) }),
+      efi: bloquePE('efi', filasPE([0.2, 0.15, 0.25, 0.2, 0.2], [4, 3, 2, 1, 4], cv), { votos: votosPE([[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]], cv) }),
+      efe: bloquePE('efe', filasPE([0.5, 0.3, 0.2], [2, 4, 1], cv), { votos: votosPE([[1, 2, 3]], cv) })
+    });
+    const todas = (d) => HOJAS.map((h) => JSON.stringify(MotorCalculo.calcularEvaluacion(h, d)));
+    const antes = todas(base());
+    const campo = (hoja) => campoClasificacionPE(hoja);
+    const cambios = {
+      'una clasificación o calificación': (d, h) => { d[h][lista(h)][0][campo(h)] = cv(1); },
+      'un voto': (d, h) => { d[h].votos[0][0] = cv(2.5); },
+      'un participante': (d, h) => { d[h].votos.push(d[h][lista(h)].map(() => cv(1))); },
+      'todos los votos': (d, h) => { d[h].votos = []; },
+      'un renglón nuevo': (d, h) => { d[h][lista(h)].push(h === 'valores' ? { id: 99, nombre: 'N', descripcion: '', calificacion: cv(4) } : { id: 99, descripcion: '', peso: cv(0.1), clasificacion: cv(4) }); }
+    };
+    cambios['los umbrales'] = (d, h) => { if (h !== 'valores') d[h].umbrales = umbralesPE(cv, 5, 6, 7); };
+    Object.keys(cambios).forEach((nombre) => {
+      HOJAS.forEach((hoja, i) => {
+        const d = base();
+        cambios[nombre](d, hoja);
+        const despues = todas(d);
+        HOJAS.forEach((otra, j) => {
+          if (j !== i) exactoPI(esperar, despues[j], antes[j], 'cambiar ' + nombre + ' de ' + hoja + ' no cambia ' + otra + ' ' + et);
+        });
+        if (!(nombre === 'los umbrales' && hoja === 'valores')) esperar(despues[i] !== antes[i], 'cambiar ' + nombre + ' de ' + hoja + ' debía cambiar su propio resultado ' + et);
+      });
+    });
+    // El cálculo no modifica el dato guardado.
+    const d = base();
+    const foto = JSON.stringify(d);
+    HOJAS.forEach((h) => MotorCalculo.calcularEvaluacion(h, d));
+    exactoPI(esperar, JSON.stringify(d), foto, 'el dato guardado no cambia ' + et);
+  });
+  // Una hoja que no es una de las cinco lanza un Error (criterio interno, no dato del usuario).
+  [undefined, null, '', 'Mision', 'pi', 'otra', 5, ['mision']].forEach((hoja) => {
+    let error = null;
+    try { MotorCalculo.calcularEvaluacion(hoja, datosPE()); } catch (e) { error = e; }
+    esperar(error !== null && error.name === 'Error' && typeof error.message === 'string' && error.message !== '', 'la hoja ' + JSON.stringify(hoja) + ' debía lanzar un Error');
+  });
+});
+
+prueba('PA.20', 'Datos guardados inválidos: clasificación 7 y 0, voto fuera de rango, voto de texto, umbral "abc" y objetos parciales (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    // (i) peso 0.5 y clasificación 7: ponderado 3.50, sin marca; el dato se conserva y el resto de la hoja sigue calculando (vi).
+    const datos = datosPE({ mision: bloquePE('mision', [
+      { id: 1, descripcion: 'a', peso: cv(0.5), clasificacion: cv(7) },
+      { id: 2, descripcion: 'b', peso: cv(0.5), clasificacion: cv(0) },
+      { id: 3, descripcion: 'c', peso: cv(0.5), clasificacion: cv(4) }
+    ]) });
+    const foto = JSON.stringify(datos);
+    const r = MotorCalculo.calcularEvaluacion('mision', datos);
+    // (i) y (ii) clasificación 0: ponderado 0.00 y sin marca; (vi) el tercer criterio sigue calculando.
+    comprobarEvalPE(esperar, r, { ponderados: [3.5, 0, 2], marcas: [null, null, 'fortaleza'], sumaPesos: 1.5, total: 5.5, semaforo: ['evaluado', 'fortalezasMayores', 'azul', 4] }, 'clasificaciones 7 y 0 ' + et);
+    exactoPI(esperar, JSON.stringify(datos), foto, 'el dato guardado se conserva ' + et);
+    // La clasificación 0 cuenta como numérica: un criterio solo con clasificación 0 es evaluable (total 0, rojo, "limitaciones mayores").
+    comprobarEvalPE(esperar, evalPE('mision', filasPE([0.5], [0], cv)), { total: 0, semaforo: ['evaluado', 'limitacionesMayores', 'rojo', 1] }, 'clasificación 0 evaluable ' + et);
+    // (iii) Un voto 9 cuenta en el promedio; (iv) un voto de texto cuenta como vacío (no como 0).
+    const v = evalPE('mision', filasPE([0.5, 0.5], [3, 3], cv), { votos: votosPE([[9, 'abc'], [3, 'abc']], cv) });
+    comprobarEvalPE(esperar, v, { promedios: [6, null], promedioPonderado: 3 }, 'voto 9 y voto de texto ' + et);
+    comprobarEvalPE(esperar, evalPE('mision', filasPE([1], [3], cv), { votos: [['abc'], ['', null, undefined, true]] }), { promedios: [null] }, 'solo votos de texto ' + et);
+    comprobarEvalPE(esperar, evalPE('mision', filasPE([1], [3], cv), { votos: votosPE([['abc'], [3]], cv) }), { promedios: [3] }, 'un voto de texto no cuenta como 0 ' + et);
+    // (v) Un umbral guardado "abc" se trata como el valor por defecto que le corresponde, y el dato se conserva.
+    [['rojo', 2.5], ['amarillo', 3], ['verde', 3.5]].forEach(([color, valor]) => {
+      const umbrales = Object.assign(umbralesPE(cv, 2.5, 3, 3.5), { [color]: 'abc' });
+      // Con un total pegado a cada umbral por defecto, el tramo es el del valor por defecto y no el de un valor sin sentido.
+      const d = datosPE({ mision: bloquePE('mision', filasPE([valor], [1], cv), { umbrales }) });
+      const copia = JSON.stringify(d);
+      const sem = MotorCalculo.calcularEvaluacion('mision', d).semaforo;
+      const esperado = { rojo: ['limitacionesMenores', 'rojo'], amarillo: ['fortalezasMenores', 'amarillo'], verde: ['fortalezasMayores', 'verde'] }[color];
+      comprobarSemaforoPE(esperar, sem, ['evaluado', esperado[0], esperado[1], valor], 'umbral ' + color + ' "abc" ' + et);
+      exactoPI(esperar, JSON.stringify(d), copia, 'el umbral guardado se conserva ' + color + ' ' + et);
+    });
+  });
+  // H4: se toleran objetos parciales como vacío (hoja ausente, votos ausentes o con posiciones faltantes, datos que no es un objeto).
+  ['mision', 'vision', 'efi', 'efe'].forEach((hoja) => {
+    [undefined, null, 'texto', 7, [], {}, { [hoja]: null }, { [hoja]: 'x' }, { [hoja]: {} }].forEach((datos) => {
+      const r = MotorCalculo.calcularEvaluacion(hoja, datos);
+      comprobarEvalPE(esperar, r, { hoja, cuenta: 0, sumaPesos: 0, total: 0, promedioPonderado: 0, semaforo: SEM_SIN_EVALUAR_PE }, hoja + ' con ' + JSON.stringify(datos));
+    });
+  });
+  [undefined, null, 'texto', {}, { valores: null }, { valores: {} }].forEach((datos) => {
+    const r = MotorCalculo.calcularEvaluacion('valores', datos);
+    exactoPI(esperar, r, { hoja: 'valores', cuenta: 0, filas: [], sumaPesos: null, total: null, promedioPonderado: null, semaforo: null }, 'valores con ' + JSON.stringify(datos));
+  });
+  const criterios = filasPE([0.5, 0.25, 0.25], [4, 3, 2], cvPE(false));
+  [undefined, null, 'x', 7, {}].forEach((votos) => {
+    comprobarEvalPE(esperar, evalPE('mision', criterios, { votos }), { promedios: [null, null, null], promedioPonderado: 0 }, 'votos ' + JSON.stringify(votos));
+  });
+  comprobarEvalPE(esperar, evalPE('mision', criterios, { votos: [[4], [3, 3], null, 'x', [], [undefined, undefined, 2]] }), { promedios: [3.5, 3, 2] }, 'votos con posiciones faltantes y participantes no válidos');
+  comprobarEvalPE(esperar, evalPE('mision', [null, 7, 'x', { peso: 1, clasificacion: 3 }]), { cuenta: 4, ponderados: [0, 0, 0, 3], sumaPesos: 1, total: 3 }, 'renglones que no son objetos');
+});
+
+prueba('PA.21', 'Los textos de Misión y Visión y los nombres y descripciones no cambian total, marcas, semáforo ni símbolos (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    const construir = (textoMision, textoVision, descripcion, nombre) => datosPE({
+      mision: bloquePE('mision', filasPE([0.4, 0.3, 0.2, 0.1], [4, 3, 2, 1], cv).map((f) => Object.assign({}, f, { descripcion })), { texto: textoMision }),
+      vision: bloquePE('vision', filasPE([0.4, 0.3, 0.2, 0.1], [4, 3, 2, 1], cv).map((f) => Object.assign({}, f, { descripcion })), { texto: textoVision }),
+      valores: bloquePE('valores', valoresPE([3, 5, 2], cv).map((v) => Object.assign({}, v, { nombre, descripcion })))
+    });
+    const todas = (d) => ['mision', 'vision', 'valores'].map((h) => JSON.stringify(MotorCalculo.calcularEvaluacion(h, d)));
+    const vacios = todas(construir('', '', '', ''));
+    const variantes = [
+      construir('Formar profesionales competentes y comprometidos con su entorno.', 'Ser la institución de referencia de la región en 2030.', 'Texto', 'Respeto'),
+      construir('Primera línea\nSegunda línea con "comillas" y d\'apóstrofe', 'Primera línea\nSegunda línea con "comillas" y d\'apóstrofe', 'Línea 1\nLínea 2 "comillas"', 'Nombre "con comillas"'),
+      construir(undefined, null, undefined, undefined),
+      construir('x'.repeat(5000), '   ', '   ', '   ')
+    ];
+    variantes.forEach((d, k) => exactoPI(esperar, todas(d), vacios, 'variante ' + k + ' de textos ' + et));
+    // Las cifras del caso PA.3 siguen siendo las mismas con los textos escritos.
+    const r = MotorCalculo.calcularEvaluacion('mision', variantes[0]);
+    comprobarEvalPE(esperar, r, { total: 3, marcas: ['fortaleza', 'fortaleza', 'limitacion', 'limitacion'], semaforo: SEM_AMARILLO_PE.concat([3]) }, 'Misión con texto ' + et);
+    comprobarEvalPE(esperar, MotorCalculo.calcularEvaluacion('vision', variantes[0]), { total: 3, semaforo: SEM_AMARILLO_PE.concat([3]) }, 'Visión con texto ' + et);
+    comprobarEvalPE(esperar, MotorCalculo.calcularEvaluacion('valores', variantes[1]), { simbolos: ['K', 'JJ', 'L'] }, 'Valores con nombres y descripciones ' + et);
+  });
+});
+
+prueba('X.80', 'Anclas de ladoDelCorte y de umbralPorDefecto', (esperar) => {
+  const lado = [[2.5, 'alto'], [2.4999, 'bajo'], [0, 'bajo'], [7, 'alto'], ['2,5', 'alto'], ['2.5', 'alto'], [' 2,5 ', 'alto'], ['2,4999', 'bajo'], [4, 'alto'], [1, 'bajo'],
+    [-1, 'bajo'], ['-3,5', 'bajo'], [2.5000001, 'alto'], [1e300, 'alto'], [-1e300, 'bajo'],
+    ['', null], ['   ', null], [null, null], [undefined, null], ['abc', null], ['2,5x', null], [NaN, null], [Infinity, null], [-Infinity, null], [true, null], [{}, null], [[], null], [[2.5], null]];
+  lado.forEach(([entrada, esperado]) => exactoPI(esperar, ladoDelCorte(entrada), esperado, 'ladoDelCorte(' + (typeof entrada === 'number' ? String(entrada) : JSON.stringify(entrada)) + ')'));
+  exactoPI(esperar, [umbralPorDefecto('rojo'), umbralPorDefecto('amarillo'), umbralPorDefecto('verde')], [2.5, 3, 3.5], 'los tres colores');
+  ['azul', '', null, undefined, 'Rojo', 'ROJO', ' rojo', 'constructor', 'toString', '__proto__', 7, {}, ['rojo']].forEach((color) => exactoPI(esperar, umbralPorDefecto(color), null, 'umbralPorDefecto(' + JSON.stringify(color) + ')'));
+});
+
+prueba('X.81', 'Pureza del Motor de evaluación: con entradas congeladas no lanza, no muta y devuelve lo mismo dos veces', (esperar) => {
+  const congelar = (valor) => {
+    if (valor !== null && typeof valor === 'object' && !Object.isFrozen(valor)) { Object.freeze(valor); Object.values(valor).forEach(congelar); }
+    return valor;
+  };
+  const cv = cvPE(true);
+  const datos = congelar(datosPE({
+    mision: bloquePE('mision', filasPE([0.4, 0.3, 0.2, 0.1], [4, 3, 2, 1], cv), { votos: votosPE([[4, 3, 2, 1], [3, 3, 3, 1]], cv), texto: 'Misión' }),
+    vision: bloquePE('vision', filasPE([0.5, 0.5], [4, 3], cvPE(false)), { votos: [[2, 4], ['', 'abc']] }),
+    valores: bloquePE('valores', valoresPE([3, 5, 2], cvPE(false)), { votos: [[2, 3, 4], [3, 4, 5]] }),
+    efi: bloquePE('efi', filasPE([0.2, 0.15, 0.25, 0.2, 0.2], [4, 3, 2, 1, 4], cvPE(false)), { umbrales: { rojo: 'abc', amarillo: -1, verde: '' } }),
+    efe: bloquePE('efe', filasPE([0.5, 'abc', 0.2], [2, 4, ''], cvPE(false)))
+  }));
+  const fotoDatos = JSON.stringify(datos);
+  ['mision', 'vision', 'valores', 'efi', 'efe'].forEach((hoja) => {
+    const a = MotorCalculo.calcularEvaluacion(hoja, datos), b = MotorCalculo.calcularEvaluacion(hoja, datos);
+    exactoPI(esperar, JSON.stringify(a), JSON.stringify(b), 'calcularEvaluacion(' + hoja + ') dos veces');
+    esperar(a !== b && a.filas !== b.filas, 'calcularEvaluacion(' + hoja + ') debía devolver objetos nuevos');
+    a.filas.push('mutación'); a.cuenta = -1;
+    exactoPI(esperar, JSON.stringify(MotorCalculo.calcularEvaluacion(hoja, datos)), JSON.stringify(b), 'calcularEvaluacion(' + hoja + ') tras mutar el resultado');
+  });
+  exactoPI(esperar, JSON.stringify(datos), fotoDatos, 'los datos de entrada no cambiaron');
+  const umbrales = congelar({ rojo: 2, amarillo: 'abc', verde: '' }), fotoUmbrales = JSON.stringify(umbrales);
+  const s1 = MotorCalculo.calcularSemaforo(2.2, umbrales, 'mision'), s2 = MotorCalculo.calcularSemaforo(2.2, umbrales, 'mision');
+  exactoPI(esperar, JSON.stringify(s1), JSON.stringify(s2), 'calcularSemaforo dos veces');
+  exactoPI(esperar, JSON.stringify(umbrales), fotoUmbrales, 'calcularSemaforo no cambia los umbrales');
+  const pesos = congelar([2, '', 'abc', 3]), fotoPesos = JSON.stringify(pesos);
+  exactoPI(esperar, JSON.stringify(MotorCalculo.prorratear(pesos)), JSON.stringify(MotorCalculo.prorratear(pesos)), 'prorratear dos veces (peso con texto)');
+  const buenos = congelar([2, '', 3]);
+  const p1 = MotorCalculo.prorratear(buenos), p2 = MotorCalculo.prorratear(buenos);
+  exactoPI(esperar, JSON.stringify(p1), JSON.stringify(p2), 'prorratear dos veces (ok)');
+  esperar(p1.pesos !== buenos && p1.pesos !== p2.pesos, 'prorratear debía devolver un arreglo nuevo');
+  exactoPI(esperar, JSON.stringify(pesos), fotoPesos, 'prorratear no cambia los pesos');
+  const filas = congelar([{ clasificacion: 4, promedio: 3 }, { clasificacion: 3, promedio: null }]), fotoFilas = JSON.stringify(filas);
+  const u1 = MotorCalculo.usarPromedios(filas), u2 = MotorCalculo.usarPromedios(filas);
+  exactoPI(esperar, JSON.stringify(u1), JSON.stringify(u2), 'usarPromedios dos veces');
+  esperar(u1.clasificaciones !== u2.clasificaciones, 'usarPromedios debía devolver un arreglo nuevo');
+  exactoPI(esperar, JSON.stringify(filas), fotoFilas, 'usarPromedios no cambia las filas');
+  exactoPI(esperar, [ladoDelCorte(2.5), ladoDelCorte(2.5), umbralPorDefecto('rojo'), umbralPorDefecto('rojo')], ['alto', 'alto', 2.5, 2.5], 'los ayudantes dos veces');
 });
 
 // ---------------------------------------------------------------------------
