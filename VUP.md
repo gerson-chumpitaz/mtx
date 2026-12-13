@@ -9896,3 +9896,191 @@ Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin 
 Los puntos de este bloque siguen la numeración de la Construction I y del bloque 1, que llegó al 39, así que el primero libre es el 40.
 
 Este bloque no agrega ningún punto nuevo: los criterios de la sección anterior son de diseño y no dependen de un dato del libro ni de la profesora. El punto 33 sigue abierto; este bloque aplicó dos de sus detalles, (i) y (j), con CD31 sin resolverlos (que `cruces` sea la lista de identificadores de factor marcados del objetivo, y que `efi` y `efe` sean los objetos de hoja de `datos.PE.parteA`). El punto 35 sigue abierto: este bloque no agrega ninguna función de la Vista. El [VERIFICAR] de E12 (que un factor sin clasificación numérica no aparezca en ninguna lista, porque la consulta del libro no se recuperó) se aplicó tal como está y sigue marcado. Los puntos 22 a 24, 37 y 38 siguen como los dejó la Construction I (CD29).
+
+### Tercer bloque: el Motor de la Historia 3
+
+Este bloque implementa en `MotorCalculo` los tres métodos que cierran la cadena de la Historia 3: `calcularValidacion` (el "¿Alineado?" de cada objetivo estratégico con los ADN y la cuenta de ADN sin responder), `calcularFinales` (la lista de objetivos finales con su número de origen, su alineamiento con los objetivos generales y sus sueltos) y `calcularEstadoFinal` (uno de los tres estados de la hoja final). Son funciones puras (reciben datos y devuelven datos, sin DOM, sin almacenamiento, sin reloj y sin aleatoriedad, y no modifican lo que reciben) y se prueban completas con los valores de la Elaboration I antes de que exista una sola pantalla. Nada de esto se ve todavía en pantalla: ni el Validador ni la Vista ni la Persistencia conocen estos métodos.
+
+#### Decisiones de este bloque (CD37 a CD42)
+
+Las aprobó el estudiante, dueño del proyecto; aquí se registran con su razón y no se discuten.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué reciben los cinco parámetros? | **CD37.** objetivos y generales son las listas datos.PE.parteA.objetivosEstrategicos y objetivosGenerales (elementos { id, texto }). adn es { mision, vision } con las listas adnMision y adnVision (elementos { id, texto, respuesta }). alineamientos y alineamientosGenerales son los objetos guardados, con llaves de identificador en texto y listas de identificadores en número. Lo que no tiene la forma esperada equivale a vacío: una lista que no es un arreglo equivale a [], un objeto que no es un objeto equivale a {}, y un renglón que no es un objeto equivale a {} (sin id, sin texto y sin respuesta), de modo que cuenta en la numeración. Aplica el patrón de CD31. |
+| ¿Cuándo está alineado un objetivo y qué cuenta sinResponder? | **CD38.** Un objetivo está alineado si su id es un número finito y su lista de alineamientos (buscada como propia, con la llave String(id)) tiene un identificador estrictamente igual (===) al id de algún ADN que exista, sea de misión o de visión, sin importar la respuesta de ese ADN (E17, E19). Las marcas a ADN que no existen o con ids de texto se ignoran, y los alineamientos de un objetivo que no existe no producen renglón. objetivo en cada renglón es el id guardado, o null si no tiene. sinResponder cuenta los ADN de las dos listas cuya respuesta no es exactamente "SÍ" ni "NO" (con tilde, en mayúsculas y sin normalizar), y un renglón que no es un objeto cuenta como sin responder. |
+| ¿Quién entra en los finales y con qué datos? | **CD39.** Entra un objetivo alineado en el sentido de CD38 y un ADN con respuesta exactamente "SÍ" (sin responder o inválido equivale a NO). El orden es objetivos, ADN de misión y ADN de visión, cada uno en el orden de su lista, y numero es la posición en la lista de origen desde 1, sin renumerar. Cada final lleva { origen, numero, id, texto, sinDescripcion, alineado }: id es el guardado o null, texto es el guardado tal cual si es un texto y "" si no, y sinDescripcion es !tieneDescripcion(texto) (el ayudante que ya existe: un texto solo con espacios o saltos de línea es "sin descripción"). alineado sigue la regla de CD38 sobre alineamientosGenerales, con la llave del id de origen y los objetivos generales que existen. sueltos son los números de fila, desde 1, de los finales no alineados. El Motor no recorta a 70: el máximo es de la Vista (como el 50 y el 10 de las otras listas) y una lista guardada más larga se devuelve completa. |
+| ¿Qué recibe y cuenta calcularEstadoFinal? | **CD40.** Lee solo el arreglo finales del resultado de calcularFinales, y no sus campos cuenta ni sueltos, para que una entrada incoherente no dé un estado incoherente. Un valor que no es un objeto, o sin ese arreglo, equivale a cero finales. finales de la salida es el largo del arreglo, y un final está suelto si su alineado no es true (un dato que falta cuenta como suelto, para no decir "listo" sin evidencia). El estado es "sinFinales" con 0, "conAvisos" con al menos un suelto y "listo" en los demás casos (E21). Devuelve { estado, finales, sueltos }. |
+| ¿Se llaman entre sí? | **CD41.** No. calcularValidacion y calcularFinales comparten ayudantes privados con sufijo PE (la regla de "alineado" y el reparto de los ADN), sin funciones sueltas públicas, y los llaman por su nombre y no por this. calcularEstadoFinal no llama a ninguno. Es la separación de CD34. |
+| ¿Qué pruebas entran, cuánto debe dar la suite y qué líneas existentes cambian? | **CD42.** Ocho pruebas nuevas: PA.26, PA.27, PA.28, PA.29, PA.30, PA.32 y PA.33 (la parte del Motor de cada una, con el estado base de la Historia 3) y X.83, que prueba la pureza con entradas congeladas en profundidad, los objetos parciales y los datos inválidos de PA.35 (ii a v). La suite esperada es 205 de 206 con X.1 como único fallo, y su mensaje debe nombrar solo listarAdvertencias (Validador) y dibujarSemaforo (MotorGraficos). Los métodos deben tener exactamente 3, 5 y 1 parámetros, que son los de X.1. Solo dos líneas existentes cambian: el cierre de calcularFLOR pasa de "      }" a "      }," y el comentario de la línea 3 de las pruebas. PA.31 queda para el bloque 5, porque su estado reducido lo produce quitarElemento. PA.34 también es del bloque 5 (Persistencia). |
+
+#### 1. Qué se implementó
+
+| Pieza | Dónde | Pruebas que la cubren |
+|---|---|---|
+| Ayudantes privados `idGuardadoPE(elemento)`, `idsExistentesPE(lista)`, `alineadoPE(id, marcas, existentes)`, `esAfirmativoPE(respuesta)` y `esRespondidaPE(respuesta)` | `index.html`, junto a `repartirPorLadoPE`, antes de los ayudantes compartidos `ladoDelCorte` y `umbralPorDefecto`. Reutilizan `listaPE`, `objetoPE` y `tieneDescripcion`. `alineadoPE` decide si un id está alineado con una lista de marcas y la usan los dos métodos que calculan alineamientos (CD41) | PA.26 a PA.30, PA.32, PA.33, X.83 |
+| `MotorCalculo.calcularValidacion(objetivos, adn, alineamientos)` | `index.html`, después de `calcularFLOR`. Devuelve un `ResultadoValidacionADN`: `{ renglones, sinResponder }`, cada renglón `{ objetivo, alineado }` | PA.26, PA.27, PA.30, X.83 |
+| `MotorCalculo.calcularFinales(objetivos, adn, alineamientos, generales, alineamientosGenerales)` | Mismo lugar, después de `calcularValidacion`. Devuelve un `ResultadoFinales`: `{ cuenta, finales, sueltos }`, cada final `{ origen, numero, id, texto, sinDescripcion, alineado }` | PA.27 a PA.30, PA.32, PA.33, X.83 |
+| `MotorCalculo.calcularEstadoFinal(finales)` | Mismo lugar, como último método del objeto (cierra sin coma, porque un bloque posterior la agregará). Devuelve un `ResultadoEstadoFinal`: `{ estado, finales, sueltos }` | PA.33, X.83 |
+| Pruebas automáticas | `tests/elaboration1.test.js`: 8 pruebas nuevas, PA.26, PA.27, PA.28, PA.29, PA.30, PA.32 y PA.33 (la parte del Motor de cada una) y X.83 (pureza, objetos parciales y datos inválidos de los tres métodos). Reutilizan `exactoPI`, `cvPE`, `estadoFlorPE` y los demás ayudantes de PE de los bloques anteriores y agregan los suyos con sufijo PE, entre ellos un constructor del estado base que devuelve una copia nueva en cada llamada | Las 8 pasan |
+| Líneas existentes de `index.html` | El cierre de `calcularFLOR` pasa de `      }` a `      },`, porque ya no es el último método de `MotorCalculo`. En la vista de diferencias de git aparece como una línea agregada, porque el cierre anterior sin coma queda como el cierre de `calcularEstadoFinal` | Cualquier prueba del Motor (si faltara la coma, el script no cargaría) |
+| Líneas existentes de las pruebas | El comentario de la línea 3 (suma las pruebas nuevas). `cargarApp` no cambia, porque los tres métodos son de `MotorCalculo` | Cualquier prueba nueva |
+
+Lo que este bloque no hace: no implementa `listarAdvertencias` ni `dibujarSemaforo`, y no toca el Validador, la Persistencia, la Vista, el Exportador, `MATRICES`, el estado, el HTML ni el CSS. Tampoco implementa `quitarElemento`: PA.31 y PA.34 son del bloque 5, y el estado reducido que dejaría quitar OE2 se arma a mano en PA.32 para probar solo lo que hace el Motor con lo que recibe. Las advertencias de texto vacío, de texto repetido y de respuesta inválida son de `listarAdvertencias` (bloque 4), y los avisos de máximo, de lista vacía, de ADN sin responder y de finales sueltos son de la Vista.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+Además de CD37 a CD42, este bloque aplicó estos criterios, que no dependen de un dato del libro ni de la profesora:
+
+- **Comparación exacta de las respuestas.** "SÍ" y "NO" se comparan con `===`, con tilde y en mayúsculas, sin recortar ni normalizar. "sí", "SI", "Sí", " SÍ", "SÍ " (con un espacio), "no", "NO " (con un espacio), `true`, `null`, `undefined`, un número, "TAL VEZ", "" y el "SÍ" escrito con la I y el acento combinado (U+0301) cuentan como sin responder y no entran como finales. Un campo `respuesta` ausente también cuenta como sin responder.
+- **Una llave heredada no cuenta.** La lista de marcas de un id se busca con `Object.prototype.hasOwnProperty.call`, así que un objeto cuya llave viene de su prototipo no alinea, y un objeto con una propiedad propia llamada `hasOwnProperty` no estorba. Una llave cuyo valor no es un arreglo (un número, un texto, un objeto con forma de arreglo) no alinea.
+- **Un id repetido no se deduplica.** Dos objetivos con el mismo id dan dos renglones, y dos finales si los dos entran. Dos ADN con el mismo id entran cada uno por su propia respuesta y cada uno cuenta en `sinResponder`. La unicidad de los identificadores es de la Persistencia (CD3) y no del Motor.
+- **Un renglón que no es un objeto equivale a `{}`.** Un renglón `null`, `undefined`, de texto, un número, un booleano o un arreglo cuenta en la numeración, sin id, sin texto y sin respuesta, en las cinco listas. Un hueco de un arreglo disperso se lee como `undefined` y se trata igual, porque los métodos recorren las listas por posición y no con `forEach` (que se salta los huecos). El conteo de `sinResponder` sobre las listas del ADN también es por posición: una primera versión de este bloque lo hacía con `forEach`, los huecos del ADN no contaban como sin responder, y la corrección que pidió el juez lo cambió por un recorrido por posición.
+- **Un arreglo no es un objeto.** Un `adn`, un `alineamientos` o un `alineamientosGenerales` que es un arreglo equivale a `{}`, aunque el arreglo tenga propiedades con nombre de identificador. Por la misma regla, `calcularEstadoFinal` con un arreglo directo en lugar del resultado de `calcularFinales` equivale a cero finales, y un `finales` con forma de arreglo pero que no es un arreglo también.
+- **Qué identificadores cuentan.** Solo un número finito existe, alinea o recibe marcas: `NaN`, `Infinity`, `-Infinity`, un texto numérico como "17", `null`, un booleano, un arreglo y un objeto no. El 0, los negativos y los fraccionarios sí. El `-0` vuelve como `-0` (en JSON se ve como 0), su llave es "0" (porque `String(-0)` es "0") y una marca 0 alinea con él porque `0 === -0`. El id devuelto es el guardado, o `null` si es `undefined`.
+- **Texto.** Se devuelve sin recortar ni cambiar si es un texto, y "" si no lo es (`null`, `undefined`, un número, un booleano, un arreglo o un objeto). `sinDescripcion` sigue a `tieneDescripcion` sin cambios: un texto solo con espacios, tabulaciones, saltos de línea o retornos de carro es "sin descripción" y se devuelve tal cual, y un espacio de no separación (U+00A0) sí cuenta como descripción.
+- **Marcas.** Una marca de texto ("17") no alinea con el ADN 17, una marca repetida alinea una sola vez, y las marcas a un ADN o a un objetivo general que no existe se ignoran sin error. La respuesta del ADN no influye en el "¿Alineado?" de un objetivo (E19).
+- **Ayudantes compartidos.** La regla de alineamiento vive en una sola función privada, `alineadoPE`, y la lista de identificadores existentes en otra, `idsExistentesPE`. Los dos métodos las llaman por su nombre y no por `this`, así que siguen funcionando si la Vista guarda el método en otra variable. No hay funciones sueltas públicas nuevas.
+- **Forma del resultado.** Los campos salen en el orden de la forma de la Construction I (`renglones` y `sinResponder`; `cuenta`, `finales` y `sueltos`; `estado`, `finales` y `sueltos`, y dentro de cada final `origen`, `numero`, `id`, `texto`, `sinDescripcion` y `alineado`). Los resultados son objetos y arreglos nuevos que no comparten nada con la entrada ni entre una llamada y otra, tampoco cuando las listas de la entrada están vacías.
+- **Pruebas.** Los valores esperados se transcribieron a mano de VUP.md. El estado base de la Historia 3 de las pruebas se contrastó con un script contra el ejemplo de la forma del estado guardado (objetivos generales, objetivos estratégicos, ADN, respuestas y los dos alineamientos): coincide campo por campo. Las reglas (ii) y (x) de PA.28 llevan [VERIFICAR] en las pruebas, como en PA.28.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, sobre el árbol de trabajo. Resultado: 205 de 206 comprobaciones correctas, que son las 197 de antes más las 8 pruebas nuevas, menos X.1. El único fallo es X.1, que compara los nombres de método y el número de parámetros de los diagramas de clases con los objetos de `index.html`. Su mensaje ya no pide ninguno de los tres métodos implementados en este bloque y nombra solo métodos pendientes: en el `Validador`, `listarAdvertencias`, y en `MotorGraficos`, `dibujarSemaforo`. Sigue en rojo hasta el bloque 7 (CD27). Antes de escribir el código, las 8 pruebas nuevas fallaban por falta de los métodos (`MotorCalculo.calcularValidacion is not a function` en PA.26 y PA.27, `MotorCalculo.calcularFinales is not a function` en PA.28, PA.29, PA.30, PA.32 y PA.33, y `Cannot read properties of undefined (reading 'length')` en X.83, que lee el número de parámetros de los métodos), y no por errores de sintaxis; la suite daba entonces 197 de 206.
+
+Qué comprueba cada prueba nueva:
+
+- **PA.26.** Con el estado base de la Historia 3, los cuatro renglones (13 SÍ, 14 SÍ, 15 NO y 16 SÍ) y `sinResponder` 0, con los campos en el orden de la forma. OE1 con AM2 marcado sigue en SÍ, sin marcas queda en NO y con solo AV2 vuelve a SÍ; "Todos" deja a OE3 en SÍ y "Ningunos" en NO; OE4 con AM2 es SÍ y sin marcas es NO. Cambiar las marcas de un objetivo no cambia los renglones de los otros tres. Las cinco respuestas en SÍ, en NO o sin responder dan los mismos renglones. Sin ADN los cuatro quedan en NO y sin objetivos no hay renglones.
+- **PA.27.** Con las cinco respuestas sin responder, `sinResponder` es 5; con las del estado base es 0; al responder una por una baja 5, 4, 3, 2, 1 y 0; con una sola en blanco es 1 (las cinco posibles). "TAL VEZ" en AM2 cuenta como sin responder y AM2 no es final. Con las cinco en SÍ son 5 ADN finales y 8 en total, y sin responder son 0 y 3 (OE1, OE2 y OE4). AM1 de SÍ a NO quita solo a AM1 y deja a los demás ADN como estaban.
+- **PA.28.** La lista del estado base con sus textos, orígenes y números, y las reglas (i) a (xi): OE3 no aparece, OE4 aparece con AM2 (NO) y AM2 no, AV1 no aparece, AM3 sigue cuando OE1 lo desmarca, tres finales sin responder, ocho con todas en SÍ y sueltos 3, 5, 6 y 7, cuenta 0 sin alineamientos y sin SÍ, OE1 sin texto sigue como final con `sinDescripcion`, el máximo de 70 con las filas 1, 50, 51, 60, 61 y 70, el orden de los tres orígenes y las entradas sin cambios.
+- **PA.29.** Con el estado base, `alineado` en SÍ, SÍ, NO, SÍ, NO y SÍ y sueltos 3 y 5. OE1 con los cuatro generales sigue en SÍ y sin ninguno queda en NO con sueltos 1, 3 y 5; AV2 con solo G4 sigue en SÍ y sin marcas queda en NO con sueltos 3, 5 y 6. Completar G3 en el final 3 y G4 en el final 5 deja los seis en SÍ y sin sueltos. Sin objetivos generales, los seis quedan en NO. Un objetivo general sin texto se puede marcar. Marcar en un final no cambia a los otros cinco.
+- **PA.30.** Los siete casos (a) a (g) desde el estado base: renombrar OE2 y AM1, AV2 a NO y de vuelta a SÍ (reaparece como la fila 6 con sus marcas), OE4 sin su único alineamiento sale de la lista y regresa como la fila 3 (y la marca de F3 en el FLOR de OE4 se conserva), AM3 a NO, todas en NO y OE1 sin texto.
+- **PA.32.** La tabla de PA.32 (texto, origen, número y alineado de los seis finales), los campos de cada final y del resultado en orden, el estado reducido que dejaría quitar OE2 (OE4 pasa a ser el objetivo 3, la fila 2 de 5, con los sueltos 2 y 4), un final que sale y reaparece y la lista vacía.
+- **PA.33.** Los estados con la cadena `calcularEstadoFinal(calcularFinales(...))`: cero finales, el estado base (con avisos, 6 y 2), G3 y G4 marcados (listo, 6 y 0), el paso a con avisos con 1 suelto y de vuelta a listo, y sin objetivos generales (con avisos, 6 y 6), con los campos en orden.
+- **X.83.** Pureza, objetos parciales y datos inválidos: con entradas congeladas en profundidad los tres métodos no lanzan, no mutan, devuelven lo mismo dos veces y sus resultados son objetos y arreglos nuevos que no comparten ninguna referencia con la entrada, tampoco con listas vacías; cada uno de los cinco parámetros, con valores que equivalen a vacío (`undefined`, `null`, un texto, un número, un booleano, `{}`, un arreglo, un objeto con forma de arreglo y un arreglo con propiedades con nombre de identificador) y el resto del estado base; un `adn` con una sola de las dos listas; renglones que no son objetos y un hueco de un arreglo disperso, que cuentan en la numeración; identificadores inválidos (texto, `null`, `NaN`, booleano, `undefined`, arreglo, objeto, `Infinity` y `-Infinity`) que nunca alinean; marcas de texto, repetidas y basura; una llave solo heredada, una llave que no es un arreglo y una propiedad propia llamada `hasOwnProperty`; ADN con identificador de texto, `NaN` o ausente, y ADN con identificador repetido; el caso de identificadores raros (30, 0, -3, 1.5, -0, 30, 8 y 7, con ADN de id 40 y -0), con el `-0` comprobado con `Object.is`, y otro con ADN y objetivos generales de id negativo, fraccionario, 0 y -0; respuestas exactas y 22 respuestas inválidas; textos con espacios, saltos de línea, comillas, apóstrofe y de otros tipos; PA.35 (ii) a (v) y el caso sin tope de 71 finales y 71 sueltos; `calcularEstadoFinal` con 13 entradas que equivalen a cero finales, con listas de finales que traen elementos que no son objetos o sin `alineado` exactamente `true` (cuentan como sueltos) y con `cuenta` y `sueltos` incoherentes que no se leen; marcas que apuntan al identificador de otra lista (un OE1 marcado hacia un ADN o un objetivo, un AM1 marcado hacia un objetivo o un ADN, y un objetivo marcado hacia un objetivo general o un objetivo), que no alinean ni hacen entrar a nadie; huecos de arreglo disperso en las listas del ADN, que cuentan como sin responder y conservan el número de cada ADN en los finales; y una espía que comprueba que ninguno de los tres métodos llama a otro, con llamadas sueltas sin el objeto que comprueban que ninguno depende de `this`.
+
+Los valores esperados se transcribieron a mano de las pruebas PA.26 a PA.30, PA.32, PA.33 y PA.35 y del estado base de este documento. Ningún valor de este documento contradijo la implementación.
+
+Mutaciones. Cada una se aplicó sobre una copia de `index.html` en un directorio temporal fuera del repositorio (con las pruebas, los archivos `instantanea_exportacion` y este documento copiados con la misma estructura), y se corrió la suite de la copia. Una mutación está muerta si falla alguna prueba distinta de X.1. De las 107 corridas, 105 quedaron muertas y 2 sobreviven: las dos que sobreviven (E1 y E2) se escribieron como equivalentes a propósito, y cada una explica por qué no cambia ninguna salida, así que ninguna mutación no equivalente sobrevive. Cinco más (M97 a M101) las encontró el juez en su revisión y sobrevivían a las 102 anteriores: una era el recorrido con `forEach` de `sinResponder`, que se salta los huecos de las listas del ADN, y las otras cuatro eran una mezcla de listas de identificadores existentes en `calcularFinales` (los ADN contados como objetivos generales, los objetivos generales contados como ADN, los objetivos contados como ADN y los objetivos contados como objetivos generales), que ninguna prueba distinguía porque ninguna usaba una marca con el identificador de otra lista. Se resolvieron con comprobaciones nuevas en X.83 y con el cambio de `sinResponder` a un recorrido por posición. Antes de correr la tanda, al diseñar las mutaciones de referencias compartidas (M72) y de identificadores infinitos (M77 y M78), el constructor agregó a X.83 dos comprobaciones para que esas mutaciones no pudieran sobrevivir; la tanda se corrió dos veces, la segunda con las pruebas finales (tras retocar solo comentarios de las pruebas), y las dos dieron el mismo resultado: la tabla es la de la segunda.
+
+| Id | Qué se cambió | Resultado | Pruebas que la matan |
+|---|---|---|---|
+| M1 | alineado exige además respuesta SÍ | Muerta | PA.26, PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M2 | alineado cuenta una marca a un ADN que no existe | Muerta | X.83 |
+| M3 | solo busca entre los ADN de misión | Muerta | PA.26, PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M4 | solo busca entre los ADN de visión | Muerta | PA.26, PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M5 | la comparación de marcas es == | Muerta | X.83 |
+| M6 | la llave se busca por la posición del objetivo y no por su id | Muerta | PA.26, PA.30, PA.32, X.83 |
+| M7 | la llave se busca sin exigir que sea propia | Muerta | X.83 |
+| M8 | un id de texto "13" alinea | Muerta | X.83 |
+| M9 | un objetivo sin id alinea con la llave "undefined" | Muerta | X.83 |
+| M10 | alineado es true si la lista de marcas existe aunque esté vacía | Muerta | PA.26, PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M11 | renglones omite los objetivos no alineados | Muerta | PA.26, PA.30, PA.32, X.83 |
+| M12 | renglones incluye un renglón por cada llave de alineamientos | Muerta | PA.26, PA.32, X.83 |
+| M13 | objetivo devuelve la posición en lugar del id | Muerta | PA.26, PA.30, PA.32, X.83 |
+| M14 | objetivo con id undefined devuelve undefined en lugar de null | Muerta | X.83 |
+| M15 | sinResponder solo cuenta misión | Muerta | PA.27, X.83 |
+| M16 | sinResponder solo cuenta visión | Muerta | PA.27, X.83 |
+| M17 | sinResponder cuenta también los NO | Muerta | PA.26, PA.27, PA.30, PA.32, X.83 |
+| M18 | sinResponder no cuenta "TAL VEZ" | Muerta | PA.27, X.83 |
+| M19 | sinResponder acepta "SI" sin tilde | Muerta | X.83 |
+| M20 | sinResponder acepta "sí" en minúscula | Muerta | X.83 |
+| M21 | sinResponder ignora los renglones que no son objetos | Muerta | X.83 |
+| M22 | un ADN con respuesta distinta de SÍ entra si algún objetivo está alineado con él | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M23 | un ADN con SÍ y sin objetivos alineados no entra | Muerta | PA.28, X.83 |
+| M24 | un ADN con NO entra | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M25 | un objetivo alineado solo con ADN en NO no entra | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M26 | un objetivo no alineado entra | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M27 | un ADN sin responder entra | Muerta | PA.27, PA.28, X.83 |
+| M28 | los ADN de visión van antes que los de misión | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, X.83 |
+| M29 | los ADN van antes que los objetivos | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, X.83 |
+| M30 | los objetivos se ordenan por id | Muerta | X.83 |
+| M31 | la lista final se ordena por id | Muerta | X.83 |
+| M32 | numero desde 0 | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, X.83 |
+| M33 | numero renumerado al saltar los que no entran | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, X.83 |
+| M34 | numero igual al id | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, X.83 |
+| M35 | id devuelve el numero | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, X.83 |
+| M36 | origen intercambia adnMision y adnVision | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, X.83 |
+| M37 | origen "objetivoEstrategico" en lugar de "objetivo" | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, X.83 |
+| M38 | texto recortado | Muerta | X.83 |
+| M39 | texto vacío sustituido por "sin descripción" | Muerta | PA.28, PA.30, X.83 |
+| M40 | sinDescripcion solo cuando el texto es exactamente "" | Muerta | X.83 |
+| M41 | un texto que no es texto se devuelve tal cual | Muerta | X.83 |
+| M42 | recorte a 70 finales | Muerta | X.83 |
+| M43 | alineado de un final cuenta una marca a un general que no existe | Muerta | PA.29, PA.33, X.83 |
+| M44 | la llave de alineamientosGenerales se busca por la fila del final | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M45 | la llave se busca por el numero de la lista de origen | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M46 | alineado exige que estén marcados todos los generales | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M47 | sueltos con filas desde 0 | Muerta | PA.28, PA.29, PA.30, PA.32, X.83 |
+| M48 | sueltos con el numero de origen en lugar de la fila | Muerta | PA.28, PA.29, PA.30, PA.32, X.83 |
+| M49 | sueltos lista los alineados | Muerta | PA.28, PA.29, PA.30, PA.32, X.83 |
+| M50 | cuenta distinta del largo de finales | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, X.83 |
+| M51 | sin objetivos generales los finales quedan alineados | Muerta | PA.29, PA.33, X.83 |
+| M52 | calcularValidacion deduplica los objetivos por id | Muerta | X.83 |
+| M52b | calcularFinales deduplica los elementos por id dentro de su origen | Muerta | X.83 |
+| M53 | renglones ordenados por id | Muerta | X.83 |
+| M54 | Object.is en lugar de === al comparar marcas | Muerta | X.83 |
+| M55 | una marca exige id mayor que 0 | Muerta | X.83 |
+| M56 | una marca exige id entero | Muerta | X.83 |
+| M57 | un id 0 se trata como sin id | Muerta | X.83 |
+| M58 | "listo" con un suelto | Muerta | PA.33, X.83 |
+| M59 | "conAvisos" sin sueltos | Muerta | PA.33, X.83 |
+| M60 | el estado lee finales.cuenta en lugar del largo de finales | Muerta | X.83 |
+| M61 | los sueltos del estado salen de la lista sueltos del resultado | Muerta | X.83 |
+| M62 | un alineado que falta no cuenta como suelto | Muerta | X.83 |
+| M63 | "sinFinales" con al menos un final | Muerta | X.83 |
+| M64 | finales de la salida igual a sueltos | Muerta | PA.33, X.83 |
+| M65 | un valor que no es un objeto lanza un error | Muerta | X.83 |
+| M66 | calcularFinales llama a calcularValidacion | Muerta | X.83 |
+| M67 | calcularValidacion llama a calcularFinales | Muerta | X.83 |
+| M68 | calcularEstadoFinal llama a calcularFinales | Muerta | X.83 |
+| M69 | un método ordena una lista de marcas de la entrada | Muerta | X.83 |
+| M70 | un método cambia la respuesta de un ADN de la entrada | Muerta | X.83 |
+| M71 | un método depende de this | Muerta | X.83 |
+| M71b | calcularFinales depende de this | Muerta | X.83 |
+| M71c | calcularEstadoFinal depende de this | Muerta | X.83 |
+| M72 | un arreglo del resultado comparte referencia con la entrada (renglones es la lista de objetivos si está vacía) | Muerta | X.83 |
+| M72b | un arreglo del resultado comparte referencia con la entrada (finales es la lista de objetivos si está vacía) | Muerta | PA.28, X.83 |
+| M73 | alineamientos que es un arreglo se trata como un objeto | Muerta | X.83 |
+| M74 | alineamientosGenerales que es un arreglo se trata como un objeto | Muerta | X.83 |
+| M75 | la propiedad propia se pregunta con marcas.hasOwnProperty | Muerta | X.83 |
+| M76 | no se exige que la lista de marcas sea un arreglo | Muerta | X.83 |
+| M77 | un ADN o general con id infinito existe | Muerta | X.83 |
+| M78 | un objetivo con id infinito alinea | Muerta | X.83 |
+| M79 | la llave de -0 es "-0" | Muerta | X.83 |
+| M80 | sinDescripcion usa trim | Muerta | X.83 |
+| M81 | texto convertido con String | Muerta | X.83 |
+| M82 | un renglón que no es un objeto no cuenta en la numeración de los finales | Muerta | X.83 |
+| M83 | calcularValidacion recorre con forEach (los huecos no cuentan) | Muerta | X.83 |
+| M84 | calcularEstadoFinal acepta un arreglo directo | Muerta | X.83 |
+| M85 | esAfirmativoPE compara con == | Muerta | X.83 |
+| M86 | esRespondidaPE compara con == | Muerta | X.83 |
+| M87 | esAfirmativoPE ignora mayúsculas | Muerta | X.83 |
+| M88 | esAfirmativoPE recorta | Muerta | X.83 |
+| M89 | esAfirmativoPE normaliza Unicode | Muerta | X.83 |
+| M90 | esRespondidaPE normaliza Unicode | Muerta | X.83 |
+| M91 | calcularEstadoFinal cuenta los elementos que son objetos | Muerta | X.83 |
+| M92 | el id de un general se compara con == | Muerta | X.83 |
+| M93 | una marca repetida cuenta como dos finales (el objetivo entra una vez por marca) | Muerta | X.83 |
+| M94 | el id guardado de un ADN null se devuelve como 0 | Muerta | X.83 |
+| M95 | los objetivos generales se buscan solo hasta el primero | Muerta | PA.27, PA.28, PA.29, PA.30, PA.32, PA.33, X.83 |
+| M96 | una lista de ADN que no es un arreglo se lee como arreglo (Array.from) | Muerta | X.83 |
+| M97 | sinResponder recorre las listas del ADN con forEach (los huecos no cuentan) | Muerta | X.83 |
+| M98 | la alineación de un final con los objetivos generales cuenta también los id de los ADN | Muerta | X.83 |
+| M99 | la existencia de un ADN, en calcularFinales, cuenta también los id de los objetivos generales | Muerta | X.83 |
+| M100 | la existencia de un ADN, en calcularFinales, cuenta también los id de los objetivos | Muerta | X.83 |
+| M101 | la existencia de un objetivo general cuenta también los id de los objetivos | Muerta | X.83 |
+| E1 | la llave de -0 como 0 explícito (equivalente: String(-0) ya es "0") | Sobrevive, equivalente | Sobrevive: equivalente. `String(-0)` ya es `"0"`, así que escribir la llave del cero a mano no cambia ninguna salida. |
+| E2 | idsExistentesPE devuelve los ids deduplicados (equivalente: solo se usa para saber si existe) | Sobrevive, equivalente | Sobrevive: equivalente. Los identificadores existentes solo se usan para preguntar si una marca coincide con alguno, y quitar los repetidos de esa lista no cambia la respuesta. |
+
+Zona horaria: este bloque no trata fechas (CD26 pide las cuatro zonas en los bloques 4, 6 y 13) y el Motor de la Historia 3 no usa `Date`, así que no se repitió la suite por zonas.
+
+Contraste adicional. Un script escrito aparte, desde las reglas de CD37 a CD40 y sin leer el código de `index.html`, generó 30000 combinaciones al azar de objetivos, ADN, respuestas, alineamientos, objetivos generales y marcas, con identificadores de todos los tipos (enteros, 0, -0, negativos, fraccionarios, textos numéricos, `null`, `undefined`, `NaN`, infinitos, booleanos, arreglos y objetos), listas y objetos que no tienen la forma esperada, renglones que no son objetos, huecos de arreglo disperso en las cinco listas (objetivos, ADN de misión, ADN de visión, objetivos generales y la lista `finales` de `calcularEstadoFinal`), respuestas inválidas y textos de todos los tipos, y comparó el resultado de `calcularValidacion`, `calcularFinales` y `calcularEstadoFinal` con el de su propia referencia: cero diferencias y las entradas no cambiaron en ningún caso. En 15369 de esas combinaciones había al menos un hueco, en 3533 al menos un objetivo alineado y en 22688 al menos un final.
+
+Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin BOM y en UTF-8 válido; el texto agregado tiene cero rayas largas (U+2014), cero rayas cortas (U+2013), cero barras con espacios como conector, cero de la combinación de la conjunción y la barra, cero emojis y ninguna palabra de la lista de datos reservados del proyecto, que no deben ir en un repositorio público; los cercos de código de este documento siguen en 168, un número par, y este bloque no agrega ninguno; `node --check` sobre el script de `index.html` (extraído con el mismo método que usa `cargarApp`) no da errores; y `git status` muestra solo los tres archivos.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos de este bloque siguen la numeración de la Construction I y de los bloques anteriores, que llegó al 39, así que el primero libre es el 40.
+
+Este bloque no agrega ningún punto nuevo: los criterios de la sección anterior son de diseño y no dependen de un dato del libro ni de la profesora. Los puntos P21 (el orden de los finales: objetivos, ADN de misión y ADN de visión) y P22 (que un objetivo alineado solo con un ADN en NO sea final) se conservan donde aplican, en las reglas (x) y (ii) de PA.28, tal como las dejó la Elaboration I. El punto 33 sigue abierto; este bloque aplicó el mismo patrón de CD31 a las listas, a los objetos de alineamientos y al resultado de `calcularFinales`, sin resolver sus detalles. El punto 35 sigue abierto: este bloque no agrega ninguna función de la Vista. Los puntos 22 a 24, 37 y 38 siguen como los dejó la Construction I (CD29).

@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -7929,6 +7929,638 @@ prueba('X.82', 'Pureza y objetos parciales de calcularVariables y calcularFLOR: 
     exactoPI(esperar, r.cuentaMarcas, 1, 'el objetivo ' + String(objetivo) + ' no cambia las marcas');
   });
   esperar(MotorCalculo.calcularFLOR(unObjeto, hojaEfi, {}, []).objetivo === unObjeto, 'un objetivo que es un objeto vuelve como la misma referencia');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, Motor de la Historia 3 (Construction II, commit 3 de 13): calcularValidacion, calcularFinales y calcularEstadoFinal. Los valores
+// esperados se transcriben a mano de las pruebas PA.26 a PA.30, PA.32, PA.33 y PA.35 y del estado base de la Historia 3 de VUP.md; no se derivan de
+// la aplicación. Las cuentas, los números de fila y los booleanos se comparan con igualdad exacta. Los identificadores son siempre números enteros en
+// el estado base, así que estas pruebas no se repiten por modo de texto. Quitar un elemento (PA.31) y recargar (PA.34) son del bloque 5: aquí solo se
+// prueba lo que hace el Motor con lo que recibe, y el estado reducido de PA.31 se arma a mano.
+// Estado base de la Historia 3, con una copia nueva en cada llamada: objetivos generales 1 a 4, objetivos estratégicos 13 a 16, ADN de misión 17 a 19
+// y de visión 20 y 21 con sus respuestas, y los alineamientos con los ADN y con los objetivos generales.
+const baseH3PE = () => ({
+  generales: [
+    { id: 1, texto: 'Crecer en ventas' },
+    { id: 2, texto: 'Mejorar la calidad' },
+    { id: 3, texto: 'Reducir costos' },
+    { id: 4, texto: 'Fortalecer la marca' }
+  ],
+  objetivos: [
+    { id: 13, texto: 'Aumentar la participación de mercado' },
+    { id: 14, texto: 'Mejorar la satisfacción de los clientes' },
+    { id: 15, texto: 'Optimizar los procesos internos' },
+    { id: 16, texto: 'Fortalecer la liquidez de la institución' }
+  ],
+  adn: {
+    mision: [
+      { id: 17, texto: 'Formación de calidad', respuesta: 'SÍ' },
+      { id: 18, texto: 'Compromiso social', respuesta: 'NO' },
+      { id: 19, texto: 'Innovación', respuesta: 'SÍ' }
+    ],
+    vision: [
+      { id: 20, texto: 'Liderazgo regional', respuesta: 'NO' },
+      { id: 21, texto: 'Excelencia académica', respuesta: 'SÍ' }
+    ]
+  },
+  alineamientos: { 13: [17, 19, 20], 14: [21], 15: [], 16: [18] },
+  alineamientosGenerales: { 13: [1, 2], 14: [2], 16: [], 17: [1], 19: [], 21: [3, 4] }
+});
+const validacionDePE = (e) => MotorCalculo.calcularValidacion(e.objetivos, e.adn, e.alineamientos);
+const finalesDePE = (e) => MotorCalculo.calcularFinales(e.objetivos, e.adn, e.alineamientos, e.generales, e.alineamientosGenerales);
+const estadoFinalDePE = (e) => MotorCalculo.calcularEstadoFinal(finalesDePE(e));
+// Cambia las cinco respuestas del estado base (AM1, AM2, AM3, AV1, AV2): una sola para todas, o una lista de cinco.
+const conRespuestasPE = (e, respuestas) => {
+  e.adn.mision.concat(e.adn.vision).forEach((a, k) => { a.respuesta = Array.isArray(respuestas) ? respuestas[k] : respuestas; });
+  return e;
+};
+const conAlineamientosPE = (cambios) => { const e = baseH3PE(); Object.assign(e.alineamientos, cambios); return e; };
+const conGeneralesPE = (cambios) => { const e = baseH3PE(); Object.assign(e.alineamientosGenerales, cambios); return e; };
+const sinAdnPE = () => ({ mision: [], vision: [] });
+const validacionPE = (objetivos, alineados, sinResponder) => ({ renglones: objetivos.map((objetivo, k) => ({ objetivo, alineado: alineados[k] })), sinResponder });
+const finalPE = (origen, numero, id, texto, alineado, sinDescripcion) => ({ origen, numero, id, texto, sinDescripcion: sinDescripcion === true, alineado });
+const resultadoFinalesPE = (finales, sueltos) => ({ cuenta: finales.length, finales, sueltos });
+const rotuloPE = (final) => ({ objetivo: 'OE', adnMision: 'AM', adnVision: 'AV' }[final.origen] + final.numero);
+const rotulosPE = (resultado) => resultado.finales.map(rotuloPE);
+const estadoPE = (estado, finales, sueltos) => ({ estado, finales, sueltos });
+const F_OE1_PE = finalPE('objetivo', 1, 13, 'Aumentar la participación de mercado', true);
+const F_OE2_PE = finalPE('objetivo', 2, 14, 'Mejorar la satisfacción de los clientes', true);
+const F_OE4_PE = finalPE('objetivo', 4, 16, 'Fortalecer la liquidez de la institución', false);
+const F_AM1_PE = finalPE('adnMision', 1, 17, 'Formación de calidad', true);
+const F_AM3_PE = finalPE('adnMision', 3, 19, 'Innovación', false);
+const F_AV2_PE = finalPE('adnVision', 2, 21, 'Excelencia académica', true);
+const FINALES_BASE_PE = resultadoFinalesPE([F_OE1_PE, F_OE2_PE, F_OE4_PE, F_AM1_PE, F_AM3_PE, F_AV2_PE], [3, 5]);
+const VALIDACION_BASE_PE = validacionPE([13, 14, 15, 16], [true, true, false, true], 0);
+const SIN_OBJETIVOS_PE = resultadoFinalesPE([F_AM1_PE, F_AM3_PE, F_AV2_PE], [2]);
+const VALIDACION_NINGUNA_PE = validacionPE([13, 14, 15, 16], [false, false, false, false], 0);
+const sueltaPE = (final) => Object.assign({}, final, { alineado: false });
+const FINALES_SIN_GENERALES_PE = resultadoFinalesPE([F_OE1_PE, F_OE2_PE, F_OE4_PE, F_AM1_PE, F_AM3_PE, F_AV2_PE].map(sueltaPE), [1, 2, 3, 4, 5, 6]);
+const VACIO_PE = resultadoFinalesPE([], []);
+
+prueba('PA.26', 'Validación y alineamiento con los ADN: SÍ o NO de cada objetivo, "Todos" y "Ningunos", independencia, sin ADN y sin objetivos (Motor)', (esperar) => {
+  const base = validacionDePE(baseH3PE());
+  exactoPI(esperar, base, VALIDACION_BASE_PE, 'estado base: OE1 SÍ, OE2 SÍ, OE3 NO y OE4 SÍ, sin respuestas pendientes');
+  exactoPI(esperar, Object.keys(base), ['renglones', 'sinResponder'], 'llaves del resultado, en orden');
+  exactoPI(esperar, Object.keys(base.renglones[0]), ['objetivo', 'alineado'], 'campos de cada renglón, en orden');
+  exactoPI(esperar, base.renglones.length, 4, 'un renglón por objetivo');
+  const alineado = (indice, cambios) => validacionDePE(conAlineamientosPE(cambios)).renglones[indice].alineado;
+  // OE1 con AM2 marcado sigue en SÍ; sin ninguna marca queda en NO y con AV2 vuelve a SÍ.
+  exactoPI(esperar, alineado(0, { 13: [17, 18, 19, 20] }), true, 'OE1 con AM2 marcado');
+  exactoPI(esperar, alineado(0, { 13: [] }), false, 'OE1 sin marcas');
+  exactoPI(esperar, alineado(0, { 13: [21] }), true, 'OE1 con solo AV2');
+  // "Todos" y "Ningunos" en OE3.
+  exactoPI(esperar, alineado(2, { 15: [17, 18, 19, 20, 21] }), true, 'OE3 con "Todos"');
+  exactoPI(esperar, alineado(2, { 15: [] }), false, 'OE3 con "Ningunos"');
+  // OE4 con AM2 marcado es SÍ y sin marcas es NO.
+  exactoPI(esperar, alineado(3, { 16: [18] }), true, 'OE4 con AM2');
+  exactoPI(esperar, alineado(3, { 16: [] }), false, 'OE4 sin marcas');
+  // Independencia: cambiar las marcas de un objetivo no cambia los renglones de los demás.
+  [[0, { 13: [] }], [1, { 14: [] }], [2, { 15: [17, 18, 19, 20, 21] }], [3, { 16: [] }]].forEach(([indice, cambios]) => {
+    const r = validacionDePE(conAlineamientosPE(cambios));
+    exactoPI(esperar, r.renglones.filter((_, k) => k !== indice), VALIDACION_BASE_PE.renglones.filter((_, k) => k !== indice), 'los demás renglones no cambian al marcar el objetivo ' + (indice + 1));
+    esperar(r.renglones[indice].alineado !== VALIDACION_BASE_PE.renglones[indice].alineado, 'el renglón ' + (indice + 1) + ' debía cambiar');
+  });
+  // La respuesta del ADN no influye en el "¿Alineado?".
+  ['SÍ', 'NO', ''].forEach((respuesta) => {
+    exactoPI(esperar, validacionDePE(conRespuestasPE(baseH3PE(), respuesta)).renglones, VALIDACION_BASE_PE.renglones, 'las cinco respuestas "' + respuesta + '" no cambian los renglones');
+  });
+  // Sin ADN los cuatro quedan en NO; sin objetivos no hay renglones.
+  const sinAdn = baseH3PE(); sinAdn.adn = sinAdnPE();
+  exactoPI(esperar, validacionDePE(sinAdn), validacionPE([13, 14, 15, 16], [false, false, false, false], 0), 'sin ADN');
+  const sinObjetivos = baseH3PE(); sinObjetivos.objetivos = [];
+  exactoPI(esperar, validacionDePE(sinObjetivos), { renglones: [], sinResponder: 0 }, 'sin objetivos');
+});
+
+prueba('PA.27', 'SÍ o NO de cada ADN: cuántos faltan por responder y qué ADN entran a los finales (Motor)', (esperar) => {
+  const sinResponder = (e) => validacionDePE(e).sinResponder;
+  exactoPI(esperar, sinResponder(conRespuestasPE(baseH3PE(), '')), 5, 'las cinco sin responder');
+  exactoPI(esperar, sinResponder(baseH3PE()), 0, 'las cinco respondidas del estado base');
+  // Se responden una por una: faltan 5, 4, 3, 2, 1 y 0.
+  const e = conRespuestasPE(baseH3PE(), '');
+  const faltan = [sinResponder(e)];
+  [['mision', 0, 'SÍ'], ['mision', 1, 'NO'], ['mision', 2, 'SÍ'], ['vision', 0, 'NO'], ['vision', 1, 'SÍ']].forEach(([lista, k, respuesta]) => {
+    e.adn[lista][k].respuesta = respuesta;
+    faltan.push(sinResponder(e));
+  });
+  exactoPI(esperar, faltan, [5, 4, 3, 2, 1, 0], 'faltan al responder una por una');
+  // Poner "" en una sola de las cinco deja 1 pendiente.
+  for (let k = 0; k < 5; k++) {
+    const respuestas = ['SÍ', 'NO', 'SÍ', 'NO', 'SÍ'];
+    respuestas[k] = '';
+    exactoPI(esperar, sinResponder(conRespuestasPE(baseH3PE(), respuestas)), 1, 'solo la respuesta ' + (k + 1) + ' sin responder');
+  }
+  // "TAL VEZ" en AM2 cuenta como sin responder y AM2 no es final.
+  const tal = baseH3PE(); tal.adn.mision[1].respuesta = 'TAL VEZ';
+  exactoPI(esperar, sinResponder(tal), 1, 'TAL VEZ cuenta como sin responder');
+  exactoPI(esperar, rotulosPE(finalesDePE(tal)), ['OE1', 'OE2', 'OE4', 'AM1', 'AM3', 'AV2'], 'AM2 con TAL VEZ no es final');
+  // Las cinco en SÍ: 5 ADN finales, 8 en total. Las cinco sin responder: 0 ADN finales y 3 en total.
+  const todasSi = finalesDePE(conRespuestasPE(baseH3PE(), 'SÍ'));
+  exactoPI(esperar, [todasSi.cuenta, todasSi.finales.filter((f) => f.origen !== 'objetivo').length], [8, 5], 'cinco SÍ');
+  exactoPI(esperar, rotulosPE(todasSi), ['OE1', 'OE2', 'OE4', 'AM1', 'AM2', 'AM3', 'AV1', 'AV2'], 'orden con cinco SÍ');
+  const ningunaRespondida = finalesDePE(conRespuestasPE(baseH3PE(), ''));
+  exactoPI(esperar, [ningunaRespondida.cuenta, ningunaRespondida.finales.filter((f) => f.origen !== 'objetivo').length], [3, 0], 'cinco sin responder');
+  exactoPI(esperar, rotulosPE(ningunaRespondida), ['OE1', 'OE2', 'OE4'], 'solo los objetivos alineados con cinco sin responder');
+  // Independencia: AM1 de SÍ a NO quita solo AM1 y deja a los demás ADN como estaban.
+  const sinAm1 = baseH3PE(); sinAm1.adn.mision[0].respuesta = 'NO';
+  const r = finalesDePE(sinAm1);
+  exactoPI(esperar, rotulosPE(r), ['OE1', 'OE2', 'OE4', 'AM3', 'AV2'], 'AM1 con NO');
+  exactoPI(esperar, r.finales.filter((f) => f.origen !== 'objetivo'), [F_AM3_PE, F_AV2_PE], 'los demás ADN siguen igual');
+  exactoPI(esperar, sinResponder(sinAm1), 0, 'responder NO no deja pendientes');
+  // Sin ADN.
+  const sinAdn = baseH3PE(); sinAdn.adn = sinAdnPE();
+  exactoPI(esperar, sinResponder(sinAdn), 0, 'sin ADN no faltan respuestas');
+});
+
+prueba('PA.28', 'Objetivos finales: la lista del estado base, las once reglas, el máximo de 70 y el orden (Motor)', (esperar) => {
+  const base = baseH3PE();
+  const r = finalesDePE(base);
+  exactoPI(esperar, r, FINALES_BASE_PE, 'estado base completo');
+  exactoPI(esperar, r.cuenta, 6, 'la cuenta es 6');
+  exactoPI(esperar, r.finales.map((f) => [f.origen, f.numero, f.texto]), [
+    ['objetivo', 1, 'Aumentar la participación de mercado'],
+    ['objetivo', 2, 'Mejorar la satisfacción de los clientes'],
+    ['objetivo', 4, 'Fortalecer la liquidez de la institución'],
+    ['adnMision', 1, 'Formación de calidad'],
+    ['adnMision', 3, 'Innovación'],
+    ['adnVision', 2, 'Excelencia académica']
+  ], 'filas 1 a 6: texto, origen y número');
+  // (i) OE3 no aparece. (ii) OE4 aparece con solo AM2 (NO) y AM2 no aparece [VERIFICAR, P22]. (iii) AV1 no aparece.
+  const rotulos = rotulosPE(r);
+  esperar(rotulos.indexOf('OE3') === -1, 'OE3 no debía aparecer');
+  esperar(rotulos.indexOf('OE4') !== -1 && rotulos.indexOf('AM2') === -1, 'OE4 aparece y AM2 no, aunque OE4 solo esté alineado con AM2');
+  esperar(rotulos.indexOf('AV1') === -1, 'AV1 no debía aparecer');
+  // (iv) OE1 desmarca AM3: AM3 sigue en la lista y OE1 sigue final.
+  exactoPI(esperar, rotulosPE(finalesDePE(conAlineamientosPE({ 13: [17, 20] }))), ['OE1', 'OE2', 'OE4', 'AM1', 'AM3', 'AV2'], 'OE1 sin AM3');
+  // (v) todas las respuestas sin responder: 3 finales. (vi) todas SÍ: 8 finales con los sueltos del estado base.
+  const vacias = finalesDePE(conRespuestasPE(baseH3PE(), ''));
+  exactoPI(esperar, [vacias.cuenta, rotulosPE(vacias)], [3, ['OE1', 'OE2', 'OE4']], 'todas sin responder');
+  const todasSi = finalesDePE(conRespuestasPE(baseH3PE(), 'SÍ'));
+  exactoPI(esperar, [todasSi.cuenta, rotulosPE(todasSi), todasSi.sueltos], [8, ['OE1', 'OE2', 'OE4', 'AM1', 'AM2', 'AM3', 'AV1', 'AV2'], [3, 5, 6, 7]], 'todas SÍ');
+  // (vii) sin alineamientos y sin respuestas SÍ: cuenta 0.
+  const sinNada = conRespuestasPE(baseH3PE(), 'NO'); sinNada.alineamientos = {};
+  exactoPI(esperar, finalesDePE(sinNada), VACIO_PE, 'sin alineamientos y sin SÍ');
+  // (viii) OE1 con el texto vacío sigue siendo final, con "sin descripción".
+  const sinTexto = baseH3PE(); sinTexto.objetivos[0].texto = '';
+  exactoPI(esperar, finalesDePE(sinTexto).finales[0], finalPE('objetivo', 1, 13, '', true, true), 'OE1 con texto vacío');
+  // (ix) máximo: 50 objetivos alineados con el ADN 51, 10 ADN de misión (51 a 60) y 10 de visión (61 a 70), todos SÍ.
+  const grande = { objetivos: [], alineamientos: {}, adn: { mision: [], vision: [] }, generales: [], alineamientosGenerales: {} };
+  for (let k = 1; k <= 50; k++) { grande.objetivos.push({ id: k, texto: 'O' + k }); grande.alineamientos[k] = [51]; }
+  for (let k = 1; k <= 10; k++) {
+    grande.adn.mision.push({ id: 50 + k, texto: 'M' + k, respuesta: 'SÍ' });
+    grande.adn.vision.push({ id: 60 + k, texto: 'V' + k, respuesta: 'SÍ' });
+  }
+  const g = finalesDePE(grande);
+  exactoPI(esperar, g.cuenta, 70, 'máximo: cuenta 70');
+  exactoPI(esperar, g.finales.length, 70, 'máximo: 70 filas');
+  [[1, 'objetivo', 1], [50, 'objetivo', 50], [51, 'adnMision', 1], [60, 'adnMision', 10], [61, 'adnVision', 1], [70, 'adnVision', 10]].forEach(([fila, origen, numero]) => {
+    exactoPI(esperar, [g.finales[fila - 1].origen, g.finales[fila - 1].numero], [origen, numero], 'máximo: fila ' + fila);
+  });
+  // (x) orden: objetivos, ADN de misión y ADN de visión, cada uno en el orden de su lista [VERIFICAR, P21].
+  const orden = g.finales.map((f) => f.origen);
+  exactoPI(esperar, orden.indexOf('adnMision') > orden.lastIndexOf('objetivo') && orden.indexOf('adnVision') > orden.lastIndexOf('adnMision'), true, 'orden entre los tres orígenes');
+  // (xi) las entradas no cambian.
+  const entradas = baseH3PE();
+  const foto = JSON.stringify(entradas);
+  validacionDePE(entradas); finalesDePE(entradas); estadoFinalDePE(entradas);
+  exactoPI(esperar, JSON.stringify(entradas), foto, 'las entradas no cambiaron');
+});
+
+prueba('PA.29', 'Alineamiento de los finales con los objetivos generales: SÍ o NO por fila, sueltos, completar, sin generales y sin texto (Motor)', (esperar) => {
+  const base = finalesDePE(baseH3PE());
+  exactoPI(esperar, base.finales.map((f) => f.alineado), [true, true, false, true, false, true], 'alineado del estado base');
+  exactoPI(esperar, base.sueltos, [3, 5], 'sueltos del estado base: el 3 y el 5');
+  // Final 1 (OE1): con todos los generales sigue en SÍ; con ninguno queda en NO y los sueltos pasan a 1, 3 y 5.
+  const todos = finalesDePE(conGeneralesPE({ 13: [1, 2, 3, 4] }));
+  exactoPI(esperar, [todos.finales[0].alineado, todos.sueltos], [true, [3, 5]], 'OE1 con "Todos"');
+  const ningunos = finalesDePE(conGeneralesPE({ 13: [] }));
+  exactoPI(esperar, [ningunos.finales[0].alineado, ningunos.sueltos], [false, [1, 3, 5]], 'OE1 con "Ningunos"');
+  // Final 6 (AV2) tiene G3 y G4: con solo G4 sigue en SÍ y sin ninguno queda en NO.
+  const av2Uno = finalesDePE(conGeneralesPE({ 21: [4] }));
+  exactoPI(esperar, [av2Uno.finales[5].alineado, av2Uno.sueltos], [true, [3, 5]], 'AV2 con solo G4');
+  const av2Ninguno = finalesDePE(conGeneralesPE({ 21: [] }));
+  exactoPI(esperar, [av2Ninguno.finales[5].alineado, av2Ninguno.sueltos], [false, [3, 5, 6]], 'AV2 sin marcas');
+  // Completar: G3 en el final 3 (OE4) y G4 en el final 5 (AM3).
+  const completo = finalesDePE(conGeneralesPE({ 16: [3], 19: [4] }));
+  exactoPI(esperar, [completo.finales.map((f) => f.alineado), completo.sueltos], [[true, true, true, true, true, true], []], 'los seis alineados');
+  // Sin objetivos generales: los seis en NO.
+  const sinGenerales = baseH3PE(); sinGenerales.generales = [];
+  exactoPI(esperar, finalesDePE(sinGenerales), FINALES_SIN_GENERALES_PE, 'sin objetivos generales');
+  // Un objetivo general sin texto se puede marcar y alinea.
+  const sinTexto = baseH3PE(); sinTexto.generales = [{ id: 1, texto: '' }]; sinTexto.alineamientosGenerales = { 13: [1] };
+  exactoPI(esperar, finalesDePE(sinTexto).finales[0].alineado, true, 'objetivo general con texto vacío');
+  // Independencia: marcar en un final no cambia a los otros.
+  [[13, 0], [14, 1], [16, 2], [17, 3], [19, 4], [21, 5]].forEach(([id, indice]) => {
+    const r = finalesDePE(conGeneralesPE({ [id]: [1, 2, 3, 4] }));
+    exactoPI(esperar, r.finales.filter((_, k) => k !== indice), base.finales.filter((_, k) => k !== indice), 'los demás finales no cambian al marcar el final ' + (indice + 1));
+    exactoPI(esperar, r.finales[indice].alineado, true, 'el final ' + (indice + 1) + ' con todos los generales');
+  });
+});
+
+prueba('PA.30', 'Cambios que se propagan a la lista final: renombrar, respuestas que cambian, un objetivo que pierde su alineamiento y texto vacío (Motor)', (esperar) => {
+  // (a) renombrar OE2 cambia solo el texto de la fila 2.
+  const a = baseH3PE(); a.objetivos[1].texto = 'Elevar la satisfacción de los clientes';
+  const ra = finalesDePE(a);
+  exactoPI(esperar, ra.finales[1], finalPE('objetivo', 2, 14, 'Elevar la satisfacción de los clientes', true), '(a) fila 2');
+  exactoPI(esperar, ra.finales.filter((_, k) => k !== 1), FINALES_BASE_PE.finales.filter((_, k) => k !== 1), '(a) las demás filas no cambian');
+  exactoPI(esperar, [ra.cuenta, ra.sueltos], [6, [3, 5]], '(a) cuenta y sueltos');
+  exactoPI(esperar, validacionDePE(a), VALIDACION_BASE_PE, '(a) el renglón de la validación no cambia');
+  // (b) renombrar AM1 cambia el texto de la fila 4.
+  const b = baseH3PE(); b.adn.mision[0].texto = 'Formación integral';
+  const rb = finalesDePE(b);
+  exactoPI(esperar, rb.finales[3], finalPE('adnMision', 1, 17, 'Formación integral', true), '(b) fila 4');
+  exactoPI(esperar, rb.finales.filter((_, k) => k !== 3), FINALES_BASE_PE.finales.filter((_, k) => k !== 3), '(b) las demás filas no cambian');
+  // (c) AV2 de SÍ a NO: 5 finales, OE2 sigue en SÍ en la validación y, al volver a SÍ, AV2 reaparece como la fila 6 con sus marcas.
+  const c = baseH3PE(); c.adn.vision[1].respuesta = 'NO';
+  const rc = finalesDePE(c);
+  exactoPI(esperar, [rc.cuenta, rotulosPE(rc), rc.sueltos], [5, ['OE1', 'OE2', 'OE4', 'AM1', 'AM3'], [3, 5]], '(c) AV2 con NO');
+  exactoPI(esperar, validacionDePE(c).renglones[1], { objetivo: 14, alineado: true }, '(c) OE2 sigue en SÍ en la validación');
+  c.adn.vision[1].respuesta = 'SÍ';
+  const rc2 = finalesDePE(c);
+  exactoPI(esperar, rc2, FINALES_BASE_PE, '(c) AV2 vuelve a SÍ y todo queda como el estado base');
+  exactoPI(esperar, rc2.finales[5], F_AV2_PE, '(c) AV2 reaparece como la fila 6, alineado con G3 y G4 todavía marcados');
+  // (d) OE4 sin su único alineamiento sale de la lista; al volver a marcar AM2 regresa como la fila 3.
+  const d = conAlineamientosPE({ 16: [] });
+  const rd = finalesDePE(d);
+  exactoPI(esperar, validacionDePE(d).renglones[3], { objetivo: 16, alineado: false }, '(d) OE4 pasa a NO');
+  exactoPI(esperar, [rd.cuenta, rotulosPE(rd), rd.sueltos], [5, ['OE1', 'OE2', 'AM1', 'AM3', 'AV2'], [4]], '(d) 5 finales y solo AM3 suelto');
+  d.alineamientos[16] = [18];
+  exactoPI(esperar, finalesDePE(d), FINALES_BASE_PE, '(d) al volver a marcar AM2, OE4 regresa como la fila 3');
+  exactoPI(esperar, MotorCalculo.calcularFLOR(16, estadoFlorPE(cvPE(false)).efi, estadoFlorPE(cvPE(false)).efe, [7]).cuentaMarcas, 1, '(d) la marca de F3 en el FLOR de OE4 se conserva');
+  // (e) AM3 de SÍ a NO: 5 finales, el único suelto es OE4 y OE1 sigue alineado.
+  const e = baseH3PE(); e.adn.mision[2].respuesta = 'NO';
+  const re = finalesDePE(e);
+  exactoPI(esperar, [re.cuenta, rotulosPE(re), re.sueltos], [5, ['OE1', 'OE2', 'OE4', 'AM1', 'AV2'], [3]], '(e) AM3 con NO');
+  exactoPI(esperar, validacionDePE(e).renglones[0], { objetivo: 13, alineado: true }, '(e) OE1 sigue alineado con AM3');
+  // (f) todas las respuestas NO: 3 finales y el único suelto es OE4.
+  const rf = finalesDePE(conRespuestasPE(baseH3PE(), 'NO'));
+  exactoPI(esperar, [rf.cuenta, rotulosPE(rf), rf.sueltos], [3, ['OE1', 'OE2', 'OE4'], [3]], '(f) todas NO');
+  // (g) OE1 con el texto vacío sigue siendo final con sinDescripcion.
+  const g = baseH3PE(); g.objetivos[0].texto = '';
+  const rg = finalesDePE(g);
+  exactoPI(esperar, [rg.cuenta, rg.finales[0]], [6, finalPE('objetivo', 1, 13, '', true, true)], '(g) OE1 sin texto sigue siendo final');
+});
+
+prueba('PA.32', 'Contrato con la Parte B: los tres datos de cada final, su identificación por origen y número, el estado reducido y los finales que salen y vuelven (Motor)', (esperar) => {
+  const r = finalesDePE(baseH3PE());
+  // La tabla de PA.32: texto, origen, número del origen y alineado con un objetivo general.
+  exactoPI(esperar, r.finales.map((f) => [f.texto, f.origen, f.numero, f.alineado]), [
+    ['Aumentar la participación de mercado', 'objetivo', 1, true],
+    ['Mejorar la satisfacción de los clientes', 'objetivo', 2, true],
+    ['Fortalecer la liquidez de la institución', 'objetivo', 4, false],
+    ['Formación de calidad', 'adnMision', 1, true],
+    ['Innovación', 'adnMision', 3, false],
+    ['Excelencia académica', 'adnVision', 2, true]
+  ], 'la tabla de PA.32');
+  exactoPI(esperar, Object.keys(r), ['cuenta', 'finales', 'sueltos'], 'llaves del resultado, en orden');
+  r.finales.forEach((f, k) => exactoPI(esperar, Object.keys(f), ['origen', 'numero', 'id', 'texto', 'sinDescripcion', 'alineado'], 'campos del final ' + (k + 1) + ', en orden'));
+  exactoPI(esperar, r.finales.map((f) => f.id), [13, 14, 16, 17, 19, 21], 'el id de cada final es el de su elemento de origen');
+  // El estado reducido que dejaría quitar OE2: sin el 14 en la lista, con sus llaves todavía en los objetos.
+  const reducido = baseH3PE(); reducido.objetivos.splice(1, 1);
+  const rr = finalesDePE(reducido);
+  exactoPI(esperar, rr, resultadoFinalesPE([F_OE1_PE, finalPE('objetivo', 3, 16, 'Fortalecer la liquidez de la institución', false), F_AM1_PE, F_AM3_PE, F_AV2_PE], [2, 4]), 'estado reducido: OE4 pasa a ser el objetivo 3 y la fila 2');
+  exactoPI(esperar, validacionDePE(reducido), validacionPE([13, 15, 16], [true, false, true], 0), 'estado reducido: validación');
+  exactoPI(esperar, rr.finales[1].id, 16, 'sigue siendo el mismo objetivo (id 16)');
+  // Un final que deja de serlo sale de la lista y reaparece si vuelve a serlo.
+  const cambia = baseH3PE(); cambia.adn.vision[1].respuesta = 'NO';
+  exactoPI(esperar, rotulosPE(finalesDePE(cambia)), ['OE1', 'OE2', 'OE4', 'AM1', 'AM3'], 'AV2 sale de la lista');
+  cambia.adn.vision[1].respuesta = 'SÍ';
+  exactoPI(esperar, finalesDePE(cambia), FINALES_BASE_PE, 'AV2 reaparece');
+  // Sin finales, la lista está vacía.
+  const vacio = baseH3PE(); vacio.objetivos = []; vacio.adn = sinAdnPE();
+  exactoPI(esperar, finalesDePE(vacio), VACIO_PE, 'sin finales');
+});
+
+prueba('PA.33', 'Hoja final: sin finales, con avisos y listo, y los estados que cambian solos (Motor)', (esperar) => {
+  // (a) sin objetivos finales.
+  const vacio = baseH3PE(); vacio.objetivos = []; vacio.adn = sinAdnPE();
+  exactoPI(esperar, estadoFinalDePE(vacio), estadoPE('sinFinales', 0, 0), '(a) cero finales');
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal(finalesDePE(vacio)), { estado: 'sinFinales', finales: 0, sueltos: 0 }, '(a) con los campos en orden');
+  // (b) estado base: 6 finales y 2 sueltos.
+  const b = estadoFinalDePE(baseH3PE());
+  exactoPI(esperar, b, estadoPE('conAvisos', 6, 2), '(b) estado base');
+  exactoPI(esperar, Object.keys(b), ['estado', 'finales', 'sueltos'], '(b) campos del resultado, en orden');
+  // (c) G3 en el final 3 y G4 en el final 5: listo.
+  const c = conGeneralesPE({ 16: [3], 19: [4] });
+  exactoPI(esperar, estadoFinalDePE(c), estadoPE('listo', 6, 0), '(c) listo');
+  // (d) desde (c), sin G4 en el final 5 pasa a conAvisos con 1 suelto y al volver a marcarlo, a listo.
+  c.alineamientosGenerales[19] = [];
+  exactoPI(esperar, estadoFinalDePE(c), estadoPE('conAvisos', 6, 1), '(d) con un suelto');
+  c.alineamientosGenerales[19] = [4];
+  exactoPI(esperar, estadoFinalDePE(c), estadoPE('listo', 6, 0), '(d) vuelve a listo');
+  // (e) sin objetivos generales y con finales: conAvisos y todos sueltos.
+  const e = baseH3PE(); e.generales = [];
+  exactoPI(esperar, estadoFinalDePE(e), estadoPE('conAvisos', 6, 6), '(e) sin objetivos generales');
+});
+
+prueba('X.83', 'Pureza, objetos parciales y datos inválidos de calcularValidacion, calcularFinales y calcularEstadoFinal: entradas congeladas, renglones raros, ids, marcas, respuestas y textos', (esperar) => {
+  const congelar = (valor) => {
+    if (valor !== null && typeof valor === 'object' && !Object.isFrozen(valor)) { Object.freeze(valor); Object.values(valor).forEach(congelar); }
+    return valor;
+  };
+  exactoPI(esperar, [MotorCalculo.calcularValidacion.length, MotorCalculo.calcularFinales.length, MotorCalculo.calcularEstadoFinal.length], [3, 5, 1], 'cantidad de parámetros');
+  // Pureza: con entradas congeladas en profundidad no lanzan, no mutan, devuelven lo mismo dos veces y los resultados son objetos nuevos.
+  const estado = congelar(baseH3PE());
+  const foto = JSON.stringify(estado);
+  const v1 = validacionDePE(estado), v2 = validacionDePE(estado);
+  exactoPI(esperar, JSON.stringify(v1), JSON.stringify(v2), 'calcularValidacion dos veces');
+  exactoPI(esperar, v1, VALIDACION_BASE_PE, 'calcularValidacion con entradas congeladas');
+  esperar(v1 !== v2 && v1.renglones !== v2.renglones && v1.renglones[0] !== v2.renglones[0], 'calcularValidacion debía devolver objetos y arreglos nuevos');
+  v1.renglones.push('mutación'); v1.renglones[0].alineado = 'mutación'; v1.sinResponder = -1;
+  exactoPI(esperar, validacionDePE(estado), VALIDACION_BASE_PE, 'calcularValidacion tras mutar el resultado');
+  const f1 = finalesDePE(estado), f2 = finalesDePE(estado);
+  exactoPI(esperar, JSON.stringify(f1), JSON.stringify(f2), 'calcularFinales dos veces');
+  exactoPI(esperar, f1, FINALES_BASE_PE, 'calcularFinales con entradas congeladas');
+  esperar(f1 !== f2 && f1.finales !== f2.finales && f1.finales[0] !== f2.finales[0] && f1.sueltos !== f2.sueltos, 'calcularFinales debía devolver objetos y arreglos nuevos');
+  f1.finales.push('mutación'); f1.finales[0].texto = 'mutación'; f1.sueltos.push(99); f1.cuenta = -1;
+  exactoPI(esperar, finalesDePE(estado), FINALES_BASE_PE, 'calcularFinales tras mutar el resultado');
+  const resultado = congelar(finalesDePE(estado));
+  const fotoResultado = JSON.stringify(resultado);
+  const s1 = MotorCalculo.calcularEstadoFinal(resultado), s2 = MotorCalculo.calcularEstadoFinal(resultado);
+  exactoPI(esperar, s1, estadoPE('conAvisos', 6, 2), 'calcularEstadoFinal con el resultado congelado');
+  exactoPI(esperar, JSON.stringify(s1), JSON.stringify(s2), 'calcularEstadoFinal dos veces');
+  esperar(s1 !== s2, 'calcularEstadoFinal debía devolver un objeto nuevo');
+  s1.estado = 'mutación'; s1.finales = -1;
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal(resultado), estadoPE('conAvisos', 6, 2), 'calcularEstadoFinal tras mutar el resultado');
+  exactoPI(esperar, [JSON.stringify(estado), JSON.stringify(resultado)], [foto, fotoResultado], 'las entradas no cambiaron');
+  // Los resultados no comparten referencias con la entrada.
+  const compartido = baseH3PE();
+  const rv = validacionDePE(compartido), rf = finalesDePE(compartido);
+  esperar(rv.renglones !== compartido.objetivos && rf.finales !== compartido.objetivos && rf.sueltos !== compartido.alineamientos[13], 'los resultados no comparten arreglos con la entrada');
+  esperar(rf.finales.every((f) => compartido.objetivos.indexOf(f) === -1 && compartido.adn.mision.indexOf(f) === -1 && compartido.adn.vision.indexOf(f) === -1), 'los finales no son los elementos de la entrada');
+
+  // Ningún arreglo ni objeto del resultado es uno de la entrada, tampoco cuando las listas están vacías (una lista vacía de la entrada no se devuelve).
+  const referenciasDe = (valor, conjunto) => {
+    if (valor !== null && typeof valor === 'object' && !conjunto.has(valor)) { conjunto.add(valor); Object.values(valor).forEach((hijo) => referenciasDe(hijo, conjunto)); }
+    return conjunto;
+  };
+  const vacioH3 = baseH3PE(); vacioH3.objetivos = []; vacioH3.adn = sinAdnPE(); vacioH3.alineamientos = {}; vacioH3.generales = []; vacioH3.alineamientosGenerales = {};
+  [['base', baseH3PE()], ['vacío', vacioH3], ['raros', { objetivos: [{ id: 13 }], adn: { mision: [{ id: 17, respuesta: 'SÍ' }], vision: [] }, alineamientos: { 13: [17] }, generales: [{ id: 1 }], alineamientosGenerales: { 13: [1], 17: [1] } }]].forEach(([nombre, e]) => {
+    const entradas = referenciasDe(e, new Set());
+    const salidas = referenciasDe([validacionDePE(e), finalesDePE(e), estadoFinalDePE(e)], new Set());
+    exactoPI(esperar, [...salidas].filter((x) => entradas.has(x)).length, 0, 'ninguna referencia compartida con la entrada: ' + nombre);
+  });
+
+  // Entradas que equivalen a vacío, una por una y con el resto del estado base.
+  const aVacio = (parametro, invalidos, esperadoValidacion, esperadoFinales) => {
+    invalidos.forEach((invalido) => {
+      const e = baseH3PE(); e[parametro] = invalido;
+      const et = parametro + ' = ' + (invalido === undefined ? 'undefined' : JSON.stringify(invalido));
+      if (esperadoValidacion !== null) exactoPI(esperar, validacionDePE(e), esperadoValidacion, 'calcularValidacion con ' + et);
+      exactoPI(esperar, finalesDePE(e), esperadoFinales, 'calcularFinales con ' + et);
+    });
+  };
+  const comoArreglo = { 0: { id: 13, texto: 'x' }, length: 1 };
+  aVacio('objetivos', [undefined, null, 'x', 5, true, {}, comoArreglo], { renglones: [], sinResponder: 0 }, SIN_OBJETIVOS_PE);
+  const adnComoArreglo = { 0: { id: 17, texto: 'a', respuesta: 'SÍ' }, length: 1 };
+  aVacio('adn', [undefined, null, 'x', 5, true, [], {}, { mision: 'x', vision: null }, { mision: adnComoArreglo, vision: adnComoArreglo }, [{ id: 17, respuesta: 'SÍ' }]], VALIDACION_NINGUNA_PE, VACIO_PE);
+  const conLlaves = Object.assign([], { 13: [17, 19, 20] });
+  aVacio('alineamientos', [undefined, null, 'x', 5, true, [], [[17]], conLlaves], VALIDACION_NINGUNA_PE, SIN_OBJETIVOS_PE);
+  aVacio('generales', [undefined, null, 'x', 5, true, {}, { 0: { id: 1, texto: 'x' }, length: 1 }], null, FINALES_SIN_GENERALES_PE);
+  aVacio('alineamientosGenerales', [undefined, null, 'x', 5, true, [], Object.assign([], { 13: [1] })], null, FINALES_SIN_GENERALES_PE);
+  // Con solo una de las dos listas de ADN: la que falta equivale a vacía.
+  const soloMision = baseH3PE(); soloMision.adn = { mision: soloMision.adn.mision };
+  exactoPI(esperar, validacionDePE(soloMision), validacionPE([13, 14, 15, 16], [true, false, false, true], 0), 'adn sin la lista de visión: validación');
+  exactoPI(esperar, finalesDePE(soloMision), resultadoFinalesPE([F_OE1_PE, finalPE('objetivo', 4, 16, 'Fortalecer la liquidez de la institución', false), F_AM1_PE, F_AM3_PE], [2, 4]), 'adn sin la lista de visión: finales');
+  const soloVision = baseH3PE(); soloVision.adn = { vision: soloVision.adn.vision, mision: null };
+  exactoPI(esperar, validacionDePE(soloVision), validacionPE([13, 14, 15, 16], [true, true, false, false], 0), 'adn sin la lista de misión: validación');
+  // Un estado con ids de ADN y de generales que no existen: nada de eso rompe.
+  const todosInvalidos = MotorCalculo.calcularFinales(undefined, undefined, undefined, undefined, undefined);
+  exactoPI(esperar, todosInvalidos, VACIO_PE, 'los cinco parámetros undefined');
+  exactoPI(esperar, MotorCalculo.calcularValidacion(undefined, undefined, undefined), { renglones: [], sinResponder: 0 }, 'los tres parámetros undefined');
+  exactoPI(esperar, MotorCalculo.calcularValidacion(), { renglones: [], sinResponder: 0 }, 'calcularValidacion sin argumentos');
+
+  // Renglones que no son objetos cuentan en la numeración: equivalen a un renglón {} sin id, sin texto y sin respuesta.
+  const noObjetos = [null, 'x', 5, undefined, [], true];
+  const raros = noObjetos.concat([{ id: 13 }]);
+  const adnUno = { mision: [{ id: 17, respuesta: 'SÍ' }], vision: [] };
+  const rv2 = MotorCalculo.calcularValidacion(raros, adnUno, { 13: [17] });
+  exactoPI(esperar, rv2.renglones.map((r) => r.objetivo), [null, null, null, null, null, null, 13], 'renglones raros: objetivo');
+  exactoPI(esperar, rv2.renglones.map((r) => r.alineado), [false, false, false, false, false, false, true], 'renglones raros: alineado');
+  const rf2 = MotorCalculo.calcularFinales(raros, adnUno, { 13: [17] }, [], {});
+  exactoPI(esperar, rf2, resultadoFinalesPE([finalPE('objetivo', 7, 13, '', false, true), finalPE('adnMision', 1, 17, '', false, true)], [1, 2]), 'renglones raros: el objetivo es final con numero 7');
+  const huecos = [, { id: 13 }];
+  exactoPI(esperar, MotorCalculo.calcularValidacion(huecos, adnUno, { 13: [17] }).renglones, [{ objetivo: null, alineado: false }, { objetivo: 13, alineado: true }], 'un hueco de un arreglo disperso cuenta como un renglón {}');
+  exactoPI(esperar, MotorCalculo.calcularFinales(huecos, adnUno, { 13: [17] }, [], {}).finales[0].numero, 2, 'un hueco cuenta en la numeración');
+  // Huecos de arreglo disperso en las listas del ADN: cuentan como sin responder y conservan la numeración de los finales (CD37). Marcas que apuntan al identificador de otra lista (un ADN, un objetivo o un objetivo general que no son los de esa lista) no alinean ni hacen entrar a nadie: la existencia de un ADN y de un objetivo general se decide solo con su propia lista (CD38, CD39).
+  {
+    const huecosAdn = { mision: [, { id: 17, respuesta: 'SÍ' }], vision: [, ,] };
+    exactoPI(esperar, MotorCalculo.calcularValidacion([], huecosAdn, {}).sinResponder, 3, 'huecos del ADN: cuentan como sin responder');
+    const huecosSi = { mision: [, { id: 17, texto: 'A', respuesta: 'SÍ' }], vision: [, { id: 21, texto: 'B', respuesta: 'SÍ' }] };
+    exactoPI(esperar, MotorCalculo.calcularFinales([], huecosSi, {}, [], {}), resultadoFinalesPE([finalPE('adnMision', 2, 17, 'A', false), finalPE('adnVision', 2, 21, 'B', false)], [1, 2]), 'huecos del ADN: cada ADN conserva su número en la lista de origen');
+    const rotulosBase = ['OE1', 'OE2', 'OE4', 'AM1', 'AM3', 'AV2'];
+    const alineadosDe = (estado) => finalesDePE(estado).finales.map((final) => final.alineado);
+    exactoPI(esperar, alineadosDe(baseH3PE()), [true, true, false, true, false, true], 'mezcla de listas: alineados del estado base');
+    [[17], [14], [17, 14], [21, 16]].forEach((marcas) => {
+      const estadoOe1 = conGeneralesPE({ 13: marcas });
+      exactoPI(esperar, alineadosDe(estadoOe1), [false, true, false, true, false, true], 'OE1 con marcas generales ' + marcas + ' que no son de objetivos generales: alineado');
+      exactoPI(esperar, finalesDePE(estadoOe1).sueltos, [1, 3, 5], 'OE1 con marcas generales ' + marcas + ' que no son de objetivos generales: sueltos');
+    });
+    [[13], [19], [13, 19]].forEach((marcas) => {
+      const estadoAm1 = conGeneralesPE({ 17: marcas });
+      exactoPI(esperar, alineadosDe(estadoAm1), [true, true, false, false, false, true], 'AM1 con marcas generales ' + marcas + ' que no son de objetivos generales: alineado');
+      exactoPI(esperar, finalesDePE(estadoAm1).sueltos, [3, 4, 5], 'AM1 con marcas generales ' + marcas + ' que no son de objetivos generales: sueltos');
+    });
+    [[1], [2, 3, 4], [13], [14, 15, 16], [1, 13]].forEach((marcas) => {
+      const estadoO15 = conAlineamientosPE({ 15: marcas });
+      exactoPI(esperar, rotulosPE(finalesDePE(estadoO15)), rotulosBase, 'objetivo 15 con marcas ' + marcas + ' que no son de ADN: no entra a los finales');
+      exactoPI(esperar, validacionDePE(estadoO15).renglones[2].alineado, false, 'objetivo 15 con marcas ' + marcas + ' que no son de ADN: no está alineado');
+    });
+  }
+  // ADN: [null, ADN] deja al ADN como el numero 2 y el renglón null cuenta como sin responder.
+  const adnConNulo = { mision: [null, { id: 17, texto: 'A', respuesta: 'SÍ' }], vision: [undefined, 'x', { id: 21, texto: 'B', respuesta: 'NO' }] };
+  exactoPI(esperar, MotorCalculo.calcularValidacion([{ id: 13 }], adnConNulo, { 13: [17] }), { renglones: [{ objetivo: 13, alineado: true }], sinResponder: 3 }, 'ADN con renglones que no son objetos: sinResponder');
+  exactoPI(esperar, MotorCalculo.calcularFinales([], adnConNulo, {}, [], {}), resultadoFinalesPE([finalPE('adnMision', 2, 17, 'A', false)], [1]), 'ADN con renglones que no son objetos: finales');
+  // Los renglones de los objetivos generales que no son objetos no existen como objetivos generales y no estorban a los que sí existen.
+  const adnLocal = { mision: [{ id: 17, texto: 'A', respuesta: 'SÍ' }], vision: [] };
+  exactoPI(esperar, MotorCalculo.calcularFinales([{ id: 13, texto: 'o' }], adnLocal, { 13: [17] }, [null, 'x', 5, undefined, { id: 1 }], { 13: [null, undefined, 'x', 1], 17: [null, undefined] }).finales.map((f) => f.alineado), [true, false], 'generales que no son objetos');
+
+  // Identificadores inválidos: nunca alinean y se devuelven sin cambio (el id undefined sale como null).
+  const marcasPara = (id) => ({ [String(id)]: [17], undefined: [17], null: [17], NaN: [17], true: [17], 13: [17] });
+  const adnSi = { mision: [{ id: 17, texto: 'A', respuesta: 'SÍ' }], vision: [] };
+  const idsInvalidos = [['13', '13'], [null, null], [NaN, NaN], [true, true], [undefined, null], [[13], [13]], [{ n: 13 }, { n: 13 }]];
+  idsInvalidos.forEach(([id, devuelto], k) => {
+    const objetivo = id === undefined ? { texto: 'sin id' } : { id, texto: 't' };
+    const rv3 = MotorCalculo.calcularValidacion([objetivo], adnSi, marcasPara(id));
+    esperar(Object.is(rv3.renglones[0].objetivo, devuelto) || JSON.stringify(rv3.renglones[0].objetivo) === JSON.stringify(devuelto), 'el id inválido ' + k + ' debía volver tal cual: ' + JSON.stringify(rv3.renglones[0].objetivo));
+    exactoPI(esperar, rv3.renglones[0].alineado, false, 'el id inválido ' + k + ' no alinea aunque su llave tenga la marca');
+    exactoPI(esperar, MotorCalculo.calcularFinales([objetivo], adnSi, marcasPara(id), [], {}).finales.map(rotuloPE), ['AM1'], 'el id inválido ' + k + ' no es final');
+  });
+  esperar(Number.isNaN(MotorCalculo.calcularValidacion([{ id: NaN }], adnSi, { NaN: [17] }).renglones[0].objetivo), 'un id NaN vuelve como NaN');
+  esperar(MotorCalculo.calcularValidacion([{ id: null }], adnSi, {}).renglones[0].objetivo === null, 'un id null vuelve como null');
+  esperar(MotorCalculo.calcularValidacion([{ id: '13' }], adnSi, {}).renglones[0].objetivo === '13', 'un id de texto vuelve como texto');
+  // Los identificadores infinitos no son números finitos: ni el objetivo, ni el ADN, ni el objetivo general existen o alinean.
+  [Infinity, -Infinity].forEach((infinito) => {
+    const llave = String(infinito);
+    exactoPI(esperar, MotorCalculo.calcularValidacion([{ id: infinito }], adnSi, { [llave]: [17] }).renglones[0].alineado, false, 'un objetivo con id ' + llave + ' no alinea');
+    exactoPI(esperar, MotorCalculo.calcularValidacion([{ id: 13 }], { mision: [{ id: infinito, respuesta: 'SÍ' }], vision: [] }, { 13: [infinito] }).renglones[0].alineado, false, 'un ADN con id ' + llave + ' no existe');
+    const finalesInf = MotorCalculo.calcularFinales([{ id: 13 }], { mision: [{ id: 17, respuesta: 'SÍ' }], vision: [] }, { 13: [17] }, [{ id: infinito }], { 13: [infinito], 17: [infinito] });
+    exactoPI(esperar, finalesInf.finales.map((f) => f.alineado), [false, false], 'un objetivo general con id ' + llave + ' no existe');
+  });
+  // Marcas en texto no alinean; las repetidas alinean una sola vez; una llave solo heredada no alinea; una llave que no es un arreglo tampoco.
+  const unObjetivo = [{ id: 13, texto: 'O' }];
+  const alinea = (marcas) => MotorCalculo.calcularValidacion(unObjetivo, adnSi, marcas).renglones[0].alineado;
+  exactoPI(esperar, alinea({ 13: ['17'] }), false, 'marca en texto');
+  exactoPI(esperar, alinea({ 13: [17, 17, 17] }), true, 'marcas repetidas');
+  exactoPI(esperar, MotorCalculo.calcularFinales(unObjetivo, adnSi, { 13: [17, 17, 17] }, [], {}).finales.map(rotuloPE), ['OE1', 'AM1'], 'marcas repetidas: el objetivo entra una sola vez');
+  exactoPI(esperar, alinea(Object.create({ 13: [17] })), false, 'llave solo heredada');
+  exactoPI(esperar, alinea({ 13: 17 }), false, 'la llave es un número y no un arreglo');
+  exactoPI(esperar, alinea({ 13: '17' }), false, 'la llave es un texto y no un arreglo');
+  exactoPI(esperar, alinea({ 13: { 0: 17, length: 1 } }), false, 'la llave es un objeto con forma de arreglo');
+  exactoPI(esperar, alinea({ hasOwnProperty: 5, 13: [17] }), true, 'una llave llamada hasOwnProperty no estorba');
+  exactoPI(esperar, alinea({ 13: [null, undefined, NaN, {}, [17], 17] }), true, 'marcas basura mezcladas con una marca válida');
+  exactoPI(esperar, alinea({ 13: [null, undefined, NaN, {}, [17], '17'] }), false, 'solo marcas basura');
+  const heredadaGeneral = MotorCalculo.calcularFinales(unObjetivo, adnSi, { 13: [17] }, [{ id: 1, texto: 'g' }], Object.create({ 13: [1], 17: [1] }));
+  exactoPI(esperar, heredadaGeneral.finales.map((f) => f.alineado), [false, false], 'llave solo heredada en alineamientosGenerales');
+  // ADN con id de texto, NaN o sin id: no existe como ADN para alinear y no recibe marcas.
+  const adnRaros = { mision: [{ id: '17', texto: 'A', respuesta: 'SÍ' }, { id: NaN, texto: 'B', respuesta: 'SÍ' }, { texto: 'C', respuesta: 'SÍ' }, { id: null, texto: 'D', respuesta: 'SÍ' }], vision: [] };
+  exactoPI(esperar, MotorCalculo.calcularValidacion(unObjetivo, adnRaros, { 13: ['17', 17, NaN, null, undefined] }).renglones[0].alineado, false, 'ADN con ids que no son números finitos no existen');
+  const rAdnRaros = MotorCalculo.calcularFinales(unObjetivo, adnRaros, { 13: ['17', 17, NaN, null, undefined] }, [], {});
+  exactoPI(esperar, rAdnRaros.finales.map((f) => [f.origen, f.numero, f.id === undefined ? 'indefinido' : (typeof f.id === 'number' && Number.isNaN(f.id) ? 'NaN' : f.id)]),
+    [['adnMision', 1, '17'], ['adnMision', 2, 'NaN'], ['adnMision', 3, null], ['adnMision', 4, null]], 'ADN con ids raros: entran por su respuesta y el id sale tal cual (sin id sale null)');
+  // Dos ADN con el mismo id no se deduplican: cada uno entra por su respuesta y cada renglón cuenta.
+  const adnRepetidos = { mision: [{ id: 17, texto: 'A', respuesta: 'SÍ' }, { id: 17, texto: 'B', respuesta: '' }, { id: 17, texto: 'C', respuesta: 'SÍ' }], vision: [] };
+  exactoPI(esperar, MotorCalculo.calcularValidacion(unObjetivo, adnRepetidos, { 13: [17] }), { renglones: [{ objetivo: 13, alineado: true }], sinResponder: 1 }, 'ADN con id repetido: sinResponder cuenta cada uno');
+  exactoPI(esperar, MotorCalculo.calcularFinales(unObjetivo, adnRepetidos, { 13: [17] }, [], {}).finales.map((f) => [rotuloPE(f), f.texto]), [['OE1', 'O'], ['AM1', 'A'], ['AM3', 'C']], 'ADN con id repetido: entran los dos con SÍ, por separado');
+
+  // Identificadores raros: fuera de orden, repetidos, 0, negativos, fraccionarios y -0. La lista sigue el orden de la lista y no el de los ids, los ids
+  // repetidos no se deduplican, la llave se arma con String(id) (la del -0 es "0") y la comparación es === (el 0 de una marca alinea al ADN de id -0).
+  const objetivosRaros = [30, 0, -3, 1.5, -0, 30, 8, 7].map((id, k) => ({ id, texto: ['O30a', 'O0', 'O-3', 'O1.5', 'O-0', 'O30b', 'O8', 'O7'][k] }));
+  esperar(Object.is(objetivosRaros[4].id, -0), 'el id del objetivo de la posición 5 debía llegar como -0');
+  const rarosEntrada = {
+    objetivos: objetivosRaros,
+    adn: { mision: [{ id: 40, texto: 'M1', respuesta: 'SÍ' }, { id: -0, texto: 'M0', respuesta: 'NO' }], vision: [] },
+    alineamientos: { 30: [40], 0: [40], '-3': [40], 1.5: [40], 8: [41], 7: [0] },
+    generales: [{ id: 100, texto: 'G' }],
+    alineamientosGenerales: { 30: [100], 0: [100], '-3': [100], 1.5: [100], 7: [100], 40: [999] }
+  };
+  const vr = validacionDePE(rarosEntrada);
+  exactoPI(esperar, vr.renglones.map((r) => r.objetivo), [30, 0, -3, 1.5, 0, 30, 8, 7], 'ids raros: objetivo de cada renglón, en el orden de la lista');
+  esperar(Object.is(vr.renglones[4].objetivo, -0), 'ids raros: el -0 vuelve como -0');
+  exactoPI(esperar, vr.renglones.map((r) => r.alineado), [true, true, true, true, true, true, false, true], 'ids raros: alineado (el 8 apunta al ADN 41 que no existe y el 7 al ADN de id -0)');
+  exactoPI(esperar, vr.sinResponder, 0, 'ids raros: sinResponder');
+  const fr = finalesDePE(rarosEntrada);
+  exactoPI(esperar, fr.cuenta, 8, 'ids raros: cuenta');
+  exactoPI(esperar, fr.finales.map((f) => [f.origen, f.numero]), [['objetivo', 1], ['objetivo', 2], ['objetivo', 3], ['objetivo', 4], ['objetivo', 5], ['objetivo', 6], ['objetivo', 8], ['adnMision', 1]], 'ids raros: origen y numero');
+  exactoPI(esperar, fr.finales.map((f) => f.id), [30, 0, -3, 1.5, 0, 30, 7, 40], 'ids raros: id de cada final');
+  esperar(Object.is(fr.finales[4].id, -0), 'ids raros: el -0 del final 5 vuelve como -0');
+  exactoPI(esperar, fr.finales.map((f) => f.texto), ['O30a', 'O0', 'O-3', 'O1.5', 'O-0', 'O30b', 'O7', 'M1'], 'ids raros: texto de cada final');
+  exactoPI(esperar, fr.finales.map((f) => f.alineado), [true, true, true, true, true, true, true, false], 'ids raros: alineado con los objetivos generales');
+  exactoPI(esperar, fr.sueltos, [8], 'ids raros: sueltos');
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal(fr), estadoPE('conAvisos', 8, 1), 'ids raros: estado final');
+  // Ids raros también en los ADN y en los objetivos generales: negativos, fraccionarios, 0 y -0.
+  const raros2 = {
+    objetivos: [{ id: 2, texto: 'a' }],
+    adn: {
+      mision: [{ id: -3, texto: 'm1', respuesta: 'SÍ' }, { id: 1.5, texto: 'm2', respuesta: 'SÍ' }, { id: 0, texto: 'm3', respuesta: 'SÍ' }],
+      vision: [{ id: -0, texto: 'v1', respuesta: 'SÍ' }]
+    },
+    alineamientos: { 2: [-0] },
+    generales: [{ id: -3, texto: '' }, { id: 1.5, texto: 'g' }, { id: 0, texto: 'z' }],
+    alineamientosGenerales: { 2: [1.5], '-3': [-3], 1.5: [-0], 0: [999] }
+  };
+  const fr2 = finalesDePE(raros2);
+  exactoPI(esperar, fr2.finales.map((f) => [f.origen, f.numero, f.id, f.alineado]), [['objetivo', 1, 2, true], ['adnMision', 1, -3, true], ['adnMision', 2, 1.5, true], ['adnMision', 3, 0, false], ['adnVision', 1, 0, false]], 'ids raros en ADN y generales');
+  exactoPI(esperar, [fr2.cuenta, fr2.sueltos], [5, [4, 5]], 'ids raros en ADN y generales: cuenta y sueltos');
+  exactoPI(esperar, validacionDePE(raros2).renglones, [{ objetivo: 2, alineado: true }], 'el 0 de una marca alinea al ADN con id 0 y al de id -0');
+  exactoPI(esperar, validacionDePE(Object.assign({}, raros2, { alineamientos: { 2: [-3] } })).renglones[0].alineado, true, 'una marca a un ADN con id negativo');
+  exactoPI(esperar, validacionDePE(Object.assign({}, raros2, { alineamientos: { 2: [1.5] } })).renglones[0].alineado, true, 'una marca a un ADN con id fraccionario');
+  exactoPI(esperar, validacionDePE(Object.assign({}, raros2, { alineamientos: { 2: [2] } })).renglones[0].alineado, false, 'una marca al propio objetivo no alinea');
+
+  // Respuestas: solo "SÍ" y "NO" exactos cuentan como respondidas; solo "SÍ" entra como final.
+  const conRespuesta = (respuesta, sinCampo) => ({ mision: [sinCampo ? { id: 17, texto: 'A' } : { id: 17, texto: 'A', respuesta }], vision: [] });
+  exactoPI(esperar, MotorCalculo.calcularValidacion([], conRespuesta('SÍ'), {}).sinResponder, 0, 'SÍ está respondida');
+  exactoPI(esperar, MotorCalculo.calcularValidacion([], conRespuesta('NO'), {}).sinResponder, 0, 'NO está respondida');
+  exactoPI(esperar, MotorCalculo.calcularFinales([], conRespuesta('SÍ'), {}, [], {}).cuenta, 1, 'SÍ entra como final');
+  exactoPI(esperar, MotorCalculo.calcularFinales([], conRespuesta('NO'), {}, [], {}).cuenta, 0, 'NO no entra');
+  ['sí', 'SI', 'Sí', ' SÍ', 'SÍ ', 'no', 'No', ' NO', 'NO ', 'SÍ', true, false, null, undefined, 1, 0, 'TAL VEZ', '', [], {}, ['SÍ'], NaN].forEach((respuesta) => {
+    const et = 'respuesta ' + (typeof respuesta === 'string' ? JSON.stringify(respuesta) : String(respuesta));
+    exactoPI(esperar, MotorCalculo.calcularValidacion([], conRespuesta(respuesta), {}).sinResponder, 1, et + ' cuenta como sin responder');
+    exactoPI(esperar, MotorCalculo.calcularFinales([], conRespuesta(respuesta), {}, [], {}).cuenta, 0, et + ' no entra como final');
+  });
+  exactoPI(esperar, MotorCalculo.calcularValidacion([], conRespuesta(undefined, true), {}).sinResponder, 1, 'sin el campo respuesta cuenta como sin responder');
+  const respuestaOriginal = { id: 17, texto: 'A', respuesta: 'TAL VEZ' };
+  MotorCalculo.calcularValidacion([], { mision: [respuestaOriginal], vision: [] }, {});
+  exactoPI(esperar, respuestaOriginal.respuesta, 'TAL VEZ', 'la respuesta inválida se conserva');
+
+  // Textos: se devuelven sin recortar ni cambiar; los que no son texto salen como ""; sinDescripcion sigue a tieneDescripcion.
+  [
+    ['   ', '   ', true], ['\t\n\r', '\t\n\r', true], ['', '', true], [null, '', true], [5, '', true], [undefined, '', true], [{}, '', true], [['a'], '', true], [true, '', true],
+    ['  a  ', '  a  ', false], ['Primera línea\nSegunda línea con "comillas" y d\'apóstrofe', 'Primera línea\nSegunda línea con "comillas" y d\'apóstrofe', false], [' ', ' ', false], ['0', '0', false]
+  ].forEach(([entrada, texto, sinDescripcion], k) => {
+    const e = {
+      objetivos: [{ id: 1, texto: entrada }], alineamientos: { 1: [2] }, generales: [], alineamientosGenerales: {},
+      adn: { mision: [{ id: 2, texto: entrada, respuesta: 'SÍ' }], vision: [{ id: 3, texto: entrada, respuesta: 'SÍ' }] }
+    };
+    exactoPI(esperar, finalesDePE(e).finales.map((f) => [f.texto, f.sinDescripcion]), [[texto, sinDescripcion], [texto, sinDescripcion], [texto, sinDescripcion]], 'texto ' + k + ': ' + JSON.stringify(entrada));
+  });
+  const sinCampoTexto = MotorCalculo.calcularFinales([{ id: 1 }], { mision: [{ id: 2, respuesta: 'SÍ' }], vision: [] }, { 1: [2] }, [], {});
+  exactoPI(esperar, sinCampoTexto.finales.map((f) => [f.texto, f.sinDescripcion]), [['', true], ['', true]], 'sin el campo texto');
+
+  // PA.35 (ii): una marca a un ADN que no existe se ignora; si era la única, el objetivo queda en NO.
+  exactoPI(esperar, validacionDePE(conAlineamientosPE({ 13: [7] })).renglones[0].alineado, false, 'PA.35 (ii): marca a un ADN que no existe');
+  exactoPI(esperar, validacionDePE(conAlineamientosPE({ 13: [7, 17] })).renglones[0].alineado, true, 'PA.35 (ii): con una marca válida');
+  exactoPI(esperar, rotulosPE(finalesDePE(conAlineamientosPE({ 16: [7] }))), ['OE1', 'OE2', 'AM1', 'AM3', 'AV2'], 'PA.35 (ii): OE4 con solo una marca inexistente sale de la lista');
+  // (iii): un alineamiento guardado para el objetivo 99 no agrega renglones ni finales.
+  const conNoventa = conAlineamientosPE({ 99: [17, 18] });
+  exactoPI(esperar, validacionDePE(conNoventa), VALIDACION_BASE_PE, 'PA.35 (iii): sin renglones nuevos');
+  exactoPI(esperar, finalesDePE(conNoventa), FINALES_BASE_PE, 'PA.35 (iii): sin finales nuevos');
+  // (iv): "TAL VEZ" cuenta como sin responder y se conserva.
+  const talVez = baseH3PE(); talVez.adn.vision[0].respuesta = 'TAL VEZ';
+  const fotoTalVez = JSON.stringify(talVez);
+  exactoPI(esperar, validacionDePE(talVez).sinResponder, 1, 'PA.35 (iv): sin responder');
+  exactoPI(esperar, JSON.stringify(talVez), fotoTalVez, 'PA.35 (iv): se conserva');
+  // (v): una marca a un objetivo general que no existe se ignora; si era la única, el final queda suelto.
+  const noveno = finalesDePE(conGeneralesPE({ 13: [9] }));
+  exactoPI(esperar, [noveno.finales[0].alineado, noveno.sueltos], [false, [1, 3, 5]], 'PA.35 (v): marca a un general que no existe');
+  const novenoValido = finalesDePE(conGeneralesPE({ 13: [9, 1] }));
+  exactoPI(esperar, [novenoValido.finales[0].alineado, novenoValido.sueltos], [true, [3, 5]], 'PA.35 (v): con una marca válida');
+  exactoPI(esperar, finalesDePE(conGeneralesPE({ 99: [1] })), FINALES_BASE_PE, 'PA.35 (v): la llave de un origen que no existe no cambia nada');
+  // Sin tope: 51 objetivos alineados, 10 ADN de misión y 10 de visión con SÍ dan 71 finales, y 71 sueltos sin alineamientos generales.
+  const sinTope = { objetivos: [], alineamientos: {}, adn: { mision: [], vision: [] }, generales: [], alineamientosGenerales: {} };
+  for (let k = 1; k <= 51; k++) { sinTope.objetivos.push({ id: k, texto: 'O' + k }); sinTope.alineamientos[k] = [52]; }
+  for (let k = 1; k <= 10; k++) {
+    sinTope.adn.mision.push({ id: 51 + k, texto: 'M' + k, respuesta: 'SÍ' });
+    sinTope.adn.vision.push({ id: 61 + k, texto: 'V' + k, respuesta: 'SÍ' });
+  }
+  const rt = finalesDePE(sinTope);
+  exactoPI(esperar, [rt.cuenta, rt.finales.length, rt.sueltos.length, rt.sueltos[0], rt.sueltos[70]], [71, 71, 71, 1, 71], 'sin tope: 71 finales y 71 sueltos');
+  exactoPI(esperar, estadoFinalDePE(sinTope), estadoPE('conAvisos', 71, 71), 'sin tope: estado final');
+
+  // calcularEstadoFinal: lo que no es un objeto o no tiene un arreglo finales equivale a cero finales, y solo se lee el arreglo finales.
+  [undefined, null, 'x', 5, true, {}, { finales: 'x' }, { finales: null }, { finales: [] }, { finales: { 0: { alineado: true }, length: 1 } }, [], [{ alineado: true }],
+    { cuenta: 99, sueltos: [1, 2, 3], finales: [] }].forEach((entrada, k) => {
+    exactoPI(esperar, MotorCalculo.calcularEstadoFinal(entrada), estadoPE('sinFinales', 0, 0), 'estado final de la entrada ' + k);
+  });
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal(), estadoPE('sinFinales', 0, 0), 'calcularEstadoFinal sin argumentos');
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal({ finales: [{ alineado: true }] }), estadoPE('listo', 1, 0), 'un final alineado');
+  [[{ alineado: false }], [{}], [null], [{ alineado: 'true' }], [{ alineado: 1 }], [undefined], ['x'], [[]], [{ alineado: null }]].forEach((lista, k) => {
+    exactoPI(esperar, MotorCalculo.calcularEstadoFinal({ finales: lista }), estadoPE('conAvisos', 1, 1), 'un final que no es exactamente true cuenta como suelto ' + k);
+  });
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal({ finales: [{ alineado: true }, { alineado: false }] }), estadoPE('conAvisos', 2, 1), 'un alineado y un suelto');
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal({ cuenta: 0, sueltos: [], finales: [{ alineado: true }] }), estadoPE('listo', 1, 0), 'no lee cuenta ni sueltos');
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal({ cuenta: 5, sueltos: [1, 2, 3, 4, 5], finales: [{ alineado: true }, { alineado: true }] }), estadoPE('listo', 2, 0), 'cuenta y sueltos incoherentes se ignoran');
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal({ finales: [{ alineado: true }, { alineado: true }, { alineado: true }] }), estadoPE('listo', 3, 0), 'tres alineados');
+  exactoPI(esperar, MotorCalculo.calcularEstadoFinal({ finales: [{ alineado: false }, { alineado: false }, { alineado: true }] }), estadoPE('conAvisos', 3, 2), 'dos sueltos de tres');
+
+  // Ningún método llama a otro (CD41) y ninguno depende de this: se sustituyen por espías y se llama a cada original suelto, sin el objeto.
+  const originales = { v: MotorCalculo.calcularValidacion, f: MotorCalculo.calcularFinales, e: MotorCalculo.calcularEstadoFinal };
+  const llamadas = { v: 0, f: 0, e: 0 };
+  try {
+    MotorCalculo.calcularValidacion = function (...argumentos) { llamadas.v++; return originales.v.apply(MotorCalculo, argumentos); };
+    MotorCalculo.calcularFinales = function (...argumentos) { llamadas.f++; return originales.f.apply(MotorCalculo, argumentos); };
+    MotorCalculo.calcularEstadoFinal = function (...argumentos) { llamadas.e++; return originales.e.apply(MotorCalculo, argumentos); };
+    const b = baseH3PE();
+    exactoPI(esperar, originales.v(b.objetivos, b.adn, b.alineamientos), VALIDACION_BASE_PE, 'calcularValidacion llamado suelto');
+    exactoPI(esperar, [llamadas.v, llamadas.f, llamadas.e], [0, 0, 0], 'calcularValidacion no llama a ningún método');
+    exactoPI(esperar, originales.f(b.objetivos, b.adn, b.alineamientos, b.generales, b.alineamientosGenerales), FINALES_BASE_PE, 'calcularFinales llamado suelto');
+    exactoPI(esperar, [llamadas.v, llamadas.f, llamadas.e], [0, 0, 0], 'calcularFinales no llama a ningún método');
+    exactoPI(esperar, originales.e(FINALES_BASE_PE), estadoPE('conAvisos', 6, 2), 'calcularEstadoFinal llamado suelto');
+    exactoPI(esperar, [llamadas.v, llamadas.f, llamadas.e], [0, 0, 0], 'calcularEstadoFinal no llama a ningún método');
+  } finally {
+    MotorCalculo.calcularValidacion = originales.v;
+    MotorCalculo.calcularFinales = originales.f;
+    MotorCalculo.calcularEstadoFinal = originales.e;
+  }
 });
 
 // ---------------------------------------------------------------------------

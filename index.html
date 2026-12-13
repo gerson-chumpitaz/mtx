@@ -783,6 +783,43 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return reparto;
     }
 
+    // PE: el id guardado de un elemento de lista, tal cual, o null si no tiene (undefined). Un id null, NaN, de texto o de otro tipo no se cambia.
+    function idGuardadoPE(elemento) {
+      return elemento.id === undefined ? null : elemento.id;
+    }
+
+    // PE: los identificadores de los elementos de una lista que son números finitos, en el orden de la lista y sin deduplicar. Un renglón que no es un
+    // objeto equivale a {} y no aporta ninguno. Es lo que significa que un ADN o un objetivo general exista (E17, E20, PA.35).
+    function idsExistentesPE(lista) {
+      const elementos = listaPE(lista);
+      const ids = [];
+      for (let i = 0; i < elementos.length; i++) {
+        const id = objetoPE(elementos[i]).id;
+        if (typeof id === 'number' && Number.isFinite(id)) ids.push(id);
+      }
+      return ids;
+    }
+
+    // PE: true solo si id es un número finito, marcas tiene como propiedad propia la llave String(id) (una llave heredada no cuenta), esa lista es un
+    // arreglo y alguno de sus elementos es estrictamente igual (===, sin convertir tipos) a uno de los identificadores existentes. Lo usan
+    // calcularValidacion (objetivo contra ADN) y calcularFinales (objetivo y ADN contra objetivos generales), para que no puedan discrepar. No modifica nada.
+    function alineadoPE(id, marcas, existentes) {
+      if (typeof id !== 'number' || !Number.isFinite(id)) return false;
+      const llave = String(id);
+      if (!Object.prototype.hasOwnProperty.call(marcas, llave)) return false;
+      const lista = marcas[llave];
+      return Array.isArray(lista) && lista.some((marca) => existentes.some((existente) => existente === marca));
+    }
+
+    // PE: la respuesta de un ADN es una de las dos exactas, con tilde y en mayúsculas, sin recortar ni normalizar (E18, PA.35 iv).
+    function esAfirmativoPE(respuesta) {
+      return respuesta === 'SÍ';
+    }
+
+    function esRespondidaPE(respuesta) {
+      return respuesta === 'SÍ' || respuesta === 'NO';
+    }
+
     // Ayudantes compartidos de PE (Construction II): los usan el Motor de Cálculo y, en un commit posterior, el Validador, para que no puedan discrepar.
     // ladoDelCorte aplica el corte fijo de 2.5 y devuelve "alto" (2.5 o más), "bajo" (un número menor que 2.5, el 0 y los negativos incluidos) o null
     // (sin clasificación numérica); lo usan calcularEvaluacion, y en commits posteriores calcularVariables y calcularFLOR. umbralPorDefecto devuelve
@@ -1534,6 +1571,86 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           riesgos: columna(externos.bajo)
         };
         return { objetivo, columnas, cuentaMarcas };
+      },
+
+      // PE. objetivos: la lista datos.PE.parteA.objetivosEstrategicos ({ id, texto }). adn: { mision, vision }, las listas adnMision y adnVision
+      // ({ id, texto, respuesta }). alineamientos: el objeto guardado, con llaves de id de objetivo en texto y listas de id de ADN en número. Lo que no
+      // tiene la forma esperada equivale a vacío: una lista que no es un arreglo a [], un objeto que no es un objeto (o es un arreglo) a {}, y un renglón
+      // que no es un objeto a {} (sin id, sin texto y sin respuesta), de modo que cuenta en la numeración (CD37). Devuelve un ResultadoValidacionADN:
+      // { renglones, sinResponder }, con un renglón { objetivo, alineado } por objetivo de la lista, en su orden (los de id repetido por separado).
+      //   objetivo es el id guardado, o null si es undefined; otro valor (null, NaN, texto) vuelve sin cambio y nunca alinea. alineado es true solo si
+      //   el id es un número finito y su lista de marcas, buscada como propia con la llave String(id), tiene un elemento === al id de algún ADN que
+      //   exista (número finito, de misión o de visión), sin importar la respuesta de ese ADN (E17, E19). Las marcas a un ADN que no existe o de texto
+      //   se ignoran, y un alineamiento de un objetivo que no existe no produce renglón (PA.35 ii, iii). sinResponder cuenta los ADN de las dos listas
+      //   cuya respuesta no es exactamente "SÍ" ni "NO" (E18), y un renglón que no es un objeto cuenta como sin responder. No llama a ningún método
+      //   ni depende de this, y no modifica sus argumentos (CD38, CD41).
+      calcularValidacion(objetivos, adn, alineamientos) {
+        const datosAdn = objetoPE(adn);
+        const existentes = idsExistentesPE(datosAdn.mision).concat(idsExistentesPE(datosAdn.vision));
+        const marcas = objetoPE(alineamientos);
+        const lista = listaPE(objetivos);
+        const renglones = [];
+        for (let i = 0; i < lista.length; i++) {
+          const id = idGuardadoPE(objetoPE(lista[i]));
+          renglones.push({ objetivo: id, alineado: alineadoPE(id, marcas, existentes) });
+        }
+        let sinResponder = 0;
+        const todosAdn = listaPE(datosAdn.mision).concat(listaPE(datosAdn.vision));
+        for (let q = 0; q < todosAdn.length; q++) {
+          if (!esRespondidaPE(objetoPE(todosAdn[q]).respuesta)) sinResponder++;
+        }
+        return { renglones, sinResponder };
+      },
+
+      // PE. objetivos, adn y alineamientos: como en calcularValidacion. generales: la lista datos.PE.parteA.objetivosGenerales ({ id, texto }).
+      // alineamientosGenerales: el objeto guardado, con llaves de id de origen en texto y listas de id de objetivo general en número. Lo que no tiene la
+      // forma esperada equivale a vacío (CD37). Devuelve un ResultadoFinales: { cuenta, finales, sueltos } (CD39).
+      //   Entra un objetivo alineado en el sentido de calcularValidacion y un ADN con la respuesta exactamente "SÍ" (sin responder o inválida equivale a
+      //   NO), tenga o no objetivos alineados (E19). El orden es el de las listas: objetivos, ADN de misión y ADN de visión (P21). Cada final es
+      //   { origen, numero, id, texto, sinDescripcion, alineado }: origen es "objetivo", "adnMision" o "adnVision"; numero es la posición del
+      //   elemento en su lista de origen desde 1, sin renumerar al saltar los que no entran; id es el guardado, o null si es undefined; texto es el
+      //   guardado sin recortar si es un texto, y "" si no lo es; sinDescripcion es !tieneDescripcion(texto); alineado sigue la misma regla que en
+      //   calcularValidacion, con la llave del id de origen y los objetivos generales que existen (E20, PA.35 v). sueltos son los números de fila,
+      //   desde 1, de los finales con alineado false. No recorta a 70: el máximo es de la Vista. Cada elemento se calcula por separado, aunque dos
+      //   tengan el mismo id. No llama a ningún método ni depende de this, y no modifica sus argumentos (CD41).
+      calcularFinales(objetivos, adn, alineamientos, generales, alineamientosGenerales) {
+        const datosAdn = objetoPE(adn);
+        const existentes = idsExistentesPE(datosAdn.mision).concat(idsExistentesPE(datosAdn.vision));
+        const marcas = objetoPE(alineamientos);
+        const existentesGenerales = idsExistentesPE(generales);
+        const marcasGenerales = objetoPE(alineamientosGenerales);
+        const finales = [];
+        const agregar = (origen, lista, entra) => {
+          const elementos = listaPE(lista);
+          for (let i = 0; i < elementos.length; i++) {
+            const elemento = objetoPE(elementos[i]);
+            const id = idGuardadoPE(elemento);
+            if (!entra(elemento, id)) continue;
+            const texto = typeof elemento.texto === 'string' ? elemento.texto : '';
+            finales.push({ origen, numero: i + 1, id, texto, sinDescripcion: !tieneDescripcion(texto), alineado: alineadoPE(id, marcasGenerales, existentesGenerales) });
+          }
+        };
+        agregar('objetivo', objetivos, (elemento, id) => alineadoPE(id, marcas, existentes));
+        agregar('adnMision', datosAdn.mision, (elemento) => esAfirmativoPE(elemento.respuesta));
+        agregar('adnVision', datosAdn.vision, (elemento) => esAfirmativoPE(elemento.respuesta));
+        const sueltos = [];
+        finales.forEach((final, k) => { if (!final.alineado) sueltos.push(k + 1); });
+        return { cuenta: finales.length, finales, sueltos };
+      },
+
+      // PE. finales: lo que devolvió calcularFinales, de lo que lee solo el arreglo finales (no lee cuenta ni sueltos, para que una entrada incoherente
+      // no dé un estado incoherente). Un valor que no es un objeto, o sin un arreglo finales, equivale a cero finales (CD40). Devuelve un
+      // ResultadoEstadoFinal: { estado, finales, sueltos }, con finales igual al largo del arreglo y sueltos igual a la cantidad de elementos cuyo
+      // alineado no es exactamente true (un elemento que no es un objeto o sin alineado cuenta como suelto, para no decir "listo" sin evidencia).
+      //   estado es "sinFinales" si finales es 0, "conAvisos" si sueltos es mayor que 0 y "listo" en los demás casos (E21). No llama a ningún método.
+      calcularEstadoFinal(finales) {
+        const lista = listaPE(objetoPE(finales).finales);
+        let sueltos = 0;
+        for (let i = 0; i < lista.length; i++) {
+          if (objetoPE(lista[i]).alineado !== true) sueltos++;
+        }
+        const estado = lista.length === 0 ? 'sinFinales' : (sueltos > 0 ? 'conAvisos' : 'listo');
+        return { estado, finales: lista.length, sueltos };
       }
     };
 
