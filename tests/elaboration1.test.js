@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -7600,6 +7600,335 @@ prueba('X.81', 'Pureza del Motor de evaluación: con entradas congeladas no lanz
   esperar(u1.clasificaciones !== u2.clasificaciones, 'usarPromedios debía devolver un arreglo nuevo');
   exactoPI(esperar, JSON.stringify(filas), fotoFilas, 'usarPromedios no cambia las filas');
   exactoPI(esperar, [ladoDelCorte(2.5), ladoDelCorte(2.5), umbralPorDefecto('rojo'), umbralPorDefecto('rojo')], ['alto', 'alto', 2.5, 2.5], 'los ayudantes dos veces');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, Motor de diagnóstico (Construction II, commit 2 de 13): calcularVariables y calcularFLOR. Los valores esperados se
+// transcriben a mano de las pruebas PA.10, PA.11, PA.13, PA.23 y PA.24 y del estado base de la Historia 3 de VUP.md; no se derivan de la
+// aplicación. Las cuentas y los números de renglón se comparan con igualdad exacta. Las pruebas con cifras corren dos veces: con la
+// clasificación como número y como texto con coma decimal (los identificadores son siempre números enteros). El descarte de marcas al quitar un
+// elemento (quitarElemento) es del bloque 5: aquí solo se prueba lo que hace el Motor con las marcas que recibe.
+const listaVariablesPE = (cuenta, factores) => ({ cuenta, factores });
+const resumenPE = (fortalezas, limitaciones, oportunidades, riesgos) => ({ fortalezas, limitaciones, oportunidades, riesgos });
+// Columna del FLOR esperada: variables como [numero, id, marcada].
+const columnaPE = (cuenta, variables) => ({ cuenta, variables: variables.map(([numero, id, marcada]) => ({ numero, id, marcada })) });
+// Estado base de la Historia 3: EFI con los factores de ids 5 a 9 y clasificaciones 4, 3, 2, 1 y 4; EFE con los de ids 10 a 12 y clasificaciones
+// 2, 4 y 1; marcas del FLOR de OE1 (id 13), OE2 (14), OE3 (15) y OE4 (16); siguienteId 22.
+const estadoFlorPE = (cv) => ({
+  efi: bloquePE('efi', [
+    { id: 5, descripcion: 'F1', peso: cv(0.2), clasificacion: cv(4) },
+    { id: 6, descripcion: 'F2', peso: cv(0.15), clasificacion: cv(3) },
+    { id: 7, descripcion: 'F3', peso: cv(0.25), clasificacion: cv(2) },
+    { id: 8, descripcion: 'F4', peso: cv(0.2), clasificacion: cv(1) },
+    { id: 9, descripcion: 'F5', peso: cv(0.2), clasificacion: cv(4) }
+  ]),
+  efe: bloquePE('efe', [
+    { id: 10, descripcion: 'X1', peso: cv(0.5), clasificacion: cv(2) },
+    { id: 11, descripcion: 'X2', peso: cv(0.3), clasificacion: cv(4) },
+    { id: 12, descripcion: 'X3', peso: cv(0.2), clasificacion: cv(1) }
+  ]),
+  flor: { 13: [5, 8, 9, 10, 11], 14: [6, 11], 15: [], 16: [7] },
+  siguienteId: 22
+});
+const florDePE = (estado, objetivo) => MotorCalculo.calcularFLOR(objetivo, estado.efi, estado.efe, estado.flor[objetivo]);
+const todosLosIdPE = [5, 6, 7, 8, 9, 10, 11, 12];
+const COLUMNAS_OE1_PE = {
+  fortalezas: columnaPE(3, [[1, 5, true], [2, 6, false], [5, 9, true]]),
+  limitaciones: columnaPE(2, [[3, 7, false], [4, 8, true]]),
+  oportunidades: columnaPE(1, [[2, 11, true]]),
+  riesgos: columnaPE(2, [[1, 10, true], [3, 12, false]])
+};
+const VARIABLES_BASE_PE = resumenPE(listaVariablesPE(3, [1, 2, 5]), listaVariablesPE(2, [3, 4]), listaVariablesPE(1, [2]), listaVariablesPE(2, [1, 3]));
+const VARIABLES_VACIAS_PE = resumenPE(listaVariablesPE(0, []), listaVariablesPE(0, []), listaVariablesPE(0, []), listaVariablesPE(0, []));
+
+prueba('PA.13', 'Resumen de variables: cuatro listas con corte fijo de 2.5, F3 que cambia de lista, umbral que no influye, F4 en 2.5 y factor sin clasificación (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    const pesosEfi = [0.2, 0.15, 0.25, 0.2, 0.2];
+    const efi = (clasificaciones, extra) => bloquePE('efi', filasPE(pesosEfi, clasificaciones, cv), extra);
+    const efe = bloquePE('efe', filasPE([0.5, 0.3, 0.2], [2, 4, 1], cv));
+    const resumen = (hojaEfi) => MotorCalculo.calcularVariables(hojaEfi, efe);
+    // El EFI de PA.10 y el EFE de PA.11.
+    exactoPI(esperar, resumen(efi([4, 3, 2, 1, 4])), VARIABLES_BASE_PE, 'caso de referencia ' + et);
+    // F3 pasa de 2 a 3: de limitaciones a fortalezas al instante; después se restaura el 2.
+    exactoPI(esperar, resumen(efi([4, 3, 3, 1, 4])),
+      resumenPE(listaVariablesPE(4, [1, 2, 3, 5]), listaVariablesPE(1, [4]), listaVariablesPE(1, [2]), listaVariablesPE(2, [1, 3])), 'F3 en 3 ' + et);
+    exactoPI(esperar, resumen(efi([4, 3, 2, 1, 4])), VARIABLES_BASE_PE, 'F3 restaurada a 2 ' + et);
+    // El corte es 2.5 y no depende de los umbrales: con el umbral rojo del EFI en 3.2 las listas no cambian.
+    exactoPI(esperar, resumen(efi([4, 3, 2, 1, 4], { umbrales: umbralesPE(cv, 3.2, 3.5, 4) })), VARIABLES_BASE_PE, 'umbral rojo 3.2 ' + et);
+    // Un factor con clasificación exactamente 2.5 va a fortalezas y deja de estar en limitaciones; 2.4999 sigue en limitaciones.
+    exactoPI(esperar, resumen(efi([4, 3, 2, 2.5, 4])),
+      resumenPE(listaVariablesPE(4, [1, 2, 4, 5]), listaVariablesPE(1, [3]), listaVariablesPE(1, [2]), listaVariablesPE(2, [1, 3])), 'F4 en 2.5 ' + et);
+    exactoPI(esperar, resumen(efi([4, 3, 2, 2.4999, 4])), VARIABLES_BASE_PE, 'F4 en 2.4999 ' + et);
+    // En el EFE el corte es el mismo: 2.5 es oportunidad y 2.4999 es riesgo.
+    exactoPI(esperar, MotorCalculo.calcularVariables(efi([4, 3, 2, 1, 4]), bloquePE('efe', filasPE([0.5, 0.3, 0.2], [2.5, 2.4999, 1], cv))),
+      resumenPE(listaVariablesPE(3, [1, 2, 5]), listaVariablesPE(2, [3, 4]), listaVariablesPE(1, [1]), listaVariablesPE(2, [2, 3])), 'corte en el EFE ' + et);
+    // Un factor sin clasificación no aparece en ninguna lista, y los demás conservan su número.
+    exactoPI(esperar, resumen(efi([4, 3, 2, '', 4])),
+      resumenPE(listaVariablesPE(3, [1, 2, 5]), listaVariablesPE(1, [3]), listaVariablesPE(1, [2]), listaVariablesPE(2, [1, 3])), 'F4 sin clasificación ' + et);
+    // Un EFI y un EFE vacíos: las cuatro listas en cuenta 0.
+    exactoPI(esperar, MotorCalculo.calcularVariables(bloquePE('efi', []), bloquePE('efe', [])), VARIABLES_VACIAS_PE, 'EFI y EFE vacíos ' + et);
+    // El EFI solo alimenta fortalezas y limitaciones, y el EFE solo oportunidades y riesgos.
+    exactoPI(esperar, MotorCalculo.calcularVariables(efi([4, 3, 2, 1, 4]), bloquePE('efe', [])),
+      resumenPE(listaVariablesPE(3, [1, 2, 5]), listaVariablesPE(2, [3, 4]), listaVariablesPE(0, []), listaVariablesPE(0, [])), 'EFE vacío ' + et);
+    exactoPI(esperar, MotorCalculo.calcularVariables(bloquePE('efi', []), efe),
+      resumenPE(listaVariablesPE(0, []), listaVariablesPE(0, []), listaVariablesPE(1, [2]), listaVariablesPE(2, [1, 3])), 'EFI vacío ' + et);
+  });
+});
+
+prueba('PA.23', 'Análisis FLOR: cuatro columnas con cuentas, marcas por objetivo, independencia entre objetivos, "Todos" y "Ningunos" y sin variables (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    const estado = estadoFlorPE(cv);
+    // OE1: columnas con 3, 2, 1 y 2 variables; marcadas F1, F4, F5, X1 y X2; cuenta de marcas 5.
+    const oe1 = florDePE(estado, 13);
+    exactoPI(esperar, oe1, { objetivo: 13, columnas: COLUMNAS_OE1_PE, cuentaMarcas: 5 }, 'OE1 ' + et);
+    exactoPI(esperar, Object.keys(oe1), ['objetivo', 'columnas', 'cuentaMarcas'], 'campos del resultado ' + et);
+    exactoPI(esperar, Object.keys(oe1.columnas), ['fortalezas', 'limitaciones', 'oportunidades', 'riesgos'], 'columnas ' + et);
+    exactoPI(esperar, Object.keys(oe1.columnas.fortalezas.variables[0]), ['numero', 'id', 'marcada'], 'campos de una variable ' + et);
+    // Independencia entre objetivos: OE2 tiene marcadas F2 y X2 (cuenta 2) y OE1 sigue en 5.
+    const oe2 = florDePE(estado, 14);
+    exactoPI(esperar, oe2, {
+      objetivo: 14,
+      columnas: {
+        fortalezas: columnaPE(3, [[1, 5, false], [2, 6, true], [5, 9, false]]),
+        limitaciones: columnaPE(2, [[3, 7, false], [4, 8, false]]),
+        oportunidades: columnaPE(1, [[2, 11, true]]),
+        riesgos: columnaPE(2, [[1, 10, false], [3, 12, false]])
+      },
+      cuentaMarcas: 2
+    }, 'OE2 ' + et);
+    exactoPI(esperar, florDePE(estado, 13).cuentaMarcas, 5, 'OE1 sigue en 5 tras calcular OE2 ' + et);
+    // Se marca X3 en OE2: OE2 queda en 3 y OE1 sigue en 5.
+    estado.flor[14] = [6, 11, 12];
+    const oe2Mas = florDePE(estado, 14);
+    exactoPI(esperar, oe2Mas.cuentaMarcas, 3, 'OE2 con X3 ' + et);
+    exactoPI(esperar, oe2Mas.columnas.riesgos, columnaPE(2, [[1, 10, false], [3, 12, true]]), 'X3 marcada en riesgos ' + et);
+    exactoPI(esperar, florDePE(estado, 13), { objetivo: 13, columnas: COLUMNAS_OE1_PE, cuentaMarcas: 5 }, 'OE1 sigue igual ' + et);
+    // OE4 tiene marcada F3 (id 7), una limitación.
+    exactoPI(esperar, florDePE(estado, 16).cuentaMarcas, 1, 'OE4 ' + et);
+    exactoPI(esperar, florDePE(estado, 16).columnas.limitaciones, columnaPE(2, [[3, 7, true], [4, 8, false]]), 'OE4, limitaciones ' + et);
+    // OE3 sin marcas: las cuatro columnas con sus cuentas y ninguna marcada.
+    const oe3 = florDePE(estado, 15);
+    exactoPI(esperar, [oe3.columnas.fortalezas.cuenta, oe3.columnas.limitaciones.cuenta, oe3.columnas.oportunidades.cuenta, oe3.columnas.riesgos.cuenta], [3, 2, 1, 2], 'cuentas de OE3 ' + et);
+    exactoPI(esperar, oe3.cuentaMarcas, 0, 'OE3 sin marcas ' + et);
+    // "Todos" en OE3 (solo el estado resultante): cruces con los 8 identificadores da 8 marcas y todas las variables marcadas.
+    estado.flor[15] = todosLosIdPE.slice();
+    const todos = florDePE(estado, 15);
+    exactoPI(esperar, todos.cuentaMarcas, 8, 'OE3 con "Todos" ' + et);
+    exactoPI(esperar, Object.values(todos.columnas).every((c) => c.variables.every((v) => v.marcada === true)), true, 'todas las variables marcadas ' + et);
+    exactoPI(esperar, florDePE(estado, 13), { objetivo: 13, columnas: COLUMNAS_OE1_PE, cuentaMarcas: 5 }, 'OE1 no cambia con "Todos" en OE3 ' + et);
+    // "Ningunos" en OE3: cruces vacío da 0.
+    estado.flor[15] = [];
+    exactoPI(esperar, florDePE(estado, 15).cuentaMarcas, 0, 'OE3 con "Ningunos" ' + et);
+    exactoPI(esperar, florDePE(estado, 13).cuentaMarcas, 5, 'OE1 no cambia con "Ningunos" en OE3 ' + et);
+    // Sin variables: con el EFI y el EFE vacíos las cuatro columnas quedan en cero y la cuenta de marcas en 0, aunque haya marcas guardadas.
+    const vacias = MotorCalculo.calcularFLOR(13, bloquePE('efi', []), bloquePE('efe', []), [5, 8, 9, 10, 11]);
+    exactoPI(esperar, vacias, {
+      objetivo: 13,
+      columnas: { fortalezas: columnaPE(0, []), limitaciones: columnaPE(0, []), oportunidades: columnaPE(0, []), riesgos: columnaPE(0, []) },
+      cuentaMarcas: 0
+    }, 'EFI y EFE vacíos ' + et);
+  });
+});
+
+prueba('PA.24', 'El FLOR frente a cambios del EFI y del EFE: variable que cambia de lista, pierde la clasificación, se quita o está en 2.5 (Motor)', (esperar) => {
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    const base = () => estadoFlorPE(cv);
+    // Caso 1: la clasificación de F4 pasa de 1 a 3. Fortalezas (4): 1, 2, 4 y 5; limitaciones (1): 3. La marca sobre F4 se ve en fortalezas y OE1 sigue en 5.
+    const c1 = base();
+    c1.efi.factores[3].clasificacion = cv(3);
+    exactoPI(esperar, MotorCalculo.calcularVariables(c1.efi, c1.efe).fortalezas, listaVariablesPE(4, [1, 2, 4, 5]), 'caso 1, fortalezas del resumen ' + et);
+    exactoPI(esperar, MotorCalculo.calcularVariables(c1.efi, c1.efe).limitaciones, listaVariablesPE(1, [3]), 'caso 1, limitaciones del resumen ' + et);
+    exactoPI(esperar, florDePE(c1, 13), {
+      objetivo: 13,
+      columnas: {
+        fortalezas: columnaPE(4, [[1, 5, true], [2, 6, false], [4, 8, true], [5, 9, true]]),
+        limitaciones: columnaPE(1, [[3, 7, false]]),
+        oportunidades: COLUMNAS_OE1_PE.oportunidades,
+        riesgos: COLUMNAS_OE1_PE.riesgos
+      },
+      cuentaMarcas: 5
+    }, 'caso 1, OE1 ' + et);
+    // Caso 2: se borra la clasificación de F5. Fortalezas (2): 1 y 2; F5 no aparece en ninguna columna y OE1 cuenta 4 (la marca de F5 está oculta).
+    const c2 = base();
+    c2.efi.factores[4].clasificacion = '';
+    const oculta = florDePE(c2, 13);
+    exactoPI(esperar, oculta.columnas, {
+      fortalezas: columnaPE(2, [[1, 5, true], [2, 6, false]]),
+      limitaciones: COLUMNAS_OE1_PE.limitaciones,
+      oportunidades: COLUMNAS_OE1_PE.oportunidades,
+      riesgos: COLUMNAS_OE1_PE.riesgos
+    }, 'caso 2, columnas ' + et);
+    exactoPI(esperar, oculta.cuentaMarcas, 4, 'caso 2, OE1 en 4 ' + et);
+    exactoPI(esperar, JSON.stringify(oculta).includes('"id":9'), false, 'caso 2, F5 no aparece ' + et);
+    exactoPI(esperar, c2.flor[13], [5, 8, 9, 10, 11], 'caso 2, la marca de F5 sigue guardada ' + et);
+    // Al volver a escribir la clasificación 4, F5 reaparece en fortalezas con su marca y OE1 vuelve a 5.
+    c2.efi.factores[4].clasificacion = cv(4);
+    exactoPI(esperar, florDePE(c2, 13), { objetivo: 13, columnas: COLUMNAS_OE1_PE, cuentaMarcas: 5 }, 'caso 2, F5 reaparece ' + et);
+    // Caso 3: F5 se quita de la hoja y su marca (9) sigue en cruces, donde ya no existe el factor. Fortalezas (2) y OE1 en 4.
+    const c3 = base();
+    c3.efi.factores.pop();
+    const sinF5 = florDePE(c3, 13);
+    exactoPI(esperar, sinF5.columnas.fortalezas, columnaPE(2, [[1, 5, true], [2, 6, false]]), 'caso 3, fortalezas ' + et);
+    exactoPI(esperar, sinF5.cuentaMarcas, 4, 'caso 3, OE1 en 4 ' + et);
+    // Un factor nuevo con id 22 y clasificación 4 aparece sin marca (fortalezas 1, 2 y el nuevo 5) y OE1 sigue en 4.
+    c3.efi.factores.push({ id: c3.siguienteId, descripcion: 'F6', peso: '', clasificacion: cv(4) });
+    const conNuevo = florDePE(c3, 13);
+    exactoPI(esperar, conNuevo.columnas.fortalezas, columnaPE(3, [[1, 5, true], [2, 6, false], [5, 22, false]]), 'caso 3, factor nuevo sin marca ' + et);
+    exactoPI(esperar, conNuevo.cuentaMarcas, 4, 'caso 3, OE1 sigue en 4 ' + et);
+    exactoPI(esperar, MotorCalculo.calcularVariables(c3.efi, c3.efe).fortalezas, listaVariablesPE(3, [1, 2, 5]), 'caso 3, fortalezas del resumen ' + et);
+    // Caso 4: se quita X3. Riesgos (1): X1; OE1 sigue en 5 (X3 no estaba marcada).
+    const c4 = base();
+    c4.efe.factores.pop();
+    const sinX3 = florDePE(c4, 13);
+    exactoPI(esperar, sinX3.columnas.riesgos, columnaPE(1, [[1, 10, true]]), 'caso 4, riesgos ' + et);
+    exactoPI(esperar, sinX3.cuentaMarcas, 5, 'caso 4, OE1 en 5 ' + et);
+    exactoPI(esperar, MotorCalculo.calcularVariables(c4.efi, c4.efe).riesgos, listaVariablesPE(1, [1]), 'caso 4, riesgos del resumen ' + et);
+    // Caso 5: F4 en exactamente 2.5 va a fortalezas, y cambiar el umbral rojo del EFI no cambia las columnas.
+    const c5 = base();
+    c5.efi.factores[3].clasificacion = cv(2.5);
+    const en25 = florDePE(c5, 13);
+    exactoPI(esperar, en25.columnas.fortalezas, columnaPE(4, [[1, 5, true], [2, 6, false], [4, 8, true], [5, 9, true]]), 'caso 5, F4 en fortalezas ' + et);
+    exactoPI(esperar, en25.columnas.limitaciones, columnaPE(1, [[3, 7, false]]), 'caso 5, limitaciones ' + et);
+    c5.efi.umbrales = umbralesPE(cv, 3.2, 3.4, 3.8);
+    c5.efe.umbrales = umbralesPE(cv, 1, 2, 3);
+    exactoPI(esperar, florDePE(c5, 13), en25, 'caso 5, los umbrales no cambian las columnas ' + et);
+    // Caso 6: cambiar la descripción de F3 no cambia ninguna marca ni columna.
+    const c6 = base();
+    c6.efi.factores[2].descripcion = 'Otra descripción';
+    exactoPI(esperar, florDePE(c6, 13), { objetivo: 13, columnas: COLUMNAS_OE1_PE, cuentaMarcas: 5 }, 'caso 6 ' + et);
+    exactoPI(esperar, c6.flor, { 13: [5, 8, 9, 10, 11], 14: [6, 11], 15: [], 16: [7] }, 'caso 6, las marcas guardadas no cambian ' + et);
+    // Una marca que apunta a un elemento que no existe se ignora sin error (PA.35 i): el factor 99 no existe y OE1 sigue en 5.
+    const huerfana = MotorCalculo.calcularFLOR(13, base().efi, base().efe, [5, 8, 9, 10, 11, 99]);
+    exactoPI(esperar, huerfana, { objetivo: 13, columnas: COLUMNAS_OE1_PE, cuentaMarcas: 5 }, 'marca de un factor que no existe ' + et);
+  });
+});
+
+prueba('X.82', 'Pureza y objetos parciales de calcularVariables y calcularFLOR: entradas congeladas, hojas sin factores, renglones raros, ids y cruces inválidos', (esperar) => {
+  const congelar = (valor) => {
+    if (valor !== null && typeof valor === 'object' && !Object.isFrozen(valor)) { Object.freeze(valor); Object.values(valor).forEach(congelar); }
+    return valor;
+  };
+  MODOS_PE.forEach((texto) => {
+    const cv = cvPE(texto), et = nombreModoPE(texto);
+    // Pureza: con entradas congeladas en profundidad no lanzan, no mutan, devuelven lo mismo dos veces y los resultados son objetos nuevos.
+    const estado = estadoFlorPE(cv);
+    const efi = congelar(estado.efi), efe = congelar(estado.efe), cruces = congelar([5, 8, 9, 10, 11, 5]);
+    const fotoEfi = JSON.stringify(efi), fotoEfe = JSON.stringify(efe), fotoCruces = JSON.stringify(cruces);
+    const v1 = MotorCalculo.calcularVariables(efi, efe), v2 = MotorCalculo.calcularVariables(efi, efe);
+    exactoPI(esperar, JSON.stringify(v1), JSON.stringify(v2), 'calcularVariables dos veces ' + et);
+    exactoPI(esperar, v1, VARIABLES_BASE_PE, 'calcularVariables con entradas congeladas ' + et);
+    esperar(v1 !== v2 && v1.fortalezas !== v2.fortalezas && v1.fortalezas.factores !== v2.fortalezas.factores && v1.riesgos.factores !== v2.riesgos.factores,
+      'calcularVariables debía devolver objetos y arreglos nuevos ' + et);
+    v1.fortalezas.factores.push(99); v1.riesgos.cuenta = -1;
+    exactoPI(esperar, MotorCalculo.calcularVariables(efi, efe), VARIABLES_BASE_PE, 'calcularVariables tras mutar el resultado ' + et);
+    const f1 = MotorCalculo.calcularFLOR(13, efi, efe, cruces), f2 = MotorCalculo.calcularFLOR(13, efi, efe, cruces);
+    exactoPI(esperar, JSON.stringify(f1), JSON.stringify(f2), 'calcularFLOR dos veces ' + et);
+    exactoPI(esperar, f1, { objetivo: 13, columnas: COLUMNAS_OE1_PE, cuentaMarcas: 5 }, 'calcularFLOR con entradas congeladas y un id repetido en cruces ' + et);
+    esperar(f1 !== f2 && f1.columnas !== f2.columnas && f1.columnas.fortalezas !== f2.columnas.fortalezas && f1.columnas.fortalezas.variables !== f2.columnas.fortalezas.variables
+      && f1.columnas.riesgos.variables[0] !== f2.columnas.riesgos.variables[0], 'calcularFLOR debía devolver objetos y arreglos nuevos ' + et);
+    f1.columnas.fortalezas.variables.push('mutación'); f1.columnas.riesgos.variables[0].marcada = 'mutación'; f1.cuentaMarcas = -1;
+    exactoPI(esperar, MotorCalculo.calcularFLOR(13, efi, efe, cruces), { objetivo: 13, columnas: COLUMNAS_OE1_PE, cuentaMarcas: 5 }, 'calcularFLOR tras mutar el resultado ' + et);
+    exactoPI(esperar, [JSON.stringify(efi), JSON.stringify(efe), JSON.stringify(cruces)], [fotoEfi, fotoEfe, fotoCruces], 'las entradas no cambiaron ' + et);
+    // Hojas que equivalen a una hoja sin factores: undefined, null, un texto, un número, un arreglo, {} y factores que no es un arreglo.
+    const sinFactores = [undefined, null, 'texto', 7, true, [], [{ id: 1, clasificacion: 4 }], {}, { factores: 'x' }, { factores: null }, { factores: 7 }, { factores: { length: 1, 0: { id: 1, clasificacion: 4 } } }, { lista: [] }];
+    sinFactores.forEach((hoja, k) => {
+      const dato = 'hoja ' + k + ' (' + JSON.stringify(hoja) + ') ' + et;
+      exactoPI(esperar, MotorCalculo.calcularVariables(hoja, estado.efe),
+        resumenPE(listaVariablesPE(0, []), listaVariablesPE(0, []), listaVariablesPE(1, [2]), listaVariablesPE(2, [1, 3])), 'calcularVariables con ' + dato + ' como EFI');
+      exactoPI(esperar, MotorCalculo.calcularVariables(estado.efi, hoja),
+        resumenPE(listaVariablesPE(3, [1, 2, 5]), listaVariablesPE(2, [3, 4]), listaVariablesPE(0, []), listaVariablesPE(0, [])), 'calcularVariables con ' + dato + ' como EFE');
+      exactoPI(esperar, MotorCalculo.calcularVariables(hoja, hoja), VARIABLES_VACIAS_PE, 'calcularVariables con ' + dato + ' en las dos');
+      exactoPI(esperar, MotorCalculo.calcularFLOR(13, hoja, estado.efe, [5, 8, 9, 10, 11]), {
+        objetivo: 13,
+        columnas: { fortalezas: columnaPE(0, []), limitaciones: columnaPE(0, []), oportunidades: COLUMNAS_OE1_PE.oportunidades, riesgos: COLUMNAS_OE1_PE.riesgos },
+        cuentaMarcas: 2
+      }, 'calcularFLOR con ' + dato + ' como EFI');
+      exactoPI(esperar, MotorCalculo.calcularFLOR(13, estado.efi, hoja, [5, 8, 9, 10, 11]), {
+        objetivo: 13,
+        columnas: { fortalezas: COLUMNAS_OE1_PE.fortalezas, limitaciones: COLUMNAS_OE1_PE.limitaciones, oportunidades: columnaPE(0, []), riesgos: columnaPE(0, []) },
+        cuentaMarcas: 3
+      }, 'calcularFLOR con ' + dato + ' como EFE');
+    });
+    // Renglones que no son objetos (null, texto, número, undefined, arreglo) cuentan en la numeración pero no aparecen.
+    exactoPI(esperar, MotorCalculo.calcularVariables({ factores: [null, { id: 7, clasificacion: cv(4) }] }, {}),
+      resumenPE(listaVariablesPE(1, [2]), listaVariablesPE(0, []), listaVariablesPE(0, []), listaVariablesPE(0, [])), 'renglón null ' + et);
+    exactoPI(esperar, MotorCalculo.calcularFLOR(1, { factores: [null, { id: 7, clasificacion: cv(4) }] }, {}, [7]), {
+      objetivo: 1,
+      columnas: { fortalezas: columnaPE(1, [[2, 7, true]]), limitaciones: columnaPE(0, []), oportunidades: columnaPE(0, []), riesgos: columnaPE(0, []) },
+      cuentaMarcas: 1
+    }, 'FLOR con un renglón null ' + et);
+    const raros = { factores: [null, 'texto', 5, undefined, [], true, { id: 101, clasificacion: cv(4) }, { id: 102, clasificacion: cv(0) }] };
+    exactoPI(esperar, MotorCalculo.calcularVariables(raros, {}), resumenPE(listaVariablesPE(1, [7]), listaVariablesPE(1, [8]), listaVariablesPE(0, []), listaVariablesPE(0, [])), 'renglones que no son objetos ' + et);
+    // Clasificaciones que no son numéricas no aparecen pero cuentan en la numeración; las de fuera de 1 a 4 sí aparecen, en el lado que les toca.
+    const clasificaciones = { factores: [
+      { id: 101, clasificacion: '' }, { id: 102, clasificacion: 'abc' }, { id: 103, clasificacion: NaN }, { id: 104, clasificacion: Infinity }, { id: 105, clasificacion: null },
+      { id: 106 }, { id: 107, clasificacion: cv(4) }, { id: 108, clasificacion: cv(0) }, { id: 109, clasificacion: cv(-2) }, { id: 110, clasificacion: cv(7) },
+      { id: 111, clasificacion: cv(2.5) }, { id: 112, clasificacion: -Infinity }, { id: 113, clasificacion: '   ' }, { id: 114, clasificacion: cv(1.5) }
+    ] };
+    exactoPI(esperar, MotorCalculo.calcularVariables(clasificaciones, clasificaciones),
+      resumenPE(listaVariablesPE(3, [7, 10, 11]), listaVariablesPE(3, [8, 9, 14]), listaVariablesPE(3, [7, 10, 11]), listaVariablesPE(3, [8, 9, 14])), 'clasificaciones vacías, de texto y fuera de rango ' + et);
+    const marcadas = MotorCalculo.calcularFLOR(1, clasificaciones, {}, [101, 102, 103, 104, 105, 107, 108, 112, 114]);
+    exactoPI(esperar, marcadas.columnas.fortalezas, columnaPE(3, [[7, 107, true], [10, 110, false], [11, 111, false]]), 'FLOR con clasificaciones raras, fortalezas ' + et);
+    exactoPI(esperar, marcadas.columnas.limitaciones, columnaPE(3, [[8, 108, true], [9, 109, false], [14, 114, true]]), 'FLOR con clasificaciones raras, limitaciones ' + et);
+    exactoPI(esperar, marcadas.cuentaMarcas, 3, 'las marcas de factores ocultos no cuentan ' + et);
+    // Un factor sin id sale con id null y marcada false aunque cruces contenga null o undefined; un id que no es un número nunca está marcado.
+    const sinId = MotorCalculo.calcularFLOR(1, { factores: [{ clasificacion: cv(4) }, { id: null, clasificacion: cv(3) }, { id: NaN, clasificacion: cv(3) }, { id: '5', clasificacion: cv(3) }, { id: 5, clasificacion: cv(3) }] }, {}, [null, undefined, NaN, 5]);
+    exactoPI(esperar, sinId.columnas.fortalezas.variables.map((v) => [v.numero, v.id === undefined ? 'indefinido' : (typeof v.id === 'number' && Number.isNaN(v.id) ? 'NaN' : v.id), v.marcada]),
+      [[1, null, false], [2, null, false], [3, 'NaN', false], [4, '5', false], [5, 5, true]], 'factores sin id o con id que no es un número ' + et);
+    exactoPI(esperar, sinId.cuentaMarcas, 1, 'solo el id 5 numérico está marcado ' + et);
+    // Un id que es un texto, un booleano o un objeto nunca está marcado, ni siquiera cuando cruces trae el mismo valor (igualdad estricta, sin convertir).
+    const unId = { n: 5 };
+    const noNumericos = MotorCalculo.calcularFLOR(1, { factores: [{ id: '5', clasificacion: cv(4) }, { id: true, clasificacion: cv(4) }, { id: unId, clasificacion: cv(4) }, { id: [5], clasificacion: cv(4) }] }, {}, ['5', true, unId, [5], 5, 1]);
+    exactoPI(esperar, noNumericos.columnas.fortalezas.variables.map((v) => v.marcada), [false, false, false, false], 'ids que no son números ' + et);
+    exactoPI(esperar, noNumericos.cuentaMarcas, 0, 'ids que no son números no cuentan ' + et);
+    // cruces que no es un arreglo equivale a []; no se modifica nada.
+    const sinMarcas = MotorCalculo.calcularFLOR(13, estado.efi, estado.efe, []);
+    exactoPI(esperar, sinMarcas.cuentaMarcas, 0, 'cruces vacío ' + et);
+    [undefined, null, 'x', '5', 5, true, {}, { 0: 5, length: 1 }].forEach((invalido) => {
+      exactoPI(esperar, MotorCalculo.calcularFLOR(13, estado.efi, estado.efe, invalido), sinMarcas, 'cruces ' + JSON.stringify(invalido) + ' equivale a [] ' + et);
+    });
+    // Los identificadores en texto no marcan, ni un identificador repetido cuenta doble.
+    exactoPI(esperar, MotorCalculo.calcularFLOR(13, estado.efi, estado.efe, ['5', '8', '9', '10', '11']).cuentaMarcas, 0, 'cruces con identificadores en texto ' + et);
+    exactoPI(esperar, MotorCalculo.calcularFLOR(13, estado.efi, estado.efe, [5, 5, 5, '5', 5]).cuentaMarcas, 1, 'un identificador repetido cuenta una sola vez ' + et);
+    exactoPI(esperar, MotorCalculo.calcularFLOR(13, estado.efi, estado.efe, [5, 6, 99, -1, 0, 1e9]).cuentaMarcas, 2, 'marcas de factores que no existen ' + et);
+    // Identificadores fuera de orden, repetidos, 0, negativos, fraccionarios y -0: el orden de cada lista es el de la hoja y no el de los id, cada variable decide su marca por separado (los dos factores con el id 30 se marcan y los dos cuentan), la comparación es === (el 0 de cruces marca al -0) y cuentaMarcas cuenta variables marcadas.
+    const idsRaros = { factores: [30, 0, -3, 1.5, -0, 30, 8].map((id) => ({ id, clasificacion: cv(4) })) };
+    esperar(Object.is(idsRaros.factores[4].id, -0), 'el quinto id de la hoja de prueba debía ser -0 ' + et);
+    const rarezas = MotorCalculo.calcularFLOR(1, idsRaros, {}, [0, -3, 1.5, 30]);
+    exactoPI(esperar, rarezas.columnas.fortalezas.variables.map((v) => v.numero), [1, 2, 3, 4, 5, 6, 7], 'ids raros, números en el orden de la hoja ' + et);
+    exactoPI(esperar, rarezas.columnas.fortalezas.variables.map((v) => v.id), [30, 0, -3, 1.5, 0, 30, 8], 'ids raros, ids devueltos tal cual ' + et);
+    exactoPI(esperar, rarezas.columnas.fortalezas.variables.map((v) => v.marcada), [true, true, true, true, true, true, false], 'ids raros, marcadas ' + et);
+    exactoPI(esperar, [rarezas.columnas.fortalezas.cuenta, rarezas.cuentaMarcas], [7, 6], 'ids raros, cuenta de la columna y cuentaMarcas por variables marcadas ' + et);
+    exactoPI(esperar, MotorCalculo.calcularVariables(idsRaros, {}).fortalezas, listaVariablesPE(7, [1, 2, 3, 4, 5, 6, 7]), 'ids raros, el resumen sigue el orden de la hoja ' + et);
+  });
+  // Ninguno llama al otro (CD4, CD34) y ninguno depende de this: se sustituyen por espías y se llama a cada original suelto, sin el objeto.
+  const originalVariables = MotorCalculo.calcularVariables, originalFLOR = MotorCalculo.calcularFLOR;
+  let llamadasVariables = 0, llamadasFLOR = 0;
+  try {
+    MotorCalculo.calcularVariables = function (...argumentos) { llamadasVariables++; return originalVariables.apply(MotorCalculo, argumentos); };
+    MotorCalculo.calcularFLOR = function (...argumentos) { llamadasFLOR++; return originalFLOR.apply(MotorCalculo, argumentos); };
+    const base = estadoFlorPE(cvPE(false));
+    exactoPI(esperar, originalFLOR(13, base.efi, base.efe, base.flor[13]).cuentaMarcas, 5, 'calcularFLOR llamado suelto');
+    exactoPI(esperar, [llamadasVariables, llamadasFLOR], [0, 0], 'calcularFLOR no llama a calcularVariables ni a sí mismo');
+    exactoPI(esperar, originalVariables(base.efi, base.efe), VARIABLES_BASE_PE, 'calcularVariables llamado suelto');
+    exactoPI(esperar, [llamadasVariables, llamadasFLOR], [0, 0], 'calcularVariables no llama a calcularFLOR ni a sí mismo');
+  } finally {
+    MotorCalculo.calcularVariables = originalVariables;
+    MotorCalculo.calcularFLOR = originalFLOR;
+  }
+  // El objetivo se devuelve tal como llegó, sin comprobar que exista ni normalizarlo.
+  const hojaEfi = estadoFlorPE(cvPE(false)).efi;
+  const unObjeto = { x: 1 };
+  [undefined, null, 'OE1', 13, '13', 0, -5, NaN, true, [1, 2], unObjeto].forEach((objetivo) => {
+    const r = MotorCalculo.calcularFLOR(objetivo, hojaEfi, {}, [5]);
+    esperar('objetivo' in r, 'el resultado debía tener el campo objetivo para ' + String(objetivo));
+    esperar(r.objetivo === objetivo || (Number.isNaN(objetivo) && Number.isNaN(r.objetivo)), 'el objetivo debía volver tal cual: ' + String(objetivo) + ' y salió ' + String(r.objetivo));
+    exactoPI(esperar, r.cuentaMarcas, 1, 'el objetivo ' + String(objetivo) + ' no cambia las marcas');
+  });
+  esperar(MotorCalculo.calcularFLOR(unObjeto, hojaEfi, {}, []).objetivo === unObjeto, 'un objetivo que es un objeto vuelve como la misma referencia');
 });
 
 // ---------------------------------------------------------------------------

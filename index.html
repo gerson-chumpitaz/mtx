@@ -769,6 +769,20 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return numero !== null && numero >= 0 ? numero : umbralPorDefecto(color);
     }
 
+    // PE: reparte los factores de una hoja (EFI o EFE) por lado del corte fijo: devuelve { alto, bajo }, cada uno con { numero, factor } en el orden
+    // de la hoja. numero es la posición del factor en la hoja, desde 1, y no se renumera al saltar los factores sin clasificación numérica, que no
+    // aparecen en ningún lado (E12). Un renglón que no es un objeto cuenta en la numeración como un renglón sin clasificación. Lo usan
+    // calcularVariables y calcularFLOR, para que el Resumen y el FLOR no puedan separarse.
+    function repartirPorLadoPE(hoja) {
+      const reparto = { alto: [], bajo: [] };
+      listaPE(objetoPE(hoja).factores).forEach((renglon, posicion) => {
+        const factor = objetoPE(renglon);
+        const lado = ladoDelCorte(factor.clasificacion);
+        if (lado !== null) reparto[lado].push({ numero: posicion + 1, factor });
+      });
+      return reparto;
+    }
+
     // Ayudantes compartidos de PE (Construction II): los usan el Motor de Cálculo y, en un commit posterior, el Validador, para que no puedan discrepar.
     // ladoDelCorte aplica el corte fijo de 2.5 y devuelve "alto" (2.5 o más), "bajo" (un número menor que 2.5, el 0 y los negativos incluidos) o null
     // (sin clasificación numérica); lo usan calcularEvaluacion, y en commits posteriores calcularVariables y calcularFLOR. umbralPorDefecto devuelve
@@ -1473,6 +1487,53 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             return renglon.promedio === null || renglon.promedio === undefined ? renglon.clasificacion : renglon.promedio;
           })
         };
+      },
+
+      // PE. efi, efe: los objetos de hoja datos.PE.parteA.efi y datos.PE.parteA.efe, de los que solo se leen los factores (un valor que no es un
+      // objeto, o un objeto sin un arreglo de factores, equivale a una hoja sin factores). Devuelve un ResultadoVariables:
+      // { fortalezas, limitaciones, oportunidades, riesgos }, cada uno { cuenta, factores } con los números de renglón (desde 1) en el orden de la hoja.
+      //   Fortalezas y limitaciones salen del EFI, y oportunidades y riesgos del EFE, con el corte fijo de 2.5 de ladoDelCorte (2.5 va a fortalezas
+      //   u oportunidades). Un factor sin clasificación numérica no aparece, pero cuenta en la numeración (E12). No lee umbrales ni descripciones.
+      calcularVariables(efi, efe) {
+        const internos = repartirPorLadoPE(efi);
+        const externos = repartirPorLadoPE(efe);
+        const lista = (elementos) => ({ cuenta: elementos.length, factores: elementos.map((elemento) => elemento.numero) });
+        return {
+          fortalezas: lista(internos.alto),
+          limitaciones: lista(internos.bajo),
+          oportunidades: lista(externos.alto),
+          riesgos: lista(externos.bajo)
+        };
+      },
+
+      // PE. objetivo: el identificador del objetivo estratégico, que se devuelve tal como llegó. efi, efe: como en calcularVariables. cruces: el arreglo
+      // de identificadores de factor marcados para ese objetivo (si no es un arreglo equivale a []). Devuelve un ResultadoFLOR:
+      // { objetivo, columnas: { fortalezas, limitaciones, oportunidades, riesgos }, cuentaMarcas }, cada columna { cuenta, variables } y cada variable
+      // { numero, id, marcada }, con el mismo reparto, número y orden que calcularVariables (no lo llama: comparten repartirPorLadoPE).
+      //   id es el id guardado del factor, o null si no tiene. marcada es true solo si id es un número finito y algún elemento de cruces es
+      //   estrictamente igual a él (sin convertir tipos). cuentaMarcas cuenta las variables marcadas de las cuatro columnas, no el largo de cruces:
+      //   las marcas de factores ocultos, de factores que no existen y las repetidas no cuentan (E15, PA.24, PA.35 i). No modifica cruces.
+      calcularFLOR(objetivo, efi, efe, cruces) {
+        const marcados = listaPE(cruces);
+        const internos = repartirPorLadoPE(efi);
+        const externos = repartirPorLadoPE(efe);
+        let cuentaMarcas = 0;
+        const columna = (elementos) => {
+          const variables = elementos.map((elemento) => {
+            const id = elemento.factor.id === undefined ? null : elemento.factor.id;
+            const marcada = typeof id === 'number' && Number.isFinite(id) && marcados.some((marcado) => marcado === id);
+            if (marcada) cuentaMarcas++;
+            return { numero: elemento.numero, id, marcada };
+          });
+          return { cuenta: variables.length, variables };
+        };
+        const columnas = {
+          fortalezas: columna(internos.alto),
+          limitaciones: columna(internos.bajo),
+          oportunidades: columna(externos.alto),
+          riesgos: columna(externos.bajo)
+        };
+        return { objetivo, columnas, cuentaMarcas };
       }
     };
 

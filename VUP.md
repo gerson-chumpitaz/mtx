@@ -9758,3 +9758,141 @@ Los puntos de este bloque siguen la numeración de la Construction I, que llegó
 39. **Peso vacío con clasificación numérica.** El Motor devuelve ponderado 0 cuando el peso está vacío y la clasificación es un número (H6 de este bloque). Es un criterio de esta fase: replica que el libro trata el campo vacío como 0 al multiplicar, pero este bloque no volvió a contrastarlo con el libro y ninguna prueba lo fija. Razón: depende de cómo calcula el libro ese caso. Si el libro dejara el ponderado vacío, cambiarían el total y la suma de pesos en ese caso, y bastaría cambiar una línea de `calcularEvaluacion`.
 
 Este bloque no agrega ningún otro punto: el resto de los criterios de la sección anterior son de diseño y no dependen de un dato del libro ni de la profesora. El punto 33 sigue abierto; este bloque aplicó dos de sus detalles (el símbolo null sin calificación numérica y el marcador calculado sobre el total redondeado) sin resolverlos. Los puntos 22 a 24, 37 y 38 siguen como los dejó la Construction I (CD29).
+
+### Segundo bloque: el Motor de diagnóstico
+
+Este bloque implementa en `MotorCalculo` los dos métodos que reparten los factores del EFI y del EFE en las cuatro listas del diagnóstico: `calcularVariables` (el Resumen de variables, de solo lectura) y `calcularFLOR` (las cuatro columnas del Análisis FLOR de un objetivo estratégico, con sus marcas). Son funciones puras (reciben datos y devuelven datos, sin DOM, sin almacenamiento, sin reloj y sin aleatoriedad, y no modifican lo que reciben) y se prueban completas con los valores de la Elaboration I antes de que exista una sola pantalla. Nada de esto se ve todavía en pantalla: ni el Validador ni la Vista ni la Persistencia conocen estos métodos.
+
+#### Decisiones de este bloque (CD31 a CD36)
+
+Las aprobó el estudiante, dueño del proyecto; aquí se registran con su razón y no se discuten.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué reciben efi, efe, objetivo y cruces? | **CD31.** efi y efe son los objetos de hoja datos.PE.parteA.efi y datos.PE.parteA.efe, de los que el Motor lee solo factores; un objeto parcial o que no es un objeto equivale a una hoja sin factores. objetivo es el identificador del objetivo estratégico y se devuelve tal como llegó, sin comprobar que exista. cruces es el arreglo de identificadores de factor marcados; si no es un arreglo equivale a []. Esto aplica el punto 33 (i) y (j) sin resolverlos. Razón: sigue el patrón de calcularEvaluacion, que lee la hoja de datos, y la Vista no tiene que extraer listas. |
+| ¿Qué factores aparecen y con qué número? | **CD32.** Aparece todo factor con clasificación numérica según ladoDelCorte, incluso fuera de 1 a 4: un 0 o un negativo va a limitaciones o riesgos, y un 7 a fortalezas u oportunidades, como en el tipo de EFI y EFE del bloque 1. El aviso de rango es de listarAdvertencias (bloque 4). Una clasificación vacía o de texto no aparece (E4, E12, E14). El número de cada factor es su posición en la hoja, contada desde 1, y no se renumera cuando se saltan factores sin clasificación. El orden de cada lista es el de la hoja. |
+| ¿Cuándo está marcada una variable y qué cuenta cuentaMarcas? | **CD33.** marcada es true solo si el id del factor es un número y está en cruces (igualdad estricta, sin convertir tipos); un factor sin id nunca está marcado. cuentaMarcas cuenta variables con marcada true y no el largo de cruces, así que no cuentan las marcas de factores ocultos, de factores que no existen ni las repetidas (E15, PA.24 casos 2 y 3, PA.35 i). Las marcas se ignoran sin error y cruces no se modifica. |
+| ¿calcularFLOR reutiliza calcularVariables? | **CD34.** No: ninguno llama al otro (CD4). Ambos usan ladoDelCorte, y puede haber un ayudante privado con sufijo PE que reparta los factores de una hoja por lado, usado por los dos. Razón: un solo corte evita que el Resumen y el FLOR se separen, y los métodos siguen siendo independientes. |
+| ¿Qué pruebas entran y cuántas debe dar la suite? | **CD35.** Cuatro pruebas nuevas: PA.13, PA.23 y PA.24 en lo que toca al Motor, y X.82, que prueba la pureza y los objetos parciales de los dos métodos con entradas congeladas en profundidad. La suite esperada es 197 de 198 con X.1 como único fallo. Corren con datos como número y como texto con coma decimal. "Todos", "Ningunos", "sin descripción" y los cambios en pantalla son de la Vista y no se prueban aquí. De "Todos" y "Ningunos" se prueba solo el estado resultante: cruces con los 8 identificadores da 8 marcas, y vacío da 0. |
+| ¿Qué líneas existentes cambian (CD27)? | **CD36.** Solo dos: en index.html, el cierre de usarPromedios pasa de "      }" a "      },"; en las pruebas, el comentario de la línea 3. cargarApp no cambia porque los dos métodos son de MotorCalculo. Tras el bloque, X.1 debe nombrar solo calcularValidacion, calcularFinales y calcularEstadoFinal (Motor), listarAdvertencias (Validador) y dibujarSemaforo (gráficos). |
+
+#### 1. Qué se implementó
+
+| Pieza | Dónde | Pruebas que la cubren |
+|---|---|---|
+| Ayudante privado `repartirPorLadoPE(hoja)` | `index.html`, junto a los demás ayudantes PE del bloque 1, después de `umbralEfectivoPE`. Reparte los factores de una hoja en `{ alto, bajo }` con `ladoDelCorte`, cada uno con `{ numero, factor }` en el orden de la hoja, y lo usan los dos métodos (CD34) | PA.13, PA.23, PA.24, X.82 |
+| `MotorCalculo.calcularVariables(efi, efe)` | `index.html`, después de `usarPromedios`. Devuelve un `ResultadoVariables`: `{ fortalezas, limitaciones, oportunidades, riesgos }`, cada uno `{ cuenta, factores }` con los números de renglón | PA.13, PA.24, X.82 |
+| `MotorCalculo.calcularFLOR(objetivo, efi, efe, cruces)` | Mismo lugar, como último método del objeto (cierra sin coma, porque un bloque posterior la agregará). Devuelve un `ResultadoFLOR`: `{ objetivo, columnas, cuentaMarcas }`, cada columna `{ cuenta, variables }` y cada variable `{ numero, id, marcada }` | PA.23, PA.24, X.82 |
+| Pruebas automáticas | `tests/elaboration1.test.js`: 4 pruebas nuevas, PA.13, PA.23 y PA.24 (la parte del Motor de cada una) y X.82 (pureza y objetos parciales de los dos métodos). Reutilizan los ayudantes de PE del bloque 1 y agregan los suyos con sufijo PE | Las 4 pasan |
+| Líneas existentes de `index.html` | El cierre de `usarPromedios` pasa de `      }` a `      },`, porque ya no es el último método de `MotorCalculo` | Cualquier prueba del Motor (si faltara la coma, el script no cargaría) |
+| Líneas existentes de las pruebas | El comentario de la línea 3 (suma las pruebas nuevas). `cargarApp` no cambia, porque los dos métodos son de `MotorCalculo` | Cualquier prueba nueva |
+
+Lo que este bloque no hace: no implementa `calcularValidacion`, `calcularFinales`, `calcularEstadoFinal`, `listarAdvertencias` ni `dibujarSemaforo`, y no toca el Validador, la Persistencia, la Vista, el Exportador, `MATRICES`, el estado, el HTML ni el CSS. Tampoco implementa `quitarElemento`: el descarte de las marcas de un factor quitado es del bloque 5, y aquí solo se prueba lo que hace el Motor con las marcas que recibe. "Todos" y "Ningunos", la descripción de cada variable y la indicación "sin descripción" son de la Vista.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+Además de CD31 a CD36, este bloque aplicó estos criterios, que no dependen de un dato del libro ni de la profesora:
+
+- **Ayudante compartido.** El reparto por lado vive en una sola función privada, `repartirPorLadoPE`, que lleva el sufijo PE, está junto a los ayudantes del bloque 1 y reutiliza `listaPE`, `objetoPE` y `ladoDelCorte` sin duplicar su lógica. No hay funciones sueltas públicas nuevas. Los dos métodos la llaman por su nombre y no por `this`, así que siguen funcionando si la Vista guarda el método en otra variable.
+- **Hoja que no es un objeto.** Un valor que no es un objeto (`undefined`, `null`, un texto, un número, un booleano, un arreglo) equivale a una hoja sin factores, y también un objeto sin `factores` o con `factores` que no es un arreglo (un texto, un número, `null` o un objeto con forma de arreglo).
+- **Renglón que no es un objeto.** Un renglón `null`, `undefined`, de texto, un número, un booleano o un arreglo cuenta en la numeración como un renglón sin clasificación: no aparece, y el siguiente factor conserva su número (por ejemplo, con `[null, { id: 7, clasificacion: 4 }]` el factor es el número 2).
+- **Qué clasificación no aparece.** La que `ladoDelCorte` da como `null`: vacía, de solo espacios, de texto, `null`, ausente, `NaN`, `Infinity` y `-Infinity`. Una clasificación numérica fuera de 1 a 4 sí aparece, en el lado que le toca (CD32).
+- **El `id` devuelto.** Es el guardado en la hoja, tal cual, y `null` solo si el factor no tiene `id` (`undefined`). Un `id` `null`, de texto, `NaN` o de cualquier otro tipo se devuelve sin cambio y nunca está marcado, aunque `cruces` traiga el mismo valor, porque `marcada` pide un número finito y la igualdad estricta (CD33).
+- **Comparación de identificadores.** `marcada` busca en `cruces` con `===` elemento por elemento. Un `5` de texto no marca el `id` 5, y un `id` 5 no marca un `"5"` de texto.
+- **Qué es `cruces` inválido.** Cualquier valor que no es un arreglo (`undefined`, `null`, un texto, un número, un booleano, `{}` y un objeto con forma de arreglo) equivale a `[]`. El arreglo recibido no se ordena ni se modifica, aunque llegue congelado.
+- **Dos factores con el mismo `id` en la hoja.** El método no lo trata como un caso especial: cada variable calcula su `marcada` por separado. La unicidad de los identificadores es de la Persistencia (CD3) y no del Motor.
+- **Objetivo.** Se devuelve la misma referencia que llegó, sin convertirla ni comprobar que exista; `undefined` vuelve como `undefined` (el campo `objetivo` existe en el resultado).
+- **Forma del resultado.** Los campos salen en el orden de la forma de la Construction I (`objetivo`, `columnas`, `cuentaMarcas`, y dentro de cada variable `numero`, `id`, `marcada`). Los resultados son objetos y arreglos nuevos que no comparten nada con la entrada ni entre una llamada y otra.
+- **Independencia de los umbrales.** Ninguno de los dos métodos lee los umbrales de la hoja: el corte es solo `ladoDelCorte` (PA.13, PA.24 caso 5).
+- **Pruebas.** Las descripciones de los factores en las pruebas son neutras (F1 a F5 y X1 a X3), porque ningún método devuelve descripciones. El factor "quitado" de PA.24 se simula quitándolo de la hoja de la prueba y dejando su marca en `cruces`, que es lo que recibe el Motor si `quitarElemento` aún no la descartó. Las cuentas y los números de renglón se comparan con igualdad exacta. Una espía sobre `MotorCalculo` comprueba que ninguno de los dos métodos llama al otro (CD34).
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, sobre el árbol de trabajo. Resultado: 197 de 198 comprobaciones correctas, que son las 194 de antes más las 4 pruebas nuevas, menos X.1. El único fallo es X.1, que compara los nombres de método y el número de parámetros de los diagramas de clases con los objetos de `index.html`. Su mensaje ya no pide ninguno de los dos métodos implementados en este bloque y nombra solo métodos pendientes: en `MotorCalculo`, `calcularValidacion`, `calcularFinales` y `calcularEstadoFinal`; en el `Validador`, `listarAdvertencias`; y en `MotorGraficos`, `dibujarSemaforo`. Sigue en rojo hasta el bloque 7 (CD27). Antes de escribir el código, las 4 pruebas nuevas fallaban por falta de los métodos (`MotorCalculo.calcularVariables is not a function` en PA.13, PA.24 y X.82, y `MotorCalculo.calcularFLOR is not a function` en PA.23), y no por errores de sintaxis; la suite daba entonces 193 de 198.
+
+Qué comprueba cada prueba nueva:
+
+- **PA.13.** El EFI de PA.10 y el EFE de PA.11 dan fortalezas 3 (factores 1, 2 y 5), limitaciones 2 (3 y 4), oportunidades 1 (2) y riesgos 2 (1 y 3). F3 pasa de 2 a 3 y se mueve de limitaciones a fortalezas (4: 1, 2, 3 y 5; y 1: el 4), y al restaurar el 2 todo vuelve al caso de referencia. Con el umbral rojo del EFI en 3.2 las listas no cambian. F4 en 2.5 va a fortalezas y en 2.4999 sigue en limitaciones; en el EFE el 2.5 es oportunidad y el 2.4999 es riesgo. Un factor sin clasificación no aparece en ninguna lista y los demás conservan su número. Un EFI y un EFE vacíos dan las cuatro listas en cuenta 0, y cada hoja alimenta solo sus dos listas.
+- **PA.23.** Con el estado base de la Historia 3, las cuatro columnas de OE1 con sus cuentas (3, 2, 1 y 2), los números, los ids y las marcas de la forma de `ResultadoFLOR` (marcadas F1, F4, F5, X1 y X2; `cuentaMarcas` 5), con los campos en el orden de la forma. OE2 con F2 y X2 y cuenta 2, y OE1 sigue en 5; con X3 marcada, OE2 cuenta 3 y OE1 sigue en 5. OE4 con F3 marcada cuenta 1. Con cruces de los 8 identificadores (el estado que deja "Todos") la cuenta es 8 y con cruces vacío (el de "Ningunos") es 0, sin tocar a OE1. Con el EFI y el EFE vacíos, las cuatro columnas quedan en cero y `cuentaMarcas` en 0 aunque haya marcas guardadas.
+- **PA.24.** Los seis casos desde el estado base: (1) F4 pasa de 1 a 3 y se ve en fortalezas, con la marca y OE1 en 5; (2) F5 sin clasificación sale de las columnas, OE1 cuenta 4, la marca sigue guardada, y al volver a escribir 4 reaparece marcada y OE1 vuelve a 5; (3) F5 quitada de la hoja con su marca 9 todavía en cruces: fortalezas 2, OE1 en 4, y un factor nuevo con id 22 y clasificación 4 aparece como el número 5 sin marca y OE1 sigue en 4; (4) X3 quitado: riesgos con X1 y OE1 en 5; (5) F4 en exactamente 2.5 va a fortalezas y cambiar los umbrales del EFI y del EFE no cambia las columnas; (6) cambiar la descripción de F3 no cambia ninguna marca ni columna. Además, una marca de un factor que no existe (PA.35 caso i) se ignora sin error.
+- **X.82.** Pureza y objetos parciales: con entradas congeladas en profundidad los dos métodos no lanzan, no mutan, devuelven lo mismo dos veces y sus resultados son objetos y arreglos nuevos; trece hojas distintas que equivalen a una hoja sin factores (en el lugar del EFI y en el del EFE); renglones que no son objetos, que cuentan en la numeración pero no aparecen; clasificaciones vacías, de texto, `NaN`, infinitas, fuera de rango y de solo espacios; un factor sin id, con id `null`, `NaN`, de texto, booleano, arreglo u objeto, que nunca está marcado aunque cruces traiga el mismo valor; cruces que no es un arreglo, con identificadores en texto y con un identificador repetido; un objetivo de once valores distintos que vuelve igual; una espía que comprueba que ninguno de los dos métodos llama al otro, llamadas sueltas sin el objeto que comprueban que ninguno depende de `this`, y una hoja de siete factores con identificadores fuera de orden, repetidos, 0, negativos, fraccionarios y -0, todos marcados, que fija el orden de la hoja, la marca de cada variable por separado y la cuenta de variables marcadas.
+
+Las pruebas con cifras corren con la clasificación como número y como texto con coma decimal. Los valores esperados se transcribieron a mano de las pruebas PA.10, PA.11, PA.13, PA.23 y PA.24 y del estado base de este documento, y se contrastaron con un script que lee los identificadores, las clasificaciones, las marcas y las columnas de OE1 del ejemplo de la forma del estado y de la forma de `ResultadoFLOR`: coinciden. Ningún valor de este documento contradijo la implementación.
+
+Mutaciones. Cada una se aplicó sobre una copia de `index.html` en un directorio temporal fuera del repositorio (con las pruebas, los archivos `instantanea_exportacion` y este documento copiados con la misma estructura), y se corrió la suite de la copia. Una mutación está muerta si falla alguna prueba distinta de X.1. De las 61, las 61 quedaron muertas y ninguna sobrevive. En la primera tanda sobrevivieron tres: M30 y M30b (un método que llama al otro da el mismo resultado, así que ninguna prueba de cifras puede verlo) y M32 (un id de texto marcaba a un id de texto igual), y se resolvieron con comprobaciones nuevas en X.82: la espía que cuenta las llamadas, y los ids de texto, booleanos, arreglo y objeto con cruces que traen el mismo valor. Una cuarta, M42, era equivalente en su primera forma (usaba `this` con respaldo en la función global) y se reemplazó por una que sí depende de `this`, y ya muere. Seis más (M46 a M51) las encontró el juez en su revisión: sobrevivían a las 55 anteriores porque todas las pruebas usaban identificadores enteros, positivos, únicos y crecientes en el orden de la hoja. Se resolvieron con una comprobación nueva en X.82, con identificadores fuera de orden, repetidos, 0, negativos, fraccionarios y -0, todos marcados, que fija que el orden de cada lista es el de la hoja y no el de los identificadores, que cada variable decide su marca por separado, que la comparación es === y que cuentaMarcas cuenta las variables marcadas. Después se repitió toda la tanda con las pruebas finales; la tabla es la de esa repetición. No existe M44: se descartó antes de correrla porque estaba mal formulada.
+
+| Id | Qué se cambió | Resultado | Pruebas que la matan |
+|---|---|---|---|
+| M1 | corte fijo en 2.4 | Muerta | PA.3, PA.10, X.80, PA.13 |
+| M2 | corte fijo en 2.6 | Muerta | PA.3, PA.10, X.80, X.81, PA.13, PA.24, X.82 |
+| M3 | ladoDelCorte con "mayor que" 2.5 (el 2.5 pasa a limitaciones y riesgos) | Muerta | PA.10, X.80, X.81, PA.13, PA.24, X.82 |
+| M4 | un factor sin clasificación contado como bajo | Muerta | PA.13, PA.24, X.82 |
+| M5 | una clasificación de texto contada como alta | Muerta | X.82 |
+| M6 | un factor con clasificación 0 omitido | Muerta | X.82 |
+| M7 | un factor con clasificación 7 omitido | Muerta | X.82 |
+| M7b | un factor con clasificación negativa omitido | Muerta | X.82 |
+| M8 | fortalezas de calcularVariables leídas desde el EFE | Muerta | PA.13, PA.24, X.82 |
+| M9 | limitaciones y riesgos de calcularVariables intercambiados | Muerta | PA.13, PA.24, X.82 |
+| M10 | oportunidades de calcularVariables leídas desde el EFI | Muerta | PA.13, X.82 |
+| M11 | numeración desde 0 | Muerta | PA.13, PA.23, PA.24, X.82 |
+| M12 | numeración renumerada al saltar los factores sin clasificación | Muerta | PA.13, X.82 |
+| M13 | cuenta distinta del largo de la lista (calcularVariables) | Muerta | PA.13, PA.24, X.82 |
+| M13b | cuenta distinta del largo de la lista (calcularFLOR) | Muerta | PA.23, PA.24, X.82 |
+| M14 | orden invertido en todas las listas | Muerta | PA.13, PA.23, PA.24, X.82 |
+| M14b | orden invertido solo en calcularVariables | Muerta | PA.13, PA.24, X.82 |
+| M15 | corte tomado del umbral rojo de la hoja | Muerta | PA.13, PA.24 |
+| M16 | marcada por posición en lugar de por id | Muerta | PA.23, PA.24, X.82 |
+| M17 | marcada con igualdad flexible (==), de modo que "5" marque el 5 | Muerta | X.82 |
+| M17b | marcada con igualdad flexible y sin exigir que el id sea un número | Muerta | X.82 |
+| M18 | cuentaMarcas igual al largo de cruces | Muerta | PA.23, PA.24, X.82 |
+| M19 | cuentaMarcas cuenta también las marcas de factores ocultos | Muerta | PA.24, X.82 |
+| M20 | una marca de un factor que no existe cuenta | Muerta | PA.23, PA.24, X.82 |
+| M21 | los identificadores repetidos de cruces cuentan doble | Muerta | X.82 |
+| M22 | objetivo fijo en lugar del recibido | Muerta | PA.23, X.82 |
+| M23 | un factor sin id marcado cuando cruces contiene undefined | Muerta | X.82 |
+| M23b | un factor con id null marcado cuando cruces contiene null | Muerta | X.82 |
+| M24 | calcularFLOR ordena cruces | Muerta | PA.24, X.82 |
+| M24b | calcularFLOR agrega un elemento a cruces | Muerta | PA.24, X.82 |
+| M25 | calcularVariables quita un elemento de efi | Muerta | PA.13, PA.24, X.82 |
+| M25b | calcularVariables agrega un elemento a efi | Muerta | X.82 |
+| M25c | calcularFLOR modifica las descripciones del EFE | Muerta | X.82 |
+| M26 | id devuelto como el número de renglón | Muerta | PA.23, PA.24, X.82 |
+| M27 | numero devuelto como el id | Muerta | PA.23, PA.24, X.82 |
+| M28 | oportunidades y riesgos de calcularFLOR intercambiados | Muerta | PA.23, PA.24, X.82 |
+| M28b | fortalezas y limitaciones de calcularFLOR intercambiadas | Muerta | PA.23, PA.24, X.82 |
+| M29 | una hoja que no es un objeto lanza un error | Muerta | X.82 |
+| M29b | una hoja con factores que no es un arreglo lanza un error | Muerta | X.82 |
+| M30 | calcularFLOR que llama a calcularVariables en lugar de usar el ayudante | Muerta | X.82 |
+| M30b | calcularVariables que llama a calcularFLOR | Muerta | X.82 |
+| M31 | marcada sin exigir que el id sea finito (con includes, un NaN marca un NaN) | Muerta | X.82 |
+| M32 | marcada sin exigir que el id sea un número (un "5" de texto marca a un id "5") | Muerta | X.82 |
+| M33 | un renglón que no es un objeto no cuenta en la numeración | Muerta | X.82 |
+| M34 | calcularVariables devuelve ids en lugar de números de renglón | Muerta | PA.24, X.82 |
+| M35 | cruces convertido con Array.from (un objeto con forma de arreglo marca) | Muerta | X.82 |
+| M36 | objetivo convertido con Number | Muerta | X.82 |
+| M37 | objetivo undefined sustituido por null | Muerta | X.82 |
+| M38 | id undefined devuelto como undefined en lugar de null | Muerta | X.82 |
+| M39 | id null devuelto como 0 | Muerta | X.82 |
+| M40 | cuentaMarcas que cuenta solo las columnas del EFI | Muerta | PA.23, PA.24, X.82 |
+| M41 | calcularVariables que lee el umbral rojo y mueve una fortaleza a limitaciones | Muerta | PA.13 |
+| M42 | calcularVariables que depende de this | Muerta | X.82 |
+| M43 | una clasificación vacía tratada como 0 | Muerta | PA.13, PA.24, X.82 |
+| M45 | un id de texto numérico marca el id numérico | Muerta | X.82 |
+| M46 | calcularFLOR ordena las variables de cada columna por id en lugar del orden de la hoja | Muerta | X.82 |
+| M47 | calcularVariables ordena los números de cada lista por id en lugar del orden de la hoja | Muerta | X.82 |
+| M48 | cuentaMarcas deduplica por id (dos factores con el mismo id cuentan una sola vez) | Muerta | X.82 |
+| M49 | marcada con Object.is en lugar de === (un 0 de cruces no marca a un id -0) | Muerta | X.82 |
+| M50 | marcada exige un id mayor que 0 (el 0 y los negativos no se marcan) | Muerta | X.82 |
+| M51 | marcada exige un id entero (un id fraccionario no se marca) | Muerta | X.82 |
+
+Zona horaria: este bloque no trata fechas (CD26 pide las cuatro zonas en los bloques 4, 6 y 13) y el Motor de diagnóstico no usa `Date`, así que no se repitió la suite por zonas.
+
+Contraste adicional. Un script escrito aparte, desde las reglas de CD31 a CD33 y sin leer el código de `index.html`, generó 20000 pares de hojas y de listas de cruces al azar (números, textos con coma, vacíos, `null`, `undefined`, `NaN`, infinitos, booleanos, arreglos, objetos, renglones que no son objetos y hojas que no son objetos) y comparó el resultado de `calcularVariables` y de `calcularFLOR` con el de su propia referencia: cero diferencias, y las entradas no cambiaron en ningún caso.
+
+Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin BOM y en UTF-8 válido; el texto agregado tiene cero rayas largas (U+2014), cero rayas cortas (U+2013), cero barras con espacios como conector, cero de la combinación de la conjunción y la barra, cero emojis y ninguna palabra de la lista de datos reservados del proyecto, que no deben ir en un repositorio público; los cercos de código de este documento siguen en 168, un número par, y este bloque no agrega ninguno; `node --check` sobre el script de `index.html` (extraído con el mismo método que usa `cargarApp`) no da errores; y `git status` muestra solo los tres archivos.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos de este bloque siguen la numeración de la Construction I y del bloque 1, que llegó al 39, así que el primero libre es el 40.
+
+Este bloque no agrega ningún punto nuevo: los criterios de la sección anterior son de diseño y no dependen de un dato del libro ni de la profesora. El punto 33 sigue abierto; este bloque aplicó dos de sus detalles, (i) y (j), con CD31 sin resolverlos (que `cruces` sea la lista de identificadores de factor marcados del objetivo, y que `efi` y `efe` sean los objetos de hoja de `datos.PE.parteA`). El punto 35 sigue abierto: este bloque no agrega ninguna función de la Vista. El [VERIFICAR] de E12 (que un factor sin clasificación numérica no aparezca en ninguna lista, porque la consulta del libro no se recuperó) se aplicó tal como está y sigue marcado. Los puntos 22 a 24, 37 y 38 siguen como los dejó la Construction I (CD29).
