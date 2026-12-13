@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -8561,6 +8561,494 @@ prueba('X.83', 'Pureza, objetos parciales y datos inválidos de calcularValidaci
     MotorCalculo.calcularFinales = originales.f;
     MotorCalculo.calcularEstadoFinal = originales.e;
   }
+});
+
+// Módulo 5, Parte A, Validador (Construction II, commit 4 de 13): el campo "umbral" de validarEntrada y listarAdvertencias. Los valores esperados se
+// transcriben a mano de las pruebas PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35 y de las reglas E2, E4, E8, E10, E13, E16 y E19 de
+// VUP.md; no se derivan de la aplicación. Cada entrada esperada se escribe codigo:indice:participante:campo, con null donde corresponda, y el nivel es
+// "advertencia" salvo en fechaNoExiste y umbralInvalido, que son "error". El orden de la lista es parte de lo que se comprueba.
+const NIVELES_ERROR_PE = ['fechaNoExiste', 'umbralInvalido'];
+const advPE = (hoja, nivel, codigo, indice, participante, campo) => ({ hoja, nivel, codigo, indice, participante, campo });
+const avisosPE = (hoja, datos) => Validador.listarAdvertencias(hoja, datos).advertencias;
+const lisPE = (hoja, ...entradas) => entradas.map((entrada) => {
+  const [codigo, indice, participante, campo] = entrada.split(':');
+  return advPE(hoja, NIVELES_ERROR_PE.includes(codigo) ? 'error' : 'advertencia', codigo,
+    indice === 'null' ? null : Number(indice), participante === 'null' ? null : Number(participante), campo === 'null' ? null : campo);
+});
+const HOJAS_EVAL_PE = ['mision', 'vision', 'efi', 'efe'];
+const bloqueEvalPE = (hoja, lista, extra) => {
+  const bloque = Object.assign({ texto: '', umbrales: {}, votos: [] }, extra || {});
+  bloque[hoja === 'mision' || hoja === 'vision' ? 'criterios' : 'factores'] = lista;
+  return { [hoja]: bloque };
+};
+// Un renglón se escribe [descripción, peso, clasificación].
+const bloqueFilasPE = (hoja, filas, extra) => bloqueEvalPE(hoja, filas.map(([descripcion, peso, clasificacion], k) => ({ id: k + 1, descripcion, peso, clasificacion })), extra);
+// Un valor se escribe [nombre, descripción, calificación].
+const listaValoresPE = (filas, extra) => ({ valores: Object.assign({ lista: filas.map(([nombre, descripcion, calificacion], k) => ({ id: k + 1, nombre, descripcion, calificacion })), votos: [] }, extra || {}) });
+const fechaPE = (valor) => ({ identidad: { fechaFundacion: valor } });
+const datosTextosPE = (hoja, textos) => ({ [hoja]: textos.map((t, k) => ({ id: k + 1, texto: t })) });
+const textosAvisosPE = (hoja, cortas) => lisPE(hoja, ...cortas.map((c) => c + ':null:texto'));
+const HOJAS_PE = ['informacion', 'mision', 'vision', 'valores', 'efi', 'efe', 'objetivosEstrategicos', 'adnMision', 'adnVision', 'respuestas', 'finales'];
+// Los casos de texto de los objetivos estratégicos (X.89), que X.90 repite en las dos listas de ADN. U+00A0 no es de los cuatro caracteres que se recortan.
+const CASOS_TEXTOS_PE = [
+  [['Optimizar los procesos internos', '  optimizar los procesos internos '], ['textoRepetido:0', 'textoRepetido:1']],
+  [[''], ['sinDescripcion:0']],
+  [['A', 'a'], ['textoRepetido:0', 'textoRepetido:1']],
+  [['A', 'B'], []],
+  [['A', 'a', 'A'], ['textoRepetido:0', 'textoRepetido:1', 'textoRepetido:2']],
+  [['A', '', '', 'a'], ['textoRepetido:0', 'sinDescripcion:1', 'sinDescripcion:2', 'textoRepetido:3']],
+  [['', ''], ['sinDescripcion:0', 'sinDescripcion:1']],
+  [['   ', '\t'], ['sinDescripcion:0', 'sinDescripcion:1']],
+  [['Á', 'á'], ['textoRepetido:0', 'textoRepetido:1']],
+  [['a', 'á'], []],
+  [['A B', 'A  B'], []],
+  [['A ', 'A'], []],
+  [[' ', ' '], ['textoRepetido:0', 'textoRepetido:1']],
+  [['I', 'i'], ['textoRepetido:0', 'textoRepetido:1']],
+  [['x\n', ' X'], ['textoRepetido:0', 'textoRepetido:1']],
+  [['A\r', 'a'], ['textoRepetido:0', 'textoRepetido:1']],
+  [['\tA', 'a'], ['textoRepetido:0', 'textoRepetido:1']],
+  [[null, 5, undefined, {}, ['a']], ['sinDescripcion:0', 'sinDescripcion:1', 'sinDescripcion:2', 'sinDescripcion:3', 'sinDescripcion:4']]
+];
+
+prueba('X.84', 'Validador, campo umbral de validarEntrada: números mayores o iguales que 0, el 0, rechazos, contexto ignorado y campo desconocido (PA.7)', (esperar) => {
+  const ACEPTADO = { valido: true, mensaje: null };
+  const RECHAZO = { valido: false, mensaje: 'El umbral debe ser un número mayor o igual que 0.' };
+  const aceptan = ['0', '2', 0, 2, 2.5, '2.5', '2,5', ' 3 ', '0.0', '+1', '-0', 1000000000];
+  const rechazan = ['-1', -1, -0.001, '-0.5', 'abc', '', '   ', null, undefined, NaN, Infinity, -Infinity, 'Infinity', '1e3', true, [], {}, [2], '2 3', '1,2,3', '1.2.3'];
+  const contextos = [null, undefined, {}, { nivel: 'fuerte' }];
+  aceptan.forEach((valor) => contextos.forEach((contexto, c) => {
+    exactoPI(esperar, Validador.validarEntrada('umbral', valor, contexto), ACEPTADO, 'se acepta ' + String(valor) + ' con el contexto ' + c);
+  }));
+  rechazan.forEach((valor) => contextos.forEach((contexto, c) => {
+    exactoPI(esperar, Validador.validarEntrada('umbral', valor, contexto), RECHAZO, 'se rechaza ' + String(valor) + ' con el contexto ' + c);
+  }));
+  exactoPI(esperar, Validador.validarEntrada('umbral', '0', null).valido, true, 'el 0 vale (PA.7)');
+  exactoPI(esperar, Validador.validarEntrada('umbral', '-1', null).valido, false, '"-1" se rechaza (PA.7)');
+  exactoPI(esperar, Validador.validarEntrada('umbral', 'abc', null).valido, false, '"abc" se rechaza (PA.7)');
+  ['umbrales', 'Umbral', ''].forEach((campo) => {
+    exactoPI(esperar, Validador.validarEntrada(campo, '2', null), { valido: false, mensaje: 'Campo desconocido: ' + campo + '.' }, 'campo desconocido ' + JSON.stringify(campo));
+  });
+  exactoPI(esperar, Validador.validarEntrada.length, 3, 'validarEntrada sigue con tres parámetros');
+  // Concordancia con listarAdvertencias: un umbral guardado avisa exactamente cuando no se podría escribir.
+  aceptan.concat(rechazan).filter((valor) => valor !== undefined).forEach((valor) => {
+    const avisos = avisosPE('mision', { mision: { criterios: [], umbrales: { rojo: valor } } });
+    const invalido = avisos.some((aviso) => aviso.codigo === 'umbralInvalido');
+    exactoPI(esperar, invalido, !Validador.validarEntrada('umbral', valor, null).valido, 'concordancia con listarAdvertencias para ' + String(valor));
+  });
+});
+
+prueba('X.85', 'Validador, fecha de fundación de Información General: fechas que no existen, bisiestas, vacías y sin Date (PA.2)', (esperar) => {
+  const avisan = ['1998-02-30', '2023-02-29', '2100-02-29', '1900-02-29', '2024-04-31', '2024-13-01', '2024-00-10', '2024-01-00', '2024-01-32', '1998-3-15',
+    '15/03/1998', '1998/03/15', '1998-03-15 ', ' 1998-03-15', '98-03-15', '19980315', 19980315, true, 'abc', '2024-02-30', '2023-06-31', '2023-09-31',
+    '2023-11-31', '1998-02-3O'];
+  const noAvisan = ['1998-03-15', '2024-02-29', '2000-02-29', '1996-02-29', '2023-02-28', '2024-12-31', '1970-01-01', '9999-12-31', '1998-01-31', '2023-04-30',
+    '2023-06-30', '2023-09-30', '2023-11-30', '2024-03-31', '1600-02-29', '', '   ', '\t', null, undefined];
+  const revisar = (V, etiqueta) => {
+    const lista = (datos) => V.listarAdvertencias('informacion', datos).advertencias;
+    avisan.forEach((valor) => exactoPI(esperar, lista(fechaPE(valor)), [advPE('informacion', 'error', 'fechaNoExiste', null, null, 'fechaFundacion')], etiqueta + ': avisa ' + JSON.stringify(valor)));
+    noAvisan.forEach((valor) => exactoPI(esperar, lista(fechaPE(valor)), [], etiqueta + ': no avisa ' + JSON.stringify(valor)));
+    [undefined, null, {}, { identidad: null }, { identidad: 5 }].forEach((datos, k) => exactoPI(esperar, lista(datos), [], etiqueta + ': datos parciales ' + k));
+  };
+  revisar(Validador, 'con la aplicación');
+  // Sin reloj: en esta copia cualquier uso de Date (incluido Date.UTC) lanza una excepción y la prueba falla.
+  const sinReloj = cargarApp({ Date: function () { throw new Error('Date no permitido en el Validador'); } });
+  revisar(sinReloj.Validador, 'sin Date');
+  const otrosProblemas = { identidad: { fechaFundacion: '1998-02-30' }, mision: { criterios: [{ id: 1, descripcion: '' }], umbrales: { rojo: 'abc' } }, objetivosEstrategicos: [{ id: 1, texto: '' }], adnMision: [{ id: 2, texto: '', respuesta: 'x' }] };
+  exactoPI(esperar, avisosPE('informacion', otrosProblemas), [advPE('informacion', 'error', 'fechaNoExiste', null, null, 'fechaFundacion')], 'solo el aviso de la fecha aunque haya otros problemas');
+  HOJAS_PE.filter((hoja) => hoja !== 'informacion').forEach((hoja) => {
+    exactoPI(esperar, avisosPE(hoja, fechaPE('1998-02-30')), [], 'la fecha no avisa en la hoja ' + hoja);
+  });
+});
+
+prueba('X.86', 'Validador, pesos, suma de pesos y descripción en Misión, Visión, EFI y EFE (PA.5 y PA.6)', (esperar) => {
+  const SUMA = 'sumaPesosDistintaDe1:null:null:peso';
+  const casos = [
+    [[['C1', 2, 4], ['C2', 3, 3], ['C3', 5, 2]], [SUMA]],
+    [[['C1', 0.2, 4], ['C2', 0.3, 3], ['C3', 0.5, 2]], []],
+    [[['C1', 0.2, 4], ['C2', 0.2, 3]], [SUMA]],
+    [[['C1', 0.5, 4], ['C2', 0.5, 3]], []],
+    [[['C1', '', 4], ['C2', '', 3]], []],
+    [[['C1', 1, 4], ['C2', -1, 3]], ['pesoNegativo:1:null:peso', SUMA]],
+    [[['C1', 1, 4], ['C2', '', 3], ['C3', 3, 3]], [SUMA]],
+    [[['C1', 0.5, 4], ['C2', 'abc', 3], ['C3', 0.5, 3]], ['pesoNoNumerico:1:null:peso']],
+    [[['F1', 20, 4], ['F2', 15, 3], ['F3', 25, 2], ['F4', 20, 1], ['F5', 20, 4]], [SUMA]],
+    [[['F1', 0.2, 4], ['F2', 0.15, 3], ['F3', 0.25, 2], ['F4', 0.2, 1], ['F5', 0.2, 4]], []],
+    [[['C1', 0.5, 4], ['C2', 0.5, ''], ['C3', 'abc', 3]], ['pesoNoNumerico:2:null:peso']],
+    [[['C1', -0.5, 4], ['C2', 1.5, 4]], ['pesoNegativo:0:null:peso']],
+    [[['C1', 0.5, 4], ['', 0.5, 3]], ['sinDescripcion:1:null:descripcion']],
+    [[['   ', 0.5, 4], ['\t\n', 0.5, 4]], ['sinDescripcion:0:null:descripcion', 'sinDescripcion:1:null:descripcion']],
+    [[['a', '0,5', 4], ['b', ' 0.5 ', 4], ['c', null, 4], ['d', undefined, 4], ['e', -0, 4], ['f', '-0', 4], ['g', 0, 4]], []],
+    [[['a', Infinity, 4], ['b', NaN, 4], ['c', true, 4], ['d', '1e-1', 4], ['e', '-1', 4], ['f', [], 4], ['g', {}, 4]],
+      ['pesoNoNumerico:0:null:peso', 'pesoNoNumerico:1:null:peso', 'pesoNoNumerico:2:null:peso', 'pesoNoNumerico:3:null:peso', 'pesoNegativo:4:null:peso',
+        'pesoNoNumerico:5:null:peso', 'pesoNoNumerico:6:null:peso', SUMA]],
+    [[['a', 0.5, 3], ['b', 0.498, 3]], [SUMA]],
+    [[['a', 0.5, 3], ['b', 0.4996, 3]], []],
+    [[['a', 0.3333, 3], ['b', 0.3333, 3], ['c', 0.3334, 3]], []],
+    [[], []],
+    [[['C1', '   ', 4], ['C2', '\t', 3]], []],
+    [[['C1', 0.5, 4], ['C2', '  ', 3]], [SUMA]],
+    [[['C1', '', 4]], []],
+    [[['C1', 0.5, 4]], [SUMA]]
+  ];
+  HOJAS_EVAL_PE.forEach((hoja) => {
+    casos.forEach(([filas, esperados], k) => {
+      exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, filas)), lisPE(hoja, ...esperados), hoja + ', caso ' + k);
+    });
+    // Renglones que no son objetos equivalen a {}: cada uno avisa sinDescripcion y no hay pesos.
+    exactoPI(esperar, avisosPE(hoja, bloqueEvalPE(hoja, [null, 5, 'x', [], undefined])),
+      lisPE(hoja, 'sinDescripcion:0:null:descripcion', 'sinDescripcion:1:null:descripcion', 'sinDescripcion:2:null:descripcion', 'sinDescripcion:3:null:descripcion', 'sinDescripcion:4:null:descripcion'),
+      hoja + ', renglones que no son objetos');
+    // La descripción de un criterio o factor es la suya: el nombre no la sustituye, y lo que no es un texto no cuenta como descripción.
+    exactoPI(esperar, avisosPE(hoja, bloqueEvalPE(hoja, [{ id: 1, nombre: 'Solo nombre', descripcion: '', peso: 1, clasificacion: 3 }])), lisPE(hoja, 'sinDescripcion:0:null:descripcion'), hoja + ', el nombre no sustituye a la descripción');
+    exactoPI(esperar, avisosPE(hoja, bloqueEvalPE(hoja, [5, true, null, {}, ['a']].map((d) => ({ descripcion: d })))), lisPE(hoja, 'sinDescripcion:0:null:descripcion', 'sinDescripcion:1:null:descripcion', 'sinDescripcion:2:null:descripcion', 'sinDescripcion:3:null:descripcion', 'sinDescripcion:4:null:descripcion'), hoja + ', descripciones que no son texto');
+    // Un arreglo disperso se recorre por posición: los huecos son renglones vacíos.
+    const disperso = new Array(3);
+    disperso[1] = { descripcion: 'x' };
+    exactoPI(esperar, avisosPE(hoja, bloqueEvalPE(hoja, disperso)), lisPE(hoja, 'sinDescripcion:0:null:descripcion', 'sinDescripcion:2:null:descripcion'), hoja + ', arreglo disperso');
+  });
+  // Los avisos de una hoja no aparecen en otra: Misión con avisos y las otras tres vacías.
+  const soloMision = bloqueFilasPE('mision', [['', 'abc', 7], ['C2', 2, 3]]);
+  exactoPI(esperar, avisosPE('mision', soloMision).length > 0, true, 'Misión tiene avisos');
+  ['vision', 'efi', 'efe'].forEach((hoja) => exactoPI(esperar, avisosPE(hoja, soloMision), [], 'la hoja ' + hoja + ' no hereda los avisos de Misión'));
+});
+
+prueba('X.87', 'Validador, clasificación, calificación y votos fuera de rango en las cinco hojas (PA.20 i a iv)', (esperar) => {
+  const CLASIFICACION = 'clasificacionInvalida:0:null:clasificacion';
+  const noAvisanC = ['', '   ', null, undefined, 1, 2.5, 4, '3,5', 3.67, 1.0, '1', ' 4 ', '4'];
+  const avisanC = [7, 0, 5, 4.0001, 0.999, -1, NaN, Infinity, 'abc', '7', 'x', true, [], {}];
+  HOJAS_EVAL_PE.forEach((hoja) => {
+    noAvisanC.forEach((c) => exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [['C', 1, c]])), [], hoja + ': la clasificación ' + String(c) + ' no avisa'));
+    avisanC.forEach((c) => exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [['C', 1, c]])), lisPE(hoja, CLASIFICACION), hoja + ': la clasificación ' + String(c) + ' avisa'));
+    exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [['C', 0.5, 7]])), lisPE(hoja, CLASIFICACION, 'sumaPesosDistintaDe1:null:null:peso'), hoja + ': PA.20 (i), clasificación 7');
+    exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [['C', 0.5, 0]])), lisPE(hoja, CLASIFICACION, 'sumaPesosDistintaDe1:null:null:peso'), hoja + ': PA.20 (ii), clasificación 0');
+  });
+  // Valores: calificación de 1 a 5.
+  const calificaciones = [5, 4.5, 1, 3, 5.5, 0, 6, 'x', 0.99, '', null, 'abc', '5', '6'];
+  exactoPI(esperar, avisosPE('valores', listaValoresPE(calificaciones.map((c, k) => ['V' + k, '', c]))),
+    lisPE('valores', 'clasificacionInvalida:4:null:calificacion', 'clasificacionInvalida:5:null:calificacion', 'clasificacionInvalida:6:null:calificacion',
+      'clasificacionInvalida:7:null:calificacion', 'clasificacionInvalida:8:null:calificacion', 'clasificacionInvalida:11:null:calificacion', 'clasificacionInvalida:13:null:calificacion'),
+    'calificaciones de Valores');
+  // Votos, con un criterio ['C', 1, 3] y un participante con el voto v en la posición 0.
+  const VOTO = 'votoFueraDeRango:0:0:voto';
+  const noAvisanV = [1, 4, 2.5, 3.67, '3,5', '', null, undefined, 'abc', NaN, Infinity, true, '   '];
+  const avisanV = [0, 5, 0.5, 4.0001, -1, '9', '5', 0.999];
+  HOJAS_EVAL_PE.forEach((hoja) => {
+    noAvisanV.forEach((v) => exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [['C', 1, 3]], { votos: [[v]] })), [], hoja + ': el voto ' + String(v) + ' no avisa'));
+    avisanV.forEach((v) => exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [['C', 1, 3]], { votos: [[v]] })), lisPE(hoja, VOTO), hoja + ': el voto ' + String(v) + ' avisa'));
+  });
+  [[5, []], [6, [VOTO]], [0, [VOTO]]].forEach(([v, esperados]) => {
+    exactoPI(esperar, avisosPE('valores', listaValoresPE([['V', '', 3]], { votos: [[v]] })), lisPE('valores', ...esperados), 'Valores: el voto ' + v + ' (rango de 1 a 5)');
+  });
+  const dos = [['C1', 0.5, 3], ['C2', 0.5, 3]];
+  exactoPI(esperar, avisosPE('mision', bloqueFilasPE('mision', dos, { votos: [[4, 3], [9, 2]] })), lisPE('mision', 'votoFueraDeRango:0:1:voto'), 'PA.20 (iii): el 9 del segundo participante');
+  exactoPI(esperar, avisosPE('mision', bloqueFilasPE('mision', dos, { votos: [[9, 9], [9, 9]] })),
+    lisPE('mision', 'votoFueraDeRango:0:0:voto', 'votoFueraDeRango:0:1:voto', 'votoFueraDeRango:1:0:voto', 'votoFueraDeRango:1:1:voto'), 'primero por renglón y dentro de cada renglón por participante');
+  const votosRaros = [[undefined, 9], 'x', [0, 5, 9]];
+  delete votosRaros[0][0];
+  exactoPI(esperar, avisosPE('mision', bloqueFilasPE('mision', dos, { votos: votosRaros })),
+    lisPE('mision', 'votoFueraDeRango:0:2:voto', 'votoFueraDeRango:1:0:voto', 'votoFueraDeRango:1:2:voto'), 'huecos, participantes que no son arreglos y votos de más');
+  exactoPI(esperar, avisosPE('mision', bloqueFilasPE('mision', [['C', 1, 3]], { votos: [[3, 9]] })), [], 'un voto en una posición sin renglón no avisa');
+  const conHueco = new Array(2);
+  conHueco[1] = [9];
+  exactoPI(esperar, avisosPE('mision', bloqueFilasPE('mision', [['C', 1, 3]], { votos: conHueco })), lisPE('mision', 'votoFueraDeRango:0:1:voto'), 'un hueco en la lista de participantes cuenta como un participante sin votos');
+  exactoPI(esperar, avisosPE('efi', bloqueFilasPE('efi', [['f', 1, 4]], { votos: [[4], [5], [0], [3.5]] })), lisPE('efi', 'votoFueraDeRango:0:1:voto', 'votoFueraDeRango:0:2:voto'), 'EFI con cuatro participantes');
+  exactoPI(esperar, avisosPE('mision', bloqueFilasPE('mision', [['C', 1, 3]], { votos: [['abc']] })), [], 'PA.20 (iv): un voto de texto no avisa');
+  // Orden completo de las entradas de una hoja (CD46).
+  exactoPI(esperar, avisosPE('mision', bloqueFilasPE('mision', [['', 'abc', 7], ['ok', 0.5, 3]], { votos: [[9, 3]], umbrales: { rojo: 3, amarillo: 2, verde: 1 } })),
+    lisPE('mision', 'sinDescripcion:0:null:descripcion', 'pesoNoNumerico:0:null:peso', 'clasificacionInvalida:0:null:clasificacion', 'votoFueraDeRango:0:0:voto',
+      'sumaPesosDistintaDe1:null:null:peso', 'umbralesFueraDeOrden:null:null:null'), 'orden completo de Misión');
+  exactoPI(esperar, avisosPE('valores', listaValoresPE([['Respeto', '', 3], ['', '', 6], ['', 'x', 'abc'], ['  ', '\t', 0]], { votos: [[5, 6, 7, 1], [0, 5, 'a', '']], umbrales: { rojo: 'abc' } })),
+    lisPE('valores', 'votoFueraDeRango:0:1:voto', 'sinDescripcion:1:null:descripcion', 'clasificacionInvalida:1:null:calificacion', 'votoFueraDeRango:1:0:voto',
+      'clasificacionInvalida:2:null:calificacion', 'votoFueraDeRango:2:0:voto', 'sinDescripcion:3:null:descripcion', 'clasificacionInvalida:3:null:calificacion'), 'orden completo de Valores');
+});
+
+prueba('X.88', 'Validador, umbrales inválidos y fuera de orden (PA.7 y PA.20 v)', (esperar) => {
+  const FUERA = 'umbralesFueraDeOrden:null:null:null';
+  const casos = [
+    [{ rojo: 3, amarillo: 2, verde: 1 }, [FUERA]],
+    [{ rojo: 2, amarillo: 3, verde: 4 }, []],
+    [{ rojo: 2.5, amarillo: 3, verde: 3.5 }, []],
+    [{ rojo: 0, amarillo: 0, verde: 0 }, []],
+    [{ rojo: 3, amarillo: 3, verde: 3 }, []],
+    [{ rojo: 2, amarillo: 1.9, verde: 5 }, [FUERA]],
+    [{ rojo: 1, amarillo: 5, verde: 4 }, [FUERA]],
+    [{ rojo: 'abc', amarillo: 3, verde: 3.5 }, ['umbralInvalido:null:null:rojo']],
+    [{ rojo: 'abc', amarillo: 2, verde: 3.5 }, ['umbralInvalido:null:null:rojo', FUERA]],
+    [{ rojo: 2.5, amarillo: 'x', verde: 'y' }, ['umbralInvalido:null:null:amarillo', 'umbralInvalido:null:null:verde']],
+    [{ rojo: null }, ['umbralInvalido:null:null:rojo']],
+    [{ rojo: '' }, ['umbralInvalido:null:null:rojo']],
+    [{ rojo: -1, amarillo: -2, verde: -3 }, ['umbralInvalido:null:null:rojo', 'umbralInvalido:null:null:amarillo', 'umbralInvalido:null:null:verde']],
+    [{ rojo: Infinity }, ['umbralInvalido:null:null:rojo']],
+    [{ rojo: NaN }, ['umbralInvalido:null:null:rojo']],
+    [{ rojo: true }, ['umbralInvalido:null:null:rojo']],
+    [{ rojo: '2,5' }, []],
+    [{ rojo: 5 }, [FUERA]],
+    [{ amarillo: 2 }, [FUERA]],
+    [{ verde: 3 }, []],
+    [{ verde: 2.9 }, [FUERA]],
+    [{ rojo: -1, amarillo: 1, verde: 2 }, ['umbralInvalido:null:null:rojo', FUERA]],
+    [{ amarillo: 2.8 }, []],
+    [{ amarillo: 3.2 }, []],
+    [{ amarillo: 3.6 }, [FUERA]],
+    [{ amarillo: 2.4 }, [FUERA]],
+    [{ rojo: 'abc', amarillo: 2.8 }, ['umbralInvalido:null:null:rojo']],
+    [{ verde: 'abc', amarillo: 3.2 }, ['umbralInvalido:null:null:verde']],
+    [{ rojo: undefined }, []],
+    [{}, []]
+  ];
+  HOJAS_EVAL_PE.forEach((hoja) => {
+    casos.forEach(([umbrales, esperados], k) => {
+      exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [], { umbrales })), lisPE(hoja, ...esperados), hoja + ', caso de umbrales ' + k);
+    });
+    [null, [], 5].forEach((umbrales, k) => exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [], { umbrales })), [], hoja + ', umbrales que no son un objeto ' + k));
+    const sinClave = bloqueEvalPE(hoja, []);
+    delete sinClave[hoja].umbrales;
+    exactoPI(esperar, avisosPE(hoja, sinClave), [], hoja + ', sin la clave umbrales');
+    exactoPI(esperar, avisosPE(hoja, {}), [], hoja + ', datos vacíos');
+    // Con dos criterios cuya suma es 0.4, los avisos de la suma van antes que los de los umbrales.
+    const dosCriterios = [['a', 0.2, 4], ['b', 0.2, 3]];
+    exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, dosCriterios, { umbrales: { rojo: 3, amarillo: 2, verde: 1 } })), lisPE(hoja, 'sumaPesosDistintaDe1:null:null:peso', FUERA), hoja + ', suma y umbrales fuera de orden');
+    exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, dosCriterios, { umbrales: { rojo: 'abc', amarillo: 3, verde: 3.5 } })), lisPE(hoja, 'sumaPesosDistintaDe1:null:null:peso', 'umbralInvalido:null:null:rojo'), hoja + ', suma y umbral inválido');
+  });
+  // Valores no lleva umbrales ni suma: cualquier umbral guardado se ignora.
+  exactoPI(esperar, avisosPE('valores', listaValoresPE([], { umbrales: { rojo: 'abc', amarillo: 1, verde: 0 } })), [], 'Valores ignora los umbrales');
+  exactoPI(esperar, avisosPE('valores', listaValoresPE([['V', 'd', 3]], { umbrales: { rojo: 3, amarillo: 2, verde: 1 } })), [], 'Valores ignora los umbrales fuera de orden');
+  const valoresConPeso = { valores: { lista: [{ id: 1, nombre: 'V', descripcion: 'd', calificacion: 3, peso: 'abc' }, { id: 2, nombre: 'W', descripcion: 'd', calificacion: 3, peso: -1 }, { id: 3, nombre: 'X', descripcion: 'd', calificacion: 3, peso: 5 }], votos: [] } };
+  exactoPI(esperar, avisosPE('valores', valoresConPeso), [], 'Valores ignora los pesos y la suma');
+  exactoPI(esperar, avisosPE('valores', { valores: { lista: [{ id: 1, nombre: 5, descripcion: null, calificacion: 3 }, { id: 2, nombre: true, descripcion: {}, calificacion: 3 }] } }), lisPE('valores', 'sinDescripcion:0:null:descripcion', 'sinDescripcion:1:null:descripcion'), 'Valores: un nombre y una descripción que no son texto no cuentan');
+  // Niveles.
+  exactoPI(esperar, avisosPE('mision', bloqueFilasPE('mision', [], { umbrales: { rojo: 'abc', amarillo: 2 } })).map((a) => [a.codigo, a.nivel]), [['umbralInvalido', 'error'], ['umbralesFueraDeOrden', 'advertencia']], 'niveles de los avisos de umbrales');
+  // Independencia: los umbrales inválidos de Misión no producen avisos en las otras hojas.
+  const soloMision = bloqueFilasPE('mision', [], { umbrales: { rojo: 'abc', amarillo: 1, verde: 0 } });
+  ['vision', 'efi', 'efe'].forEach((hoja) => exactoPI(esperar, avisosPE(hoja, soloMision), [], 'la hoja ' + hoja + ' no hereda los umbrales de Misión'));
+});
+
+prueba('X.89', 'Validador, objetivos estratégicos sin descripción o repetidos (PA.22)', (esperar) => {
+  CASOS_TEXTOS_PE.forEach(([textos, cortas], k) => {
+    exactoPI(esperar, avisosPE('objetivosEstrategicos', datosTextosPE('objetivosEstrategicos', textos)), textosAvisosPE('objetivosEstrategicos', cortas), 'objetivos, caso ' + k + ': ' + JSON.stringify(textos));
+  });
+  exactoPI(esperar, avisosPE('objetivosEstrategicos', { objetivosEstrategicos: [null, 'x', 5, 'a', { texto: 'A' }, { texto: 'a' }] }),
+    textosAvisosPE('objetivosEstrategicos', ['sinDescripcion:0', 'sinDescripcion:1', 'sinDescripcion:2', 'sinDescripcion:3', 'textoRepetido:4', 'textoRepetido:5']), 'renglones que no son objetos');
+  exactoPI(esperar, avisosPE('objetivosEstrategicos', { objetivosEstrategicos: new Array(3) }),
+    textosAvisosPE('objetivosEstrategicos', ['sinDescripcion:0', 'sinDescripcion:1', 'sinDescripcion:2']), 'arreglo disperso');
+  // Los textos de las otras listas no se mezclan con los objetivos.
+  exactoPI(esperar, avisosPE('objetivosEstrategicos', { objetivosEstrategicos: [{ texto: 'A' }], adnMision: [{ texto: 'a' }], adnVision: [{ texto: '' }] }), [], 'las listas de ADN no cuentan');
+});
+
+prueba('X.90', 'Validador, ADN de misión y de visión sin texto o repetidos (PA.25)', (esperar) => {
+  const par = { adnMision: [{ id: 1, texto: 'A' }, { id: 2, texto: ' a' }, { id: 3, texto: '' }], adnVision: [{ id: 4, texto: 'A' }] };
+  exactoPI(esperar, avisosPE('adnMision', par), textosAvisosPE('adnMision', ['textoRepetido:0', 'textoRepetido:1', 'sinDescripcion:2']), 'ADN de misión con repetidos y vacío');
+  exactoPI(esperar, avisosPE('adnVision', par), [], 'un solo ADN de visión no se compara con los de misión');
+  const otro = { adnMision: [{ texto: 'M' }], adnVision: [{ texto: 'B' }, { texto: 'b' }, { texto: 'C' }] };
+  exactoPI(esperar, avisosPE('adnMision', otro), [], 'ADN de misión sin avisos');
+  exactoPI(esperar, avisosPE('adnVision', otro), textosAvisosPE('adnVision', ['textoRepetido:0', 'textoRepetido:1']), 'ADN de visión con repetidos');
+  const mismos = { adnMision: [{ texto: 'A' }, { texto: 'B' }], adnVision: [{ texto: 'A' }, { texto: 'B' }] };
+  exactoPI(esperar, [avisosPE('adnMision', mismos), avisosPE('adnVision', mismos)], [[], []], 'la misma lista en las dos: independientes');
+  const invalida = { adnMision: [{ texto: 't', respuesta: 'TAL VEZ' }], adnVision: [{ texto: 't', respuesta: 'TAL VEZ' }] };
+  exactoPI(esperar, [avisosPE('adnMision', invalida), avisosPE('adnVision', invalida)], [[], []], 'una respuesta inválida no avisa en las hojas de texto');
+  // Los casos de texto de los objetivos dan lo mismo en las dos listas de ADN, con el nombre de la hoja en las entradas.
+  ['adnMision', 'adnVision'].forEach((hoja) => {
+    CASOS_TEXTOS_PE.forEach(([textos, cortas], k) => {
+      exactoPI(esperar, avisosPE(hoja, datosTextosPE(hoja, textos)), textosAvisosPE(hoja, cortas), hoja + ', caso de texto ' + k + ': ' + JSON.stringify(textos));
+    });
+  });
+});
+
+prueba('X.91', 'Validador, respuestas de ADN que no son SÍ ni NO (PA.27 y PA.35 iv)', (esperar) => {
+  const adn = (respuestas) => respuestas.map((respuesta, k) => ({ id: k + 1, texto: 't', respuesta }));
+  const respuestas = (mision, vision) => avisosPE('respuestas', { adnMision: adn(mision), adnVision: adn(vision) });
+  exactoPI(esperar, respuestas(['SÍ', 'NO', 'SÍ'], ['NO', 'SÍ']), [], 'respuestas válidas');
+  exactoPI(esperar, respuestas(['', '', ''], ['', '']), [], 'PA.27: sin responder no avisa');
+  exactoPI(esperar, respuestas([], []), [], 'sin ADN');
+  exactoPI(esperar, respuestas(['x', 'SÍ', 'y'], ['z']), lisPE('respuestas', 'respuestaInvalida:0:null:adnMision', 'respuestaInvalida:2:null:adnMision', 'respuestaInvalida:0:null:adnVision'), 'primero misión y luego visión');
+  exactoPI(esperar, respuestas(['SÍ', 'NO', 'TAL VEZ'], ['NO', 'SÍ']), lisPE('respuestas', 'respuestaInvalida:2:null:adnMision'), 'PA.35 (iv): TAL VEZ');
+  ['TAL VEZ', 'sí', 'SI', 'Sí', ' SÍ', 'SÍ ', 'no', 'NO ', true, null, 0, 1, 'SÍ', [], {}].forEach((r) => {
+    exactoPI(esperar, respuestas([r], []), lisPE('respuestas', 'respuestaInvalida:0:null:adnMision'), 'en misión avisa ' + JSON.stringify(r));
+    exactoPI(esperar, respuestas([], [r]), lisPE('respuestas', 'respuestaInvalida:0:null:adnVision'), 'en visión avisa ' + JSON.stringify(r));
+  });
+  // Una respuesta de solo espacios en blanco no es "" y no se recorta (CD50): avisa. El tercer valor es U+00A0, escrito con su escape.
+  ['   ', '\t', '\u00a0'].forEach((r) => {
+    exactoPI(esperar, respuestas([r], []), lisPE('respuestas', 'respuestaInvalida:0:null:adnMision'), 'en misión avisa ' + JSON.stringify(r));
+    exactoPI(esperar, respuestas([], [r]), lisPE('respuestas', 'respuestaInvalida:0:null:adnVision'), 'en visión avisa ' + JSON.stringify(r));
+  });
+  exactoPI(esperar, avisosPE('respuestas', { adnMision: [{ id: 1, texto: 't' }, null, 5], adnVision: [] }),
+    lisPE('respuestas', 'respuestaInvalida:0:null:adnMision', 'respuestaInvalida:1:null:adnMision', 'respuestaInvalida:2:null:adnMision'), 'sin la clave respuesta y renglones que no son objetos');
+  exactoPI(esperar, avisosPE('respuestas', { adnMision: new Array(2), adnVision: [] }), lisPE('respuestas', 'respuestaInvalida:0:null:adnMision', 'respuestaInvalida:1:null:adnMision'), 'arreglo disperso');
+  exactoPI(esperar, avisosPE('respuestas', { adnMision: [{ id: 1, texto: '', respuesta: 'SÍ' }], adnVision: [{ id: 2, texto: '', respuesta: 'NO' }] }), [], 'esta hoja no lleva avisos de texto');
+  // La respuesta inválida se conserva.
+  const original = { adnMision: [{ id: 1, texto: 't', respuesta: 'TAL VEZ' }], adnVision: [] };
+  const foto = JSON.stringify(original);
+  avisosPE('respuestas', original);
+  exactoPI(esperar, JSON.stringify(original), foto, 'la respuesta inválida se conserva');
+  exactoPI(esperar, avisosPE('respuestas', original).map((a) => a.nivel), ['advertencia'], 'el nivel es advertencia');
+});
+
+prueba('X.92', 'Validador, objetivos finales sin descripción, con su coincidencia con calcularFinales (PA.28 viii y PA.30 g)', (esperar) => {
+  const desdeBase = (e) => ({ objetivosEstrategicos: e.objetivos, adnMision: e.adn.mision, adnVision: e.adn.vision, alineamientos: e.alineamientos });
+  const conBase = (cambio) => { const p = desdeBase(baseH3PE()); cambio(p); return p; };
+  const todas = (p, respuesta) => { p.adnMision.forEach((a) => { a.respuesta = respuesta; }); p.adnVision.forEach((a) => { a.respuesta = respuesta; }); };
+  const SIN = (k) => 'sinDescripcion:' + k + ':null:texto';
+  const adnNo = [{ id: 17, texto: 'x', respuesta: 'NO' }];
+  const casos = [
+    ['estado base', conBase(() => {}), []],
+    ['OE1 vacío', conBase((p) => { p.objetivosEstrategicos[0].texto = ''; }), [SIN(0)]],
+    ['OE2 vacío', conBase((p) => { p.objetivosEstrategicos[1].texto = ''; }), [SIN(1)]],
+    ['OE3 vacío (no es final)', conBase((p) => { p.objetivosEstrategicos[2].texto = ''; }), []],
+    ['OE4 vacío', conBase((p) => { p.objetivosEstrategicos[3].texto = ''; }), [SIN(2)]],
+    ['AM1 vacío', conBase((p) => { p.adnMision[0].texto = ''; }), [SIN(3)]],
+    ['AM2 vacío (tiene NO)', conBase((p) => { p.adnMision[1].texto = ''; }), []],
+    ['AM3 vacío', conBase((p) => { p.adnMision[2].texto = ''; }), [SIN(4)]],
+    ['AV1 vacío (tiene NO)', conBase((p) => { p.adnVision[0].texto = ''; }), []],
+    ['AV2 vacío', conBase((p) => { p.adnVision[1].texto = ''; }), [SIN(5)]],
+    ['OE1 con espacios', conBase((p) => { p.objetivosEstrategicos[0].texto = '   '; }), [SIN(0)]],
+    ['AM3 y AV2 vacíos', conBase((p) => { p.adnMision[2].texto = ''; p.adnVision[1].texto = '  \n'; }), [SIN(4), SIN(5)]],
+    ['cinco SÍ y AM2 vacío', conBase((p) => { todas(p, 'SÍ'); p.adnMision[1].texto = ''; }), [SIN(4)]],
+    ['cinco SÍ y AV1 vacío', conBase((p) => { todas(p, 'SÍ'); p.adnVision[0].texto = ''; }), [SIN(6)]],
+    ['cinco sin responder y OE4 vacío', conBase((p) => { todas(p, ''); p.objetivosEstrategicos[3].texto = ''; }), [SIN(2)]],
+    ['OE3 alineado con AM2 y OE3 y OE4 vacíos', conBase((p) => { p.alineamientos[15] = [18]; p.objetivosEstrategicos[2].texto = ''; p.objetivosEstrategicos[3].texto = ''; }), [SIN(2), SIN(3)]],
+    ['textos que no son texto', conBase((p) => { p.objetivosEstrategicos[0].texto = null; p.objetivosEstrategicos[1].texto = 5; p.adnMision[0].texto = undefined; }), [SIN(0), SIN(1), SIN(3)]],
+    ['W1: id de texto', { objetivosEstrategicos: [{ id: '13', texto: '' }], adnMision: [{ id: 17, texto: 'x', respuesta: 'NO' }], adnVision: [], alineamientos: { 13: [17] } }, []],
+    ['W2: id repetido', { objetivosEstrategicos: [{ id: 13, texto: '' }, { id: 13, texto: 'x' }], adnMision: [{ id: 17, texto: 'x', respuesta: 'NO' }], adnVision: [], alineamientos: { 13: [17] } }, [SIN(0)]],
+    ['W3: ADN sin id', { objetivosEstrategicos: [], adnMision: [{ texto: '', respuesta: 'SÍ' }], adnVision: [], alineamientos: {} }, [SIN(0)]],
+    ['W4: marcas que no son un arreglo', { objetivosEstrategicos: [{ id: 13, texto: '' }], adnMision: adnNo, adnVision: [], alineamientos: { 13: 'x' } }, []],
+    ['W5: ids 0 y -0', { objetivosEstrategicos: [{ id: 0, texto: '' }, { id: -0, texto: '' }], adnMision: [{ id: 5, texto: 'x', respuesta: '' }], adnVision: [], alineamientos: { 0: [5] } }, [SIN(0), SIN(1)]],
+    ['W6: marcas a un ADN que no existe o de texto', { objetivosEstrategicos: [{ id: 13, texto: '' }], adnMision: adnNo, adnVision: [], alineamientos: { 13: [99, '17'] } }, []],
+    ['W8: alineamientos que es un arreglo con propiedades de identificador', { objetivosEstrategicos: [{ id: 13, texto: '' }], adnMision: adnNo, adnVision: [], alineamientos: Object.assign([], { 13: [17] }) }, []],
+    ['W9: objetivo sin id', { objetivosEstrategicos: [{ texto: '' }], adnMision: adnNo, adnVision: [], alineamientos: { 13: [17] } }, []],
+    ['W7: llave heredada', { objetivosEstrategicos: [{ id: 13, texto: '' }], adnMision: adnNo, adnVision: [], alineamientos: Object.create({ 13: [17] }) }, []]
+  ];
+  const indicesDelMotor = (p) => MotorCalculo.calcularFinales(p.objetivosEstrategicos, { mision: p.adnMision, vision: p.adnVision }, p.alineamientos, [], {}).finales
+    .map((f, k) => (f.sinDescripcion ? k : null)).filter((k) => k !== null);
+  casos.forEach(([nombre, parteA, esperados]) => {
+    exactoPI(esperar, avisosPE('finales', parteA), lisPE('finales', ...esperados), 'finales, ' + nombre);
+    exactoPI(esperar, avisosPE('finales', parteA).map((a) => a.indice), indicesDelMotor(parteA), 'finales coincide con calcularFinales, ' + nombre);
+  });
+  // Una respuesta que no es exactamente SÍ no vuelve final al ADN, aunque se parezca (E18).
+  ['sí', 'SÍ ', ' SÍ', 'SI', 'Sí', 'SI\u0301', true, null, undefined, 1, 'TAL VEZ', []].forEach((respuesta, k) => {
+    const parteA = { objetivosEstrategicos: [], adnMision: [{ id: 1, texto: '', respuesta }], adnVision: [{ id: 2, texto: '', respuesta }], alineamientos: {} };
+    exactoPI(esperar, avisosPE('finales', parteA), [], 'una respuesta inexacta no vuelve final al ADN ' + k);
+    exactoPI(esperar, indicesDelMotor(parteA), [], 'el Motor coincide con la respuesta inexacta ' + k);
+  });
+  // Alineamientos ausentes o que no son un objeto: nadie está alineado y los ADN con NO no entran.
+  [undefined, null, 5, 'x', [], true].forEach((alineamientos, k) => {
+    const parteA = { objetivosEstrategicos: [{ id: 13, texto: '' }], adnMision: adnNo, adnVision: [], alineamientos };
+    exactoPI(esperar, avisosPE('finales', parteA), [], 'alineamientos que no son un objeto ' + k);
+    exactoPI(esperar, indicesDelMotor(parteA), [], 'el Motor coincide con alineamientos que no son un objeto ' + k);
+  });
+  exactoPI(esperar, avisosPE('finales', { objetivosEstrategicos: [{ id: 13, texto: '' }], adnMision: adnNo }), [], 'sin la clave alineamientos ni adnVision');
+});
+
+prueba('X.93', 'Validador, pureza, objetos parciales, hojas desconocidas, forma de las entradas y ninguna llamada a otros métodos', (esperar) => {
+  const congelar = (valor) => {
+    if (valor !== null && typeof valor === 'object' && !Object.isFrozen(valor)) { Object.freeze(valor); Object.values(valor).forEach(congelar); }
+    return valor;
+  };
+  const objetosDe = (valor, conjunto) => {
+    if (valor !== null && typeof valor === 'object' && !conjunto.has(valor)) { conjunto.add(valor); Object.values(valor).forEach((hijo) => objetosDe(hijo, conjunto)); }
+    return conjunto;
+  };
+  const crear = () => ({
+    identidad: { fechaFundacion: '1998-02-30' },
+    mision: { texto: '', criterios: [{ id: 1, descripcion: '', peso: 'abc', clasificacion: 7 }, { id: 2, descripcion: 'ok', peso: -1, clasificacion: 3 }], umbrales: { rojo: 3, amarillo: 2, verde: 'x' }, votos: [[9, 3], [0]] },
+    vision: { texto: '', criterios: [{ id: 1, descripcion: '', peso: 0.2, clasificacion: 'abc' }], umbrales: { rojo: -1 }, votos: [[7]] },
+    valores: { lista: [{ id: 1, nombre: '', descripcion: '', calificacion: 6 }], votos: [[7]] },
+    efi: { texto: '', factores: [{ id: 1, descripcion: '', peso: 2, clasificacion: 9 }], umbrales: {}, votos: [[0]] },
+    efe: { texto: '', factores: [{ id: 1, descripcion: 'f', peso: 'x', clasificacion: 0 }], umbrales: { amarillo: 1 }, votos: [[5]] },
+    objetivosEstrategicos: [{ id: 13, texto: 'A' }, { id: 14, texto: 'a' }, { id: 15, texto: '' }],
+    adnMision: [{ id: 17, texto: '', respuesta: 'TAL VEZ' }, { id: 18, texto: 'B', respuesta: 'SÍ' }],
+    adnVision: [{ id: 20, texto: 'C', respuesta: 'SÍ' }, { id: 21, texto: 'c', respuesta: 'NO' }],
+    alineamientos: { 13: [17], 14: [18], 15: [17] }
+  });
+  const estado = congelar(crear());
+  const foto = JSON.stringify(estado);
+  // (a) Firmas.
+  exactoPI(esperar, [Validador.listarAdvertencias.length, Validador.validarEntrada.length], [2, 3], 'cantidad de parámetros');
+  exactoPI(esperar, Object.keys(Validador), ['validar', 'validarPesos', 'validarRango', 'validarCamposVacios', 'validarEntrada', 'listarAdvertencias'], 'los métodos del Validador');
+  // (b) Pureza: con el estado congelado en profundidad ninguna de las once llamadas lanza ni cambia nada, y cada llamada devuelve objetos nuevos.
+  const delEstado = objetosDe(estado, new Set());
+  HOJAS_PE.forEach((hoja) => {
+    let primera = null, segunda = null, error = null;
+    try { primera = Validador.listarAdvertencias(hoja, estado); segunda = Validador.listarAdvertencias(hoja, estado); } catch (e) { error = e; }
+    exactoPI(esperar, error === null, true, hoja + ': no lanza con el estado congelado');
+    if (error !== null) return;
+    exactoPI(esperar, primera.advertencias.length > 0, true, hoja + ': el estado de la prueba produce al menos un aviso');
+    exactoPI(esperar, JSON.stringify(primera), JSON.stringify(segunda), hoja + ': dos llamadas dan lo mismo');
+    exactoPI(esperar, [primera !== segunda, primera.advertencias !== segunda.advertencias], [true, true], hoja + ': objetos distintos en cada llamada');
+    primera.advertencias.forEach((aviso, k) => {
+      exactoPI(esperar, [aviso !== segunda.advertencias[k], delEstado.has(aviso)], [true, false], hoja + ': la entrada ' + k + ' es nueva y no es parte del estado');
+    });
+    // (c) Forma de las entradas.
+    primera.advertencias.forEach((aviso, k) => {
+      exactoPI(esperar, Object.keys(aviso), ['hoja', 'nivel', 'codigo', 'indice', 'participante', 'campo'], hoja + ': claves de la entrada ' + k);
+      exactoPI(esperar, aviso.hoja, hoja, hoja + ': hoja de la entrada ' + k);
+      exactoPI(esperar, aviso.nivel, NIVELES_ERROR_PE.includes(aviso.codigo) ? 'error' : 'advertencia', hoja + ': nivel de la entrada ' + k);
+    });
+  });
+  exactoPI(esperar, JSON.stringify(estado), foto, 'el estado no cambió');
+  exactoPI(esperar, [Object.isFrozen(estado), Object.isFrozen(estado.mision.criterios[0])], [true, true], 'el estado sigue congelado');
+  // (d) Objetos parciales.
+  const VACIO = JSON.stringify({ advertencias: [] });
+  [undefined, null, 5, 'x', [], true, {}].forEach((datos, k) => HOJAS_PE.forEach((hoja) => {
+    const resultado = Validador.listarAdvertencias(hoja, datos);
+    exactoPI(esperar, [JSON.stringify(resultado), Array.isArray(resultado.advertencias)], [VACIO, true], hoja + ': datos ' + k + ' equivalen a vacío');
+  }));
+  // datos es parteA y no el estado completo: una clave PE con otra parteA dentro no se lee.
+  HOJAS_PE.forEach((hoja) => exactoPI(esperar, avisosPE(hoja, { PE: { parteA: crear() } }), [], hoja + ': datos con la forma del estado completo no se lee'));
+  ['mision', 'vision', 'valores', 'efi', 'efe', 'identidad', 'objetivosEstrategicos', 'adnMision', 'adnVision', 'alineamientos'].forEach((clave) => {
+    [null, 5, 'x', [], true].forEach((valor, k) => HOJAS_PE.forEach((hoja) => {
+      exactoPI(esperar, avisosPE(hoja, { [clave]: valor }), [], hoja + ': ' + clave + ' con un valor sin forma ' + k);
+    }));
+  });
+  [null, 5, 'x', {}, { length: 1, 0: [9] }].forEach((votos, k) => HOJAS_EVAL_PE.forEach((hoja) => {
+    exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [['C', 1, 3]], { votos })), [], hoja + ': votos que no son un arreglo ' + k);
+  }));
+  [null, 5, 'x', {}, undefined].forEach((participante, k) => HOJAS_EVAL_PE.forEach((hoja) => {
+    exactoPI(esperar, avisosPE(hoja, bloqueFilasPE(hoja, [['C', 1, 3]], { votos: [participante, participante] })), [], hoja + ': participantes que no son un arreglo ' + k);
+  }));
+  // (e) Hojas desconocidas: lanzan un Error (se comprueba el nombre, porque el código corre en otro contexto de vm).
+  ['PE', '', 'Mision', 'mision ', 'objetivos', null, undefined, 5, {}, [], true, 'constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf', ['mision']].forEach((hoja) => {
+    let error = null;
+    try { Validador.listarAdvertencias(hoja, estado); } catch (e) { error = e; }
+    exactoPI(esperar, error !== null && error.name === 'Error' && typeof error.message === 'string' && error.message.length > 0, true, 'la hoja ' + String(hoja) + ' lanza un Error con mensaje');
+  });
+  HOJAS_PE.forEach((hoja) => {
+    let error = null;
+    try { Validador.listarAdvertencias(hoja, undefined); } catch (e) { error = e; }
+    exactoPI(esperar, error, null, hoja + ': no lanza con datos undefined');
+  });
+  // (f) Sin this y sin llamadas a otros métodos.
+  const suelto = Validador.listarAdvertencias;
+  HOJAS_PE.forEach((hoja) => exactoPI(esperar, JSON.stringify(suelto(hoja, estado)), JSON.stringify(Validador.listarAdvertencias(hoja, estado)), hoja + ': llamada suelta'));
+  const llamadas = {};
+  const originales = [];
+  [Validador, MotorCalculo].forEach((objeto, o) => Object.keys(objeto).forEach((nombre) => {
+    if (typeof objeto[nombre] !== 'function' || (o === 0 && nombre === 'listarAdvertencias')) return;
+    const clave = (o === 0 ? 'Validador.' : 'MotorCalculo.') + nombre;
+    originales.push([objeto, nombre, objeto[nombre]]);
+    llamadas[clave] = 0;
+    objeto[nombre] = function (...argumentos) { llamadas[clave]++; return originales.find((x) => x[0] === objeto && x[1] === nombre)[2].apply(objeto, argumentos); };
+  }));
+  try {
+    HOJAS_PE.forEach((hoja) => Validador.listarAdvertencias(hoja, estado));
+    exactoPI(esperar, Object.keys(llamadas).length > 10, true, 'se espiaron los métodos de los dos componentes');
+    exactoPI(esperar, Object.keys(llamadas).filter((clave) => llamadas[clave] !== 0), [], 'ninguna de las once hojas llama a otro método');
+  } finally {
+    originales.forEach(([objeto, nombre, original]) => { objeto[nombre] = original; });
+  }
+  exactoPI(esperar, Object.keys(Validador), ['validar', 'validarPesos', 'validarRango', 'validarCamposVacios', 'validarEntrada', 'listarAdvertencias'], 'los métodos del Validador tras restaurar');
+  // (g) Escaneo del código nuevo de index.html (sin comentarios): sin Date, sin toLocale*, sin this, sin recorridos que salten huecos o cambien listas, sin otros componentes.
+  const inicioNuevo = html.indexOf('// PE: las once hojas con advertencias de listarAdvertencias');
+  const finNuevo = html.indexOf('    const Validador = {');
+  const inicioMetodo = html.indexOf('      listarAdvertencias(hoja, datos) {');
+  const finMetodo = html.indexOf('        return { advertencias };', inicioMetodo);
+  exactoPI(esperar, [inicioNuevo > 0, finNuevo > inicioNuevo, inicioMetodo > finNuevo, finMetodo > inicioMetodo], [true, true, true, true], 'se encontró el código nuevo');
+  const sinComentarios = (texto) => texto.split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  const codigoNuevo = sinComentarios(html.slice(inicioNuevo, finNuevo)) + '\n' + sinComentarios(html.slice(inicioMetodo, finMetodo));
+  ['toLocale', 'Date', 'forEach', '.map(', '.filter(', '.some(', '.every(', '.sort(', '.reverse(', '.splice(', 'this', 'Math.random', 'localStorage', 'document', 'Validador.', 'MotorCalculo', 'Persistencia', 'Vista'].forEach((prohibido) => {
+    exactoPI(esperar, codigoNuevo.includes(prohibido), false, 'el código nuevo no usa ' + prohibido);
+  });
+  exactoPI(esperar, html.slice(inicioMetodo, finMetodo).includes('Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PE, hoja)'), true, 'la hoja se despacha con hasOwnProperty');
 });
 
 // ---------------------------------------------------------------------------

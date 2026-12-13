@@ -9487,7 +9487,7 @@ Siguen la numeración de la Elaboration II, que llegó al 20. Cada uno lleva su 
 30. **Nombre repetido `ResultadoValidacion`.** El diagrama de clases daba a `validar` y a `calcularValidacion` el mismo tipo de retorno, `ResultadoValidacion`, con dos formas distintas. Resuelto en la segunda corrida (CD17): el tipo de retorno de `calcularValidacion` pasa a llamarse `ResultadoValidacionADN` y `validar` conserva `ResultadoValidacion`.
 31. **`validar` y la Parte A.** Si el `validar(matriz, datos)` general suma un caso `"PE"` que siempre devuelve válido, o si `evaluarPE` no lo llama. Razón: la Parte A no tiene un estado inválido que impida calcular (tercera precisión de los principios de la Elaboration II) y CD5 manda el error visible por `listarAdvertencias`; ningún texto dice qué hace `validar` con `"PE"`.
 32. **Criterios de CD8 que ninguna prueba fija.** Qué cuenta como "tiene datos" en cada hoja (la tabla de CD8 es una propuesta; solo el estado de la hoja final y las advertencias están fijados por pruebas); si el SÍ o NO de cada ADN pertenece a A9, como dice la guía, o a A10, como lo recorre el libro (P2); y si las advertencias de la lista de finales ("sin descripción") cambian también el estado de A11, que por CD8 depende solo de E21.
-33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
+33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). (l) Que `respuestaInvalida` salga en la hoja `"respuestas"`, con el campo `"adnMision"` o `"adnVision"`, y no en las hojas `"adnMision"` y `"adnVision"` (la forma de `ResultadoAdvertencias` usa el campo para decir de qué lista es el ADN); sigue abierto si el SÍ o NO pertenece a A9 o a A10 (punto 32). (m) Que solo "SÍ", "NO" y "" no avisen, de modo que una respuesta ausente, `null`, en minúsculas o con espacios avise (PA.35 iv dice "un valor que no es SÍ ni NO" y el estado guardado dice que sin responder es ""). (n) Que `textoRepetido` compare solo los textos con descripción, recorte únicamente el espacio, la tabulación, el salto de línea y el retorno de carro y pase a minúsculas con `toLowerCase`, de modo que dos textos vacíos no sean repetidos (E13 y E16 permiten las dos lecturas). (o) Que `listarAdvertencias` lance un `Error` con una hoja que no es una de las once, y que dentro de una hoja las entradas salgan en el orden de CD46: por renglón, descripción, peso, clasificación y votos por participante, y después suma de pesos, umbrales inválidos y umbrales fuera de orden. Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
 34. **`siguienteId` alterado.** Qué hace `cargar` cuando un estado guardado trae un `siguienteId` menor o igual que algún identificador existente. Razón: CD6 hace que `peValido` compruebe solo la forma, y un valor así haría que un elemento nuevo repitiera un identificador; ningún texto lo decide.
 
 Puntos para el profesor. Esta corrida no agrega ninguno: los puntos 21 a 34 son de diseño o se contrastan con el libro, y ninguna respuesta depende de lo que diga el profesor. Siguen abiertos P1 a P24 de la Inception y de la Elaboration I. Si alguno dependiera de él, se numeraría desde P25.
@@ -10075,7 +10075,7 @@ Mutaciones. Cada una se aplicó sobre una copia de `index.html` en un directorio
 
 Zona horaria: este bloque no trata fechas (CD26 pide las cuatro zonas en los bloques 4, 6 y 13) y el Motor de la Historia 3 no usa `Date`, así que no se repitió la suite por zonas.
 
-Contraste adicional. Un script escrito aparte, desde las reglas de CD37 a CD40 y sin leer el código de `index.html`, generó 30000 combinaciones al azar de objetivos, ADN, respuestas, alineamientos, objetivos generales y marcas, con identificadores de todos los tipos (enteros, 0, -0, negativos, fraccionarios, textos numéricos, `null`, `undefined`, `NaN`, infinitos, booleanos, arreglos y objetos), listas y objetos que no tienen la forma esperada, renglones que no son objetos, huecos de arreglo disperso en las cinco listas (objetivos, ADN de misión, ADN de visión, objetivos generales y la lista `finales` de `calcularEstadoFinal`), respuestas inválidas y textos de todos los tipos, y comparó el resultado de `calcularValidacion`, `calcularFinales` y `calcularEstadoFinal` con el de su propia referencia: cero diferencias y las entradas no cambiaron en ningún caso. En 15369 de esas combinaciones había al menos un hueco, en 3533 al menos un objetivo alineado y en 22688 al menos un final.
+Contraste adicional. Un script escrito aparte, desde las reglas de CD37 a CD40 (el constructor reconoció después que leyó el código de `index.html` durante la repetición de la corrida, así que el contraste no es del todo independiente de ese código), generó 30000 combinaciones al azar de objetivos, ADN, respuestas, alineamientos, objetivos generales y marcas, con identificadores de todos los tipos (enteros, 0, -0, negativos, fraccionarios, textos numéricos, `null`, `undefined`, `NaN`, infinitos, booleanos, arreglos y objetos), listas y objetos que no tienen la forma esperada, renglones que no son objetos, huecos de arreglo disperso en las cinco listas (objetivos, ADN de misión, ADN de visión, objetivos generales y la lista `finales` de `calcularEstadoFinal`), respuestas inválidas y textos de todos los tipos, y comparó el resultado de `calcularValidacion`, `calcularFinales` y `calcularEstadoFinal` con el de su propia referencia: cero diferencias y las entradas no cambiaron en ningún caso. En 15369 de esas combinaciones había al menos un hueco, en 3533 al menos un objetivo alineado y en 22688 al menos un final.
 
 Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin BOM y en UTF-8 válido; el texto agregado tiene cero rayas largas (U+2014), cero rayas cortas (U+2013), cero barras con espacios como conector, cero de la combinación de la conjunción y la barra, cero emojis y ninguna palabra de la lista de datos reservados del proyecto, que no deben ir en un repositorio público; los cercos de código de este documento siguen en 168, un número par, y este bloque no agrega ninguno; `node --check` sobre el script de `index.html` (extraído con el mismo método que usa `cargarApp`) no da errores; y `git status` muestra solo los tres archivos.
 
@@ -10084,3 +10084,298 @@ Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin 
 Los puntos de este bloque siguen la numeración de la Construction I y de los bloques anteriores, que llegó al 39, así que el primero libre es el 40.
 
 Este bloque no agrega ningún punto nuevo: los criterios de la sección anterior son de diseño y no dependen de un dato del libro ni de la profesora. Los puntos P21 (el orden de los finales: objetivos, ADN de misión y ADN de visión) y P22 (que un objetivo alineado solo con un ADN en NO sea final) se conservan donde aplican, en las reglas (x) y (ii) de PA.28, tal como las dejó la Elaboration I. El punto 33 sigue abierto; este bloque aplicó el mismo patrón de CD31 a las listas, a los objetos de alineamientos y al resultado de `calcularFinales`, sin resolver sus detalles. El punto 35 sigue abierto: este bloque no agrega ninguna función de la Vista. Los puntos 22 a 24, 37 y 38 siguen como los dejó la Construction I (CD29).
+
+### Cuarto bloque: el Validador
+
+Este bloque agrega al `Validador` dos cosas y nada más: el campo `"umbral"` de `validarEntrada` (la puerta de los umbrales que el usuario escribe, E8 y PA.7) y el método `listarAdvertencias(hoja, datos)`, que reúne las advertencias y los errores visibles de un dato guardado en las once hojas de la Parte A (E2, E4, E8, E10, E13, E16 y E19). Son funciones puras (reciben datos y devuelven datos, sin DOM, sin almacenamiento, sin reloj y sin aleatoriedad, y no modifican lo que reciben). La lógica vive en funciones sueltas con sufijo PE, antes de `const Validador`, porque el Validador no llama al Motor ni a ningún otro componente: la Vista es el único orquestador. Nada de esto se ve todavía en pantalla: ni la Vista ni la Persistencia conocen estos métodos.
+
+#### Decisiones de este bloque (CD43 a CD53)
+
+Las aprobó el estudiante, dueño del proyecto; aquí se registran con su razón y no se discuten.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué incluye el bloque 4? | **CD43.** Solo el Validador: el campo "umbral" en `validarEntrada` y el método `listarAdvertencias(hoja, datos)`, con dos parámetros. No se tocan el Motor, la Persistencia, la Vista ni el estado. La lógica va en funciones sueltas con sufijo PE antes de `const Validador`, porque el Validador no puede llamar al Motor (la Vista es el único orquestador), y reutilizan sin cambiarlos `numeroPE`, `listaPE`, `objetoPE`, `tieneDescripcion`, `aDiaNumero`, `TOLERANCIA_PESOS`, `umbralPorDefecto`, `idsExistentesPE`, `idGuardadoPE` y `alineadoPE`. |
+| ¿Cuándo es válido un umbral que se escribe? | **CD44.** `validarEntrada("umbral", valor, null)` acepta un número finito mayor o igual que 0 (el 0 vale; "-1", "abc", "", null, NaN e infinitos se rechazan; "2,5" con coma se acepta, porque `aNumero` la acepta). Es la regla de `umbralEfectivoPE` con un ayudante propio, `umbralValidoPE`. `contexto` se ignora. El rechazo es { valido: false, mensaje: "El umbral debe ser un número mayor o igual que 0." } (texto de diseño) y la aceptación { valido: true, mensaje: null } (CD5, E8, PA.7). |
+| ¿Qué forma tiene `listarAdvertencias`? | **CD45.** Devuelve { advertencias: [...] } con entradas { hoja, nivel, codigo, indice, participante, campo } en ese orden de claves, para una de las once hojas de CD8. `datos` es datos.PE.parteA y lo que falta o no tiene forma equivale a vacío. Una hoja desconocida lanza un Error, como `calcularEvaluacion`, porque este resultado no tiene canal de error [VERIFICAR, punto 33 (o)]. No modifica sus argumentos, no usa `this` y no llama a otros métodos ni componentes. `validar` no gana un caso "PE". |
+| ¿Qué avisos salen en Misión, Visión, EFI, EFE y Valores, y en qué orden? | **CD46.** Por renglón, `sinDescripcion` (en Valores solo si ni el nombre ni la descripción tienen descripción [VERIFICAR, punto 33 (e)]), el aviso del peso (`pesoNoNumerico` o `pesoNegativo`), `clasificacionInvalida` (de 1 a 4, de 1 a 5 en Valores; un texto avisa; un real como 3.67 es válido) y los votos por participante (`votoFueraDeRango` solo si el voto es numérico y está fuera de rango; un voto de texto o vacío no avisa [VERIFICAR, punto 33 (f)]; solo se miran las posiciones con renglón). Después, los avisos de toda la hoja: `sumaPesosDistintaDe1`, solo si hay al menos un peso numérico y con la tolerancia de `validarPesos` [VERIFICAR, punto 33 (g)], y los de umbrales (CD47). Valores no lleva pesos, suma ni umbrales. |
+| ¿Cuándo hay un umbral inválido y cuándo umbrales fuera de orden? | **CD47.** `umbralInvalido` (nivel error, campo rojo, amarillo o verde, en ese orden) sale cuando el umbral guardado existe y no es un número mayor o igual que 0; null y "" cuentan como inválidos y un umbral ausente usa el valor por defecto sin avisar [VERIFICAR, punto 33 (k)]. `umbralesFueraDeOrden` (campo null) se calcula con los umbrales efectivos, con el valor por defecto en lugar de los inválidos, y sale si rojo es mayor que amarillo o amarillo es mayor que verde; la igualdad no avisa. |
+| ¿Cuándo avisa la fecha de fundación? | **CD48.** `fechaNoExiste` (nivel error, campo `fechaFundacion`) sale cuando la fecha no está vacía y `aDiaNumero` da null: 1998-02-30, 15/03/1998 y un número avisan; la fecha vacía y las válidas no. No se usa `Date`, así que no depende de la zona horaria (E10, PA.2). |
+| ¿Cómo avisan los objetivos estratégicos y los ADN? | **CD49.** `sinDescripcion` (campo `texto`) cuando falta descripción, y `textoRepetido` en todos los elementos que comparten texto dentro de su lista, solo entre textos con descripción. La comparación recorta únicamente los cuatro caracteres de `tieneDescripcion` y pasa a minúsculas con `toLowerCase`. Las listas de los ADN de misión y de visión son independientes [VERIFICAR, punto 33 (n)] (E13, E16, PA.22, PA.25). |
+| ¿Dónde y cuándo avisa una respuesta de ADN inválida? | **CD50.** `respuestaInvalida` sale en la hoja "respuestas" (la de A10), con el campo "adnMision" o "adnVision" y el índice dentro de su lista, primero los de misión y luego los de visión. Solo "SÍ", "NO" y "" son silenciosas; "TAL VEZ", "sí", null y la clave ausente avisan [VERIFICAR, punto 33 (l) y (m)] (ED13, PA.27, PA.35 iv). |
+| ¿Cómo avisan los objetivos finales sin descripción? | **CD51.** El Validador no llama a `calcularFinales`: calcula con los ayudantes compartidos qué elementos son finales y en qué orden (objetivos alineados, ADN de misión con SÍ y ADN de visión con SÍ), y `sinDescripcion` lleva como índice la posición, desde 0, en la lista de finales. Una prueba compara esos índices con `calcularFinales` en varios estados, para que las dos reglas no se separen (E19, PA.28 viii, PA.30 g). |
+| ¿Qué pruebas entran y cuánto debe dar la suite? | **CD52.** Diez pruebas nuevas, X.84 a X.93, cada una con la parte del Validador de las PA que cubre en su título, para no repetir identificadores: X.84 umbral, X.85 fecha (con una copia de la aplicación que prohíbe `Date`), X.86 pesos, suma y descripción, X.87 clasificación y votos, X.88 umbrales, X.89 objetivos estratégicos, X.90 ADN, X.91 respuestas, X.92 finales y X.93 pureza, objetos parciales, hojas desconocidas y ninguna llamada a otros métodos. La suite esperada es 215 de 216 con X.1 como único fallo y su mensaje nombrando solo `dibujarSemaforo`. La suite se corre también en las cuatro zonas horarias de CD26 (America/New_York, Europe/Madrid, Pacific/Auckland y America/Lima). |
+| ¿Qué líneas existentes cambian (CD27)? | **CD53.** Cambian cinco líneas existentes, además de las inserciones: en `index.html`, el comentario de `validarEntrada` (línea 1035) y el cierre de `validarEntrada`, que pasa de "      }" a "      },"; en las pruebas, el comentario de la línea 3; en VUP.md, el párrafo del punto 33 (que gana las letras (l) a (o)) y la frase "sin leer el código de `index.html`" del contraste adicional del tercer bloque, que se corrige para decir que el constructor sí leyó el código al repetir la corrida. No hay puntos [VERIFICAR] numerados nuevos. |
+
+#### 1. Qué se implementó
+
+| Pieza | Dónde | Pruebas que la cubren |
+|---|---|---|
+| Constantes congeladas `HOJAS_ADVERTENCIAS_PE` (las once hojas, que se consultan con `hasOwnProperty`), `CONFIGURACION_EVALUACION_PE` (por hoja de evaluación: el nombre de su lista, el campo de la clasificación, el máximo del rango y si lleva pesos y umbrales) y `COLORES_UMBRAL_PE` | `index.html`, justo antes de `const Validador`, después del cierre de `erroresSeguimiento` | X.84 a X.93 |
+| Funciones sueltas `umbralValidoPE(valor)`, `advertenciaPE(hoja, nivel, codigo, indice, participante, campo)` y `claveTextoPE(texto)` | Mismo lugar. `umbralValidoPE` es la regla de `umbralEfectivoPE` con un ayudante propio (`numeroPE` distinto de null y mayor o igual que 0); `advertenciaPE` arma la entrada con las claves en orden; `claveTextoPE` recorta solo los cuatro caracteres de `tieneDescripcion` y pasa a minúsculas con `toLowerCase` | X.84, X.88, X.89, X.90, X.93 |
+| Funciones sueltas `advertenciasEvaluacionPE(hoja, parteA)`, `advertenciasInformacionPE(parteA)`, `advertenciasTextosPE(hoja, elementos)`, `advertenciasRespuestasPE(parteA)` y `advertenciasFinalesPE(parteA)` | Mismo lugar. Cada una recorre por posición con un `for` de índice y reutiliza `numeroPE`, `listaPE`, `objetoPE`, `esVacio`, `tieneDescripcion`, `aDiaNumero`, `TOLERANCIA_PESOS`, `umbralEfectivoPE`, `esRespondidaPE`, `esAfirmativoPE`, `idsExistentesPE`, `idGuardadoPE` y `alineadoPE` sin editarlos | X.85 a X.93 |
+| `Validador.validarEntrada("umbral", valor, null)` | `index.html`, un `case 'umbral'` justo antes de `default`. Devuelve { valido, mensaje } con el texto de diseño de CD44 | X.84 |
+| `Validador.listarAdvertencias(hoja, datos)` | `index.html`, como último método de `Validador`, después de `validarEntrada`. Valida la hoja con `hasOwnProperty` (una hoja desconocida lanza un `Error`), toma `datos` como `datos.PE.parteA` y despacha a las funciones sueltas. Devuelve { advertencias: [...] } | X.84 a X.93 |
+| Pruebas automáticas | `tests/elaboration1.test.js`: 10 pruebas nuevas, X.84 a X.93, al final del archivo. Reutilizan `exactoPI`, `cargarApp` y `baseH3PE`, y agregan sus ayudantes con sufijo PE (`advPE`, `avisosPE`, `lisPE`, `bloqueEvalPE`, `bloqueFilasPE`, `listaValoresPE` y los casos de texto compartidos entre X.89 y X.90) | Las 10 pasan |
+| Líneas existentes de `index.html` | El comentario de `validarEntrada` (línea 1035 de la versión anterior) pasa a mencionar PE y el campo "umbral", y gana una línea nueva de comentario; el cierre de `validarEntrada` pasa de `      }` a `      },`, porque ya no es el último método de `Validador`. En la vista de diferencias de git aparece como una línea agregada, porque el cierre anterior sin coma queda como el cierre de `listarAdvertencias` | Cualquier prueba del Validador (si faltara la coma, el script no cargaría) |
+| Líneas existentes de las pruebas | El comentario de la línea 3 (suma las pruebas nuevas). `cargarApp` no cambia, porque `Validador` ya estaba en su resultado | Cualquier prueba nueva |
+| Líneas existentes de VUP.md | El párrafo del punto 33 de la Construction I (gana las letras (l) a (o)) y una frase del contraste adicional del tercer bloque | Ninguna: es documentación |
+
+Lo que este bloque no hace: no implementa `dibujarSemaforo` y no toca `MotorCalculo`, `MotorGraficos`, la Persistencia, la Vista, el Exportador, `MATRICES`, el estado, el HTML ni el CSS. Tampoco agrega textos de aviso: el texto de cada advertencia es de diseño y lo pone la Vista (la única excepción es el mensaje del rechazo del umbral, que la forma de `ResultadoEntrada` exige). No agrega un caso "PE" a `validar`. Los avisos de máximo, de lista vacía, de ADN sin responder y de finales sueltos son de la Vista.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+Además de CD43 a CD53, este bloque aplicó estos criterios, que no dependen de un dato del libro ni de la profesora:
+
+- **Un renglón que no es un objeto equivale a `{}`.** Un renglón `null`, `undefined`, de texto, un número, un booleano o un arreglo cuenta en la numeración, sin descripción, sin peso, sin clasificación y sin texto. Un hueco de un arreglo disperso se trata igual, porque todos los recorridos usan un `for` de índice y no `forEach`, `map`, `filter` ni `some` (que se saltan los huecos). Lo mismo vale para la lista de participantes y para el arreglo de votos de cada participante: un hueco es un participante sin votos.
+- **Qué entra como "lo que falta o no tiene forma".** `datos` que no es un objeto (o es un arreglo), una clave de hoja que no es un objeto, una lista que no es un arreglo, `votos` o un participante que no es un arreglo, y `umbrales` que no es un objeto equivalen a vacío, sin error. Un objeto con forma de arreglo (con una propiedad `length`) no es un arreglo. Una clave `PE` dentro de `datos` no se lee: `datos` ya es `datos.PE.parteA` (punto 33 (j)).
+- **Un umbral ausente usa el valor por defecto sin avisar, un `null` guardado sí avisa.** `umbralInvalido` sale cuando el umbral guardado no es `undefined` y no es un número mayor o igual que 0. Por eso `null`, "", "abc", `NaN`, los infinitos, `true` y los negativos avisan, y "2,5" con coma no. Los umbrales fuera de orden se calculan con el valor efectivo de cada color: el guardado si es válido y el valor por defecto en los demás casos, ausente incluido. Los valores por defecto son los de `umbralPorDefecto` (2.5, 3 y 3.5).
+- **Valores no lleva umbrales, pesos ni suma.** Cualquier peso o umbral guardado en Valores se ignora, y la clasificación de Valores es el campo `calificacion`, de 1 a 5.
+- **El orden de las entradas es el de CD46.** Dentro de cada renglón: descripción, peso, clasificación y votos por participante; después, para toda la hoja: la suma de pesos, los umbrales inválidos (rojo, amarillo y verde) y los umbrales fuera de orden. Los renglones van en el orden de su posición.
+- **La tolerancia de la suma.** Es `TOLERANCIA_PESOS` y se compara con `!(Math.abs(suma - 1) < TOLERANCIA_PESOS)`, la misma comparación de `validarPesos`. La suma incluye los pesos negativos, y no avisa si ningún renglón tiene un peso numérico. Un peso vacío ni suma ni avisa; un peso que no es un número ("abc", `NaN`, un infinito, un booleano, un arreglo o un objeto) avisa `pesoNoNumerico` y no suma. Una coma decimal ("0,5") es un número.
+- **Votos y clasificaciones.** Un voto de texto, vacío, `NaN` o infinito no avisa (PA.20 iv): solo avisa un voto numérico fuera de rango. Una clasificación o calificación de texto sí avisa `clasificacionInvalida` (E4), y una vacía no. Un real como 3.67 es válido. Los límites son cerrados: 1 y 4 (1 y 5 en Valores) valen.
+- **Texto repetido.** `textoRepetido` compara solo textos con descripción, así que dos textos vacíos no son repetidos y cada uno avisa `sinDescripcion`. Todos los elementos que comparten clave avisan, no solo el segundo. La clave recorta el espacio, la tabulación, el salto de línea y el retorno de carro, y no el espacio de no separación (U+00A0), que cuenta como descripción. No se usa `trim`.
+- **Fecha de fundación.** El valor no se recorta: " 1998-03-15" avisa. Un número y `true` avisan, y "1600-02-29" es válida (1600 es múltiplo de 400). La hoja "informacion" solo mira la fecha de fundación.
+- **Respuestas.** Se comparan con `===`, con tilde, en mayúsculas y sin normalizar: "sí", "SI", " SÍ", "SÍ ", "no", "TAL VEZ", un número, `true`, `null`, la clave ausente, un renglón que no es un objeto y el "SÍ" escrito con la I y el acento combinado (U+0301) avisan; "SÍ", "NO" y "" no. El campo de la entrada es "adnMision" o "adnVision" y el índice es la posición dentro de esa lista.
+- **Finales.** Dos elementos con el mismo id se calculan por separado, como en `calcularFinales`. Los alineamientos que son un arreglo (aunque tenga una propiedad con nombre de identificador), una llave solo heredada, una marca de texto y una marca a un ADN que no existe no alinean. Un objetivo sin id no alinea.
+- **Hoja desconocida.** Lanza un `Error` con un mensaje no vacío al estilo de `calcularEvaluacion`, para cualquier valor que no sea una de las once hojas: "constructor", "__proto__", "toString" y un arreglo de un elemento con una hoja válida incluidos. Por eso la hoja se despacha con `Object.prototype.hasOwnProperty.call` y con una guarda de tipo.
+- **Forma del resultado.** Las claves salen en el orden { hoja, nivel, codigo, indice, participante, campo }, el campo `hoja` es el argumento recibido y cada llamada devuelve objetos y arreglos nuevos que no comparten nada con la entrada. Solo `fechaNoExiste` y `umbralInvalido` llevan nivel "error".
+- **Pruebas.** Las pruebas de listas comparan la lista completa con `exactoPI`, así que el orden de las entradas es parte de lo que se comprueba. Los casos de texto de X.89 se repiten en X.90 para las dos listas de ADN. La concordancia entre la regla de escribir un umbral (X.84) y la de avisar un umbral guardado, y entre los finales del Validador y los de `calcularFinales` (X.92), se comprueba en la prueba, no en el código: el Validador no llama al Motor.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, sobre el árbol de trabajo. Resultado: 215 de 216 comprobaciones correctas, que son las 205 de antes más las 10 pruebas nuevas, menos X.1. El único fallo es X.1, que compara los nombres de método y el número de parámetros de los diagramas de clases con los objetos de `index.html`. Su mensaje ya no pide `listarAdvertencias` y nombra solo el método pendiente de `MotorGraficos`: `métodos y cantidad de parámetros de MotorGraficos: se esperaba {"dibujarBCG":1,"dibujarPEYEA":1,"dibujarMIE":1,"dibujarGE":1,"dibujarAE":1,"dibujarRadar":1,"dibujarCronograma":1,"dibujarSemaforo":1} y salió {"dibujarBCG":1,"dibujarPEYEA":1,"dibujarMIE":1,"dibujarGE":1,"dibujarAE":1,"dibujarRadar":1,"dibujarCronograma":1}`. Sigue en rojo hasta el bloque 7 (CD27). Orden de trabajo de este bloque: primero se escribió la referencia del contraste adicional, después el código de `index.html` y por último las pruebas, así que las pruebas nuevas no se corrieron antes del código para verlas fallar.
+
+Qué comprueba cada prueba nueva:
+
+- **X.84.** El campo "umbral" de `validarEntrada`: 12 valores que se aceptan (el 0 como número y como texto, "2,5" con coma, " 3 ", "+1", "-0", un entero grande) y 21 que se rechazan ("-1", -0.001, "abc", "", "   ", null, `undefined`, `NaN`, los infinitos, "1e3", `true`, un arreglo, un objeto, "2 3", "1,2,3" y "1.2.3"), cada uno con los cuatro contextos (null, `undefined`, `{}` y `{ nivel: "fuerte" }`) y con el resultado exacto { valido, mensaje }; los campos "umbrales", "Umbral" y "" dan el rechazo de campo desconocido; `validarEntrada.length` sigue en 3; y para cada valor, `listarAdvertencias` avisa `umbralInvalido` si y solo si `validarEntrada` lo rechaza.
+- **X.85.** La fecha de fundación en la hoja "informacion": 24 fechas que avisan con nivel error (1998-02-30, los 29 de febrero que no existen, el mes 13, el día 0 y el 32, las formas 1998-3-15, 15/03/1998 y 98-03-15, con espacios, un número, `true` y una letra O en lugar de un cero) y 20 que no (los bisiestos 2024, 2000, 1996 y 1600, los fines de mes, 9999-12-31 y las vacías), datos parciales, que el único aviso es el de la fecha aunque haya otros problemas y que la fecha no avisa en las otras diez hojas; todo se repite en una copia de la aplicación cargada con `Date` prohibido, con los mismos resultados.
+- **X.86.** Pesos, suma y descripción en Misión, Visión, EFI y EFE: 24 casos de PA.5 y PA.6 (suma 10, suma 1, suma 0.4, pesos vacíos, un peso negativo, un peso de texto, un peso con coma, la tolerancia de 0.002 y de 0.0004, un solo renglón, cero renglones y pesos de solo espacios o de solo tabulación, que cuentan como vacíos, solos y junto a un peso de 0.5) que se corren en las cuatro hojas con el nombre de la hoja en las entradas; renglones que no son objetos y un arreglo disperso; el nombre que no sustituye a la descripción y las descripciones que no son texto; y que los avisos de Misión no aparecen en Visión, EFI ni EFE.
+- **X.87.** Clasificación, calificación y votos fuera de rango: 13 clasificaciones que no avisan y 14 que sí en las cuatro hojas, PA.20 (i) y (ii) con la suma, las 14 calificaciones de Valores (rango de 1 a 5), 13 votos que no avisan y 8 que sí, el rango de 1 a 5 de Valores, PA.20 (iii) con el voto 9 del segundo participante, el orden por renglón y después por participante, huecos y participantes que no son arreglos, el voto en una posición sin renglón, PA.20 (iv) con el voto "abc", y el orden completo de las entradas de una hoja de Misión y de una de Valores.
+- **X.88.** Umbrales: 30 casos de umbrales inválidos y fuera de orden que se corren en las cuatro hojas (el 0, la igualdad, "2,5" con coma, un umbral ausente que usa el valor por defecto, `null`, "", `NaN`, infinitos, `true` y negativos, y los valores por defecto del rojo en 2.5, del amarillo en 3 y del verde en 3.5, también cuando un negativo guardado los reemplaza), umbrales que no son un objeto o sin la clave, el orden de la suma antes de los umbrales, que Valores ignora umbrales y pesos, los niveles (error y advertencia) y que los umbrales de Misión no producen avisos en las otras hojas.
+- **X.89.** Objetivos estratégicos: 18 casos de texto (repetidos con otra mayúscula y con espacios, vacíos, tabulación y retorno de carro en los extremos, acentos distintos que no repiten, el espacio de no separación que no se recorta, textos que no son texto), renglones que no son objetos, un arreglo disperso y que las listas de ADN no se mezclan con la de objetivos.
+- **X.90.** ADN de misión y de visión: listas independientes (la misma lista en las dos no repite), un solo elemento con la misma clave en la otra lista, una respuesta inválida que no avisa en estas hojas, y los 18 casos de texto de X.89 en cada una de las dos listas, con el nombre de la hoja en las entradas.
+- **X.91.** Respuestas de ADN: las válidas y las vacías no avisan (PA.27), primero misión y luego visión, "TAL VEZ" (PA.35 iv), 18 respuestas inválidas que avisan solas en misión y en visión (minúsculas, con espacios, de solo espacios, de solo tabulación, de solo U+00A0, un número, `true`, `null`, el acento combinado, un arreglo y un objeto), la clave ausente y los renglones que no son objetos, un arreglo disperso, que esta hoja no lleva avisos de texto, que la respuesta se conserva y que el nivel es "advertencia".
+- **X.92.** Finales sin descripción (PA.28 viii y PA.30 g): 26 estados (el estado base de la Historia 3, los nueve elementos con texto vacío, uno con espacios y uno con dos textos vacíos, cuatro con respuestas y alineamientos que cambian los finales, los textos que no son texto y los estados raros W1 a W9: id de texto, id repetido, ADN sin id, marcas que no son un arreglo, ids 0 y -0, marcas inexistentes o de texto, una llave heredada, un arreglo con propiedades de identificador y un objetivo sin id) con el índice en la lista de finales, y en cada uno la coincidencia de esos índices con los finales con `sinDescripcion` de `calcularFinales`; las respuestas casi correctas que no vuelven final al ADN; y los alineamientos ausentes o que no son un objeto.
+- **X.93.** Pureza y contrato: el número de parámetros (2 y 3) y las llaves de `Validador` en su orden; con un estado congelado en profundidad que produce avisos en las once hojas, ninguna llamada lanza, el estado no cambia, dos llamadas dan lo mismo con objetos distintos y ninguna entrada es parte del estado; la forma de cada entrada (claves en orden, hoja igual a la pedida, y solo `fechaNoExiste` y `umbralInvalido` con nivel error); objetos parciales (siete `datos` que equivalen a vacío, cada clave de hoja con cinco valores sin forma, `votos` y participantes que no son arreglos, un objeto con forma de arreglo y una clave `PE`); 17 hojas desconocidas que lanzan un `Error` con mensaje; la llamada suelta sin `this`; espías que cuentan en cero las llamadas a todos los métodos del Validador y del Motor; y un escaneo del código nuevo de `index.html`, sin comentarios, que no debe contener `Date`, `toLocale`, `this`, `forEach`, `map`, `filter`, `some`, `every`, `sort`, `reverse`, `splice`, `Math.random`, `localStorage`, `document` ni otros componentes, y que despacha la hoja con `Object.prototype.hasOwnProperty.call`.
+
+Los valores esperados se transcribieron a mano del texto de las pruebas PA y de la lista de hechos del juez, no se derivaron de la aplicación. Ningún valor contradijo la implementación, con una salvedad de transcripción: dos filas de X.89 del prompt del juez (`["A ", "A"]` y `[" ", " "]`) llegaron con espacios corrientes porque la copia del prompt pegada en el mensaje perdió los caracteres U+00A0 que sí tenía el archivo original del prompt; el constructor lo dedujo bien, por la regla de recorte de CD49 (que solo quita el espacio, la tabulación, el salto de línea y el retorno de carro) y por la mención de U+00A0 de X.90; se escribieron como `"A "` y `" "` y con esa lectura coinciden con la implementación. Los refuerzos que se agregaron después de la primera tanda de mutaciones (casos de texto con tabulación y retorno de carro, un nombre sin descripción en Misión, descripciones que no son texto, pesos guardados en Valores, un hueco en la lista de participantes, ADN con respuestas casi correctas, alineamientos que son un arreglo, un objetivo sin id, un objeto con forma de arreglo como `votos`, una hoja que es un arreglo de un elemento, datos con la forma del estado completo y el escaneo del código nuevo) se derivan de las reglas de CD46 a CD51 y no de la salida de la aplicación.
+
+Mutaciones. Cada una se aplicó sobre una copia de `index.html` en un directorio temporal fuera del repositorio (con las pruebas, los archivos `instantanea_exportacion` y este documento copiados con la misma estructura), formulada como un texto exacto de `index.html` que se cambia por otro (que debe aparecer una sola vez), y se corrió la suite de la copia. Una mutación está muerta si falla alguna prueba distinta de X.1. En la tanda final, con las pruebas finales, se corrieron 194 mutaciones y, después de la revisión del juez, 6 más (M195 a M200), 200 en total: 198 quedaron muertas y 2 sobreviven (M035 y M073), que se escribieron como equivalentes y cada una explica por qué no cambia ninguna salida. Las familias cubiertas son: el campo "umbral" (el 0, los negativos, el vacío, el texto y los infinitos, el mensaje y el caso ausente), la fecha (nivel, vacía, calendario, `Date`, campo), la descripción (Valores por nombre o por descripción, `esVacio` en lugar de `tieneDescripcion`), el peso, la clasificación y sus límites, los votos (participante desplazado, orden, longitud, texto, rango), la suma de pesos (tolerancia, valor absoluto, sin pesos, negativos), el orden de las entradas, `umbralInvalido`, `umbralesFueraDeOrden`, los umbrales en Valores, el índice, el participante, el campo y la hoja de cada entrada, el orden de las claves, `textoRepetido`, las respuestas, los finales y los defectos generales (hoja desconocida, despacho, datos que no son un objeto, recorridos que saltan huecos, modificar la entrada, `this`, llamadas a otros métodos y devolver siempre el mismo objeto).
+
+La primera tanda, con las diez pruebas tal como las describió el juez, dio 171 muertas, 18 sobrevivientes y 5 inválidas (el texto a cambiar aparecía más de una vez; se corrigieron las anclas y se repitieron). De las 18, dos son equivalentes (M035 y M073) y las otras 16 eran huecos de prueba, que se resolvieron reforzando las pruebas existentes, sin agregar ninguna: M026, M027 y M028 (el nombre que sustituye a la descripción y las descripciones que no son texto) en X.86 y X.88; M043 (pesos guardados en Valores) en X.88; M067 (un objeto con forma de arreglo como `votos`) y M186 (una hoja que es un arreglo de un elemento) y M191 (datos con la forma del estado completo) en X.93; M137 y M138 (tabulación y retorno de carro en los extremos del texto) en X.89 y X.90; M161 (respuestas casi correctas que no son finales), M166 (alineamientos que son un arreglo con propiedades de identificador) y M168 (un objetivo sin id) en X.92; M179 (un hueco en la lista de participantes) en X.87; y M135, M173 y M178, que son equivalentes en conducta pero violaban una regla del código nuevo, con un escaneo del código en X.93. Después se repitió toda la tanda con las pruebas finales, no solo las mutaciones que habían sobrevivido. Seis mutaciones más (M195 a M200) las encontró el juez en su revisión, con 126 mutaciones propias y 11 más sobre una copia limpia del commit. Sobrevivían a las 194 anteriores porque ninguna prueba fijaba los valores por defecto del rojo (2.5) y del verde (3.5) ni el caso de un rojo negativo guardado junto a un amarillo menor que 2.5, porque X.91 no probaba respuestas de solo espacios, de solo tabulación ni de solo U+00A0, y porque ningún peso de X.86 era de solo espacios. Se resolvieron reforzando X.86 con dos casos, X.88 con siete y X.91 con una comprobación de tres valores, sin agregar pruebas ni cambiar `index.html`.
+
+| Id | Qué se cambió | Resultado | Pruebas que la matan |
+|---|---|---|---|
+| M001 | umbral: el 0 deja de valer (>= 0 pasa a > 0) | Muerta | X.84, X.88 |
+| M002 | umbral: acepta negativos | Muerta | X.84, X.88 |
+| M003 | umbral: acepta el vacío y el texto (null o >= 0) | Muerta | X.84, X.88 |
+| M004 | umbral: acepta infinitos (aNumero en lugar de numeroPE) | Muerta | X.84, X.88 |
+| M005 | umbral: acepta cualquier texto | Muerta | X.84, X.88 |
+| M006 | umbral: mensaje distinto | Muerta | X.84 |
+| M007 | umbral: mensaje null | Muerta | X.84 |
+| M008 | umbral: el case umbral no existe (cae en campo desconocido) | Muerta | X.84 |
+| M009 | umbral: aceptado con mensaje vacío | Muerta | X.84 |
+| M010 | umbral: el contexto no se ignora (exige null) | Muerta | X.84 |
+| M011 | umbral: acepta el valor vacío | Muerta | X.84 |
+| M012 | umbral: mensaje sin punto final | Muerta | X.84 |
+| M013 | umbral: el contexto con nivel cambia el resultado | Muerta | X.84 |
+| M014 | fecha: nivel advertencia en lugar de error | Muerta | X.85, X.93 |
+| M015 | fecha: avisa con la fecha vacía | Muerta | X.85, X.93 |
+| M016 | fecha: solo mira la forma y no el calendario | Muerta | X.85, X.93 |
+| M017 | fecha: usa new Date | Muerta | X.85, X.93 |
+| M018 | fecha: usa Date.UTC | Muerta | X.85, X.93 |
+| M019 | fecha: campo mal escrito | Muerta | X.85 |
+| M020 | fecha: indice 0 en lugar de null | Muerta | X.85 |
+| M021 | fecha: recorta el valor antes de revisar | Muerta | X.85 |
+| M022 | fecha: lee la fecha de otra clave | Muerta | X.85, X.93 |
+| M023 | valores: sinDescripcion solo por el nombre | Muerta | X.87 |
+| M024 | valores: sinDescripcion solo por la descripción | Muerta | X.87 |
+| M025 | valores: exige nombre y descripción (el operador y en lugar de el operador o) | Muerta | X.87 |
+| M026 | misión: la descripción se acepta también por el nombre | Muerta | X.86 |
+| M027 | misión: sinDescripcion con esVacio en lugar de tieneDescripcion | Muerta | X.86 |
+| M028 | valores: sinDescripcion con esVacio | Muerta | X.88 |
+| M029 | textos: sinDescripcion con esVacio (el texto que no es texto cuenta) | Muerta | X.89, X.90 |
+| M030 | finales: sinDescripcion con esVacio | Muerta | X.92 |
+| M031 | textos: el texto que no es texto no avisa | Muerta | X.89, X.90 |
+| M032 | finales: el texto que no es texto no avisa | Muerta | X.92 |
+| M033 | peso: pesoNegativo con <= 0 | Muerta | X.86 |
+| M034 | peso: pesoNoNumerico avisa también el vacío | Muerta | X.86 |
+| M035 | peso: el negativo se comprueba antes que el no numérico (orden de las ramas) | Sobrevive, equivalente | Sobrevive: equivalente. Las ramas de `pesoNegativo` y de `pesoNoNumerico` son excluyentes (un peso es numérico o no lo es) y los avisos de un mismo renglón conservan su posición, así que revisar primero el negativo no cambia ninguna salida. |
+| M036 | peso: un número con coma cuenta como no numérico | Muerta | X.86 |
+| M037 | suma: los pesos negativos quedan fuera de la suma | Muerta | X.86 |
+| M038 | peso: pesoNoNumerico con campo clasificacion | Muerta | X.86, X.87 |
+| M039 | suma: solo cuentan como pesos numéricos los positivos | Muerta | X.86 |
+| M040 | peso: el peso vacío cuenta como 0 numérico | Muerta | X.86 |
+| M041 | valores: lleva pesos y umbrales (conPesos true) | Muerta | X.87, X.88 |
+| M042 | valores: los umbrales se revisan también (sin el retorno) | Muerta | X.87, X.88 |
+| M043 | valores: el bloque de pesos corre también en valores | Muerta | X.88 |
+| M044 | clasificación: límite inferior menor que 0 | Muerta | X.87 |
+| M045 | clasificación: límite inferior menor o igual que 1 | Muerta | X.86, X.87 |
+| M046 | clasificación: límite superior mayor o igual que el máximo | Muerta | X.86, X.87, X.88 |
+| M047 | clasificación: límite superior mayor que el máximo más 1 | Muerta | X.87 |
+| M048 | valores: tope 4 en lugar de 5 | Muerta | X.87 |
+| M049 | misión: tope 5 en lugar de 4 | Muerta | X.87 |
+| M050 | visión: tope 5 en lugar de 4 | Muerta | X.87 |
+| M051 | EFI: tope 5 en lugar de 4 | Muerta | X.87 |
+| M052 | EFE: tope 5 en lugar de 4 | Muerta | X.87 |
+| M053 | clasificación: el texto no avisa | Muerta | X.87 |
+| M054 | clasificación: la clasificación vacía avisa | Muerta | X.86, X.87 |
+| M055 | clasificación: campo fijo clasificacion (también en valores) | Muerta | X.87 |
+| M056 | valores: lee el campo clasificacion en lugar de calificacion | Muerta | X.87 |
+| M057 | clasificación: un número con coma cuenta como no numérico | Muerta | X.87 |
+| M058 | votos: participante desplazado en uno | Muerta | X.87 |
+| M059 | votos: orden por participante en lugar de por renglón | Muerta | X.87 |
+| M060 | votos: se recorre también la longitud de los votos y no solo los renglones | Muerta | X.87, X.93 |
+| M061 | votos: un voto de texto avisa | Muerta | X.87 |
+| M062 | votos: rango de 1 a 5 para todas las hojas | Muerta | X.87 |
+| M063 | votos: límite inferior menor que 0 | Muerta | X.87 |
+| M064 | votos: límite superior mayor o igual que el máximo | Muerta | X.87 |
+| M065 | votos: el voto vacío avisa | Muerta | X.87, X.93 |
+| M066 | votos: no tolera un participante que no es un arreglo | Muerta | X.87, X.93 |
+| M067 | votos: tolera con el operador o [] en lugar de listaPE (equivalente esperada) | Muerta | X.93 |
+| M068 | votos: se omite el último participante | Muerta | X.87 |
+| M069 | votos: se lee la posición siguiente | Muerta | X.87 |
+| M070 | votos: el campo del voto es peso | Muerta | X.87 |
+| M071 | suma: avisa aunque no haya pesos numéricos | Muerta | X.85, X.86, X.88, X.93 |
+| M072 | suma: tolerancia de 0.01 | Muerta | X.86 |
+| M073 | suma: comparación con menor o igual | Sobrevive, equivalente | Sobrevive: equivalente. La comparación con menor o igual solo difiere cuando la distancia de la suma a 1 es exactamente el valor de 0.001 en doble precisión, y ninguna suma de dos o tres pesos de hasta tres decimales llega a ese valor (se buscaron todos los pares con paso de 0.001 y las ternas con los dos primeros pesos de hasta 0.3, y no hay ninguno: 1.001 da 0.0009999999999998899 y 0.999 da 0.0010000000000000009). |
+| M074 | suma: sin valor absoluto | Muerta | X.86, X.87, X.88 |
+| M075 | suma: igualdad exacta a 1 | Muerta | X.86 |
+| M076 | suma: tolerancia de 0.0001 | Muerta | X.86 |
+| M077 | suma: campo null | Muerta | X.86, X.87, X.88 |
+| M078 | suma: indice 0 | Muerta | X.86, X.87, X.88 |
+| M079 | suma: la suma no incluye el primer renglón | Muerta | X.86, X.87, X.93 |
+| M080 | suma: avisa solo con la suma mayor que 1 | Muerta | X.86, X.87, X.88 |
+| M081 | orden: la suma sale antes de los renglones | Muerta | X.86, X.87, X.93 |
+| M082 | orden: los umbrales inválidos salen antes que lo demás | Muerta | X.88, X.93 |
+| M083 | orden: umbralesFueraDeOrden antes que umbralInvalido | Muerta | X.88, X.93 |
+| M084 | orden: los umbrales salen antes que la suma | Muerta | X.87, X.88 |
+| M085 | orden: sinDescripcion después del peso | Muerta | X.87 |
+| M086 | orden: la clasificación antes del peso | Muerta | X.87 |
+| M087 | orden: los votos antes de la clasificación | Muerta | X.87 |
+| M088 | orden: colores en el orden verde, amarillo y rojo | Muerta | X.88 |
+| M089 | orden: respuestas, visión antes que misión | Muerta | X.91 |
+| M090 | orden: finales, ADN de visión antes que misión | Muerta | X.92 |
+| M091 | umbralInvalido: nivel advertencia | Muerta | X.88, X.93 |
+| M092 | umbralInvalido: avisa el umbral ausente | Muerta | X.84, X.85, X.86, X.87, X.88, X.93 |
+| M093 | umbralInvalido: no avisa el null | Muerta | X.84, X.88 |
+| M094 | umbralInvalido: no avisa el negativo | Muerta | X.84, X.88 |
+| M095 | umbralInvalido: campo siempre rojo | Muerta | X.88 |
+| M096 | umbralInvalido: solo recorre dos colores | Muerta | X.88 |
+| M097 | umbralInvalido: el texto vacío no avisa | Muerta | X.84, X.88 |
+| M098 | umbralInvalido: indice 0 | Muerta | X.88 |
+| M099 | umbralInvalido: el infinito no avisa | Muerta | X.84, X.88 |
+| M100 | fuera de orden: rojo mayor o igual que amarillo | Muerta | X.88 |
+| M101 | fuera de orden: amarillo mayor o igual que verde | Muerta | X.88 |
+| M102 | fuera de orden: con los valores crudos y no los efectivos | Muerta | X.88 |
+| M103 | fuera de orden: sin la comparación entre amarillo y verde | Muerta | X.88 |
+| M104 | fuera de orden: sin la comparación entre rojo y amarillo | Muerta | X.88 |
+| M105 | fuera de orden: el valor por defecto del amarillo es el del verde | Muerta | X.88 |
+| M106 | fuera de orden: el valor por defecto del verde es el del rojo | Muerta | X.85, X.86, X.87, X.88, X.93 |
+| M107 | fuera de orden: el valor por defecto del rojo es el del verde | Muerta | X.85, X.86, X.87, X.88, X.93 |
+| M108 | fuera de orden: un umbral ausente no se sustituye (queda en 0) | Muerta | X.85, X.86, X.87, X.88, X.93 |
+| M109 | fuera de orden: campo peso | Muerta | X.87, X.88 |
+| M110 | fuera de orden: nivel error | Muerta | X.87, X.88, X.93 |
+| M111 | fuera de orden: la igualdad entre rojo y verde avisa | Muerta | X.88 |
+| M112 | indice: sinDescripcion desplazado en uno | Muerta | X.86, X.87, X.88 |
+| M113 | participante: pesoNegativo con participante 0 | Muerta | X.86 |
+| M114 | indice: clasificacionInvalida desplazado en uno | Muerta | X.87 |
+| M115 | hoja fija: sinDescripcion de evaluación siempre mision | Muerta | X.86, X.87, X.88, X.93 |
+| M116 | hoja fija: sinDescripcion de textos siempre objetivosEstrategicos | Muerta | X.90, X.93 |
+| M117 | campo: sinDescripcion de textos con campo descripcion | Muerta | X.89, X.90 |
+| M118 | campo: sinDescripcion de evaluación con campo texto | Muerta | X.86, X.87, X.88 |
+| M119 | campo: sinDescripcion de finales con campo descripcion | Muerta | X.92 |
+| M120 | indice: respuestaInvalida desplazado en uno | Muerta | X.91 |
+| M121 | participante: respuestaInvalida con participante 0 | Muerta | X.91 |
+| M122 | indice: textoRepetido desplazado en uno | Muerta | X.89, X.90 |
+| M123 | hoja fija: finales con hoja misión | Muerta | X.92, X.93 |
+| M124 | nivel: sinDescripcion de finales con nivel error | Muerta | X.92, X.93 |
+| M125 | forma: claves en otro orden (nivel antes que hoja) | Muerta | X.85, X.86, X.87, X.88, X.89, X.90, X.91, X.92, X.93 |
+| M126 | forma: claves en otro orden (participante antes que indice) | Muerta | X.85, X.86, X.87, X.88, X.89, X.90, X.91, X.92, X.93 |
+| M127 | forma: sin la clave campo | Muerta | X.85, X.86, X.87, X.88, X.89, X.90, X.91, X.92, X.93 |
+| M128 | forma: la entrada es una constante compartida por código (mismo objeto) | Muerta | X.93 |
+| M129 | textoRepetido: sensible a mayúsculas | Muerta | X.89, X.90, X.93 |
+| M130 | textoRepetido: sin recorte de los extremos | Muerta | X.89, X.90 |
+| M131 | textoRepetido: con trim() en lugar de los cuatro caracteres | Muerta | X.89, X.90 |
+| M132 | textoRepetido: compara también los textos vacíos | Muerta | X.89, X.90 |
+| M133 | textoRepetido: marca solo al segundo | Muerta | X.89, X.90 |
+| M134 | textoRepetido: compara entre las dos listas de ADN | Muerta | X.90 |
+| M135 | textoRepetido: usa toLocaleLowerCase | Muerta | X.93. Muerta solo por el escaneo del código nuevo de X.93. En conducta es equivalente en la configuración regional de la prueba: `toLocaleLowerCase` y `toLowerCase` dan lo mismo salvo en configuraciones como la turca. |
+| M136 | textoRepetido: recorta solo espacios | Muerta | X.89, X.90 |
+| M137 | textoRepetido: el recorte no incluye el retorno de carro | Muerta | X.89, X.90 |
+| M138 | textoRepetido: el recorte no incluye la tabulación | Muerta | X.89, X.90 |
+| M139 | textoRepetido: el recorte no incluye el salto de línea | Muerta | X.89, X.90 |
+| M140 | textoRepetido: recorta solo el inicio | Muerta | X.89, X.90 |
+| M141 | textoRepetido: recorta solo el final | Muerta | X.89, X.90 |
+| M142 | textoRepetido: normaliza los espacios internos | Muerta | X.89, X.90 |
+| M143 | textoRepetido: quita los acentos al comparar | Muerta | X.89, X.90 |
+| M144 | textoRepetido: los que comparten clave avisan solo si hay tres o más | Muerta | X.89, X.90, X.93 |
+| M145 | respuestas: avisa el texto vacío | Muerta | X.91 |
+| M146 | respuestas: la respuesta ausente no avisa | Muerta | X.91 |
+| M147 | respuestas: acepta minúsculas | Muerta | X.91 |
+| M148 | respuestas: hoja adnMision en lugar de respuestas | Muerta | X.91, X.93 |
+| M149 | respuestas: campo intercambiado | Muerta | X.91 |
+| M150 | respuestas: acepta SI sin tilde | Muerta | X.91 |
+| M151 | respuestas: recorta la respuesta | Muerta | X.91 |
+| M152 | respuestas: normaliza la respuesta (NFC) | Muerta | X.91 |
+| M153 | respuestas: el null no avisa | Muerta | X.91 |
+| M154 | respuestas: acepta TAL VEZ | Muerta | X.91, X.93 |
+| M155 | respuestas: un renglón que no es un objeto no avisa | Muerta | X.91 |
+| M156 | respuestas: solo se revisa la lista de misión | Muerta | X.91 |
+| M157 | finales: entran los ADN con NO (cualquier respuesta dada) | Muerta | X.92 |
+| M158 | finales: entran los objetivos que no están alineados | Muerta | X.92, X.93 |
+| M159 | finales: el índice es la posición en la lista de origen | Muerta | X.92 |
+| M160 | finales: un objetivo alineado solo a un ADN que no existe también entra | Muerta | X.92 |
+| M161 | finales: la respuesta se compara sin exactitud | Muerta | X.92 |
+| M162 | finales: no entran los ADN de visión | Muerta | X.92 |
+| M163 | finales: no entran los objetivos | Muerta | X.92, X.93 |
+| M164 | finales: los ADN existentes ignoran los de visión | Muerta | X.92 |
+| M165 | finales: los ADN existentes ignoran los de misión | Muerta | X.92, X.93 |
+| M166 | finales: alineamientos sin objetoPE (equivalente esperada) | Muerta | X.92 |
+| M167 | finales: el id de un objetivo se convierte a número | Muerta | X.92 |
+| M168 | finales: el elemento sin id usa su posición | Muerta | X.92 |
+| M169 | finales: los ADN sin descripción nunca avisan | Muerta | X.92 |
+| M170 | finales: los objetivos sin descripción no entran | Muerta | X.92, X.93 |
+| M171 | general: la hoja desconocida devuelve [] en lugar de lanzar | Muerta | X.93 |
+| M172 | general: el despacho usa el operador in | Muerta | X.93 |
+| M173 | general: el despacho sin hasOwnProperty (compara con true; equivalente esperada) | Muerta | X.93. Muerta solo por el escaneo de X.93 (la hoja se despacha con `hasOwnProperty`). En conducta es equivalente: con la tabla de hojas en `true`, comparar con `true` rechaza lo mismo. |
+| M174 | general: datos que no son un objeto lanzan | Muerta | X.85, X.93 |
+| M175 | general: forEach en lugar de for de índice en evaluación (filter salta huecos) | Muerta | X.86, X.93 |
+| M176 | general: filter salta huecos en textos | Muerta | X.89, X.93 |
+| M177 | general: filter salta huecos en respuestas | Muerta | X.91, X.93 |
+| M178 | general: filter salta huecos en objetivos finales (equivalente esperada) | Muerta | X.93. Muerta solo por el escaneo de X.93. En conducta es equivalente: un hueco de la lista de objetivos nunca es un final (un renglón vacío no tiene id), así que saltarlo no cambia ni los finales ni sus índices. |
+| M179 | general: filter salta huecos en los votos (participante con hueco) | Muerta | X.87, X.93 |
+| M180 | general: ordena la lista de textos en el lugar | Muerta | X.93 |
+| M181 | general: invierte los votos en el lugar | Muerta | X.93 |
+| M182 | general: usa this | Muerta | X.93 |
+| M183 | general: llama a un método del Validador | Muerta | X.93 |
+| M184 | general: llama a un método del Motor | Muerta | X.93 |
+| M185 | general: devuelve siempre el mismo objeto de resultado | Muerta | X.84, X.85, X.86, X.87, X.88, X.89, X.90, X.91, X.92, X.93 |
+| M186 | general: se quita la guarda de tipo de la hoja (equivalente salvo arreglos de un elemento) | Muerta | X.93 |
+| M187 | general: el mensaje del error queda vacío | Muerta | X.93 |
+| M188 | general: lanza un TypeError en lugar de un Error | Muerta | X.93 |
+| M189 | general: la hoja informacion también corre los avisos de textos | Muerta | X.85 |
+| M190 | general: el resultado se devuelve como arreglo y no como objeto | Muerta | X.84, X.85, X.86, X.87, X.88, X.89, X.90, X.91, X.92, X.93 |
+| M191 | general: el campo de datos se lee de parteA.PE | Muerta | X.93 |
+| M192 | general: la lista de hojas pierde finales | Muerta | X.85, X.92, X.93 |
+| M193 | general: el despacho de finales cae en evaluación | Muerta | X.92, X.93 |
+| M194 | general: respuestas despacha a los textos de ADN | Muerta | X.91 |
+| M195 | umbralesFueraDeOrden compara el rojo con su valor guardado, aunque sea negativo, en lugar del umbral efectivo | Muerta | X.88 |
+| M196 | umbralesFueraDeOrden usa como valor por defecto del rojo el del amarillo (3 en lugar de 2.5) | Muerta | X.88 |
+| M197 | umbralesFueraDeOrden usa como valor por defecto del verde el del amarillo (3 en lugar de 3.5) | Muerta | X.88 |
+| M198 | respuestas: una respuesta de solo espacios o de solo tabulación no avisa | Muerta | X.91 |
+| M199 | respuestas: una respuesta de solo U+00A0 no avisa | Muerta | X.91 |
+| M200 | peso: un peso de solo espacios cuenta como no numérico en lugar de vacío | Muerta | X.86 |
+
+Zonas horarias (CD26). Antes de cada corrida se confirmó con `node -e` el desfase que ve Node (`new Date(2026, 0, 15).getTimezoneOffset()` y `new Date(2026, 6, 15).getTimezoneOffset()`): America/New_York 300 y 240, Europe/Madrid -60 y -120, Pacific/Auckland -780 y -720 y America/Lima 300 y 300. En cada zona la suite completa dio 215 de 216 comprobaciones correctas, con X.1 como único fallo. En Git Bash de Windows la variable `TZ` no cambia el desfase (daba 300 y 300 en las cuatro zonas), así que las corridas válidas se hicieron desde PowerShell con `$env:TZ`. El Validador no usa `Date` (X.85 lo comprueba con una copia de la aplicación que lo prohíbe), así que el resultado no depende de la zona.
+
+Contraste adicional. Antes de escribir el código nuevo de `index.html`, el constructor escribió fuera del repositorio un script de referencia de `listarAdvertencias` (las once hojas) y de la regla del campo "umbral", solo desde CD43 a CD52 y desde la descripción de la conducta, con sus propios ayudantes en lugar de los de la aplicación, y un generador de datos al azar. Antes de escribirlo el constructor ya había leído, por ser lectura obligatoria del bloque, los ayudantes anteriores de `index.html` (`aNumero`, `esVacio`, `tieneDescripcion`, `aDiaNumero`, los de PE) y el `Validador` existente, pero no había escrito ni leído ningún código de este bloque. Después de implementar se corrió contra `index.html` sin ajustar la referencia: la primera corrida dio cero diferencias y no hubo ningún ajuste posterior. Generó 40000 combinaciones al azar de datos (440000 comparaciones, una por hoja), con valores de todos los tipos (números, textos con coma, vacíos, `null`, `undefined`, `NaN`, infinitos, booleanos, arreglos y objetos), listas y objetos sin la forma esperada, renglones que no son objetos, huecos de arreglo disperso (en 32645 de los casos), ids de todos los tipos y alineamientos de todos los tipos (un arreglo, un objeto con llave heredada y valores que no son arreglos), y comparó las once hojas con la referencia: cero diferencias, y las entradas no cambiaron en ningún caso (se compararon antes y después con una huella que distingue `undefined`, `NaN`, `-0`, los huecos y el orden de las llaves; el 30 por ciento de las entradas se congeló en profundidad). En 38819 combinaciones de datos hubo al menos un aviso, y el total fue de 778628 avisos, con todos los códigos: `fechaNoExiste` 20514, `umbralesFueraDeOrden` 67968, `clasificacionInvalida` 133754, `sumaPesosDistintaDe1` 92589, `sinDescripcion` 195676, `respuestaInvalida` 79992, `votoFueraDeRango` 130185, `textoRepetido` 15040, `umbralInvalido` 26822, `pesoNegativo` 6864 y `pesoNoNumerico` 9224. El mismo script comparó además 20000 valores del campo "umbral" con los cuatro contextos y 16 hojas desconocidas (que deben lanzar), también con cero diferencias. Una segunda corrida con otra semilla (20000 datos, 220000 comparaciones) dio de nuevo cero diferencias.
+
+Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin BOM y en UTF-8 válido; el texto agregado tiene cero rayas largas (U+2014), cero rayas cortas (U+2013), cero barras con espacios como conector, cero de la combinación de la conjunción y la barra, cero emojis y ninguna palabra de la lista de datos reservados del proyecto, que no deben ir en un repositorio público; los cercos de código de este documento siguen en 168 y los bloques mermaid en 22, y este bloque no agrega ninguno; las primeras 10086 líneas de este documento son idénticas a las del commit anterior salvo las líneas 9490 y 10078, y la línea 3 no cambia; `node --check` sobre el script de `index.html` (extraído con el mismo método que usa `cargarApp`) no da errores; y `git status` muestra solo los tres archivos.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos de este bloque siguen la numeración de la Construction I y de los bloques anteriores, que llegó al 39.
+
+Este bloque no agrega ningún punto numerado. Agrega las letras (l) a (o) al punto 33 (la hoja y el campo de `respuestaInvalida`, qué respuestas no avisan, cómo se compara `textoRepetido` y que una hoja desconocida lance un `Error` con el orden de CD46) y aplica los criterios de las letras (e), (f), (g) y (k), que ya estaban abiertas (CD46 y CD47). El punto 32 sigue abierto: la letra (l) añade que no se sabe si el SÍ o NO pertenece a A9 o a A10, y sigue sin decidirse si las advertencias de la lista de finales cambian el estado de A11. El punto 35 sigue abierto: este bloque no agrega ninguna función de la Vista. Los puntos 22 a 24, 37 y 38 siguen como los dejó la Construction I (CD29).

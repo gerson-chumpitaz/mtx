@@ -966,6 +966,160 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       });
     }
 
+    // PE: las once hojas con advertencias de listarAdvertencias (CD8, CD45). Congelada: se consulta con hasOwnProperty, para que "constructor" no pase.
+    const HOJAS_ADVERTENCIAS_PE = Object.freeze({
+      informacion: true, mision: true, vision: true, valores: true, efi: true, efe: true,
+      objetivosEstrategicos: true, adnMision: true, adnVision: true, respuestas: true, finales: true
+    });
+    // PE: lo que distingue a las cinco hojas de evaluación: el nombre de su lista, el campo de la clasificación, el máximo del rango (de 1 a ese
+    // máximo), y si llevan pesos, suma de pesos y umbrales (Valores no los lleva, CD46). Congelada: nadie la modifica.
+    const CONFIGURACION_EVALUACION_PE = Object.freeze({
+      mision: Object.freeze({ lista: 'criterios', clasificacion: 'clasificacion', maximo: 4, conPesos: true }),
+      vision: Object.freeze({ lista: 'criterios', clasificacion: 'clasificacion', maximo: 4, conPesos: true }),
+      valores: Object.freeze({ lista: 'lista', clasificacion: 'calificacion', maximo: 5, conPesos: false }),
+      efi: Object.freeze({ lista: 'factores', clasificacion: 'clasificacion', maximo: 4, conPesos: true }),
+      efe: Object.freeze({ lista: 'factores', clasificacion: 'clasificacion', maximo: 4, conPesos: true })
+    });
+    const COLORES_UMBRAL_PE = Object.freeze(['rojo', 'amarillo', 'verde']);
+
+    // PE: un umbral que se escribe o se guarda es válido si es un número finito mayor o igual que 0 (el 0 vale, CD44). Es la regla de umbralEfectivoPE.
+    function umbralValidoPE(valor) {
+      const numero = numeroPE(valor);
+      return numero !== null && numero >= 0;
+    }
+
+    // PE: una entrada de ResultadoAdvertencias, con las claves en este orden y como objeto nuevo en cada llamada (CD45).
+    function advertenciaPE(hoja, nivel, codigo, indice, participante, campo) {
+      return { hoja, nivel, codigo, indice, participante, campo };
+    }
+
+    // PE: la clave con que se comparan dos textos repetidos: sin los caracteres de los extremos que sean espacio, tabulación, salto de línea o retorno
+    // de carro (los de tieneDescripcion; no se usa trim, que quitaría también U+00A0) y en minúsculas con toLowerCase (CD49).
+    function claveTextoPE(texto) {
+      return texto.replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, '').toLowerCase();
+    }
+
+    // PE: los avisos de Misión, Visión, Valores, EFI o EFE, en el orden de CD46: por renglón la descripción, el peso, la clasificación y los votos
+    // por participante; después, la suma de pesos, los umbrales inválidos y los umbrales fuera de orden. Recorre por posición, con un for de índice.
+    function advertenciasEvaluacionPE(hoja, parteA) {
+      const configuracion = CONFIGURACION_EVALUACION_PE[hoja];
+      const bloque = objetoPE(parteA[hoja]);
+      const renglones = listaPE(bloque[configuracion.lista]);
+      const votos = listaPE(bloque.votos);
+      const avisos = [];
+      let pesosNumericos = 0;
+      let sumaPesos = 0;
+      for (let i = 0; i < renglones.length; i++) {
+        const renglon = objetoPE(renglones[i]);
+        const conDescripcion = hoja === 'valores' ? tieneDescripcion(renglon.nombre) || tieneDescripcion(renglon.descripcion) : tieneDescripcion(renglon.descripcion);
+        if (!conDescripcion) avisos.push(advertenciaPE(hoja, 'advertencia', 'sinDescripcion', i, null, 'descripcion'));
+        if (configuracion.conPesos) {
+          const peso = numeroPE(renglon.peso);
+          if (peso !== null) {
+            pesosNumericos++;
+            sumaPesos += peso;
+            if (peso < 0) avisos.push(advertenciaPE(hoja, 'advertencia', 'pesoNegativo', i, null, 'peso'));
+          } else if (!esVacio(renglon.peso)) {
+            avisos.push(advertenciaPE(hoja, 'advertencia', 'pesoNoNumerico', i, null, 'peso'));
+          }
+        }
+        const clasificacion = renglon[configuracion.clasificacion];
+        if (!esVacio(clasificacion)) {
+          const numero = numeroPE(clasificacion);
+          if (numero === null || numero < 1 || numero > configuracion.maximo) {
+            avisos.push(advertenciaPE(hoja, 'advertencia', 'clasificacionInvalida', i, null, configuracion.clasificacion));
+          }
+        }
+        for (let p = 0; p < votos.length; p++) {
+          const voto = numeroPE(listaPE(votos[p])[i]);
+          if (voto !== null && (voto < 1 || voto > configuracion.maximo)) avisos.push(advertenciaPE(hoja, 'advertencia', 'votoFueraDeRango', i, p, 'voto'));
+        }
+      }
+      if (!configuracion.conPesos) return avisos;
+      if (pesosNumericos > 0 && !(Math.abs(sumaPesos - 1) < TOLERANCIA_PESOS)) {
+        avisos.push(advertenciaPE(hoja, 'advertencia', 'sumaPesosDistintaDe1', null, null, 'peso'));
+      }
+      const umbrales = objetoPE(bloque.umbrales);
+      for (let c = 0; c < COLORES_UMBRAL_PE.length; c++) {
+        const color = COLORES_UMBRAL_PE[c];
+        if (umbrales[color] !== undefined && !umbralValidoPE(umbrales[color])) avisos.push(advertenciaPE(hoja, 'error', 'umbralInvalido', null, null, color));
+      }
+      const rojo = umbralEfectivoPE(umbrales.rojo, 'rojo');
+      const amarillo = umbralEfectivoPE(umbrales.amarillo, 'amarillo');
+      const verde = umbralEfectivoPE(umbrales.verde, 'verde');
+      if (rojo > amarillo || amarillo > verde) avisos.push(advertenciaPE(hoja, 'advertencia', 'umbralesFueraDeOrden', null, null, null));
+      return avisos;
+    }
+
+    // PE: fechaNoExiste (nivel error) si la fecha de fundación no está vacía y no existe en el calendario. No usa Date ni recorta el valor (CD48).
+    function advertenciasInformacionPE(parteA) {
+      const fecha = objetoPE(parteA.identidad).fechaFundacion;
+      return !esVacio(fecha) && aDiaNumero(fecha) === null ? [advertenciaPE('informacion', 'error', 'fechaNoExiste', null, null, 'fechaFundacion')] : [];
+    }
+
+    // PE: sinDescripcion y textoRepetido de una lista de elementos con texto: objetivos estratégicos o ADN de misión o de visión (CD49). Los textos
+    // repetidos se buscan solo entre los que tienen descripción, y avisan todos los que comparten clave.
+    function advertenciasTextosPE(hoja, elementos) {
+      const lista = listaPE(elementos);
+      const claves = [];
+      for (let i = 0; i < lista.length; i++) {
+        const texto = objetoPE(lista[i]).texto;
+        claves.push(tieneDescripcion(texto) ? claveTextoPE(texto) : null);
+      }
+      const avisos = [];
+      for (let i = 0; i < lista.length; i++) {
+        if (claves[i] === null) {
+          avisos.push(advertenciaPE(hoja, 'advertencia', 'sinDescripcion', i, null, 'texto'));
+          continue;
+        }
+        let repetido = false;
+        for (let j = 0; j < lista.length; j++) {
+          if (j !== i && claves[j] === claves[i]) repetido = true;
+        }
+        if (repetido) avisos.push(advertenciaPE(hoja, 'advertencia', 'textoRepetido', i, null, 'texto'));
+      }
+      return avisos;
+    }
+
+    // PE: respuestaInvalida de los ADN de misión y luego los de visión: solo "SÍ", "NO" y "" no avisan, sin recortar ni normalizar (CD50).
+    function advertenciasRespuestasPE(parteA) {
+      const avisos = [];
+      const campos = ['adnMision', 'adnVision'];
+      for (let c = 0; c < campos.length; c++) {
+        const lista = listaPE(parteA[campos[c]]);
+        for (let i = 0; i < lista.length; i++) {
+          const respuesta = objetoPE(lista[i]).respuesta;
+          if (!esRespondidaPE(respuesta) && respuesta !== '') avisos.push(advertenciaPE('respuestas', 'advertencia', 'respuestaInvalida', i, null, campos[c]));
+        }
+      }
+      return avisos;
+    }
+
+    // PE: sinDescripcion de los objetivos finales, con la posición en la lista de finales (desde 0). Calcula qué elementos son finales y en qué orden
+    // con los ayudantes que usa calcularFinales, sin llamarlo: objetivos alineados, ADN de misión con SÍ y ADN de visión con SÍ (CD51).
+    function advertenciasFinalesPE(parteA) {
+      const existentes = idsExistentesPE(parteA.adnMision).concat(idsExistentesPE(parteA.adnVision));
+      const marcas = objetoPE(parteA.alineamientos);
+      const finales = [];
+      const objetivos = listaPE(parteA.objetivosEstrategicos);
+      for (let i = 0; i < objetivos.length; i++) {
+        const elemento = objetoPE(objetivos[i]);
+        if (alineadoPE(idGuardadoPE(elemento), marcas, existentes)) finales.push(elemento);
+      }
+      const listasAdn = [listaPE(parteA.adnMision), listaPE(parteA.adnVision)];
+      for (let q = 0; q < listasAdn.length; q++) {
+        for (let i = 0; i < listasAdn[q].length; i++) {
+          const elemento = objetoPE(listasAdn[q][i]);
+          if (esAfirmativoPE(elemento.respuesta)) finales.push(elemento);
+        }
+      }
+      const avisos = [];
+      for (let k = 0; k < finales.length; k++) {
+        if (!tieneDescripcion(finales[k].texto)) avisos.push(advertenciaPE('finales', 'advertencia', 'sinDescripcion', k, null, 'texto'));
+      }
+      return avisos;
+    }
+
     const Validador = {
       validar(matriz, datos) {
         if (!MATRICES.includes(matriz)) {
@@ -1032,9 +1186,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         };
         return revisar(datos);
       },
-      // PI. campo: "escala", "duracion", "fechaAvance" o "porcentajeAvance"; valor llega como número o texto; contexto: { nivel } para "escala"
+      // PI y PE. campo: "escala", "duracion", "fechaAvance", "porcentajeAvance" o "umbral"; valor llega como número o texto; contexto: { nivel } para "escala"
       // ("fuerte", "moderada" o "debil"), { inicio, fin } (AAAA-MM-DD, las fechas de la actividad) para "fechaAvance" y null para los demás.
       // Devuelve { valido, mensaje }: mensaje es null si el valor se acepta. Es la puerta de los campos que se rechazan al escribir.
+      // "umbral" (PE): un número mayor o igual que 0, el 0 incluido; contexto es null (E8, PA.7).
       validarEntrada(campo, valor, contexto) {
         const rechazo = (mensaje) => ({ valido: false, mensaje });
         const aceptado = { valido: true, mensaje: null };
@@ -1058,9 +1213,33 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           }
           case 'porcentajeAvance':
             return esPorcentajeValido(valor) ? aceptado : rechazo('El % ejecutado debe ser un número mayor o igual que 0.');
+          case 'umbral':
+            return umbralValidoPE(valor) ? aceptado : rechazo('El umbral debe ser un número mayor o igual que 0.');
           default:
             return rechazo('Campo desconocido: ' + campo + '.');
         }
+      },
+
+      // PE. hoja: una de las once hojas de CD8 ("informacion", "mision", "vision", "valores", "efi", "efe", "objetivosEstrategicos", "adnMision",
+      // "adnVision", "respuestas" o "finales"); otra cosa lanza un Error, porque este resultado no tiene canal de error. datos: datos.PE.parteA (lo
+      // que falta o no tiene forma equivale a vacío). Devuelve un ResultadoAdvertencias: { advertencias: [{ hoja, nivel, codigo, indice, participante,
+      // campo }] }, en el orden de CD46. No modifica sus argumentos, no usa this y no llama a ningún método ni componente (CD43, CD45).
+      listarAdvertencias(hoja, datos) {
+        if (typeof hoja !== 'string' || !Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PE, hoja)) {
+          throw new Error('listarAdvertencias: la hoja ' + (typeof hoja === 'string' ? '"' + hoja + '"' : 'recibida (' + typeof hoja + ')') + ' no es una de las once hojas con advertencias.');
+        }
+        const parteA = objetoPE(datos);
+        let advertencias;
+        switch (hoja) {
+          case 'informacion': advertencias = advertenciasInformacionPE(parteA); break;
+          case 'objetivosEstrategicos':
+          case 'adnMision':
+          case 'adnVision': advertencias = advertenciasTextosPE(hoja, parteA[hoja]); break;
+          case 'respuestas': advertencias = advertenciasRespuestasPE(parteA); break;
+          case 'finales': advertencias = advertenciasFinalesPE(parteA); break;
+          default: advertencias = advertenciasEvaluacionPE(hoja, parteA);
+        }
+        return { advertencias };
       }
     };
 
