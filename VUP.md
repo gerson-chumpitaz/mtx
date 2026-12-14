@@ -9487,7 +9487,7 @@ Siguen la numeración de la Elaboration II, que llegó al 20. Cada uno lleva su 
 30. **Nombre repetido `ResultadoValidacion`.** El diagrama de clases daba a `validar` y a `calcularValidacion` el mismo tipo de retorno, `ResultadoValidacion`, con dos formas distintas. Resuelto en la segunda corrida (CD17): el tipo de retorno de `calcularValidacion` pasa a llamarse `ResultadoValidacionADN` y `validar` conserva `ResultadoValidacion`.
 31. **`validar` y la Parte A.** Si el `validar(matriz, datos)` general suma un caso `"PE"` que siempre devuelve válido, o si `evaluarPE` no lo llama. Razón: la Parte A no tiene un estado inválido que impida calcular (tercera precisión de los principios de la Elaboration II) y CD5 manda el error visible por `listarAdvertencias`; ningún texto dice qué hace `validar` con `"PE"`.
 32. **Criterios de CD8 que ninguna prueba fija.** Qué cuenta como "tiene datos" en cada hoja (la tabla de CD8 es una propuesta; solo el estado de la hoja final y las advertencias están fijados por pruebas); si el SÍ o NO de cada ADN pertenece a A9, como dice la guía, o a A10, como lo recorre el libro (P2); y si las advertencias de la lista de finales ("sin descripción") cambian también el estado de A11, que por CD8 depende solo de E21.
-33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). (l) Que `respuestaInvalida` salga en la hoja `"respuestas"`, con el campo `"adnMision"` o `"adnVision"`, y no en las hojas `"adnMision"` y `"adnVision"` (la forma de `ResultadoAdvertencias` usa el campo para decir de qué lista es el ADN); sigue abierto si el SÍ o NO pertenece a A9 o a A10 (punto 32). (m) Que solo "SÍ", "NO" y "" no avisen, de modo que una respuesta ausente, `null`, en minúsculas o con espacios avise (PA.35 iv dice "un valor que no es SÍ ni NO" y el estado guardado dice que sin responder es ""). (n) Que `textoRepetido` compare solo los textos con descripción, recorte únicamente el espacio, la tabulación, el salto de línea y el retorno de carro y pase a minúsculas con `toLowerCase`, de modo que dos textos vacíos no sean repetidos (E13 y E16 permiten las dos lecturas). (o) Que `listarAdvertencias` lance un `Error` con una hoja que no es una de las once, y que dentro de una hoja las entradas salgan en el orden de CD46: por renglón, descripción, peso, clasificación y votos por participante, y después suma de pesos, umbrales inválidos y umbrales fuera de orden. Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
+33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). (l) Que `respuestaInvalida` salga en la hoja `"respuestas"`, con el campo `"adnMision"` o `"adnVision"`, y no en las hojas `"adnMision"` y `"adnVision"` (la forma de `ResultadoAdvertencias` usa el campo para decir de qué lista es el ADN); sigue abierto si el SÍ o NO pertenece a A9 o a A10 (punto 32). (m) Que solo "SÍ", "NO" y "" no avisen, de modo que una respuesta ausente, `null`, en minúsculas o con espacios avise (PA.35 iv dice "un valor que no es SÍ ni NO" y el estado guardado dice que sin responder es ""). (n) Que `textoRepetido` compare solo los textos con descripción, recorte únicamente el espacio, la tabulación, el salto de línea y el retorno de carro y pase a minúsculas con `toLowerCase`, de modo que dos textos vacíos no sean repetidos (E13 y E16 permiten las dos lecturas). (o) Que `listarAdvertencias` lance un `Error` con una hoja que no es una de las once, y que dentro de una hoja las entradas salgan en el orden de CD46: por renglón, descripción, peso, clasificación y votos por participante, y después suma de pesos, umbrales inválidos y umbrales fuera de orden. (p) Que `peValido` acepte cualquier número, texto o `null` en los lugares de valor (peso, clasificación, calificación, voto y umbral) y cualquier texto en los de texto, sin revisar rangos ni formato, y rechace un tipo distinto (por ejemplo `true`, un arreglo o un objeto) o una clave ausente: la forma dañada se descarta y los datos fuera de rango se conservan (PA.20 y PA.35). (q) Que `etapaActiva` válida sea solo un entero de 1 a 11, de modo que 2.5 o "3" pasan a 1 (CD19 decía un número de 1 a 11). (r) Que un `siguienteId` que no es un entero mayor que el mayor identificador (cero, negativo o decimal incluidos) pase a ese mayor más 1 (CD17 hablaba de menor o igual). (s) Que `quitarElemento` lance un `Error` con un tipo desconocido y devuelva el mismo estado, sin quitar nada, con un índice que no es un entero de la lista o con un estado sin Parte A válida (CD7 no dice qué hacer con entradas inválidas). (t) Que `validar` no tenga caso propio para "PE": con "PE" en `MATRICES` deja de decir "Matriz desconocida" y solo corre la revisión de campos vacíos que es común a todas las matrices (con la Parte A limpia devuelve { valido: false } con el aviso de campos vacíos, con `null` el de datos ausentes y con un objeto sin valores vacíos { valido: true, errores: [] }), pero la Vista no la llama para PE, así que no se agrega código ni prueba (CD17). Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
 34. **`siguienteId` alterado.** Qué hace `cargar` cuando un estado guardado trae un `siguienteId` menor o igual que algún identificador existente. Razón: CD6 hace que `peValido` compruebe solo la forma, y un valor así haría que un elemento nuevo repitiera un identificador; ningún texto lo decide.
 
 Puntos para el profesor. Esta corrida no agrega ninguno: los puntos 21 a 34 son de diseño o se contrastan con el libro, y ninguna respuesta depende de lo que diga el profesor. Siguen abiertos P1 a P24 de la Inception y de la Elaboration I. Si alguno dependiera de él, se numeraría desde P25.
@@ -9576,7 +9576,7 @@ Siguen la numeración de la primera corrida, que llegó al 34. Cada uno lleva su
 
 35. **Parámetros y valores de `hoja` de las diez funciones de la Vista.** Los nombres de las diez funciones son definitivos (CD16), pero los parámetros y los valores que toma `hoja` en `formularioEvaluacion`, `resultadosEvaluacion`, `formularioLista` y `formularioAlineamiento` son provisionales hasta diseñar las pantallas en la Construction II. Razón: CD16 los fija sin pantallas que los pongan a prueba, de modo que el nombre es definitivo y el parámetro puede afinarse al diseñar las pantallas; afinar un parámetro no cambia ninguna decisión.
 36. **Excepción de `data-campo` con identificadores, y cómo el manejador de eventos valida el identificador que recibe.** Las casillas del FLOR y de los alineamientos se nombran con identificadores y no con posiciones (CD17), y es la única excepción a los índices desde 0. Qué hace el manejador de eventos cuando el identificador que lee de `data-campo` ya no pertenece a un elemento existente (por ejemplo, una pantalla que quedó vieja tras quitar un elemento) no está fijado por ninguna decisión ni prueba y se resuelve en la Construction II, con el diseño de pantallas. Razón: PA.35 fija qué hace el Motor con una marca que apunta a un elemento que no existe, no qué hace la Vista al recibir un identificador así.
-37. **Qué identificadores cuenta `cargar` para calcular el mayor.** CD17 dice que `cargar` deja `siguienteId` en el mayor identificador más 1, pero no dice si el mayor se busca solo entre los elementos de las listas o también entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, que pueden apuntar a elementos que ya no existen (PA.35). Razón: ninguna decisión ni prueba lo fija; se define en la Construction II, junto con `cargar`.
+37. **Qué identificadores cuenta `cargar` para calcular el mayor.** CD17 dice que `cargar` deja `siguienteId` en el mayor identificador más 1, pero no dice si el mayor se busca solo entre los elementos de las listas o también entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, que pueden apuntar a elementos que ya no existen (PA.35). Resuelto en el quinto bloque (CD59): `cargar` busca el mayor entre los identificadores de las nueve listas y entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, y cuenta solo los enteros positivos cuyo sucesor es un entero seguro. Razón: ninguna decisión ni prueba lo fijaba.
 38. **Qué devuelve `evaluarPE(estado)`.** CD16 la define como el evaluador propio de PE, que llama a `listarAdvertencias` y al Motor por hoja (CD17), pero ni esta fase ni la primera fijan la forma de lo que devuelve, como pasó con `evaluarPI` en el Módulo 4. Razón: depende del diseño de las pantallas y se define en la Construction II.
 
 Puntos para el profesor. Esta corrida no agrega ninguno: los puntos nuevos son de diseño y ninguna respuesta depende de lo que diga el profesor. Siguen abiertos P1 a P24 de la Inception y de la Elaboration I. Si alguno dependiera de él, se numeraría desde P25.
@@ -10379,3 +10379,365 @@ Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin 
 Los puntos de este bloque siguen la numeración de la Construction I y de los bloques anteriores, que llegó al 39.
 
 Este bloque no agrega ningún punto numerado. Agrega las letras (l) a (o) al punto 33 (la hoja y el campo de `respuestaInvalida`, qué respuestas no avisan, cómo se compara `textoRepetido` y que una hoja desconocida lance un `Error` con el orden de CD46) y aplica los criterios de las letras (e), (f), (g) y (k), que ya estaban abiertas (CD46 y CD47). El punto 32 sigue abierto: la letra (l) añade que no se sabe si el SÍ o NO pertenece a A9 o a A10, y sigue sin decidirse si las advertencias de la lista de finales cambian el estado de A11. El punto 35 sigue abierto: este bloque no agrega ninguna función de la Vista. Los puntos 22 a 24, 37 y 38 siguen como los dejó la Construction I (CD29).
+
+### Quinto bloque: el Estado
+
+Este bloque agrega el estado de la Parte A del Plan Estratégico (PE-BSC) y nada más: el estado limpio (`peVacio`), la comprobación de forma (`peValido`), la carga de `datos.PE` en `Persistencia.cargar` (con la normalización de `etapaActiva` y de `siguienteId`), la clave "PE" como undécima y última de `MATRICES`, la función `quitarElemento` (que descarta un elemento con sus votos y sus marcas) y la puerta mínima que deja a `arrancar` recorrer `MATRICES` sin fallar. Son funciones puras (reciben datos y devuelven datos, sin DOM, sin almacenamiento, sin reloj y sin aleatoriedad, y no modifican lo que reciben, salvo `normalizarParteAPE`, que normaliza el objeto que le entrega `cargar`). La lógica vive en funciones sueltas con sufijo PE, junto a `piVacio` y `piValido` y entre `guardarEstado` y la Vista. Lo único que se ve en pantalla es un botón PE que abre una sección vacía: el formulario, la evaluación y los gráficos de PE son de los bloques siguientes.
+
+#### Decisiones de este bloque (CD54 a CD65)
+
+Las aprobó el estudiante, dueño del proyecto; aquí se registran con su razón y no se discuten.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué incluye el bloque 5? | **CD54.** El estado de la Parte A y su persistencia: `peVacio`, `peValido`, `PE` en `estadoVacio`, la carga de `datos.PE` en `Persistencia.cargar`, "PE" como undécimo valor y último de `MATRICES`, `quitarElemento` y la puerta mínima de PE. No se tocan el Motor, el Validador, el Exportador ni la Vista fuera de la puerta. Cubre la parte del estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38. |
+| ¿Qué es la Parte A limpia? | **CD55.** `peVacio()` devuelve { parteA: `parteAVaciaPE()` }, y `parteAVaciaPE()` la forma de "Estado limpio" de la Forma del estado guardado: todas las listas vacías, los once campos y las cuatro etiquetas vacíos, los umbrales de Misión, Visión, EFI y EFE en 2.5, 3 y 3.5, votos vacíos en las cinco hojas, las tres tablas de marcas vacías, `siguienteId` en 1 y `etapaActiva` en 1, en el orden de claves de esa forma y con objetos nuevos en cada llamada. `peValido` recibe la Parte A, no `datos.PE`. |
+| ¿Qué revisa `peValido`? | **CD56.** Solo la forma, como `piValido` y sin rangos ni referencias: contenedores que son objetos, listas que son arreglos de objetos con `id` numérico, textos que son textos, valores de campo que son `null`, número o texto y que existen, respuesta de ADN que es un texto cualquiera, participantes con tantos votos como renglones tiene su lista, tablas de marcas con arreglos de números, `siguienteId` numérico, identidad con sus once campos y sus cuatro etiquetas como textos y claves extra permitidas. `etapaActiva` no se revisa: la normaliza `cargar`. Así los estados de PA.20 y PA.35 son válidos y se conservan. |
+| ¿Qué hace `cargar` con `datos.PE`? | **CD57.** Sin `datos.PE`, o con algo que no es un objeto, lo completa con `peVacio()`; con un objeto cuya `parteA` falta o no es válida, reemplaza solo `parteA` por la Parte A vacía y conserva las demás claves (`parteB`) y los otros módulos; con una `parteA` válida solo normaliza `etapaActiva` y `siguienteId`. "PE" es un valor válido de `matrizActiva`. Las líneas de PE van entre las de PI y el `return`. |
+| ¿Cuándo es válida `etapaActiva`? | **CD58.** Cuando es un entero de 1 a 11; si no (0, 12, 2.5, un texto, `null` o ausente) pasa a 1, sin descartar el resto, como `iniciativaElegida` en el Módulo 4. |
+| ¿Qué identificadores cuenta `cargar` para el mayor, y qué hace con `siguienteId`? | **CD59.** Cuenta el `id` de los elementos de las nueve listas, las llaves de `flor`, `alineamientos` y `alineamientosGenerales` escritas como enteros positivos canónicos y los elementos de las listas de marcas, y solo los enteros positivos cuyo sucesor es un entero seguro. Si `siguienteId` es un entero mayor que ese mayor se conserva; si no (menor o igual, cero, negativo o decimal) pasa al mayor más 1, o a 1 si no hay ninguno. Nunca descarta nada. Resuelve el punto 37 y extiende CD17 a los no enteros. |
+| ¿Cómo es `quitarElemento`? | **CD60.** Una función pura `quitarElemento(estado, tipo, indice)` con los nueve tipos de CD7 y lo que cada uno descarta (votos por posición, marcas del FLOR, alineamientos, respuesta y llaves), que devuelve un estado nuevo copiando solo lo que cambia y compartiendo el resto, sin modificar el recibido. Con una lista que queda vacía, `votos` pasa a []. Las llaves y las listas de marcas que queden vacías se conservan con []. Un tipo desconocido lanza un `Error`, antes de mirar el estado; un índice que no es un entero de la lista, o un estado sin Parte A válida, devuelve el mismo objeto recibido, sin quitar nada. `siguienteId` y los ids de los demás no cambian [VERIFICAR, punto 33 (s)]. |
+| ¿Dónde va el código? | **CD61.** `parteAVaciaPE`, `peVacio`, `peValido` y los ayudantes de `cargar`, junto a `piVacio` y `piValido`, antes de `estadoVacio`; `quitarElemento`, entre `guardarEstado` y `const Vista`, como función suelta con ayudantes con sufijo PE, sin DOM, sin almacenamiento, sin Persistencia ni Motor, y sin leer la variable global `estado`. |
+| ¿Qué es la puerta mínima de PE? | **CD62.** El botón de navegación PE después de PI, la sección `matriz-pe` con sus cuatro contenedores y sin aviso, una línea provisional en `evaluarMatriz` que devuelve { estado: "vacia", errores: [] } hasta que `evaluarPE` la reemplace en el bloque 6, y el botón de exportar deshabilitado en PE. Es lo mínimo para que `arrancar` recorra `MATRICES` sin fallar; `renderFormulario`, `renderResultados`, `despacharEvento`, el CSS y el Exportador no cambian. |
+| ¿Qué líneas existentes cambian (CD27)? | **CD63.** En `index.html`, la línea de `MATRICES`, la última clave de `estadoVacio` (que gana una coma) y la línea del botón de exportar; en las pruebas, el comentario de la línea 3 y las líneas fijadas por X.10 (cantidad de matrices y última matriz), X.21 y X.41, que descubrió el juez con una sonda (CD27 había previsto solo X.21); en VUP.md, el párrafo del punto 33 y el punto 37. `cargarApp` no cambia: las pruebas nuevas usan su propio cargador. |
+| ¿Qué pruebas entran y cuánto debe dar la suite? | **CD64.** Diez pruebas nuevas, X.94 a X.103: X.94 estado limpio, X.95 `peValido`, X.96 `cargar`, X.97 persistencia de la Parte A rica (PA.18, PA.34 y marcas ocultas), X.98 datos inválidos de PA.20 y PA.35, X.99 y X.100 `quitarElemento` de PA.31 y de los casos 3 y 4 de PA.24, X.101 PA.36 a PA.38, X.102 pureza, bordes y contraste con una referencia independiente, y X.103 la puerta mínima. Los esperados se transcriben a mano. La suite esperada es 225 de 226 con X.1 como único fallo y su mensaje nombrando solo `dibujarSemaforo`. No hay corrida en cuatro zonas horarias porque el bloque no usa fechas. |
+| ¿Qué se marca como [VERIFICAR] y cómo se cierra el bloque? | **CD65.** No se agregan puntos numerados nuevos. Las letras (p) a (t) del punto 33 recogen los criterios de forma de `peValido`, `etapaActiva` entero, `siguienteId` no entero, las entradas inválidas de `quitarElemento` y el caso de `validar` con "PE"; el punto 37 queda resuelto por CD59. El commit es el quinto de trece, con el asunto "Construction II (Modulo 5, Parte A), commit 5 de 13: ...". No se publica nada hasta que cierre la Construction III (CD23). |
+
+#### 1. Qué se implementó
+
+| Pieza | Dónde | Pruebas que la cubren |
+|---|---|---|
+| Constantes congeladas `CAMPOS_IDENTIDAD_PE` (los once campos de la identidad), `ETIQUETAS_IDENTIDAD_PE` (las cuatro etiquetas), `HOJAS_CON_UMBRALES_PE` (Misión, Visión, EFI y EFE) y `TABLAS_DE_MARCAS_PE` (`flor`, `alineamientos` y `alineamientosGenerales`) | `index.html`, justo antes de `estadoVacio`, después del cierre de `piValido` | X.94 a X.98, X.102 |
+| `parteAVaciaPE()` y `peVacio()` | Mismo lugar. `parteAVaciaPE` arma la Parte A limpia de CD55 con objetos nuevos en cada llamada y usa `umbralPorDefecto` para los umbrales; `peVacio` la envuelve como { parteA } | X.94, X.96 |
+| Ayudantes de forma `esObjetoFormaPE`, `esValorCampoPE`, `esListaFormaPE`, `esVotosFormaPE`, `esMarcasFormaPE`, `esUmbralesFormaPE` y `esIdentidadFormaPE`, y `peValido(parteA)` | Mismo lugar. Recorren con un `for` de índice (un hueco de un arreglo disperso es un elemento que no es un objeto) y reutilizan `COLORES_UMBRAL_PE`. `peValido` devuelve true o false, nunca lanza y no modifica nada | X.95, X.98, X.102 |
+| Ayudantes de `cargar` `etapaActivaCargadaPE`, `mayorIdentificadorPE` y `normalizarParteAPE` | Mismo lugar. Calculan la etapa válida, el mayor identificador (CD59) y normalizan `etapaActiva` y `siguienteId` del objeto que reciben, sin descartar nada más | X.96, X.97, X.98 |
+| `PE: peVacio()` en `estadoVacio` | `index.html`, como última clave de `datos`, después de `PI` | X.94, X.96 |
+| Cuatro líneas en `Persistencia.cargar` (una constante y una condición con dos ramas) | `index.html`, justo antes del `return estado;` final: si `datos.PE` no es un objeto se completa con `peVacio()`, si su `parteA` no es válida se reemplaza solo `parteA` por la Parte A limpia y si es válida se normaliza | X.96, X.97, X.98 |
+| `'PE'` en `MATRICES` | `index.html`, como undécimo valor y último. "PE" pasa a ser un valor válido de `matrizActiva` | X.94, X.96, X.103 |
+| Constante congelada `TIPOS_QUITAR_PE` y funciones sueltas `sinPosicionPE`, `votosSinPosicionPE`, `marcasSinIdPE` y `marcasSinLlavePE` | `index.html`, entre el cierre de `guardarEstado` y el comentario de la Vista. `TIPOS_QUITAR_PE` dice, por cada uno de los nueve tipos, de qué lista sale el elemento, si se quita su posición de los votos y qué marcas se descartan. Las tablas nuevas se arman con `Object.defineProperty`, para que una llave como "__proto__" se copie como una llave más | X.99 a X.102 |
+| `quitarElemento(estado, tipo, indice)` | Mismo lugar. Función suelta, no es método de ningún objeto, y no lee la variable global `estado` | X.99 a X.102 |
+| Puerta mínima de PE (CD62) | `index.html`: el botón `data-matriz="PE"` después del de PI en la navegación, la sección `matriz-pe` con `h2` y los cuatro contenedores (`formulario`, `errores`, `resultados` y `grafico`) antes de `</main>`, la línea provisional de `evaluarMatriz` (`if (matriz === 'PE') return { estado: 'vacia', errores: [] };`, con su comentario) y el botón de exportar deshabilitado también en PE | X.103 |
+| Pruebas automáticas | `tests/elaboration1.test.js`: 10 pruebas nuevas, X.94 a X.103, al final del archivo. Reutilizan `exactoPI`, `cercaDe`, `copiaPE` y los ayudantes del bloque anterior, y agregan los suyos con sufijo PE (`cargarAppPE`, `crearAlmacenPE`, `crudoDePE`, `cargarDePE`, `congelarPE`, `appPE`, `parteAVaciaLiteralPE`, `parteARicaPE`, `estadoRicoPE`, `comoEntradaH3PE`, `viajePE`, `quitarPE`, `sinClavesPE` y `losDemasPE`) | Las 10 pasan |
+| Líneas existentes de `index.html` | La línea de `MATRICES` (gana `'PE'`), la última clave de `estadoVacio` (`PI: piVacio()` gana una coma) y la línea del botón de exportar (`matriz === 'GE'` pasa a `matriz === 'GE' \|\| matriz === 'PE'`) | X.10, X.21, X.41 y X.94 a X.103 |
+| Líneas existentes de las pruebas | El comentario de la línea 3 (suma las pruebas nuevas); X.10 (once matrices, la última es PE); X.21 y X.41 (la regla del botón de exportar con PE). `cargarApp` no cambia | X.10, X.21, X.41 |
+| Líneas existentes de VUP.md | El párrafo del punto 33 de la Construction I (gana las letras (p) a (t)) y el punto 37 (queda resuelto por CD59) | Ninguna: es documentación |
+
+Lo que este bloque no hace: no implementa `evaluarPE`, ninguna función de la Vista que muestre la Parte A (ni `renderFormulario`, ni `renderResultados`, ni `despacharEvento`), ni la Parte B, ni el CSS, y no toca `MotorCalculo`, `Validador`, `MotorGraficos`, el Exportador ni la Vista fuera de la puerta mínima. No agrega ningún caso "PE" a `validar` (punto 33 (t)). La línea provisional de `evaluarMatriz` dura hasta el bloque 6.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+Además de CD54 a CD65, este bloque aplicó estos criterios, que no dependen de un dato del libro ni de la profesora:
+
+- **Un hueco de un arreglo disperso cuenta como un elemento que no es un objeto.** Todos los recorridos de `peValido`, de los ayudantes de `cargar` y de `quitarElemento` usan un `for` de índice y no `forEach`, `map`, `filter` ni `some` (que se saltan los huecos). Por eso una lista con un hueco no es válida, y lo mismo vale para el arreglo de votos de un participante y para una lista de marcas.
+- **`quitarElemento` devuelve el mismo objeto recibido cuando no hace nada.** Un índice que no es un entero de la lista (negativo, igual a la longitud, decimal, de texto, `NaN`, infinito, `null` o ausente) y un estado sin Parte A válida devuelven el argumento tal cual, sin copiarlo. Cuando sí quita algo devuelve un estado nuevo que comparte por referencia todo lo que no cambia.
+- **El tipo se comprueba antes que el estado.** Un tipo desconocido lanza un `Error` aunque el estado sea inválido, `null` o ausente. El tipo se busca con `hasOwnProperty` y con una guarda de tipo: "constructor", "toString", "__proto__", un número, un arreglo con un tipo válido y un objeto cuyo `toString` devuelve un tipo válido lanzan.
+- **Los identificadores repetidos se quitan de todas las listas de marcas que la regla nombra.** Las marcas se comparan con `===` y cada lista pierde todas las apariciones del id quitado, no solo la primera. Un id repetido en varios elementos de la lista no cambia nada más: solo sale el elemento de la posición indicada.
+- **`etapaActiva` ausente se crea con 1.** Una Parte A válida guardada sin la clave sale de `cargar` con `etapaActiva` igual a 1. Las claves extra de la Parte A se conservan y `parteB` se conserva siempre.
+- **Las llaves de las tablas de marcas.** Para el mayor identificador solo cuentan las llaves escritas como entero positivo canónico (`^[1-9][0-9]*$`): "07", "1.5", "abc", "-4", "1e3", "", "0", "00" y las que tienen espacios no cuentan, aunque se conservan. Una llave solo heredada, como "__proto__", no es propia y no se mira.
+- **Los valores de las marcas.** Un número que no es un entero, no es positivo o no tiene un sucesor entero seguro no cuenta para el mayor identificador (por ejemplo 2.5, 0, -5 o 9007199254740991, el mayor entero seguro, cuyo sucesor ya no lo es; el 9007199254740990 sí cuenta), pero se conserva. `peValido` acepta cualquier número en una lista de marcas, aunque no exista el elemento al que apunta (PA.35).
+- **Una lista que queda vacía deja los votos en `[]`.** Si quitar el último elemento deja la lista vacía, la hoja de votos queda `[]` y no una lista de participantes sin posiciones, porque `peValido` exigiría participantes de longitud cero y la forma limpia no tiene participantes (PA.38).
+- **Las marcas por tipo.** `factorEFI` y `factorEFE` descartan las apariciones de su id en las listas de `flor`; `objetivoEstrategico` descarta la llave de su id en las tres tablas; `adnMision` y `adnVision` descartan sus apariciones en `alineamientos` y la llave en `alineamientosGenerales`; `objetivoGeneral` descarta sus apariciones en las listas de `alineamientosGenerales`; `criterioMision`, `criterioVision` y `valor` no descartan marcas. Las llaves y las listas que quedan vacías se conservan con `[]`.
+- **Lo que no cambia al quitar.** `siguienteId`, `etapaActiva`, los identificadores de los demás elementos, los textos, los umbrales y las demás hojas de evaluación quedan igual, y ninguna lista se reordena.
+- **Pruebas.** Los estados de las pruebas se arman con los objetos de la Parte A rica de PA.14 a PA.17 (con los textos de la Historia 3), que se crean con objetos nuevos en cada prueba, y los esperados se escriben a mano. La referencia de contraste de X.102 se escribió antes del código y no lo lee.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, sobre el árbol de trabajo. Resultado: 225 de 226 comprobaciones correctas, que son las 215 de antes más las 10 pruebas nuevas, menos X.1. El único fallo es X.1, que compara los nombres de método y el número de parámetros de los diagramas de clases con los objetos de `index.html`. Su mensaje sigue nombrando solo el método pendiente de `MotorGraficos`: `métodos y cantidad de parámetros de MotorGraficos: se esperaba {"dibujarBCG":1,"dibujarPEYEA":1,"dibujarMIE":1,"dibujarGE":1,"dibujarAE":1,"dibujarRadar":1,"dibujarCronograma":1,"dibujarSemaforo":1} y salió {"dibujarBCG":1,"dibujarPEYEA":1,"dibujarMIE":1,"dibujarGE":1,"dibujarAE":1,"dibujarRadar":1,"dibujarCronograma":1}`. Sigue en rojo hasta el bloque 7 (CD27). Antes de cambiar las pruebas existentes, con el código nuevo y las pruebas sin tocar, la suite dio 212 de 216, con cuatro fallos: X.1 y los tres que descubrió el juez (X.10, X.21 y X.41); con las líneas de CD63 corregidas dio 215 de 216, y con las diez pruebas nuevas, 225 de 226. Orden de trabajo de este bloque: primero se escribió la referencia del contraste adicional, después el código de `index.html` y por último las pruebas, así que las pruebas nuevas no se corrieron antes del código para verlas fallar.
+
+Qué comprueba cada prueba nueva:
+
+- **X.94.** Estado limpio y `estadoVacio` (45 comprobaciones internas): `peVacio()` solo trae `parteA`, con las claves de CD55 en su orden, los once campos y las cuatro etiquetas vacíos, los umbrales de Misión, Visión, EFI y EFE en 2.5, 3 y 3.5, los votos y las tres tablas de marcas vacíos, `siguienteId` y `etapaActiva` en 1; dos llamadas no comparten ningún objeto ni ningún arreglo (los umbrales de una hoja tampoco con los de otra) y ninguno está congelado; `estadoVacio().datos` termina con la clave `PE` y cada llamada da la suya; `MATRICES` tiene once valores y termina en "PE"; la Parte A limpia es válida; y `Persistencia.cargar` con el almacén vacío y tras guardar el estado limpio da la misma Parte A.
+- **X.95.** `peValido` (704 comprobaciones internas): acepta la Parte A limpia, la rica y decenas de variantes que solo cambian valores (pesos, clasificaciones, calificaciones, votos y umbrales que son números, textos, `null`, negativos o fuera de rango, respuestas de ADN cualesquiera como "TAL VEZ" o "sí", llaves y valores de marcas que apuntan a elementos que no existen, valores repetidos, una llave de 0, negativa o vacía, listas de un renglón con participantes de longitud uno, claves extra en cualquier nivel); y rechaza una por una las formas dañadas (una entrada que no es un objeto, cada contenedor que no es un objeto, cada lista que no es un arreglo, cada elemento que no es un objeto o con un id que no es un número, cada campo de texto que no es un texto, cada valor de campo de otro tipo o ausente, `siguienteId` de texto, un participante con más o menos votos que renglones, un participante que no es un arreglo, las tablas de marcas con valores que no son arreglos de números, los huecos de arreglo disperso y la identidad con un campo o una etiqueta que no es un texto). Comprueba además que con la rica congelada en profundidad no lanza y su JSON no cambia, que la forma dañada tampoco cambia nada y que no revisa `etapaActiva`.
+- **X.96.** `Persistencia.cargar` con PE (250 comprobaciones internas): sin `datos.PE` (un estado guardado antes de PE) y con `datos.PE` que no es un objeto, se completa con `peVacio()`; con una `parteA` dañada (`null`, `{}`, un arreglo, un texto, la rica con un peso `true`, con un participante de EFI de largo 4, sin `flor` y con `siguienteId` de texto) se reemplaza solo `parteA` y se conservan `parteB`, las demás claves y los otros módulos; con `datos.PE` sin `parteA` se crea; una Parte A válida con `parteB` se carga idéntica; `matrizActiva` "PE" es válida y "pe" descarta el estado entero; `etapaActiva` válida (1, 2, 5 y 11) se conserva y 0, 12, -1, 2.5, "3", `null`, `true` y mil millones pasan a 1; `siguienteId` se conserva si es un entero mayor que el mayor identificador y si no pasa al mayor más 1, con el mayor buscado en cada una de las nueve listas por separado, en las llaves y en los valores de las tres tablas de marcas (con los casos que no cuentan: llaves que no son enteros positivos canónicos y valores que no son enteros seguros con sucesor seguro); y cargar un estado ya cargado y guardado otra vez da el mismo JSON.
+- **X.97.** La Parte A rica sobrevive a guardar y cargar (37 comprobaciones internas, PA.18 y PA.34): la rica vuelve idéntica, con sus textos, sus decimales y el orden de sus claves; con usar promedios los decimales sin redondear sobreviven; con la rica cargada el Motor da lo de siempre; las marcas ocultas de PA.24 caso 2 (un factor sin clasificación numérica conserva su marca guardada), de PA.30 (c) (un ADN con otra respuesta conserva sus alineamientos con los objetivos generales) y de PA.30 (d) (un objetivo desalineado conserva sus marcas del FLOR) sobreviven; y las otras hojas de evaluación cargan idénticas.
+- **X.98.** Datos guardados inválidos de PA.20 y de PA.35 (61 comprobaciones internas): una clasificación 7 y una clasificación 0, un voto 9, un voto de texto y un umbral inválido en cada color de Misión se conservan al cargar (la forma es válida), el Motor y el Validador los tratan como en PA.20 (ponderado, marca, total, promedio, semáforo y avisos) y el resto de la hoja sigue calculando (el total de EFI en 2.75 y los símbolos de Valores K, JJ y L); y con la rica con `siguienteId` 100, PA.35: (i) una marca del FLOR a un factor que no existe no cuenta; (ii) un alineamiento de un objetivo a un ADN que no existe cambia la validación y los finales como dice la prueba; (iii) un alineamiento con la llave de un objetivo que no existe no cambia nada; (iv) una respuesta "TAL VEZ" cuenta como no respondida, avisa en la hoja de respuestas y deja los finales iguales; y (v) una marca a un objetivo general que no existe, en `alineamientosGenerales`, no cambia la validación y da los finales que escribe la prueba.
+- **X.99.** `quitarElemento`, PA.31 (a) y (b) (20 comprobaciones internas): quitar el objetivo estratégico OE2 (índice 1, id 14) deja la lista sin él y descarta su llave en `flor`, `alineamientos` y `alineamientosGenerales` y nada más; quitar el ADN de misión AM2 (índice 1, id 18) descarta sus apariciones en `alineamientos` y su llave en `alineamientosGenerales`; los identificadores de los demás, `siguienteId` y las demás hojas quedan iguales.
+- **X.100.** `quitarElemento`, PA.31 (c), (d) y (e) con los casos 3 y 4 de PA.24 (29 comprobaciones internas): quitar el objetivo general G2 (índice 1, id 2) descarta sus apariciones en `alineamientosGenerales`; quitar el ADN de visión AV2 (índice 1, id 21) descarta sus marcas; quitar el factor F5 del EFI (índice 4, id 9) y el factor X3 del EFE (índice 2, id 12) descarta su posición de los votos y sus apariciones en `flor`, y el Motor da con el estado nuevo lo de PA.24.
+- **X.101.** `quitarElemento`, PA.36, PA.37 y PA.38 (66 comprobaciones internas): quitar el criterio C2 de la Misión quita la posición 1 de los votos de cada participante y el Motor da el promedio, el símbolo y el semáforo del esperado (con los umbrales por defecto de 2.5, 3 y 3.5, el semáforo de PA.36, rojo, limitaciones menores y 2.1, y con los umbrales {2, 3, 4} que trae la rica, fortalezas menores y amarillo); Misión y Visión son independientes; un solo renglón y tres participantes en cada una de las cinco hojas dejan los votos en `[]` al quitarlo; quitar el valor V2 de Valores (PA.37) y el factor F3 del EFI (PA.38) con sus marcas en `flor`.
+- **X.102.** `quitarElemento`, pureza y bordes (1057 comprobaciones internas): con la entrada congelada en profundidad no lanza y el estado recibido no cambia (se compara su JSON antes y después); no lee la variable global `estado`; un tipo desconocido lanza un `Error` con un mensaje no vacío y antes de mirar el estado, para una lista larga de tipos y de valores que no son texto; un índice inválido (negativo, igual a la longitud, decimal, de texto, `NaN`, infinito, `null`, ausente, un objeto o un arreglo) devuelve el mismo objeto; un estado inválido (sin Parte A, con la Parte A dañada, `null`, ausente, un arreglo o un texto) devuelve el mismo objeto; cada uno de los nueve tipos con un estado armado a mano (tres elementos con ids 41, 42 y 43, votos de dos participantes y marcas) quita la posición correcta, comparte por referencia todo lo que no cambia y deja `siguienteId` y los demás ids; quitar en una hoja no cambia las otras cuatro hojas de evaluación; una referencia independiente, escrita antes del código con un generador de semilla fija, se compara con `quitarElemento` en 3000 estados al azar (al menos 300 por tipo, con índices válidos e inválidos y con el 10 por ciento de los estados dañados), con el mismo resultado, y se comprueba que ni la entrada ni el estado dañado cambian; y un escaneo del código nuevo de `quitarElemento` y sus ayudantes (sin las líneas de comentario) comprueba que no usa `document`, `localStorage`, `Persistencia`, `MotorCalculo`, `Validador`, `Vista`, `Math.random`, `Date`, `this`, `.sort(`, `.reverse(`, `.splice(` ni `toLocale`, y que la tabla de tipos se despacha con `hasOwnProperty`.
+- **X.103.** La puerta mínima de PE (19 comprobaciones internas): `evaluarMatriz("PE")` devuelve { estado: "vacia", errores: [] } con el estado limpio y con la Parte A rica; cada ancla del código (`MATRICES` con `'PE'`, `PE: peVacio()`, la línea provisional, el botón de exportar, el botón de navegación y la sección) aparece una sola vez; el botón de PE va dentro de la navegación y después del de PI, y la sección de PE va justo antes de `</main>`, después de la de PI, con sus cuatro contenedores en orden y sin párrafo de aviso; y la parte (c), que sí se armó: la aplicación arranca con un documento simulado permisivo y un almacén con un estado guardado con `matrizActiva` PE, `mostrarMatriz("PE")` y `actualizarMatriz("PE")` no lanzan, el botón de exportar queda deshabilitado en PE y se habilita al volver a BCG, y la sección de PE se oculta y se muestra como corresponde.
+
+Los valores esperados se transcribieron a mano del texto del prompt del juez y de las pruebas PA, no se derivaron de la aplicación. Dos valores del prompt no coincidían con lo que el propio prompt fija en otro lugar, y se resolvieron aplicando la regla escrita y reportando el hallazgo. El primero: el texto de la dirección web de la Parte A rica llegó en el prompt como un enlace de Markdown (con corchetes y paréntesis) por un artefacto de copia; se escribió como el texto simple "www.ejemplo.edu", que es lo que PA.14 describe. El segundo: PA.36 da el semáforo de la Misión tras quitar C2 como limitaciones menores, rojo y 2.1, pero la Parte A rica trae los umbrales {2, 3, 4} de PA.14, con los que 2.1 queda sobre el rojo y da fortalezas menores y amarillo; X.101 comprueba los dos: con los umbrales por defecto reemplazados en una copia da el semáforo de PA.36, y con los guardados da el que se derivó a mano de la regla del semáforo. Ningún otro valor contradijo la implementación.
+
+Mutaciones. Cada una se aplicó sobre una copia de `index.html` en un directorio temporal fuera del repositorio (con las pruebas, los archivos `instantanea_exportacion` y este documento copiados con la misma estructura), formulada como un texto exacto de `index.html` que se cambia por otro (que debe aparecer una sola vez), y se corrió la suite de la copia. Una mutación está muerta si falla alguna prueba distinta de X.1. En la tanda final, con las pruebas finales, se corrieron 264 mutaciones: 258 quedaron muertas y 6 sobreviven (M072, M143, M148, M150, M169 y M203), que se escribieron como equivalentes y cada una explica por qué no cambia ninguna salida. Las familias cubiertas son: el estado limpio (cada umbral por defecto, `siguienteId` y `etapaActiva` iniciales, el orden de las claves, los objetos compartidos entre llamadas y la clave `PE` de `estadoVacio`), `MATRICES` (la posición de "PE" y su ausencia), `peValido` (cada contenedor, cada lista, cada campo de texto y de valor, el `id` numérico, los votos por posición, las tablas de marcas, los umbrales, la identidad, los arreglos que se hacen pasar por objetos y los huecos), `cargar` (`datos.PE` ausente o que no es un objeto, el reemplazo de `parteA` sola, la conservación de `parteB` y de los otros módulos, `etapaActiva` y `siguienteId` con cada borde: el mayor de cada una de las nueve listas, las llaves y los valores de las tres tablas de marcas, los enteros seguros, los ceros y los negativos), `quitarElemento` en los tipos (la tabla de nueve tipos, los tipos que son propiedades heredadas, el orden entre tipo y estado, que lance, con qué mensaje y la conversión de valores que no son texto), los índices y estados inválidos (cada índice, lanzar o devolver una copia en lugar del mismo objeto, un estado sin Parte A válida que se modifica de todos modos y un arreglo como estado), los votos (la posición quitada, el desplazamiento, la lista vacía), las marcas (cada tipo con sus tablas, las apariciones repetidas, `===` y las llaves heredadas como "__proto__"), lo que no debe cambiar (`siguienteId`, `etapaActiva`, los ids, `parteB`, los otros módulos y la identidad, la compartición por referencia, la modificación de la entrada y la variable global `estado`) y la puerta mínima (la línea provisional, el botón, la sección, el botón de exportar y cada ancla). El resultado de cada mutación y la prueba que la mata están en la tabla.
+
+La primera tanda, con las diez pruebas tal como las describió el prompt del juez, dio 252 muertas, 12 sobrevivientes y ninguna inválida. De las 12, seis son equivalentes (M072, M143, M148, M150, M169 y M203) y las otras seis eran huecos de prueba, que se resolvieron reforzando las pruebas existentes, sin agregar ninguna: M037 (un elemento que es un arreglo con las propiedades de un elemento) y M094 (una identidad que es un arreglo con las propiedades de la identidad) en X.95; M182 (un arreglo con las propiedades de un estado) y M183 (`datos.PE` que es un arreglo con `parteA`) en la parte (e) de X.102; M219 (quitar un objetivo general también descartaba una llave de `alineamientosGenerales` con su mismo número, que ninguna prueba tenía: ahora el estado armado a mano de X.102 trae la llave "42" y se quita el id 42) y M220 (una llave "__proto__" propia de una tabla de marcas, que crea `JSON.parse`, se perdía al copiar con una asignación simple: ahora la parte (f2) de X.102 la comprueba para `flor`, `alineamientos` y `alineamientosGenerales`, y al quitar otra llave) en X.102. Después se repitió toda la tanda con las pruebas reforzadas, no solo las mutaciones que habían sobrevivido: dio 258 muertas y 6 sobrevivientes, todos equivalentes. Al revisar qué pruebas mataba cada mutación se vio que M111 (`cargar` descartaba el módulo PI al cargar PE) solo la mataban pruebas de antes (PI.24, X.11 y X.38), porque el estado de X.96 tenía el módulo PI en su valor limpio y no se notaba el cambio; X.96 ahora guarda una escala de PI distinta de la limpia y la compara después de cargar, y se repitió otra vez toda la tanda con esa versión final de las pruebas, que es la que muestra la tabla. Las seis mutaciones equivalentes se explican en la tabla; M148 fue una mutación mal formulada (solo agrega una línea de comentario) y no se reformuló.
+
+| Id | Qué se cambió | Resultado | Pruebas que la matan |
+|---|---|---|---|
+| M005 | siguienteId de la Parte A vacía en 0 | Muerta | X.11, X.94, X.96 |
+| M001 | umbral rojo por defecto de las hojas con otro color | Muerta | X.94, X.96 |
+| M002 | umbral amarillo por defecto con el valor del verde | Muerta | X.94, X.96 |
+| M003 | umbral verde por defecto con el valor del rojo | Muerta | X.94, X.96 |
+| M004 | umbrales de la Parte A vacía con literales distintos (3, 3, 3.5) | Muerta | X.94, X.96 |
+| M006 | siguienteId de la Parte A vacía en 2 | Muerta | X.94, X.96 |
+| M007 | etapaActiva de la Parte A vacía en 0 | Muerta | X.11, X.94, X.96 |
+| M008 | etapaActiva de la Parte A vacía en 2 | Muerta | X.94, X.96 |
+| M010 | sobra una clave en la Parte A vacía | Muerta | X.94, X.96 |
+| M012 | identidad sin la etiqueta cargo3 | Muerta | X.94, X.95, X.96 |
+| M009 | falta la clave objetivosGenerales | Muerta | X.94, X.95, X.96 |
+| M011 | flor después de adnVision (otro orden de claves) | Muerta | X.94, X.96 |
+| M015 | peVacio devuelve siempre el mismo objeto (constante en lugar de fábrica) | Muerta | X.94, X.95, X.96, X.102, X.103 |
+| M014 | la etiqueta institucion por defecto no vacía | Muerta | X.94, X.96 |
+| M013 | identidad sin el campo lema | Muerta | X.94, X.95, X.96 |
+| M016 | peVacio comparte parteA entre llamadas (solo la envoltura es nueva) | Muerta | X.94, X.95, X.96 |
+| M017 | umbrales de mision y de vision son el mismo objeto | Muerta | X.94 |
+| M018 | valores lleva umbrales | Muerta | X.94, X.96 |
+| M022 | estadoVacio sin PE | Muerta | X.11, X.94, X.97, X.98, X.99, X.100, X.101, X.102, X.103 |
+| M019 | flor como arreglo | Muerta | X.94, X.95, X.96 |
+| M021 | peVacio devuelve la Parte A congelada | Muerta | X.94 |
+| M020 | peVacio sin la envoltura parteA | Muerta | X.11, X.94, X.95 |
+| M023 | estadoVacio con PE antes de PI | Muerta | X.94, X.103 |
+| M024 | estadoVacio con PE como parteA vacía sin envoltura | Muerta | X.11, X.94, X.103 |
+| M025 | MATRICES sin 'PE' | Muerta | X.10, X.94, X.96, X.97, X.98, X.103 |
+| M026 | MATRICES con 'PE' antes de 'PI' | Muerta | X.10, X.94, X.103 |
+| M027 | MATRICES con otro texto ('pe') | Muerta | X.10, X.94, X.96, X.97, X.98, X.103 |
+| M029 | siguienteId comprobado como entero | Muerta | X.95, X.96 |
+| M028 | siguienteId sin comprobar | Muerta | X.95, X.96, X.102 |
+| M030 | siguienteId comprobado como positivo | Muerta | X.95, X.96 |
+| M031 | etapaActiva comprobada como entero | Muerta | X.95, X.96 |
+| M036 | un elemento sin comprobar que es un objeto | Muerta | X.95, X.102 |
+| M032 | peValido lanza con undefined (lee antes de comprobar el objeto) | Muerta | X.95, X.96, X.102 |
+| M033 | peValido rechaza claves extra en la raíz | Muerta | X.95 |
+| M034 | peValido rechaza claves extra en los elementos | Muerta | X.95 |
+| M035 | una lista sin comprobar que es un arreglo | Muerta | X.95 |
+| M037 | un elemento que es un arreglo se acepta si trae id | Muerta | X.95 |
+| M038 | id sin comprobar | Muerta | X.95 |
+| M039 | id comprobado como entero positivo | Muerta | X.95, X.96 |
+| M040 | campo de texto sin comprobar | Muerta | X.95 |
+| M041 | campo de texto comprobado como no vacío | Muerta | X.95, X.96, X.97, X.98, X.99, X.100, X.101, X.102 |
+| M042 | campo de valor sin comprobar | Muerta | X.95, X.96, X.102 |
+| M044 | valor de campo rechaza texto | Muerta | X.95, X.96, X.97, X.98, X.99, X.100, X.101, X.102 |
+| M043 | valor de campo acepta undefined | Muerta | X.95 |
+| M045 | valor de campo rechaza null | Muerta | X.95, X.102 |
+| M046 | valor de campo rechaza números fuera de rango (mayores que 4) | Muerta | X.95, X.96, X.97, X.98, X.99, X.100, X.101, X.102 |
+| M047 | valor de campo rechaza números menores que 1 | Muerta | X.95, X.96, X.97, X.98, X.99, X.100, X.101, X.102 |
+| M048 | valor de campo acepta booleanos | Muerta | X.95, X.96, X.102 |
+| M050 | respuesta solo SÍ, NO y vacía (ADN de visión) | Muerta | X.95, X.102 |
+| M049 | respuesta solo SÍ, NO y vacía (ADN de misión) | Muerta | X.95, X.98, X.102 |
+| M051 | respuesta del ADN de misión sin comprobar | Muerta | X.95 |
+| M052 | respuesta del ADN de visión sin comprobar | Muerta | X.95 |
+| M053 | peso y clasificación de los criterios de Misión: la clasificación sin comprobar | Muerta | X.95 |
+| M054 | peso de los factores del EFE sin comprobar | Muerta | X.95 |
+| M056 | descripción de un valor sin comprobar | Muerta | X.95 |
+| M055 | calificación de los valores sin comprobar | Muerta | X.95 |
+| M057 | umbrales: la tabla sin comprobar que es un objeto | Muerta | X.95 |
+| M058 | umbrales sin comprobar los colores | Muerta | X.95 |
+| M059 | umbrales sin comprobar el rojo | Muerta | X.95 |
+| M060 | umbrales sin comprobar el verde | Muerta | X.95 |
+| M061 | umbrales con el orden comprobado | Muerta | X.95 |
+| M062 | umbrales de las cuatro hojas sin revisar | Muerta | X.95 |
+| M063 | umbrales de la hoja EFE sin revisar | Muerta | X.95 |
+| M065 | valores revisa umbrales | Muerta | X.94, X.95, X.96, X.97, X.98, X.99, X.100, X.101, X.102 |
+| M064 | umbrales de la hoja Misión sin revisar | Muerta | X.95 |
+| M066 | texto de la Misión sin comprobar | Muerta | X.95 |
+| M068 | un contenedor (efe) sin comprobar que es un objeto | Muerta | X.95 |
+| M067 | texto de la Visión sin comprobar | Muerta | X.95 |
+| M069 | un contenedor (valores) sin comprobar que es un objeto | Muerta | X.95 |
+| M070 | votos: participante sin comprobar que es un arreglo | Muerta | X.95 |
+| M071 | votos: el largo del participante sin comprobar | Muerta | X.95, X.102 |
+| M072 | votos: largo menor o igual (acepta participantes con menos votos) | Sobrevive, equivalente | Sobrevive: equivalente. La comparación con mayor que solo difiere de la comparación con distinto cuando un participante tiene menos votos que renglones, y entonces el recorrido que sigue encuentra `undefined` en una de las posiciones y `esValorCampoPE` rechaza la hoja igual; con cero renglones no puede haber un participante más corto. Ninguna salida cambia. |
+| M073 | votos: largo mayor o igual (acepta participantes con más votos) | Muerta | X.95, X.102 |
+| M074 | votos: la hoja sin comprobar que es un arreglo | Muerta | X.95 |
+| M075 | votos: cada voto sin comprobar | Muerta | X.95 |
+| M076 | votos de Misión sin comprobar | Muerta | X.95, X.102 |
+| M077 | votos de Visión sin comprobar | Muerta | X.95 |
+| M078 | votos de Valores sin comprobar | Muerta | X.95 |
+| M081 | marcas: la tabla sin comprobar que es un objeto | Muerta | X.95, X.96, X.102 |
+| M080 | votos de EFE sin comprobar | Muerta | X.95 |
+| M079 | votos de EFI sin comprobar | Muerta | X.95, X.96 |
+| M082 | marcas: un valor que no es un arreglo se acepta | Muerta | X.95 |
+| M083 | marcas: un elemento que no es número se acepta | Muerta | X.95 |
+| M084 | marcas: las llaves comprobadas como enteros | Muerta | X.95, X.96, X.102 |
+| M086 | marcas: flor sin revisar | Muerta | X.95, X.96, X.102 |
+| M085 | marcas: alineamientosGenerales sin revisar | Muerta | X.95 |
+| M087 | marcas: alineamientos sin revisar | Muerta | X.95, X.102 |
+| M088 | identidad: el primer campo (institucion) sin comprobar | Muerta | X.95 |
+| M089 | identidad: el último campo (lema) sin comprobar | Muerta | X.95 |
+| M090 | identidad: ningún campo comprobado | Muerta | X.95 |
+| M091 | identidad: las etiquetas sin comprobar | Muerta | X.95 |
+| M092 | identidad: la última etiqueta sin comprobar | Muerta | X.95 |
+| M093 | identidad: etiquetas sin comprobar que es un objeto | Muerta | X.95 |
+| M094 | identidad sin comprobar que es un objeto | Muerta | X.95 |
+| M095 | la lista objetivosGenerales sin comprobar | Muerta | X.95, X.102 |
+| M096 | la lista mision.criterios sin comprobar | Muerta | X.95, X.96, X.102 |
+| M097 | la lista vision.criterios sin comprobar | Muerta | X.95 |
+| M098 | la lista valores.lista sin comprobar | Muerta | X.95 |
+| M099 | la lista efi.factores sin comprobar | Muerta | X.95 |
+| M100 | la lista efe.factores sin comprobar | Muerta | X.95 |
+| M101 | la lista objetivosEstrategicos sin comprobar | Muerta | X.95 |
+| M102 | la lista adnMision sin comprobar | Muerta | X.95 |
+| M103 | la lista adnVision sin comprobar | Muerta | X.95 |
+| M104 | datos.PE ausente no se completa | Muerta | X.96 |
+| M105 | datos.PE arreglo se acepta como objeto | Muerta | X.96 |
+| M106 | cuando parteA falla se reemplaza todo datos.PE (se pierde parteB) | Muerta | X.96 |
+| M107 | cuando parteA falla se descartan las otras claves de datos.PE | Muerta | X.96 |
+| M108 | cuando parteA es válida se reemplaza por la vacía | Muerta | X.96, X.97, X.98 |
+| M109 | cargar no llama a peValido (toda parteA se acepta) | Muerta | X.96 |
+| M110 | cargar no normaliza una parteA válida | Muerta | X.96 |
+| M111 | cargar toca otro módulo (descarta PI al cargar PE) | Muerta | PI.24, X.11, X.38, X.96 |
+| M112 | etapaActiva: límite inferior 0 | Muerta | X.96 |
+| M113 | etapaActiva: límite superior 12 | Muerta | X.96 |
+| M114 | etapaActiva: límite superior 10 | Muerta | X.96, X.97, X.98 |
+| M115 | etapaActiva sin Number.isInteger (acepta 2.5) | Muerta | X.96 |
+| M116 | etapaActiva acepta "3" (texto de un entero) | Muerta | X.96 |
+| M117 | etapaActiva ausente no se crea | Muerta | X.96 |
+| M118 | etapaActiva inválida pasa a 0 | Muerta | X.96 |
+| M119 | etapaActiva inválida pasa a 2 | Muerta | X.96 |
+| M120 | siguienteId: se conserva también si es igual al mayor (mayor o igual) | Muerta | X.96 |
+| M121 | siguienteId: pasa al mayor más 2 | Muerta | X.96 |
+| M122 | siguienteId: pasa al mayor (no al mayor más 1) | Muerta | X.96 |
+| M123 | siguienteId: conserva un decimal (sin Number.isInteger) | Muerta | X.96 |
+| M124 | siguienteId: no cuenta ninguna marca (ni llaves ni valores) | Muerta | X.96 |
+| M125 | siguienteId: cuenta solo las marcas de flor | Muerta | X.96 |
+| M126 | siguienteId: cuenta solo las marcas de alineamientos | Muerta | X.96 |
+| M127 | siguienteId: cuenta solo las marcas de alineamientosGenerales | Muerta | X.96 |
+| M128 | siguienteId: no cuenta las llaves de las marcas | Muerta | X.96 |
+| M129 | siguienteId: no cuenta los valores de las marcas | Muerta | X.96 |
+| M130 | siguienteId: no cuenta los elementos de las listas | Muerta | X.96 |
+| M131 | siguienteId: no cuenta los elementos de objetivosGenerales | Muerta | X.96 |
+| M132 | siguienteId: no cuenta los elementos de mision.criterios | Muerta | X.96 |
+| M133 | siguienteId: no cuenta los elementos de vision.criterios | Muerta | X.96 |
+| M134 | siguienteId: no cuenta los elementos de valores.lista | Muerta | X.96 |
+| M135 | siguienteId: no cuenta los elementos de efi.factores | Muerta | X.96 |
+| M136 | siguienteId: no cuenta los elementos de efe.factores | Muerta | X.96 |
+| M137 | siguienteId: no cuenta los elementos de objetivosEstrategicos | Muerta | X.96 |
+| M138 | siguienteId: no cuenta los elementos de adnMision | Muerta | X.96 |
+| M139 | siguienteId: no cuenta los elementos de adnVision | Muerta | X.96 |
+| M140 | siguienteId: cuenta llaves no canónicas ("07", "0", "00") | Muerta | X.96 |
+| M141 | siguienteId: cuenta llaves con espacios (" 5" y "5 ") | Muerta | X.96 |
+| M142 | siguienteId: cuenta decimales | Muerta | X.96 |
+| M143 | siguienteId: cuenta ceros y negativos | Sobrevive, equivalente | Sobrevive: equivalente. El mayor empieza en 0 y solo se actualiza con `numero > mayor`, así que un 0 o un negativo nunca lo cambia, con o sin la condición `numero >= 1`. Ninguna salida cambia. |
+| M144 | siguienteId: no exige el sucesor seguro | Muerta | X.96 |
+| M146 | cargar vacía algo al normalizar (descarta alineamientosGenerales) | Muerta | X.96, X.97, X.98 |
+| M145 | siguienteId: exige solo que el número sea seguro (no el sucesor) | Muerta | X.96 |
+| M147 | cargar vacía flor al normalizar un siguienteId inválido | Muerta | X.96 |
+| M148 | la rama de PE después de return estado | Sobrevive, equivalente | Sobrevive: equivalente. El cambio solo agrega una línea de comentario después del `return`, así que no cambia ninguna salida. Fue una mutación mal formulada y no se reformuló: las demás mutaciones de la misma familia (quitar la rama, cambiar sus condiciones o su orden interno) están muertas. |
+| M149 | la rama de PE no corre (return antes del bloque) | Muerta | X.96 |
+| M150 | la rama de PE antes de la de PI | Sobrevive, equivalente | Sobrevive: equivalente. La rama de PE y la de PI leen y escriben claves distintas de `datos` (`PE` y `PI`) y ninguna lee lo que escribe la otra, así que el orden entre ellas no cambia ninguna salida. |
+| M152 | criterioMision apunta a la hoja de Visión | Muerta | X.101, X.102 |
+| M151 | criterioVision apunta a la hoja de Misión | Muerta | X.101, X.102 |
+| M153 | factorEFE apunta a la hoja del EFI | Muerta | X.100, X.101, X.102 |
+| M154 | factorEFI apunta a la hoja del EFE | Muerta | X.100, X.101, X.102 |
+| M155 | adnVision apunta a la lista de ADN de misión | Muerta | X.100, X.102 |
+| M156 | adnMision apunta a la lista de ADN de visión | Muerta | X.99, X.102 |
+| M158 | objetivoEstrategico apunta a los objetivos generales | Muerta | X.99, X.102 |
+| M157 | objetivoGeneral apunta a los objetivos estratégicos | Muerta | X.100, X.102 |
+| M159 | valor apunta a los criterios de Misión | Muerta | X.101, X.102 |
+| M160 | criterioMision no ajusta sus votos | Muerta | X.101, X.102 |
+| M161 | criterioVision no ajusta sus votos | Muerta | X.101, X.102 |
+| M162 | valor no ajusta sus votos | Muerta | X.101, X.102 |
+| M163 | factorEFI no ajusta sus votos | Muerta | X.100, X.101, X.102 |
+| M164 | factorEFE no ajusta sus votos | Muerta | X.100, X.101, X.102 |
+| M165 | los votos se quitan de la hoja equivocada (Misión) | Muerta | X.100, X.101, X.102 |
+| M166 | el tipo se despacha con "in" en lugar de hasOwnProperty | Muerta | X.102 |
+| M167 | un tipo desconocido no lanza (devuelve el estado) | Muerta | X.102 |
+| M168 | un tipo desconocido lanza con mensaje vacío | Muerta | X.102 |
+| M169 | el mensaje del tipo desconocido no dice el tipo recibido | Sobrevive, equivalente | Sobrevive: equivalente. Solo cambia el texto del mensaje del `Error`. CD60 pide un `Error` y X.102 comprueba que el mensaje no esté vacío; el contenido del texto es de diseño y ninguna prueba ni decisión lo fija. |
+| M170 | el tipo se comprueba después del estado | Muerta | X.102 |
+| M173 | el índice igual a la longitud no se ignora | Muerta | X.102 |
+| M171 | un tipo que no es texto pero se convierte en uno válido no lanza | Muerta | X.102 |
+| M174 | un índice negativo no se ignora | Muerta | X.102 |
+| M172 | el índice -1 quita el último | Muerta | X.102 |
+| M175 | un índice decimal se acepta | Muerta | X.102 |
+| M176 | un índice de texto se acepta | Muerta | X.102 |
+| M178 | un índice inválido lanza | Muerta | X.102 |
+| M179 | un estado inválido lanza | Muerta | X.102 |
+| M177 | un índice inválido devuelve una copia en lugar del mismo objeto | Muerta | X.102 |
+| M180 | un estado inválido devuelve una copia | Muerta | X.102 |
+| M181 | un estado sin parteA válida se modifica de todos modos (sin peValido) | Muerta | X.102 |
+| M182 | un arreglo se acepta como estado | Muerta | X.102 |
+| M183 | datos.PE arreglo se acepta como objeto en quitarElemento | Muerta | X.102 |
+| M184 | votos: la posición desplazada en uno (indice + 1) | Muerta | X.100, X.101, X.102 |
+| M185 | votos: la posición desplazada en uno (indice - 1) | Muerta | X.100, X.101, X.102 |
+| M186 | votos: solo se quita del primer participante | Muerta | X.100, X.101, X.102 |
+| M187 | votos: se quita de cada participante pero también de otra hoja | Muerta | X.101, X.102 |
+| M188 | votos: la lista vacía deja participantes vacíos en lugar de [] | Muerta | X.101, X.102 |
+| M189 | votos: la lista vacía de Misión deja participantes vacíos | Muerta | X.101, X.102 |
+| M190 | votos: la lista vacía de Visión deja participantes vacíos | Muerta | X.101, X.102 |
+| M191 | votos: la lista vacía de Valores deja participantes vacíos | Muerta | X.101, X.102 |
+| M192 | votos: la lista vacía de EFI deja participantes vacíos | Muerta | X.101, X.102 |
+| M193 | votos: la lista vacía de EFE deja participantes vacíos | Muerta | X.101, X.102 |
+| M194 | votos: la lista que no queda vacía vacía los votos (queda un renglón) | Muerta | X.101, X.102 |
+| M195 | votos: la lista vacía conserva los votos viejos | Muerta | X.101, X.102 |
+| M196 | votos: se reordenan los participantes | Muerta | X.100, X.101, X.102 |
+| M197 | votos: se omite el último participante | Muerta | X.100, X.101, X.102 |
+| M198 | un factor no se quita de flor | Muerta | X.100, X.101, X.102 |
+| M199 | un factor se quita también de alineamientos | Muerta | X.102 |
+| M200 | un factor se quita también de alineamientosGenerales | Muerta | X.102 |
+| M201 | el id se quita solo de la primera lista de marcas | Muerta | X.99, X.100, X.101, X.102 |
+| M202 | se quita solo una aparición de un id repetido | Muerta | X.102 |
+| M203 | el id se compara con == en lugar de === | Sobrevive, equivalente | Sobrevive: equivalente. El identificador sale de un elemento que `peValido` ya exigió numérico y los valores de las marcas también son números, así que `!=` y `!==` dan lo mismo (la diferencia solo existe entre valores de tipos distintos, y `NaN` es distinto de sí mismo con las dos). |
+| M204 | la llave de flor se elimina cuando queda vacía | Muerta | X.100, X.101, X.102 |
+| M205 | las listas vacías de alineamientos se eliminan (ADN) | Muerta | X.99, X.100, X.102 |
+| M206 | las listas vacías de alineamientosGenerales se eliminan (objetivo general) | Muerta | X.100, X.102 |
+| M207 | un objetivo estratégico no elimina su llave de flor | Muerta | X.99, X.102 |
+| M208 | un objetivo estratégico no elimina su llave de alineamientos | Muerta | X.99, X.102 |
+| M209 | un objetivo estratégico no elimina su llave de alineamientosGenerales | Muerta | X.99, X.102 |
+| M210 | un objetivo estratégico elimina la llave del índice y no la del id | Muerta | X.99, X.102 |
+| M211 | un objetivo estratégico quita también su id como valor | Muerta | X.102 |
+| M212 | un ADN no se quita de alineamientos | Muerta | X.99, X.100, X.102 |
+| M213 | un ADN no elimina su llave de alineamientosGenerales | Muerta | X.100, X.102 |
+| M214 | un ADN elimina la llave del índice en alineamientosGenerales | Muerta | X.100, X.102 |
+| M215 | un ADN elimina también su llave de flor | Muerta | X.102 |
+| M216 | un ADN se quita de alineamientosGenerales como valor | Muerta | X.102 |
+| M217 | un objetivo general no se quita de alineamientosGenerales | Muerta | X.100, X.102 |
+| M218 | un objetivo general se quita de alineamientos y no de alineamientosGenerales | Muerta | X.100, X.102 |
+| M219 | un objetivo general elimina su llave en alineamientosGenerales | Muerta | X.102 |
+| M220 | las marcas se copian sin conservar una llave "__proto__" propia (asignación simple) | Muerta | X.102 |
+| M221 | siguienteId baja | Muerta | X.99, X.100, X.101, X.102 |
+| M222 | siguienteId sube | Muerta | X.99, X.100, X.101, X.102 |
+| M223 | siguienteId pasa a ser el máximo más 1 de las listas | Muerta | X.102 |
+| M224 | etapaActiva cambia | Muerta | X.99, X.100, X.101 |
+| M226 | el resultado modifica la lista del estado recibido | Muerta | X.102 |
+| M225 | los ids de los elementos que quedan se renumeran | Muerta | X.99, X.100, X.101, X.102 |
+| M227 | el resultado comparte la lista quitada con el recibido | Muerta | X.99, X.100, X.101, X.102 |
+| M228 | los votos del recibido se modifican | Muerta | X.102 |
+| M229 | las marcas del recibido se modifican | Muerta | X.102 |
+| M230 | datos.PE.parteB se pierde | Muerta | X.102 |
+| M232 | los otros módulos se pierden | Muerta | X.102 |
+| M231 | los otros módulos se copian en profundidad | Muerta | X.102 |
+| M234 | quitarElemento lee la variable global estado | Muerta | X.99, X.100, X.101, X.102 |
+| M233 | las otras claves del estado se pierden (solo datos) | Muerta | X.99, X.100, X.101, X.102 |
+| M235 | la hoja que cambia se copia sin conservar sus umbrales | Muerta | X.101, X.102 |
+| M236 | identidad se copia en profundidad | Muerta | X.102 |
+| M238 | la línea provisional devuelve estado invalida | Muerta | X.103 |
+| M237 | se devuelve el mismo estado mutado en lugar de uno nuevo | Muerta | X.99, X.100, X.101, X.102 |
+| M239 | la línea provisional devuelve errores no vacíos | Muerta | X.103 |
+| M240 | la línea provisional devuelve estado pendiente | Muerta | X.103 |
+| M241 | sin la línea provisional de PE | Muerta | X.103 |
+| M242 | la línea de PE comprueba otra matriz | Muerta | X.103 |
+| M243 | la línea de PE antes de la de PI | Muerta | X.103 |
+| M244 | la línea de PE antes de la de GE | Muerta | X.103 |
+| M245 | el botón de exportar sin PE | Muerta | X.21, X.41, X.103 |
+| M246 | el botón de exportar solo en PE (no en GE) | Muerta | X.21, X.41, X.103 |
+| M247 | el botón de exportar deshabilitado en PE y en PI | Muerta | X.21, X.41, X.103 |
+| M248 | la sección sin el contenedor formulario | Muerta | X.10, X.103 |
+| M249 | la sección sin el contenedor errores | Muerta | X.10, X.103 |
+| M250 | la sección sin el contenedor resultados | Muerta | X.10, X.103 |
+| M251 | la sección sin el contenedor grafico | Muerta | X.10, X.103 |
+| M252 | la sección con otro id | Muerta | X.10, X.103 |
+| M253 | la sección con otro data-matriz | Muerta | X.10, X.103 |
+| M254 | la sección sin hidden | Muerta | X.103 |
+| M255 | la sección con un párrafo de aviso | Muerta | X.103 |
+| M256 | la sección con otro título | Muerta | X.103 |
+| M257 | la sección con los contenedores en otro orden | Muerta | X.103 |
+| M258 | la sección de PE antes de la de PI | Muerta | X.103 |
+| M259 | el botón de navegación sin PE | Muerta | X.10, X.103 |
+| M260 | el botón de navegación con otro data-matriz | Muerta | X.10, X.103 |
+| M261 | el botón de navegación con otro título | Muerta | X.103 |
+| M262 | el botón de navegación con otro texto | Muerta | X.103 |
+| M263 | el botón de navegación antes del de PI | Muerta | X.103 |
+| M264 | el botón de navegación fuera de la barra (después de nav) | Muerta | X.103 |
+
+Zonas horarias. Este bloque no usa fechas, `Date`, `toLocale*` ni el reloj (X.102 lo comprueba con un escaneo del código de `quitarElemento`, y el código de `peValido` y de `cargar` no los menciona), así que no se corrió la suite en las cuatro zonas horarias de CD26. Es una comprobación que no se hizo, no un resultado: la suite se corrió una vez, con la zona del equipo de trabajo.
+
+Contraste adicional. Antes de escribir el código nuevo de `index.html`, el constructor escribió fuera del repositorio un script de referencia de `peValido`, de la normalización de `cargar` (`etapaActiva`, `siguienteId` y el reemplazo de `parteA`) y de `quitarElemento`, solo desde CD54 a CD62 y desde la descripción de la conducta, con sus propios ayudantes en lugar de los de la aplicación, y un generador de datos al azar con semilla fija. El script de la referencia se terminó y se guardó antes de aplicar el código nuevo a `index.html`, y las pruebas nuevas se escribieron después de ambos. Antes de escribirlo el constructor ya había leído, por ser lectura obligatoria del bloque, este documento y el código anterior de `index.html` (`piVacio`, `piValido`, `Persistencia.cargar`, `umbralPorDefecto`, los ayudantes de PE), pero no había escrito ni leído ningún código de este bloque ni las pruebas nuevas. Después de implementar se corrió contra `index.html` sin ajustar la referencia: la corrida contra la versión final de `index.html` dio cero diferencias y no hubo ningún ajuste de la referencia ni del código por este motivo (un fallo del propio script, un `TypeError` del generador al aplicar dos veces un daño sobre un objeto ya dañado, se resolvió envolviendo esa llamada del script, no la referencia). Con la semilla 20261207 generó 35150 combinaciones: para `peValido`, 3000 Partes A válidas al azar, 3000 con un daño de tipos, 3000 con un daño en las claves, 3000 con un daño en los votos, 3000 con un daño en las marcas, 300 con un hueco de arreglo disperso y los 8 valores que no son objetos; para `cargar`, 9000 estados guardados al azar con `datos.PE` válido, con la parte dañada, sin parte, con un valor que no es un objeto, con `etapaActiva` y `siguienteId` de todos los tipos y con marcas en las nueve listas y en las tres tablas; y para `quitarElemento`, 1200 estados por cada uno de los nueve tipos (10800) y 42 llamadas con un tipo desconocido, que deben lanzar. En todas se comparó el resultado con el de la referencia, por su JSON y, en `quitarElemento`, también por si es o no el mismo objeto recibido, y en `quitarElemento` se comprobó que el estado recibido no cambió: cero diferencias. La distribución de las combinaciones de `peValido` fue de 738 válidas y 2262 inválidas en el daño de tipos, 589 y 2411 en el de claves, 98 y 2902 en el de votos y 0 y 3000 en el de marcas, de modo que cada familia de daño produjo tanto casos válidos como inválidos salvo las marcas, que siempre producen una forma inválida.
+
+Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin BOM y en UTF-8 válido; el texto agregado tiene cero rayas largas (U+2014), cero rayas cortas (U+2013), cero barras con espacios como conector, cero de la combinación de la conjunción y la barra, cero emojis y ninguna palabra de la lista de datos reservados del proyecto, que no deben ir en un repositorio público; los cercos de código de este documento siguen en 168 y los bloques mermaid en 22, y este bloque no agrega ninguno; las primeras 10381 líneas de este documento son idénticas a las del commit anterior salvo las líneas 9490 y 9579, y la línea 3 no cambia; los caracteres U+00A0 siguen en 0 en `index.html`, 6 en las pruebas y 2 en este documento, sin ninguno nuevo; `node --check` sobre el script de `index.html` (extraído con el mismo método que usa `cargarApp`) no da errores; y `git status` muestra solo los tres archivos.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos de este bloque siguen la numeración de la Construction I y de los bloques anteriores, que llegó al 39.
+
+Este bloque no agrega ningún punto numerado. Agrega las letras (p) a (t) al punto 33: que `peValido` revise solo la forma y no los rangos (p), que `etapaActiva` válida sea un entero de 1 a 11 (q), que un `siguienteId` que no es un entero mayor que el mayor identificador pase a ese mayor más 1 (r), qué hace `quitarElemento` con entradas inválidas (s) y qué devuelve `validar` con "PE" (t). Resuelve el punto 37 (CD59): `cargar` calcula el mayor identificador y corrige `siguienteId`. Los demás puntos siguen abiertos como los dejaron los bloques anteriores: el punto 32 y el punto 33 con sus letras anteriores, el punto 35 (este bloque no agrega ninguna función de la Vista) y los puntos 22 a 24 y 38, como los dejó la Construction I (CD29).

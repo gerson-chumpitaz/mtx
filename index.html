@@ -145,6 +145,7 @@
       <button type="button" data-accion="navegar" data-matriz="AE" title="Análisis Estructural">AE</button>
       <button type="button" data-accion="navegar" data-matriz="RADAR" title="Radar Estratégico">RADAR</button>
       <button type="button" data-accion="navegar" data-matriz="PI" title="Priorización de Iniciativas">PI</button>
+      <button type="button" data-accion="navegar" data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>
     </nav>
     <button id="btn-exportar" type="button" data-accion="exportar">Exportar a Excel</button>
     <p id="aviso-guardado" class="aviso" role="status" hidden></p>
@@ -233,6 +234,14 @@
       <div class="resultados"></div>
       <div class="grafico"></div>
     </section>
+
+    <section id="matriz-pe" class="matriz" data-matriz="PE" hidden>
+      <h2>PE</h2>
+      <div class="formulario"></div>
+      <div class="errores"></div>
+      <div class="resultados"></div>
+      <div class="grafico"></div>
+    </section>
   </main>
 
   <script id="sheetjs">
@@ -260,7 +269,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Los seis objetos conservan exactamente las firmas del esqueleto de Construction I.
     // ---------------------------------------------------------------------------
 
-    const MATRICES = ['BCG', 'EFI', 'EFE', 'MPC', 'PEYEA', 'MIE', 'GE', 'AE', 'RADAR', 'PI'];
+    const MATRICES = ['BCG', 'EFI', 'EFE', 'MPC', 'PEYEA', 'MIE', 'GE', 'AE', 'RADAR', 'PI', 'PE'];
     const CLAVE_ALMACENAMIENTO = 'mtx.estado';
     const VERSION_ESTADO = 1;
     const TOLERANCIA_PESOS = 0.001;             // Elaboration I, prueba 2.4
@@ -2328,6 +2337,189 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return indice === null || (Number.isInteger(indice) && indice >= 0 && indice < pi.iniciativas.length && tieneDescripcion(pi.iniciativas[indice].descripcion));
     }
 
+    // PE, Parte A: estado limpio, comprobación de forma y ayudantes de Persistencia.cargar (Construction II, quinto bloque; CD55 a CD59). parteAVaciaPE
+    // devuelve la Parte A limpia con objetos nuevos en cada llamada, y peVacio la envuelve como datos.PE (la Parte B agregará parteB después). peValido
+    // revisa solo la forma, como piValido, y nunca rangos, referencias ni unicidad de identificadores (CD56): así los datos fuera de rango y las marcas a
+    // elementos que no existen se conservan (PA.20, PA.35). etapaActiva no se revisa ahí: la normaliza cargar (CD58). Los ayudantes de cargar calculan
+    // la etapaActiva válida (un entero de 1 a 11) y el siguienteId (mayor que todo identificador, CD59). Son funciones puras: recorren con un for de
+    // índice, de modo que un hueco de un arreglo disperso cuenta como un elemento que no es un objeto, y ninguna modifica sus argumentos salvo
+    // normalizarParteAPE, que normaliza el objeto que recibe de Persistencia.cargar.
+    const CAMPOS_IDENTIDAD_PE = Object.freeze(['institucion', 'siglas', 'fechaFundacion', 'cargo1', 'cargo2', 'cargo3', 'direccion', 'telefono', 'web', 'email', 'lema']);
+    const ETIQUETAS_IDENTIDAD_PE = Object.freeze(['institucion', 'cargo1', 'cargo2', 'cargo3']);
+    const HOJAS_CON_UMBRALES_PE = Object.freeze(['mision', 'vision', 'efi', 'efe']);
+    const TABLAS_DE_MARCAS_PE = Object.freeze(['flor', 'alineamientos', 'alineamientosGenerales']);
+
+    function parteAVaciaPE() {
+      const umbrales = () => ({ rojo: umbralPorDefecto('rojo'), amarillo: umbralPorDefecto('amarillo'), verde: umbralPorDefecto('verde') });
+      return {
+        siguienteId: 1,
+        etapaActiva: 1,
+        objetivosGenerales: [],
+        identidad: {
+          institucion: '', siglas: '', fechaFundacion: '', cargo1: '', cargo2: '', cargo3: '', direccion: '', telefono: '', web: '', email: '', lema: '',
+          etiquetas: { institucion: '', cargo1: '', cargo2: '', cargo3: '' }
+        },
+        mision: { texto: '', criterios: [], umbrales: umbrales(), votos: [] },
+        vision: { texto: '', criterios: [], umbrales: umbrales(), votos: [] },
+        valores: { lista: [], votos: [] },
+        efi: { factores: [], umbrales: umbrales(), votos: [] },
+        efe: { factores: [], umbrales: umbrales(), votos: [] },
+        objetivosEstrategicos: [],
+        flor: {},
+        adnMision: [],
+        adnVision: [],
+        alineamientos: {},
+        alineamientosGenerales: {}
+      };
+    }
+
+    function peVacio() {
+      return { parteA: parteAVaciaPE() };
+    }
+
+    // PE: un objeto de forma: no es null ni un arreglo.
+    function esObjetoFormaPE(valor) {
+      return valor !== null && typeof valor === 'object' && !Array.isArray(valor);
+    }
+
+    // PE: un valor de campo (peso, clasificación, calificación, voto o umbral): null, un número o un texto. undefined no vale.
+    function esValorCampoPE(valor) {
+      return valor === null || typeof valor === 'number' || typeof valor === 'string';
+    }
+
+    // PE: una lista de elementos: un arreglo de objetos con id numérico, con los campos de texto y de valor que se piden.
+    function esListaFormaPE(lista, campos, valores) {
+      if (!Array.isArray(lista)) return false;
+      for (let i = 0; i < lista.length; i++) {
+        const elemento = lista[i];
+        if (!esObjetoFormaPE(elemento) || typeof elemento.id !== 'number') return false;
+        for (let c = 0; c < campos.length; c++) {
+          if (typeof elemento[campos[c]] !== 'string') return false;
+        }
+        for (let c = 0; c < valores.length; c++) {
+          if (!esValorCampoPE(elemento[valores[c]])) return false;
+        }
+      }
+      return true;
+    }
+
+    // PE: la hoja de votos: un arreglo de participantes, cada uno un arreglo con tantas posiciones como renglones y un valor de campo en cada una.
+    function esVotosFormaPE(votos, renglones) {
+      if (!Array.isArray(votos)) return false;
+      for (let p = 0; p < votos.length; p++) {
+        const participante = votos[p];
+        if (!Array.isArray(participante) || participante.length !== renglones) return false;
+        for (let i = 0; i < renglones; i++) {
+          if (!esValorCampoPE(participante[i])) return false;
+        }
+      }
+      return true;
+    }
+
+    // PE: una tabla de marcas: un objeto cuyos valores propios son arreglos de números (el arreglo vacío vale).
+    function esMarcasFormaPE(tabla) {
+      if (!esObjetoFormaPE(tabla)) return false;
+      const llaves = Object.keys(tabla);
+      for (let k = 0; k < llaves.length; k++) {
+        const lista = tabla[llaves[k]];
+        if (!Array.isArray(lista)) return false;
+        for (let i = 0; i < lista.length; i++) {
+          if (typeof lista[i] !== 'number') return false;
+        }
+      }
+      return true;
+    }
+
+    // PE: la tabla de umbrales de una hoja: un objeto con rojo, amarillo y verde como valores de campo.
+    function esUmbralesFormaPE(umbrales) {
+      if (!esObjetoFormaPE(umbrales)) return false;
+      for (let c = 0; c < COLORES_UMBRAL_PE.length; c++) {
+        if (!esValorCampoPE(umbrales[COLORES_UMBRAL_PE[c]])) return false;
+      }
+      return true;
+    }
+
+    // PE: la identidad: los once campos de Información General y las cuatro etiquetas, todos textos.
+    function esIdentidadFormaPE(identidad) {
+      if (!esObjetoFormaPE(identidad) || !esObjetoFormaPE(identidad.etiquetas)) return false;
+      for (let c = 0; c < CAMPOS_IDENTIDAD_PE.length; c++) {
+        if (typeof identidad[CAMPOS_IDENTIDAD_PE[c]] !== 'string') return false;
+      }
+      for (let c = 0; c < ETIQUETAS_IDENTIDAD_PE.length; c++) {
+        if (typeof identidad.etiquetas[ETIQUETAS_IDENTIDAD_PE[c]] !== 'string') return false;
+      }
+      return true;
+    }
+
+    // PE: revisa solo la forma de datos.PE.parteA (CD56). Devuelve true o false, nunca lanza y no modifica nada.
+    function peValido(parteA) {
+      if (!esObjetoFormaPE(parteA) || typeof parteA.siguienteId !== 'number') return false;
+      const mision = parteA.mision;
+      const vision = parteA.vision;
+      const valores = parteA.valores;
+      const efi = parteA.efi;
+      const efe = parteA.efe;
+      if (!esObjetoFormaPE(mision) || !esObjetoFormaPE(vision) || !esObjetoFormaPE(valores) || !esObjetoFormaPE(efi) || !esObjetoFormaPE(efe)) return false;
+      if (!esListaFormaPE(parteA.objetivosGenerales, ['texto'], [])) return false;
+      if (!esListaFormaPE(mision.criterios, ['descripcion'], ['peso', 'clasificacion'])) return false;
+      if (!esListaFormaPE(vision.criterios, ['descripcion'], ['peso', 'clasificacion'])) return false;
+      if (!esListaFormaPE(valores.lista, ['nombre', 'descripcion'], ['calificacion'])) return false;
+      if (!esListaFormaPE(efi.factores, ['descripcion'], ['peso', 'clasificacion'])) return false;
+      if (!esListaFormaPE(efe.factores, ['descripcion'], ['peso', 'clasificacion'])) return false;
+      if (!esListaFormaPE(parteA.objetivosEstrategicos, ['texto'], [])) return false;
+      if (!esListaFormaPE(parteA.adnMision, ['texto', 'respuesta'], [])) return false;
+      if (!esListaFormaPE(parteA.adnVision, ['texto', 'respuesta'], [])) return false;
+      if (typeof mision.texto !== 'string' || typeof vision.texto !== 'string') return false;
+      for (let h = 0; h < HOJAS_CON_UMBRALES_PE.length; h++) {
+        if (!esUmbralesFormaPE(parteA[HOJAS_CON_UMBRALES_PE[h]].umbrales)) return false;
+      }
+      if (!esVotosFormaPE(mision.votos, mision.criterios.length) || !esVotosFormaPE(vision.votos, vision.criterios.length)) return false;
+      if (!esVotosFormaPE(valores.votos, valores.lista.length)) return false;
+      if (!esVotosFormaPE(efi.votos, efi.factores.length) || !esVotosFormaPE(efe.votos, efe.factores.length)) return false;
+      for (let t = 0; t < TABLAS_DE_MARCAS_PE.length; t++) {
+        if (!esMarcasFormaPE(parteA[TABLAS_DE_MARCAS_PE[t]])) return false;
+      }
+      return esIdentidadFormaPE(parteA.identidad);
+    }
+
+    // PE, cargar: etapaActiva es válida si es un entero de 1 a 11; si no (o si falta), pasa a 1 (CD58).
+    function etapaActivaCargadaPE(valor) {
+      return Number.isInteger(valor) && valor >= 1 && valor <= 11 ? valor : 1;
+    }
+
+    // PE, cargar: el mayor identificador de la Parte A, o 0 si no hay ninguno (CD59). Cuenta el id de los elementos de las nueve listas, las llaves de
+    // flor, alineamientos y alineamientosGenerales escritas como entero positivo canónico y los elementos de sus listas de marcas, y solo los enteros
+    // positivos cuyo sucesor es un entero seguro. Supone que peValido(parteA) es true.
+    function mayorIdentificadorPE(parteA) {
+      let mayor = 0;
+      const contar = (numero) => {
+        if (Number.isInteger(numero) && numero >= 1 && Number.isSafeInteger(numero + 1) && numero > mayor) mayor = numero;
+      };
+      const listas = [parteA.objetivosGenerales, parteA.mision.criterios, parteA.vision.criterios, parteA.valores.lista, parteA.efi.factores,
+        parteA.efe.factores, parteA.objetivosEstrategicos, parteA.adnMision, parteA.adnVision];
+      for (let l = 0; l < listas.length; l++) {
+        for (let i = 0; i < listas[l].length; i++) contar(listas[l][i].id);
+      }
+      for (let t = 0; t < TABLAS_DE_MARCAS_PE.length; t++) {
+        const tabla = parteA[TABLAS_DE_MARCAS_PE[t]];
+        const llaves = Object.keys(tabla);
+        for (let k = 0; k < llaves.length; k++) {
+          if (/^[1-9][0-9]*$/.test(llaves[k])) contar(Number(llaves[k]));
+          const marcas = tabla[llaves[k]];
+          for (let i = 0; i < marcas.length; i++) contar(marcas[i]);
+        }
+      }
+      return mayor;
+    }
+
+    // PE, cargar: normaliza etapaActiva y siguienteId del objeto que recibe, que ya cumple peValido, y no descarta nada más (CD58, CD59). Un
+    // siguienteId que es un entero mayor que el mayor identificador se conserva; si no, pasa al mayor más 1.
+    function normalizarParteAPE(parteA) {
+      parteA.etapaActiva = etapaActivaCargadaPE(parteA.etapaActiva);
+      const mayor = mayorIdentificadorPE(parteA);
+      if (!(Number.isInteger(parteA.siguienteId) && parteA.siguienteId > mayor)) parteA.siguienteId = mayor + 1;
+    }
+
     function estadoVacio() {
       const dos = (fabrica) => [fabrica(), fabrica()];
       return {
@@ -2354,7 +2546,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           GE: {},
           AE: aeVacio(),
           RADAR: radarVacio(),
-          PI: piVacio()
+          PI: piVacio(),
+          PE: peVacio()
         }
       };
     }
@@ -2399,6 +2592,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           // Igual para PI: sin datos.PI (o dañado) se completa con piVacio(); si es válido, iniciativaElegida pasa a null cuando no apunta a una iniciativa con descripción.
           if (!piValido(estado.datos.PI)) estado.datos.PI = piVacio();
           else if (!iniciativaElegidaValida(estado.datos.PI)) estado.datos.PI.iniciativaElegida = null;
+          // Igual para PE (Parte A): sin datos.PE (o algo que no es un objeto) se completa con peVacio(); con parteA ausente o dañada solo se reemplaza parteA
+          // por la Parte A vacía, y las demás claves (parteB) se conservan; si parteA es válida, solo se normalizan etapaActiva y siguienteId (CD57 a CD59).
+          const pe = estado.datos.PE;
+          if (!esObjetoFormaPE(pe)) estado.datos.PE = peVacio();
+          else if (!peValido(pe.parteA)) pe.parteA = parteAVaciaPE();
+          else normalizarParteAPE(pe.parteA);
           return estado;
         } catch (error) {
           return estadoVacio();    // vacío, corrupto o inaccesible
@@ -4139,6 +4338,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (matriz === 'GE') return { estado: 'pendiente', errores: [] };
       // PI se evalúa por unidades independientes; la Casa es la primera (D1).
       if (matriz === 'PI') return evaluarPI(estado).casa;
+      // PE: evaluación provisional hasta evaluarPE (bloque 6).
+      if (matriz === 'PE') return { estado: 'vacia', errores: [] };
       let datos;
       if (matriz === 'MIE') {
         const derivados = derivarMIE();
@@ -4209,7 +4410,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       document.querySelectorAll('#navegacion [data-matriz]').forEach((boton) => {
         boton.setAttribute('aria-current', boton.dataset.matriz === matriz ? 'true' : 'false');
       });
-      document.getElementById('btn-exportar').disabled = matriz === 'GE';
+      document.getElementById('btn-exportar').disabled = matriz === 'GE' || matriz === 'PE';
       guardarEstado(estado);
       actualizarMatriz(matriz);
     }
@@ -4601,6 +4802,101 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       aviso.textContent = guardado ? '' : AVISO_GUARDADO_FALLIDO;
       aviso.hidden = guardado;
       return guardado;
+    }
+
+    // PE: quitarElemento (Construction II, quinto bloque; CD7, CD60 y CD61). Función suelta y pura, que no es método de ningún objeto: devuelve un estado
+    // nuevo sin el elemento y sin sus marcas, sin modificar el recibido, sin guardar, sin tocar el DOM y sin leer la variable global estado (su parámetro
+    // se llama igual y la sombrea). Copia solo lo que cambia y comparte el resto por referencia. Un tipo desconocido lanza un Error, antes de mirar el
+    // estado; un estado sin Parte A válida o un índice que no es un entero de la lista devuelven el mismo objeto recibido, sin quitar nada. Los
+    // identificadores de los demás elementos, siguienteId y etapaActiva no cambian. Cada tipo dice de qué lista sale el elemento, si su posición se quita de
+    // los votos y qué marcas se descartan: "flor" (factores de EFI y de EFE), "objetivo", "adn" o "general".
+    const TIPOS_QUITAR_PE = Object.freeze({
+      criterioMision: Object.freeze({ hoja: 'mision', lista: 'criterios', votos: true, marcas: null }),
+      criterioVision: Object.freeze({ hoja: 'vision', lista: 'criterios', votos: true, marcas: null }),
+      valor: Object.freeze({ hoja: 'valores', lista: 'lista', votos: true, marcas: null }),
+      factorEFI: Object.freeze({ hoja: 'efi', lista: 'factores', votos: true, marcas: 'flor' }),
+      factorEFE: Object.freeze({ hoja: 'efe', lista: 'factores', votos: true, marcas: 'flor' }),
+      objetivoGeneral: Object.freeze({ hoja: null, lista: 'objetivosGenerales', votos: false, marcas: 'general' }),
+      objetivoEstrategico: Object.freeze({ hoja: null, lista: 'objetivosEstrategicos', votos: false, marcas: 'objetivo' }),
+      adnMision: Object.freeze({ hoja: null, lista: 'adnMision', votos: false, marcas: 'adn' }),
+      adnVision: Object.freeze({ hoja: null, lista: 'adnVision', votos: false, marcas: 'adn' })
+    });
+
+    // PE: un arreglo nuevo con los elementos de lista menos el de la posición indice, en su orden.
+    function sinPosicionPE(lista, indice) {
+      const nueva = [];
+      for (let i = 0; i < lista.length; i++) {
+        if (i !== indice) nueva.push(lista[i]);
+      }
+      return nueva;
+    }
+
+    // PE: una hoja de votos nueva, con la posición indice quitada de cada participante.
+    function votosSinPosicionPE(votos, indice) {
+      const nueva = [];
+      for (let p = 0; p < votos.length; p++) nueva.push(sinPosicionPE(votos[p], indice));
+      return nueva;
+    }
+
+    // PE: una tabla de marcas nueva en la que cada lista pierde todas las apariciones de id (con ===). Las llaves y las listas vacías se conservan.
+    function marcasSinIdPE(tabla, id) {
+      const nueva = {};
+      const llaves = Object.keys(tabla);
+      for (let k = 0; k < llaves.length; k++) {
+        const lista = tabla[llaves[k]];
+        const sinId = [];
+        for (let i = 0; i < lista.length; i++) {
+          if (lista[i] !== id) sinId.push(lista[i]);
+        }
+        Object.defineProperty(nueva, llaves[k], { value: sinId, enumerable: true, writable: true, configurable: true });
+      }
+      return nueva;
+    }
+
+    // PE: una tabla de marcas nueva sin la llave propia llave. Las demás llaves y sus listas se conservan.
+    function marcasSinLlavePE(tabla, llave) {
+      const nueva = {};
+      const llaves = Object.keys(tabla);
+      for (let k = 0; k < llaves.length; k++) {
+        if (llaves[k] !== llave) Object.defineProperty(nueva, llaves[k], { value: tabla[llaves[k]], enumerable: true, writable: true, configurable: true });
+      }
+      return nueva;
+    }
+
+    function quitarElemento(estado, tipo, indice) {
+      if (typeof tipo !== 'string' || !Object.prototype.hasOwnProperty.call(TIPOS_QUITAR_PE, tipo)) {
+        throw new Error('quitarElemento: el tipo ' + (typeof tipo === 'string' ? '"' + tipo + '"' : 'recibido (' + typeof tipo + ')') + ' no es uno de los nueve tipos.');
+      }
+      if (!esObjetoFormaPE(estado) || !esObjetoFormaPE(estado.datos) || !esObjetoFormaPE(estado.datos.PE) || !peValido(estado.datos.PE.parteA)) return estado;
+      const regla = TIPOS_QUITAR_PE[tipo];
+      const parteA = estado.datos.PE.parteA;
+      const hoja = regla.hoja === null ? null : parteA[regla.hoja];
+      const lista = hoja === null ? parteA[regla.lista] : hoja[regla.lista];
+      if (!Number.isInteger(indice) || indice < 0 || indice >= lista.length) return estado;
+      const id = lista[indice].id;
+      const nuevaLista = sinPosicionPE(lista, indice);
+      const cambios = {};
+      if (hoja === null) {
+        cambios[regla.lista] = nuevaLista;
+      } else {
+        const cambiosHoja = {};
+        cambiosHoja[regla.lista] = nuevaLista;
+        if (regla.votos) cambiosHoja.votos = nuevaLista.length === 0 ? [] : votosSinPosicionPE(hoja.votos, indice);
+        cambios[regla.hoja] = Object.assign({}, hoja, cambiosHoja);
+      }
+      if (regla.marcas === 'flor') {
+        cambios.flor = marcasSinIdPE(parteA.flor, id);
+      } else if (regla.marcas === 'objetivo') {
+        for (let t = 0; t < TABLAS_DE_MARCAS_PE.length; t++) {
+          cambios[TABLAS_DE_MARCAS_PE[t]] = marcasSinLlavePE(parteA[TABLAS_DE_MARCAS_PE[t]], String(id));
+        }
+      } else if (regla.marcas === 'adn') {
+        cambios.alineamientos = marcasSinIdPE(parteA.alineamientos, id);
+        cambios.alineamientosGenerales = marcasSinLlavePE(parteA.alineamientosGenerales, String(id));
+      } else if (regla.marcas === 'general') {
+        cambios.alineamientosGenerales = marcasSinIdPE(parteA.alineamientosGenerales, id);
+      }
+      return Object.assign({}, estado, { datos: Object.assign({}, estado.datos, { PE: Object.assign({}, estado.datos.PE, { parteA: Object.assign({}, parteA, cambios) }) }) });
     }
 
     // La Vista es el único orquestador: llama a los otros cinco objetos.
