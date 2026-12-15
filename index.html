@@ -129,6 +129,20 @@
     .cifra-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .aviso-seguimiento { color: #7a1c14; font-size: 0.85rem; }
     .seguimiento-dato { margin: 0.2rem 0; }
+    /* PE: las pantallas de A1 y A2 (CD77 a CD80 y CD82) */
+    .pe-pantalla h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: #1f4e79; }
+    .pe-cuenta { margin: 0 0 0.5rem; font-size: 0.9rem; color: #4a5560; }
+    .pe-renglon { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.35rem 0; }
+    .pe-numero { min-width: 2rem; font-weight: 600; padding-top: 0.35rem; }
+    .pe-renglon textarea { flex: 1; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; resize: vertical; }
+    .pe-acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+    .pe-mensaje { margin: 0.5rem 0; color: #7c5e10; }
+    .pe-campo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }
+    .pe-etiqueta { min-width: 12rem; font-weight: 600; }
+    .pe-valor { flex: 1 1 14rem; max-width: 30rem; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; font: inherit; }
+    .pe-valor[aria-invalid="true"] { border-color: #b3261e; }
+    .pe-error { margin: 0; color: #b3261e; font-weight: 600; }
+    .pe-fecha-texto { font-size: 0.9rem; color: #4a5560; }
     /* PE: el recorrido de las once etapas de la Parte A (CD69 y CD73) */
     .recorrido-pe { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1rem; }
     .grupo-pe { flex: 1 1 15rem; border: 1px solid #d9e0e7; border-radius: 4px; padding: 0.5rem 0.75rem; }
@@ -4412,6 +4426,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (matriz === 'PI') sincronizarFichasPI();
         if (matriz === 'PI') sincronizarPantallaPI();
         if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));
+        if (matriz === 'PE' && evaluacion.resultado) sincronizarIdentidadPE(seccionDe('PE'), parteADeEstadoPE(estado), evaluacion.resultado.advertencias.informacion);
       } finally {
         contextoMatriz = null;
       }
@@ -5021,7 +5036,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     // PE: el recorrido y el formulario de la Vista (Construction II, sexto bloque; CD69, CD71 y CD73).
     // recorridoPE arma los cuatro grupos con un botón por etapa a partir del modelo plano, y sincronizarRecorridoPE lo actualiza en el lugar, sin reconstruir
-    // ni reemplazar ningún nodo. Ningún botón se deshabilita (D8). formularioPE devuelve el recorrido y, debajo, el texto de las etapas sin pantalla.
+    // ni reemplazar ningún nodo. Ningún botón se deshabilita (D8). formularioPE devuelve el recorrido y, debajo, la pantalla de A1 o de A2, o el texto de las etapas sin pantalla.
     function recorridoPE(etapas, etapaActiva) {
       const modelo = modeloRecorridoPE(etapas, etapaActiva);
       const grupos = [];
@@ -5063,10 +5078,355 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     function formularioPE(datos) {
       const estadoLocal = { datos: { PE: datos } };
       const activa = etapaActivaPE(estadoLocal);
+      const resultado = evaluarPE(estadoLocal);
+      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];
       return [
-        recorridoPE(evaluarPE(estadoLocal).etapas, activa),
-        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })])
+        recorridoPE(resultado.etapas, activa),
+        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo)
       ];
+    }
+
+    // PE: A1 y A2, funciones puras: agregar, escribir, borrar, acción con confirmación y modelo de las pantallas (Construction II, séptimo bloque; CD77 a CD81).
+    // Ninguna toca el DOM, el almacenamiento ni la variable global estado (sus parámetros se llaman igual y la sombrean) y ninguna modifica sus argumentos.
+    // Devuelven un estado nuevo que comparte por referencia todo lo que no cambia, o el mismo objeto cuando no hacen nada (CD79 a CD81). Los textos se
+    // guardan tal como se escriben, sin recortar ni normalizar (D9). La fecha de fundación se trata como fecha de calendario, solo con aDiaNumero y
+    // aFechaPantallaPI: ninguna API de fecha del navegador interviene (CD79). Recorren las listas guardadas con un for de índice.
+    const MAXIMO_OBJETIVOS_GENERALES_PE = 50;
+    const TEXTOS_PE = Object.freeze({
+      confirmarEliminarObjetivo: '¿Está seguro que desea eliminar el Objetivo?',
+      confirmarBorrarIdentidad: 'Todos los datos serán borrados y no podrán recuperarse\n¿Desea Continuar?',
+      maximoObjetivosGenerales: 'Se llegó al número máximo de Objetivos Generales',
+      errorFechaFundacion: 'La fecha de fundación no existe en el calendario.'
+    });
+    const TIPOS_LISTA_PE = Object.freeze({
+      objetivoGeneral: Object.freeze({
+        lista: 'objetivosGenerales',
+        maximo: MAXIMO_OBJETIVOS_GENERALES_PE,
+        confirmacion: TEXTOS_PE.confirmarEliminarObjetivo,
+        mensajeMaximo: TEXTOS_PE.maximoObjetivosGenerales
+      })
+    });
+    const ETIQUETAS_POR_DEFECTO_PE = Object.freeze({
+      institucion: 'Institución o empresa:',
+      siglas: 'Siglas:',
+      fechaFundacion: 'Fecha de fundación:',
+      cargo1: 'Cargo 1:',
+      cargo2: 'Cargo 2:',
+      cargo3: 'Cargo 3:',
+      direccion: 'Dirección:',
+      telefono: 'Central telefónica:',
+      web: 'Web:',
+      email: 'E-Mail:',
+      lema: 'Lema:'
+    });
+
+    // PE: la Parte A del estado si el estado tiene la forma de raíz, datos y PE y peValido la acepta; null en cualquier otro caso.
+    function parteAValidaDeEstadoPE(estado) {
+      if (!esObjetoFormaPE(estado) || !esObjetoFormaPE(estado.datos) || !esObjetoFormaPE(estado.datos.PE)) return null;
+      return peValido(estado.datos.PE.parteA) ? estado.datos.PE.parteA : null;
+    }
+
+    // PE: la Parte A guardada tal cual (puede ser undefined). Tolerante: nunca lanza, para que dibujar con un estado dañado no lance.
+    function parteADeEstadoPE(estado) {
+      return objetoPE(objetoPE(objetoPE(estado).datos).PE).parteA;
+    }
+
+    // PE: un estado nuevo con la Parte A reemplazada. Copia la raíz, datos y datos.PE (en el mismo orden de claves) y comparte todo lo demás.
+    function estadoConParteAPE(estado, parteA) {
+      return Object.assign({}, estado, { datos: Object.assign({}, estado.datos, { PE: Object.assign({}, estado.datos.PE, { parteA }) }) });
+    }
+
+    // PE: el índice entero si valor es un número entero o un texto de dígitos sin ceros a la izquierda y cae en la lista; -1 en cualquier otro caso.
+    function indiceListaPE(valor, longitud) {
+      let indice = -1;
+      if (typeof valor === 'number') indice = Number.isInteger(valor) ? valor : -1;
+      else if (typeof valor === 'string' && /^(0|[1-9][0-9]*)$/.test(valor)) indice = Number(valor);
+      return indice >= 0 && indice < longitud ? indice : -1;
+    }
+
+    // PE: agrega un elemento vacío al final de la lista del tipo, con el siguiente identificador, que sube en 1 y nunca baja (CD3 y CD77). Un tipo que no
+    // es de TIPOS_LISTA_PE lanza un Error, antes de mirar el estado; un estado inválido, la lista en el máximo o un siguienteId inválido devuelven el mismo objeto.
+    function agregarElementoPE(estado, tipo) {
+      if (typeof tipo !== 'string' || !Object.prototype.hasOwnProperty.call(TIPOS_LISTA_PE, tipo)) {
+        throw new Error('agregarElementoPE: el tipo ' + (typeof tipo === 'string' ? '"' + tipo + '"' : 'recibido (' + typeof tipo + ')') + ' no es uno de los tipos de lista.');
+      }
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null) return estado;
+      const regla = TIPOS_LISTA_PE[tipo];
+      const lista = parteA[regla.lista];
+      if (lista.length >= regla.maximo) return estado;
+      if (!Number.isInteger(parteA.siguienteId) || parteA.siguienteId < 1) return estado;
+      const nueva = [];
+      for (let i = 0; i < lista.length; i++) nueva.push(lista[i]);
+      nueva.push({ id: parteA.siguienteId, texto: '' });
+      const cambios = { siguienteId: parteA.siguienteId + 1 };
+      cambios[regla.lista] = nueva;
+      return estadoConParteAPE(estado, Object.assign({}, parteA, cambios));
+    }
+
+    // PE: escribe un texto, tal como llega, en un objetivo general (clave es su posición), en un campo de la identidad o en una de sus cuatro etiquetas (CD80).
+    // Con un estado inválido, un valor que no es un texto, un grupo desconocido o una clave que no está en la lista blanca devuelve el mismo objeto.
+    function escribirCampoPE(estado, grupo, clave, valor) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || typeof valor !== 'string') return estado;
+      if (grupo === 'objetivoGeneral') {
+        const lista = parteA.objetivosGenerales;
+        const posicion = indiceListaPE(clave, lista.length);
+        if (posicion === -1) return estado;
+        const nueva = [];
+        for (let i = 0; i < lista.length; i++) nueva.push(i === posicion ? Object.assign({}, lista[i], { texto: valor }) : lista[i]);
+        return estadoConParteAPE(estado, Object.assign({}, parteA, { objetivosGenerales: nueva }));
+      }
+      if (grupo === 'identidad') {
+        if (CAMPOS_IDENTIDAD_PE.indexOf(clave) === -1) return estado;
+        const identidad = Object.assign({}, parteA.identidad);
+        identidad[clave] = valor;
+        return estadoConParteAPE(estado, Object.assign({}, parteA, { identidad }));
+      }
+      if (grupo === 'etiqueta') {
+        if (ETIQUETAS_IDENTIDAD_PE.indexOf(clave) === -1) return estado;
+        const etiquetas = Object.assign({}, parteA.identidad.etiquetas);
+        etiquetas[clave] = valor;
+        return estadoConParteAPE(estado, Object.assign({}, parteA, { identidad: Object.assign({}, parteA.identidad, { etiquetas }) }));
+      }
+      return estado;
+    }
+
+    // PE: vacía los once campos y las cuatro etiquetas de la identidad (CD78) y deja todo lo demás de la Parte A como estaba. Un estado inválido devuelve el mismo objeto.
+    function borrarIdentidadPE(estado) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null) return estado;
+      return estadoConParteAPE(estado, Object.assign({}, parteA, { identidad: parteAVaciaPE().identidad }));
+    }
+
+    // PE: el texto de la etiqueta de un campo (CD78). Las cuatro renombrables dan la guardada si tiene descripción; las demás y las vacías dan el texto por
+    // defecto. Una clave que no es de las once da "".
+    function etiquetaIdentidadPE(identidad, clave) {
+      if (typeof clave !== 'string' || !Object.prototype.hasOwnProperty.call(ETIQUETAS_POR_DEFECTO_PE, clave)) return '';
+      if (ETIQUETAS_IDENTIDAD_PE.indexOf(clave) !== -1) {
+        const guardada = objetoPE(objetoPE(identidad).etiquetas)[clave];
+        if (tieneDescripcion(guardada)) return guardada;
+      }
+      return ETIQUETAS_POR_DEFECTO_PE[clave];
+    }
+
+    // PE: el modelo plano de A1 y A2 (CD77 a CD79): los renglones de los objetivos, los once campos con su etiqueta y la fecha de fundación. La fecha sale solo de
+    // aDiaNumero y aFechaPantallaPI; el error sale solo del aviso fechaNoExiste del campo fechaFundacion que se recibe, no de la fecha. Tolera cualquier entrada.
+    function modeloIdentidadPE(parteA, advertencias) {
+      const datos = objetoPE(parteA);
+      const objetivos = listaPE(datos.objetivosGenerales);
+      const renglones = [];
+      for (let i = 0; i < objetivos.length; i++) {
+        const objetivo = objetoPE(objetivos[i]);
+        renglones.push({
+          numero: i + 1,
+          id: typeof objetivo.id === 'number' && Number.isFinite(objetivo.id) ? objetivo.id : null,
+          texto: typeof objetivo.texto === 'string' ? objetivo.texto : ''
+        });
+      }
+      const identidad = objetoPE(datos.identidad);
+      const campos = [];
+      for (let c = 0; c < CAMPOS_IDENTIDAD_PE.length; c++) {
+        const clave = CAMPOS_IDENTIDAD_PE[c];
+        campos.push({
+          clave,
+          etiqueta: etiquetaIdentidadPE(identidad, clave),
+          renombrable: ETIQUETAS_IDENTIDAD_PE.indexOf(clave) !== -1,
+          valor: typeof identidad[clave] === 'string' ? identidad[clave] : ''
+        });
+      }
+      const guardada = typeof identidad.fechaFundacion === 'string' ? identidad.fechaFundacion : '';
+      const vacia = esVacio(guardada);
+      const existe = !vacia && aDiaNumero(guardada) !== null;
+      const avisos = listaPE(advertencias);
+      let invalida = false;
+      for (let a = 0; a < avisos.length; a++) {
+        const aviso = objetoPE(avisos[a]);
+        if (aviso.codigo === 'fechaNoExiste' && aviso.campo === 'fechaFundacion') invalida = true;
+      }
+      const cuenta = renglones.length;
+      return {
+        objetivosGenerales: {
+          cuenta,
+          maximo: MAXIMO_OBJETIVOS_GENERALES_PE,
+          puedeAgregar: cuenta < MAXIMO_OBJETIVOS_GENERALES_PE,
+          puedeQuitar: cuenta > 0,
+          renglones
+        },
+        identidad: {
+          campos,
+          fecha: {
+            control: existe ? guardada : '',
+            texto: existe ? aFechaPantallaPI(guardada) : (vacia ? '' : guardada),
+            error: invalida ? TEXTOS_PE.errorFechaFundacion : null,
+            invalida
+          }
+        }
+      };
+    }
+
+    // PE: aplica una acción de A1 o de A2 y devuelve { estado, resultado } con resultado "agregado", "maximo", "quitado", "sinElementos", "borrado", "cancelado" o
+    // "desconocida" (CD81). La confirmación llega inyectada en confirmar, como en accionPI, y solo se sigue si devuelve exactamente true. Solo "quitar", "eliminar"
+    // y "borrarIdentidad" piden confirmación, y únicamente cuando van a cambiar algo.
+    function accionPE(estado, accion, argumentos, confirmar) {
+      const pedir = (mensaje) => typeof confirmar === 'function' && confirmar(mensaje) === true;
+      if (parteAValidaDeEstadoPE(estado) === null) return { estado, resultado: 'desconocida' };
+      if (accion === 'borrarIdentidad') {
+        if (!pedir(TEXTOS_PE.confirmarBorrarIdentidad)) return { estado, resultado: 'cancelado' };
+        return { estado: borrarIdentidadPE(estado), resultado: 'borrado' };
+      }
+      if (accion !== 'agregar' && accion !== 'quitar' && accion !== 'eliminar') return { estado, resultado: 'desconocida' };
+      const tipo = objetoPE(argumentos).tipo;
+      if (typeof tipo !== 'string' || !Object.prototype.hasOwnProperty.call(TIPOS_LISTA_PE, tipo)) return { estado, resultado: 'desconocida' };
+      const regla = TIPOS_LISTA_PE[tipo];
+      const largo = estado.datos.PE.parteA[regla.lista].length;
+      if (accion === 'agregar') {
+        if (largo >= regla.maximo) return { estado, resultado: 'maximo' };
+        const nuevo = agregarElementoPE(estado, tipo);
+        return nuevo === estado ? { estado, resultado: 'desconocida' } : { estado: nuevo, resultado: 'agregado' };
+      }
+      let indice;
+      if (accion === 'quitar') {
+        if (largo === 0) return { estado, resultado: 'sinElementos' };
+        indice = largo - 1;
+      } else {
+        indice = indiceListaPE(objetoPE(argumentos).indice, largo);
+        if (indice === -1) return { estado, resultado: 'desconocida' };
+      }
+      if (!pedir(regla.confirmacion)) return { estado, resultado: 'cancelado' };
+      return { estado: quitarElemento(estado, tipo, indice), resultado: 'quitado' };
+    }
+
+    // PE: A1 y A2, la Vista: las pantallas, la fecha en el lugar y las acciones (Construction II, séptimo bloque; CD79, CD80 y CD82).
+    // Las pantallas se arman con el ayudante el a partir del modelo plano. Escribir en un campo guarda y recalcula sin redibujar el formulario, de modo que el
+    // cursor no se pierde; "+", "−", "Eliminar" y "Borrar datos" sí lo redibujan y el foco no se restituye. Ninguna pantalla deshabilita "+" ni "Eliminar".
+    const ACCIONES_PE = Object.freeze({ agregarPE: 'agregar', quitarPE: 'quitar', eliminarPE: 'eliminar', borrarIdentidadPE: 'borrarIdentidad' });
+
+    // PE: el texto sin su último carácter si ese carácter es ":".
+    function textoSinDosPuntosPE(texto) {
+      return texto.charAt(texto.length - 1) === ':' ? texto.slice(0, texto.length - 1) : texto;
+    }
+
+    // PE: la pantalla de A1 (PA.1): un renglón numerado por objetivo, con su cuadro de texto y "Eliminar", y debajo "+", "−" y el lugar del aviso de máximo.
+    function pantallaObjetivosGeneralesPE(modelo) {
+      const renglones = [];
+      for (let i = 0; i < modelo.renglones.length; i++) {
+        const renglon = modelo.renglones[i];
+        renglones.push(el('div', { clase: 'pe-renglon' }, [
+          el('span', { clase: 'pe-numero', texto: String(renglon.numero) }),
+          el('textarea', { rows: 2, 'data-pe-campo': 'objetivoGeneral', 'data-indice': i, 'aria-label': 'Objetivo general ' + renglon.numero, texto: renglon.texto }),
+          el('button', { type: 'button', 'data-accion': 'eliminarPE', 'data-tipo': 'objetivoGeneral', 'data-indice': i, 'aria-label': 'Eliminar el objetivo general ' + renglon.numero, texto: 'Eliminar' })
+        ]));
+      }
+      const mensaje = el('p', { clase: 'pe-mensaje', role: 'status' });
+      mensaje.hidden = true;
+      return el('div', { clase: 'pe-pantalla', 'data-pe-pantalla': 'objetivosGenerales' }, [
+        el('h3', { texto: 'Objetivos Generales' }),
+        el('p', { clase: 'pe-cuenta', texto: 'Objetivos generales: ' + modelo.cuenta + ' de ' + modelo.maximo }),
+        el('div', { clase: 'pe-lista' }, renglones),
+        el('div', { clase: 'pe-acciones' }, [
+          el('button', { type: 'button', 'data-accion': 'agregarPE', 'data-tipo': 'objetivoGeneral', texto: '+ Agregar objetivo general' }),
+          el('button', { type: 'button', 'data-accion': 'quitarPE', 'data-tipo': 'objetivoGeneral', disabled: !modelo.puedeQuitar, texto: '− Quitar el último objetivo general' })
+        ]),
+        mensaje
+      ]);
+    }
+
+    // PE: la pantalla de A2 (PA.2): once campos con su etiqueta, y "Borrar datos". La fecha de fundación lleva un control de fecha nativo, la fecha como texto
+    // al lado (la guardada tal cual si no existe) y el aviso de error.
+    function pantallaInformacionPE(modelo) {
+      const campos = [];
+      for (let c = 0; c < modelo.campos.length; c++) {
+        const campo = modelo.campos[c];
+        const porDefecto = textoSinDosPuntosPE(ETIQUETAS_POR_DEFECTO_PE[campo.clave]);
+        const hijos = [campo.renombrable
+          ? el('input', { clase: 'pe-etiqueta', type: 'text', autocomplete: 'off', 'data-pe-campo': 'etiqueta', 'data-clave': campo.clave, 'aria-label': 'Etiqueta de ' + porDefecto, value: campo.etiqueta })
+          : el('span', { clase: 'pe-etiqueta', texto: campo.etiqueta })];
+        if (campo.clave === 'fechaFundacion') {
+          const error = el('p', { clase: 'pe-error', role: 'alert', texto: modelo.fecha.error === null ? '' : modelo.fecha.error });
+          error.hidden = modelo.fecha.error === null;
+          hijos.push(el('input', {
+            clase: 'pe-valor pe-control-fecha', type: 'date', 'data-pe-campo': 'identidad', 'data-clave': campo.clave, 'aria-label': porDefecto,
+            'aria-invalid': modelo.fecha.invalida ? 'true' : 'false', value: modelo.fecha.control
+          }));
+          hijos.push(el('span', { clase: 'pe-fecha-texto', texto: modelo.fecha.texto }));
+          hijos.push(error);
+        } else {
+          hijos.push(el('input', { clase: 'pe-valor', type: 'text', autocomplete: 'off', 'data-pe-campo': 'identidad', 'data-clave': campo.clave, 'aria-label': porDefecto, value: campo.valor }));
+        }
+        campos.push(el('div', { clase: 'pe-campo', 'data-clave': campo.clave }, hijos));
+      }
+      return el('div', { clase: 'pe-pantalla', 'data-pe-pantalla': 'identidad' }, [
+        el('h3', { texto: 'Información General' }),
+        el('div', { clase: 'pe-campos' }, campos),
+        el('div', { clase: 'pe-acciones' }, [el('button', { type: 'button', 'data-accion': 'borrarIdentidadPE', texto: 'Borrar datos' })])
+      ]);
+    }
+
+    // PE: el cuerpo de las etapas A1 y A2: un arreglo con la pantalla de la etapa 1 o de la 2, y vacío con cualquier otro valor. No lanza con ninguna entrada.
+    function formularioIdentidad(parteA, advertencias, etapa) {
+      if (etapa !== 1 && etapa !== 2) return [];
+      const modelo = modeloIdentidadPE(parteA, advertencias);
+      return [etapa === 1 ? pantallaObjetivosGeneralesPE(modelo.objetivosGenerales) : pantallaInformacionPE(modelo.identidad)];
+    }
+
+    // PE: deja al día, sin crear, quitar ni reemplazar nodos, el texto de la fecha, el aviso de error y la marca de no válido del control de fecha. No toca el
+    // valor del control (lo gobierna el navegador). No lanza con una raíz que no sea un nodo y no hace nada si la raíz no tiene el texto de la fecha.
+    function sincronizarIdentidadPE(raiz, parteA, advertencias) {
+      if (raiz === null || raiz === undefined || typeof raiz.querySelector !== 'function') return;
+      const texto = raiz.querySelector('.pe-fecha-texto');
+      if (texto === null || texto === undefined) return;
+      const fecha = modeloIdentidadPE(parteA, advertencias).identidad.fecha;
+      texto.textContent = fecha.texto;
+      const error = raiz.querySelector('.pe-error');
+      if (error !== null && error !== undefined) {
+        error.textContent = fecha.error === null ? '' : fecha.error;
+        error.hidden = fecha.error === null;
+      }
+      const control = raiz.querySelector('.pe-control-fecha');
+      if (control !== null && control !== undefined) control.setAttribute('aria-invalid', fecha.invalida ? 'true' : 'false');
+    }
+
+    // PE: escribe el aviso de máximo en el lugar que la pantalla de A1 dejó para él.
+    function mostrarMensajePE(texto) {
+      const mensaje = seccionDe('PE').querySelector('.pe-mensaje');
+      if (mensaje) {
+        mensaje.textContent = texto;
+        mensaje.hidden = false;
+      }
+    }
+
+    // PE: ejecuta una acción de botón de A1 o de A2. Con "maximo" solo avisa; con "agregado", "quitado" o "borrado" asigna el estado nuevo, guarda, redibuja y
+    // recalcula; con cualquier otro resultado no hace nada. La confirmación es confirmarAccion.
+    function ejecutarAccionPE(accion, datos) {
+      if (!Object.prototype.hasOwnProperty.call(ACCIONES_PE, accion)) return;
+      const salida = accionPE(estado, ACCIONES_PE[accion], { tipo: datos.tipo, indice: datos.indice }, confirmarAccion);
+      if (salida.resultado === 'maximo') {
+        mostrarMensajePE(TIPOS_LISTA_PE[datos.tipo].mensajeMaximo);
+        return;
+      }
+      if (salida.resultado === 'agregado' || salida.resultado === 'quitado' || salida.resultado === 'borrado') {
+        estado = salida.estado;
+        guardarEstado(estado);
+        Vista.renderFormulario('PE');
+        actualizarMatriz('PE');
+      }
+    }
+
+    // PE: escribe lo que el usuario tecleó en un campo de A1 o de A2. Un campo de texto guarda en cada evento; la fecha solo al confirmar (change) y no con una
+    // fecha a medias. Si la escritura no se acepta no hace nada; si se acepta guarda y recalcula, sin redibujar el formulario.
+    function alEscribirPE(objetivo, tipoEvento) {
+      const grupo = objetivo.dataset.peCampo;
+      const clave = grupo === 'objetivoGeneral' ? objetivo.dataset.indice : objetivo.dataset.clave;
+      if (grupo === 'identidad' && clave === 'fechaFundacion') {
+        if (tipoEvento !== 'change') return;
+        if (objetivo.validity && objetivo.validity.badInput === true) return;
+      }
+      const nuevo = escribirCampoPE(estado, grupo, clave, objetivo.value);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
     }
 
     // PE: quitarElemento (Construction II, quinto bloque; CD7, CD60 y CD61). Función suelta y pura, que no es método de ningún objeto: devuelve un estado
@@ -5239,6 +5599,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             elegirIniciativaCronogramaPI(objetivo.value);
             return;
           }
+          if (objetivo.dataset.peCampo) {
+            alEscribirPE(objetivo, evento.type);
+            return;
+          }
           const campo = objetivo.dataset.campo;
           const seccion = objetivo.closest('.matriz');
           if (!campo || !seccion) return;
@@ -5340,6 +5704,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'agregarAvance':
           case 'quitarAvance':
             ejecutarAccionSeguimientoPI(boton.dataset.accion);
+            break;
+          case 'agregarPE':
+          case 'quitarPE':
+          case 'eliminarPE':
+          case 'borrarIdentidadPE':
+            ejecutarAccionPE(boton.dataset.accion, boton.dataset);
             break;
           case 'etapaPE':
             estado = elegirEtapaPE(estado, Number(boton.dataset.etapa));

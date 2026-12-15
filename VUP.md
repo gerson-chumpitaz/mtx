@@ -9487,7 +9487,7 @@ Siguen la numeración de la Elaboration II, que llegó al 20. Cada uno lleva su 
 30. **Nombre repetido `ResultadoValidacion`.** El diagrama de clases daba a `validar` y a `calcularValidacion` el mismo tipo de retorno, `ResultadoValidacion`, con dos formas distintas. Resuelto en la segunda corrida (CD17): el tipo de retorno de `calcularValidacion` pasa a llamarse `ResultadoValidacionADN` y `validar` conserva `ResultadoValidacion`.
 31. **`validar` y la Parte A.** Si el `validar(matriz, datos)` general suma un caso `"PE"` que siempre devuelve válido, o si `evaluarPE` no lo llama. Razón: la Parte A no tiene un estado inválido que impida calcular (tercera precisión de los principios de la Elaboration II) y CD5 manda el error visible por `listarAdvertencias`; ningún texto dice qué hace `validar` con `"PE"`.
 32. **Criterios de CD8 que ninguna prueba fija.** Qué cuenta como "tiene datos" en cada hoja (la tabla de CD8 es una propuesta; solo el estado de la hoja final y las advertencias están fijados por pruebas); si el SÍ o NO de cada ADN pertenece a A9, como dice la guía, o a A10, como lo recorre el libro (P2); y si las advertencias de la lista de finales ("sin descripción") cambian también el estado de A11, que por CD8 depende solo de E21.
-33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). (l) Que `respuestaInvalida` salga en la hoja `"respuestas"`, con el campo `"adnMision"` o `"adnVision"`, y no en las hojas `"adnMision"` y `"adnVision"` (la forma de `ResultadoAdvertencias` usa el campo para decir de qué lista es el ADN); sigue abierto si el SÍ o NO pertenece a A9 o a A10 (punto 32). (m) Que solo "SÍ", "NO" y "" no avisen, de modo que una respuesta ausente, `null`, en minúsculas o con espacios avise (PA.35 iv dice "un valor que no es SÍ ni NO" y el estado guardado dice que sin responder es ""). (n) Que `textoRepetido` compare solo los textos con descripción, recorte únicamente el espacio, la tabulación, el salto de línea y el retorno de carro y pase a minúsculas con `toLowerCase`, de modo que dos textos vacíos no sean repetidos (E13 y E16 permiten las dos lecturas). (o) Que `listarAdvertencias` lance un `Error` con una hoja que no es una de las once, y que dentro de una hoja las entradas salgan en el orden de CD46: por renglón, descripción, peso, clasificación y votos por participante, y después suma de pesos, umbrales inválidos y umbrales fuera de orden. (p) Que `peValido` acepte cualquier número, texto o `null` en los lugares de valor (peso, clasificación, calificación, voto y umbral) y cualquier texto en los de texto, sin revisar rangos ni formato, y rechace un tipo distinto (por ejemplo `true`, un arreglo o un objeto) o una clave ausente: la forma dañada se descarta y los datos fuera de rango se conservan (PA.20 y PA.35). (q) Que `etapaActiva` válida sea solo un entero de 1 a 11, de modo que 2.5 o "3" pasan a 1 (CD19 decía un número de 1 a 11). (r) Que un `siguienteId` que no es un entero mayor que el mayor identificador (cero, negativo o decimal incluidos) pase a ese mayor más 1 (CD17 hablaba de menor o igual). (s) Que `quitarElemento` lance un `Error` con un tipo desconocido y devuelva el mismo estado, sin quitar nada, con un índice que no es un entero de la lista o con un estado sin Parte A válida (CD7 no dice qué hacer con entradas inválidas). (t) Que `validar` no tenga caso propio para "PE": con "PE" en `MATRICES` deja de decir "Matriz desconocida" y solo corre la revisión de campos vacíos que es común a todas las matrices (con la Parte A limpia devuelve { valido: false } con el aviso de campos vacíos, con `null` el de datos ausentes y con un objeto sin valores vacíos { valido: true, errores: [] }), pero la Vista no la llama para PE, así que no se agrega código ni prueba (CD17). (u) Que una marca guardada del FLOR o de los alineamientos sea cualquier lista no vacía bajo cualquier llave propia, incluso la de un objetivo que ya no existe, de modo que A8 o A10 queden "con datos" por una marca huérfana (CD68). (v) Que una etapa con solo renglones vacíos quede "con avisos" por el aviso sinDescripcion del Validador: pulsar el botón "+" basta en A3 a A9, mientras que A1 no avisa (PA.1) (CD68). Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
+33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). (l) Que `respuestaInvalida` salga en la hoja `"respuestas"`, con el campo `"adnMision"` o `"adnVision"`, y no en las hojas `"adnMision"` y `"adnVision"` (la forma de `ResultadoAdvertencias` usa el campo para decir de qué lista es el ADN); sigue abierto si el SÍ o NO pertenece a A9 o a A10 (punto 32). (m) Que solo "SÍ", "NO" y "" no avisen, de modo que una respuesta ausente, `null`, en minúsculas o con espacios avise (PA.35 iv dice "un valor que no es SÍ ni NO" y el estado guardado dice que sin responder es ""). (n) Que `textoRepetido` compare solo los textos con descripción, recorte únicamente el espacio, la tabulación, el salto de línea y el retorno de carro y pase a minúsculas con `toLowerCase`, de modo que dos textos vacíos no sean repetidos (E13 y E16 permiten las dos lecturas). (o) Que `listarAdvertencias` lance un `Error` con una hoja que no es una de las once, y que dentro de una hoja las entradas salgan en el orden de CD46: por renglón, descripción, peso, clasificación y votos por participante, y después suma de pesos, umbrales inválidos y umbrales fuera de orden. (p) Que `peValido` acepte cualquier número, texto o `null` en los lugares de valor (peso, clasificación, calificación, voto y umbral) y cualquier texto en los de texto, sin revisar rangos ni formato, y rechace un tipo distinto (por ejemplo `true`, un arreglo o un objeto) o una clave ausente: la forma dañada se descarta y los datos fuera de rango se conservan (PA.20 y PA.35). (q) Que `etapaActiva` válida sea solo un entero de 1 a 11, de modo que 2.5 o "3" pasan a 1 (CD19 decía un número de 1 a 11). (r) Que un `siguienteId` que no es un entero mayor que el mayor identificador (cero, negativo o decimal incluidos) pase a ese mayor más 1 (CD17 hablaba de menor o igual). (s) Que `quitarElemento` lance un `Error` con un tipo desconocido y devuelva el mismo estado, sin quitar nada, con un índice que no es un entero de la lista o con un estado sin Parte A válida (CD7 no dice qué hacer con entradas inválidas). (t) Que `validar` no tenga caso propio para "PE": con "PE" en `MATRICES` deja de decir "Matriz desconocida" y solo corre la revisión de campos vacíos que es común a todas las matrices (con la Parte A limpia devuelve { valido: false } con el aviso de campos vacíos, con `null` el de datos ausentes y con un objeto sin valores vacíos { valido: true, errores: [] }), pero la Vista no la llama para PE, así que no se agrega código ni prueba (CD17). (u) Que una marca guardada del FLOR o de los alineamientos sea cualquier lista no vacía bajo cualquier llave propia, incluso la de un objetivo que ya no existe, de modo que A8 o A10 queden "con datos" por una marca huérfana (CD68). (v) Que una etapa con solo renglones vacíos quede "con avisos" por el aviso sinDescripcion del Validador: pulsar el botón "+" basta en A3 a A9, mientras que A1 no avisa (PA.1) (CD68). (w) Que la fecha de fundación se muestre con un control de fecha nativo y que una fecha guardada que no existe se vea en una línea de texto contigua, tal como está guardada, con el control vacío y marcado como no válido, porque un control nativo no puede mostrar "1998-02-30" y PA.2 pide verla tal cual (CD79). (x) Los textos de diseño de A1 y A2: "Objetivos generales: n de 50", "Se llegó al número máximo de Objetivos Generales", "La fecha de fundación no existe en el calendario." y las siete etiquetas fijas con dos puntos (Siglas:, Fecha de fundación:, Dirección:, Central telefónica:, Web:, E-Mail: y Lema:), que PA.1 y PA.2 no dictan literalmente (CD77 a CD79). (y) Cómo se comporta el control de fecha nativo de Chrome y de Edge con años de más de cuatro dígitos y con el año 0000, que el entorno de pruebas no puede comprobar y va al plan manual de la Construction III [PENDIENTE VERIFICAR] (CD79). (z) Que el foco no se restituye después de "+", "−", "Eliminar" o "Borrar datos", porque el formulario se redibuja entero (CD80). Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
 34. **`siguienteId` alterado.** Qué hace `cargar` cuando un estado guardado trae un `siguienteId` menor o igual que algún identificador existente. Razón: CD6 hace que `peValido` compruebe solo la forma, y un valor así haría que un elemento nuevo repitiera un identificador; ningún texto lo decide.
 
 Puntos para el profesor. Esta corrida no agrega ninguno: los puntos 21 a 34 son de diseño o se contrastan con el libro, y ninguna respuesta depende de lo que diga el profesor. Siguen abiertos P1 a P24 de la Inception y de la Elaboration I. Si alguno dependiera de él, se numeraría desde P25.
@@ -9574,7 +9574,7 @@ Siguen abiertos también los puntos 11, 13, 17 y 18 de la Elaboration II (CD18).
 
 Siguen la numeración de la primera corrida, que llegó al 34. Cada uno lleva su razón.
 
-35. **Parámetros y valores de `hoja` de las diez funciones de la Vista.** Los nombres de las diez funciones son definitivos (CD16), pero los parámetros y los valores que toma `hoja` en `formularioEvaluacion`, `resultadosEvaluacion`, `formularioLista` y `formularioAlineamiento` son provisionales hasta diseñar las pantallas en la Construction II. Razón: CD16 los fija sin pantallas que los pongan a prueba, de modo que el nombre es definitivo y el parámetro puede afinarse al diseñar las pantallas; afinar un parámetro no cambia ninguna decisión. Actualización del sexto bloque (CD75): evaluarPE(estado) y quitarElemento ya están implementadas y su forma es definitiva; formularioPE(datos) y recorridoPE(etapas, etapaActiva) son funciones nuevas que CD16 no nombra y sus parámetros quedan fijados por las pruebas X.111 y X.112; las otras ocho funciones de CD16 siguen provisionales.
+35. **Parámetros y valores de `hoja` de las diez funciones de la Vista.** Los nombres de las diez funciones son definitivos (CD16), pero los parámetros y los valores que toma `hoja` en `formularioEvaluacion`, `resultadosEvaluacion`, `formularioLista` y `formularioAlineamiento` son provisionales hasta diseñar las pantallas en la Construction II. Razón: CD16 los fija sin pantallas que los pongan a prueba, de modo que el nombre es definitivo y el parámetro puede afinarse al diseñar las pantallas; afinar un parámetro no cambia ninguna decisión. Actualización del sexto bloque (CD75): evaluarPE(estado) y quitarElemento ya están implementadas y su forma es definitiva; formularioPE(datos) y recorridoPE(etapas, etapaActiva) son funciones nuevas que CD16 no nombra y sus parámetros quedan fijados por las pruebas X.111 y X.112; las otras ocho funciones de CD16 siguen provisionales. Actualización del séptimo bloque (CD85): formularioIdentidad pasa de recibir datos a recibir (parteA, advertencias, etapa) y queda definitiva; las funciones nuevas del bloque (agregarElementoPE, escribirCampoPE, borrarIdentidadPE, etiquetaIdentidadPE, modeloIdentidadPE, accionPE, sincronizarIdentidadPE, ejecutarAccionPE y alEscribirPE) no están en CD16; las otras siete funciones de CD16 siguen provisionales.
 36. **Excepción de `data-campo` con identificadores, y cómo el manejador de eventos valida el identificador que recibe.** Las casillas del FLOR y de los alineamientos se nombran con identificadores y no con posiciones (CD17), y es la única excepción a los índices desde 0. Qué hace el manejador de eventos cuando el identificador que lee de `data-campo` ya no pertenece a un elemento existente (por ejemplo, una pantalla que quedó vieja tras quitar un elemento) no está fijado por ninguna decisión ni prueba y se resuelve en la Construction II, con el diseño de pantallas. Razón: PA.35 fija qué hace el Motor con una marca que apunta a un elemento que no existe, no qué hace la Vista al recibir un identificador así.
 37. **Qué identificadores cuenta `cargar` para calcular el mayor.** CD17 dice que `cargar` deja `siguienteId` en el mayor identificador más 1, pero no dice si el mayor se busca solo entre los elementos de las listas o también entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, que pueden apuntar a elementos que ya no existen (PA.35). Resuelto en el quinto bloque (CD59): `cargar` busca el mayor entre los identificadores de las nueve listas y entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, y cuenta solo los enteros positivos cuyo sucesor es un entero seguro. Razón: ninguna decisión ni prueba lo fijaba.
 38. **Qué devuelve `evaluarPE(estado)`.** CD16 la define como el evaluador propio de PE, que llama a `listarAdvertencias` y al Motor por hoja (CD17), pero ni esta fase ni la primera fijan la forma de lo que devuelve, como pasó con `evaluarPI` en el Módulo 4. Resuelto en el sexto bloque (CD67): devuelve un objeto plano nuevo con las claves etapas, advertencias, hojas, variables, flor, validacion, finales y estadoFinal, en ese orden. Razón: ninguna decisión ni prueba lo fijaba.
@@ -9618,7 +9618,7 @@ Objetivo de la fase: implementar la Parte A de PE-BSC en `index.html` (las once 
 | 4 | Validador: el campo "umbral" en `validarEntrada` y `listarAdvertencias`. | Partes del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30, PA.35. |
 | 5 | Estado: `peVacio`, `peValido`, `cargar`, `estadoVacio`, "PE" en `MATRICES`, `quitarElemento` y la puerta mínima (sección, botón de navegación, exportar deshabilitado en PE). | PA.18, PA.20, PA.34 (Persistencia), PA.31, PA.35, PA.36 a PA.38 (parte del estado). |
 | 6 | Recorrido de las once etapas: estado derivado de cada etapa (CD8), `etapaActiva`, `evaluarPE` y la integración mínima de la Vista. | CD8 y punto 38 (pruebas X.104 a X.113). |
-| 7 | Vista, pantallas A1 y A2, con el bloque de fechas. | PA.1, PA.2. |
+| 7 | Vista, pantallas A1 y A2, con el bloque de fechas. | PA.1, PA.2 (pruebas X.114 a X.123). |
 | 8 | Vista, Misión y Visión, y `dibujarSemaforo`. | PA.3 a PA.8 y PA.36 (Vista). |
 | 9 | Vista, Valores, EFI, EFE y Resumen de variables. | PA.9 a PA.13, PA.37, PA.38 (Vista). |
 | 10 | Vista, votación y "Usar promedios". | PA.14 a PA.17. |
@@ -11212,3 +11212,654 @@ Escaneos. X.109 escanea el bloque puro y el de la Vista (sin `forEach`, `map`, `
 #### Puntos nuevos marcados [VERIFICAR]
 
 Este bloque no agrega puntos numerados. Agrega las letras (u) y (v) al punto 33 (que una marca guardada huérfana del FLOR o de los alineamientos cuente como dato, y que un renglón vacío deje la etapa "con avisos"), resuelve el punto 38 (`evaluarPE` devuelve un objeto plano con ocho claves, CD67), refina el punto 35 (`evaluarPE` y `quitarElemento` quedan definitivas; `formularioPE(datos)` y `recorridoPE(etapas, etapaActiva)` son funciones nuevas que CD16 no nombra, con parámetros fijados por X.111 y X.112; las otras ocho funciones de CD16 siguen provisionales) y deja abiertos los demás. El punto 32 sigue abierto: A11 se lee solo de `estadoFinal` y los avisos de la hoja "finales" no cuentan para el estado de la etapa.
+
+### Séptimo bloque: las pantallas A1 y A2 y la fecha de fundación
+
+Este bloque es el séptimo commit de catorce de la Construction II de la Parte A del Módulo 5. Dibuja las dos primeras pantallas de etapa: A1 (Objetivos Generales, PA.1), con la lista de objetivos y sus botones "+", "−" y "Eliminar", y A2 (Información General, PA.2), con los once campos de identidad, las cuatro etiquetas renombrables, "Borrar datos" y el bloque de la fecha de fundación. Agrega las funciones puras que las sirven (`agregarElementoPE`, `escribirCampoPE`, `borrarIdentidadPE`, `etiquetaIdentidadPE`, `modeloIdentidadPE` y `accionPE`, con la confirmación inyectada como en `accionPI`), la Vista que las dibuja y las traduce desde los eventos (`formularioIdentidad`, `sincronizarIdentidadPE`, `ejecutarAccionPE` y `alEscribirPE`), el cableado mínimo en `despacharEvento`, `actualizarMatriz` y `formularioPE`, catorce líneas de CSS y diez pruebas nuevas (X.114 a X.123). La fecha de fundación es una fecha de calendario sin hora ni zona horaria: solo la tocan `aDiaNumero` y `aFechaPantallaPI`, y la suite completa se corrió en cuatro zonas horarias con el mismo resultado.
+
+#### Decisiones de este bloque (CD76 a CD85)
+
+Las aprobó el estudiante, dueño del proyecto; aquí se registran con su razón y no se discuten.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué hace este bloque y qué no? | **CD76.** Dibuja las dos primeras pantallas de etapa, A1 (Objetivos Generales, PA.1) y A2 (Información General, PA.2), y toca la Vista y las funciones puras que la sirven. No cambia el `Motor`, el `Validador`, `Persistencia`, `peValido`, `evaluarPE` ni el recorrido, y reutiliza `quitarElemento`. Las etapas A3 a A11 siguen con el texto pendiente de CD71, `X.1` sigue en rojo hasta el bloque 8 y no se publica nada hasta que cierre la Construction III (CD23). Razón: aplica CD30 y deja el bloque del tamaño de los anteriores. |
+| ¿Cómo es A1? | **CD77.** La lista de objetivos generales tiene un renglón numerado por objetivo, con un cuadro de texto de varias líneas y un botón "Eliminar", y debajo "+ Agregar objetivo general" y "− Quitar el último objetivo general". "−" se deshabilita solo con la lista vacía y no pide confirmación ni cambia nada en ese caso (CD9). "+" agrega un renglón vacío con el siguiente identificador hasta 50 (CD3); con 50 no agrega nada y muestra "Se llegó al número máximo de Objetivos Generales" (texto de diseño; el libro no avisa, precisión 6). "−" y "Eliminar" piden "¿Está seguro que desea eliminar el Objetivo?" y cancelar no cambia nada. Un renglón vacío es un estado permitido sin error. El texto se guarda tal como se escribe (D9). El conteo "Objetivos generales: n de 50" es de diseño. |
+| ¿Cómo es A2? | **CD78.** Once campos en el orden de `CAMPOS_IDENTIDAD_PE`. Las cuatro etiquetas renombrables (Institución o empresa, Cargo 1, Cargo 2 y Cargo 3) se muestran como texto editable con sus valores por defecto de PA.2, una etiqueta guardada vacía o de solo espacios muestra el texto por defecto, y una etiqueta renombrada se guarda y sobrevive a recargar. Las otras siete etiquetas son fijas (Siglas:, Fecha de fundación:, Dirección:, Central telefónica:, Web:, E-Mail: y Lema:; los dos puntos son de diseño). "Borrar datos" pide "Todos los datos serán borrados y no podrán recuperarse", un salto de línea y "¿Desea Continuar?", y al confirmar vacía los once campos y devuelve las cuatro etiquetas a su texto por defecto sin tocar nada más. |
+| ¿Cómo se trata la fecha de fundación (el bloque de fechas)? | **CD79.** Con un control de fecha nativo que guarda AAAA-MM-DD y una línea de texto contigua que muestra dd/mm/aaaa, sin hora ni zona horaria (D9 de la Inception). La validez la decide `aDiaNumero`, y el bloque no usa `Date`, `Intl`, `toLocale`, `getTimezoneOffset`, `valueAsDate` ni `valueAsNumber`. Una fecha vacía no tiene error. Una fecha guardada que no existe (1998-02-30, 1900-02-29, un año de cinco dígitos) se conserva, el control queda vacío con `aria-invalid` "true", la línea de texto muestra el valor guardado tal cual y el error "La fecha de fundación no existe en el calendario." (de diseño) sale del aviso `fechaNoExiste` del `Validador` (CD48), de modo que A2 queda "con avisos". Es una adaptación de PA.2 (que dice que el campo muestra "1998-02-30"): un control nativo no puede mostrar esa fecha. Queda en la letra (w) del punto 33, y el comportamiento de Chrome y Edge con años de cinco o seis dígitos en la letra (y), [PENDIENTE VERIFICAR] en el plan manual de la Construction III. |
+| ¿Cuándo se escribe y cuándo se redibuja? | **CD80.** Un campo de texto escribe en cada evento input y en change, sin redibujar (el cursor no se pierde) y deja al día en el lugar el recorrido y la fecha; la fecha escribe solo en change y una fecha a medias (`badInput`) no se guarda ni borra la guardada; vaciar el control guarda "". Solo "+", "−", "Eliminar", "Borrar datos" y el cambio de etapa redibujan el formulario, y el foco no se restituye (letra (z) del punto 33). Cada escritura guarda y recalcula con `actualizarMatriz`. Si la escritura no cambia el estado, no se guarda. |
+| ¿Qué funciones nuevas hay y cómo se prueban? | **CD81.** Funciones puras con la confirmación inyectada, como `accionPI`: `agregarElementoPE`, `escribirCampoPE`, `borrarIdentidadPE`, `etiquetaIdentidadPE`, `modeloIdentidadPE` y `accionPE` (que devuelve { estado, resultado } con "agregado", "maximo", "quitado", "sinElementos", "borrado", "cancelado" o "desconocida"); y, en la Vista, `formularioIdentidad`(parteA, advertencias, etapa), `sincronizarIdentidadPE`, `ejecutarAccionPE` y `alEscribirPE`. Ninguna pura toca el DOM, el almacenamiento ni la variable global. |
+| ¿Qué líneas existentes cambian (CD27) y dónde va el código? | **CD82.** En index.html cambian tres líneas existentes (el comentario del bloque de la Vista del sexto bloque y dos líneas de formularioPE) y se insertan dos líneas en formularioPE, una en `actualizarMatriz`, cuatro y seis en despacharEvento y catorce de CSS; el código nuevo va en dos bloques entre formularioPE y `quitarElemento` (para que X.102 (i) no lo vea), y el CSS va antes del del sexto bloque para no tocar X.113 (a). En las pruebas cambian el comentario de la línea 3 y la ancla el('textarea' de X.24 (A1 agrega un textarea propio), que el juez descubrió con una sonda; cargarApp, cargarAppPE y cargarAppEtapasPE no cambian. En VUP.md cambian los puntos 33 y 35 y la fila 7 de la tabla de bloques. |
+| ¿Qué pruebas entran y cuánto debe dar la suite? | **CD83.** Diez pruebas nuevas, X.114 a X.123: X.114 constantes, X.115 `agregarElementoPE`, X.116 `escribirCampoPE`, X.117 `borrarIdentidadPE` y `etiquetaIdentidadPE`, X.118 `accionPE` con la secuencia de PA.1, X.119 `modeloIdentidadPE` con la tabla de fechas, X.120 el árbol de A1 y A2, X.121 la Vista con eventos, guardado y recarga, X.122 la independencia del reloj y X.123 las anclas del código y del CSS. Los esperados se transcriben a mano y las referencias se escriben antes del código. Las pruebas del DOM usan un DOM simulado. La suite esperada es 245 de 246 con `X.1` como único fallo y su mensaje nombrando solo dibujarSemaforo. |
+| ¿Cómo se verifica la independencia de la zona horaria? | **CD84.** X.122 prueba una copia de la aplicación donde `Date` e `Intl` lanzan, y la suite completa se corre en cuatro zonas (America/New_York, Europe/Madrid, Pacific/Auckland y America/Lima) con la zona fijada de modo que Node la vea, confirmando antes de cada corrida el nombre de zona y el desfase del 14/03/2027 (el día en que Estados Unidos cambia de hora). El resultado debe ser el mismo en las cuatro. Razón: CD26 nombra a este bloque entre los que tratan fechas. |
+| ¿Qué se marca como [VERIFICAR] y cómo se cierra el bloque? | **CD85.** No se agregan puntos numerados nuevos. Las letras (w), (x), (y) y (z) del punto 33 recogen la adaptación de la fecha, los textos de diseño, el comportamiento del control nativo y el foco; el punto 35 se refina (`formularioIdentidad` recibe parteA, advertencias y etapa y queda definitiva, y las otras siete funciones de CD16 siguen provisionales). El commit es el séptimo de catorce, con el asunto "Construction II (Modulo 5, Parte A), commit 7 de 14: ...". No se publica nada hasta que cierre la Construction III (CD23). |
+
+#### 1. Qué se implementó
+
+| Pieza | Dónde | Pruebas que la cubren |
+|---|---|---|
+| Constantes de A1 y A2 | `MAXIMO_OBJETIVOS_GENERALES_PE` (50), `TEXTOS_PE` (los cuatro textos de las dos confirmaciones, el aviso de máximo y el error de fecha), `TIPOS_LISTA_PE` (el tipo "objetivoGeneral" con su lista, su máximo, su confirmación y su aviso) y `ETIQUETAS_POR_DEFECTO_PE` (los once textos por defecto), todas congeladas, al abrir el bloque puro (líneas 5094 a 5121) | X.114, X.123 |
+| Ayudantes del estado | `parteAValidaDeEstadoPE` (la Parte A si el estado y `peValido` la aceptan, o null), `parteADeEstadoPE` (la tolerante, que nunca lanza), `estadoConParteAPE` (copia de la raíz, de `datos` y de `datos.PE` con la Parte A reemplazada) e `indiceListaPE` (el índice entero de un número entero o de un texto de dígitos sin ceros a la izquierda, o -1), en el bloque puro (líneas 5124, 5130, 5135 y 5140) | X.115, X.116, X.118, X.119 |
+| `agregarElementoPE(estado, tipo)` | Bloque puro (línea 5149). Lanza con un tipo que no es propio de `TIPOS_LISTA_PE`, antes de mirar el estado; con estado inválido, con la lista en el máximo o con un `siguienteId` que no es un entero mayor o igual que 1 devuelve el mismo objeto; en otro caso agrega `{ id, texto: "" }` al final y sube `siguienteId` en 1 (CD3) | X.115, X.118 |
+| `escribirCampoPE(estado, grupo, clave, valor)` | Bloque puro (línea 5169). Escribe el texto tal como llega en un objetivo (por posición), en uno de los once campos o en una de las cuatro etiquetas; con estado inválido, valor que no es texto, grupo desconocido o clave fuera de la lista blanca devuelve el mismo objeto; con una escritura aceptada devuelve siempre un estado nuevo | X.116, X.121 |
+| `borrarIdentidadPE(estado)` y `etiquetaIdentidadPE(identidad, clave)` | Bloque puro (líneas 5196 y 5204). La primera vacía los once campos y las cuatro etiquetas y deja todo lo demás de la Parte A; la segunda da la etiqueta guardada de una de las cuatro renombrables si tiene descripción, y el texto por defecto en cualquier otro caso | X.117, X.121 |
+| `modeloIdentidadPE(parteA, advertencias)` | Bloque puro (línea 5215). El modelo plano de las dos pantallas: los renglones de los objetivos, los once campos con su etiqueta y la fecha (control, texto, error e invalidez); la fecha sale solo de `aDiaNumero` y `aFechaPantallaPI`, y el error solo del aviso `fechaNoExiste` que se recibe | X.119, X.122 |
+| `accionPE(estado, accion, argumentos, confirmar)` | Bloque puro (línea 5271). Devuelve `{ estado, resultado }` con "agregado", "maximo", "quitado", "sinElementos", "borrado", "cancelado" o "desconocida"; pide confirmación solo en "quitar", "eliminar" y "borrarIdentidad", solo cuando van a cambiar algo, y solo sigue si la confirmación devuelve exactamente true | X.118, X.122 |
+| `ACCIONES_PE`, `textoSinDosPuntosPE`, `pantallaObjetivosGeneralesPE`, `pantallaInformacionPE` y `formularioIdentidad(parteA, advertencias, etapa)` | Bloque de la Vista (líneas 5300 a 5430). Las pantallas se arman con el ayudante `el` a partir del modelo plano; `formularioIdentidad` devuelve un arreglo con la pantalla de la etapa 1 o de la 2, y vacío con cualquier otro valor | X.119, X.120, X.121, X.122 |
+| `sincronizarIdentidadPE`, `mostrarMensajePE`, `ejecutarAccionPE` y `alEscribirPE` | Bloque de la Vista. La primera deja al día, sin crear ni reemplazar nodos, el texto de la fecha, el aviso de error y la marca de no válido; `ejecutarAccionPE` asigna el estado, guarda, redibuja y recalcula solo con "agregado", "quitado" o "borrado"; `alEscribirPE` guarda y recalcula sin redibujar, y la fecha solo al confirmar (change) y no con una fecha a medias | X.120, X.121, X.123 |
+| Líneas existentes de `index.html` | Tres líneas existentes cambian (CD82): el comentario del bloque de la Vista del sexto bloque (línea 5039) y las dos últimas líneas del `return` de `formularioPE` (que ahora arman el recorrido y el cuerpo con la pantalla de la etapa) | X.112, X.123 |
+| Líneas nuevas en funciones existentes | Dos en `formularioPE` (`const resultado` y `const cuerpo`, líneas 5081 y 5082), una en `actualizarMatriz` (línea 4429), cuatro en la rama de input y change de `despacharEvento` (línea 5602) y seis en la de click (línea 5708), y catorce de CSS (líneas 132 a 145, entre `.seguimiento-dato` y el comentario del recorrido de PE) | X.112, X.120, X.121, X.123 |
+| Líneas existentes de las pruebas | El comentario de la línea 3 (suma las pruebas nuevas) y la ancla `el('textarea'` de X.24, que ahora incluye sus atributos porque A1 agrega un `textarea` propio (el juez lo descubrió con una sonda). `cargarApp`, `cargarAppPE` y `cargarAppEtapasPE` no cambian; el cargador nuevo es `cargarAppIdentidadPE` | X.24 |
+| Líneas existentes de VUP.md | Los puntos 33 y 35 de la Construction I (las letras (w) a (z) del 33 y la actualización del 35) y la fila 7 de la tabla de bloques | Ninguna: es documentación |
+
+Lo que este bloque no hace: no implementa A3 a A11, ni `dibujarSemaforo`, ni la Parte B, ni el Exportador. No toca el Motor, el Validador, `Persistencia`, `peValido`, `quitarElemento`, `evaluarPE`, el recorrido ni el HTML de la página. Las etapas A3 a A11 siguen mostrando el texto pendiente de CD71, y X.1 sigue en rojo hasta el bloque 8.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+Además de CD76 a CD85, este bloque aplicó estos criterios, que no dependen de un dato del libro ni de la profesora:
+
+- **La numeración de los renglones es la posición.** El renglón de la posición k dice k más 1, y el identificador guardado no se muestra; al quitar uno del medio los números se corren.
+- **Un renglón vacío es un estado permitido y no avisa.** Pulsar "+" deja un objetivo con texto vacío, y A1 sigue "vacía" hasta que un objetivo tenga una descripción con texto (CD68).
+- **"+" nunca se deshabilita y "−" se deshabilita solo con la lista vacía (PA.1).** D8 vale para el recorrido, no para estas pantallas. Con 50 objetivos "+" sigue activo y avisa en el lugar del mensaje.
+- **El texto de una etiqueta guardada que es de solo espacios se muestra con su texto por defecto.** Se guarda tal como se escribió, pero `etiquetaIdentidadPE` solo devuelve la guardada si tiene descripción.
+- **Una etiqueta renombrada no cuenta como dato de A2.** El estado de la etapa A2 sigue siendo el de CD68: depende de los once campos.
+- **La fecha de fundación escrita en el control nativo se guarda solo al confirmar el campo (change) y una fecha a medias no se guarda.** Un evento input sobre la fecha no cambia nada; con `badInput` verdadero tampoco se guarda ni se borra la guardada; vaciar el control guarda "".
+- **Una fecha de solo espacios es vacía.** No tiene error y el control queda vacío.
+- **El error de fecha sale del aviso del Validador y no del modelo.** `modeloIdentidadPE` solo marca la fecha como no válida si recibe el aviso `fechaNoExiste` del campo `fechaFundacion`; con ese aviso y una fecha válida el modelo no contradice al Validador.
+- **Escribir no redibuja y las acciones sí.** Un campo guarda en cada evento y recalcula en el lugar (el cursor no se pierde); "+", "−", "Eliminar", "Borrar datos" y el cambio de etapa redibujan el formulario entero y el foco no se restituye (letra (z) del punto 33).
+- **`escribirCampoPE` conserva las claves que no conoce.** El objetivo escrito se copia con `Object.assign`, de modo que una clave extra del objetivo sobrevive; `peValido` solo exige `id` y `texto`. El prompt solo fija el orden de `id` y `texto`; esta conservación es una elección de este bloque, fijada por X.116 (k).
+- **Las pruebas del DOM usan un DOM simulado y las referencias se escribieron antes del código.** El DOM simulado implementa solo lo que la Vista usa; la referencia de contraste de H10 (fuera del repositorio) se escribió antes de escribir el código nuevo y no se ajustó después.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, sobre el árbol de trabajo. Resultado: 245 de 246 comprobaciones correctas. Son las 235 comprobaciones correctas de antes más las 10 pruebas nuevas. El único fallo es X.1, que compara los nombres de método y el número de parámetros de los diagramas de clases con los objetos de `index.html`; su mensaje literal nombra solo a `dibujarSemaforo`: "métodos y cantidad de parámetros de MotorGraficos: se esperaba {"dibujarBCG":1,"dibujarPEYEA":1,"dibujarMIE":1,"dibujarGE":1,"dibujarAE":1,"dibujarRadar":1,"dibujarCronograma":1,"dibujarSemaforo":1} y salió {"dibujarBCG":1,"dibujarPEYEA":1,"dibujarMIE":1,"dibujarGE":1,"dibujarAE":1,"dibujarRadar":1,"dibujarCronograma":1}". Se resuelve en el bloque 8 (CD76).
+
+Salidas intermedias. Con solo el código de `index.html` (antes de tocar las pruebas) la suite dio 234 de 236 comprobaciones correctas, con X.1 y X.24 en rojo (X.24 por la ancla `el('textarea'`, que A1 vuelve ambigua). Tras corregir la línea 3 y esa ancla dio 235 de 236 comprobaciones correctas, con X.1 como único fallo. Con las pruebas nuevas, la primera corrida dio 243 de 246 comprobaciones correctas (dos fallos de código de prueba, no de valores esperados), y tras corregirlos 245 de 246 comprobaciones correctas. Después del refuerzo por mutaciones la suite quedó en 245 de 246 comprobaciones correctas.
+
+Qué comprueba cada prueba nueva (entre paréntesis, el número de comprobaciones internas):
+
+- **X.114.** Las constantes (16 comprobaciones internas): el máximo en 50; el JSON de `TEXTOS_PE` escrito a mano con sus cuatro textos y las tres frases por separado (con el salto de línea de la confirmación de borrar); `TIPOS_LISTA_PE` con el tipo "objetivoGeneral" (lista, máximo, confirmación y aviso), todo congelado por fuera y por dentro; los once textos por defecto de `ETIQUETAS_POR_DEFECTO_PE`, en su orden y congelados; y los cuatro valores de `ACCIONES_PE`, congelados.
+- **X.115.** `agregarElementoPE` (63 comprobaciones internas): con la Parte A limpia agrega `{ id: 1, texto: "" }` con las claves en ese orden, sube `siguienteId` a 2, cumple `peValido`, comparte por referencia todo lo que no cambia y no modifica el estado recibido; con dos objetivos y `siguienteId` 31; los identificadores no bajan tras agregar, quitar y agregar (CD3); con 49 se llega a 50 y con 50 devuelve el mismo objeto; un `siguienteId` que no es un entero mayor o igual que 1 (0, -1, 1.5, "3", null, NaN, Infinity, true) y los estados inválidos devuelven el mismo objeto sin lanzar; un tipo desconocido (también "constructor", "__proto__", "toString" y los valores que se convierten en un tipo válido) lanza con el prefijo "agregarElementoPE: " antes de mirar el estado; y no lee la variable global `estado`.
+- **X.116.** `escribirCampoPE` (156 comprobaciones internas): escribe en un objetivo por posición (en texto y en número) y solo reemplaza ese elemento; guarda tal cual el texto de solo espacios, el vacío, el de 5000 caracteres, el de varias líneas con comillas y apóstrofe, y lo mismo en un campo de la identidad y en una etiqueta; las posiciones inválidas (negativas, decimales, con ceros a la izquierda, con espacios, de otros tipos, fuera de la lista) devuelven el mismo objeto; los valores que no son texto, las claves fuera de las listas blancas (incluidas "etiquetas", "__proto__" y "constructor"), los grupos desconocidos y los estados inválidos devuelven el mismo objeto sin lanzar; cada uno de los once campos y cada una de las cuatro etiquetas se escribe solo en su lugar y con las claves en su orden; escribir en un grupo comparte por referencia a los otros; y se conservan las claves que la función no conoce, las del objetivo, las de `datos.PE` y las de la raíz, en su orden.
+- **X.117.** `borrarIdentidadPE` y `etiquetaIdentidadPE` (50 comprobaciones internas): con la Parte A rica, borrar deja los once campos y las cuatro etiquetas vacíos, no toca los objetivos ni el `siguienteId` ni el resto de la Parte A (los mismos objetos por referencia) y no modifica el estado recibido; con estados inválidos devuelve el mismo objeto; dos llamadas dan identidades distintas; y la etiqueta de cada una de las once claves, caso por caso: la guardada tal cual si es una de las cuatro renombrables y tiene descripción, el texto por defecto si está vacía o es de solo espacios, el texto por defecto de las siete fijas aunque `etiquetas` traiga su nombre, y "" para claves ajenas, heredadas o que no son texto.
+- **X.118.** `accionPE` (169 comprobaciones internas): la secuencia completa de PA.1 (quitar con la lista vacía, cuatro "+" con sus textos, "−" cancelado y confirmado, otro "+" y "Eliminar" cancelado y confirmado, con los identificadores y los mensajes de confirmación de cada paso); el máximo (49 más uno llega a 50, el siguiente "+" da "maximo" sin confirmar, y tras quitar y agregar el identificador sigue subiendo); `borrarIdentidad` cancelado y confirmado con el texto literal de la confirmación; las acciones y los tipos desconocidos, los índices inválidos (9, -1, "01", "x", null, la longitud misma y más allá) y los estados inválidos dan "desconocida" con el mismo estado y sin confirmar; un `siguienteId` inválido que `peValido` acepta no se declara "agregado"; la confirmación es estricta (solo true confirma; una confirmación que no es función cancela sin lanzar); y la pureza con el estado congelado y las claves `estado` y `resultado` en ese orden.
+- **X.119.** `modeloIdentidadPE` (138 comprobaciones internas): el modelo de la Parte A limpia contra un JSON escrito a mano; los renglones (uno, dos, 49 y 50 objetivos, con los permisos de "+" y "−", y las listas dañadas con identificadores que no son números finitos); los once campos con los datos de PA.2, las cuatro etiquetas renombrables y los valores que no son texto; la tabla de fechas escrita a mano (existentes, bisiestas, 1900-02-29, 2100-02-29, 1998-02-30, 1998-04-31, formas mal escritas, espacios, vacíos y valores que no son texto, más 1970-01-01, el día 0); el error que sale solo de los avisos (con otro código, otro campo o avisos que no son objetos da null); el contraste con los avisos reales de `evaluarPE`; la tolerancia y la pureza; `parteADeEstadoPE` (nunca lanza y devuelve lo guardado tal cual) y `textoSinDosPuntosPE` (quita solo un dos puntos final).
+- **X.120.** El árbol de A1 y de A2 con un DOM simulado (57 comprobaciones internas): A1 con dos renglones comparada con un JSON escrito a mano (con comillas dobles, salto de línea real y apóstrofe en el texto) y el aviso oculto; A1 vacía (con "−" deshabilitado y "+" no) y con 50 renglones (con ambos habilitados y los números y los índices de 1 a 50 y de 0 a 49); A2 con la fecha que no existe (los once campos con su clase y atributos, el control vacío con `aria-invalid` "true", la línea de texto con el valor guardado y el error visible); A2 con la fecha válida y con la fecha vacía; las etapas distintas de 1 y 2 y los valores que no son una etapa devuelven un arreglo vacío; `formularioPE` con la pantalla de la etapa activa y el texto pendiente en las demás; y `sincronizarIdentidadPE` (actualiza el texto, el error y la marca sin crear ni reemplazar nodos y sin tocar el valor del control, y no lanza con una raíz nula ni sin la línea de la fecha).
+- **X.121.** La Vista de A1 y A2 (53 comprobaciones internas): con eventos simulados, la secuencia de PA.1 completa (cuatro "+" con su texto, escribir sin redibujar con los nodos del recorrido, de la pantalla y de los cuatro cuadros como los mismos objetos, "−" y "Eliminar" cancelados y confirmados con redibujado solo al confirmar, y el estado guardado igual al estado tras cada paso); el texto tal como se escribe; el máximo (el aviso en su lugar, sin guardar ni redibujar); A2 con la recarga desde el almacén (PA.18), la fecha en el lugar (input no escribe, `badInput` no escribe ni borra, change guarda y vaciar guarda ""), la fecha que no existe con su aviso y la etapa en "con avisos", "Borrar datos" cancelado y confirmado, y el cambio de etapa; y lo que no cambia el estado (con 50 objetivos "+", un tipo desconocido, un índice fuera de la lista, una acción heredada, "−" cancelado o con la lista vacía y un renglón que no existe) no guarda ni redibuja, el aviso de máximo no falla con A2 en pantalla, el texto de A1 y de A2 se guarda sin recortar y la fecha se guarda aunque el control no tenga `validity`.
+- **X.122.** La independencia del reloj (77 comprobaciones internas): una copia de la aplicación donde `Date` e `Intl` lanzan se compara con la normal en el modelo de cada fila de la tabla de fechas y de las fechas de cambio de hora, en la secuencia de PA.1, en el árbol de A2 y en un flujo corto de eventos (guardado y texto de la fecha incluidos); las fechas de cambio de hora (13, 14 y 15 de marzo y 28 de marzo y 4 de abril de 2027, 28 de diciembre de 2026 y 29 de febrero de 2028) dan su control y su texto; y el escaneo del código nuevo no encuentra `Date`, `Intl`, `toLocale`, `getTimezoneOffset`, `valueAsDate`, `valueAsNumber`, almacenamiento, azar, `document`, `this`, ni los nombres de `Persistencia`, `MotorGraficos`, `MotorCalculo` y `Validador`; el bloque puro tampoco usa `forEach`, `map`, `filter`, `some`, `every`, `reduce`, `find`, `.sort`, `.reverse`, `.splice` ni `for...of`, y ni él ni la Vista nombran a `confirm`.
+- **X.123.** Las anclas del código y del CSS (71 comprobaciones internas): cada línea existente cambiada, cada línea nueva, las aperturas de los dos bloques y las catorce líneas de CSS (juntas y una por una, seguidas del comentario del recorrido de PE) aparecen una sola vez; lo que se reemplazó ya no está; el orden (`guardarEstado`, los dos bloques del sexto bloque, `formularioPE`, los dos bloques de este bloque y `quitarElemento`; la rama de PE antes de `const campo` y los casos de PE antes de `etapaPE` y de `exportar`; el CSS antes del recorrido y de `</style>`); cada función y cada constante nuevas se declara una sola vez; `confirm(` aparece una sola vez en el script; `alEscribirPE` no redibuja, `sincronizarIdentidadPE` no crea nodos ni toca el valor, `ejecutarAccionPE` guarda, redibuja y recalcula en ese orden y `accionPE` usa `quitarElemento`; y el HTML de la página no cambió.
+
+Los valores esperados se transcribieron a mano del texto del prompt del juez y de las pruebas existentes, no se derivaron de la aplicación. Ningún valor esperado contradijo la implementación: los dos fallos de la primera corrida de las pruebas nuevas eran errores del código de prueba (un selector de etiqueta que el DOM simulado no soporta y un documento ausente en la copia de X.122) y no hubo que cambiar ningún esperado. Las pruebas que se agregaron después, por los sobrevivientes de las mutaciones, también se escribieron a mano. Una tabla de fechas propia de este bloque agrega a la del prompt la fila "1970-01-01", que es el día 0 de `aDiaNumero`.
+
+Mutaciones. Cada una se aplicó sobre una copia de `index.html` en un directorio temporal fuera del repositorio (con las pruebas, los archivos `instantanea_exportacion` y este documento copiados con la misma estructura), formulada como un texto exacto de `index.html` que se cambia por otro (que debe aparecer una sola vez; si no, la mutación es un error de ancla y se reformula), y se corrió la suite completa con su salida redirigida a un archivo. Una mutación está muerta si falla alguna prueba distinta de X.1 o si la suite no llega a imprimir su resumen; X.24 y X.113 cuentan como muerte cuando la mutación toca una línea que fijan.
+
+Se corrieron tres tandas completas. La primera, con 415 mutaciones y las pruebas de la primera versión, dio 376 muertas y 39 sobrevivientes. De estos, 9 son equivalentes (M048, M049, M180, M190, M298, M299, M308, M337 y M346) y 30 mostraron huecos de las pruebas, que se reforzaron: las posiciones inválidas y los valores que se convierten en un tipo válido (`indiceListaPE` y `agregarElementoPE`), el texto sin recortar en la identidad, en las etiquetas y en el modelo, los grupos de nombre parecido, las acciones parecidas y el índice igual al largo de la lista, el `siguienteId` inválido que `peValido` acepta, el día 0 (1970-01-01), un solo objetivo con "−" habilitado, `parteADeEstadoPE` y `textoSinDosPuntosPE` probadas directamente, el aviso de máximo con A2 en pantalla, que lo que no cambia el estado no guarda ni redibuja, la fecha sin `validity` o con un `badInput` que no es true, la conservación de las claves que la función no conoce y los escaneos del bloque puro (iteraciones, `.sort`) y de la Vista (`confirm`). Después se agregaron 125 mutaciones para cubrir todo lo que H9 enumera (el orden de las claves, los atributos y las clases del árbol, el cableado, el CSS movido, los bloques movidos y los escaneos). La segunda tanda, con las 540, dio 525 muertas y 15 sobrevivientes: 10 equivalentes (las 9 anteriores y N085), 4 huecos reales (M164, un identificador NaN o infinito, que JSON escribe como null y por eso la comparación se hizo como texto; M177, el valor de un campo recortado en el modelo; N011, el orden de las claves de `datos.PE`; y N030, escribir en la identidad un texto igual al guardado debe dar un objeto nuevo) y una mutación mal formulada (N089, que no cambiaba nada en el DOM simulado y se reformuló como "sincronizar redibuja el cuerpo"). Tras reforzar las pruebas por segunda vez se volvió a correr toda la tanda, la tercera, que es la que da las cifras de abajo.
+
+Resultado de la tanda final, con las pruebas finales y las 540 mutaciones: 530 muertas, 10 que sobreviven (todas equivalentes, con su razón en la tabla) y 0 errores de ancla.
+
+| Id | Qué se cambió | Resultado | Pruebas que la matan |
+|---|---|---|---|
+| M001 | máximo de objetivos 50 a 51 | Muerta | X.114, X.115, X.118, X.119, X.120, X.121 |
+| M002 | máximo de objetivos 50 a 49 | Muerta | X.114, X.115, X.118, X.119, X.120, X.121 |
+| M003 | texto de confirmar eliminar cambiado | Muerta | X.114, X.118, X.121 |
+| M004 | texto de confirmar borrar cambiado | Muerta | X.114, X.118, X.121 |
+| M005 | texto de máximo cambiado | Muerta | X.114, X.121 |
+| M006 | texto del error de fecha cambiado | Muerta | X.114, X.119, X.120, X.121 |
+| M007 | etiqueta por defecto de siglas | Muerta | X.114, X.117, X.119, X.120 |
+| M008 | etiqueta por defecto de email | Muerta | X.114, X.117, X.119, X.120 |
+| M009 | etiqueta por defecto de teléfono | Muerta | X.114, X.117, X.119, X.120 |
+| M010 | etiqueta por defecto de lema sin dos puntos | Muerta | X.114, X.117, X.119, X.120 |
+| M011 | etiqueta por defecto de institución | Muerta | X.114, X.117, X.119, X.120, X.121 |
+| M012 | etiqueta por defecto de cargo 2 | Muerta | X.114, X.117, X.119, X.120, X.121 |
+| M013 | lista del tipo apunta a otra clave | Muerta | X.114, X.115, X.118, X.121, X.122 |
+| M014 | tope del tipo en 49 | Muerta | X.114, X.115, X.118, X.121 |
+| M015 | confirmación del tipo es la de borrar | Muerta | X.114, X.118, X.121 |
+| M016 | mensaje de máximo del tipo es otro | Muerta | X.114, X.121 |
+| M017 | TEXTOS_PE sin congelar | Muerta | X.114 |
+| M018 | tipo objetivoGeneral sin congelar | Muerta | X.114 |
+| M019 | TIPOS_LISTA_PE sin congelar | Muerta | X.114 |
+| M020 | ETIQUETAS_POR_DEFECTO_PE sin congelar | Muerta | X.114 |
+| M021 | ACCIONES_PE sin congelar | Muerta | X.114 |
+| M022 | parteAValida no pide forma de estado | Muerta | X.115, X.116, X.117, X.118 |
+| M023 | parteAValida no pide forma de datos | Muerta | X.115, X.116, X.117, X.118 |
+| M024 | parteAValida no pide forma de PE | Muerta | X.115, X.116, X.117, X.118 |
+| M025 | parteAValida no consulta peValido | Muerta | X.115, X.116, X.117, X.118 |
+| M026 | parteAValida invierte peValido | Muerta | X.115, X.116, X.117, X.118, X.121, X.122 |
+| M027 | parteADeEstado sin tolerar estado | Muerta | X.119 |
+| M028 | parteADeEstado sin tolerar datos | Muerta | X.119 |
+| M029 | parteADeEstado sin tolerar PE | Muerta | X.112, X.119 |
+| M030 | estadoConParteA no copia datos | Muerta | X.115, X.116, X.117, X.118 |
+| M031 | estadoConParteA no copia PE | Muerta | X.115, X.116, X.117, X.118 |
+| M032 | estadoConParteA pierde otros campos de PE | Muerta | X.116 |
+| M033 | estadoConParteA pierde otras matrices | Muerta | X.115, X.116, X.121 |
+| M034 | estadoConParteA pierde claves de la raíz | Muerta | X.116, X.121 |
+| M035 | indiceLista acepta -1 (>= a >) | Muerta | X.116, X.118, X.121, X.122 |
+| M036 | indiceLista acepta la longitud | Muerta | X.116, X.118, X.121 |
+| M037 | indiceLista acepta negativos | Muerta | X.116, X.118 |
+| M038 | indiceLista acepta ceros a la izquierda | Muerta | X.116, X.118 |
+| M039 | indiceLista acepta texto vacío | Muerta | X.116 |
+| M040 | indiceLista acepta texto con basura al final | Muerta | X.116, X.118 |
+| M041 | indiceLista acepta no enteros | Muerta | X.116, X.118 |
+| M042 | indiceLista no acepta números | Muerta | X.116, X.118 |
+| M043 | indiceLista no acepta textos | Muerta | X.116, X.118, X.121, X.122 |
+| M044 | indiceLista acepta cualquier tipo | Muerta | X.116 |
+| M045 | agregar no lanza con tipo no texto | Muerta | X.115 |
+| M046 | agregar acepta tipos heredados | Muerta | X.115 |
+| M047 | agregar no lanza nunca | Muerta | X.115 |
+| M048 | agregar mensaje de error sin tipo | Equivalente | Ninguna: el texto del mensaje después del prefijo no lo fija la especificación, que pide solo que empiece por "agregarElementoPE: ", y el prefijo se conserva |
+| M049 | agregar revisa el estado antes que el tipo | Equivalente | Ninguna: la línea agregada (`void 0;`) no hace nada |
+| M050 | agregar no valida el estado | Muerta | X.115 |
+| M051 | agregar con estado inválido devuelve otro objeto | Muerta | X.115 |
+| M052 | agregar permite pasar el máximo (>= a >) | Muerta | X.115 |
+| M053 | agregar se detiene un renglón antes | Muerta | X.115, X.118, X.121 |
+| M054 | agregar con máximo devuelve copia | Muerta | X.115 |
+| M055 | agregar acepta siguienteId 0 | Muerta | X.115, X.118 |
+| M056 | agregar acepta siguienteId 2 | Muerta | X.115, X.118, X.121, X.122 |
+| M057 | agregar acepta siguienteId no entero | Muerta | X.115, X.118 |
+| M058 | agregar no revisa siguienteId | Muerta | X.115, X.118 |
+| M059 | agregar copia la lista pero no el contenido (equivalente observable) | Muerta | X.115 |
+| M060 | agregar pierde el último elemento | Muerta | X.115, X.118, X.121 |
+| M061 | agregar pierde el primer elemento | Muerta | X.115, X.118, X.121 |
+| M062 | agregar agrega al inicio | Muerta | X.115, X.118, X.121 |
+| M063 | agregar usa el id ya gastado | Muerta | X.115, X.118, X.121, X.122 |
+| M064 | agregar usa el id siguiente | Muerta | X.115, X.118, X.121, X.122 |
+| M065 | agregar usa la cuenta como id | Muerta | X.115, X.118, X.121 |
+| M066 | agregar deja texto con un espacio | Muerta | X.115, X.118, X.121 |
+| M067 | agregar deja el elemento sin texto | Muerta | X.115, X.118, X.121, X.122 |
+| M068 | agregar no sube siguienteId | Muerta | X.115, X.118, X.121 |
+| M069 | agregar sube siguienteId en 2 | Muerta | X.115, X.118, X.121 |
+| M070 | agregar fija siguienteId en la cuenta | Muerta | X.115, X.118, X.121 |
+| M071 | agregar no guarda la lista nueva | Muerta | X.115, X.118, X.121, X.122 |
+| M072 | agregar pierde el resto de la Parte A | Muerta | X.115, X.118, X.121, X.122 |
+| M073 | agregar muta la lista original | Muerta | X.115, X.118 |
+| M074 | escribir acepta valores que no son texto | Muerta | X.116 |
+| M075 | escribir no valida el estado | Muerta | X.116 |
+| M076 | escribir con valor no texto devuelve copia | Muerta | X.116 |
+| M077 | escribir objetivo ignora la posición inválida | Muerta | X.116, X.121 |
+| M078 | escribir objetivo no revisa la posición | Muerta | X.116, X.121 |
+| M079 | escribir objetivo en la posición siguiente | Muerta | X.116, X.118, X.121, X.122 |
+| M080 | escribir objetivo en todas las posiciones | Muerta | X.116, X.118, X.121 |
+| M081 | escribir objetivo pierde las demás claves | Muerta | X.116 |
+| M082 | escribir objetivo cambia el id | Muerta | X.116, X.118, X.121, X.122 |
+| M083 | escribir objetivo recorta el texto | Muerta | X.116, X.121 |
+| M084 | escribir objetivo copia todos los elementos (comparte menos) | Muerta | X.116 |
+| M085 | escribir objetivo no guarda la lista nueva | Muerta | X.116, X.118, X.121, X.122 |
+| M086 | escribir objetivo muta la lista original | Muerta | X.116 |
+| M087 | escribir identidad acepta cualquier clave | Muerta | X.116 |
+| M088 | escribir identidad rechaza la primera clave | Muerta | X.116, X.121 |
+| M089 | escribir identidad con clave inválida devuelve copia | Muerta | X.116 |
+| M090 | escribir identidad muta la identidad original | Muerta | X.116 |
+| M091 | escribir identidad guarda en otra clave | Muerta | X.116 |
+| M092 | escribir identidad recorta el valor | Muerta | X.116, X.121 |
+| M093 | escribir identidad pierde las etiquetas | Muerta | X.116, X.121, X.122 |
+| M094 | escribir etiqueta acepta cualquier clave | Muerta | X.116 |
+| M095 | escribir etiqueta usa la lista de campos | Muerta | X.116 |
+| M096 | escribir etiqueta muta las etiquetas originales | Muerta | X.116 |
+| M097 | escribir etiqueta guarda en la identidad y no en etiquetas | Muerta | X.116, X.121 |
+| M098 | escribir etiqueta pierde los campos | Muerta | X.116, X.121 |
+| M099 | escribir etiqueta recorta el valor | Muerta | X.116, X.121 |
+| M100 | escribir con grupo desconocido escribe en identidad | Muerta | X.116 |
+| M101 | escribir con grupo desconocido devuelve copia | Muerta | X.116 |
+| M102 | escribir grupo identidad es etiqueta | Muerta | X.116 |
+| M103 | borrar con estado inválido devuelve copia | Muerta | X.117 |
+| M104 | borrar no valida el estado | Muerta | X.117 |
+| M105 | borrar también vacía los objetivos | Muerta | X.117, X.118 |
+| M106 | borrar reinicia siguienteId | Muerta | X.117 |
+| M107 | borrar deja las etiquetas | Muerta | X.117, X.118, X.121 |
+| M108 | borrar deja la fecha | Muerta | X.117, X.121, X.122 |
+| M109 | borrar deja el lema | Muerta | X.117 |
+| M110 | borrar muta la Parte A | Muerta | X.117, X.118 |
+| M111 | etiqueta acepta claves heredadas | Muerta | X.117 |
+| M112 | etiqueta no filtra claves ajenas | Muerta | X.117 |
+| M113 | etiqueta de clave ajena da el texto por defecto | Muerta | X.117 |
+| M114 | etiqueta todas renombrables | Muerta | X.117 |
+| M115 | etiqueta ninguna renombrable | Muerta | X.117, X.119, X.120, X.121 |
+| M116 | etiqueta usa la guardada aunque sea blanca | Muerta | X.117 |
+| M117 | etiqueta ignora la guardada | Muerta | X.117, X.119, X.120, X.121 |
+| M118 | etiqueta recorta la guardada | Muerta | X.117 |
+| M119 | etiqueta lee la guardada de la identidad | Muerta | X.117, X.119, X.120, X.121 |
+| M120 | etiqueta sin tolerar identidad | Muerta | X.117 |
+| M121 | etiqueta sin tolerar etiquetas | Muerta | X.112, X.117, X.119, X.120 |
+| M122 | acción no pide confirmar cuando va a borrar | Muerta | X.118, X.121 |
+| M123 | acción borra con cualquier confirmación | Muerta | X.118 |
+| M124 | acción sigue sin función de confirmación | Muerta | X.118 |
+| M125 | acción pide confirmación sin mensaje | Muerta | X.118, X.121 |
+| M126 | acción con estado inválido da agregado | Muerta | X.118 |
+| M127 | acción no valida el estado | Muerta | X.118 |
+| M128 | acción con estado inválido pregunta primero | Muerta | X.118 |
+| M129 | acción borrar cancelada da otro resultado | Muerta | X.118 |
+| M130 | acción borrar pide el mensaje equivocado | Muerta | X.118, X.121 |
+| M131 | acción borrar devuelve otro resultado | Muerta | X.118 |
+| M132 | acción borrar no borra | Muerta | X.118, X.121, X.122 |
+| M133 | acción acepta acciones desconocidas | Muerta | X.118, X.121 |
+| M134 | acción no acepta eliminar | Muerta | X.118 |
+| M135 | acción no filtra acciones | Muerta | X.118 |
+| M136 | acción tolera argumentos inválidos sin tipo | Muerta | X.118 |
+| M137 | acción con tipo desconocido da cancelado | Muerta | X.118 |
+| M138 | acción acepta tipos heredados | Muerta | X.118 |
+| M139 | acción no filtra el tipo | Muerta | X.118, X.121 |
+| M140 | acción agregar en el máximo da otro resultado | Muerta | X.118, X.121 |
+| M141 | acción agregar permite pasar el máximo | Muerta | X.118, X.121 |
+| M142 | acción agregar no avisa el máximo | Muerta | X.118, X.121 |
+| M143 | acción agregar sin cambio da agregado | Muerta | X.118 |
+| M144 | acción agregar devuelve el estado viejo | Muerta | X.118, X.121, X.122 |
+| M145 | acción agregar resultado equivocado | Muerta | X.118 |
+| M146 | acción agregar pide confirmación | Muerta | X.118, X.121 |
+| M147 | acción quitar sin elementos da otro resultado | Muerta | X.118 |
+| M148 | acción quitar sin elementos pide confirmación | Muerta | X.118 |
+| M149 | acción quitar elimina el primero | Muerta | X.118, X.121 |
+| M150 | acción quitar elimina uno más allá | Muerta | X.118, X.121 |
+| M151 | acción eliminar usa el índice sin revisar | Muerta | X.118, X.121 |
+| M152 | acción eliminar con índice inválido da cancelado | Muerta | X.118 |
+| M153 | acción eliminar con índice inválido pide confirmación | Muerta | X.118 |
+| M154 | acción eliminar toma el índice de otro argumento | Muerta | X.118, X.121 |
+| M155 | acción eliminar usa un largo distinto | Muerta | X.118, X.121 |
+| M156 | acción quitar cancelado da otro resultado | Muerta | X.118 |
+| M157 | acción quitar no pide confirmación | Muerta | X.118, X.121 |
+| M158 | acción quitar pide el mensaje de borrar | Muerta | X.118, X.121 |
+| M159 | acción quitar usa otro índice | Muerta | X.118, X.121 |
+| M160 | acción quitar resultado equivocado | Muerta | X.118 |
+| M161 | acción quitar no quita | Muerta | X.118, X.121, X.123 |
+| M162 | modelo numera desde cero | Muerta | X.119, X.120, X.121 |
+| M163 | modelo id inválido da 0 | Muerta | X.119 |
+| M164 | modelo id acepta no finitos | Muerta | X.119 |
+| M165 | modelo id acepta cualquier tipo | Muerta | X.119 |
+| M166 | modelo texto acepta cualquier tipo | Muerta | X.119 |
+| M167 | modelo texto recorta | Muerta | X.119 |
+| M168 | modelo no tolera objetivos que no son objetos | Muerta | X.119 |
+| M169 | modelo no tolera lista inválida | Muerta | X.112, X.119, X.120 |
+| M170 | modelo no tolera Parte A inválida | Muerta | X.112, X.119, X.120 |
+| M171 | modelo no tolera identidad inválida | Muerta | X.112, X.119, X.120 |
+| M172 | modelo campos en otro orden | Muerta | X.119, X.120, X.121 |
+| M173 | modelo omite el último campo | Muerta | X.119, X.120 |
+| M174 | modelo etiqueta sin la función | Muerta | X.119, X.120, X.121 |
+| M175 | modelo renombrable invertido | Muerta | X.119, X.120, X.121 |
+| M176 | modelo valor acepta cualquier tipo | Muerta | X.119 |
+| M177 | modelo valor recorta | Muerta | X.119 |
+| M178 | modelo fecha acepta cualquier tipo | Muerta | X.119 |
+| M179 | modelo vacía no cuenta el blanco | Muerta | X.119 |
+| M180 | modelo existe sin mirar el vacío | Equivalente | Ninguna: aDiaNumero ya devuelve null para un texto vacío o de solo espacios, de modo que mirar antes esVacio no cambia el resultado |
+| M181 | modelo existe sin mirar el calendario | Muerta | X.119, X.120, X.121, X.122 |
+| M182 | modelo existe con la lógica invertida | Muerta | X.119, X.120, X.121, X.122 |
+| M183 | modelo existe acepta número 0 como día | Muerta | X.119 |
+| M184 | modelo inválida con otro código | Muerta | X.119 |
+| M185 | modelo inválida con otro campo | Muerta | X.119 |
+| M186 | modelo inválida decidida por la fecha | Muerta | X.119 |
+| M187 | modelo inválida siempre falsa | Muerta | X.119, X.120, X.121 |
+| M188 | modelo avisos sin tolerar lista inválida | Muerta | X.119, X.120 |
+| M189 | modelo avisos sin tolerar aviso inválido | Muerta | X.119 |
+| M190 | modelo cuenta fija | Equivalente | Ninguna: objetivos.length y renglones.length son siempre iguales, porque cada objetivo da un renglón |
+| M191 | modelo puedeAgregar con <= | Muerta | X.119 |
+| M192 | modelo puedeAgregar con 49 | Muerta | X.119 |
+| M193 | modelo puedeQuitar con >= | Muerta | X.119, X.120, X.121 |
+| M194 | modelo puedeQuitar con >1 | Muerta | X.119 |
+| M195 | modelo maximo fijo | Muerta | X.119, X.120, X.121 |
+| M196 | modelo control con la fecha inexistente | Muerta | X.119, X.120, X.121 |
+| M197 | modelo control siempre vacío | Muerta | X.119, X.120, X.122 |
+| M198 | modelo texto de fecha sin formato | Muerta | X.119, X.120, X.121, X.122 |
+| M199 | modelo texto de fecha inexistente vacío | Muerta | X.119, X.120, X.121, X.122 |
+| M200 | modelo texto de fecha vacía muestra la guardada | Muerta | X.119 |
+| M201 | modelo error sin texto | Muerta | X.119, X.120, X.121 |
+| M202 | modelo error siempre | Muerta | X.119, X.120, X.121 |
+| M203 | modelo error nulo con inválida | Muerta | X.119, X.120, X.121 |
+| M204 | modelo invalida no se informa | Muerta | X.119, X.120, X.121 |
+| M205 | textoSinDosPuntos quita siempre el último | Muerta | X.119 |
+| M206 | textoSinDosPuntos no quita | Muerta | X.119, X.120 |
+| M207 | textoSinDosPuntos quita dos | Muerta | X.119, X.120 |
+| M208 | A1 renglón sin número | Muerta | X.120, X.121 |
+| M209 | A1 textarea con otras filas | Muerta | X.120 |
+| M210 | A1 textarea sin grupo | Muerta | X.120, X.121, X.122 |
+| M211 | A1 textarea con índice desplazado | Muerta | X.120, X.121, X.122 |
+| M212 | A1 textarea sin etiqueta accesible | Muerta | X.120 |
+| M213 | A1 textarea sin texto | Muerta | X.120 |
+| M214 | A1 eliminar sin acción | Muerta | X.120, X.121 |
+| M215 | A1 eliminar con otro índice | Muerta | X.120, X.121 |
+| M216 | A1 eliminar sin tipo | Muerta | X.120, X.121 |
+| M217 | A1 eliminar sin etiqueta accesible | Muerta | X.120 |
+| M218 | A1 eliminar con otro texto | Muerta | X.120 |
+| M219 | A1 aviso visible al dibujar | Muerta | X.120, X.121 |
+| M220 | A1 aviso sin estado | Muerta | X.120 |
+| M221 | A1 título cambiado | Muerta | X.120 |
+| M222 | A1 cuenta cambiada | Muerta | X.120, X.121 |
+| M223 | A1 agregar deshabilitado en el máximo | Muerta | X.120 |
+| M224 | A1 agregar sin tipo | Muerta | X.120, X.121, X.122 |
+| M225 | A1 agregar con otro texto | Muerta | X.120 |
+| M226 | A1 quitar siempre habilitado | Muerta | X.120, X.121 |
+| M227 | A1 quitar siempre deshabilitado | Muerta | X.120, X.121 |
+| M228 | A1 quitar con la lógica invertida | Muerta | X.120, X.121 |
+| M229 | A1 quitar sin acción | Muerta | X.120, X.121 |
+| M230 | A1 quitar con signo menos distinto | Muerta | X.120 |
+| M231 | A1 omite el aviso | Muerta | X.120, X.121 |
+| M232 | A1 aviso antes de las acciones | Muerta | X.120 |
+| M233 | A2 título cambiado | Muerta | X.120 |
+| M234 | A2 etiqueta renombrable es un texto | Muerta | X.120 |
+| M235 | A2 etiqueta sin grupo | Muerta | X.120, X.121 |
+| M236 | A2 etiqueta sin clave | Muerta | X.120, X.121 |
+| M237 | A2 etiqueta sin valor | Muerta | X.120, X.121 |
+| M238 | A2 etiqueta con valor equivocado | Muerta | X.120, X.121 |
+| M239 | A2 etiqueta sin etiqueta accesible | Muerta | X.120 |
+| M240 | A2 etiqueta fija sin texto | Muerta | X.120 |
+| M241 | A2 error con otro rol | Muerta | X.120 |
+| M242 | A2 error sin texto | Muerta | X.120 |
+| M243 | A2 error oculto al revés | Muerta | X.120 |
+| M244 | A2 error siempre visible | Muerta | X.120 |
+| M245 | A2 error siempre oculto | Muerta | X.120 |
+| M246 | A2 control de fecha de texto | Muerta | X.120 |
+| M247 | A2 control de fecha sin clase propia | Muerta | X.120, X.121 |
+| M248 | A2 control de fecha sin grupo | Muerta | X.120, X.121, X.122 |
+| M249 | A2 control de fecha sin etiqueta accesible | Muerta | X.120 |
+| M250 | A2 control de fecha invalida al revés | Muerta | X.120 |
+| M251 | A2 control de fecha sin marca de no válido | Muerta | X.120 |
+| M252 | A2 control de fecha con el texto | Muerta | X.120, X.121 |
+| M253 | A2 control de fecha sin valor | Muerta | X.120, X.121 |
+| M254 | A2 texto de fecha sin la clase | Muerta | X.120, X.121, X.122 |
+| M255 | A2 texto de fecha con la fecha guardada | Muerta | X.120 |
+| M256 | A2 texto de fecha antes del control | Muerta | X.120 |
+| M257 | A2 omite el aviso | Muerta | X.120, X.121 |
+| M258 | A2 campo de texto sin grupo | Muerta | X.120, X.121, X.122 |
+| M259 | A2 campo de texto sin clave | Muerta | X.120, X.121, X.122 |
+| M260 | A2 campo de texto sin valor | Muerta | X.120, X.121 |
+| M261 | A2 campo de texto con la etiqueta como valor | Muerta | X.120, X.121 |
+| M262 | A2 campo de texto sin etiqueta accesible | Muerta | X.120 |
+| M263 | A2 campo sin clave en el contenedor | Muerta | X.120 |
+| M264 | A2 campos sin contenedor | Muerta | X.120 |
+| M265 | A2 borrar con otro texto | Muerta | X.120 |
+| M266 | A2 borrar sin acción | Muerta | X.120, X.121, X.122 |
+| M267 | A2 sin botón de borrar | Muerta | X.120, X.121, X.122 |
+| M268 | pantalla A2 sin marca de pantalla | Muerta | X.120, X.121 |
+| M269 | pantalla A1 sin marca de pantalla | Muerta | X.120, X.121 |
+| M270 | formularioIdentidad etapa 1 y 2 invertidas | Muerta | X.120, X.121, X.122 |
+| M271 | formularioIdentidad acepta otras etapas | Muerta | X.120 |
+| M272 | formularioIdentidad no acepta la 2 | Muerta | X.120, X.121, X.122 |
+| M273 | formularioIdentidad no acepta la 1 | Muerta | X.120, X.121, X.122 |
+| M274 | formularioIdentidad pasa el modelo equivocado | Muerta | X.112, X.120, X.121, X.122 |
+| M275 | sincronizar sin tolerar raíz nula | Muerta | X.120 |
+| M276 | sincronizar sin tolerar raíz sin querySelector | Muerta | X.120 |
+| M277 | sincronizar sin tolerar ausencia del texto | Muerta | X.112, X.120, X.121, X.122 |
+| M278 | sincronizar con la Parte A inválida lanza | Muerta | X.120, X.121, X.122 |
+| M279 | sincronizar no actualiza el texto | Muerta | X.120, X.121, X.122 |
+| M280 | sincronizar escribe la fecha guardada | Muerta | X.120, X.121, X.122 |
+| M281 | sincronizar no actualiza el error | Muerta | X.120, X.121 |
+| M282 | sincronizar no actualiza el texto del error | Muerta | X.120 |
+| M283 | sincronizar no oculta el error | Muerta | X.120, X.121 |
+| M284 | sincronizar oculta el error al revés | Muerta | X.120, X.121 |
+| M285 | sincronizar sin tolerar ausencia del error | Muerta | X.120 |
+| M286 | sincronizar no marca el control | Muerta | X.120, X.121 |
+| M287 | sincronizar marca el control al revés | Muerta | X.120, X.121 |
+| M288 | sincronizar sin tolerar ausencia del control | Muerta | X.120 |
+| M289 | sincronizar cambia el valor del control | Muerta | X.123 |
+| M290 | sincronizar busca otro texto | Muerta | X.120, X.121, X.122 |
+| M291 | sincronizar busca otro error | Muerta | X.120, X.121 |
+| M292 | sincronizar busca otro control | Muerta | X.120, X.121 |
+| M293 | mostrarMensaje no escribe | Muerta | X.121 |
+| M294 | mostrarMensaje no lo muestra | Muerta | X.121 |
+| M295 | mostrarMensaje sin tolerar ausencia | Muerta | X.121 |
+| M296 | mostrarMensaje busca otra sección | Muerta | X.121 |
+| M297 | mostrarMensaje busca otra clase | Muerta | X.121 |
+| M298 | ejecutar acepta acciones heredadas | Equivalente | Ninguna: una acción heredada llega a accionPE como una función, que responde "desconocida" sin cambiar nada, igual que si ejecutarAccionPE la descartara antes |
+| M299 | ejecutar no filtra acciones | Equivalente | Ninguna: sin el filtro, ACCIONES_PE[accion] es undefined o un valor heredado que no es una acción, y accionPE responde "desconocida"; ejecutarAccionPE no hace nada, igual que con el filtro |
+| M300 | ejecutar traduce mal la acción | Muerta | X.114, X.121 |
+| M301 | ejecutar traduce mal borrar | Muerta | X.114, X.121, X.122 |
+| M302 | ejecutar traduce mal agregar | Muerta | X.114, X.121, X.122 |
+| M303 | ejecutar pasa otro tipo | Muerta | X.121, X.122 |
+| M304 | ejecutar pasa otro índice | Muerta | X.121 |
+| M305 | ejecutar no usa confirmarAccion | Muerta | X.121, X.123 |
+| M306 | ejecutar nunca confirma | Muerta | X.121, X.122, X.123 |
+| M307 | ejecutar no avisa el máximo | Muerta | X.121 |
+| M308 | ejecutar avisa y sigue | Equivalente | Ninguna: tras el aviso de máximo ningún otro if se cumple con el resultado "maximo", de modo que quitar el return no cambia nada |
+| M309 | ejecutar avisa el mensaje equivocado | Muerta | X.121 |
+| M310 | ejecutar con máximo redibuja | Muerta | X.121, X.123 |
+| M311 | ejecutar con máximo guarda | Muerta | X.121 |
+| M312 | ejecutar no actúa con agregado | Muerta | X.121, X.122 |
+| M313 | ejecutar no actúa con quitado | Muerta | X.121 |
+| M314 | ejecutar no actúa con borrado | Muerta | X.121, X.122 |
+| M315 | ejecutar actúa con cancelado | Muerta | X.121 |
+| M316 | ejecutar actúa con desconocida | Muerta | X.121 |
+| M317 | ejecutar actúa con sinElementos | Muerta | X.121 |
+| M318 | ejecutar no asigna el estado | Muerta | X.121, X.122 |
+| M319 | ejecutar no guarda | Muerta | X.121, X.123 |
+| M320 | ejecutar no redibuja | Muerta | X.121, X.122, X.123 |
+| M321 | ejecutar no recalcula | Muerta | X.123 |
+| M322 | ejecutar redibuja otra matriz | Muerta | X.121, X.122, X.123 |
+| M323 | ejecutar recalcula otra matriz | Muerta | X.121, X.122, X.123 |
+| M324 | ejecutar recalcula antes de redibujar | Muerta | X.123 |
+| M325 | escribir ignora el grupo | Muerta | X.121, X.122 |
+| M326 | escribir toma la clave siempre del índice | Muerta | X.121, X.122 |
+| M327 | escribir toma la clave siempre de la clave | Muerta | X.121, X.122 |
+| M328 | escribir la fecha con input | Muerta | X.121 |
+| M329 | escribir la fecha nunca | Muerta | X.121, X.122 |
+| M330 | escribir la fecha solo con input | Muerta | X.121, X.122 |
+| M331 | escribir la fecha con entrada a medias | Muerta | X.121 |
+| M332 | escribir la fecha ignora entrada válida | Muerta | X.121, X.122 |
+| M333 | escribir la fecha sin tolerar ausencia de validity | Muerta | X.121 |
+| M334 | escribir la fecha con cualquier badInput | Muerta | X.121 |
+| M335 | escribir limita la fecha a otro campo | Muerta | X.121 |
+| M336 | escribir limita todas las claves de identidad | Muerta | X.121 |
+| M337 | escribir limita la fecha en cualquier grupo | Equivalente | Ninguna: con un grupo distinto de "identidad" la clave "fechaFundacion" no es válida para escribirCampoPE, que devuelve el mismo objeto, así que no actuar y no escribir dan lo mismo |
+| M338 | escribir usa otro valor | Muerta | X.121 |
+| M339 | escribir usa el texto del nodo | Muerta | X.121, X.122 |
+| M340 | escribir no asigna el estado | Muerta | X.121, X.122 |
+| M341 | escribir no guarda | Muerta | X.121, X.123 |
+| M342 | escribir no recalcula | Muerta | X.121, X.122, X.123 |
+| M343 | escribir recalcula otra matriz | Muerta | X.121, X.122, X.123 |
+| M344 | escribir redibuja | Muerta | X.121, X.123 |
+| M345 | escribir guarda siempre | Muerta | X.121 |
+| M346 | escribir ignora el estado | Equivalente | Ninguna: escribirCampoPE devuelve el mismo objeto (y alEscribirPE ya salió) o un estado con datos, así que la condición nuevo.datos siempre da el mismo resultado |
+| M347 | despacho no atiende controles PE | Muerta | X.121, X.122, X.123 |
+| M348 | despacho sigue tras escribir | Muerta | X.123 |
+| M349 | despacho pasa otro tipo de evento | Muerta | X.121, X.122, X.123 |
+| M350 | despacho pasa siempre change | Muerta | X.121, X.123 |
+| M351 | despacho no distingue por grupo | Muerta | X.121, X.122, X.123 |
+| M352 | despacho cambia el caso de agregar | Muerta | X.121, X.122, X.123 |
+| M353 | despacho cambia el caso de quitar | Muerta | X.121, X.123 |
+| M354 | despacho cambia el caso de eliminar | Muerta | X.121, X.123 |
+| M355 | despacho cambia el caso de borrar | Muerta | X.121, X.122, X.123 |
+| M356 | despacho pasa otra acción | Muerta | X.121, X.122, X.123 |
+| M357 | despacho pasa otros datos | Muerta | X.121, X.122, X.123 |
+| M358 | actualizarMatriz no sincroniza | Muerta | X.121, X.122, X.123 |
+| M359 | actualizarMatriz sincroniza otra matriz | Muerta | X.121, X.122, X.123 |
+| M360 | actualizarMatriz sincroniza siempre | Muerta | X.123 |
+| M361 | actualizarMatriz sincroniza sin resultado | Muerta | X.123 |
+| M362 | actualizarMatriz sincroniza con otras advertencias | Muerta | X.121, X.123 |
+| M363 | actualizarMatriz sincroniza con otra Parte A | Muerta | X.121, X.122, X.123 |
+| M364 | formulario no pasa las advertencias | Muerta | X.123 |
+| M365 | formulario con otra etapa | Muerta | X.120, X.121, X.122, X.123 |
+| M366 | formulario con pantalla hasta la etapa 3 | Muerta | X.120, X.121, X.123 |
+| M367 | formulario con pantalla solo en la etapa 1 | Muerta | X.120, X.121, X.122, X.123 |
+| M368 | formulario con pantalla en ninguna etapa | Muerta | X.120, X.121, X.122, X.123 |
+| M369 | formulario con texto de etapa sin pantalla cambiado | Muerta | X.112, X.120, X.123 |
+| M370 | formulario sin la marca de etapa activa | Muerta | X.112, X.123 |
+| M371 | formulario con otro estado | Muerta | X.123 |
+| M372 | CSS sin la regla del renglón | Muerta | X.123 |
+| M373 | CSS cambia el color del error | Muerta | X.123 |
+| M374 | CSS sin la regla del borde inválido | Muerta | X.123 |
+| M375 | CSS sin la regla del texto de fecha | Muerta | X.123 |
+| M376 | CSS cambia la regla del aviso | Muerta | X.123 |
+| M377 | comentario del bloque de la Vista sin su ancla | Muerta | X.122, X.123 |
+| M378 | comentario del bloque puro sin su ancla | Muerta | X.122, X.123 |
+| M379 | el bloque puro nombra a Persistencia | Muerta | X.109, X.122 |
+| M380 | el bloque puro usa Date | Muerta | X.109, X.122 |
+| M381 | el bloque puro usa forEach | Muerta | X.122 |
+| M382 | el bloque puro usa this | Muerta | X.109, X.122 |
+| M383 | la Vista usa confirm | Muerta | X.122 |
+| M384 | la Vista usa un segundo confirm( | Muerta | X.21, X.24, X.122, X.123 |
+| M385 | la Vista usa localStorage | Muerta | X.109, X.122 |
+| M386 | la Vista nombra a Validador | Muerta | X.109, X.122 |
+| M387 | la Vista nombra a MotorCalculo | Muerta | X.109, X.122 |
+| M388 | la Vista usa Intl | Muerta | X.122 |
+| M389 | la Vista usa toLocaleDateString | Muerta | X.109, X.122 |
+| M390 | la Vista usa getTimezoneOffset | Muerta | X.122 |
+| M391 | la Vista usa valueAsDate | Muerta | X.109, X.122 |
+| M392 | la Vista usa Math.random | Muerta | X.109, X.122 |
+| M393 | el bloque puro usa .sort | Muerta | X.122 |
+| M394 | el bloque puro usa document | Muerta | X.116, X.118, X.122 |
+| M395 | nombre nuevo sin sufijo PE | Muerta | la suite no llega a su resumen |
+| M396 | ancla de X.24 cambiada | Muerta | X.23, X.24 |
+| M397 | esBisiesto sin la regla de 100 | Muerta | X.8, X.85, X.119 |
+| M398 | esBisiesto sin la regla de 400 | Muerta | X.8, X.85, X.119 |
+| M399 | esBisiesto cada 400 solamente | Muerta | X.8, X.85, X.119, X.122 |
+| M400 | esBisiesto cada 100 | Muerta | X.8, X.85, X.119, X.122 |
+| M401 | aDiaNumero febrero bisiesto con 28 | Muerta | X.8, X.85, X.119, X.122 |
+| M402 | aDiaNumero febrero común con 29 | Muerta | X.8, X.85, X.119 |
+| M403 | aDiaNumero abril con 31 | Muerta | X.8, X.85, X.119 |
+| M404 | aDiaNumero noviembre con 31 | Muerta | X.85 |
+| M405 | aDiaNumero día cero válido | Muerta | X.8, X.85, X.119 |
+| M406 | aDiaNumero día por encima válido | Muerta | X.8, X.85, X.119 |
+| M407 | aDiaNumero mes 13 válido | Muerta | PI.26, PI.26, X.8, X.12, X.13, X.15, X.31, X.32, X.33, X.35, X.36, X.85, X.119 |
+| M408 | aDiaNumero mes 0 válido | Muerta | X.8, X.85, X.119 |
+| M409 | aDiaNumero sin anclar el inicio | Muerta | X.8, X.85, X.119 |
+| M410 | aDiaNumero sin anclar el final | Muerta | X.8, X.85, X.119 |
+| M411 | aDiaNumero no cuenta el desplazamiento de marzo | Muerta | PI.16, PI.17, PI.18, PI.19, PI.20, PI.21, PI.23, PI.25, PI.26, PI.27, PI.17, PI.24, PI.26, X.8, X.9, X.22, X.26, X.27, X.28, X.31, X.32, X.33, X.35, X.36, X.37, X.40, X.41, X.42, X.43.21, X.43.22, X.43.23, X.43.25, X.43.26, X.48, X.49, X.50, X.55, X.76, X.77 |
+| M412 | aDiaNumero desplaza también marzo | Muerta | PI.16, PI.20, X.9, X.27, X.28, X.32 |
+| M413 | aDiaNumero año de la era mal | Muerta | PI.16, PI.18, PI.19, PI.20, PI.21, PI.25, PI.26, PI.27, X.8, X.9, X.26, X.27, X.28, X.31, X.32, X.33, X.35, X.36, X.37, X.40, X.42, X.43.21, X.43.22, X.43.23, X.43.25, X.43.26, X.48, X.55, X.76, X.77, X.122 |
+| M414 | aDiaNumero constante de época | Muerta | PI.16, PI.18, PI.19, PI.20, PI.21, PI.25, PI.26, PI.27, X.8, X.9, X.26, X.27, X.28, X.31, X.32, X.33, X.35, X.36, X.37, X.40, X.42, X.43.21, X.43.22, X.43.23, X.43.25, X.43.26, X.48, X.55, X.76, X.77, X.122 |
+| M415 | aFechaPantalla con orden de americana | Muerta | X.26, X.27, X.28, X.32, X.33, X.35, X.37, X.40, X.42, X.43.21, X.43.22, X.43.23, X.43.25, X.43.26, X.48, X.55, X.76, X.77, X.119, X.120, X.121, X.122 |
+| N001 | salto de línea de confirmarBorrarIdentidad cambiado por un espacio | Muerta | X.114, X.118, X.121 |
+| N002 | dos etiquetas por defecto intercambiadas | Muerta | X.114, X.117, X.119, X.120, X.121 |
+| N003 | etiqueta por defecto de dirección | Muerta | X.114, X.117, X.119, X.120 |
+| N004 | etiqueta por defecto de web | Muerta | X.114, X.117, X.119, X.120 |
+| N005 | etiqueta por defecto de fecha | Muerta | X.114, X.117, X.119, X.120 |
+| N006 | etiqueta por defecto de cargo 3 | Muerta | X.114, X.117, X.119, X.120, X.121 |
+| N007 | etiqueta por defecto de cargo 1 | Muerta | X.114, X.117, X.119, X.120, X.121 |
+| N008 | un valor de ACCIONES_PE cambiado | Muerta | X.114, X.121 |
+| N009 | estadoConParteA cambia el orden de las claves de la raíz | Muerta | X.116 |
+| N010 | estadoConParteA cambia el orden de las claves de datos | Muerta | X.116 |
+| N011 | estadoConParteA cambia el orden de las claves de PE | Muerta | X.116 |
+| N012 | indiceLista sin la cota superior | Muerta | X.116, X.118, X.121 |
+| N013 | indiceLista con Number sobre el texto sin la expresión regular | Muerta | X.116, X.118 |
+| N014 | indiceLista acepta true y null | Muerta | X.116, X.118 |
+| N015 | indiceLista devuelve 0 en lugar de -1 | Muerta | X.116, X.118, X.121 |
+| N016 | indiceLista devuelve 0 en lugar de -1 para un tipo ajeno | Muerta | X.116, X.118 |
+| N017 | agregar con las claves del elemento en el orden texto, id | Muerta | X.115, X.118, X.121, X.122 |
+| N018 | agregar con id igual al largo más 1 de otra forma | Muerta | X.115, X.118, X.121 |
+| N019 | agregar modifica el estado en el lugar y lo devuelve | Muerta | X.115, X.118, X.121, X.122 |
+| N020 | agregar rompe el orden de las claves de la Parte A | Muerta | X.115 |
+| N021 | agregar sin copiar la Parte A | Muerta | X.115, X.118 |
+| N022 | escribir objetivo en el elemento anterior | Muerta | X.116, X.118, X.121, X.122 |
+| N023 | escribir objetivo pierde el id | Muerta | X.116, X.118, X.121, X.122 |
+| N024 | escribir objetivo con las claves en otro orden | Muerta | X.116, X.118, X.121, X.122 |
+| N025 | escribir objetivo con una cota mayor | Muerta | X.116 |
+| N026 | escribir etiqueta escribe en la identidad | Muerta | X.116, X.121 |
+| N027 | escribir identidad escribe en las etiquetas | Muerta | X.116, X.121, X.122 |
+| N028 | escribir identidad acepta claves heredadas con in | Muerta | X.116 |
+| N029 | escribir etiqueta acepta claves heredadas con in | Muerta | X.116 |
+| N030 | escribir identidad devuelve el mismo objeto con el texto igual | Muerta | X.116 |
+| N031 | escribir objetivo devuelve el mismo objeto con el texto igual | Muerta | X.116 |
+| N032 | escribir convierte con String lo que no es texto | Muerta | X.116 |
+| N033 | etiqueta devuelve undefined para una clave desconocida | Muerta | X.117 |
+| N034 | etiqueta de una clave no renombrable acepta la guardada | Muerta | X.117 |
+| N035 | acción pide confirmación en máximo | Muerta | X.118, X.121 |
+| N036 | acción pide confirmación en agregar | Muerta | X.118, X.121 |
+| N037 | acción eliminar no pide confirmación | Muerta | X.118, X.121 |
+| N038 | acción quitar no pide confirmación (por la acción) | Muerta | X.118, X.121 |
+| N039 | acción borrar no pide confirmación | Muerta | X.118, X.121 |
+| N040 | acción cancelado con un estado nuevo | Muerta | X.118 |
+| N041 | acción borrar cancelado con un estado nuevo | Muerta | X.118 |
+| N042 | acción con el máximo en más uno | Muerta | X.118, X.121 |
+| N043 | acción con las claves del resultado en otro orden al agregar | Muerta | X.118 |
+| N044 | acción con las claves del resultado en otro orden al quitar | Muerta | X.118 |
+| N045 | acción con las claves del resultado en otro orden al borrar | Muerta | X.118 |
+| N046 | acción quita con splice en lugar de quitarElemento | Muerta | X.122, X.123 |
+| N047 | acción llama dos veces a confirmar | Muerta | X.118 |
+| N048 | acción lanza con un estado inválido | Muerta | X.118 |
+| N049 | acción lanza con un tipo desconocido | Muerta | X.118, X.121 |
+| N050 | modelo con los dos primeros campos intercambiados | Muerta | X.119, X.120 |
+| N051 | modelo con renombrable falso en institucion | Muerta | X.119, X.120, X.121 |
+| N052 | modelo con renombrable falso en cargo1 | Muerta | X.119, X.120, X.121 |
+| N053 | modelo con renombrable falso en cargo2 | Muerta | X.119, X.120, X.121 |
+| N054 | modelo con renombrable falso en cargo3 | Muerta | X.119, X.120, X.121 |
+| N055 | modelo con renombrable verdadero en lema | Muerta | X.119, X.120, X.121 |
+| N056 | modelo con las claves de la fecha en otro orden | Muerta | X.119 |
+| N057 | modelo con las claves de los objetivos en otro orden | Muerta | X.119 |
+| N058 | modelo con las claves del renglón en otro orden | Muerta | X.119 |
+| N059 | modelo usa Date en lugar de aDiaNumero | Muerta | X.109, X.119, X.120, X.121, X.122 |
+| N060 | modelo usa Date.UTC | Muerta | X.109, X.119, X.120, X.121, X.122 |
+| N061 | modelo con el error puesto cuando no hay aviso | Muerta | X.119 |
+| N062 | A1 contenedor con otra clase | Muerta | X.120 |
+| N063 | A2 contenedor con otra clase | Muerta | X.120 |
+| N064 | renglón con otra clase | Muerta | X.120 |
+| N065 | número con otra clase | Muerta | X.120, X.121 |
+| N066 | lista con otra clase | Muerta | X.120 |
+| N067 | cuenta con otra clase | Muerta | X.120, X.121 |
+| N068 | acciones de A1 con otra clase | Muerta | X.120 |
+| N069 | acciones de A2 con otra clase | Muerta | X.120 |
+| N070 | aviso con otra clase | Muerta | X.120, X.121 |
+| N071 | campos con otra clase | Muerta | X.120 |
+| N072 | campo con otra clase | Muerta | X.120 |
+| N073 | valor con otra clase | Muerta | X.120 |
+| N074 | control de fecha con otra clase | Muerta | X.120, X.121 |
+| N075 | texto de fecha con otra clase | Muerta | X.120, X.121, X.122 |
+| N076 | error con otra clase | Muerta | X.120, X.121 |
+| N077 | etiqueta renombrable con otra clase | Muerta | X.120 |
+| N078 | etiqueta fija con otra clase | Muerta | X.120 |
+| N079 | el campo de texto sin autocomplete | Muerta | X.120 |
+| N080 | la etiqueta sin autocomplete | Muerta | X.120 |
+| N081 | atributos del campo de texto en otro orden | Muerta | X.120 |
+| N082 | atributos del botón de agregar en otro orden | Muerta | X.120 |
+| N083 | la etiqueta accesible de la etiqueta sin la palabra de | Muerta | X.120 |
+| N084 | formularioIdentidad con == acepta "1" | Muerta | X.120 |
+| N085 | formularioIdentidad devuelve A2 para la etapa 3 | Equivalente | Ninguna: la guardia de la primera línea deja pasar solo las etapas 1 y 2, de modo que con etapa distinta de 2 solo queda la etapa 1 |
+| N086 | formularioIdentidad con etapas decimales | Muerta | X.120 |
+| N087 | el aviso sin hidden | Muerta | X.120, X.121 |
+| N088 | agregar también deshabilitado | Muerta | X.120 |
+| N089 | sincronizar redibuja el cuerpo en lugar de actualizar los nodos | Muerta | X.121, X.123 |
+| N090 | ejecutar llama a confirm directo | Muerta | X.21, X.24, X.122, X.123 |
+| N091 | ejecutar redibuja antes de asignar el estado | Muerta | X.121, X.122, X.123 |
+| N092 | ejecutar muestra el mensaje con cancelado | Muerta | X.121 |
+| N093 | ejecutar sin pasar el tipo | Muerta | X.121, X.122 |
+| N094 | ejecutar sin pasar el índice | Muerta | X.121 |
+| N095 | ejecutar lanza con una acción heredada | Muerta | X.121 |
+| N096 | escribir usa data-clave para el objetivo | Muerta | X.121, X.122 |
+| N097 | la rama de PE después de const campo | Muerta | X.123 |
+| N098 | los casos de PE sin break | Muerta | X.121, X.123 |
+| N099 | un caso de PE con otro nombre | Muerta | X.121, X.123 |
+| N100 | los casos de PE después del caso exportar | Muerta | X.113, X.123 |
+| N101 | actualizarMatriz sincroniza con las advertencias de otra hoja | Muerta | X.121, X.123 |
+| N102 | formularioPE con activa menor que 2 | Muerta | X.120, X.121, X.122, X.123 |
+| N103 | formularioPE con las advertencias de otra hoja | Muerta | X.123 |
+| N104 | formularioPE con los datos en lugar de la Parte A | Muerta | X.121, X.122, X.123 |
+| N105 | el comentario viejo restaurado | Muerta | X.123 |
+| N106 | CSS sin la regla .pe-pantalla h3 | Muerta | X.123 |
+| N107 | CSS sin la regla .pe-cuenta | Muerta | X.123 |
+| N108 | CSS sin la regla .pe-numero | Muerta | X.123 |
+| N109 | CSS sin la regla .pe-renglon textarea | Muerta | X.123 |
+| N110 | CSS sin la regla .pe-acciones | Muerta | X.123 |
+| N111 | CSS sin la regla .pe-campo | Muerta | X.123 |
+| N112 | CSS sin la regla .pe-etiqueta | Muerta | X.123 |
+| N113 | CSS sin la regla .pe-valor { | Muerta | X.123 |
+| N114 | CSS sin la regla .pe-error | Muerta | X.123 |
+| N115 | CSS sin la regla .pe-fecha-texto | Muerta | X.123 |
+| N116 | CSS movido después del bloque del sexto bloque | Muerta | X.113, X.123 |
+| N117 | CSS movido después de </style> | Muerta | X.123 |
+| N118 | bloque puro movido después de quitarElemento | Muerta | X.122, X.123 |
+| N119 | bloque de la Vista movido después de quitarElemento | Muerta | X.102, X.122, X.123 |
+| N120 | ejecutarAccionPE usa confirm( directo | Muerta | X.21, X.24, X.122, X.123 |
+| N121 | el bloque de la Vista usa confirm( directo | Muerta | X.21, X.24, X.122, X.123 |
+| N122 | el bloque puro usa for...of | Muerta | X.122 |
+| N123 | el bloque puro usa map | Muerta | X.122 |
+| N124 | el bloque puro usa Date.UTC | Muerta | X.109, X.122 |
+| N125 | la Vista usa Date | Muerta | X.109, X.122 |
+
+Las equivalentes lo son por esto: ninguna prueba puede distinguirlas porque el código que cambian no produce una diferencia observable, o porque lo que cambian no lo fija la especificación.
+
+Contraste adicional (H10). Antes de escribir el código nuevo de `index.html` se escribió, fuera del repositorio, un script con una referencia propia de `agregarElementoPE`, `escribirCampoPE`, `borrarIdentidadPE`, `etiquetaIdentidadPE`, `modeloIdentidadPE` y `accionPE`, hecha solo a partir de CD76 a CD85 y de los hechos del prompt, sin leer el código nuevo ni las pruebas X.114 a X.123. La referencia tiene su propio calendario de enteros y comprueba la existencia de la fecha además con un viaje de ida y vuelta por `Date` (que el código del bloque no usa); de `index.html` usa solo `peValido` y `quitarElemento` como cajas negras. El script compara por JSON y por identidad de objetos, con semilla fija 20261214.
+Contra el `index.html` final dio 0 diferencias en 30000 combinaciones: 8000 del modelo, 4000 de agregar, 8000 de escribir, 2000 de la etiqueta y 8000 secuencias de acciones (49286 pasos). Cobertura: 1431 fechas con el control no vacío, 6569 vacías, 2616 no válidas y 5384 válidas o vacías; resultados de acciones: 10390 "agregado", 11405 "cancelado", 4886 "quitado", 14865 "desconocida", 5229 "maximo", 1787 "borrado" y 724 "sinElementos"; en agregar, 1829 casos devolvieron el mismo objeto y 1310 uno nuevo. La referencia no se ajustó después de ver el código. Lo que sí se corrigió fueron dos errores del arnés del script (no de la referencia): comparaba con `===` valores NaN (que nunca son iguales entre sí) y comparaba los mensajes de confirmación aun cuando la confirmación no era una función; tras corregirlos dio 0 diferencias.
+
+Zonas horarias (CD84). La suite completa se corrió en America/New_York, Europe/Madrid, Pacific/Auckland y America/Lima. En cada una se fijó la zona con la variable de entorno `TZ` del intérprete (en PowerShell, `$env:TZ`) antes de arrancar Node, y un script de envoltura fuera del repositorio imprimió, antes de cargar la suite, el nombre de zona que ve Node y los desfases de tres fechas locales (el 14/03/2027 a las 12:00, el 15/01/2026 y el 15/07/2026). La envoltura no tuvo que reasignar `process.env.TZ` dentro del proceso en ninguna zona: el desfase esperado ya se veía.
+
+| Zona que ve Node | Desfase del 14/03/2027 a las 12:00 | Desfase del 15/01/2026 | Desfase del 15/07/2026 | Suite |
+|---|---|---|---|---|
+| America/New_York | 240 | 300 | 240 | 245 de 246, solo X.1 |
+| Europe/Madrid | -60 | -60 | -120 | 245 de 246, solo X.1 |
+| Pacific/Auckland | -780 | -780 | -720 | 245 de 246, solo X.1 |
+| America/Lima | 300 | 300 | 300 | 245 de 246, solo X.1 |
+
+Las cuatro salidas de la suite (sin las líneas de la envoltura) son idénticas byte a byte, lo que se comprobó con node comparando el SHA-256 de cada una. Cada zona vio el desfase esperado, de modo que las cuatro cuentan como verificadas. X.122 comprueba además, dentro de una sola corrida, que una copia de la aplicación donde `Date` e `Intl` lanzan da los mismos resultados que la normal.
+
+Lo que no se pudo comprobar. El DOM de las pruebas es simulado: el clic, el teclado, el foco y el dibujo en un navegador real, y el comportamiento del control de fecha nativo con años de más de cuatro dígitos o con el año 0000, son del plan manual de la Construction III [PENDIENTE VERIFICAR]. Tampoco se comprobó en un navegador que el cursor no se pierda al escribir; lo que las pruebas fijan es que escribir no redibuja (los nodos siguen siendo los mismos).
+
+Escaneos. El código nuevo de `index.html` no contiene `Date`, `Intl`, `toLocale`, `getTimezoneOffset`, `valueAsDate` ni `valueAsNumber`; `confirm(` aparece una sola vez en todo el script, en `confirmarAccion`; el bloque puro no usa `forEach`, `map`, `filter`, `some`, `every`, `reduce`, `for...of`, `.sort`, `.reverse` ni `.splice`, ni nombra a `Persistencia`, la Vista, `MotorGraficos`, `MotorCalculo` ni `Validador`; y el bloque de la Vista no usa almacenamiento, reloj, azar ni `confirm`. Los comprueban X.109 (c), X.122 y X.123. El texto agregado no tiene rayas largas ni cortas, barras inclinadas como conector, emojis ni caracteres U+00A0 nuevos.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Este bloque no agrega puntos numerados. Agrega las letras (w), (x), (y) y (z) al punto 33 (la adaptación de la fecha de fundación a un control nativo, los textos de diseño de A1 y A2, el comportamiento del control nativo con años de más de cuatro dígitos y con el año 0000 [PENDIENTE VERIFICAR], y que el foco no se restituye tras "+", "−", "Eliminar" o "Borrar datos"), refina el punto 35 (`formularioIdentidad` pasa a recibir la Parte A, las advertencias y la etapa y queda definitiva; las otras siete funciones de CD16 siguen provisionales) y deja abiertos los demás.

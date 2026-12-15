@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -2905,7 +2905,7 @@ prueba('X.24', 'Las fichas en el código: cableado, la escritura no recalcula la
     "if (matriz === 'PI') sincronizarFichasPI();",
     "case 'limpiarFicha':",
     'ejecutarLimpiarFichaPI(boton.dataset.lista);',
-    "el('textarea'"
+    "el('textarea', { rows: 3, 'data-campo': lista + '.' + indice + '.ficha.' + clave, texto: pi[lista][indice].ficha[clave] })"
   ].forEach((linea) => exactoPI(esperar, cuenta(linea), 1, 'aparece una vez: ' + linea));
   // El bloque PI de la rama input y change: una sola llamada a actualizarMatriz, protegida, y ninguna a renderFormulario.
   const inicioBloque = guion.indexOf("if (campo.startsWith('escala.') && evento.type === 'input') return;");
@@ -11306,6 +11306,1020 @@ prueba('X.113', 'Anclas del código y del CSS del recorrido de PE y líneas exis
   });
   // (e) El HTML de la página no cambió: las anclas del botón y de la sección de PE las comprueba X.103.
   exactoPI(esperar, [cuenta('data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>'), cuenta('<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>')], [1, 1], '(e) el botón y la sección de PE siguen como estaban');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, séptimo bloque: las pantallas A1 y A2 y la fecha de fundación (pruebas X.114 a X.123). Cargador propio: cargarApp, cargarAppPE y cargarAppEtapasPE no cambian.
+// ---------------------------------------------------------------------------
+function cargarAppIdentidadPE(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, Persistencia, Vista, estadoVacio, peVacio, peValido, quitarElemento, evaluarMatriz, actualizarMatriz, mostrarMatriz, evaluarPE, formularioPE, TEXTO_ETAPA_SIN_PANTALLA_PE, CAMPOS_IDENTIDAD_PE, ETIQUETAS_IDENTIDAD_PE, parteAVaciaPE, aDiaNumero, MAXIMO_OBJETIVOS_GENERALES_PE, TEXTOS_PE, TIPOS_LISTA_PE, ETIQUETAS_POR_DEFECTO_PE, ACCIONES_PE, agregarElementoPE, escribirCampoPE, borrarIdentidadPE, etiquetaIdentidadPE, modeloIdentidadPE, accionPE, formularioIdentidad, sincronizarIdentidadPE, ejecutarAccionPE, alEscribirPE, parteADeEstadoPE, textoSinDosPuntosPE, fijarEstado: (nuevo) => { estado = nuevo; }, leerEstado: () => estado });',
+    contexto
+  );
+  // El contexto de vm viaja con la interfaz: una prueba le asigna document después de cargar, y así arrancar no corre.
+  return Object.assign({ contexto }, interfaz);
+}
+const app7 = cargarAppIdentidadPE();
+
+const estadoObjetivosPE = (lista, siguienteId) => conParteAPE(modificarPE((pa) => { pa.objetivosGenerales = lista; pa.siguienteId = siguienteId; }));
+const OG = { tipo: 'objetivoGeneral' };
+const AVISO_FECHA_PE = { hoja: 'informacion', nivel: 'error', codigo: 'fechaNoExiste', indice: null, participante: null, campo: 'fechaFundacion' };
+const TEXTO_PA1 = 'Primera línea\nSegunda línea con "comillas" y d\'apóstrofe';
+const CONFIRMAR_ELIMINAR_PE = '¿Está seguro que desea eliminar el Objetivo?';
+const CONFIRMAR_BORRAR_PE = 'Todos los datos serán borrados y no podrán recuperarse\n¿Desea Continuar?';
+const ERROR_FECHA_PE = 'La fecha de fundación no existe en el calendario.';
+const CLAVES_IDENTIDAD_PE = ['institucion', 'siglas', 'fechaFundacion', 'cargo1', 'cargo2', 'cargo3', 'direccion', 'telefono', 'web', 'email', 'lema'];
+const ETIQUETAS_RENOMBRABLES_PE = ['institucion', 'cargo1', 'cargo2', 'cargo3'];
+// Cada fila de la tabla de fechas de PA.2 y E10: la fecha guardada, el valor del control y el texto que se muestra. Escritas a mano.
+const FECHAS_PE = [
+  ['1998-03-15', '1998-03-15', '15/03/1998'], ['1970-01-01', '1970-01-01', '01/01/1970'], ['2000-02-29', '2000-02-29', '29/02/2000'], ['2024-02-29', '2024-02-29', '29/02/2024'],
+  ['0000-01-01', '0000-01-01', '01/01/0000'], ['9999-12-31', '9999-12-31', '31/12/9999'],
+  ['1998-02-30', '', '1998-02-30'], ['1900-02-29', '', '1900-02-29'], ['2100-02-29', '', '2100-02-29'], ['2023-02-29', '', '2023-02-29'],
+  ['1998-04-31', '', '1998-04-31'], ['1998-00-10', '', '1998-00-10'], ['1998-01-00', '', '1998-01-00'], ['1998-13-01', '', '1998-13-01'],
+  ['12345-01-01', '', '12345-01-01'], ['1998-3-5', '', '1998-3-5'], ['abcd-01-01', '', 'abcd-01-01'],
+  [' 1998-03-15', '', ' 1998-03-15'], ['1998-03-15 ', '', '1998-03-15 '],
+  ['', '', ''], ['   ', '', ''], ['\t\n', '', ''],
+  [null, '', ''], [5, '', ''], [undefined, '', ''], [{}, '', ''], [[], '', '']
+];
+const lanzaPE = (funcion) => { try { funcion(); return null; } catch (e) { return e.message; } };
+const estadosInvalidosPE = () => {
+  const mala = conParteAPE(parteARicaPE());
+  mala.datos.PE.parteA.mision.criterios[0].peso = true;
+  return [undefined, null, 0, 'x', [], true, {}, { datos: null }, { datos: {} }, { datos: { PE: null } }, { datos: { PE: {} } }, { datos: { PE: { parteA: {} } } }, mala];
+};
+function registroPE(respuesta) {
+  const registro = { mensajes: [], respuesta, confirmar: (mensaje) => { registro.mensajes.push(mensaje); return registro.respuesta; } };
+  return registro;
+}
+const botonesPE = (formulario, accion, extra) => formulario.querySelectorAll('[data-accion]').filter((n) => n.atributos['data-accion'] === accion && Object.keys(extra || {}).every((k) => n.atributos[k] === extra[k]));
+const controlesPE = (formulario, grupo, clave) => formulario.querySelectorAll('[data-pe-campo]').filter((n) => n.atributos['data-pe-campo'] === grupo && (clave === undefined || n.atributos['data-clave'] === clave));
+const clicPE = (app, seccion, boton) => {
+  boton.closest = (selector) => (selector === '.matriz' ? seccion : null);
+  app.Vista.despacharEvento({ type: 'click', target: { closest: (selector) => (selector === '[data-accion]' ? boton : null) } });
+};
+const escribirPE = (app, nodo, valor, tipo, badInput) => app.Vista.despacharEvento({ type: tipo || 'input', target: { closest: () => null, dataset: nodo.dataset, value: valor, validity: { badInput: badInput === true } } });
+const estadoLimpioPE = () => conParteAPE(modificarPE(() => {}));
+// La secuencia de PA.1 (cuatro objetivos, "−" cancelado y confirmado, otro "+" y "Eliminar" cancelado y confirmado) con las funciones de la interfaz dada.
+function secuenciaPA1PE(api) {
+  const reg = registroPE(true);
+  const log = [];
+  let e = estadoLimpioPE();
+  const dar = (nombre, accion, argumentos) => {
+    const antes = e;
+    const s = api.accionPE(antes, accion, argumentos, reg.confirmar);
+    const pa = s.estado.datos.PE.parteA;
+    log.push({ nombre, resultado: s.resultado, mismo: s.estado === antes, objetivos: JSON.stringify(pa.objetivosGenerales), siguienteId: pa.siguienteId, mensajes: reg.mensajes.slice() });
+    e = s.estado;
+  };
+  const escribir = (nombre, posicion, texto) => {
+    e = api.escribirCampoPE(e, 'objetivoGeneral', String(posicion), texto);
+    const pa = e.datos.PE.parteA;
+    log.push({ nombre, resultado: null, mismo: false, objetivos: JSON.stringify(pa.objetivosGenerales), siguienteId: pa.siguienteId, mensajes: reg.mensajes.slice() });
+  };
+  dar('quitar con la lista vacía', 'quitar', OG);
+  ['Crecer en ventas', 'Mejorar la calidad', 'Reducir costos', 'Fortalecer la marca'].forEach((texto, k) => {
+    dar('agregar ' + (k + 1), 'agregar', OG);
+    escribir('escribir ' + (k + 1), k, texto);
+  });
+  reg.respuesta = false;
+  dar('quitar cancelado', 'quitar', OG);
+  reg.respuesta = true;
+  dar('quitar confirmado', 'quitar', OG);
+  dar('agregar tras quitar', 'agregar', OG);
+  escribir('escribir tras quitar', 3, 'Fortalecer la marca');
+  reg.respuesta = false;
+  dar('eliminar cancelado', 'eliminar', { tipo: 'objetivoGeneral', indice: '1' });
+  reg.respuesta = true;
+  dar('eliminar confirmado', 'eliminar', { tipo: 'objetivoGeneral', indice: 1 });
+  return log;
+}
+
+prueba('X.114', 'Constantes de A1 y A2: el máximo, los textos, el tipo de lista y las etiquetas por defecto (CD77 y CD78)', (esperar) => {
+  // (a) El máximo.
+  exactoPI(esperar, app7.MAXIMO_OBJETIVOS_GENERALES_PE, 50, '(a) el máximo de objetivos generales');
+  // (b) Los textos, con su JSON escrito a mano, y las tres frases por separado.
+  const TEXTOS_JSON = '{"confirmarEliminarObjetivo":"¿Está seguro que desea eliminar el Objetivo?","confirmarBorrarIdentidad":"Todos los datos serán borrados y no podrán recuperarse\\n¿Desea Continuar?","maximoObjetivosGenerales":"Se llegó al número máximo de Objetivos Generales","errorFechaFundacion":"La fecha de fundación no existe en el calendario."}';
+  exactoPI(esperar, JSON.stringify(app7.TEXTOS_PE), TEXTOS_JSON, '(b) JSON de TEXTOS_PE');
+  exactoPI(esperar, Object.isFrozen(app7.TEXTOS_PE), true, '(b) TEXTOS_PE está congelado');
+  exactoPI(esperar, app7.TEXTOS_PE.confirmarEliminarObjetivo, '¿Está seguro que desea eliminar el Objetivo?', '(b) la confirmación de eliminar');
+  exactoPI(esperar, app7.TEXTOS_PE.confirmarBorrarIdentidad.split('\n').length - 1, 1, '(b) la confirmación de borrar tiene exactamente un salto de línea');
+  exactoPI(esperar, app7.TEXTOS_PE.confirmarBorrarIdentidad.split('\n'), ['Todos los datos serán borrados y no podrán recuperarse', '¿Desea Continuar?'], '(b) las dos partes de la confirmación de borrar');
+  // (c) El tipo de lista.
+  const TIPOS_JSON = '{"objetivoGeneral":{"lista":"objetivosGenerales","maximo":50,"confirmacion":"¿Está seguro que desea eliminar el Objetivo?","mensajeMaximo":"Se llegó al número máximo de Objetivos Generales"}}';
+  exactoPI(esperar, JSON.stringify(app7.TIPOS_LISTA_PE), TIPOS_JSON, '(c) JSON de TIPOS_LISTA_PE');
+  exactoPI(esperar, [Object.isFrozen(app7.TIPOS_LISTA_PE), Object.isFrozen(app7.TIPOS_LISTA_PE.objetivoGeneral)], [true, true], '(c) el objeto y el valor interno están congelados');
+  exactoPI(esperar, [app7.TIPOS_LISTA_PE.objetivoGeneral.confirmacion === app7.TEXTOS_PE.confirmarEliminarObjetivo, app7.TIPOS_LISTA_PE.objetivoGeneral.mensajeMaximo === app7.TEXTOS_PE.maximoObjetivosGenerales], [true, true], '(c) la confirmación y el mensaje de máximo son los de TEXTOS_PE');
+  // (d) Las etiquetas por defecto.
+  const ETIQUETAS_JSON = '{"institucion":"Institución o empresa:","siglas":"Siglas:","fechaFundacion":"Fecha de fundación:","cargo1":"Cargo 1:","cargo2":"Cargo 2:","cargo3":"Cargo 3:","direccion":"Dirección:","telefono":"Central telefónica:","web":"Web:","email":"E-Mail:","lema":"Lema:"}';
+  exactoPI(esperar, JSON.stringify(app7.ETIQUETAS_POR_DEFECTO_PE), ETIQUETAS_JSON, '(d) JSON de ETIQUETAS_POR_DEFECTO_PE');
+  exactoPI(esperar, Object.isFrozen(app7.ETIQUETAS_POR_DEFECTO_PE), true, '(d) las etiquetas por defecto están congeladas');
+  exactoPI(esperar, Object.keys(app7.ETIQUETAS_POR_DEFECTO_PE), ['institucion', 'siglas', 'fechaFundacion', 'cargo1', 'cargo2', 'cargo3', 'direccion', 'telefono', 'web', 'email', 'lema'], '(d) las claves, en el orden de CAMPOS_IDENTIDAD_PE');
+  exactoPI(esperar, Array.from(app7.CAMPOS_IDENTIDAD_PE), ['institucion', 'siglas', 'fechaFundacion', 'cargo1', 'cargo2', 'cargo3', 'direccion', 'telefono', 'web', 'email', 'lema'], '(d) CAMPOS_IDENTIDAD_PE');
+  exactoPI(esperar, Array.from(app7.ETIQUETAS_IDENTIDAD_PE).map((clave) => app7.ETIQUETAS_POR_DEFECTO_PE[clave]), ['Institución o empresa:', 'Cargo 1:', 'Cargo 2:', 'Cargo 3:'], '(d) los textos de las cuatro etiquetas renombrables');
+  // (e) Las acciones de los botones.
+  exactoPI(esperar, JSON.stringify(app7.ACCIONES_PE), '{"agregarPE":"agregar","quitarPE":"quitar","eliminarPE":"eliminar","borrarIdentidadPE":"borrarIdentidad"}', '(e) JSON de ACCIONES_PE');
+  exactoPI(esperar, Object.isFrozen(app7.ACCIONES_PE), true, '(e) ACCIONES_PE está congelado');
+});
+
+prueba('X.115', 'agregarElementoPE: el elemento vacío, los identificadores que no bajan, el máximo y los estados inválidos (CD77 y PA.1)', (esperar) => {
+  // (a) Con la limpia.
+  const e0 = congelarPE(estadoLimpioPE());
+  const antes0 = JSON.stringify(e0);
+  const r = app7.agregarElementoPE(e0, 'objetivoGeneral');
+  exactoPI(esperar, r !== e0, true, '(a) el resultado es otro objeto');
+  exactoPI(esperar, r.datos.PE.parteA.objetivosGenerales, [{ id: 1, texto: '' }], '(a) un objetivo con id 1 y texto vacío');
+  exactoPI(esperar, JSON.stringify(r.datos.PE.parteA.objetivosGenerales), '[{"id":1,"texto":""}]', '(a) JSON de la lista, con las claves id y texto en ese orden');
+  exactoPI(esperar, r.datos.PE.parteA.siguienteId, 2, '(a) siguienteId es 2');
+  exactoPI(esperar, app7.peValido(r.datos.PE.parteA), true, '(a) el resultado cumple peValido');
+  exactoPI(esperar, Object.keys(r.datos.PE.parteA), Object.keys(e0.datos.PE.parteA), '(a) las claves de la Parte A siguen en el mismo orden');
+  exactoPI(esperar, Object.keys(e0.datos.PE.parteA).filter((k) => k !== 'objetivosGenerales' && k !== 'siguienteId').every((k) => r.datos.PE.parteA[k] === e0.datos.PE.parteA[k]), true, '(a) las demás claves de la Parte A son los mismos objetos');
+  exactoPI(esperar, [r.datos !== e0.datos, r.datos.PE !== e0.datos.PE, r.datos.PE.parteA !== e0.datos.PE.parteA], [true, true, true], '(a) datos, datos.PE y la Parte A son objetos nuevos');
+  exactoPI(esperar, Object.keys(e0.datos).filter((k) => k !== 'PE').every((k) => r.datos[k] === e0.datos[k]) && Object.keys(r.datos).length === Object.keys(e0.datos).length, true, '(a) datos.BCG y las demás claves de datos son los mismos objetos');
+  exactoPI(esperar, JSON.stringify(e0) === antes0, true, '(a) el estado recibido no cambia');
+  // (b) Con dos objetivos y el siguienteId 31.
+  const eb = congelarPE(estadoObjetivosPE([{ id: 3, texto: 'Crecer' }, { id: 7, texto: 'Reducir' }], 31));
+  const rb = app7.agregarElementoPE(eb, 'objetivoGeneral');
+  exactoPI(esperar, JSON.stringify(rb.datos.PE.parteA.objetivosGenerales), '[{"id":3,"texto":"Crecer"},{"id":7,"texto":"Reducir"},{"id":31,"texto":""}]', '(b) la lista con el elemento nuevo al final');
+  exactoPI(esperar, rb.datos.PE.parteA.siguienteId, 32, '(b) siguienteId es 32');
+  exactoPI(esperar, [rb.datos.PE.parteA.objetivosGenerales !== eb.datos.PE.parteA.objetivosGenerales, rb.datos.PE.parteA.objetivosGenerales[0] === eb.datos.PE.parteA.objetivosGenerales[0], rb.datos.PE.parteA.objetivosGenerales[1] === eb.datos.PE.parteA.objetivosGenerales[1]], [true, true, true], '(b) la lista es un arreglo nuevo y los dos primeros elementos son los mismos objetos');
+  // (c) Los identificadores no bajan (CD3).
+  let e = estadoLimpioPE();
+  for (let k = 0; k < 3; k++) e = app7.agregarElementoPE(e, 'objetivoGeneral');
+  exactoPI(esperar, [e.datos.PE.parteA.objetivosGenerales.map((o) => o.id), e.datos.PE.parteA.siguienteId], [[1, 2, 3], 4], '(c) tres veces: ids 1, 2 y 3 y siguienteId 4');
+  e = app7.quitarElemento(e, 'objetivoGeneral', 2);
+  exactoPI(esperar, [e.datos.PE.parteA.objetivosGenerales.map((o) => o.id), e.datos.PE.parteA.siguienteId], [[1, 2], 4], '(c) tras quitar el tercero: ids 1 y 2 y siguienteId 4');
+  e = app7.agregarElementoPE(e, 'objetivoGeneral');
+  exactoPI(esperar, [e.datos.PE.parteA.objetivosGenerales.map((o) => o.id), e.datos.PE.parteA.siguienteId], [[1, 2, 4], 5], '(c) otro agregar: ids 1, 2 y 4 y siguienteId 5');
+  // (d) El máximo.
+  const lista = (n) => { const l = []; for (let k = 1; k <= n; k++) l.push({ id: k, texto: '' }); return l; };
+  const e49 = estadoObjetivosPE(lista(49), 50);
+  const r49 = app7.agregarElementoPE(e49, 'objetivoGeneral');
+  exactoPI(esperar, [r49.datos.PE.parteA.objetivosGenerales.length, r49.datos.PE.parteA.objetivosGenerales[49], r49.datos.PE.parteA.siguienteId], [50, { id: 50, texto: '' }, 51], '(d) con 49 se llega a 50, el último con id 50 y siguienteId 51');
+  const e50 = estadoObjetivosPE(lista(50), 51);
+  exactoPI(esperar, app7.agregarElementoPE(e50, 'objetivoGeneral') === e50, true, '(d) con 50 devuelve el mismo objeto');
+  // (e) Un siguienteId que no es un entero mayor o igual que 1.
+  [0, -1, 1.5, '3', null, NaN, Infinity, true].forEach((valor) => {
+    const malo = estadoObjetivosPE([], valor);
+    let salida = null;
+    let error = null;
+    try { salida = app7.agregarElementoPE(malo, 'objetivoGeneral'); } catch (x) { error = x; }
+    exactoPI(esperar, [error === null ? null : error.message, salida === malo], [null, true], '(e) con siguienteId ' + String(valor) + ' devuelve el mismo objeto');
+  });
+  // (f) Estados inválidos.
+  estadosInvalidosPE().forEach((invalido, k) => {
+    let salida = 'sin llamar';
+    let error = null;
+    try { salida = app7.agregarElementoPE(invalido, 'objetivoGeneral'); } catch (x) { error = x; }
+    exactoPI(esperar, [error === null ? null : error.message, salida === invalido], [null, true], '(f) el estado inválido número ' + k + ' devuelve el mismo valor');
+  });
+  // (g) Un tipo desconocido lanza, antes de mirar el estado.
+  ['otro', '', undefined, null, 5, 'constructor', '__proto__', 'toString', 'hasOwnProperty', 'objetivosGenerales'].forEach((tipo) => {
+    [estadoLimpioPE(), undefined].forEach((estadoPrueba) => {
+      const mensaje = lanzaPE(() => app7.agregarElementoPE(estadoPrueba, tipo));
+      exactoPI(esperar, typeof mensaje === 'string' && mensaje.startsWith('agregarElementoPE: '), true, '(g) el tipo ' + String(tipo) + (estadoPrueba === undefined ? ' con estado undefined' : '') + ' lanza con el prefijo');
+    });
+  });
+  // (g2) Un valor que no es texto pero que se convierte en un tipo válido también lanza.
+  [['objetivoGeneral'], { toString() { return 'objetivoGeneral'; } }, new String('objetivoGeneral')].forEach((tipo, k) => {
+    const mensaje = lanzaPE(() => app7.agregarElementoPE(estadoLimpioPE(), tipo));
+    exactoPI(esperar, typeof mensaje === 'string' && mensaje.startsWith('agregarElementoPE: '), true, '(g2) el tipo que no es texto número ' + k + ' lanza con el prefijo');
+  });
+  // (h) No lee la variable global.
+  const otro = app7.estadoVacio();
+  otro.matrizActiva = 'MPC';
+  app7.fijarEstado(otro);
+  const globalAntes = JSON.stringify(app7.leerEstado());
+  const rh = app7.agregarElementoPE(estadoLimpioPE(), 'objetivoGeneral');
+  exactoPI(esperar, [JSON.stringify(rh.datos.PE.parteA.objetivosGenerales), JSON.stringify(app7.leerEstado()) === globalAntes, app7.leerEstado() === otro], ['[{"id":1,"texto":""}]', true, true], '(h) el resultado es el de su argumento y el estado global no cambia');
+  app7.fijarEstado(null);
+});
+
+prueba('X.116', 'escribirCampoPE: el texto tal como se escribe, las posiciones inválidas y las listas blancas (CD80, D9 y PA.1)', (esperar) => {
+  const A = congelarPE(estadoObjetivosPE([{ id: 3, texto: 'Crecer' }, { id: 7, texto: 'Reducir' }], 31));
+  const jsonA = JSON.stringify(A);
+  const limpia = congelarPE(estadoLimpioPE());
+  // (a) Un objetivo, por posición en texto y en número.
+  ['0', 0].forEach((posicion) => {
+    const r = app7.escribirCampoPE(A, 'objetivoGeneral', posicion, TEXTO_PA1);
+    const lista = r.datos.PE.parteA.objetivosGenerales;
+    exactoPI(esperar, JSON.stringify(lista[0]), JSON.stringify({ id: 3, texto: TEXTO_PA1 }), '(a) el elemento 0 con la posición ' + JSON.stringify(posicion));
+    exactoPI(esperar, [lista[0].texto === TEXTO_PA1, lista[1] === A.datos.PE.parteA.objetivosGenerales[1], lista !== A.datos.PE.parteA.objetivosGenerales, r !== A], [true, true, true, true], '(a) el texto exacto, el otro elemento es el mismo objeto, la lista y el estado son nuevos (posición ' + JSON.stringify(posicion) + ')');
+    exactoPI(esperar, JSON.stringify(A) === jsonA, true, '(a) el estado recibido no cambia');
+  });
+  const r1 = app7.escribirCampoPE(A, 'objetivoGeneral', '1', TEXTO_PA1);
+  exactoPI(esperar, [JSON.stringify(r1.datos.PE.parteA.objetivosGenerales), r1.datos.PE.parteA.objetivosGenerales[0] === A.datos.PE.parteA.objetivosGenerales[0]], [JSON.stringify([{ id: 3, texto: 'Crecer' }, { id: 7, texto: TEXTO_PA1 }]), true], '(a) con "1" cambia el elemento 1 y no el 0');
+  // (b) Se guarda tal cual.
+  ['  \t\n ', '', 'a'.repeat(5000)].forEach((texto) => {
+    const r = app7.escribirCampoPE(A, 'objetivoGeneral', '0', texto);
+    exactoPI(esperar, r.datos.PE.parteA.objetivosGenerales[0].texto === texto, true, '(b) se guarda tal cual el texto de largo ' + texto.length);
+  });
+  const igualTexto = app7.escribirCampoPE(A, 'objetivoGeneral', '0', 'Crecer');
+  exactoPI(esperar, [igualTexto !== A, JSON.stringify(igualTexto) === jsonA], [true, true], '(b) escribir un texto igual al guardado da un objeto nuevo con el mismo JSON');
+  ['  \t\n ', '', ' Rector: ', TEXTO_PA1, 'a'.repeat(5000)].forEach((texto) => {
+    const ri = app7.escribirCampoPE(limpia, 'identidad', 'siglas', texto);
+    const re = app7.escribirCampoPE(limpia, 'etiqueta', 'cargo1', texto);
+    exactoPI(esperar, [ri.datos.PE.parteA.identidad.siglas === texto, re.datos.PE.parteA.identidad.etiquetas.cargo1 === texto], [true, true], '(b) la identidad y la etiqueta guardan tal cual el texto de largo ' + texto.length);
+  });
+  [['identidad', 'siglas'], ['etiqueta', 'cargo1']].forEach(([grupo, clave]) => {
+    const igualId = app7.escribirCampoPE(limpia, grupo, clave, '');
+    exactoPI(esperar, [igualId !== limpia, JSON.stringify(igualId) === JSON.stringify(limpia)], [true, true], '(b) escribir en ' + grupo + ' un texto igual al guardado da un objeto nuevo con el mismo JSON');
+  });
+  // (c) Posición inválida.
+  [-1, -2, -100, '-1', 2, 3, '2', 1.5, '1.5', '01', ' 1', '1 ', 'x', '', null, undefined, true, [], [1], ['1'], {}, { toString() { return '0'; } }, new String('1'), 9007199254740993, NaN, Infinity, -Infinity].forEach((posicion, k) => {
+    exactoPI(esperar, app7.escribirCampoPE(A, 'objetivoGeneral', posicion, 'x') === A, true, '(c) la posición inválida número ' + k + ' devuelve el mismo objeto');
+  });
+  // (d) Un valor que no es texto.
+  [5, null, undefined, true, [], ['a'], {}].forEach((valor, k) => {
+    exactoPI(esperar, [app7.escribirCampoPE(A, 'objetivoGeneral', '0', valor) === A, app7.escribirCampoPE(limpia, 'identidad', 'siglas', valor) === limpia, app7.escribirCampoPE(limpia, 'etiqueta', 'cargo1', valor) === limpia], [true, true, true], '(d) el valor que no es texto número ' + k + ' devuelve el mismo objeto');
+  });
+  // (e) Los once campos de la identidad.
+  ['institucion', 'siglas', 'fechaFundacion', 'cargo1', 'cargo2', 'cargo3', 'direccion', 'telefono', 'web', 'email', 'lema'].forEach((clave) => {
+    const r = app7.escribirCampoPE(limpia, 'identidad', clave, 'x');
+    const esperada = parteAVaciaLiteralPE().identidad;
+    esperada[clave] = 'x';
+    exactoPI(esperar, JSON.stringify(r.datos.PE.parteA.identidad), JSON.stringify(esperada), '(e) el campo ' + clave + ': la identidad con solo esa clave en "x" y las claves en su orden');
+    exactoPI(esperar, [r.datos.PE.parteA.identidad.etiquetas === limpia.datos.PE.parteA.identidad.etiquetas, r.datos.PE.parteA.identidad !== limpia.datos.PE.parteA.identidad], [true, true], '(e) el campo ' + clave + ': las etiquetas son el mismo objeto y la identidad es nueva');
+  });
+  // (f) Claves no permitidas en la identidad.
+  ['etiquetas', 'siguienteId', '__proto__', 'constructor', 'toString', 'hasOwnProperty', '', 5, null, undefined].forEach((clave, k) => {
+    exactoPI(esperar, app7.escribirCampoPE(limpia, 'identidad', clave, 'x') === limpia, true, '(f) la clave no permitida número ' + k + ' devuelve el mismo objeto');
+  });
+  // (g) Las cuatro etiquetas.
+  ['institucion', 'cargo1', 'cargo2', 'cargo3'].forEach((clave) => {
+    const r = app7.escribirCampoPE(limpia, 'etiqueta', clave, 'Rector:');
+    const esperadas = { institucion: '', cargo1: '', cargo2: '', cargo3: '' };
+    esperadas[clave] = 'Rector:';
+    exactoPI(esperar, JSON.stringify(r.datos.PE.parteA.identidad.etiquetas), JSON.stringify(esperadas), '(g) la etiqueta ' + clave + ': solo esa en "Rector:"');
+    const identidad = JSON.parse(JSON.stringify(r.datos.PE.parteA.identidad));
+    delete identidad.etiquetas;
+    const identidadLimpia = parteAVaciaLiteralPE().identidad;
+    delete identidadLimpia.etiquetas;
+    exactoPI(esperar, JSON.stringify(identidad), JSON.stringify(identidadLimpia), '(g) la etiqueta ' + clave + ': los once campos conservan sus valores');
+  });
+  ['siglas', 'fechaFundacion', 'lema', 'constructor', '', undefined].forEach((clave, k) => {
+    exactoPI(esperar, app7.escribirCampoPE(limpia, 'etiqueta', clave, 'x') === limpia, true, '(g) la clave de etiqueta no permitida número ' + k + ' devuelve el mismo objeto');
+  });
+  // (h) Grupo desconocido.
+  ['otro', 'mision', '', 'objetivoGeneral ', 'Identidad', 'identidades', 'etiquetas', 'objetivosGenerales', 'Etiqueta', ['identidad'], undefined, null, 5].forEach((grupo, k) => {
+    exactoPI(esperar, [app7.escribirCampoPE(A, grupo, '0', 'x') === A, app7.escribirCampoPE(limpia, grupo, 'siglas', 'x') === limpia], [true, true], '(h) el grupo desconocido número ' + k + ' devuelve el mismo objeto');
+  });
+  // (i) Estado inválido.
+  estadosInvalidosPE().forEach((invalido, k) => {
+    ['objetivoGeneral', 'identidad', 'etiqueta'].forEach((grupo) => {
+      let salida = 'sin llamar';
+      let error = null;
+      try { salida = app7.escribirCampoPE(invalido, grupo, grupo === 'objetivoGeneral' ? '0' : (grupo === 'identidad' ? 'siglas' : 'cargo1'), 'x'); } catch (x) { error = x; }
+      exactoPI(esperar, [error === null ? null : error.message, salida === invalido], [null, true], '(i) el estado inválido número ' + k + ' con el grupo ' + grupo + ' devuelve el mismo valor');
+    });
+  });
+  // (j) Escribir en un grupo no modifica los otros.
+  const rj = app7.escribirCampoPE(A, 'objetivoGeneral', '0', 'z');
+  exactoPI(esperar, [rj.datos.PE.parteA.identidad === A.datos.PE.parteA.identidad, rj.datos.PE.parteA.identidad.etiquetas === A.datos.PE.parteA.identidad.etiquetas, rj.datos.PE.parteA.siguienteId], [true, true, 31], '(j) tras escribir un objetivo, la identidad, las etiquetas y siguienteId siguen igual');
+  const rk = app7.escribirCampoPE(A, 'identidad', 'siglas', 'z');
+  exactoPI(esperar, rk.datos.PE.parteA.objetivosGenerales === A.datos.PE.parteA.objetivosGenerales, true, '(j) tras escribir un campo de la identidad, los objetivos son el mismo objeto');
+  // (k) Las claves que la función no conoce se conservan: las del objetivo, las de datos.PE y las de la raíz, en su orden.
+  const conExtra = JSON.parse(JSON.stringify(A));
+  conExtra.datos.PE = Object.assign({ otraClave: { x: 1 } }, conExtra.datos.PE);
+  conExtra.datos.PE.parteA.objetivosGenerales[0].nota = 'n';
+  congelarPE(conExtra);
+  [['objetivoGeneral', '0', 'z'], ['identidad', 'siglas', 'z'], ['etiqueta', 'cargo1', 'z']].forEach(([grupo, clave, valor]) => {
+    const re = app7.escribirCampoPE(conExtra, grupo, clave, valor);
+    exactoPI(esperar, [re.datos.PE.otraClave === conExtra.datos.PE.otraClave, Object.keys(re), Object.keys(re.datos), Object.keys(re.datos.PE), Object.keys(re.datos.PE.parteA)], [true, Object.keys(conExtra), Object.keys(conExtra.datos), Object.keys(conExtra.datos.PE), Object.keys(conExtra.datos.PE.parteA)], '(k) con el grupo ' + grupo + ' se conservan las claves de la raíz, de datos, de datos.PE y de la Parte A');
+  });
+  exactoPI(esperar, JSON.stringify(app7.escribirCampoPE(conExtra, 'objetivoGeneral', '0', 'z').datos.PE.parteA.objetivosGenerales[0]), JSON.stringify({ id: 3, texto: 'z', nota: 'n' }), '(k) el objetivo escrito conserva una clave que no conoce');
+});
+
+prueba('X.117', 'borrarIdentidadPE y etiquetaIdentidadPE: el borrado de los once campos y las cuatro etiquetas (CD78 y PA.2)', (esperar) => {
+  // (a) Borrar con la rica.
+  const rica = congelarPE(conParteAPE(parteARicaPE()));
+  const jsonRica = JSON.stringify(rica);
+  const r = app7.borrarIdentidadPE(rica);
+  exactoPI(esperar, JSON.stringify(r.datos.PE.parteA.identidad), JSON.stringify(parteAVaciaLiteralPE().identidad), '(a) la identidad es la de la Parte A limpia');
+  exactoPI(esperar, JSON.stringify(r.datos.PE.parteA.identidad), '{"institucion":"","siglas":"","fechaFundacion":"","cargo1":"","cargo2":"","cargo3":"","direccion":"","telefono":"","web":"","email":"","lema":"","etiquetas":{"institucion":"","cargo1":"","cargo2":"","cargo3":""}}', '(a) los once campos y las cuatro etiquetas vacíos, en ese orden');
+  exactoPI(esperar, [r !== rica, r.datos.PE.parteA.identidad !== rica.datos.PE.parteA.identidad], [true, true], '(a) el estado y la identidad son nuevos');
+  exactoPI(esperar, Object.keys(r.datos.PE.parteA), Object.keys(rica.datos.PE.parteA), '(a) las claves de la Parte A siguen en el mismo orden');
+  exactoPI(esperar, Object.keys(rica.datos.PE.parteA).filter((k) => k !== 'identidad').every((k) => r.datos.PE.parteA[k] === rica.datos.PE.parteA[k]), true, '(a) las demás claves de la Parte A son los mismos objetos o valores');
+  exactoPI(esperar, [r.datos.PE.parteA.siguienteId, r.datos.PE.parteA.etapaActiva, r.datos.PE.parteA.objetivosGenerales === rica.datos.PE.parteA.objetivosGenerales, r.datos.PE.parteA.mision === rica.datos.PE.parteA.mision], [31, 11, true, true], '(a) siguienteId, etapaActiva, los objetivos y la misión no cambian');
+  exactoPI(esperar, JSON.stringify(rica) === jsonRica, true, '(a) el estado recibido no cambia');
+  // (b) Estado inválido.
+  estadosInvalidosPE().forEach((invalido, k) => {
+    let salida = 'sin llamar';
+    let error = null;
+    try { salida = app7.borrarIdentidadPE(invalido); } catch (x) { error = x; }
+    exactoPI(esperar, [error === null ? null : error.message, salida === invalido], [null, true], '(b) el estado inválido número ' + k + ' devuelve el mismo valor');
+  });
+  // (c) Dos llamadas dan identidades distintas.
+  const r1 = app7.borrarIdentidadPE(rica);
+  const r2 = app7.borrarIdentidadPE(rica);
+  exactoPI(esperar, [r1.datos.PE.parteA.identidad !== r2.datos.PE.parteA.identidad, JSON.stringify(r1.datos.PE.parteA.identidad) === JSON.stringify(r2.datos.PE.parteA.identidad)], [true, true], '(c) dos llamadas dan identidades distintas con el mismo JSON');
+  // (d) etiquetaIdentidadPE, caso por caso.
+  const et = app7.etiquetaIdentidadPE;
+  const caso = (identidad, clave, esperado, detalle) => exactoPI(esperar, et(identidad, clave), esperado, '(d) ' + detalle);
+  caso({ etiquetas: { cargo1: 'Rector:' } }, 'cargo1', 'Rector:', 'la etiqueta guardada');
+  caso({ etiquetas: { cargo1: '' } }, 'cargo1', 'Cargo 1:', 'vacía da el texto por defecto');
+  caso({ etiquetas: { cargo1: '   ' } }, 'cargo1', 'Cargo 1:', 'de espacios da el texto por defecto');
+  caso({ etiquetas: { cargo1: '\t\n\r ' } }, 'cargo1', 'Cargo 1:', 'de tabulación, salto y retorno da el texto por defecto');
+  caso({ etiquetas: { cargo1: ' Rector ' } }, 'cargo1', ' Rector ', 'tal cual, con sus espacios');
+  [5, null, true, [], {}].forEach((valor, k) => caso({ etiquetas: { cargo1: valor } }, 'cargo1', 'Cargo 1:', 'la etiqueta guardada que no es texto número ' + k));
+  caso({}, 'institucion', 'Institución o empresa:', 'sin etiquetas');
+  caso(undefined, 'cargo2', 'Cargo 2:', 'identidad undefined');
+  caso(null, 'cargo3', 'Cargo 3:', 'identidad null');
+  caso(5, 'cargo3', 'Cargo 3:', 'identidad 5');
+  caso('x', 'cargo3', 'Cargo 3:', 'identidad "x"');
+  caso([], 'cargo3', 'Cargo 3:', 'identidad []');
+  caso({ etiquetas: null }, 'cargo1', 'Cargo 1:', 'etiquetas null');
+  caso({ etiquetas: { siglas: 'Otra' } }, 'siglas', 'Siglas:', 'una clave no renombrable ignora la etiqueta guardada');
+  caso({ etiquetas: { fechaFundacion: 'F', lema: 'L' } }, 'fechaFundacion', 'Fecha de fundación:', 'la fecha ignora la etiqueta guardada');
+  caso({ etiquetas: { fechaFundacion: 'F', lema: 'L' } }, 'lema', 'Lema:', 'el lema ignora la etiqueta guardada');
+  ['otra', '', 'constructor', '__proto__', 'toString', 5, null, undefined].forEach((clave, k) => caso({ etiquetas: { cargo1: 'Rector:' } }, clave, '', 'la clave desconocida número ' + k + ' da ""'));
+  const limpiaId = parteAVaciaLiteralPE().identidad;
+  exactoPI(esperar, CLAVES_IDENTIDAD_PE.map((clave) => et(limpiaId, clave)), ['Institución o empresa:', 'Siglas:', 'Fecha de fundación:', 'Cargo 1:', 'Cargo 2:', 'Cargo 3:', 'Dirección:', 'Central telefónica:', 'Web:', 'E-Mail:', 'Lema:'], '(d) los once textos por defecto con la identidad limpia');
+});
+
+prueba('X.118', 'accionPE: la secuencia completa de PA.1, el máximo, las confirmaciones y las acciones desconocidas (CD77 y CD81)', (esperar) => {
+  // (a) La secuencia de PA.1.
+  const log = secuenciaPA1PE(app7);
+  const paso = (nombre) => log.filter((p) => p.nombre === nombre)[0];
+  exactoPI(esperar, [paso('quitar con la lista vacía').resultado, paso('quitar con la lista vacía').mismo, paso('quitar con la lista vacía').mensajes], ['sinElementos', true, []], '(a) "−" con la lista vacía: sinElementos, el mismo estado y ninguna confirmación');
+  [1, 2, 3, 4].forEach((n) => {
+    exactoPI(esperar, [paso('agregar ' + n).resultado, paso('agregar ' + n).mismo, paso('agregar ' + n).mensajes], ['agregado', false, []], '(a) "+" número ' + n + ': agregado, un estado nuevo y ninguna confirmación');
+  });
+  exactoPI(esperar, [paso('escribir 4').objetivos, paso('escribir 4').siguienteId, paso('escribir 4').mensajes], ['[{"id":1,"texto":"Crecer en ventas"},{"id":2,"texto":"Mejorar la calidad"},{"id":3,"texto":"Reducir costos"},{"id":4,"texto":"Fortalecer la marca"}]', 5, []], '(a) los cuatro objetivos escritos, siguienteId 5 y ninguna confirmación');
+  exactoPI(esperar, [paso('quitar cancelado').resultado, paso('quitar cancelado').mismo, paso('quitar cancelado').mensajes], ['cancelado', true, ['¿Está seguro que desea eliminar el Objetivo?']], '(a) "−" cancelado: el mismo estado y el único mensaje es la confirmación');
+  exactoPI(esperar, [paso('quitar confirmado').resultado, paso('quitar confirmado').objetivos, paso('quitar confirmado').siguienteId], ['quitado', '[{"id":1,"texto":"Crecer en ventas"},{"id":2,"texto":"Mejorar la calidad"},{"id":3,"texto":"Reducir costos"}]', 5], '(a) "−" confirmado: quedan los tres primeros y siguienteId 5');
+  exactoPI(esperar, [paso('agregar tras quitar').resultado, paso('escribir tras quitar').objetivos, paso('escribir tras quitar').siguienteId], ['agregado', '[{"id":1,"texto":"Crecer en ventas"},{"id":2,"texto":"Mejorar la calidad"},{"id":3,"texto":"Reducir costos"},{"id":5,"texto":"Fortalecer la marca"}]', 6], '(a) "+" tras quitar: ids 1, 2, 3 y 5 y siguienteId 6');
+  exactoPI(esperar, [paso('eliminar cancelado').resultado, paso('eliminar cancelado').mismo], ['cancelado', true], '(a) "Eliminar" cancelado: el mismo estado');
+  exactoPI(esperar, [paso('eliminar confirmado').resultado, paso('eliminar confirmado').objetivos, paso('eliminar confirmado').siguienteId], ['quitado', '[{"id":1,"texto":"Crecer en ventas"},{"id":3,"texto":"Reducir costos"},{"id":5,"texto":"Fortalecer la marca"}]', 6], '(a) "Eliminar" confirmado: quedan los ids 1, 3 y 5 y siguienteId 6');
+  exactoPI(esperar, log[log.length - 1].mensajes, ['¿Está seguro que desea eliminar el Objetivo?', '¿Está seguro que desea eliminar el Objetivo?', '¿Está seguro que desea eliminar el Objetivo?', '¿Está seguro que desea eliminar el Objetivo?'], '(a) las cuatro confirmaciones del flujo son todas la de eliminar');
+  // (b) El máximo.
+  const reg = registroPE(true);
+  let e = estadoLimpioPE();
+  for (let k = 0; k < 49; k++) e = app7.accionPE(e, 'agregar', OG, reg.confirmar).estado;
+  exactoPI(esperar, [e.datos.PE.parteA.objetivosGenerales.length, e.datos.PE.parteA.siguienteId], [49, 50], '(b) 49 veces "agregar" da 49 objetivos y siguienteId 50');
+  const s50 = app7.accionPE(e, 'agregar', OG, reg.confirmar);
+  exactoPI(esperar, [s50.resultado, s50.estado.datos.PE.parteA.objetivosGenerales.length, s50.estado.datos.PE.parteA.objetivosGenerales[49], s50.estado.datos.PE.parteA.siguienteId], ['agregado', 50, { id: 50, texto: '' }, 51], '(b) la vez 50 agrega: 50 elementos, el último con id 50 y siguienteId 51');
+  const sMax = app7.accionPE(s50.estado, 'agregar', OG, reg.confirmar);
+  exactoPI(esperar, [sMax.resultado, sMax.estado === s50.estado, reg.mensajes], ['maximo', true, []], '(b) otra vez "agregar" da maximo, el mismo estado y ninguna confirmación');
+  const sQuita = app7.accionPE(s50.estado, 'quitar', OG, reg.confirmar);
+  exactoPI(esperar, [sQuita.resultado, sQuita.estado.datos.PE.parteA.objetivosGenerales.length, sQuita.estado.datos.PE.parteA.siguienteId], ['quitado', 49, 51], '(b) "quitar" confirmado deja 49 y siguienteId sigue en 51');
+  const sOtra = app7.accionPE(sQuita.estado, 'agregar', OG, reg.confirmar);
+  exactoPI(esperar, [sOtra.resultado, sOtra.estado.datos.PE.parteA.objetivosGenerales.length, sOtra.estado.datos.PE.parteA.objetivosGenerales[49], sOtra.estado.datos.PE.parteA.siguienteId], ['agregado', 50, { id: 51, texto: '' }, 52], '(b) "agregar" de nuevo: 50 elementos, el último con id 51 y siguienteId 52');
+  // (c) borrarIdentidad.
+  const conDatos = conParteAPE(modificarPE((pa) => { pa.identidad.siglas = 'IDS'; pa.identidad.etiquetas.cargo1 = 'Rector:'; pa.objetivosGenerales = [{ id: 1, texto: 'Crecer' }]; pa.siguienteId = 2; }));
+  const regNo = registroPE(false);
+  const sNo = app7.accionPE(conDatos, 'borrarIdentidad', undefined, regNo.confirmar);
+  exactoPI(esperar, [sNo.resultado, sNo.estado === conDatos, regNo.mensajes], ['cancelado', true, ['Todos los datos serán borrados y no podrán recuperarse\n¿Desea Continuar?']], '(c) borrar cancelado: el mismo estado y el único mensaje es el de la confirmación de borrar');
+  const regSi = registroPE(true);
+  const sSi = app7.accionPE(conDatos, 'borrarIdentidad', undefined, regSi.confirmar);
+  exactoPI(esperar, [sSi.resultado, JSON.stringify(sSi.estado.datos.PE.parteA.identidad), sSi.estado.datos.PE.parteA.objetivosGenerales === conDatos.datos.PE.parteA.objetivosGenerales], ['borrado', JSON.stringify(parteAVaciaLiteralPE().identidad), true], '(c) borrar confirmado: la identidad limpia y el mismo arreglo de objetivos');
+  exactoPI(esperar, regSi.mensajes, ['Todos los datos serán borrados y no podrán recuperarse\n¿Desea Continuar?'], '(c) la confirmación se pidió una sola vez');
+  // (d) Las acciones desconocidas, sin confirmación y con el mismo estado.
+  const cuatro = estadoObjetivosPE([{ id: 1, texto: 'a' }, { id: 2, texto: 'b' }, { id: 3, texto: 'c' }, { id: 4, texto: 'd' }], 5);
+  const desconocida = (estadoPrueba, accion, argumentos, detalle) => {
+    const regD = registroPE(true);
+    let s = null;
+    const error = lanzaPE(() => { s = app7.accionPE(estadoPrueba, accion, argumentos, regD.confirmar); });
+    exactoPI(esperar, [error, s === null ? null : [s.resultado, s.estado === estadoPrueba], regD.mensajes], [null, ['desconocida', true], []], '(d) ' + detalle);
+  };
+  ['xx', '', undefined, null, 5, 'Agregar'].forEach((accion, k) => desconocida(cuatro, accion, OG, 'la acción desconocida número ' + k));
+  ['borrar', 'Quitar', 'ELIMINAR', 'quitarPE', 'agregarPE', 'eliminarPE', 'borrarIdentidadPE', 'constructor', '__proto__', 'toString', ['eliminar'], ['agregar']].forEach((accion, k) => {
+    desconocida(cuatro, accion, OG, 'la acción parecida número ' + k + ' con el tipo válido');
+    desconocida(cuatro, accion, { tipo: 'objetivoGeneral', indice: 0 }, 'la acción parecida número ' + k + ' con el tipo y el índice válidos');
+  });
+  ['otro', '', undefined, 'constructor', '__proto__'].forEach((tipo, k) => desconocida(cuatro, 'agregar', { tipo }, 'el tipo desconocido número ' + k + ' con "agregar"'));
+  [9, -1, '01', 'x', null, undefined, 4, '4', 5, '5', 1.5, true, [], {}, -4].forEach((indice, k) => desconocida(cuatro, 'eliminar', { tipo: 'objetivoGeneral', indice }, 'el índice inválido número ' + k + ' con "eliminar"'));
+  desconocida(cuatro, 'eliminar', { tipo: 'objetivoGeneral' }, '"eliminar" sin índice');
+  desconocida(cuatro, 'quitar', null, '"quitar" con argumentos null');
+  desconocida(cuatro, 'quitar', undefined, '"quitar" con argumentos undefined');
+  estadosInvalidosPE().forEach((invalido, k) => {
+    ['agregar', 'quitar', 'eliminar', 'borrarIdentidad', 'xx'].forEach((accion) => desconocida(invalido, accion, { tipo: 'objetivoGeneral', indice: 0 }, 'el estado inválido número ' + k + ' con ' + accion));
+  });
+  // (d2) Un siguienteId que no es un entero mayor o igual que 1 deja pasar peValido, pero agregar no cambia nada y no se declara agregado.
+  [0, -1, 1.5, NaN, Infinity].forEach((valor) => {
+    const malo = estadoObjetivosPE([], valor);
+    desconocida(malo, 'agregar', OG, 'agregar con siguienteId ' + String(valor));
+  });
+  // (e) La confirmación es estricta.
+  const uno = estadoObjetivosPE([{ id: 1, texto: 'a' }], 2);
+  [1, 'true', {}, undefined, null, false].forEach((respuesta, k) => {
+    const regE = registroPE(respuesta);
+    const s = app7.accionPE(uno, 'quitar', OG, regE.confirmar);
+    exactoPI(esperar, [s.resultado, s.estado === uno, regE.mensajes.length], ['cancelado', true, 1], '(e) quitar con la respuesta número ' + k + ' cancela');
+    const sb = app7.accionPE(conDatos, 'borrarIdentidad', undefined, regE.confirmar);
+    exactoPI(esperar, [sb.resultado, sb.estado === conDatos], ['cancelado', true], '(e) borrar con la respuesta número ' + k + ' cancela');
+  });
+  [undefined, null, 5, 'x'].forEach((noFuncion, k) => {
+    let s = null;
+    const error = lanzaPE(() => { s = app7.accionPE(uno, 'quitar', OG, noFuncion); });
+    exactoPI(esperar, [error, s === null ? null : [s.resultado, s.estado === uno]], [null, ['cancelado', true]], '(e) quitar con una confirmación que no es función número ' + k + ' cancela sin lanzar');
+    let sb = null;
+    const errorB = lanzaPE(() => { sb = app7.accionPE(conDatos, 'borrarIdentidad', undefined, noFuncion); });
+    exactoPI(esperar, [errorB, sb === null ? null : [sb.resultado, sb.estado === conDatos]], [null, ['cancelado', true]], '(e) borrar con una confirmación que no es función número ' + k + ' cancela sin lanzar');
+  });
+  exactoPI(esperar, app7.accionPE(uno, 'quitar', OG, () => true).resultado, 'quitado', '(e) con una función que devuelve true quita');
+  exactoPI(esperar, app7.accionPE(conDatos, 'borrarIdentidad', undefined, () => true).resultado, 'borrado', '(e) con una función que devuelve true borra');
+  // (f) Pureza.
+  const congelado = congelarPE(estadoObjetivosPE([{ id: 1, texto: 'a' }, { id: 2, texto: 'b' }], 3));
+  const jsonCongelado = JSON.stringify(congelado);
+  [['agregar', OG], ['quitar', OG], ['eliminar', { tipo: 'objetivoGeneral', indice: 0 }], ['borrarIdentidad', undefined]].forEach(([accion, argumentos]) => {
+    let s = null;
+    const error = lanzaPE(() => { s = app7.accionPE(congelado, accion, argumentos, () => true); });
+    exactoPI(esperar, [error, JSON.stringify(congelado) === jsonCongelado, s === null ? null : Object.keys(s)], [null, true, ['estado', 'resultado']], '(f) ' + accion + ' con el estado congelado no lanza, no lo cambia y devuelve estado y resultado');
+  });
+});
+
+prueba('X.119', 'modeloIdentidadPE: los renglones, los once campos y la fecha de fundación como fecha de calendario (CD79, PA.2 y E10)', (esperar) => {
+  const modelo = app7.modeloIdentidadPE;
+  // (a) La Parte A limpia, con el JSON de H4 escrito a mano.
+  const MODELO_LIMPIO = '{"objetivosGenerales":{"cuenta":0,"maximo":50,"puedeAgregar":true,"puedeQuitar":false,"renglones":[]},"identidad":{"campos":[{"clave":"institucion","etiqueta":"Institución o empresa:","renombrable":true,"valor":""},{"clave":"siglas","etiqueta":"Siglas:","renombrable":false,"valor":""},{"clave":"fechaFundacion","etiqueta":"Fecha de fundación:","renombrable":false,"valor":""},{"clave":"cargo1","etiqueta":"Cargo 1:","renombrable":true,"valor":""},{"clave":"cargo2","etiqueta":"Cargo 2:","renombrable":true,"valor":""},{"clave":"cargo3","etiqueta":"Cargo 3:","renombrable":true,"valor":""},{"clave":"direccion","etiqueta":"Dirección:","renombrable":false,"valor":""},{"clave":"telefono","etiqueta":"Central telefónica:","renombrable":false,"valor":""},{"clave":"web","etiqueta":"Web:","renombrable":false,"valor":""},{"clave":"email","etiqueta":"E-Mail:","renombrable":false,"valor":""},{"clave":"lema","etiqueta":"Lema:","renombrable":false,"valor":""}],"fecha":{"control":"","texto":"","error":null,"invalida":false}}}';
+  exactoPI(esperar, JSON.stringify(modelo(estadoLimpioPE().datos.PE.parteA, [])), MODELO_LIMPIO, '(a) el modelo de la Parte A limpia');
+  // (b) Los renglones.
+  const conLista = (lista) => modelo(modificarPE((pa) => { pa.objetivosGenerales = lista; }), []).objetivosGenerales;
+  const dos = conLista([{ id: 3, texto: 'Crecer' }, { id: 7, texto: '  ' }]);
+  exactoPI(esperar, JSON.stringify(dos.renglones), '[{"numero":1,"id":3,"texto":"Crecer"},{"numero":2,"id":7,"texto":"  "}]', '(b) los dos renglones');
+  exactoPI(esperar, [dos.cuenta, dos.maximo, dos.puedeAgregar, dos.puedeQuitar], [2, 50, true, true], '(b) cuenta, máximo y los dos permisos con dos objetivos');
+  const lista50 = []; for (let k = 1; k <= 50; k++) lista50.push({ id: k, texto: 'o' + k });
+  const cincuenta = conLista(lista50);
+  exactoPI(esperar, [cincuenta.cuenta, cincuenta.puedeAgregar, cincuenta.puedeQuitar, cincuenta.renglones.map((r) => r.numero)], [50, false, true, lista50.map((o, k) => k + 1)], '(b) con 50: cuenta 50, no se puede agregar y los números van de 1 a 50');
+  exactoPI(esperar, conLista(lista50.slice(0, 49)).puedeAgregar, true, '(b) con 49 se puede agregar');
+  const danada = conLista([null, 5, 'x', { id: 'a', texto: 5 }, { id: 2, texto: 'ok' }]);
+  exactoPI(esperar, JSON.stringify(danada.renglones), '[{"numero":1,"id":null,"texto":""},{"numero":2,"id":null,"texto":""},{"numero":3,"id":null,"texto":""},{"numero":4,"id":null,"texto":""},{"numero":5,"id":2,"texto":"ok"}]', '(b) los renglones de una lista dañada');
+  const uno = conLista([{ id: 9, texto: 'solo' }]);
+  exactoPI(esperar, [uno.cuenta, uno.puedeAgregar, uno.puedeQuitar, JSON.stringify(uno.renglones)], [1, true, true, '[{"numero":1,"id":9,"texto":"solo"}]'], '(b) con un objetivo se puede agregar y se puede quitar');
+  const noFinitos = modelo({ objetivosGenerales: [{ id: NaN, texto: 'a' }, { id: Infinity, texto: 'b' }, { id: -Infinity, texto: 'c' }, { id: 0, texto: 'd' }, { id: -3, texto: 'e' }] }, []).objetivosGenerales;
+  exactoPI(esperar, noFinitos.renglones.map((r) => (r.id === null ? 'null' : String(r.id))), ['null', 'null', 'null', '0', '-3'], '(b) un identificador que no es un número finito sale null (se compara como texto porque JSON escribe NaN e Infinity como null)');
+  // (c) Los once campos con los datos de PA.2.
+  const conDatos = modificarPE((pa) => {
+    Object.assign(pa.identidad, { institucion: 'Instituto Demo del Sur', siglas: 'IDS', fechaFundacion: '1998-03-15', cargo1: 'Director General', cargo2: 'Jefe de Planeamiento', cargo3: 'Jefe de Marketing', direccion: 'Av. Los Pinos 123', telefono: '01 555 0100', web: 'www.ids.example', email: 'info@ids.example', lema: 'Formar para el futuro' });
+    pa.identidad.etiquetas.cargo1 = 'Rector:';
+  });
+  const campos = modelo(conDatos, []).identidad;
+  exactoPI(esperar, campos.campos.map((c) => c.etiqueta), ['Institución o empresa:', 'Siglas:', 'Fecha de fundación:', 'Rector:', 'Cargo 2:', 'Cargo 3:', 'Dirección:', 'Central telefónica:', 'Web:', 'E-Mail:', 'Lema:'], '(c) las etiquetas del modelo, en orden');
+  exactoPI(esperar, campos.campos.map((c) => c.renombrable), [true, false, false, true, true, true, false, false, false, false, false], '(c) renombrable solo en institucion, cargo1, cargo2 y cargo3');
+  exactoPI(esperar, campos.campos.map((c) => c.valor), ['Instituto Demo del Sur', 'IDS', '1998-03-15', 'Director General', 'Jefe de Planeamiento', 'Jefe de Marketing', 'Av. Los Pinos 123', '01 555 0100', 'www.ids.example', 'info@ids.example', 'Formar para el futuro'], '(c) los valores de PA.2');
+  exactoPI(esperar, campos.campos.map((c) => c.clave), ['institucion', 'siglas', 'fechaFundacion', 'cargo1', 'cargo2', 'cargo3', 'direccion', 'telefono', 'web', 'email', 'lema'], '(c) las claves, en orden');
+  exactoPI(esperar, JSON.stringify(campos.fecha), '{"control":"1998-03-15","texto":"15/03/1998","error":null,"invalida":false}', '(c) la fecha de PA.2');
+  CLAVES_IDENTIDAD_PE.forEach((clave, k) => {
+    [5, null, undefined, [], {}].forEach((valor) => {
+      const pa = modificarPE((p) => { p.identidad[clave] = valor; });
+      exactoPI(esperar, modelo(pa, []).identidad.campos[k].valor, '', '(c) un valor que no es texto en ' + clave + ' sale ""');
+    });
+  });
+  // (d) La fecha, con advertencias [].
+  FECHAS_PE.forEach(([guardada, control, texto]) => {
+    const pa = modificarPE((p) => { p.identidad.fechaFundacion = guardada; });
+    const fecha = modelo(pa, []).identidad.fecha;
+    exactoPI(esperar, [fecha.control, fecha.texto, fecha.error, fecha.invalida], [control, texto, null, false], '(d) la fecha ' + JSON.stringify(guardada));
+  });
+  // (e) El error sale solo de los avisos.
+  const conFecha = (f) => modificarPE((p) => { p.identidad.fechaFundacion = f; });
+  exactoPI(esperar, JSON.stringify(modelo(conFecha('1998-02-30'), [AVISO_FECHA_PE]).identidad.fecha), '{"control":"","texto":"1998-02-30","error":"La fecha de fundación no existe en el calendario.","invalida":true}', '(e) fecha que no existe con el aviso');
+  exactoPI(esperar, JSON.stringify(modelo(conFecha('1998-03-15'), [AVISO_FECHA_PE]).identidad.fecha), '{"control":"1998-03-15","texto":"15/03/1998","error":"La fecha de fundación no existe en el calendario.","invalida":true}', '(e) fecha válida con el aviso: el modelo no contradice al Validador');
+  exactoPI(esperar, JSON.stringify(modelo(conFecha('1998-02-30'), []).identidad.fecha), '{"control":"","texto":"1998-02-30","error":null,"invalida":false}', '(e) fecha que no existe sin aviso');
+  [[{ hoja: 'informacion', codigo: 'fechaNoExiste', campo: 'siglas' }], [{ codigo: 'otro', campo: 'fechaFundacion' }], [null, 5, 'x', {}, { codigo: 'fechaNoExiste' }, { campo: 'fechaFundacion' }]].forEach((avisos, k) => {
+    const fecha = modelo(conFecha('1998-03-15'), avisos).identidad.fecha;
+    exactoPI(esperar, [fecha.error, fecha.invalida], [null, false], '(e) los avisos de otro código o campo, o que no son objetos, número ' + k + ': sin error');
+  });
+  [undefined, null, 'x', 5, {}].forEach((avisos, k) => {
+    const fecha = modelo(conFecha('1998-03-15'), avisos).identidad.fecha;
+    exactoPI(esperar, [fecha.error, fecha.invalida], [null, false], '(e) las advertencias que no son un arreglo, número ' + k + ': sin error');
+  });
+  // (f) Con avisos reales del Validador.
+  const malo = conParteAPE(conFecha('1998-02-30'));
+  const avisosReales = app7.evaluarPE(malo).advertencias.informacion;
+  exactoPI(esperar, JSON.stringify(avisosReales), JSON.stringify([AVISO_FECHA_PE]), '(f) evaluarPE da el aviso fechaNoExiste con las seis claves');
+  exactoPI(esperar, JSON.stringify(modelo(malo.datos.PE.parteA, avisosReales).identidad.fecha), '{"control":"","texto":"1998-02-30","error":"La fecha de fundación no existe en el calendario.","invalida":true}', '(f) el modelo con el aviso real de 1998-02-30');
+  const bueno = conParteAPE(conFecha('1998-03-15'));
+  exactoPI(esperar, JSON.stringify(modelo(bueno.datos.PE.parteA, app7.evaluarPE(bueno).advertencias.informacion).identidad.fecha), '{"control":"1998-03-15","texto":"15/03/1998","error":null,"invalida":false}', '(f) el modelo con 1998-03-15 y sin aviso');
+  // (g) Tolerancia y pureza.
+  [[undefined, undefined], [null, 5], ['x', {}], [[], 'x']].forEach(([a, b], k) => {
+    let salida = null;
+    const error = lanzaPE(() => { salida = modelo(congelarPE(a), congelarPE(b)); });
+    exactoPI(esperar, [error, salida === null ? null : JSON.stringify(salida)], [null, MODELO_LIMPIO], '(g) la entrada dañada número ' + k + ' no lanza y da el modelo limpio');
+  });
+  const entradaParte = congelarPE(conDatos);
+  const entradaAvisos = congelarPE([AVISO_FECHA_PE]);
+  const jsonEntradas = JSON.stringify([entradaParte, entradaAvisos]);
+  const m1 = modelo(entradaParte, entradaAvisos);
+  const m2 = modelo(entradaParte, entradaAvisos);
+  exactoPI(esperar, [JSON.stringify([entradaParte, entradaAvisos]) === jsonEntradas, m1 !== m2, JSON.stringify(m1) === JSON.stringify(m2)], [true, true, true], '(g) las entradas no cambian y dos llamadas dan objetos distintos con el mismo JSON');
+  // (h) parteADeEstadoPE nunca lanza y devuelve lo guardado tal cual.
+  const sinParteA = [undefined, null, 0, 5, 'x', true, [], {}, { datos: null }, { datos: [] }, { datos: {} }, { datos: { PE: null } }, { datos: { PE: [] } }, { datos: { PE: {} } }];
+  sinParteA.forEach((valor, k) => {
+    let salida = 'sin llamar';
+    const error = lanzaPE(() => { salida = app7.parteADeEstadoPE(valor); });
+    exactoPI(esperar, [error, salida], [null, undefined], '(h) parteADeEstadoPE con el valor número ' + k + ' no lanza y da undefined');
+  });
+  const estadoH = estadoLimpioPE();
+  exactoPI(esperar, [app7.parteADeEstadoPE(estadoH) === estadoH.datos.PE.parteA, app7.parteADeEstadoPE({ datos: { PE: { parteA: 7 } } }), app7.parteADeEstadoPE({ datos: { PE: { parteA: null } } })], [true, 7, null], '(h) parteADeEstadoPE devuelve la Parte A guardada tal cual, sea cual sea');
+  // (h2) El valor de cada campo sale tal como está guardado, sin recortar.
+  const conBlancos = modelo(modificarPE((pa) => { pa.identidad.siglas = ' IDS '; pa.identidad.lema = '  '; pa.identidad.web = '\tx\n'; }), []).identidad.campos;
+  exactoPI(esperar, ['siglas', 'lema', 'web'].map((clave) => conBlancos.filter((c) => c.clave === clave)[0].valor), [' IDS ', '  ', '\tx\n'], '(h2) el valor de un campo se muestra tal cual, con sus espacios');
+  // (i) textoSinDosPuntosPE quita solo un dos puntos final.
+  [['Siglas:', 'Siglas'], ['Lema', 'Lema'], ['', ''], [':', ''], ['a:b', 'a:b'], ['a::', 'a:'], ['Institución o empresa:', 'Institución o empresa'], ['x: ', 'x: ']].forEach(([entrada, esperado]) => {
+    exactoPI(esperar, app7.textoSinDosPuntosPE(entrada), esperado, '(i) textoSinDosPuntosPE de ' + JSON.stringify(entrada));
+  });
+});
+
+prueba('X.120', 'El árbol de A1 y de A2 con un DOM simulado (CD77 a CD79)', (esperar) => {
+  const app = cargarAppIdentidadPE();
+  app.contexto.document = documentoDOMPE();
+  const conParteA = (cambios) => modificarPE(cambios);
+  // (a) A1 con dos renglones.
+  const parteA1 = conParteA((pa) => { pa.objetivosGenerales = [{ id: 1, texto: 'Crecer "ya"\nd\'a' }, { id: 2, texto: '' }]; });
+  const nodosA1 = app.formularioIdentidad(parteA1, [], 1);
+  exactoPI(esperar, [Array.isArray(nodosA1), nodosA1.length], [true, 1], '(a) un arreglo de un nodo');
+  const ARBOL_A1 = String.raw`{"etiqueta":"div","atributos":{"data-pe-pantalla":"objetivosGenerales"},"className":"pe-pantalla","textContent":"","hijos":[{"etiqueta":"h3","atributos":{},"className":"","textContent":"Objetivos Generales","hijos":[]},{"etiqueta":"p","atributos":{},"className":"pe-cuenta","textContent":"Objetivos generales: 2 de 50","hijos":[]},{"etiqueta":"div","atributos":{},"className":"pe-lista","textContent":"","hijos":[{"etiqueta":"div","atributos":{},"className":"pe-renglon","textContent":"","hijos":[{"etiqueta":"span","atributos":{},"className":"pe-numero","textContent":"1","hijos":[]},{"etiqueta":"textarea","atributos":{"rows":"2","data-pe-campo":"objetivoGeneral","data-indice":"0","aria-label":"Objetivo general 1"},"className":"","textContent":"Crecer \"ya\"\nd'a","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"eliminarPE","data-tipo":"objetivoGeneral","data-indice":"0","aria-label":"Eliminar el objetivo general 1"},"className":"","textContent":"Eliminar","hijos":[]}]},{"etiqueta":"div","atributos":{},"className":"pe-renglon","textContent":"","hijos":[{"etiqueta":"span","atributos":{},"className":"pe-numero","textContent":"2","hijos":[]},{"etiqueta":"textarea","atributos":{"rows":"2","data-pe-campo":"objetivoGeneral","data-indice":"1","aria-label":"Objetivo general 2"},"className":"","textContent":"","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"eliminarPE","data-tipo":"objetivoGeneral","data-indice":"1","aria-label":"Eliminar el objetivo general 2"},"className":"","textContent":"Eliminar","hijos":[]}]}]},{"etiqueta":"div","atributos":{},"className":"pe-acciones","textContent":"","hijos":[{"etiqueta":"button","atributos":{"type":"button","data-accion":"agregarPE","data-tipo":"objetivoGeneral"},"className":"","textContent":"+ Agregar objetivo general","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"quitarPE","data-tipo":"objetivoGeneral"},"className":"","textContent":"− Quitar el último objetivo general","hijos":[]}]},{"etiqueta":"p","atributos":{"role":"status"},"className":"pe-mensaje","textContent":"","hijos":[]}]}`;
+  exactoPI(esperar, JSON.stringify(arbolPE(nodosA1[0])), ARBOL_A1, '(a) el árbol de A1 con dos renglones');
+  exactoPI(esperar, nodosA1[0].querySelector('.pe-mensaje').hidden, true, '(a) el aviso de máximo está oculto');
+  // (b) A1 vacía y con 50 renglones.
+  const vacia = app.formularioIdentidad(estadoLimpioPE().datos.PE.parteA, [], 1)[0];
+  const quitarVacia = botonesPE(vacia, 'quitarPE')[0];
+  const agregarVacia = botonesPE(vacia, 'agregarPE')[0];
+  exactoPI(esperar, [vacia.querySelector('.pe-lista').hijos.length, vacia.querySelector('.pe-cuenta').textContent, quitarVacia.atributos.disabled, Object.prototype.hasOwnProperty.call(agregarVacia.atributos, 'disabled')], [0, 'Objetivos generales: 0 de 50', '', false], '(b) la lista vacía: sin renglones, conteo, "−" deshabilitado y "+" no');
+  const lista50 = []; for (let k = 1; k <= 50; k++) lista50.push({ id: k, texto: 't' + k });
+  const llena = app.formularioIdentidad(conParteA((pa) => { pa.objetivosGenerales = lista50; }), [], 1)[0];
+  exactoPI(esperar, [llena.querySelector('.pe-cuenta').textContent, llena.querySelectorAll('.pe-renglon').length, Object.prototype.hasOwnProperty.call(botonesPE(llena, 'agregarPE')[0].atributos, 'disabled'), Object.prototype.hasOwnProperty.call(botonesPE(llena, 'quitarPE')[0].atributos, 'disabled')], ['Objetivos generales: 50 de 50', 50, false, false], '(b) con 50: conteo, cincuenta renglones y ningún botón deshabilitado');
+  exactoPI(esperar, [llena.querySelectorAll('.pe-numero').map((n) => n.textContent), controlesPE(llena, 'objetivoGeneral').map((n) => n.atributos['data-indice'])], [lista50.map((o, k) => String(k + 1)), lista50.map((o, k) => String(k))], '(b) los números de "1" a "50" y los data-indice de "0" a "49"');
+  // (c) A2 con la fecha que no existe.
+  const estadoA2 = conParteAPE(conParteA((pa) => { pa.identidad.institucion = 'Instituto Demo'; pa.identidad.fechaFundacion = '1998-02-30'; pa.identidad.etiquetas.cargo1 = 'Rector:'; }));
+  const avisosA2 = app.evaluarPE(estadoA2).advertencias.informacion;
+  const nodosA2 = app.formularioIdentidad(estadoA2.datos.PE.parteA, avisosA2, 2);
+  exactoPI(esperar, [Array.isArray(nodosA2), nodosA2.length], [true, 1], '(c) un arreglo de un nodo');
+  const raizA2 = arbolPE(nodosA2[0]);
+  exactoPI(esperar, [raizA2.etiqueta, raizA2.className, JSON.stringify(raizA2.atributos), raizA2.hijos.map((h) => [h.etiqueta, h.className, h.hijos.length])], ['div', 'pe-pantalla', '{"data-pe-pantalla":"identidad"}', [['h3', '', 0], ['div', 'pe-campos', 11], ['div', 'pe-acciones', 1]]], '(c) la raíz de A2 y sus tres hijos');
+  exactoPI(esperar, [raizA2.hijos[0].textContent, JSON.stringify(raizA2.hijos[2].hijos[0])], ['Información General', String.raw`{"etiqueta":"button","atributos":{"type":"button","data-accion":"borrarIdentidadPE"},"className":"","textContent":"Borrar datos","hijos":[]}`], '(c) el título y el botón "Borrar datos"');
+  const camposA2 = raizA2.hijos[1].hijos;
+  exactoPI(esperar, camposA2.map((c) => [c.className, c.atributos['data-clave']]), CLAVES_IDENTIDAD_PE.map((clave) => ['pe-campo', clave]), '(c) los once campos, en el orden de CAMPOS_IDENTIDAD_PE');
+  exactoPI(esperar, JSON.stringify(camposA2[0]), String.raw`{"etiqueta":"div","atributos":{"data-clave":"institucion"},"className":"pe-campo","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","autocomplete":"off","data-pe-campo":"etiqueta","data-clave":"institucion","aria-label":"Etiqueta de Institución o empresa","value":"Institución o empresa:"},"className":"pe-etiqueta","textContent":"","hijos":[]},{"etiqueta":"input","atributos":{"type":"text","autocomplete":"off","data-pe-campo":"identidad","data-clave":"institucion","aria-label":"Institución o empresa","value":"Instituto Demo"},"className":"pe-valor","textContent":"","hijos":[]}]}`, '(c) el campo institucion');
+  exactoPI(esperar, JSON.stringify(camposA2[1]), String.raw`{"etiqueta":"div","atributos":{"data-clave":"siglas"},"className":"pe-campo","textContent":"","hijos":[{"etiqueta":"span","atributos":{},"className":"pe-etiqueta","textContent":"Siglas:","hijos":[]},{"etiqueta":"input","atributos":{"type":"text","autocomplete":"off","data-pe-campo":"identidad","data-clave":"siglas","aria-label":"Siglas","value":""},"className":"pe-valor","textContent":"","hijos":[]}]}`, '(c) el campo siglas');
+  exactoPI(esperar, JSON.stringify(camposA2[2]), String.raw`{"etiqueta":"div","atributos":{"data-clave":"fechaFundacion"},"className":"pe-campo","textContent":"","hijos":[{"etiqueta":"span","atributos":{},"className":"pe-etiqueta","textContent":"Fecha de fundación:","hijos":[]},{"etiqueta":"input","atributos":{"type":"date","data-pe-campo":"identidad","data-clave":"fechaFundacion","aria-label":"Fecha de fundación","aria-invalid":"true","value":""},"className":"pe-valor pe-control-fecha","textContent":"","hijos":[]},{"etiqueta":"span","atributos":{},"className":"pe-fecha-texto","textContent":"1998-02-30","hijos":[]},{"etiqueta":"p","atributos":{"role":"alert"},"className":"pe-error","textContent":"La fecha de fundación no existe en el calendario.","hijos":[]}]}`, '(c) el campo de la fecha que no existe');
+  exactoPI(esperar, nodosA2[0].querySelector('.pe-error').hidden, false, '(c) el aviso de error de la fecha no está oculto');
+  exactoPI(esperar, JSON.stringify(camposA2[3]), String.raw`{"etiqueta":"div","atributos":{"data-clave":"cargo1"},"className":"pe-campo","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","autocomplete":"off","data-pe-campo":"etiqueta","data-clave":"cargo1","aria-label":"Etiqueta de Cargo 1","value":"Rector:"},"className":"pe-etiqueta","textContent":"","hijos":[]},{"etiqueta":"input","atributos":{"type":"text","autocomplete":"off","data-pe-campo":"identidad","data-clave":"cargo1","aria-label":"Cargo 1","value":""},"className":"pe-valor","textContent":"","hijos":[]}]}`, '(c) el campo cargo1, renombrado');
+  // Los otros siete, con la tabla (clave, texto del span, aria-label) escrita a mano.
+  const simple = (clave, texto, aria) => JSON.stringify({ etiqueta: 'div', atributos: { 'data-clave': clave }, className: 'pe-campo', textContent: '', hijos: [{ etiqueta: 'span', atributos: {}, className: 'pe-etiqueta', textContent: texto, hijos: [] }, { etiqueta: 'input', atributos: { type: 'text', autocomplete: 'off', 'data-pe-campo': 'identidad', 'data-clave': clave, 'aria-label': aria, value: '' }, className: 'pe-valor', textContent: '', hijos: [] }] });
+  const renombrable = (clave, etiqueta, ariaEtiqueta, aria) => JSON.stringify({ etiqueta: 'div', atributos: { 'data-clave': clave }, className: 'pe-campo', textContent: '', hijos: [{ etiqueta: 'input', atributos: { type: 'text', autocomplete: 'off', 'data-pe-campo': 'etiqueta', 'data-clave': clave, 'aria-label': ariaEtiqueta, value: etiqueta }, className: 'pe-etiqueta', textContent: '', hijos: [] }, { etiqueta: 'input', atributos: { type: 'text', autocomplete: 'off', 'data-pe-campo': 'identidad', 'data-clave': clave, 'aria-label': aria, value: '' }, className: 'pe-valor', textContent: '', hijos: [] }] });
+  exactoPI(esperar, simple('siglas', 'Siglas:', 'Siglas'), JSON.stringify(camposA2[1]), '(c) el ayudante simple reproduce el literal de siglas');
+  [['direccion', 'Dirección:', 'Dirección', 6], ['telefono', 'Central telefónica:', 'Central telefónica', 7], ['web', 'Web:', 'Web', 8], ['email', 'E-Mail:', 'E-Mail', 9], ['lema', 'Lema:', 'Lema', 10]].forEach(([clave, texto, aria, posicion]) => {
+    exactoPI(esperar, JSON.stringify(camposA2[posicion]), simple(clave, texto, aria), '(c) el campo ' + clave);
+  });
+  exactoPI(esperar, JSON.stringify(camposA2[4]), renombrable('cargo2', 'Cargo 2:', 'Etiqueta de Cargo 2', 'Cargo 2'), '(c) el campo cargo2');
+  exactoPI(esperar, JSON.stringify(camposA2[5]), renombrable('cargo3', 'Cargo 3:', 'Etiqueta de Cargo 3', 'Cargo 3'), '(c) el campo cargo3');
+  exactoPI(esperar, aplanarPE(raizA2).some((n) => Object.prototype.hasOwnProperty.call(n.atributos, 'disabled')), false, '(c) ningún nodo de A2 tiene disabled');
+  // (d) A2 con la fecha válida y con la fecha vacía.
+  const fechaValida = app.formularioIdentidad(conParteA((pa) => { pa.identidad.fechaFundacion = '1998-03-15'; }), [], 2)[0];
+  const campoValido = arbolPE(fechaValida).hijos[1].hijos[2];
+  exactoPI(esperar, [campoValido.hijos[1].atributos['aria-invalid'], campoValido.hijos[1].atributos.value, campoValido.hijos[2].textContent, campoValido.hijos[3].textContent, fechaValida.querySelector('.pe-error').hidden], ['false', '1998-03-15', '15/03/1998', '', true], '(d) la fecha válida: control, texto y error oculto');
+  const fechaVacia = app.formularioIdentidad(estadoLimpioPE().datos.PE.parteA, [], 2)[0];
+  const campoVacio = arbolPE(fechaVacia).hijos[1].hijos[2];
+  exactoPI(esperar, [campoVacio.hijos[1].atributos.value, campoVacio.hijos[2].textContent, campoVacio.hijos[1].atributos['aria-invalid'], campoVacio.hijos[3].textContent, fechaVacia.querySelector('.pe-error').hidden], ['', '', 'false', '', true], '(d) la fecha vacía: control, texto, aria-invalid y error oculto');
+  // (e) Las etapas.
+  [3, 0, 12, 2.5, '1', '2', null, undefined, true, []].forEach((etapa, k) => {
+    exactoPI(esperar, JSON.stringify(app.formularioIdentidad(parteA1, [], etapa)), '[]', '(e) la etapa número ' + k + ' da un arreglo vacío');
+  });
+  const sinParteA1 = app.formularioIdentidad(undefined, undefined, 1);
+  exactoPI(esperar, [sinParteA1.length, sinParteA1[0].querySelectorAll('.pe-renglon').length, sinParteA1[0].querySelector('.pe-cuenta').textContent], [1, 0, 'Objetivos generales: 0 de 50'], '(e) con parteA undefined y etapa 1: un nodo con cero renglones');
+  const sinParteA2 = app.formularioIdentidad(undefined, undefined, 2);
+  exactoPI(esperar, [sinParteA2.length, sinParteA2[0].querySelectorAll('.pe-campo').length, sinParteA2[0].querySelectorAll('.pe-valor').every((n) => n.atributos.value === '')], [1, 11, true], '(e) con parteA undefined y etapa 2: once campos vacíos');
+  // (f) formularioPE.
+  const cuerpoDe = (parteA) => app.formularioPE({ parteA })[1];
+  const c1 = cuerpoDe(estadoLimpioPE().datos.PE.parteA);
+  exactoPI(esperar, [c1.className, c1.hijos.length, c1.hijos[0].atributos['data-pe-pantalla']], ['etapa-pe-cuerpo', 1, 'objetivosGenerales'], '(f) con la limpia el cuerpo tiene la pantalla de A1');
+  const c2 = cuerpoDe(conParteA((pa) => { pa.etapaActiva = 2; }));
+  exactoPI(esperar, [c2.hijos.length, c2.hijos[0].atributos['data-pe-pantalla']], [1, 'identidad'], '(f) con etapaActiva 2 el cuerpo tiene la pantalla de A2');
+  [3, 4, 11].forEach((n) => {
+    const c = cuerpoDe(conParteA((pa) => { pa.etapaActiva = n; }));
+    exactoPI(esperar, [c.hijos.length, c.hijos[0].etiqueta, c.hijos[0].className, c.hijos[0].textContent], [1, 'p', 'pendiente', app.TEXTO_ETAPA_SIN_PANTALLA_PE], '(f) con etapaActiva ' + n + ' el único hijo es el párrafo pendiente');
+  });
+  const cRica = cuerpoDe(parteARicaPE());
+  exactoPI(esperar, [cRica.hijos.length, cRica.hijos[0].className, cRica.hijos[0].textContent], [1, 'pendiente', app.TEXTO_ETAPA_SIN_PANTALLA_PE], '(f) con la rica (etapa 11) el único hijo es el párrafo pendiente');
+  const formularioLimpio = app.formularioPE({ parteA: estadoLimpioPE().datos.PE.parteA });
+  exactoPI(esperar, [formularioLimpio[0].className, formularioLimpio[0].querySelectorAll('[data-etapa]').length], ['recorrido-pe', 11], '(f) el primer nodo sigue siendo el recorrido con once botones');
+  // (g) sincronizarIdentidadPE.
+  const raiz = app.formularioIdentidad(estadoA2.datos.PE.parteA, avisosA2, 2)[0];
+  const control = raiz.querySelector('.pe-control-fecha');
+  const texto = raiz.querySelector('.pe-fecha-texto');
+  const error = raiz.querySelector('.pe-error');
+  const valido = JSON.parse(JSON.stringify(estadoA2.datos.PE.parteA));
+  valido.identidad.fechaFundacion = '1998-03-15';
+  const devuelto = app.sincronizarIdentidadPE(raiz, valido, []);
+  exactoPI(esperar, [raiz.querySelector('.pe-control-fecha') === control, raiz.querySelector('.pe-fecha-texto') === texto, raiz.querySelector('.pe-error') === error, devuelto === undefined], [true, true, true, true], '(g) los mismos nodos y devuelve undefined');
+  exactoPI(esperar, [texto.textContent, error.textContent, error.hidden, control.getAttribute('aria-invalid'), control.getAttribute('value')], ['15/03/1998', '', true, 'false', ''], '(g) el texto, el error oculto, aria-invalid "false" y el value del control sin tocar');
+  const fresco = arbolPE(app.formularioIdentidad(valido, [], 2)[0]);
+  aplanarPE(fresco).filter((n) => n.className === 'pe-valor pe-control-fecha').forEach((n) => { n.atributos.value = ''; });
+  exactoPI(esperar, JSON.stringify(arbolPE(raiz)), JSON.stringify(fresco), '(g) el árbol es igual al de uno nuevo salvo el value del control');
+  app.sincronizarIdentidadPE(raiz, estadoA2.datos.PE.parteA, avisosA2);
+  exactoPI(esperar, [texto.textContent, error.textContent, error.hidden, control.getAttribute('aria-invalid')], ['1998-02-30', 'La fecha de fundación no existe en el calendario.', false, 'true'], '(g) de vuelta con la fecha que no existe y el aviso');
+  [null, undefined, 5, 'x', {}, { querySelector: 5 }, { querySelector: () => null }].forEach((raizRara, k) => {
+    let salida = 'sin llamar';
+    const mensaje = lanzaPE(() => { salida = app.sincronizarIdentidadPE(raizRara, valido, []); });
+    exactoPI(esperar, [mensaje, salida === undefined], [null, true], '(g) la raíz dañada número ' + k + ' no lanza y devuelve undefined');
+  });
+  const soloTexto = nodoDOMPE('span');
+  soloTexto.className = 'pe-fecha-texto';
+  const mensajeSolo = lanzaPE(() => app.sincronizarIdentidadPE({ querySelector: (selector) => (selector === '.pe-fecha-texto' ? soloTexto : null) }, valido, []));
+  exactoPI(esperar, [mensajeSolo, soloTexto.textContent], [null, '15/03/1998'], '(g) con una raíz que solo tiene el texto de la fecha lo actualiza y no lanza');
+});
+
+prueba('X.121', 'La Vista de A1 y A2: clics, escritura sin redibujar, fecha en el lugar, guardado y recarga (CD80, PA.1, PA.2 y PA.18)', (esperar) => {
+  const almacen = crearAlmacenPE();
+  const registro = registroPE(true);
+  const app = cargarAppIdentidadPE({ localStorage: almacen, confirm: registro.confirmar });
+  app.contexto.document = documentoDOMPE();
+  const documento = app.contexto.document;
+  const seccion = documento.getElementById('matriz-pe');
+  const formulario = () => seccion.querySelector('.formulario');
+  const botonEtapa = (n) => formulario().hijos[0].querySelectorAll('[data-etapa]')[n - 1];
+  const iniciar = (estadoInicial) => { app.fijarEstado(estadoInicial); app.Vista.renderFormulario('PE'); app.actualizarMatriz('PE'); };
+  const guardado = () => JSON.parse(almacen.datos['mtx.estado']);
+  const guardadoIgual = (detalle) => exactoPI(esperar, JSON.stringify(guardado()), JSON.stringify(app.leerEstado()), detalle + ': el estado guardado es el del estado');
+  const parteA = () => app.leerEstado().datos.PE.parteA;
+  const pantalla = () => formulario().hijos[1].hijos[0];
+  iniciar(estadoLimpioPE());
+  // (a) A1, PA.1.
+  exactoPI(esperar, [formulario().hijos.length, pantalla().atributos['data-pe-pantalla'], botonesPE(formulario(), 'quitarPE')[0].atributos.disabled, botonEtapa(1).atributos['data-estado']], [2, 'objetivosGenerales', '', 'vacia'], '(a) el formulario inicial: dos hijos, la pantalla de A1, "−" deshabilitado y A1 vacía');
+  const textos = ['Crecer en ventas', 'Mejorar la calidad', 'Reducir costos', 'Fortalecer la marca'];
+  let botonA1 = null;
+  let raizRecorrido = null;
+  let nodoPantalla = null;
+  let areasAntes = [];
+  textos.forEach((texto, k) => {
+    clicPE(app, seccion, botonesPE(formulario(), 'agregarPE')[0]);
+    if (k === 0) {
+      exactoPI(esperar, [JSON.stringify(parteA().objetivosGenerales), botonEtapa(1).atributos['data-estado']], ['[{"id":1,"texto":""}]', 'vacia'], '(a) tras el primer "+": un objetivo vacío y A1 sigue vacía');
+    }
+    const areas = controlesPE(formulario(), 'objetivoGeneral');
+    if (k === 3) { nodoPantalla = pantalla(); areasAntes = areas.slice(); raizRecorrido = formulario().hijos[0]; botonA1 = botonEtapa(1); }
+    escribirPE(app, areas[areas.length - 1], texto);
+  });
+  exactoPI(esperar, [formulario().hijos[0] === raizRecorrido, pantalla() === nodoPantalla, controlesPE(formulario(), 'objetivoGeneral').every((n, i) => n === areasAntes[i]), botonEtapa(1) === botonA1, botonA1.atributos['data-estado']], [true, true, true, true, 'conDatos'], '(a) escribir no redibuja: el recorrido, la pantalla y los cuatro cuadros son los mismos nodos y A1 queda "conDatos" en el mismo nodo');
+  exactoPI(esperar, JSON.stringify(parteA().objetivosGenerales), '[{"id":1,"texto":"Crecer en ventas"},{"id":2,"texto":"Mejorar la calidad"},{"id":3,"texto":"Reducir costos"},{"id":4,"texto":"Fortalecer la marca"}]', '(a) los cuatro objetivos');
+  exactoPI(esperar, parteA().siguienteId, 5, '(a) siguienteId 5');
+  guardadoIgual('(a) tras los cuatro objetivos');
+  exactoPI(esperar, [seccion.querySelectorAll('.pe-numero').map((n) => n.textContent), seccion.querySelector('.pe-cuenta').textContent, Object.prototype.hasOwnProperty.call(botonesPE(formulario(), 'quitarPE')[0].atributos, 'disabled')], [['1', '2', '3', '4'], 'Objetivos generales: 4 de 50', false], '(a) los números, el conteo y "−" ya no deshabilitado');
+  // "−" cancelado.
+  registro.respuesta = false;
+  const antesNo = app.leerEstado();
+  const textoAntesNo = almacen.datos['mtx.estado'];
+  const pantallaAntesNo = pantalla();
+  clicPE(app, seccion, botonesPE(formulario(), 'quitarPE')[0]);
+  exactoPI(esperar, [app.leerEstado() === antesNo, pantalla() === pantallaAntesNo, almacen.datos['mtx.estado'] === textoAntesNo, registro.mensajes], [true, true, true, ['¿Está seguro que desea eliminar el Objetivo?']], '(a) "−" cancelado: el mismo estado, sin redibujar, sin guardar de nuevo y una sola confirmación');
+  // "−" confirmado.
+  registro.respuesta = true;
+  clicPE(app, seccion, botonesPE(formulario(), 'quitarPE')[0]);
+  exactoPI(esperar, [JSON.stringify(parteA().objetivosGenerales), pantalla() !== pantallaAntesNo], ['[{"id":1,"texto":"Crecer en ventas"},{"id":2,"texto":"Mejorar la calidad"},{"id":3,"texto":"Reducir costos"}]', true], '(a) "−" confirmado: quedan los tres primeros y se redibujó');
+  guardadoIgual('(a) tras "−"');
+  clicPE(app, seccion, botonesPE(formulario(), 'agregarPE')[0]);
+  escribirPE(app, controlesPE(formulario(), 'objetivoGeneral')[3], 'Fortalecer la marca');
+  exactoPI(esperar, [parteA().objetivosGenerales.map((o) => o.id), parteA().siguienteId], [[1, 2, 3, 5], 6], '(a) "+" tras quitar: ids 1, 2, 3 y 5 y siguienteId 6');
+  // "Eliminar" por renglón.
+  registro.respuesta = false;
+  const antesEli = app.leerEstado();
+  clicPE(app, seccion, botonesPE(formulario(), 'eliminarPE', { 'data-indice': '1' })[0]);
+  exactoPI(esperar, app.leerEstado() === antesEli, true, '(a) "Eliminar" cancelado: el mismo estado');
+  registro.respuesta = true;
+  const pantallaAntesEli = pantalla();
+  clicPE(app, seccion, botonesPE(formulario(), 'eliminarPE', { 'data-indice': '1' })[0]);
+  exactoPI(esperar, JSON.stringify(parteA().objetivosGenerales), '[{"id":1,"texto":"Crecer en ventas"},{"id":3,"texto":"Reducir costos"},{"id":5,"texto":"Fortalecer la marca"}]', '(a) "Eliminar" confirmado: quedan los ids 1, 3 y 5');
+  exactoPI(esperar, [seccion.querySelectorAll('.pe-numero').map((n) => n.textContent), parteA().siguienteId, pantalla() !== pantallaAntesEli], [['1', '2', '3'], 6, true], '(a) los números 1, 2 y 3, siguienteId 6 y la pantalla se redibujó');
+  guardadoIgual('(a) tras "Eliminar"');
+  // (b) El texto tal como se escribe (D9).
+  escribirPE(app, controlesPE(formulario(), 'objetivoGeneral')[0], TEXTO_PA1);
+  exactoPI(esperar, [parteA().objetivosGenerales[0].texto === TEXTO_PA1, guardado().datos.PE.parteA.objetivosGenerales[0].texto === TEXTO_PA1], [true, true], '(b) el texto exacto en el estado y en el almacén');
+  // (c) El máximo.
+  const l49 = []; for (let k = 1; k <= 49; k++) l49.push({ id: k, texto: '' });
+  iniciar(estadoObjetivosPE(l49, 50));
+  registro.respuesta = true;
+  const mensajesAntes = registro.mensajes.length;
+  clicPE(app, seccion, botonesPE(formulario(), 'agregarPE')[0]);
+  exactoPI(esperar, [parteA().objetivosGenerales.length, parteA().objetivosGenerales[49].id, parteA().siguienteId, seccion.querySelector('.pe-mensaje').hidden, seccion.querySelector('.pe-cuenta').textContent], [50, 50, 51, true, 'Objetivos generales: 50 de 50'], '(c) con 49, "+" agrega el 50 sin aviso');
+  const estadoMax = app.leerEstado();
+  const textoMax = almacen.datos['mtx.estado'];
+  const pantallaMax = pantalla();
+  const mensajeMax = seccion.querySelector('.pe-mensaje');
+  clicPE(app, seccion, botonesPE(formulario(), 'agregarPE')[0]);
+  exactoPI(esperar, [app.leerEstado() === estadoMax, almacen.datos['mtx.estado'] === textoMax, pantalla() === pantallaMax, seccion.querySelector('.pe-mensaje') === mensajeMax, mensajeMax.hidden, mensajeMax.textContent, registro.mensajes.length], [true, true, true, true, false, 'Se llegó al número máximo de Objetivos Generales', mensajesAntes], '(c) con 50, "+" avisa en el mismo nodo, no cambia nada y no pide confirmación');
+  clicPE(app, seccion, botonesPE(formulario(), 'quitarPE')[0]);
+  exactoPI(esperar, [parteA().objetivosGenerales.length, seccion.querySelector('.pe-mensaje') !== mensajeMax, seccion.querySelector('.pe-mensaje').hidden, seccion.querySelector('.pe-mensaje').textContent], [49, true, true, ''], '(c) "−" confirmado: 49 y un aviso nuevo, oculto y sin texto');
+  clicPE(app, seccion, botonesPE(formulario(), 'agregarPE')[0]);
+  exactoPI(esperar, [parteA().objetivosGenerales.length, parteA().objetivosGenerales[49], parteA().siguienteId], [50, { id: 51, texto: '' }, 52], '(c) otro "+": 50 elementos, el último con id 51 y siguienteId 52');
+  // (d) A2, PA.2.
+  iniciar(estadoLimpioPE());
+  clicPE(app, seccion, botonEtapa(2));
+  exactoPI(esperar, [parteA().etapaActiva, pantalla().atributos['data-pe-pantalla']], [2, 'identidad'], '(d) el clic en la etapa 2 guarda etapaActiva 2 y muestra la pantalla de A2');
+  escribirPE(app, controlesPE(formulario(), 'etiqueta', 'cargo1')[0], 'Rector:');
+  exactoPI(esperar, [parteA().identidad.etiquetas.cargo1, botonEtapa(2).atributos['data-estado']], ['Rector:', 'vacia'], '(d) la etiqueta renombrada se guarda y A2 sigue vacía');
+  const botonA2 = botonEtapa(2);
+  const controlSiglas = controlesPE(formulario(), 'identidad', 'siglas')[0];
+  const pantallaA2 = pantalla();
+  escribirPE(app, controlSiglas, 'IDS');
+  exactoPI(esperar, [botonEtapa(2) === botonA2, botonA2.atributos['data-estado'], controlesPE(formulario(), 'identidad', 'siglas')[0] === controlSiglas, pantalla() === pantallaA2, parteA().identidad.siglas, guardado().datos.PE.parteA.identidad.siglas], [true, 'conDatos', true, true, 'IDS', 'IDS'], '(d) siglas "IDS": A2 pasa a "conDatos" en el mismo nodo, el control sigue siendo el mismo y se guardó');
+  escribirPE(app, controlesPE(formulario(), 'identidad', 'institucion')[0], 'Instituto Demo del Sur');
+  guardadoIgual('(d) tras escribir la institución');
+  // La recarga (PA.18).
+  const app2 = cargarAppIdentidadPE({ localStorage: almacen });
+  const recargado = app2.Persistencia.cargar();
+  exactoPI(esperar, JSON.stringify(recargado.datos.PE.parteA.identidad), JSON.stringify(parteA().identidad), '(d) la identidad recargada es igual a la de la aplicación original');
+  app2.contexto.document = documentoDOMPE();
+  app2.fijarEstado(recargado);
+  app2.Vista.renderFormulario('PE');
+  app2.actualizarMatriz('PE');
+  const formulario2 = app2.contexto.document.getElementById('matriz-pe').querySelector('.formulario');
+  exactoPI(esperar, [controlesPE(formulario2, 'etiqueta', 'cargo1')[0].atributos.value, controlesPE(formulario2, 'identidad', 'siglas')[0].atributos.value], ['Rector:', 'IDS'], '(d) tras recargar, la etiqueta de cargo1 dice "Rector:" y las siglas "IDS"');
+  // (e) La fecha.
+  const controlFecha = controlesPE(formulario(), 'identidad', 'fechaFundacion')[0];
+  const textoFecha = seccion.querySelector('.pe-fecha-texto');
+  const errorFecha = seccion.querySelector('.pe-error');
+  const antesInput = app.leerEstado();
+  escribirPE(app, controlFecha, '1998-03-15', 'input');
+  exactoPI(esperar, app.leerEstado() === antesInput, true, '(e) un evento input no cambia el estado');
+  const textoAntesBad = almacen.datos['mtx.estado'];
+  escribirPE(app, controlFecha, '', 'change', true);
+  exactoPI(esperar, [app.leerEstado() === antesInput, almacen.datos['mtx.estado'] === textoAntesBad], [true, true], '(e) una fecha a medias (badInput) no cambia el estado ni el almacén');
+  escribirPE(app, controlFecha, '1998-03-15', 'change');
+  exactoPI(esperar, [parteA().identidad.fechaFundacion, guardado().datos.PE.parteA.identidad.fechaFundacion, seccion.querySelector('.pe-fecha-texto') === textoFecha, textoFecha.textContent, seccion.querySelector('.pe-error') === errorFecha, errorFecha.hidden, controlesPE(formulario(), 'identidad', 'fechaFundacion')[0] === controlFecha, controlFecha.atributos['aria-invalid']], ['1998-03-15', '1998-03-15', true, '15/03/1998', true, true, true, 'false'], '(e) la fecha confirmada se guarda y se muestra en los mismos nodos');
+  escribirPE(app, controlFecha, '', 'change');
+  exactoPI(esperar, [parteA().identidad.fechaFundacion, textoFecha.textContent], ['', ''], '(e) vaciar el control guarda "" y el texto queda vacío');
+  // (f) Fecha que no existe, PA.2.
+  const copia = JSON.parse(JSON.stringify(app.leerEstado()));
+  copia.datos.PE.parteA.identidad.fechaFundacion = '1998-02-30';
+  iniciar(copia);
+  const control2 = controlesPE(formulario(), 'identidad', 'fechaFundacion')[0];
+  const texto2 = seccion.querySelector('.pe-fecha-texto');
+  const error2 = seccion.querySelector('.pe-error');
+  const botonA2b = botonEtapa(2);
+  exactoPI(esperar, [control2.atributos.value, control2.atributos['aria-invalid'], texto2.textContent, error2.hidden, error2.textContent, botonA2b.atributos['data-estado'], botonA2b.querySelector('.etapa-estado').textContent], ['', 'true', '1998-02-30', false, 'La fecha de fundación no existe en el calendario.', 'conAvisos', 'Con avisos'], '(f) la fecha que no existe: control vacío y no válido, el texto guardado, el error visible y A2 con avisos');
+  exactoPI(esperar, [controlesPE(formulario(), 'identidad', 'siglas')[0].atributos.value, controlesPE(formulario(), 'identidad', 'institucion')[0].atributos.value, parteA().identidad.fechaFundacion], ['IDS', 'Instituto Demo del Sur', '1998-02-30'], '(f) los otros campos conservan sus valores y la fecha se conserva en el estado');
+  escribirPE(app, control2, '1998-03-15', 'change');
+  exactoPI(esperar, [controlesPE(formulario(), 'identidad', 'fechaFundacion')[0] === control2, seccion.querySelector('.pe-fecha-texto') === texto2, seccion.querySelector('.pe-error') === error2, error2.hidden, control2.atributos['aria-invalid'], texto2.textContent, botonA2b.atributos['data-estado'], botonA2b.querySelector('.etapa-estado').textContent], [true, true, true, true, 'false', '15/03/1998', 'conDatos', 'Con datos'], '(f) corregir la fecha actualiza los mismos nodos y A2 pasa a "Con datos"');
+  // (g) Borrar datos, PA.2.
+  registro.respuesta = false;
+  const antesBorrar = app.leerEstado();
+  clicPE(app, seccion, botonesPE(formulario(), 'borrarIdentidadPE')[0]);
+  exactoPI(esperar, [app.leerEstado() === antesBorrar, registro.mensajes[registro.mensajes.length - 1]], [true, 'Todos los datos serán borrados y no podrán recuperarse\n¿Desea Continuar?'], '(g) borrar cancelado: el mismo estado y la confirmación de borrar');
+  registro.respuesta = true;
+  const pantallaAntesBorrar = pantalla();
+  const objetivosAntes = JSON.stringify(parteA().objetivosGenerales);
+  const siguienteAntes = parteA().siguienteId;
+  clicPE(app, seccion, botonesPE(formulario(), 'borrarIdentidadPE')[0]);
+  exactoPI(esperar, [JSON.stringify(parteA().identidad), JSON.stringify(parteA().objetivosGenerales) === objetivosAntes, parteA().siguienteId === siguienteAntes, pantalla() !== pantallaAntesBorrar], [JSON.stringify(parteAVaciaLiteralPE().identidad), true, true, true], '(g) borrar confirmado: la identidad limpia, los objetivos y siguienteId intactos y la pantalla redibujada');
+  guardadoIgual('(g) tras borrar');
+  exactoPI(esperar, [seccion.querySelectorAll('.pe-valor').every((n) => n.atributos.value === ''), controlesPE(formulario(), 'etiqueta').map((n) => n.atributos.value), botonEtapa(2).atributos['data-estado']], [true, ['Institución o empresa:', 'Cargo 1:', 'Cargo 2:', 'Cargo 3:'], 'vacia'], '(g) todos los valores vacíos, las etiquetas por defecto y A2 vacía');
+  // (h) Cambio de etapa.
+  clicPE(app, seccion, botonEtapa(3));
+  exactoPI(esperar, [formulario().hijos[1].hijos.length, formulario().hijos[1].hijos[0].className], [1, 'pendiente'], '(h) la etapa 3 muestra el párrafo pendiente');
+  clicPE(app, seccion, botonEtapa(1));
+  exactoPI(esperar, [pantalla().atributos['data-pe-pantalla'], seccion.querySelectorAll('.pe-renglon').length], ['objetivosGenerales', 0], '(h) volver a la etapa 1 muestra A1 sin renglones');
+  // (i) Ningún paso escribió un aviso de guardado.
+  const aviso = documento.getElementById('aviso-guardado');
+  exactoPI(esperar, [aviso.hidden, aviso.textContent], [true, ''], '(i) el aviso de guardado sigue oculto y sin texto');
+  // (j) Lo que no cambia el estado no guarda ni redibuja, el aviso de máximo no falla fuera de A1 y el texto se guarda sin recortar.
+  const almacenJ = crearAlmacenPE();
+  let escriturasJ = 0;
+  const guardarJ = almacenJ.setItem;
+  almacenJ.setItem = (clave, valor) => { escriturasJ++; guardarJ(clave, valor); };
+  const registroJ = registroPE(true);
+  const appJ = cargarAppIdentidadPE({ localStorage: almacenJ, confirm: registroJ.confirmar });
+  appJ.contexto.document = documentoDOMPE();
+  const seccionJ = appJ.contexto.document.getElementById('matriz-pe');
+  const formularioJ = () => seccionJ.querySelector('.formulario');
+  const pantallaJ = () => formularioJ().hijos[1].hijos[0];
+  const iniciarJ = (e) => { appJ.fijarEstado(e); appJ.Vista.renderFormulario('PE'); appJ.actualizarMatriz('PE'); };
+  const sinCambio = (hacer, detalle) => {
+    const antesE = appJ.leerEstado();
+    const antesP = pantallaJ();
+    const antesN = escriturasJ;
+    const error = lanzaPE(hacer);
+    exactoPI(esperar, [error, appJ.leerEstado() === antesE, pantallaJ() === antesP, escriturasJ === antesN], [null, true, true, true], '(j) ' + detalle + ': no lanza, no cambia el estado, no redibuja y no guarda');
+  };
+  const cincuenta = [];
+  for (let k = 1; k <= 50; k++) cincuenta.push({ id: k, texto: '' });
+  iniciarJ(estadoObjetivosPE(cincuenta, 51));
+  sinCambio(() => clicPE(appJ, seccionJ, botonesPE(formularioJ(), 'agregarPE')[0]), 'con 50 objetivos, "+"');
+  sinCambio(() => appJ.ejecutarAccionPE('agregarPE', { tipo: 'otro' }), 'una acción con un tipo desconocido');
+  sinCambio(() => appJ.ejecutarAccionPE('eliminarPE', { tipo: 'objetivoGeneral', indice: '50' }), '"Eliminar" con un índice fuera de la lista');
+  sinCambio(() => appJ.ejecutarAccionPE('toString', { tipo: 'objetivoGeneral', indice: '0' }), 'una acción heredada');
+  registroJ.respuesta = false;
+  sinCambio(() => appJ.ejecutarAccionPE('quitarPE', { tipo: 'objetivoGeneral' }), '"−" cancelado');
+  registroJ.respuesta = true;
+  sinCambio(() => appJ.Vista.despacharEvento({ type: 'input', target: { closest: () => null, dataset: { peCampo: 'objetivoGeneral', indice: '99' }, value: 'x' } }), 'escribir en un renglón que no existe');
+  iniciarJ(estadoLimpioPE());
+  sinCambio(() => appJ.ejecutarAccionPE('quitarPE', { tipo: 'objetivoGeneral' }), '"−" con la lista vacía');
+  const en50A2 = JSON.parse(JSON.stringify(estadoObjetivosPE(cincuenta, 51)));
+  en50A2.datos.PE.parteA.etapaActiva = 2;
+  iniciarJ(en50A2);
+  exactoPI(esperar, [pantallaJ().atributos['data-pe-pantalla'], seccionJ.querySelector('.pe-mensaje')], ['identidad', null], '(j) A2 no tiene el lugar del aviso de máximo');
+  sinCambio(() => appJ.ejecutarAccionPE('agregarPE', { tipo: 'objetivoGeneral' }), 'el aviso de máximo con A2 en pantalla');
+  const limpioA2 = JSON.parse(JSON.stringify(estadoLimpioPE()));
+  limpioA2.datos.PE.parteA.etapaActiva = 2;
+  iniciarJ(limpioA2);
+  escribirPE(appJ, controlesPE(formularioJ(), 'identidad', 'siglas')[0], '  IDS  ');
+  escribirPE(appJ, controlesPE(formularioJ(), 'etiqueta', 'cargo1')[0], ' Rector: ');
+  exactoPI(esperar, [appJ.leerEstado().datos.PE.parteA.identidad.siglas, appJ.leerEstado().datos.PE.parteA.identidad.etiquetas.cargo1, JSON.parse(almacenJ.datos['mtx.estado']).datos.PE.parteA.identidad.siglas], ['  IDS  ', ' Rector: ', '  IDS  '], '(j) el texto de A2 se guarda sin recortar, en el estado y en el almacén');
+  iniciarJ(JSON.parse(JSON.stringify(estadoObjetivosPE([{ id: 1, texto: '' }], 2))));
+  escribirPE(appJ, controlesPE(formularioJ(), 'objetivoGeneral')[0], '  a  ');
+  exactoPI(esperar, appJ.leerEstado().datos.PE.parteA.objetivosGenerales[0].texto, '  a  ', '(j) el texto de A1 se guarda sin recortar');
+  iniciarJ(limpioA2);
+  appJ.Vista.despacharEvento({ type: 'change', target: { closest: () => null, dataset: { peCampo: 'identidad', clave: 'fechaFundacion' }, value: '1998-03-15' } });
+  exactoPI(esperar, appJ.leerEstado().datos.PE.parteA.identidad.fechaFundacion, '1998-03-15', '(j) la fecha se guarda aunque el control no tenga validity');
+  appJ.Vista.despacharEvento({ type: 'change', target: { closest: () => null, dataset: { peCampo: 'identidad', clave: 'fechaFundacion' }, value: '1999-01-01', validity: { badInput: 1 } } });
+  exactoPI(esperar, appJ.leerEstado().datos.PE.parteA.identidad.fechaFundacion, '1999-01-01', '(j) solo un badInput igual a true impide guardar la fecha');
+});
+
+prueba('X.122', 'A1 y A2 no dependen de la zona horaria ni del reloj: copia de la aplicación sin Date ni Intl (CD79 y CD84)', (esperar) => {
+  const copia = cargarAppIdentidadPE({ Date: function () { throw new Error('Date no permitido'); }, Intl: new Proxy({}, { get() { throw new Error('Intl no permitido'); } }) });
+  copia.contexto.document = documentoDOMPE();
+  const normal = app7;
+  normal.contexto.document = documentoDOMPE();
+  const conFecha = (f) => modificarPE((p) => { p.identidad.fechaFundacion = f; });
+  // (a) El modelo con las filas de fecha de X.119 (d) y las de (e).
+  const FECHAS_CAMBIO_PE = ['2027-03-13', '2027-03-14', '2027-03-15', '2027-03-28', '2027-04-04', '2026-12-28', '2028-02-29'];
+  FECHAS_PE.map((fila) => fila[0]).concat(FECHAS_CAMBIO_PE).forEach((f) => {
+    exactoPI(esperar, JSON.stringify(copia.modeloIdentidadPE(conFecha(f), [])), JSON.stringify(normal.modeloIdentidadPE(conFecha(f), [])), '(a) el modelo de la copia con la fecha ' + JSON.stringify(f));
+  });
+  // (b) La secuencia de PA.1.
+  exactoPI(esperar, JSON.stringify(secuenciaPA1PE(copia)), JSON.stringify(secuenciaPA1PE(normal)), '(b) la secuencia de PA.1 de la copia es igual paso a paso');
+  // (c) El árbol de A2.
+  ['1998-02-30', '1998-03-15'].forEach((f) => {
+    const avisos = f === '1998-02-30' ? [AVISO_FECHA_PE] : [];
+    exactoPI(esperar, JSON.stringify(arbolPE(copia.formularioIdentidad(conFecha(f), avisos, 2)[0])), JSON.stringify(arbolPE(normal.formularioIdentidad(conFecha(f), avisos, 2)[0])), '(c) el árbol de A2 con ' + f + ' es igual en la copia y en la normal');
+  });
+  // (d) Un flujo corto de eventos.
+  function flujoCortoPE(cargar) {
+    const almacen = crearAlmacenPE();
+    const registro = registroPE(true);
+    const app = cargar({ localStorage: almacen, confirm: registro.confirmar });
+    app.contexto.document = documentoDOMPE();
+    const seccion = app.contexto.document.getElementById('matriz-pe');
+    const formulario = () => seccion.querySelector('.formulario');
+    app.fijarEstado(estadoLimpioPE());
+    app.Vista.renderFormulario('PE');
+    app.actualizarMatriz('PE');
+    const visto = [];
+    const ver = () => {
+      const t = seccion.querySelector('.pe-fecha-texto');
+      visto.push([JSON.stringify(app.leerEstado()), almacen.datos['mtx.estado'] === undefined ? null : almacen.datos['mtx.estado'], t === null ? '' : t.textContent]);
+    };
+    clicPE(app, seccion, botonesPE(formulario(), 'agregarPE')[0]); ver();
+    escribirPE(app, controlesPE(formulario(), 'objetivoGeneral')[0], 'Crecer en ventas'); ver();
+    clicPE(app, seccion, formulario().hijos[0].querySelectorAll('[data-etapa]')[1]); ver();
+    escribirPE(app, controlesPE(formulario(), 'identidad', 'siglas')[0], 'IDS'); ver();
+    escribirPE(app, controlesPE(formulario(), 'identidad', 'fechaFundacion')[0], '1998-03-15', 'change'); ver();
+    const e6 = JSON.parse(JSON.stringify(app.leerEstado()));
+    e6.datos.PE.parteA.identidad.fechaFundacion = '1998-02-30';
+    app.fijarEstado(e6);
+    app.Vista.renderFormulario('PE');
+    app.actualizarMatriz('PE');
+    ver();
+    clicPE(app, seccion, botonesPE(formulario(), 'borrarIdentidadPE')[0]); ver();
+    return visto;
+  }
+  const flujoNormal = flujoCortoPE(cargarAppIdentidadPE);
+  const flujoCopia = flujoCortoPE((extra) => cargarAppIdentidadPE(Object.assign({ Date: function () { throw new Error('Date no permitido'); }, Intl: new Proxy({}, { get() { throw new Error('Intl no permitido'); } }) }, extra)));
+  exactoPI(esperar, JSON.stringify(flujoCopia), JSON.stringify(flujoNormal), '(d) el flujo corto de la copia es igual al de la aplicación normal');
+  exactoPI(esperar, [flujoNormal.length, JSON.parse(flujoNormal[1][0]).datos.PE.parteA.objetivosGenerales, flujoNormal[4][2], flujoNormal[5][2], JSON.stringify(JSON.parse(flujoNormal[6][0]).datos.PE.parteA.identidad) === JSON.stringify(parteAVaciaLiteralPE().identidad), flujoNormal[6][2]], [7, [{ id: 1, texto: 'Crecer en ventas' }], '15/03/1998', '1998-02-30', true, ''], '(d) los valores a mano: el objetivo escrito, el texto de la fecha en el quinto y sexto paso y la identidad vacía al final');
+  // (e) Fechas de cambio de hora.
+  [['2027-03-13', '13/03/2027'], ['2027-03-14', '14/03/2027'], ['2027-03-15', '15/03/2027'], ['2027-03-28', '28/03/2027'], ['2027-04-04', '04/04/2027'], ['2026-12-28', '28/12/2026'], ['2028-02-29', '29/02/2028']].forEach(([f, texto]) => {
+    const fecha = copia.modeloIdentidadPE(conFecha(f), []).identidad.fecha;
+    exactoPI(esperar, [fecha.control, fecha.texto], [f, texto], '(e) la fecha de cambio de hora ' + f + ' en la copia');
+  });
+  exactoPI(esperar, copia.aDiaNumero('2026-12-28'), 20815, '(e) ancla de aDiaNumero (la de X.9)');
+  // (f) Escaneo del código nuevo.
+  const marcaPuro = '    // PE: A1 y A2, funciones puras: agregar, escribir, borrar, acción con confirmación y modelo de las pantallas (Construction II, séptimo bloque; CD77 a CD81).';
+  const inicio = html.indexOf(marcaPuro);
+  const fin = html.indexOf('    // PE: quitarElemento (Construction II, quinto bloque');
+  exactoPI(esperar, [inicio > 0, fin > inicio], [true, true], '(f) se encontraron los marcadores');
+  const codigo = html.slice(inicio, fin).split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  ['Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'valueAsDate', 'valueAsNumber', 'localStorage', 'Persistencia', 'Math.random', 'Validador', 'MotorCalculo', 'MotorGraficos', 'document', 'this'].forEach((prohibido) => {
+    exactoPI(esperar, codigo.includes(prohibido), false, '(f) el código nuevo no usa ' + prohibido);
+  });
+  exactoPI(esperar, [codigo.includes('aDiaNumero('), codigo.includes('aFechaPantallaPI(')], [true, true], '(f) el código nuevo usa aDiaNumero y aFechaPantallaPI');
+  // El bloque puro no recorre lo guardado con funciones de orden superior ni con for...of, ni reordena; ni él ni la Vista nombran a confirm.
+  const sinComentarios = (texto) => texto.split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  const marcaVista = '    // PE: A1 y A2, la Vista: las pantallas, la fecha en el lugar y las acciones (Construction II, séptimo bloque; CD79, CD80 y CD82).';
+  const posicionVista = html.indexOf(marcaVista);
+  exactoPI(esperar, [posicionVista > inicio, fin > posicionVista], [true, true], '(f) la apertura de la Vista cae entre la del bloque puro y la de quitarElemento');
+  const bloquePuro = sinComentarios(html.slice(inicio, posicionVista));
+  const bloqueVista = sinComentarios(html.slice(posicionVista, fin));
+  ['.forEach(', '.map(', '.filter(', '.some(', '.every(', '.reduce(', '.reduceRight(', '.find(', '.sort', '.reverse', '.splice'].forEach((prohibido) => {
+    exactoPI(esperar, bloquePuro.includes(prohibido), false, '(f) el bloque puro no usa ' + prohibido);
+  });
+  exactoPI(esperar, /\bfor\s*\(\s*(const|let|var)\s+[^;()]+\s+(of|in)\s/.test(bloquePuro), false, '(f) el bloque puro no usa for...of ni for...in');
+  exactoPI(esperar, [/\bconfirm\b/.test(bloquePuro), /\bconfirm\b/.test(bloqueVista)], [false, false], '(f) ni el bloque puro ni el de la Vista nombran a confirm');
+});
+
+prueba('X.123', 'Anclas del código y del CSS de A1 y A2 y líneas existentes cambiadas (CD82)', (esperar) => {
+  const cuenta = (texto) => html.split(texto).length - 1;
+  const marcaPuro6 = '    // PE: recorrido de las once etapas, estado de cada etapa y evaluarPE (Construction II, sexto bloque; CD66 a CD70).';
+  const marcaVista6 = '    // PE: el recorrido y el formulario de la Vista (Construction II, sexto bloque; CD69, CD71 y CD73).';
+  const marcaPuro7 = '    // PE: A1 y A2, funciones puras: agregar, escribir, borrar, acción con confirmación y modelo de las pantallas (Construction II, séptimo bloque; CD77 a CD81).';
+  const marcaVista7 = '    // PE: A1 y A2, la Vista: las pantallas, la fecha en el lugar y las acciones (Construction II, séptimo bloque; CD79, CD80 y CD82).';
+  const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
+  const comentarioNuevo = '    // ni reemplazar ningún nodo. Ningún botón se deshabilita (D8). formularioPE devuelve el recorrido y, debajo, la pantalla de A1 o de A2, o el texto de las etapas sin pantalla.';
+  const lineasFormulario = [
+    '      const resultado = evaluarPE(estadoLocal);',
+    "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];",
+    '      return ['
+  ].join('\n');
+  const lineasCambiadas = [
+    '        recorridoPE(resultado.etapas, activa),',
+    "        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo)"
+  ].join('\n');
+  const lineaActualizar = [
+    "        if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));",
+    "        if (matriz === 'PE' && evaluacion.resultado) sincronizarIdentidadPE(seccionDe('PE'), parteADeEstadoPE(estado), evaluacion.resultado.advertencias.informacion);"
+  ].join('\n');
+  const ramaEscritura = [
+    '          if (objetivo.dataset.peCampo) {',
+    '            alEscribirPE(objetivo, evento.type);',
+    '            return;',
+    '          }',
+    '          const campo = objetivo.dataset.campo;'
+  ].join('\n');
+  const casosNuevos = [
+    "          case 'agregarPE':",
+    "          case 'quitarPE':",
+    "          case 'eliminarPE':",
+    "          case 'borrarIdentidadPE':",
+    '            ejecutarAccionPE(boton.dataset.accion, boton.dataset);',
+    '            break;',
+    "          case 'etapaPE':"
+  ].join('\n');
+  const comentarioCss6 = '    /* PE: el recorrido de las once etapas de la Parte A (CD69 y CD73) */';
+  const reglasCss = [
+    '    /* PE: las pantallas de A1 y A2 (CD77 a CD80 y CD82) */',
+    '    .pe-pantalla h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: #1f4e79; }',
+    '    .pe-cuenta { margin: 0 0 0.5rem; font-size: 0.9rem; color: #4a5560; }',
+    '    .pe-renglon { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.35rem 0; }',
+    '    .pe-numero { min-width: 2rem; font-weight: 600; padding-top: 0.35rem; }',
+    '    .pe-renglon textarea { flex: 1; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; resize: vertical; }',
+    '    .pe-acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }',
+    '    .pe-mensaje { margin: 0.5rem 0; color: #7c5e10; }',
+    '    .pe-campo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }',
+    '    .pe-etiqueta { min-width: 12rem; font-weight: 600; }',
+    '    .pe-valor { flex: 1 1 14rem; max-width: 30rem; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; font: inherit; }',
+    '    .pe-valor[aria-invalid="true"] { border-color: #b3261e; }',
+    '    .pe-error { margin: 0; color: #b3261e; font-weight: 600; }',
+    '    .pe-fecha-texto { font-size: 0.9rem; color: #4a5560; }'
+  ];
+  // (a) Cada ancla aparece exactamente una vez.
+  [
+    ['el comentario nuevo de la Vista del sexto bloque', comentarioNuevo],
+    ['las dos líneas nuevas de formularioPE y el return', lineasFormulario],
+    ['las dos líneas cambiadas de formularioPE', lineasCambiadas],
+    ['la línea nueva de actualizarMatriz pegada a la de sincronizarRecorridoPE', lineaActualizar],
+    ['la rama de escritura de PE seguida de const campo', ramaEscritura],
+    ['los casos nuevos seguidos de etapaPE', casosNuevos],
+    ['la apertura del bloque puro', marcaPuro7],
+    ['la apertura del bloque de la Vista', marcaVista7]
+  ].forEach(([nombre, ancla]) => exactoPI(esperar, cuenta(ancla), 1, '(a) aparece una vez: ' + nombre));
+  exactoPI(esperar, cuenta(reglasCss.join('\n') + '\n' + comentarioCss6), 1, '(a) las catorce líneas de CSS juntas, seguidas del comentario del recorrido de PE');
+  reglasCss.forEach((regla) => exactoPI(esperar, cuenta(regla), 1, '(a) aparece una vez: ' + regla.trim()));
+  // (b) Lo que se reemplazó ya no está.
+  ['debajo, el texto de las etapas sin pantalla.', 'recorridoPE(evaluarPE(estadoLocal).etapas, activa)', "[el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })])"].forEach((viejo) => {
+    exactoPI(esperar, cuenta(viejo), 0, '(b) ya no aparece: ' + viejo);
+  });
+  // (c) El orden.
+  const pos = (texto) => html.indexOf(texto);
+  esperar(pos('    function guardarEstado(estado) {') < pos(marcaPuro6) && pos(marcaPuro6) < pos(marcaVista6) && pos(marcaVista6) < pos('function formularioPE(') && pos('function formularioPE(') < pos(marcaPuro7) && pos(marcaPuro7) < pos(marcaVista7) && pos(marcaVista7) < pos(marcaQuitar) && pos(marcaQuitar) < pos('    // La Vista es el único orquestador'), '(c) el orden de los bloques: guardarEstado, los del sexto bloque, formularioPE, los de este bloque, quitarElemento y la Vista');
+  esperar(pos('const campo = objetivo.dataset.campo;') > pos('if (objetivo.dataset.peCampo) {') && pos("case 'agregarPE':") < pos("case 'etapaPE':") && pos("case 'etapaPE':") < pos("case 'exportar':"), '(c) en despacharEvento, la rama de PE antes de const campo y los casos de PE antes de etapaPE y exportar');
+  esperar(pos('.seguimiento-dato { margin: 0.2rem 0; }') < pos(reglasCss[0]) && pos(reglasCss[13]) < pos(comentarioCss6) && pos(comentarioCss6) < pos('</style>'), '(c) el CSS nuevo va después de .seguimiento-dato, antes del comentario del recorrido y este antes de </style>');
+  // (d) Cada función y cada constante nuevas se declara una sola vez.
+  ['parteAValidaDeEstadoPE', 'parteADeEstadoPE', 'estadoConParteAPE', 'indiceListaPE', 'agregarElementoPE', 'escribirCampoPE', 'borrarIdentidadPE', 'etiquetaIdentidadPE', 'modeloIdentidadPE', 'accionPE',
+    'textoSinDosPuntosPE', 'pantallaObjetivosGeneralesPE', 'pantallaInformacionPE', 'formularioIdentidad', 'sincronizarIdentidadPE', 'mostrarMensajePE', 'ejecutarAccionPE', 'alEscribirPE'].forEach((nombre) => {
+    exactoPI(esperar, cuenta('function ' + nombre + '('), 1, '(d) function ' + nombre + ' se declara una vez');
+  });
+  ['MAXIMO_OBJETIVOS_GENERALES_PE', 'TEXTOS_PE', 'TIPOS_LISTA_PE', 'ETIQUETAS_POR_DEFECTO_PE', 'ACCIONES_PE'].forEach((nombre) => {
+    exactoPI(esperar, cuenta('const ' + nombre + ' = '), 1, '(d) const ' + nombre + ' se declara una vez');
+  });
+  // (e) La palabra confirm seguida de un paréntesis aparece una sola vez en todo el script.
+  const guion = scriptPorId('app');
+  exactoPI(esperar, guion.split('confirm(').length - 1, 1, '(e) confirm( aparece una sola vez en el script');
+  // (f) Los cuerpos de las funciones, desde su declaración hasta la siguiente función o constante de primer nivel.
+  const cuerpoDe = (nombre) => {
+    const resto = guion.slice(guion.indexOf('function ' + nombre + '(') + 10);
+    return resto.slice(0, resto.search(/\n    (function |const )/));
+  };
+  const escribir = cuerpoDe('alEscribirPE');
+  const sincronizar = cuerpoDe('sincronizarIdentidadPE');
+  const ejecutar = cuerpoDe('ejecutarAccionPE');
+  const accion = cuerpoDe('accionPE');
+  esperar(!escribir.includes('renderFormulario(') && !escribir.includes('replaceChildren('), '(f) alEscribirPE no redibuja');
+  ['replaceChildren(', 'renderFormulario(', '.value =', 'guardarEstado', 'createElement'].forEach((prohibido) => {
+    esperar(!sincronizar.includes(prohibido), '(f) sincronizarIdentidadPE no contiene ' + prohibido);
+  });
+  ['confirmarAccion', 'accionPE(', 'guardarEstado(estado);', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"].forEach((debe) => {
+    esperar(ejecutar.includes(debe), '(f) ejecutarAccionPE contiene ' + debe);
+  });
+  esperar(ejecutar.indexOf('guardarEstado(estado);') < ejecutar.indexOf("Vista.renderFormulario('PE');") && ejecutar.indexOf("Vista.renderFormulario('PE');") < ejecutar.indexOf("actualizarMatriz('PE');"), '(f) ejecutarAccionPE guarda, redibuja y recalcula en ese orden');
+  ['escribirCampoPE(', 'guardarEstado(estado);', "actualizarMatriz('PE');"].forEach((debe) => {
+    esperar(escribir.includes(debe), '(f) alEscribirPE contiene ' + debe);
+  });
+  esperar(escribir.indexOf('escribirCampoPE(') < escribir.indexOf('guardarEstado(estado);') && escribir.indexOf('guardarEstado(estado);') < escribir.indexOf("actualizarMatriz('PE');"), '(f) alEscribirPE escribe, guarda y recalcula en ese orden');
+  esperar(accion.includes('quitarElemento(') && accion.includes('agregarElementoPE('), '(f) accionPE usa quitarElemento y agregarElementoPE');
+  // (g) El HTML de la página no cambió.
+  exactoPI(esperar, [cuenta('data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>'), cuenta('<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>')], [1, 1], '(g) el botón y la sección de PE siguen como estaban');
 });
 
 // ---------------------------------------------------------------------------
