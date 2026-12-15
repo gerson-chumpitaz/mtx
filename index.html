@@ -129,6 +129,30 @@
     .cifra-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .aviso-seguimiento { color: #7a1c14; font-size: 0.85rem; }
     .seguimiento-dato { margin: 0.2rem 0; }
+    /* PE: las pantallas de Misión y Visión y el semáforo (CD87 a CD91) */
+    .pe-campo-texto { margin: 0.5rem 0 0.75rem; }
+    .pe-campo-texto textarea { display: block; width: 100%; max-width: 40rem; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; resize: vertical; }
+    .pe-encabezado { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0 0 0.5rem; }
+    .pe-dato { margin: 0; font-size: 0.9rem; color: #4a5560; }
+    .pe-tabla { border-collapse: collapse; width: 100%; }
+    .pe-tabla th, .pe-tabla td { border: 1px solid #d9e0e7; padding: 0.25rem 0.4rem; text-align: left; vertical-align: top; }
+    .pe-tabla textarea { width: 100%; min-width: 12rem; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; resize: vertical; }
+    .pe-tabla input { width: 5.5rem; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; }
+    .pe-celda-ponderado, .pe-celda-promedio { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pe-avisos-renglon, .pe-avisos-hoja { margin: 0.25rem 0; }
+    .pe-aviso { margin: 0.15rem 0; font-size: 0.85rem; color: #7c5e10; }
+    .pe-aviso[data-nivel="error"] { color: #b3261e; font-weight: 600; }
+    .pe-umbrales { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.75rem 0; }
+    .pe-umbral { display: flex; align-items: center; gap: 0.4rem; }
+    .pe-umbral input { width: 5rem; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; }
+    .pe-umbral-texto { font-size: 0.9rem; color: #4a5560; font-variant-numeric: tabular-nums; }
+    .pe-semaforo { margin: 0.5rem 0; font-weight: 600; }
+    .pe-semaforo[data-estado="sinEvaluar"] { color: #4a5560; font-weight: 400; }
+    .g-semaforo-rojo { fill: #c0392b; }
+    .g-semaforo-amarillo { fill: #f1c40f; }
+    .g-semaforo-verde { fill: #2e8b57; }
+    .g-semaforo-azul { fill: #1f6fb2; }
+    .g-semaforo-marcador { fill: #1f2933; stroke: #1f2933; stroke-width: 2; }
     /* PE: las pantallas de A1 y A2 (CD77 a CD80 y CD82) */
     .pe-pantalla h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: #1f4e79; }
     .pe-cuenta { margin: 0 0 0.5rem; font-size: 0.9rem; color: #4a5560; }
@@ -2292,6 +2316,36 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           width: ancho, height: alto, viewBox: '0 0 ' + ancho + ' ' + alto, class: 'cronograma', role: 'img',
           'aria-label': 'Cronograma de la iniciativa: ' + n + ' días y ' + m + ' actividades'
         }, nodos));
+      },
+
+      // Semáforo de un ResultadoSemaforo (estado, color y marcador) al que la Vista agrega, si quiere, "umbrales" { rojo, amarillo, verde } efectivos: los tramos siguen a los umbrales y, sin ellos, a los de por defecto (CD91).
+      // Dibuja en el contenedor gráfico de PE una barra horizontal de 1 a 4 con cuatro tramos (rojo, amarillo, verde y azul), las marcas 1, 2, 3 y 4 y el marcador. Con un resultado que no está "evaluado" o sin marcador numérico deja el
+      // contenedor vacío. Los bordes de los tramos se limitan a [1, 4] y no retroceden. No dibuja ningún texto de etiqueta: la escribe la Vista. Que los tramos sigan a los umbrales es una decisión de diseño [VERIFICAR] (letra (ad) del punto 33).
+      dibujarSemaforo(resultado) {
+        const contenedor = document.querySelector('#matriz-pe .grafico');
+        if (contenedor === null || contenedor === undefined) return;
+        contenedor.replaceChildren();
+        if (resultado === null || typeof resultado !== 'object' || resultado.estado !== 'evaluado' || !Number.isFinite(resultado.marcador)) return;
+        const COLORES = ['rojo', 'amarillo', 'verde', 'azul'];
+        const limitar = (valor) => Math.min(4, Math.max(1, valor));
+        const marcador = limitar(resultado.marcador);
+        const guardados = objetoPE(resultado.umbrales);
+        const b1 = limitar(umbralEfectivoPE(guardados.rojo, 'rojo'));
+        const b2 = Math.max(b1, limitar(umbralEfectivoPE(guardados.amarillo, 'amarillo')));
+        const b3 = Math.max(b2, limitar(umbralEfectivoPE(guardados.verde, 'verde')));
+        const bordes = [1, b1, b2, b3, 4];
+        const equis = (valor) => redondear(20 + (valor - 1) * 120, 2);
+        const nodos = [];
+        for (let k = 0; k < 4; k++) nodos.push(svg('rect', { x: equis(bordes[k]), y: 16, width: redondear(equis(bordes[k + 1]) - equis(bordes[k]), 2), height: 20, class: 'g-semaforo-tramo g-semaforo-' + COLORES[k] }));
+        for (let v = 1; v <= 4; v++) nodos.push(svg('line', { x1: equis(v), y1: 36, x2: equis(v), y2: 40, class: 'g-rejilla' }));
+        for (let v = 1; v <= 4; v++) nodos.push(texto(equis(v), 54, String(v), 'g-texto', { 'text-anchor': 'middle' }));
+        const xm = equis(marcador);
+        nodos.push(svg('line', { x1: xm, y1: 10, x2: xm, y2: 42, class: 'g-semaforo-marcador' }));
+        nodos.push(svg('polygon', { points: (xm - 6) + ',2 ' + (xm + 6) + ',2 ' + xm + ',12', class: 'g-semaforo-marcador' }));
+        contenedor.append(svg('svg', {
+          width: 400, height: 64, viewBox: '0 0 400 64', class: 'semaforo', role: 'img',
+          'aria-label': 'Semáforo, ' + (COLORES.indexOf(resultado.color) !== -1 ? resultado.color + ', ' : '') + 'marcador en ' + dosDecimales(marcador)
+        }, nodos));
       }
     };
 
@@ -4427,6 +4481,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (matriz === 'PI') sincronizarPantallaPI();
         if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));
         if (matriz === 'PE' && evaluacion.resultado) sincronizarIdentidadPE(seccionDe('PE'), parteADeEstadoPE(estado), evaluacion.resultado.advertencias.informacion);
+        if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));
       } finally {
         contextoMatriz = null;
       }
@@ -5079,7 +5134,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const estadoLocal = { datos: { PE: datos } };
       const activa = etapaActivaPE(estadoLocal);
       const resultado = evaluarPE(estadoLocal);
-      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];
+      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];
       return [
         recorridoPE(resultado.etapas, activa),
         el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo)
@@ -5429,6 +5484,527 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       actualizarMatriz('PE');
     }
 
+    // PE: Misión y Visión, funciones puras: agregar, escribir, cargar, acción con confirmación y modelo de la pantalla (Construction II, octavo bloque; CD86 a CD93).
+    // Cumplen CD87 a CD93: ninguna toca el DOM, el almacenamiento ni la variable global estado (sus parámetros se llaman igual y la sombrean) y ninguna modifica sus argumentos.
+    // Devuelven un estado nuevo que comparte por referencia lo que no cambia, o el mismo objeto cuando no hacen nada. Los textos se guardan tal como se escriben (D9) y
+    // todas recorren las listas guardadas con un for de índice.
+    // PE: el máximo de criterios de una hoja de Misión o de Visión (PA.4).
+    const MAXIMO_CRITERIOS_PE = 10;
+    // PE: los textos de A3 y A4. Las dos confirmaciones, el título y el texto de PESOS VACIOS y "sin evaluar" son del libro; el aviso de máximo es de diseño.
+    const TEXTOS_EVALUACION_PE = Object.freeze({
+      confirmarEliminarCriterio: '¿Está seguro que desea eliminar el Criterio?',
+      confirmarCargar: 'Los datos serán borrados\n¿Está seguro que desea continuar?',
+      maximoCriterios: 'Se llegó al número máximo de Criterios',
+      tituloPesosVacios: 'PESOS VACIOS',
+      textoPesosVacios: 'NO INGRESOS NINGUN PESO, INGRESE LOS PESOS Y TRATE NUEVAMENTE',
+      sinEvaluar: 'sin evaluar'
+    });
+    // PE: lo que distingue a Misión de Visión (CD87): la etapa, el título, el tipo que entiende quitarElemento, el máximo, las dos frases fijas, el botón de cargar,
+    // la etiqueta del cuadro de texto y el prefijo del semáforo.
+    const HOJAS_PANTALLA_PE = Object.freeze({
+      mision: Object.freeze({
+        etapa: 3,
+        titulo: 'Misión',
+        tipoQuitar: 'criterioMision',
+        maximo: MAXIMO_CRITERIOS_PE,
+        confirmacion: TEXTOS_EVALUACION_PE.confirmarEliminarCriterio,
+        mensajeMaximo: TEXTOS_EVALUACION_PE.maximoCriterios,
+        botonCargar: 'Cargar Misión',
+        etiquetaTexto: 'Texto de la misión:',
+        prefijoSemaforo: 'MISIÓN CON'
+      }),
+      vision: Object.freeze({
+        etapa: 4,
+        titulo: 'Visión',
+        tipoQuitar: 'criterioVision',
+        maximo: MAXIMO_CRITERIOS_PE,
+        confirmacion: TEXTOS_EVALUACION_PE.confirmarEliminarCriterio,
+        mensajeMaximo: TEXTOS_EVALUACION_PE.maximoCriterios,
+        botonCargar: 'Cargar Visión',
+        etiquetaTexto: 'Texto de la visión:',
+        prefijoSemaforo: 'VISIÓN CON'
+      })
+    });
+    // PE: la acción de cada botón que pide accionHojaPE ("prorratearHojaPE" no está: la atiende ejecutarProrratearPE).
+    const ACCIONES_HOJA_PE = Object.freeze({ agregarHojaPE: 'agregar', quitarHojaPE: 'quitar', eliminarHojaPE: 'eliminar', cargarHojaPE: 'cargar' });
+    // PE: los nueve criterios de ejemplo de cada hoja. Son propios de Mtx y no del libro (CD93).
+    const CRITERIOS_EJEMPLO_PE = Object.freeze({
+      mision: Object.freeze(['Clientes', 'Productos o servicios', 'Mercados', 'Tecnología', 'Preocupación por la supervivencia, el crecimiento y la rentabilidad', 'Filosofía', 'Concepto de sí misma', 'Preocupación por la imagen pública', 'Preocupación por los empleados']),
+      vision: Object.freeze(['Inspiradora', 'Clara y fácil de comunicar', 'Ambiciosa pero alcanzable', 'Orientada al futuro', 'Compartida por toda la organización', 'Coherente con la misión y los valores', 'Centrada en lo que distingue a la organización', 'Con un horizonte de tiempo definido', 'Útil para orientar decisiones'])
+    });
+    // PE: las cuatro etiquetas que devuelve calcularSemaforo y las dos marcas que devuelve calcularEvaluacion, con el texto que muestra la pantalla.
+    const ETIQUETAS_SEMAFORO_PE = Object.freeze({
+      limitacionesMayores: 'LIMITACIONES MAYORES',
+      limitacionesMenores: 'LIMITACIONES MENORES',
+      fortalezasMenores: 'FORTALEZAS MENORES',
+      fortalezasMayores: 'FORTALEZAS MAYORES'
+    });
+    const TEXTOS_MARCA_PE = Object.freeze({ fortaleza: 'Fortaleza', limitacion: 'Limitación' });
+
+    // PE: la configuración de la hoja si hoja es un texto que es propiedad propia de HOJAS_PANTALLA_PE, y null en cualquier otro caso.
+    function reglaHojaPE(hoja) {
+      return typeof hoja === 'string' && Object.prototype.hasOwnProperty.call(HOJAS_PANTALLA_PE, hoja) ? HOJAS_PANTALLA_PE[hoja] : null;
+    }
+
+    // PE: la hoja cuya etapa es exactamente el número recibido ("mision" con 3, "vision" con 4), y null en cualquier otro caso.
+    function hojaDeEtapaPE(etapa) {
+      const hojas = Object.keys(HOJAS_PANTALLA_PE);
+      for (let h = 0; h < hojas.length; h++) {
+        if (HOJAS_PANTALLA_PE[hojas[h]].etapa === etapa) return hojas[h];
+      }
+      return null;
+    }
+
+    // PE: el valor de un campo como texto: el texto tal cual, el número finito como texto y "" en cualquier otro caso.
+    function valorCampoPE(valor) {
+      if (typeof valor === 'string') return valor;
+      return typeof valor === 'number' && Number.isFinite(valor) ? String(valor) : '';
+    }
+
+    // PE: agrega un criterio vacío al final de la hoja, con el siguiente identificador, que sube en 1 y nunca baja (CD3), y una posición vacía al final de los votos
+    // de cada participante (CD7). Una hoja desconocida lanza un Error, antes de mirar el estado; un estado inválido, la lista en el máximo o un siguienteId inválido
+    // devuelven el mismo objeto.
+    function agregarRenglonPE(estado, hoja) {
+      if (reglaHojaPE(hoja) === null) {
+        throw new Error('agregarRenglonPE: la hoja ' + (typeof hoja === 'string' ? '"' + hoja + '"' : 'recibida (' + typeof hoja + ')') + ' no es mision ni vision.');
+      }
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null) return estado;
+      const bloque = parteA[hoja];
+      if (bloque.criterios.length >= MAXIMO_CRITERIOS_PE) return estado;
+      if (!Number.isInteger(parteA.siguienteId) || parteA.siguienteId < 1) return estado;
+      const criterios = [];
+      for (let i = 0; i < bloque.criterios.length; i++) criterios.push(bloque.criterios[i]);
+      criterios.push({ id: parteA.siguienteId, descripcion: '', peso: '', clasificacion: '' });
+      const votos = [];
+      for (let p = 0; p < bloque.votos.length; p++) {
+        const fila = [];
+        for (let i = 0; i < bloque.votos[p].length; i++) fila.push(bloque.votos[p][i]);
+        fila.push('');
+        votos.push(fila);
+      }
+      const cambios = { siguienteId: parteA.siguienteId + 1 };
+      cambios[hoja] = Object.assign({}, bloque, { criterios, votos });
+      return estadoConParteAPE(estado, Object.assign({}, parteA, cambios));
+    }
+
+    // PE: escribe un texto, tal como llega, en el cuadro de texto de la hoja, en un campo de un criterio (indice es su posición) o en un umbral (indice es su color).
+    // Con un estado inválido, una hoja desconocida, un valor que no es un texto, un campo fuera de la lista blanca, una posición o un color inválidos, o un valor
+    // igual al guardado, devuelve el mismo objeto. No valida el contenido del valor: eso lo hace la Vista.
+    function escribirHojaPE(estado, hoja, campo, indice, valor) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || reglaHojaPE(hoja) === null || typeof valor !== 'string') return estado;
+      const bloque = parteA[hoja];
+      let nuevoBloque;
+      if (campo === 'texto') {
+        if (bloque.texto === valor) return estado;
+        nuevoBloque = Object.assign({}, bloque, { texto: valor });
+      } else if (campo === 'descripcion' || campo === 'peso' || campo === 'clasificacion') {
+        const posicion = indiceListaPE(indice, bloque.criterios.length);
+        if (posicion === -1 || bloque.criterios[posicion][campo] === valor) return estado;
+        const criterios = [];
+        for (let i = 0; i < bloque.criterios.length; i++) {
+          if (i === posicion) {
+            const copia = Object.assign({}, bloque.criterios[i]);
+            copia[campo] = valor;
+            criterios.push(copia);
+          } else {
+            criterios.push(bloque.criterios[i]);
+          }
+        }
+        nuevoBloque = Object.assign({}, bloque, { criterios });
+      } else if (campo === 'umbral') {
+        if (typeof indice !== 'string' || COLORES_UMBRAL_PE.indexOf(indice) === -1 || bloque.umbrales[indice] === valor) return estado;
+        const umbrales = Object.assign({}, bloque.umbrales);
+        umbrales[indice] = valor;
+        nuevoBloque = Object.assign({}, bloque, { umbrales });
+      } else {
+        return estado;
+      }
+      const cambios = {};
+      cambios[hoja] = nuevoBloque;
+      return estadoConParteAPE(estado, Object.assign({}, parteA, cambios));
+    }
+
+    // PE: escribe los pesos que devolvió prorratear, uno por criterio y en su orden (CD92). Devuelve el mismo objeto con un estado inválido, una hoja desconocida,
+    // pesos que no son un arreglo, un largo distinto del de la lista, un elemento que no es null, número ni texto, o pesos todos iguales a los guardados.
+    function escribirPesosPE(estado, hoja, pesos) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || reglaHojaPE(hoja) === null || !Array.isArray(pesos)) return estado;
+      const bloque = parteA[hoja];
+      if (pesos.length !== bloque.criterios.length) return estado;
+      let cambia = false;
+      for (let i = 0; i < pesos.length; i++) {
+        if (pesos[i] !== null && typeof pesos[i] !== 'number' && typeof pesos[i] !== 'string') return estado;
+        if (pesos[i] !== bloque.criterios[i].peso) cambia = true;
+      }
+      if (!cambia) return estado;
+      const criterios = [];
+      for (let i = 0; i < pesos.length; i++) {
+        const copia = Object.assign({}, bloque.criterios[i]);
+        copia.peso = pesos[i];
+        criterios.push(copia);
+      }
+      const cambios = {};
+      cambios[hoja] = Object.assign({}, bloque, { criterios });
+      return estadoConParteAPE(estado, Object.assign({}, parteA, cambios));
+    }
+
+    // PE: "Cargar Misión" y "Cargar Visión" (CD93): pide la confirmación una sola vez y, si devuelve exactamente true, reemplaza los criterios de la hoja por los nueve
+    // de ejemplo, con identificadores a partir de siguienteId, y vacía los votos; conserva el texto, los umbrales y la otra hoja. Devuelve { estado, resultado } con
+    // resultado "cargado", "cancelado" o "desconocida" (hoja desconocida, estado inválido o siguienteId inválido, sin pedir confirmación).
+    function cargarEjemploPE(estado, hoja, confirmar) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || reglaHojaPE(hoja) === null || !Number.isInteger(parteA.siguienteId) || parteA.siguienteId < 1) return { estado, resultado: 'desconocida' };
+      if (typeof confirmar !== 'function' || confirmar(TEXTOS_EVALUACION_PE.confirmarCargar) !== true) return { estado, resultado: 'cancelado' };
+      const ejemplos = CRITERIOS_EJEMPLO_PE[hoja];
+      const criterios = [];
+      for (let k = 0; k < ejemplos.length; k++) criterios.push({ id: parteA.siguienteId + k, descripcion: ejemplos[k], peso: '', clasificacion: '' });
+      const cambios = { siguienteId: parteA.siguienteId + criterios.length };
+      cambios[hoja] = Object.assign({}, parteA[hoja], { criterios, votos: [] });
+      return { estado: estadoConParteAPE(estado, Object.assign({}, parteA, cambios)), resultado: 'cargado' };
+    }
+
+    // PE: aplica una acción de A3 o de A4 y devuelve { estado, resultado } con resultado "agregado", "maximo", "quitado", "sinElementos", "cargado", "cancelado" o
+    // "desconocida" (CD93). La confirmación llega inyectada en confirmar, como en accionPE, y solo se sigue si devuelve exactamente true. Solo "quitar", "eliminar" y
+    // "cargar" piden confirmación, y únicamente cuando van a cambiar algo.
+    function accionHojaPE(estado, hoja, accion, argumentos, confirmar) {
+      const regla = reglaHojaPE(hoja);
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (regla === null || parteA === null) return { estado, resultado: 'desconocida' };
+      if (accion === 'cargar') return cargarEjemploPE(estado, hoja, confirmar);
+      if (accion !== 'agregar' && accion !== 'quitar' && accion !== 'eliminar') return { estado, resultado: 'desconocida' };
+      const largo = parteA[hoja].criterios.length;
+      if (accion === 'agregar') {
+        if (largo >= regla.maximo) return { estado, resultado: 'maximo' };
+        const nuevo = agregarRenglonPE(estado, hoja);
+        return nuevo === estado ? { estado, resultado: 'desconocida' } : { estado: nuevo, resultado: 'agregado' };
+      }
+      let indice;
+      if (accion === 'quitar') {
+        if (largo === 0) return { estado, resultado: 'sinElementos' };
+        indice = largo - 1;
+      } else {
+        indice = indiceListaPE(objetoPE(argumentos).indice, largo);
+        if (indice === -1) return { estado, resultado: 'desconocida' };
+      }
+      if (typeof confirmar !== 'function' || confirmar(regla.confirmacion) !== true) return { estado, resultado: 'cancelado' };
+      return { estado: quitarElemento(estado, regla.tipoQuitar, indice), resultado: 'quitado' };
+    }
+
+    // PE: el aviso de Prorratear con un peso que no es un número. El número es el del renglón, desde 1. Es texto de diseño.
+    function textoPesoNoNumericoPE(numero) {
+      return 'El renglón ' + numero + ' no tiene un peso numérico. No se cambió ningún peso.';
+    }
+
+    // PE: el texto de un aviso de evaluarPE (CD90). Son textos de diseño. El participante se muestra desde 1 y la suma de pesos con dos decimales.
+    function textoAdvertenciaPE(aviso, sumaPesos) {
+      const datos = objetoPE(aviso);
+      switch (datos.codigo) {
+        case 'sinDescripcion': return 'Falta la descripción.';
+        case 'pesoNoNumerico': return 'El peso no es un número.';
+        case 'pesoNegativo': return 'El peso es negativo.';
+        case 'clasificacionInvalida': return 'La clasificación debe ser un número de 1 a 4.';
+        case 'votoFueraDeRango': return 'Hay un voto fuera del rango de 1 a 4 (participante ' + (typeof datos.participante === 'number' ? datos.participante + 1 : '?') + ').';
+        case 'sumaPesosDistintaDe1': return 'Los pesos suman ' + dosDecimales(sumaPesos) + ' y no 1.';
+        case 'umbralInvalido': return 'El umbral ' + (typeof datos.campo === 'string' ? datos.campo : '') + ' guardado no es válido: se usa el valor por defecto.';
+        case 'umbralesFueraDeOrden': return 'Los umbrales no están en orden creciente.';
+        default: return typeof datos.codigo === 'string' ? datos.codigo : '';
+      }
+    }
+
+    // PE: el modelo plano de A3 y de A4 (CD88 a CD90): los textos de la hoja, el encabezado de cinco cifras, un renglón por criterio (las filas de resultado se leen
+    // por posición), los tres umbrales, el semáforo y los avisos de la hoja. Los avisos salen de las advertencias que se reciben. Tolera cualquier entrada y devuelve
+    // null con una hoja desconocida. El semáforo es también lo que recibe MotorGraficos.dibujarSemaforo.
+    function modeloEvaluacionPE(parteA, hoja, resultado, advertencias) {
+      const regla = reglaHojaPE(hoja);
+      if (regla === null) return null;
+      const bloque = objetoPE(objetoPE(parteA)[hoja]);
+      const criterios = listaPE(bloque.criterios);
+      const votos = listaPE(bloque.votos);
+      const datos = objetoPE(resultado);
+      const filas = listaPE(datos.filas);
+      const avisos = listaPE(advertencias);
+      const cuenta = criterios.length;
+      const renglones = [];
+      for (let i = 0; i < cuenta; i++) {
+        const criterio = objetoPE(criterios[i]);
+        const fila = objetoPE(filas[i]);
+        renglones.push({
+          numero: i + 1,
+          id: typeof criterio.id === 'number' && Number.isFinite(criterio.id) ? criterio.id : null,
+          descripcion: typeof criterio.descripcion === 'string' ? criterio.descripcion : '',
+          peso: valorCampoPE(criterio.peso),
+          clasificacion: valorCampoPE(criterio.clasificacion),
+          ponderado: dosDecimales(fila.ponderado),
+          marca: typeof fila.marca === 'string' && Object.prototype.hasOwnProperty.call(TEXTOS_MARCA_PE, fila.marca) ? TEXTOS_MARCA_PE[fila.marca] : '',
+          promedio: dosDecimales(fila.promedio),
+          avisos: []
+        });
+      }
+      const avisosHoja = [];
+      for (let a = 0; a < avisos.length; a++) {
+        const aviso = objetoPE(avisos[a]);
+        const visto = { nivel: aviso.nivel === 'error' ? 'error' : 'advertencia', texto: textoAdvertenciaPE(aviso, datos.sumaPesos) };
+        if (aviso.indice === null) avisosHoja.push(visto);
+        for (let i = 0; i < renglones.length; i++) {
+          if (aviso.indice === i) renglones[i].avisos.push(visto);
+        }
+      }
+      const guardados = objetoPE(bloque.umbrales);
+      const umbrales = [];
+      for (let c = 0; c < COLORES_UMBRAL_PE.length; c++) {
+        const color = COLORES_UMBRAL_PE[c];
+        const efectivo = umbralEfectivoPE(guardados[color], color);
+        umbrales.push({ color, valor: valorCampoPE(guardados[color]), efectivo, texto: '> ' + dosDecimales(efectivo) });
+      }
+      const efectivos = { rojo: umbrales[0].efectivo, amarillo: umbrales[1].efectivo, verde: umbrales[2].efectivo };
+      const dado = objetoPE(datos.semaforo);
+      const evaluada = dado.estado === 'evaluado' && typeof dado.etiqueta === 'string' && Object.prototype.hasOwnProperty.call(ETIQUETAS_SEMAFORO_PE, dado.etiqueta);
+      const semaforo = evaluada
+        ? { estado: 'evaluado', texto: regla.prefijoSemaforo + ' ' + ETIQUETAS_SEMAFORO_PE[dado.etiqueta], color: typeof dado.color === 'string' ? dado.color : null, marcador: typeof dado.marcador === 'number' ? dado.marcador : null, umbrales: efectivos }
+        : { estado: 'sinEvaluar', texto: TEXTOS_EVALUACION_PE.sinEvaluar, color: null, marcador: null, umbrales: efectivos };
+      return {
+        hoja,
+        titulo: regla.titulo,
+        etiquetaTexto: regla.etiquetaTexto,
+        botonCargar: regla.botonCargar,
+        texto: typeof bloque.texto === 'string' ? bloque.texto : '',
+        cuenta,
+        maximo: MAXIMO_CRITERIOS_PE,
+        puedeAgregar: cuenta < MAXIMO_CRITERIOS_PE,
+        puedeQuitar: cuenta > 0,
+        encabezado: {
+          cuenta: 'Criterios: ' + cuenta + ' de ' + MAXIMO_CRITERIOS_PE,
+          participantes: 'Participantes: ' + votos.length,
+          sumaPesos: 'Suma de pesos: ' + dosDecimales(datos.sumaPesos),
+          total: 'Total ponderado: ' + dosDecimales(datos.total),
+          promedioPonderado: 'Promedio ponderado de los votos: ' + dosDecimales(datos.promedioPonderado)
+        },
+        renglones,
+        umbrales,
+        semaforo,
+        avisos: avisosHoja
+      };
+    }
+
+    // PE: Misión y Visión, la Vista: la pantalla, su sincronización en el lugar y las acciones (Construction II, octavo bloque; CD88 a CD93).
+    // Las pantallas se arman con el ayudante el a partir del modelo plano. Escribir en un campo guarda y recalcula sin redibujar el formulario, de modo que el
+    // cursor no se pierde; "+", "−", "Eliminar", "Cargar" y un "Prorratear" que cambia algo sí lo redibujan y el foco no se restituye (letra (ae) del punto 33).
+    // El mensaje de un aviso queda visible hasta el siguiente redibujo del formulario.
+
+    // PE: un párrafo por aviso, en orden, con su nivel en data-nivel.
+    function nodosAvisosPE(avisos) {
+      const lista = listaPE(avisos);
+      const nodos = [];
+      for (let a = 0; a < lista.length; a++) {
+        const aviso = objetoPE(lista[a]);
+        nodos.push(el('p', { clase: 'pe-aviso', 'data-nivel': aviso.nivel, texto: aviso.texto }));
+      }
+      return nodos;
+    }
+
+    // PE: la pantalla de A3 o de A4 (PA.3 a PA.8): el título, el cuadro de texto, el encabezado de cinco cifras, la tabla de criterios, los cuatro botones, el lugar
+    // del mensaje, los tres umbrales, el semáforo escrito y los avisos de la hoja. El modelo es el de modeloEvaluacionPE.
+    function pantallaEvaluacionPE(modelo) {
+      const hoja = modelo.hoja;
+      const claves = ['cuenta', 'participantes', 'sumaPesos', 'total', 'promedioPonderado'];
+      const datos = [];
+      for (let c = 0; c < claves.length; c++) datos.push(el('p', { clase: 'pe-dato', 'data-dato': claves[c], texto: modelo.encabezado[claves[c]] }));
+      const titulos = ['N°', 'Descripción', 'Peso', 'Clasificación', 'Ponderado', 'Marca', 'Promedio', 'Acciones'];
+      const encabezados = [];
+      for (let t = 0; t < titulos.length; t++) encabezados.push(el('th', { texto: titulos[t] }));
+      const filas = [];
+      for (let i = 0; i < modelo.renglones.length; i++) {
+        const renglon = modelo.renglones[i];
+        filas.push(el('tr', { clase: 'pe-fila', 'data-indice': i }, [
+          el('td', { clase: 'pe-celda-numero', texto: String(renglon.numero) }),
+          el('td', {}, [el('textarea', { rows: 2, 'data-pe-hoja': hoja, 'data-pe-columna': 'descripcion', 'data-indice': i, 'aria-label': 'Descripción del criterio ' + renglon.numero, texto: renglon.descripcion })]),
+          el('td', {}, [el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-pe-hoja': hoja, 'data-pe-columna': 'peso', 'data-indice': i, 'aria-label': 'Peso del criterio ' + renglon.numero, value: renglon.peso })]),
+          el('td', {}, [el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-pe-hoja': hoja, 'data-pe-columna': 'clasificacion', 'data-indice': i, 'aria-label': 'Clasificación del criterio ' + renglon.numero, value: renglon.clasificacion })]),
+          el('td', { clase: 'pe-celda-ponderado', texto: renglon.ponderado }),
+          el('td', { clase: 'pe-celda-marca', texto: renglon.marca }),
+          el('td', { clase: 'pe-celda-promedio', texto: renglon.promedio }),
+          el('td', {}, [
+            el('button', { type: 'button', 'data-accion': 'eliminarHojaPE', 'data-hoja': hoja, 'data-indice': i, 'aria-label': 'Eliminar el criterio ' + renglon.numero, texto: 'Eliminar' }),
+            el('div', { clase: 'pe-avisos-renglon' }, nodosAvisosPE(renglon.avisos))
+          ])
+        ]));
+      }
+      const mensaje = el('p', { clase: 'pe-mensaje', role: 'status' });
+      mensaje.hidden = true;
+      const umbrales = [];
+      for (let u = 0; u < modelo.umbrales.length; u++) {
+        const umbral = modelo.umbrales[u];
+        umbrales.push(el('div', { clase: 'pe-umbral', 'data-color': umbral.color }, [
+          el('span', { clase: 'pe-etiqueta', texto: 'Umbral ' + umbral.color + ':' }),
+          el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-pe-hoja': hoja, 'data-pe-columna': 'umbral', 'data-clave': umbral.color, 'aria-label': 'Umbral ' + umbral.color, value: umbral.valor }),
+          el('span', { clase: 'pe-umbral-texto', texto: umbral.texto })
+        ]));
+      }
+      return el('div', { clase: 'pe-pantalla', 'data-pe-pantalla': hoja }, [
+        el('h3', { texto: modelo.titulo }),
+        el('div', { clase: 'pe-campo-texto' }, [
+          el('span', { clase: 'pe-etiqueta', texto: modelo.etiquetaTexto }),
+          el('textarea', { rows: 3, 'data-pe-hoja': hoja, 'data-pe-columna': 'texto', 'aria-label': textoSinDosPuntosPE(modelo.etiquetaTexto), texto: modelo.texto })
+        ]),
+        el('div', { clase: 'pe-encabezado', role: 'group', 'aria-label': 'Resumen de la hoja' }, datos),
+        el('div', { clase: 'contenedor-tabla' }, [
+          el('table', { clase: 'pe-tabla' }, [el('thead', {}, [el('tr', {}, encabezados)]), el('tbody', {}, filas)])
+        ]),
+        el('div', { clase: 'pe-acciones' }, [
+          el('button', { type: 'button', 'data-accion': 'agregarHojaPE', 'data-hoja': hoja, texto: '+ Agregar criterio' }),
+          el('button', { type: 'button', 'data-accion': 'quitarHojaPE', 'data-hoja': hoja, disabled: !modelo.puedeQuitar, texto: '− Quitar el último criterio' }),
+          el('button', { type: 'button', 'data-accion': 'prorratearHojaPE', 'data-hoja': hoja, texto: 'Prorratear' }),
+          el('button', { type: 'button', 'data-accion': 'cargarHojaPE', 'data-hoja': hoja, texto: modelo.botonCargar })
+        ]),
+        mensaje,
+        el('div', { clase: 'pe-umbrales', role: 'group', 'aria-label': 'Umbrales del semáforo' }, umbrales),
+        el('div', { clase: 'pe-semaforo', 'data-estado': modelo.semaforo.estado }, [
+          el('span', { clase: 'pe-semaforo-etiqueta', texto: modelo.semaforo.texto }),
+          el('span', { clase: 'pe-semaforo-color', texto: modelo.semaforo.color === null ? '' : modelo.semaforo.color })
+        ]),
+        el('div', { clase: 'pe-avisos-hoja' }, nodosAvisosPE(modelo.avisos))
+      ]);
+    }
+
+    // PE: el cuerpo de las etapas A3 y A4: un arreglo con la pantalla de la hoja de la etapa 3 o de la 4, y vacío con cualquier otro valor. No lanza con ninguna entrada.
+    function formularioEvaluacion(parteA, resultado, etapa) {
+      const hoja = hojaDeEtapaPE(etapa);
+      if (hoja === null) return [];
+      const datos = objetoPE(resultado);
+      return [pantallaEvaluacionPE(modeloEvaluacionPE(parteA, hoja, objetoPE(datos.hojas)[hoja], objetoPE(datos.advertencias)[hoja]))];
+    }
+
+    // PE: el modelo de la hoja de la etapa activa, o null si la etapa activa no es A3 ni A4. No lanza con ninguna entrada.
+    function modeloActivoPE(estado, resultado) {
+      const hoja = hojaDeEtapaPE(etapaActivaPE(estado));
+      if (hoja === null) return null;
+      const datos = objetoPE(resultado);
+      return modeloEvaluacionPE(parteADeEstadoPE(estado), hoja, objetoPE(datos.hojas)[hoja], objetoPE(datos.advertencias)[hoja]);
+    }
+
+    // PE: deja al día, sin crear, quitar ni reemplazar ningún cuadro de texto ni ningún campo, las cifras del encabezado, el ponderado, la marca, el promedio y los avisos
+    // de cada renglón, el texto de los umbrales, el semáforo escrito, los avisos de la hoja y el dibujo (CD90). No toca el valor de ningún control. No lanza con una raíz
+    // o un modelo dañados y no hace nada si la raíz no tiene la pantalla de la hoja del modelo. Tolera que falte cualquiera de las partes.
+    function sincronizarEvaluacionPE(raiz, modelo) {
+      if (raiz === null || raiz === undefined || typeof raiz.querySelector !== 'function') return;
+      if (modelo === null || modelo === undefined || typeof modelo !== 'object') return;
+      const pantalla = raiz.querySelector('[data-pe-pantalla]');
+      if (pantalla === null || pantalla === undefined || typeof pantalla.getAttribute !== 'function' || pantalla.getAttribute('data-pe-pantalla') !== modelo.hoja) return;
+      const uno = (nodo, selector) => (nodo !== null && nodo !== undefined && typeof nodo.querySelector === 'function' ? nodo.querySelector(selector) : null);
+      const varios = (selector) => {
+        const nodos = typeof pantalla.querySelectorAll === 'function' ? pantalla.querySelectorAll(selector) : null;
+        return nodos === null || nodos === undefined ? [] : nodos;
+      };
+      const poner = (nodo, valor) => {
+        if (nodo !== null && nodo !== undefined) nodo.textContent = typeof valor === 'string' ? valor : '';
+      };
+      const encabezado = objetoPE(modelo.encabezado);
+      const datos = varios('[data-dato]');
+      for (let d = 0; d < datos.length; d++) {
+        const clave = typeof datos[d].getAttribute === 'function' ? datos[d].getAttribute('data-dato') : null;
+        if (typeof clave === 'string' && Object.prototype.hasOwnProperty.call(encabezado, clave)) poner(datos[d], encabezado[clave]);
+      }
+      const filas = varios('.pe-fila');
+      const renglones = listaPE(modelo.renglones);
+      for (let k = 0; k < filas.length && k < renglones.length; k++) {
+        const renglon = objetoPE(renglones[k]);
+        poner(uno(filas[k], '.pe-celda-ponderado'), renglon.ponderado);
+        poner(uno(filas[k], '.pe-celda-marca'), renglon.marca);
+        poner(uno(filas[k], '.pe-celda-promedio'), renglon.promedio);
+        const avisosRenglon = uno(filas[k], '.pe-avisos-renglon');
+        if (avisosRenglon !== null && avisosRenglon !== undefined) avisosRenglon.replaceChildren(...nodosAvisosPE(renglon.avisos));
+      }
+      const textosUmbral = varios('.pe-umbral-texto');
+      const umbrales = listaPE(modelo.umbrales);
+      for (let u = 0; u < textosUmbral.length && u < umbrales.length; u++) poner(textosUmbral[u], objetoPE(umbrales[u]).texto);
+      const semaforo = objetoPE(modelo.semaforo);
+      const escrito = uno(pantalla, '.pe-semaforo');
+      if (escrito !== null && escrito !== undefined) {
+        if (typeof semaforo.estado === 'string') escrito.setAttribute('data-estado', semaforo.estado);
+        poner(uno(escrito, '.pe-semaforo-etiqueta'), semaforo.texto);
+        poner(uno(escrito, '.pe-semaforo-color'), semaforo.color === null ? '' : semaforo.color);
+      }
+      const avisosHoja = uno(pantalla, '.pe-avisos-hoja');
+      if (avisosHoja !== null && avisosHoja !== undefined) avisosHoja.replaceChildren(...nodosAvisosPE(modelo.avisos));
+      MotorGraficos.dibujarSemaforo(modelo.semaforo);
+    }
+
+    // PE: Prorratear (CD92). No pide confirmación. Con la suma en cero o con un peso que no es un número solo muestra el aviso y no cambia nada; con "ok" escribe los
+    // pesos nuevos y, si cambian algo, asigna el estado, guarda, redibuja el formulario y recalcula.
+    function ejecutarProrratearPE(hoja) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || reglaHojaPE(hoja) === null) return;
+      const criterios = parteA[hoja].criterios;
+      const pesos = [];
+      for (let i = 0; i < criterios.length; i++) pesos.push(criterios[i].peso);
+      const prorrateo = MotorCalculo.prorratear(pesos);
+      if (prorrateo.estado === 'sumaCero') {
+        mostrarMensajePE(TEXTOS_EVALUACION_PE.tituloPesosVacios + ': ' + TEXTOS_EVALUACION_PE.textoPesosVacios);
+        return;
+      }
+      if (prorrateo.estado === 'pesoNoNumerico') {
+        mostrarMensajePE(textoPesoNoNumericoPE(prorrateo.indice + 1));
+        return;
+      }
+      if (prorrateo.estado !== 'ok') return;
+      const nuevo = escribirPesosPE(estado, hoja, prorrateo.pesos);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: ejecuta una acción de botón de A3 o de A4. Con "maximo" solo avisa; con "agregado", "quitado" o "cargado" asigna el estado nuevo, guarda, redibuja y recalcula;
+    // con cualquier otro resultado no hace nada. La confirmación es confirmarAccion.
+    function ejecutarAccionHojaPE(accion, datos) {
+      const argumentos = objetoPE(datos);
+      if (accion === 'prorratearHojaPE') {
+        ejecutarProrratearPE(argumentos.hoja);
+        return;
+      }
+      if (!Object.prototype.hasOwnProperty.call(ACCIONES_HOJA_PE, accion)) return;
+      const salida = accionHojaPE(estado, argumentos.hoja, ACCIONES_HOJA_PE[accion], { indice: argumentos.indice }, confirmarAccion);
+      if (salida.resultado === 'maximo') {
+        mostrarMensajePE(reglaHojaPE(argumentos.hoja).mensajeMaximo);
+        return;
+      }
+      if (salida.resultado === 'agregado' || salida.resultado === 'quitado' || salida.resultado === 'cargado') {
+        estado = salida.estado;
+        guardarEstado(estado);
+        Vista.renderFormulario('PE');
+        actualizarMatriz('PE');
+      }
+    }
+
+    // PE: escribe lo que el usuario tecleó en un campo de A3 o de A4. Un campo de texto guarda en cada evento; un umbral solo al confirmar (change) y solo si el
+    // Validador lo acepta (si no, el control recupera el valor guardado y se muestra el mensaje). Si la escritura no cambia el estado no hace nada; si lo cambia
+    // guarda y recalcula, sin redibujar el formulario.
+    function alEscribirHojaPE(objetivo, tipoEvento) {
+      const hoja = objetivo.dataset.peHoja;
+      const columna = objetivo.dataset.peColumna;
+      let indice = objetivo.dataset.indice;
+      if (columna === 'umbral') {
+        if (tipoEvento !== 'change') return;
+        indice = objetivo.dataset.clave;
+        const veredicto = Validador.validarEntrada('umbral', objetivo.value, null);
+        if (!veredicto.valido) {
+          const parteA = parteAValidaDeEstadoPE(estado);
+          const bloque = parteA === null || reglaHojaPE(hoja) === null ? null : parteA[hoja];
+          objetivo.value = bloque === null || COLORES_UMBRAL_PE.indexOf(indice) === -1 ? '' : valorCampoPE(bloque.umbrales[indice]);
+          mostrarMensajePE(veredicto.mensaje);
+          return;
+        }
+      }
+      const nuevo = escribirHojaPE(estado, hoja, columna, indice, objetivo.value);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
     // PE: quitarElemento (Construction II, quinto bloque; CD7, CD60 y CD61). Función suelta y pura, que no es método de ningún objeto: devuelve un estado
     // nuevo sin el elemento y sin sus marcas, sin modificar el recibido, sin guardar, sin tocar el DOM y sin leer la variable global estado (su parámetro
     // se llama igual y la sombrea). Copia solo lo que cambia y comparte el resto por referencia. Un tipo desconocido lanza un Error, antes de mirar el
@@ -5599,6 +6175,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             elegirIniciativaCronogramaPI(objetivo.value);
             return;
           }
+          if (objetivo.dataset.peHoja) {
+            alEscribirHojaPE(objetivo, evento.type);
+            return;
+          }
           if (objetivo.dataset.peCampo) {
             alEscribirPE(objetivo, evento.type);
             return;
@@ -5704,6 +6284,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'agregarAvance':
           case 'quitarAvance':
             ejecutarAccionSeguimientoPI(boton.dataset.accion);
+            break;
+          case 'agregarHojaPE':
+          case 'quitarHojaPE':
+          case 'eliminarHojaPE':
+          case 'cargarHojaPE':
+          case 'prorratearHojaPE':
+            ejecutarAccionHojaPE(boton.dataset.accion, boton.dataset);
             break;
           case 'agregarPE':
           case 'quitarPE':

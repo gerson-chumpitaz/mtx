@@ -9487,7 +9487,7 @@ Siguen la numeración de la Elaboration II, que llegó al 20. Cada uno lleva su 
 30. **Nombre repetido `ResultadoValidacion`.** El diagrama de clases daba a `validar` y a `calcularValidacion` el mismo tipo de retorno, `ResultadoValidacion`, con dos formas distintas. Resuelto en la segunda corrida (CD17): el tipo de retorno de `calcularValidacion` pasa a llamarse `ResultadoValidacionADN` y `validar` conserva `ResultadoValidacion`.
 31. **`validar` y la Parte A.** Si el `validar(matriz, datos)` general suma un caso `"PE"` que siempre devuelve válido, o si `evaluarPE` no lo llama. Razón: la Parte A no tiene un estado inválido que impida calcular (tercera precisión de los principios de la Elaboration II) y CD5 manda el error visible por `listarAdvertencias`; ningún texto dice qué hace `validar` con `"PE"`.
 32. **Criterios de CD8 que ninguna prueba fija.** Qué cuenta como "tiene datos" en cada hoja (la tabla de CD8 es una propuesta; solo el estado de la hoja final y las advertencias están fijados por pruebas); si el SÍ o NO de cada ADN pertenece a A9, como dice la guía, o a A10, como lo recorre el libro (P2); y si las advertencias de la lista de finales ("sin descripción") cambian también el estado de A11, que por CD8 depende solo de E21.
-33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). (l) Que `respuestaInvalida` salga en la hoja `"respuestas"`, con el campo `"adnMision"` o `"adnVision"`, y no en las hojas `"adnMision"` y `"adnVision"` (la forma de `ResultadoAdvertencias` usa el campo para decir de qué lista es el ADN); sigue abierto si el SÍ o NO pertenece a A9 o a A10 (punto 32). (m) Que solo "SÍ", "NO" y "" no avisen, de modo que una respuesta ausente, `null`, en minúsculas o con espacios avise (PA.35 iv dice "un valor que no es SÍ ni NO" y el estado guardado dice que sin responder es ""). (n) Que `textoRepetido` compare solo los textos con descripción, recorte únicamente el espacio, la tabulación, el salto de línea y el retorno de carro y pase a minúsculas con `toLowerCase`, de modo que dos textos vacíos no sean repetidos (E13 y E16 permiten las dos lecturas). (o) Que `listarAdvertencias` lance un `Error` con una hoja que no es una de las once, y que dentro de una hoja las entradas salgan en el orden de CD46: por renglón, descripción, peso, clasificación y votos por participante, y después suma de pesos, umbrales inválidos y umbrales fuera de orden. (p) Que `peValido` acepte cualquier número, texto o `null` en los lugares de valor (peso, clasificación, calificación, voto y umbral) y cualquier texto en los de texto, sin revisar rangos ni formato, y rechace un tipo distinto (por ejemplo `true`, un arreglo o un objeto) o una clave ausente: la forma dañada se descarta y los datos fuera de rango se conservan (PA.20 y PA.35). (q) Que `etapaActiva` válida sea solo un entero de 1 a 11, de modo que 2.5 o "3" pasan a 1 (CD19 decía un número de 1 a 11). (r) Que un `siguienteId` que no es un entero mayor que el mayor identificador (cero, negativo o decimal incluidos) pase a ese mayor más 1 (CD17 hablaba de menor o igual). (s) Que `quitarElemento` lance un `Error` con un tipo desconocido y devuelva el mismo estado, sin quitar nada, con un índice que no es un entero de la lista o con un estado sin Parte A válida (CD7 no dice qué hacer con entradas inválidas). (t) Que `validar` no tenga caso propio para "PE": con "PE" en `MATRICES` deja de decir "Matriz desconocida" y solo corre la revisión de campos vacíos que es común a todas las matrices (con la Parte A limpia devuelve { valido: false } con el aviso de campos vacíos, con `null` el de datos ausentes y con un objeto sin valores vacíos { valido: true, errores: [] }), pero la Vista no la llama para PE, así que no se agrega código ni prueba (CD17). (u) Que una marca guardada del FLOR o de los alineamientos sea cualquier lista no vacía bajo cualquier llave propia, incluso la de un objetivo que ya no existe, de modo que A8 o A10 queden "con datos" por una marca huérfana (CD68). (v) Que una etapa con solo renglones vacíos quede "con avisos" por el aviso sinDescripcion del Validador: pulsar el botón "+" basta en A3 a A9, mientras que A1 no avisa (PA.1) (CD68). (w) Que la fecha de fundación se muestre con un control de fecha nativo y que una fecha guardada que no existe se vea en una línea de texto contigua, tal como está guardada, con el control vacío y marcado como no válido, porque un control nativo no puede mostrar "1998-02-30" y PA.2 pide verla tal cual (CD79). (x) Los textos de diseño de A1 y A2: "Objetivos generales: n de 50", "Se llegó al número máximo de Objetivos Generales", "La fecha de fundación no existe en el calendario." y las siete etiquetas fijas con dos puntos (Siglas:, Fecha de fundación:, Dirección:, Central telefónica:, Web:, E-Mail: y Lema:), que PA.1 y PA.2 no dictan literalmente (CD77 a CD79). (y) Cómo se comporta el control de fecha nativo de Chrome y de Edge con años de más de cuatro dígitos y con el año 0000, que el entorno de pruebas no puede comprobar y va al plan manual de la Construction III [PENDIENTE VERIFICAR] (CD79). (z) Que el foco no se restituye después de "+", "−", "Eliminar" o "Borrar datos", porque el formulario se redibuja entero (CD80). Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
+33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). (l) Que `respuestaInvalida` salga en la hoja `"respuestas"`, con el campo `"adnMision"` o `"adnVision"`, y no en las hojas `"adnMision"` y `"adnVision"` (la forma de `ResultadoAdvertencias` usa el campo para decir de qué lista es el ADN); sigue abierto si el SÍ o NO pertenece a A9 o a A10 (punto 32). (m) Que solo "SÍ", "NO" y "" no avisen, de modo que una respuesta ausente, `null`, en minúsculas o con espacios avise (PA.35 iv dice "un valor que no es SÍ ni NO" y el estado guardado dice que sin responder es ""). (n) Que `textoRepetido` compare solo los textos con descripción, recorte únicamente el espacio, la tabulación, el salto de línea y el retorno de carro y pase a minúsculas con `toLowerCase`, de modo que dos textos vacíos no sean repetidos (E13 y E16 permiten las dos lecturas). (o) Que `listarAdvertencias` lance un `Error` con una hoja que no es una de las once, y que dentro de una hoja las entradas salgan en el orden de CD46: por renglón, descripción, peso, clasificación y votos por participante, y después suma de pesos, umbrales inválidos y umbrales fuera de orden. (p) Que `peValido` acepte cualquier número, texto o `null` en los lugares de valor (peso, clasificación, calificación, voto y umbral) y cualquier texto en los de texto, sin revisar rangos ni formato, y rechace un tipo distinto (por ejemplo `true`, un arreglo o un objeto) o una clave ausente: la forma dañada se descarta y los datos fuera de rango se conservan (PA.20 y PA.35). (q) Que `etapaActiva` válida sea solo un entero de 1 a 11, de modo que 2.5 o "3" pasan a 1 (CD19 decía un número de 1 a 11). (r) Que un `siguienteId` que no es un entero mayor que el mayor identificador (cero, negativo o decimal incluidos) pase a ese mayor más 1 (CD17 hablaba de menor o igual). (s) Que `quitarElemento` lance un `Error` con un tipo desconocido y devuelva el mismo estado, sin quitar nada, con un índice que no es un entero de la lista o con un estado sin Parte A válida (CD7 no dice qué hacer con entradas inválidas). (t) Que `validar` no tenga caso propio para "PE": con "PE" en `MATRICES` deja de decir "Matriz desconocida" y solo corre la revisión de campos vacíos que es común a todas las matrices (con la Parte A limpia devuelve { valido: false } con el aviso de campos vacíos, con `null` el de datos ausentes y con un objeto sin valores vacíos { valido: true, errores: [] }), pero la Vista no la llama para PE, así que no se agrega código ni prueba (CD17). (u) Que una marca guardada del FLOR o de los alineamientos sea cualquier lista no vacía bajo cualquier llave propia, incluso la de un objetivo que ya no existe, de modo que A8 o A10 queden "con datos" por una marca huérfana (CD68). (v) Que una etapa con solo renglones vacíos quede "con avisos" por el aviso sinDescripcion del Validador: pulsar el botón "+" basta en A3 a A9, mientras que A1 no avisa (PA.1) (CD68). (w) Que la fecha de fundación se muestre con un control de fecha nativo y que una fecha guardada que no existe se vea en una línea de texto contigua, tal como está guardada, con el control vacío y marcado como no válido, porque un control nativo no puede mostrar "1998-02-30" y PA.2 pide verla tal cual (CD79). (x) Los textos de diseño de A1 y A2: "Objetivos generales: n de 50", "Se llegó al número máximo de Objetivos Generales", "La fecha de fundación no existe en el calendario." y las siete etiquetas fijas con dos puntos (Siglas:, Fecha de fundación:, Dirección:, Central telefónica:, Web:, E-Mail: y Lema:), que PA.1 y PA.2 no dictan literalmente (CD77 a CD79). (y) Cómo se comporta el control de fecha nativo de Chrome y de Edge con años de más de cuatro dígitos y con el año 0000, que el entorno de pruebas no puede comprobar y va al plan manual de la Construction III [PENDIENTE VERIFICAR] (CD79). (z) Que el foco no se restituye después de "+", "−", "Eliminar" o "Borrar datos", porque el formulario se redibuja entero (CD80). (aa) El alcance del bloque y el mecanismo compartido de A3 y A4: una sola implementación parametrizada por hoja, sin el panel de votación, sin "Usar promedios" y sin Valores, EFI y EFE (CD86 y CD87), y los textos de pantalla que el libro no dicta (los títulos de las columnas, los rótulos, el encabezado de cinco cifras, los textos de las advertencias y el aviso de máximo) (CD88 y CD90). (ab) Los nueve criterios de ejemplo de cada hoja, que son propios de Mtx y no del libro, de modo que "Cargar Misión" y "Cargar Visión" reemplazan los criterios por textos que PA.4 no reproduce [PENDIENTE VERIFICAR] (CD93). (ac) El formato "título: texto" con que se muestra PESOS VACIOS, que el libro dibuja como un aviso con título y que Mtx escribe en una línea (CD92). (ad) Que la barra del semáforo dibujado siga a los umbrales editables y no tenga tramos fijos, sin contraste con el libro (CD91), y que Prorratear guarde números sin redondear y reemplace por su número un peso que ya estaba normalizado como texto (CD92). (ae) Que el foco no se restituya después de "+", "−", "Eliminar", "Cargar" ni de un Prorratear que cambia algo, porque el formulario se redibuja entero, y que el mensaje de un aviso (de máximo, de Prorratear o de un umbral rechazado) quede visible hasta el siguiente redibujo (CD89 a CD93). Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
 34. **`siguienteId` alterado.** Qué hace `cargar` cuando un estado guardado trae un `siguienteId` menor o igual que algún identificador existente. Razón: CD6 hace que `peValido` compruebe solo la forma, y un valor así haría que un elemento nuevo repitiera un identificador; ningún texto lo decide.
 
 Puntos para el profesor. Esta corrida no agrega ninguno: los puntos 21 a 34 son de diseño o se contrastan con el libro, y ninguna respuesta depende de lo que diga el profesor. Siguen abiertos P1 a P24 de la Inception y de la Elaboration I. Si alguno dependiera de él, se numeraría desde P25.
@@ -9574,7 +9574,7 @@ Siguen abiertos también los puntos 11, 13, 17 y 18 de la Elaboration II (CD18).
 
 Siguen la numeración de la primera corrida, que llegó al 34. Cada uno lleva su razón.
 
-35. **Parámetros y valores de `hoja` de las diez funciones de la Vista.** Los nombres de las diez funciones son definitivos (CD16), pero los parámetros y los valores que toma `hoja` en `formularioEvaluacion`, `resultadosEvaluacion`, `formularioLista` y `formularioAlineamiento` son provisionales hasta diseñar las pantallas en la Construction II. Razón: CD16 los fija sin pantallas que los pongan a prueba, de modo que el nombre es definitivo y el parámetro puede afinarse al diseñar las pantallas; afinar un parámetro no cambia ninguna decisión. Actualización del sexto bloque (CD75): evaluarPE(estado) y quitarElemento ya están implementadas y su forma es definitiva; formularioPE(datos) y recorridoPE(etapas, etapaActiva) son funciones nuevas que CD16 no nombra y sus parámetros quedan fijados por las pruebas X.111 y X.112; las otras ocho funciones de CD16 siguen provisionales. Actualización del séptimo bloque (CD85): formularioIdentidad pasa de recibir datos a recibir (parteA, advertencias, etapa) y queda definitiva; las funciones nuevas del bloque (agregarElementoPE, escribirCampoPE, borrarIdentidadPE, etiquetaIdentidadPE, modeloIdentidadPE, accionPE, sincronizarIdentidadPE, ejecutarAccionPE y alEscribirPE) no están en CD16; las otras siete funciones de CD16 siguen provisionales.
+35. **Parámetros y valores de `hoja` de las diez funciones de la Vista.** Los nombres de las diez funciones son definitivos (CD16), pero los parámetros y los valores que toma `hoja` en `formularioEvaluacion`, `resultadosEvaluacion`, `formularioLista` y `formularioAlineamiento` son provisionales hasta diseñar las pantallas en la Construction II. Razón: CD16 los fija sin pantallas que los pongan a prueba, de modo que el nombre es definitivo y el parámetro puede afinarse al diseñar las pantallas; afinar un parámetro no cambia ninguna decisión. Actualización del sexto bloque (CD75): evaluarPE(estado) y quitarElemento ya están implementadas y su forma es definitiva; formularioPE(datos) y recorridoPE(etapas, etapaActiva) son funciones nuevas que CD16 no nombra y sus parámetros quedan fijados por las pruebas X.111 y X.112; las otras ocho funciones de CD16 siguen provisionales. Actualización del séptimo bloque (CD85): formularioIdentidad pasa de recibir datos a recibir (parteA, advertencias, etapa) y queda definitiva; las funciones nuevas del bloque (agregarElementoPE, escribirCampoPE, borrarIdentidadPE, etiquetaIdentidadPE, modeloIdentidadPE, accionPE, sincronizarIdentidadPE, ejecutarAccionPE y alEscribirPE) no están en CD16; las otras siete funciones de CD16 siguen provisionales. Actualización del octavo bloque (CD95): formularioEvaluacion pasa de recibir (hoja, datos) a recibir (parteA, resultado, etapa), cubre A3 y A4 y queda definitiva; las funciones nuevas del bloque (reglaHojaPE, hojaDeEtapaPE, valorCampoPE, agregarRenglonPE, escribirHojaPE, escribirPesosPE, cargarEjemploPE, accionHojaPE, textoPesoNoNumericoPE, textoAdvertenciaPE, modeloEvaluacionPE, nodosAvisosPE, pantallaEvaluacionPE, modeloActivoPE, sincronizarEvaluacionPE, ejecutarProrratearPE, ejecutarAccionHojaPE y alEscribirHojaPE) no están en CD16; las otras seis funciones de CD16 siguen provisionales.
 36. **Excepción de `data-campo` con identificadores, y cómo el manejador de eventos valida el identificador que recibe.** Las casillas del FLOR y de los alineamientos se nombran con identificadores y no con posiciones (CD17), y es la única excepción a los índices desde 0. Qué hace el manejador de eventos cuando el identificador que lee de `data-campo` ya no pertenece a un elemento existente (por ejemplo, una pantalla que quedó vieja tras quitar un elemento) no está fijado por ninguna decisión ni prueba y se resuelve en la Construction II, con el diseño de pantallas. Razón: PA.35 fija qué hace el Motor con una marca que apunta a un elemento que no existe, no qué hace la Vista al recibir un identificador así.
 37. **Qué identificadores cuenta `cargar` para calcular el mayor.** CD17 dice que `cargar` deja `siguienteId` en el mayor identificador más 1, pero no dice si el mayor se busca solo entre los elementos de las listas o también entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, que pueden apuntar a elementos que ya no existen (PA.35). Resuelto en el quinto bloque (CD59): `cargar` busca el mayor entre los identificadores de las nueve listas y entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, y cuenta solo los enteros positivos cuyo sucesor es un entero seguro. Razón: ninguna decisión ni prueba lo fijaba.
 38. **Qué devuelve `evaluarPE(estado)`.** CD16 la define como el evaluador propio de PE, que llama a `listarAdvertencias` y al Motor por hoja (CD17), pero ni esta fase ni la primera fijan la forma de lo que devuelve, como pasó con `evaluarPI` en el Módulo 4. Resuelto en el sexto bloque (CD67): devuelve un objeto plano nuevo con las claves etapas, advertencias, hojas, variables, flor, validacion, finales y estadoFinal, en ese orden. Razón: ninguna decisión ni prueba lo fijaba.
@@ -9619,7 +9619,7 @@ Objetivo de la fase: implementar la Parte A de PE-BSC en `index.html` (las once 
 | 5 | Estado: `peVacio`, `peValido`, `cargar`, `estadoVacio`, "PE" en `MATRICES`, `quitarElemento` y la puerta mínima (sección, botón de navegación, exportar deshabilitado en PE). | PA.18, PA.20, PA.34 (Persistencia), PA.31, PA.35, PA.36 a PA.38 (parte del estado). |
 | 6 | Recorrido de las once etapas: estado derivado de cada etapa (CD8), `etapaActiva`, `evaluarPE` y la integración mínima de la Vista. | CD8 y punto 38 (pruebas X.104 a X.113). |
 | 7 | Vista, pantallas A1 y A2, con el bloque de fechas. | PA.1, PA.2 (pruebas X.114 a X.123). |
-| 8 | Vista, Misión y Visión, y `dibujarSemaforo`. | PA.3 a PA.8 y PA.36 (Vista). |
+| 8 | Vista, Misión y Visión, y `dibujarSemaforo`. | PA.3 a PA.8 y PA.36 (Vista; pruebas X.124 a X.134). |
 | 9 | Vista, Valores, EFI, EFE y Resumen de variables. | PA.9 a PA.13, PA.37, PA.38 (Vista). |
 | 10 | Vista, votación y "Usar promedios". | PA.14 a PA.17. |
 | 11 | Vista, objetivos estratégicos y FLOR. | PA.22 a PA.24. |
@@ -11863,3 +11863,741 @@ Escaneos. El código nuevo de `index.html` no contiene `Date`, `Intl`, `toLocale
 #### Puntos nuevos marcados [VERIFICAR]
 
 Este bloque no agrega puntos numerados. Agrega las letras (w), (x), (y) y (z) al punto 33 (la adaptación de la fecha de fundación a un control nativo, los textos de diseño de A1 y A2, el comportamiento del control nativo con años de más de cuatro dígitos y con el año 0000 [PENDIENTE VERIFICAR], y que el foco no se restituye tras "+", "−", "Eliminar" o "Borrar datos"), refina el punto 35 (`formularioIdentidad` pasa a recibir la Parte A, las advertencias y la etapa y queda definitiva; las otras siete funciones de CD16 siguen provisionales) y deja abiertos los demás.
+
+### Octavo bloque: las pantallas de Misión y Visión y el semáforo
+
+Este bloque es el octavo commit de catorce de la Construction II de la Parte A del Módulo 5. Dibuja las pantallas de las etapas A3 (Misión, PA.3 a PA.8) y A4 (Visión), que son dos hojas de evaluación ponderada con la misma forma: un cuadro de texto, un encabezado de cinco cifras, una tabla de criterios con peso, clasificación, ponderado, marca y promedio, cuatro botones ("+", "−", "Prorratear" y "Cargar"), tres umbrales editables, el semáforo escrito y los avisos. Las dos salen de una sola implementación parametrizada por hoja (`HOJAS_PANTALLA_PE`), con las funciones puras que las sirven (`agregarRenglonPE`, `escribirHojaPE`, `escribirPesosPE`, `cargarEjemploPE`, `accionHojaPE` y `modeloEvaluacionPE`, con la confirmación inyectada como en `accionPE`), la Vista que las dibuja y las traduce desde los eventos (`formularioEvaluacion`, `sincronizarEvaluacionPE`, `ejecutarProrratearPE`, `ejecutarAccionHojaPE` y `alEscribirHojaPE`) y el método nuevo `MotorGraficos.dibujarSemaforo`, que dibuja la barra del semáforo. Con él, `X.1` pasa a verde. No hay panel de votación, ni "Usar promedios", ni Valores, EFI y EFE: son de los bloques 9 y 10. Las etapas A5 a A11 siguen mostrando el texto pendiente de CD71.
+
+#### Decisiones de este bloque (CD86 a CD95)
+
+Las aprobó el estudiante, dueño del proyecto; aquí se registran con su razón y no se discuten.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué hace este bloque y qué no? | **CD86.** dibuja las pantallas de las etapas A3 (Misión) y A4 (Visión), que son dos hojas de evaluación ponderada con la misma forma (PA.3 a PA.8, PA.36 y el apartado (a) de PA.21, que son los dos cuadros de texto), y agrega el método MotorGraficos.dibujarSemaforo. No implementa el panel de votación ni "Usar promedios" (bloque 10), ni Valores, EFI, EFE y el resumen de variables (bloque 9). No cambia el Motor, el Validador, Persistencia, peValido, evaluarPE ni el recorrido, y reutiliza quitarElemento. Las etapas A5 a A11 siguen con el texto pendiente de CD71, X.1 pasa a verde y no se publica nada hasta que cierre la Construction III (CD23). Razón: aplica CD30 y deja el bloque del tamaño de los anteriores. |
+| ¿Cómo se comparten A3 y A4? | **CD87.** con una sola implementación parametrizada por hoja. La constante HOJAS_PANTALLA_PE, congelada, da para "mision" y "vision" la etapa, el título, el tipo que entiende quitarElemento, el máximo, las dos frases fijas (la confirmación de eliminar y el aviso de máximo), el botón de cargar, la etiqueta del cuadro de texto y el prefijo del semáforo. Todas las funciones puras reciben la hoja y llevan el sufijo PE, con la confirmación inyectada como en accionPE, y ninguna toca el DOM, el almacenamiento ni la variable global estado. formularioEvaluacion conserva el nombre que fijó CD16 y pasa a recibir (parteA, resultado, etapa). Razón: dos pantallas con la misma estructura no deben duplicar código, y cada diferencia entre ellas es un dato. |
+| ¿Cómo es la pantalla de cada hoja? | **CD88.** un título; un cuadro de texto de varias líneas ("Texto de la misión:" o "Texto de la visión:"); un encabezado con cinco cifras ("Criterios: n de 10", "Participantes: n", "Suma de pesos: x", "Total ponderado: x" y "Promedio ponderado de los votos: x"); una tabla de ocho columnas (N°, Descripción, Peso, Clasificación, Ponderado, Marca, Promedio y Acciones) con un renglón numerado por criterio y un botón "Eliminar" por renglón; los botones "+ Agregar criterio", "− Quitar el último criterio" (se deshabilita solo con la lista vacía), "Prorratear" y "Cargar Misión" o "Cargar Visión"; un mensaje de estado; los tres umbrales editables, cada uno con su texto "> x.xx"; el semáforo escrito ("MISIÓN CON …", "VISIÓN CON …" o "sin evaluar"); los avisos de la hoja; y, en el contenedor gráfico de la sección, el semáforo dibujado. Los títulos de columna, los rótulos, las cinco cifras del encabezado y el aviso de máximo son de diseño y quedan marcados [VERIFICAR] en la letra (aa) del punto 33. |
+| ¿Cuándo se escribe y cuándo se redibuja? | **CD89.** el peso y la clasificación son campos de texto libre que se guardan tal como se escriben (D9), como la descripción y los cuadros de texto. Los cuatro escriben en cada evento input y en change, sin redibujar (el cursor no se pierde), y dejan al día en el lugar las cifras, los avisos, el semáforo escrito y el dibujo. Un umbral escribe solo en change y solo si Validador.validarEntrada('umbral', …) lo acepta; si lo rechaza, el control recupera el valor guardado, se muestra el mensaje del Validador y no se guarda nada. Escribir un valor igual al guardado no cambia el estado ni guarda. Cada escritura que cambia el estado guarda y recalcula con actualizarMatriz. |
+| ¿Cómo se actualizan las cifras y qué avisos se muestran? | **CD90.** sincronizarEvaluacionPE actualiza en el lugar, sin crear ni reemplazar ningún campo, las cinco cifras del encabezado, el ponderado, la marca, el promedio y los avisos de cada renglón, el texto de cada umbral, el semáforo escrito, los avisos de la hoja y el dibujo. Los avisos salen de las advertencias de evaluarPE y no del modelo. Los ocho textos son de diseño (Falta la descripción., El peso no es un número., El peso es negativo., La clasificación debe ser un número de 1 a 4., Hay un voto fuera del rango de 1 a 4 (participante n)., Los pesos suman x y no 1., El umbral COLOR guardado no es válido: se usa el valor por defecto. y Los umbrales no están en orden creciente.). Un renglón nuevo, vacío, avisa "Falta la descripción."; un peso o una clasificación en blanco no avisan. |
+| ¿Cómo se dibuja el semáforo? | **CD91.** MotorGraficos.dibujarSemaforo(resultado), con un solo parámetro, dibuja en el contenedor gráfico de PE un svg de 400 por 64 con una barra horizontal de 1 a 4 en cuatro tramos (rojo, amarillo, verde y azul), las marcas 1, 2, 3 y 4 y un marcador (una línea con un triángulo) en el total, limitado a [1, 4]. Los bordes de los tramos siguen a los umbrales efectivos que la Vista agrega al resultado, limitados a [1, 4] y sin retroceder; con los umbrales por defecto (2.5, 3 y 3.5) los tramos van de 1 a 2.5, de 2.5 a 3, de 3 a 3.5 y de 3.5 a 4. Con un resultado que no está evaluado o sin marcador numérico deja el contenedor vacío. No dibuja el texto del semáforo, que escribe la Vista. Que la barra siga a los umbrales editables es una decisión de diseño que no se contrastó con el libro [VERIFICAR] (letra (ad) del punto 33). |
+| ¿Qué hace "Prorratear"? | **CD92.** no pide confirmación. Lee los pesos guardados, llama a MotorCalculo.prorratear y, con estado "ok", guarda los pesos nuevos como números sin redondear (PA.5), deja en blanco los pesos que estaban en blanco y reemplaza por su número un peso que ya estaba normalizado como texto; con la suma en cero muestra "PESOS VACIOS: NO INGRESOS NINGUN PESO, INGRESE LOS PESOS Y TRATE NUEVAMENTE" (el título y el texto son del libro y el formato "título: texto" es de diseño) y no cambia nada; con un peso que no es un número muestra "El renglón N no tiene un peso numérico. No se cambió ningún peso." (texto de diseño) y no cambia nada. Si los pesos nuevos son iguales a los guardados, no guarda. Si cambia algo, redibuja el formulario. Queda en la letra (ad) del punto 33. |
+| ¿Qué hacen "+", "−", "Eliminar" y "Cargar"? | **CD93.** "+" agrega un criterio vacío con el siguiente identificador (CD3) y una posición vacía en los votos de cada participante (CD7) hasta 10; con 10 no agrega nada y muestra "Se llegó al número máximo de Criterios" (texto de diseño). "−" y "Eliminar" piden "¿Está seguro que desea eliminar el Criterio?" y, si se confirma, quitan el último criterio o el del renglón con quitarElemento (que también quita su voto de cada participante); cancelar no cambia nada. "Cargar Misión" y "Cargar Visión" piden "Los datos serán borrados" seguido de un salto de línea y "¿Está seguro que desea continuar?" y, si se confirma, reemplazan los criterios de esa hoja por nueve de ejemplo (descripción con peso y clasificación vacíos, con identificadores a partir de siguienteId, CD3), vacían los votos y conservan el texto y los umbrales de la hoja y la otra hoja; cancelar no cambia nada. Los nueve textos de ejemplo de cada hoja son propios de Mtx y no del libro [PENDIENTE VERIFICAR] (letra (ab) del punto 33). |
+| ¿Qué pruebas entran y cuánto debe dar la suite? | **CD94.** once pruebas nuevas, X.124 a X.134: X.124 constantes, X.125 dibujarSemaforo, X.126 modeloEvaluacionPE, X.127 agregarRenglonPE, escribirHojaPE y escribirPesosPE, X.128 cargarEjemploPE y accionHojaPE, X.129 Prorratear (PA.5), X.130 Eliminar y los votos (PA.36), X.131 umbrales y bordes (PA.7 y PA.8), X.132 el árbol de A3 y A4, X.133 la Vista con eventos, guardado y recarga, y X.134 las anclas del código y del CSS. Los esperados se transcriben a mano y las referencias se escriben antes del código. Las pruebas del DOM usan un DOM simulado. La suite esperada es 257 de 257 con X.1 en verde. Este bloque no trata fechas y no hay corridas por zonas horarias. |
+| ¿Qué líneas existentes cambian (CD27), dónde va el código y cómo se cierra el bloque? | **CD95.** en index.html cambia una sola línea existente (el cuerpo de formularioPE) y el resto son inserciones: el bloque puro y el de la Vista entre el cierre de alEscribirPE y el comentario de quitarElemento (para que X.102 (i) no los vea), dibujarSemaforo después de dibujarCronograma, una línea en actualizarMatriz, cuatro y siete líneas en despacharEvento y veinticuatro de CSS. En las pruebas cambian siete líneas existentes (el comentario de la línea 3 y los escaneos y las etapas que dejan de ser pendientes en X.109, X.120, X.121, X.122 y X.123) y todo lo demás se inserta al final. En VUP.md cambian los puntos 33 (letras (aa) a (ae)) y 35 (formularioEvaluacion recibe (parteA, resultado, etapa) y queda definitiva, y las otras seis funciones de CD16 siguen provisionales) y la fila 8 de la tabla de bloques. No se agregan puntos numerados nuevos. El commit es el octavo de catorce, con el asunto "Construction II (Modulo 5, Parte A), commit 8 de 14: ...". No se publica nada hasta que cierre la Construction III (CD23). |
+
+#### 1. Qué se implementó
+
+| Pieza | Dónde | Pruebas que la cubren |
+|---|---|---|
+| Constantes de A3 y A4 | `MAXIMO_CRITERIOS_PE` (10), `TEXTOS_EVALUACION_PE` (las dos confirmaciones, el aviso de máximo, el título y el texto de PESOS VACIOS y "sin evaluar"), `HOJAS_PANTALLA_PE` (la configuración de "mision" y "vision"), `ACCIONES_HOJA_PE`, `CRITERIOS_EJEMPLO_PE` (los nueve textos de ejemplo de cada hoja), `ETIQUETAS_SEMAFORO_PE` y `TEXTOS_MARCA_PE`, todas congeladas, al abrir el bloque puro (líneas 5492 a 5542) | X.124, X.134 |
+| Ayudantes de la hoja | `reglaHojaPE` (la configuración de una hoja, o null si no es propia de `HOJAS_PANTALLA_PE`), `hojaDeEtapaPE` (la hoja de la etapa 3 o 4, o null) y `valorCampoPE` (el texto tal cual, el número finito como texto y "" en cualquier otro caso), en el bloque puro (líneas 5545, 5550 y 5559) | X.124, X.126, X.127, X.132 |
+| `agregarRenglonPE(estado, hoja)` | Bloque puro (línea 5567). Lanza con una hoja desconocida, antes de mirar el estado; con estado inválido, con la lista en 10 criterios o con un `siguienteId` inválido devuelve el mismo objeto; en otro caso agrega `{ id, descripcion: "", peso: "", clasificacion: "" }` al final, sube `siguienteId` en 1 (CD3) y agrega una posición vacía a los votos de cada participante (CD7) | X.127, X.128, X.130, X.133 |
+| `escribirHojaPE(estado, hoja, campo, indice, valor)` | Bloque puro (línea 5594). Escribe el texto tal como llega en el cuadro de texto de la hoja, en la descripción, el peso o la clasificación de un criterio (por posición) o en un umbral (por color); con estado inválido, hoja desconocida, valor que no es texto, campo fuera de la lista blanca, posición o color inválidos o un valor igual al guardado devuelve el mismo objeto. No valida el contenido: eso lo hace la Vista | X.127, X.131, X.133 |
+| `escribirPesosPE(estado, hoja, pesos)` | Bloque puro (línea 5631). Escribe los pesos que devuelve `prorratear`, uno por criterio y en su orden (CD92); devuelve el mismo objeto con estado inválido, hoja desconocida, pesos que no son un arreglo, largo distinto, un elemento que no es null, número ni texto, o pesos todos iguales a los guardados | X.127, X.129 |
+| `cargarEjemploPE(estado, hoja, confirmar)` y `accionHojaPE(estado, hoja, accion, argumentos, confirmar)` | Bloque puro (líneas 5656 y 5671). La primera pide la confirmación una sola vez y, solo si devuelve exactamente true, reemplaza los criterios de la hoja por los nueve de ejemplo, vacía los votos y conserva el texto, los umbrales y la otra hoja. La segunda devuelve `{ estado, resultado }` con "agregado", "maximo", "quitado", "sinElementos", "cargado", "cancelado" o "desconocida"; pide confirmación solo en "quitar", "eliminar" y "cargar", solo cuando van a cambiar algo y solo sigue si devuelve exactamente true; quita con `quitarElemento` | X.128, X.130, X.133 |
+| `textoPesoNoNumericoPE`, `textoAdvertenciaPE` y `modeloEvaluacionPE(parteA, hoja, resultado, advertencias)` | Bloque puro (líneas 5696, 5701 y 5719). Los dos primeros dan los textos de aviso de diseño; el modelo es plano: los textos de la hoja, el encabezado de cinco cifras, un renglón por criterio (las filas de resultado se leen por posición), los tres umbrales con su valor guardado, su valor efectivo y su texto, el semáforo (también lo que recibe `MotorGraficos.dibujarSemaforo`) y los avisos de la hoja, que salen de las advertencias que recibe. Tolera cualquier entrada y devuelve null con una hoja desconocida | X.126, X.129, X.131, X.133 |
+| `nodosAvisosPE`, `pantallaEvaluacionPE`, `formularioEvaluacion(parteA, resultado, etapa)` y `modeloActivoPE` | Bloque de la Vista (líneas 5797, 5809, 5872 y 5880). La pantalla se arma con el ayudante `el` a partir del modelo plano; `formularioEvaluacion` devuelve un arreglo con la pantalla de la etapa 3 o de la 4 y un arreglo vacío con cualquier otro valor, y no lanza con ninguna entrada; `modeloActivoPE` da el modelo de la hoja de la etapa activa, o null | X.132, X.133 |
+| `sincronizarEvaluacionPE`, `ejecutarProrratearPE`, `ejecutarAccionHojaPE` y `alEscribirHojaPE` | Bloque de la Vista (líneas 5890, 5936, 5962 y 5985). La primera deja al día, sin crear ni reemplazar ningún campo, las cifras, los avisos, el semáforo escrito y el dibujo; `ejecutarProrratearPE` no pide confirmación; `ejecutarAccionHojaPE` asigna el estado, guarda, redibuja y recalcula solo con "agregado", "quitado" o "cargado"; `alEscribirHojaPE` guarda y recalcula sin redibujar, y un umbral solo al confirmar (change) y solo si el Validador lo acepta | X.129, X.133 |
+| `MotorGraficos.dibujarSemaforo(resultado)` | Método nuevo después de `dibujarCronograma` (líneas 2321 a 2349), con un solo parámetro. Dibuja en el contenedor gráfico de PE un svg de 400 por 64 con cuatro tramos, las marcas 1 a 4 y el marcador; no dibuja ningún texto de etiqueta | X.1, X.125, X.133 |
+| Línea existente de `index.html` | Una línea existente cambia (CD95): la que arma el cuerpo en `formularioPE` (línea 5137), que ahora elige entre la pantalla de A1 y A2, la de A3 y A4 y el texto pendiente de A5 a A11 | X.112, X.134 |
+| Líneas nuevas en funciones existentes | Una en `actualizarMatriz` (línea 4484), cuatro en la rama de input y change de `despacharEvento` (línea 6178) y siete en la de click (línea 6288), y veinticuatro de CSS (líneas 132 a 155, entre el comentario del séptimo bloque y el de A1 y A2) | X.133, X.134 |
+| Líneas existentes de las pruebas | Siete (CD95): el comentario de la línea 3 (suma las pruebas nuevas); en X.109 (c) y en X.122 (f), el corte del bloque de la Vista y del código nuevo, que ahora termina donde abre el bloque puro de este octavo bloque y no en `quitarElemento` (si no, los dos escaneos verían los nombres del bloque nuevo); en X.120 (f), la lista de etapas sin pantalla, que pasa de 3, 4 y 11 a 5, 6 y 11; las dos líneas de X.121 (h), que ahora pulsan la etapa 5 y no la 3; y la línea de `formularioPE` que busca X.123 (a). Los cargadores existentes no cambian; el nuevo es `cargarAppEvaluacionPE` | X.109, X.120, X.121, X.122, X.123 |
+| Líneas existentes de VUP.md | Los puntos 33 y 35 de la Construction I (las letras (aa) a (ae) del 33 y la actualización del 35) y la fila 8 de la tabla de bloques | Ninguna: es documentación |
+
+Lo que este bloque no hace: no implementa A5 a A11, ni el panel de votación ni "Usar promedios" (bloque 10), ni Valores, EFI, EFE y el resumen de variables (bloque 9), ni la Parte B, ni el Exportador ("Exportar a Excel" sigue deshabilitado en PE). No toca el Motor, el Validador, `Persistencia`, `peValido`, `quitarElemento`, `evaluarPE`, el recorrido ni el HTML de la página. Las etapas A5 a A11 siguen mostrando el texto pendiente de CD71.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+Además de CD86 a CD95, este bloque aplicó estos criterios, que no dependen de un dato del libro ni de la profesora:
+
+- **La numeración de los renglones es la posición.** El renglón de la posición k dice k más 1, y el identificador guardado no se muestra; al quitar uno del medio los números se corren.
+- **Un renglón nuevo es vacío y avisa.** Pulsar "+" deja un criterio con descripción, peso y clasificación vacíos, y su descripción vacía avisa "Falta la descripción." (CD90).
+- **Un peso o una clasificación en blanco no avisan.** Solo avisa un peso o una clasificación con contenido que no es válido.
+- **El peso y la clasificación se guardan como texto, tal como se escriben (D9).** La excepción es "Prorratear": guarda números sin redondear, deja en blanco los pesos vacíos y reemplaza por su número un peso que ya estaba normalizado como texto (CD92).
+- **Los textos de la misión y de la visión no afectan ningún cálculo.** Se guardan tal como se escriben y no entran en `evaluarPE`.
+- **Un umbral solo se guarda cuando el Validador lo acepta.** Uno rechazado restaura en el control el valor guardado y muestra el mensaje del Validador (CD89).
+- **Los avisos de renglón y de hoja salen de las advertencias de `evaluarPE` y no del modelo.** El modelo solo reparte los avisos que recibe, por su índice (null es de la hoja).
+- **"+" nunca se deshabilita y "−" se deshabilita solo con la lista vacía (PA.4).** D8 vale para el recorrido, no para estas pantallas. Con 10 criterios "+" sigue activo y avisa en el lugar del mensaje.
+- **Escribir no redibuja y las acciones sí.** Un campo guarda en cada evento y recalcula en el lugar (el cursor no se pierde); "+", "−", "Eliminar", "Cargar" y un "Prorratear" que cambia algo redibujan el formulario entero y el foco no se restituye (letra (ae) del punto 33).
+- **El mensaje de un aviso queda visible hasta el siguiente redibujo del formulario.** Escribir un valor no lo borra.
+- **Las pruebas del DOM usan un DOM simulado y las referencias se escribieron antes del código.** El DOM simulado implementa solo lo que la Vista usa; la referencia de contraste de H10 (fuera del repositorio) se escribió antes de escribir el código nuevo y no se ajustó después.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, sobre el árbol de trabajo. Resultado: 257 de 257 comprobaciones correctas, con `X.1` en verde. Son las 245 comprobaciones correctas de antes, más las 11 pruebas nuevas, más `X.1`, que pasa de rojo a verde porque `MotorGraficos.dibujarSemaforo` ya existe con un parámetro.
+
+Salidas intermedias. Con solo el código de `index.html` (antes de tocar las pruebas) la suite dio 241 de 246 comprobaciones correctas, con `X.1` en verde y los cinco fallos previstos: `X.109` (c), por el escaneo que ve `Validador` y `MotorCalculo` en el bloque de la Vista; `X.120` (f), porque las etapas 3 y 4 ya no muestran el párrafo pendiente; `X.121` (h), por lo mismo; `X.122` (f), por el escaneo del código nuevo; y `X.123` (a), porque la línea de `formularioPE` cambió. Tras cambiar las siete líneas existentes de las pruebas (CD95) dio 246 de 246 comprobaciones correctas. Con las pruebas nuevas, la primera corrida tuvo fallos de código de prueba y no de valores esperados: un ayudante que repetía el nombre de uno existente (`resumenPE`, que ya existe en el archivo con otro sentido; el ayudante nuevo se llama `resumenHojaPE`), un selector de etiqueta que el DOM simulado no soporta (X.132 (c)) y un caso de X.133 (f), donde el enunciado dice "el criterio 1" en (c) y "el primero" en (f) y la prueba escribió en una posición distinta de la que (f) elimina; se corrigió la entrada de la prueba y no se cambió ningún valor esperado. Después de los refuerzos por mutaciones la suite quedó en 257 de 257 comprobaciones correctas.
+
+Qué comprueba cada prueba nueva (entre paréntesis, el número de comprobaciones internas):
+
+- **X.124.** Las constantes: el máximo en 10; el JSON de `TEXTOS_EVALUACION_PE` escrito a mano y las frases por separado (la confirmación de cargar con exactamente un salto de línea); `HOJAS_PANTALLA_PE` con sus claves en orden, congelada por fuera y por dentro, y con la confirmación, el aviso de máximo y el máximo idénticos a las constantes; `ACCIONES_HOJA_PE`; los nueve textos de ejemplo de cada hoja, escritos a mano, distintos entre sí y congelados; y las cuatro etiquetas del semáforo y las dos marcas (67 comprobaciones internas).
+- **X.125.** `dibujarSemaforo`: con los umbrales por defecto el svg, sus atributos y sus hijos en orden, los cuatro tramos (de 1 a 2.5, de 2.5 a 3, de 3 a 3.5 y de 3.5 a 4), las marcas, los cuatro textos, el marcador y el `aria-label`; los tramos que siguen a umbrales editados, limitados a [1, 4] y sin retroceder; el marcador limitado; el contenedor que se vacía con un resultado que no está evaluado, sin marcador numérico, nulo o que no es un objeto, y la ausencia del contenedor; el método con un solo parámetro y sin usar `this` (44 comprobaciones internas).
+- **X.126.** `modeloEvaluacionPE`: la forma completa del modelo de la Parte A limpia y de una Parte A con datos dañados contra literales escritos a mano; el caso base de PA.3 (cuatro criterios con encabezado, ponderados, marcas y semáforo); las advertencias de PA.6 repartidas por índice; las entradas dañadas que no lanzan; la hoja desconocida que da null; y que el modelo no modifica sus entradas congeladas (65 comprobaciones internas).
+- **X.127.** `agregarRenglonPE`, `escribirHojaPE` y `escribirPesosPE`: el renglón vacío, el siguiente identificador que sube y no baja, las posiciones de votos, el compartir por referencia y el estado recibido que no cambia; el texto tal como se escribe (espacios, saltos de línea, comillas y 5000 caracteres); las posiciones, campos, colores y valores inválidos, que devuelven el mismo objeto; los umbrales; el máximo de 10; y los pesos de todo tipo y de largo igual y distinto (246 comprobaciones internas).
+- **X.128.** `cargarEjemploPE` y `accionHojaPE`: quitar (cancelado y confirmado), agregar sin confirmación, el máximo de 10 sin confirmar, "Cargar" de PA.4 con su mensaje literal, cancelado y confirmado, los nueve ejemplos con identificadores a partir de `siguienteId`, los votos vaciados y el texto, los umbrales y la otra hoja conservados; las acciones, las hojas y los índices desconocidos; los estados inválidos; y los mensajes que recibe la confirmación en cada paso (173 comprobaciones internas).
+- **X.129.** Prorratear: los cinco casos de PA.5 con `MotorCalculo.prorratear` y `escribirPesosPE` (suma 10, ya normalizado, pesos vacíos, suma en cero y peso que no es número), el resultado exacto del encabezado y de las marcas después de cada caso, que pulsar otra vez no cambia nada y el aviso "El renglón N no tiene un peso numérico. No se cambió ningún peso." (15 comprobaciones internas).
+- **X.130.** Eliminar y los votos (PA.36): los promedios y el total antes y después de eliminar el segundo criterio con tres participantes, los votos que pierden su columna, el "+" posterior que agrega una posición vacía a cada participante, la otra hoja que no cambia y el estado cancelado que devuelve el mismo objeto (10 comprobaciones internas).
+- **X.131.** Umbrales y bordes (PA.7 y PA.8): los umbrales por defecto de las dos hojas, el cambio de umbrales con `escribirHojaPE` y su efecto en el semáforo escrito y en el texto "> x.xx", la validación del Validador (válidos e inválidos y el mensaje de "abc"), el umbral "0", los umbrales fuera de orden con sus avisos y el borde exacto de cada umbral (33 comprobaciones internas).
+- **X.132.** El árbol de A3 y A4 con un DOM simulado: la pantalla de A3 vacía comparada con un JSON escrito a mano (etiquetas, atributos, clases y texto), la de A4 con criterios, el mensaje oculto, los botones con su texto y su estado, las ocho columnas, las etapas distintas de 3 y 4 que devuelven un arreglo vacío y la ausencia de excepciones con entradas dañadas (57 comprobaciones internas).
+- **X.133.** La Vista de A3 y A4 con eventos simulados: escribir sin redibujar (los nodos siguen siendo los mismos), el semáforo escrito y dibujado que se actualiza en el lugar, los umbrales (aceptado en change, rechazado con el control restaurado y el mensaje del Validador, nada en input), Prorratear y sus avisos, los cuatro botones con sus confirmaciones, el máximo, el guardado y la recarga desde el almacén y los cinco tipos de control que atraviesan el camino de `focusout` sin lanzar (78 comprobaciones internas).
+- **X.134.** Las anclas del código y del CSS: cada línea nueva y la existente cambiada aparecen una sola vez, la forma vieja de `formularioPE` ya no está, el orden de los bloques y del CSS, cada función y constante nuevas se declara una sola vez, `confirm(` aparece una sola vez en el script, y los escaneos del bloque puro, de la Vista y de `dibujarSemaforo` (sin `Date`, `Intl`, `toLocale`, `forEach`, `map`, `this`, almacenamiento ni azar, y sin nombrar a las clases que no corresponden) (105 comprobaciones internas).
+
+Los valores esperados se transcribieron a mano del texto del prompt del juez y de las pruebas existentes, no se derivaron de la aplicación. Ningún valor esperado contradijo la implementación. Las pruebas que se agregaron después, por los sobrevivientes de las mutaciones, también se escribieron a mano.
+
+Mutaciones. Cada una se aplicó sobre una copia de `index.html` en un directorio temporal fuera del repositorio (con las pruebas, los archivos `instantanea_exportacion` y este documento copiados con la misma estructura), formulada como un texto exacto de `index.html` que se cambia por otro (que debe aparecer una sola vez; si no, se acota a la función que la contiene, y si aun así no es única, la mutación es un error de ancla y se reformula), y se corrió la suite completa con su salida redirigida a un archivo. Una mutación está muerta si falla alguna prueba (`X.1` ya está en verde, de modo que su fallo también cuenta) o si la suite no llega a imprimir su resumen.
+
+Dos tandas. Con las pruebas de la primera versión (X.124 a X.134 sin refuerzos) se corrieron 633 mutaciones, repartidas en 15 familias: las funciones puras de agregar, escribir, cargar y acción; el modelo de la pantalla; la geometría y los atributos de dibujarSemaforo; el árbol de la pantalla; la sincronización en el lugar; los controladores de la Vista; las líneas cambiadas de despacharEvento, actualizarMatriz y formularioPE; las 24 líneas de CSS; y los escaneos. De ellas 567 murieron y 66 sobrevivieron. De las 66, 12 se analizaron como probables equivalentes (dos de ellas, M335 y M479, los refuerzos las terminaron matando) y 54 mostraron huecos reales de las pruebas, que se cerraron con comprobaciones nuevas dentro de las pruebas ya existentes y no con pruebas nuevas, porque el bloque tiene exactamente 11. Los refuerzos fueron: en X.125, bordes con decimales (2.31, 2.62 y 3.37) con x y ancho escritos a mano, el verde mayor que 4, el color que no es de los cuatro, los estados que no son evaluado y la ausencia de this; en X.126, el identificador que no es un número finito, las marcas heredadas del objeto de textos, el color y el marcador de otro tipo, los umbrales guardados inválidos, la etiqueta ajena, el reparto de avisos por índice exacto y por nivel, el texto que no es texto y la hoja que se convierte en mision; en X.127, lo mismo para las tres funciones de escritura y el nombre Error; en X.128, hojas, estados y acciones desconocidos sin pedir confirmación y la confirmación con un solo argumento; en X.132, avisos que no son lista, diez criterios, números por posición, valores de umbral tal como se guardaron, A4 con los datos de la visión y modeloActivoPE por etapa; y en X.133, cuántas veces se guarda, qué se redibuja, textos sin recortar, el umbral rechazado, Prorratear con un peso en blanco y en A4, y la sincronización directa con raíces y modelos dañados. Todos los valores esperados nuevos se escribieron a mano; uno de ellos (los ponderados y los umbrales de la última comprobación de X.133) se escribió mal la primera vez, porque no se tuvo en cuenta que una sincronización anterior del modelo real dejaba 1.50 y no el texto P1, y se corrigió el valor esperado a mano, razonando desde el modelo, antes de la segunda tanda y sin tocar el código. Con las pruebas finales se volvieron a correr las 633 mutaciones completas: 623 murieron y 10 sobreviven, todas equivalentes por las razones de abajo.
+
+Resultado de la tanda final, con las pruebas finales y las 633 mutaciones: 623 muertas, 10 equivalentes, 0 que sobreviven sin razón y 0 con otro resultado.
+
+| Id | Qué se cambió | Resultado | Pruebas que la matan |
+|---|---|---|---|
+| M001 | MAXIMO_CRITERIOS_PE en 9 | Muerta | X.124, X.126, X.127, X.128, X.129, X.130, X.132, X.133 |
+| M002 | MAXIMO_CRITERIOS_PE en 11 | Muerta | X.124, X.126, X.127, X.128, X.129, X.130, X.132, X.133 |
+| M003 | confirmarEliminarCriterio con criterio en minúscula | Muerta | X.124, X.128, X.130, X.133 |
+| M004 | confirmarCargar con un espacio en lugar del salto de línea | Muerta | X.124, X.128, X.133 |
+| M005 | confirmarCargar sin el signo de cierre | Muerta | X.124, X.128, X.133 |
+| M006 | maximoCriterios cambiado | Muerta | X.124, X.133 |
+| M007 | tituloPesosVacios con tilde | Muerta | X.124, X.129, X.133 |
+| M008 | textoPesosVacios con tilde | Muerta | X.124, X.129, X.133 |
+| M009 | sinEvaluar con mayúscula | Muerta | X.124, X.126, X.128, X.131, X.132, X.133 |
+| M010 | etapas de Misión y Visión intercambiadas | Muerta | X.124, X.132, X.133 |
+| M011 | tipoQuitar de Misión y Visión intercambiados | Muerta | X.124, X.128, X.130, X.133 |
+| M012 | prefijoSemaforo de Misión sin tilde | Muerta | X.124, X.126, X.128, X.129, X.130, X.131, X.132, X.133 |
+| M013 | prefijoSemaforo de Visión sin tilde | Muerta | X.124, X.126, X.129, X.131, X.133 |
+| M014 | botonCargar de Misión en minúscula | Muerta | X.124, X.126, X.132 |
+| M015 | botonCargar de Visión en minúscula | Muerta | X.124, X.126, X.132 |
+| M016 | etiquetaTexto de Visión con mayúscula | Muerta | X.124, X.126, X.132 |
+| M017 | etiquetaTexto de Misión sin dos puntos | Muerta | X.124, X.126, X.132 |
+| M018 | titulo de Visión sin tilde | Muerta | X.124, X.126, X.132 |
+| M019 | titulo de Misión sin tilde | Muerta | X.124, X.126, X.132 |
+| M020 | sin Object.freeze en TEXTOS_EVALUACION_PE | Muerta | X.124 |
+| M021 | sin Object.freeze en HOJAS_PANTALLA_PE (por fuera) | Muerta | X.124 |
+| M022 | sin Object.freeze en la hoja mision de HOJAS_PANTALLA_PE | Muerta | X.124 |
+| M023 | sin Object.freeze en la hoja vision de HOJAS_PANTALLA_PE | Muerta | X.124 |
+| M024 | sin Object.freeze en ACCIONES_HOJA_PE | Muerta | X.124 |
+| M025 | sin Object.freeze en CRITERIOS_EJEMPLO_PE (por fuera) | Muerta | X.124 |
+| M026 | sin Object.freeze en el arreglo de Misión de CRITERIOS_EJEMPLO_PE | Muerta | X.124 |
+| M027 | sin Object.freeze en el arreglo de Visión de CRITERIOS_EJEMPLO_PE | Muerta | X.124 |
+| M028 | sin Object.freeze en ETIQUETAS_SEMAFORO_PE | Muerta | X.124 |
+| M029 | sin Object.freeze en TEXTOS_MARCA_PE | Muerta | X.124 |
+| M030 | valor de ACCIONES_HOJA_PE de eliminarHojaPE cambiado | Muerta | X.124, X.133 |
+| M031 | valor de ACCIONES_HOJA_PE de agregarHojaPE cambiado | Muerta | X.124, X.133 |
+| M032 | texto de ejemplo de Misión cambiado | Muerta | X.124, X.128 |
+| M033 | texto de ejemplo de Visión cambiado | Muerta | X.124, X.128 |
+| M034 | texto de ejemplo repetido en Misión | Muerta | X.124, X.128 |
+| M035 | texto de ejemplo repetido en Visión | Muerta | X.124, X.128 |
+| M036 | etiqueta limitacionesMayores cambiada | Muerta | X.124, X.131 |
+| M037 | etiqueta limitacionesMenores cambiada | Muerta | X.124, X.126, X.129, X.130, X.131, X.132, X.133 |
+| M038 | etiqueta fortalezasMenores cambiada | Muerta | X.124, X.126, X.128, X.129, X.131, X.133 |
+| M039 | etiqueta fortalezasMayores cambiada | Muerta | X.124, X.126, X.129, X.131, X.133 |
+| M040 | marca Fortaleza cambiada | Muerta | X.124, X.126, X.128, X.129, X.130, X.132 |
+| M041 | marca Limitación sin tilde | Muerta | X.124, X.126, X.128, X.129, X.130 |
+| M042 | marcas intercambiadas | Muerta | X.124, X.126, X.128, X.129, X.130, X.132 |
+| M043 | reglaHojaPE sin hasOwnProperty | Muerta | X.124, X.126, X.127, X.128 |
+| M044 | reglaHojaPE sin comprobar que es texto | Muerta | X.126, X.127, X.128, X.133 |
+| M045 | hojaDeEtapaPE con == en lugar de === | Muerta | X.124, X.132 |
+| M046 | hojaDeEtapaPE devuelve mision para la etapa 5 | Muerta | X.124, X.132 |
+| M047 | hojaDeEtapaPE con las hojas intercambiadas | Muerta | X.124, X.132, X.133 |
+| M048 | hojaDeEtapaPE devuelve undefined en lugar de null | Muerta | X.124, X.132 |
+| M049 | valorCampoPE con String() de cualquier valor | Muerta | X.124, X.126 |
+| M050 | valorCampoPE sin la comprobación de número finito | Muerta | X.124 |
+| M051 | valorCampoPE devuelve null en lugar de "" | Muerta | X.124, X.126 |
+| M052 | valorCampoPE no devuelve el texto tal cual (recorta) | Muerta | X.124, X.132 |
+| M053 | agregarRenglonPE: id igual al largo más 1 | Muerta | X.127, X.128 |
+| M054 | agregarRenglonPE: id igual a siguienteId más 1 | Muerta | X.127, X.128, X.133 |
+| M055 | agregarRenglonPE: siguienteId sin aumentar | Muerta | X.127, X.128, X.133 |
+| M056 | agregarRenglonPE: siguienteId aumentado en 2 | Muerta | X.127, X.128, X.133 |
+| M057 | agregarRenglonPE: claves del renglón nuevo en otro orden | Muerta | X.127 |
+| M058 | agregarRenglonPE: renglón nuevo con peso "0" | Muerta | X.127, X.128 |
+| M059 | agregarRenglonPE: renglón nuevo con clasificacion "1" | Muerta | X.127, X.128 |
+| M060 | agregarRenglonPE: renglón nuevo con descripción "x" | Muerta | X.127, X.128 |
+| M061 | agregarRenglonPE: renglón agregado al principio | Muerta | X.127, X.128, X.133 |
+| M062 | agregarRenglonPE: máximo con > en lugar de >= | Muerta | X.127 |
+| M063 | agregarRenglonPE: máximo en 9 | Muerta | X.127, X.128, X.133 |
+| M064 | agregarRenglonPE: máximo en 11 | Muerta | X.127 |
+| M065 | agregarRenglonPE: sin comprobar el máximo | Muerta | X.127 |
+| M066 | agregarRenglonPE: votos sin ampliar | Muerta | X.127, X.130 |
+| M067 | agregarRenglonPE: votos ampliados con 0 | Muerta | X.127, X.130 |
+| M068 | agregarRenglonPE: votos ampliados con "1" | Muerta | X.127, X.130 |
+| M069 | agregarRenglonPE: solo el primer participante se amplía | Muerta | X.127, X.130 |
+| M070 | agregarRenglonPE: el último participante no se amplía | Muerta | X.127, X.130 |
+| M071 | agregarRenglonPE: los votos se comparten sin copiar | Muerta | X.127, X.130 |
+| M072 | agregarRenglonPE: votos copiados sin los valores | Muerta | X.127, X.130 |
+| M073 | agregarRenglonPE: sin comprobar siguienteId | Muerta | X.127, X.128 |
+| M074 | agregarRenglonPE: siguienteId solo con < 1 | Muerta | X.127, X.128 |
+| M075 | agregarRenglonPE: siguienteId con <= 1 | Muerta | X.127, X.128 |
+| M076 | agregarRenglonPE: hoja desconocida devuelve el estado | Muerta | X.127 |
+| M077 | agregarRenglonPE: hoja desconocida se mira después del estado | Muerta | X.127 |
+| M078 | agregarRenglonPE: el mensaje de error cambiado | Equivalente | Ninguna: el texto del mensaje de error de agregarRenglonPE con una hoja desconocida no lo fija la especificación; lo que se fija es que lance un Error, y eso lo comprueba X.127 (o) |
+| M079 | agregarRenglonPE: el error es de otro tipo | Muerta | X.127 |
+| M080 | agregarRenglonPE: criterio agregado en el arreglo recibido | Muerta | X.127, X.128, X.130, X.133 |
+| M081 | agregarRenglonPE: Parte A modificada en el lugar | Muerta | X.127, X.128, X.130, X.133 |
+| M082 | agregarRenglonPE: la otra hoja copiada | Muerta | X.127 |
+| M083 | agregarRenglonPE: la otra hoja con los criterios copiados | Muerta | X.127 |
+| M084 | agregarRenglonPE: la hoja pierde el texto y los umbrales | Muerta | X.127, X.128, X.133 |
+| M085 | agregarRenglonPE: la hoja pierde los umbrales | Muerta | X.127, X.128, X.133 |
+| M086 | agregarRenglonPE: la hoja con umbrales copiados | Muerta | X.127 |
+| M087 | agregarRenglonPE: estado inválido lanza | Muerta | X.127 |
+| M088 | agregarRenglonPE: estado inválido devuelve un objeto nuevo | Muerta | X.127 |
+| M089 | agregarRenglonPE: en el máximo devuelve un objeto nuevo | Muerta | X.127 |
+| M090 | agregarRenglonPE: devuelve el mismo objeto cuando agrega | Muerta | X.127, X.128, X.130, X.133 |
+| M091 | agregarRenglonPE: orden de claves de la Parte A roto | Muerta | X.127 |
+| M092 | agregarRenglonPE: el estado nuevo pierde datos.PE.parteA compartido (copia profunda) | Muerta | X.127 |
+| M093 | estadoConParteAPE sin copiar datos | Muerta | X.115, X.116, X.117, X.118, X.121, X.122, X.126, X.127, X.128, X.129, X.130, X.131, X.133 |
+| M094 | escribirHojaPE: texto recortado | Muerta | X.127, X.133 |
+| M095 | escribirHojaPE: valores que no son texto aceptados con String() | Muerta | X.127 |
+| M096 | escribirHojaPE: sin comprobar la hoja | Muerta | X.127 |
+| M097 | indiceListaPE: Number() sin la expresión regular | Muerta | X.116, X.118, X.127, X.128 |
+| M098 | indiceListaPE: sin cota superior | Muerta | X.116, X.118, X.121, X.127, X.128 |
+| M099 | indiceListaPE: aceptando negativos | Muerta | X.116, X.118 |
+| M100 | indiceListaPE: cota superior con <= | Muerta | X.116, X.118, X.121, X.127 |
+| M101 | indiceListaPE: aceptando "01" (ceros a la izquierda) | Muerta | X.116, X.118, X.127, X.128 |
+| M102 | indiceListaPE: aceptando decimales | Muerta | X.116, X.118, X.127 |
+| M103 | escribirHojaPE: el criterio de al lado (posición más 1) | Muerta | X.126, X.127, X.128, X.131, X.133 |
+| M104 | escribirHojaPE: el criterio de al lado (posición menos 1) | Muerta | X.126, X.127, X.128, X.131, X.133 |
+| M105 | escribirHojaPE: el id perdido | Muerta | X.127, X.128, X.133 |
+| M106 | escribirHojaPE: todos los criterios copiados | Muerta | X.127 |
+| M107 | escribirHojaPE: el campo texto escribe en una descripción | Muerta | X.127, X.133 |
+| M108 | escribirHojaPE: la lista blanca acepta "id" | Muerta | X.127 |
+| M109 | escribirHojaPE: la lista blanca no acepta "peso" | Muerta | X.127, X.128, X.131, X.133 |
+| M110 | escribirHojaPE: la lista blanca no acepta "clasificacion" | Muerta | X.126, X.127, X.128, X.133 |
+| M111 | escribirHojaPE: color heredado aceptado (in) | Muerta | X.127, X.134 |
+| M112 | escribirHojaPE: el umbral reemplaza los tres | Muerta | X.127, X.131, X.133 |
+| M113 | escribirHojaPE: el umbral pierde los otros dos | Muerta | X.127, X.131, X.133 |
+| M114 | escribirHojaPE: el umbral escrito en la otra hoja | Muerta | X.127, X.131, X.133 |
+| M115 | escribirHojaPE: los umbrales recibidos modificados | Muerta | X.127 |
+| M116 | escribirHojaPE: el texto igual al guardado ya no devuelve el mismo objeto | Muerta | X.127 |
+| M117 | escribirHojaPE: criterio con valor igual ya no devuelve el mismo objeto | Muerta | X.127, X.133 |
+| M118 | escribirHojaPE: igualdad con == en un criterio | Muerta | X.127 |
+| M119 | escribirHojaPE: umbral con valor igual ya no devuelve el mismo objeto | Muerta | X.127 |
+| M120 | escribirHojaPE: estado inválido lanza | Muerta | X.127 |
+| M121 | escribirHojaPE: sin peValido (parteADeEstadoPE) | Muerta | X.127 |
+| M122 | escribirHojaPE: la otra hoja tocada | Muerta | X.127 |
+| M123 | escribirHojaPE: campo desconocido devuelve un objeto nuevo | Muerta | X.127 |
+| M124 | escribirPesosPE: peso convertido a texto | Muerta | X.127, X.129, X.133 |
+| M125 | escribirPesosPE: peso redondeado a dos decimales | Muerta | X.134 |
+| M126 | escribirPesosPE: null guardado como "" | Muerta | X.127 |
+| M127 | escribirPesosPE: acepta un arreglo más largo | Muerta | X.127 |
+| M128 | escribirPesosPE: acepta un arreglo más corto | Muerta | X.127 |
+| M129 | escribirPesosPE: acepta un elemento que no es null, número ni texto | Muerta | X.127 |
+| M130 | escribirPesosPE: no acepta null | Muerta | X.127 |
+| M131 | escribirPesosPE: no acepta texto | Muerta | X.127, X.129, X.133 |
+| M132 | escribirPesosPE: no devuelve el mismo objeto con los mismos pesos | Muerta | X.127, X.129, X.133 |
+| M133 | escribirPesosPE: cambia si algún peso es distinto con ==  | Muerta | X.133 |
+| M134 | escribirPesosPE: pesos en orden inverso | Muerta | X.127, X.129, X.133 |
+| M135 | escribirPesosPE: escritos en la hoja equivocada | Muerta | X.127, X.129, X.133 |
+| M136 | escribirPesosPE: los otros campos del criterio perdidos | Muerta | X.127, X.129, X.133 |
+| M137 | escribirPesosPE: la hoja pierde el texto, los votos y los umbrales | Muerta | X.127, X.133 |
+| M138 | escribirPesosPE: la hoja pierde los votos | Muerta | X.127 |
+| M139 | escribirPesosPE: sin peValido | Muerta | X.127 |
+| M140 | escribirPesosPE: pesos que no son arreglo aceptados | Muerta | X.127 |
+| M141 | escribirPesosPE: sin comprobar la hoja | Muerta | X.127 |
+| M142 | cargarEjemploPE: la confirmación no se pide | Muerta | X.128, X.133 |
+| M143 | cargarEjemploPE: la confirmación se pide dos veces | Muerta | X.128 |
+| M144 | cargarEjemploPE: el mensaje es el de eliminar | Muerta | X.128, X.133 |
+| M145 | cargarEjemploPE: !confirmar en lugar de comparar con true | Muerta | X.128 |
+| M146 | cargarEjemploPE: cancelado con un estado nuevo | Muerta | X.128 |
+| M147 | cargarEjemploPE: confirmar que no es función se trata como true | Muerta | X.128 |
+| M148 | cargarEjemploPE: confirmar con un argumento extra | Muerta | X.128 |
+| M149 | cargarEjemploPE: identificadores desde 1 | Muerta | X.128 |
+| M150 | cargarEjemploPE: siguienteId sube 8 | Muerta | X.128, X.133 |
+| M151 | cargarEjemploPE: siguienteId sube 10 | Muerta | X.128, X.133 |
+| M152 | cargarEjemploPE: siguienteId no sube | Muerta | X.128, X.133 |
+| M153 | cargarEjemploPE: ocho criterios | Muerta | X.128, X.133 |
+| M154 | cargarEjemploPE: diez criterios | Muerta | X.128, X.133 |
+| M155 | cargarEjemploPE: los votos no se vacían | Muerta | X.128 |
+| M156 | cargarEjemploPE: el texto de la hoja borrado | Muerta | X.128, X.133 |
+| M157 | cargarEjemploPE: los umbrales reiniciados | Muerta | X.128, X.133 |
+| M158 | cargarEjemploPE: la otra hoja con los votos vaciados | Muerta | X.128 |
+| M159 | cargarEjemploPE: la otra hoja también cargada | Muerta | X.128, X.133 |
+| M160 | cargarEjemploPE: criterios nuevos con peso "0" | Muerta | X.128 |
+| M161 | cargarEjemploPE: criterios nuevos con clasificacion "1" | Muerta | X.128 |
+| M162 | cargarEjemploPE: ejemplos de la otra hoja | Muerta | X.128 |
+| M163 | cargarEjemploPE: la desconocida pide confirmación (sin comprobar la hoja) | Muerta | X.128 |
+| M164 | cargarEjemploPE: estado inválido lanza | Muerta | X.128 |
+| M165 | cargarEjemploPE: sin comprobar siguienteId | Muerta | X.128 |
+| M166 | cargarEjemploPE: desconocida con un estado nuevo | Muerta | X.128 |
+| M167 | cargarEjemploPE: claves del resultado en otro orden | Muerta | X.128 |
+| M168 | cargarEjemploPE: resultado distinto de cargado | Muerta | X.128 |
+| M169 | accionHojaPE: la confirmación se pide en "agregar" | Muerta | X.128, X.133 |
+| M170 | accionHojaPE: la confirmación se pide en "sinElementos" | Muerta | X.128, X.133 |
+| M171 | accionHojaPE: la confirmación se pide en "maximo" | Muerta | X.128, X.133 |
+| M172 | accionHojaPE: la confirmación se pide con un índice inválido | Muerta | X.128 |
+| M173 | accionHojaPE: "quitar" no pide confirmación | Muerta | X.128, X.133 |
+| M174 | accionHojaPE: "eliminar" no pide confirmación | Muerta | X.128, X.130, X.133 |
+| M175 | accionHojaPE: ninguna acción pide confirmación | Muerta | X.128, X.130, X.133 |
+| M176 | accionHojaPE: "cargar" no pide confirmación | Muerta | X.128, X.133 |
+| M177 | accionHojaPE: el texto de confirmación es el de cargar | Muerta | X.128, X.130, X.133 |
+| M178 | accionHojaPE: !confirmar en lugar de comparar con true | Muerta | X.128 |
+| M179 | accionHojaPE: cancelado con un estado nuevo | Muerta | X.128, X.130 |
+| M180 | accionHojaPE: confirmar que no es función se trata como true | Muerta | X.128 |
+| M181 | accionHojaPE: "quitar" con el índice 0 | Muerta | X.128, X.133 |
+| M182 | accionHojaPE: "eliminar" con índice más 1 | Muerta | X.130, X.133, X.134 |
+| M183 | accionHojaPE: "eliminar" sin índice usa 0 | Muerta | X.128 |
+| M184 | accionHojaPE: "eliminar" con índice inválido quita el último | Muerta | X.128 |
+| M185 | accionHojaPE: el máximo en 9 | Muerta | X.128, X.133 |
+| M186 | accionHojaPE: el máximo en 11 | Muerta | X.128, X.133 |
+| M187 | accionHojaPE: el máximo con > | Muerta | X.128, X.133 |
+| M188 | accionHojaPE: "agregar" siempre da agregado | Muerta | X.128 |
+| M189 | accionHojaPE: "agregar" sin cambio da maximo | Muerta | X.128 |
+| M190 | accionHojaPE: claves del resultado en otro orden | Muerta | X.128 |
+| M191 | accionHojaPE: quita sin quitarElemento (filter, sin quitar los votos) | Muerta | X.130, X.134 |
+| M192 | accionHojaPE: confirmar se llama dos veces | Muerta | X.128 |
+| M193 | accionHojaPE: "cargar" no devuelve lo de cargarEjemploPE | Muerta | X.133 |
+| M194 | accionHojaPE: tipoQuitar de la hoja equivocada | Muerta | X.128, X.130, X.133 |
+| M195 | accionHojaPE: hoja desconocida lanza | Muerta | X.128 |
+| M196 | accionHojaPE: estado inválido lanza | Muerta | X.128 |
+| M197 | accionHojaPE: acción desconocida da cancelado | Muerta | X.128 |
+| M198 | accionHojaPE: acción desconocida sin comprobar | Muerta | X.128 |
+| M199 | accionHojaPE: "quitar" sobre una lista vacía confirma primero | Muerta | X.128, X.133 |
+| M200 | accionHojaPE: argumentos sin objetoPE | Muerta | X.128 |
+| M201 | textoAdvertenciaPE: sinDescripcion cambiado | Muerta | X.126, X.132 |
+| M202 | textoAdvertenciaPE: pesoNoNumerico cambiado | Muerta | X.126, X.132 |
+| M203 | textoAdvertenciaPE: pesoNegativo cambiado | Muerta | X.126 |
+| M204 | textoAdvertenciaPE: clasificacionInvalida cambiado | Muerta | X.126, X.132 |
+| M205 | textoAdvertenciaPE: votoFueraDeRango cambiado | Muerta | X.126, X.132 |
+| M206 | textoAdvertenciaPE: sumaPesosDistintaDe1 cambiado | Muerta | X.126, X.131, X.132, X.133 |
+| M207 | textoAdvertenciaPE: sumaPesosDistintaDe1 con una sola decimal | Muerta | X.126, X.131, X.132, X.133 |
+| M208 | textoAdvertenciaPE: umbralInvalido cambiado | Muerta | X.126 |
+| M209 | textoAdvertenciaPE: umbralInvalido sin el campo | Muerta | X.126 |
+| M210 | textoAdvertenciaPE: umbralesFueraDeOrden cambiado | Muerta | X.126, X.131 |
+| M211 | textoAdvertenciaPE: participante sin el más 1 | Muerta | X.126, X.132 |
+| M212 | textoAdvertenciaPE: el "?" cambiado | Muerta | X.126 |
+| M213 | textoAdvertenciaPE: código desconocido devuelve vacío | Muerta | X.126 |
+| M214 | textoAdvertenciaPE: código desconocido sin comprobar que es texto | Muerta | X.126 |
+| M215 | textoPesoNoNumericoPE: cola cambiada | Muerta | X.129, X.133 |
+| M216 | textoPesoNoNumericoPE: prefijo cambiado | Muerta | X.129, X.133 |
+| M217 | ejecutarProrratearPE: el número sin el más 1 | Muerta | X.133 |
+| M218 | modelo: el aviso usa datos.sumaPesos | Muerta | X.126, X.131, X.132, X.133 |
+| M219 | modelo: numero igual a la posición | Muerta | X.126, X.132 |
+| M220 | modelo: id sin comprobar que es número | Muerta | X.126 |
+| M221 | modelo: id sin comprobar que es finito | Muerta | X.126 |
+| M222 | modelo: descripcion sin comprobar que es texto | Muerta | X.126 |
+| M223 | modelo: peso con String() de cualquier valor | Muerta | X.126 |
+| M224 | modelo: clasificacion con String() de cualquier valor | Muerta | X.126 |
+| M225 | modelo: ponderado con una sola decimal | Muerta | X.126, X.128, X.129, X.130, X.132, X.133 |
+| M226 | modelo: promedio con una sola decimal | Muerta | X.126, X.130, X.132 |
+| M227 | modelo: ponderado y promedio intercambiados | Muerta | X.126, X.128, X.129, X.130, X.132, X.133 |
+| M228 | modelo: marca sin la tabla de textos | Muerta | X.126, X.128, X.129, X.130, X.132 |
+| M229 | modelo: marca sin hasOwnProperty | Muerta | X.126 |
+| M230 | modelo: cuenta tomada del largo de los votos | Muerta | X.126 |
+| M231 | modelo: maximo en 9 | Muerta | X.126 |
+| M232 | modelo: puedeAgregar con <= | Muerta | X.128 |
+| M233 | modelo: puedeQuitar con >= | Muerta | X.126, X.130, X.132 |
+| M234 | modelo: encabezado "Criterios: " cambiado | Muerta | X.126, X.128, X.129, X.130, X.132, X.133 |
+| M235 | modelo: encabezado " de " cambiado | Muerta | X.126, X.128, X.129, X.130, X.132, X.133 |
+| M236 | modelo: participantes toma el largo de los criterios | Muerta | X.126, X.128, X.129, X.130 |
+| M237 | modelo: encabezado "Participantes: " cambiado | Muerta | X.126, X.128, X.129, X.130, X.132 |
+| M238 | modelo: encabezado "Suma de pesos: " cambiado | Muerta | X.126, X.128, X.129, X.130, X.132, X.133 |
+| M239 | modelo: encabezado "Total ponderado: " cambiado | Muerta | X.126, X.128, X.129, X.130, X.131, X.132, X.133 |
+| M240 | modelo: encabezado "Promedio ponderado de los votos: " cambiado | Muerta | X.126, X.128, X.129, X.130, X.132 |
+| M241 | modelo: encabezado de total con una sola decimal | Muerta | X.126, X.128, X.129, X.130, X.131, X.132, X.133 |
+| M242 | modelo: umbral valor sin valorCampoPE | Muerta | X.126, X.131 |
+| M243 | modelo: umbral efectivo sin umbralEfectivoPE | Muerta | X.131, X.133 |
+| M244 | modelo: umbral texto sin dosDecimales | Muerta | X.126, X.131, X.132, X.133 |
+| M245 | modelo: umbral texto con "≥" | Muerta | X.126, X.131, X.132, X.133 |
+| M246 | modelo: umbral con el valor guardado en vez del efectivo | Muerta | X.126, X.131, X.133 |
+| M247 | modelo: semáforo sinEvaluar con estado evaluado | Muerta | X.126, X.128, X.131, X.132 |
+| M248 | modelo: semáforo sin el prefijo de la hoja | Muerta | X.126, X.128, X.129, X.130, X.131, X.132, X.133 |
+| M249 | modelo: semáforo con el prefijo de la otra hoja | Muerta | X.126, X.128, X.129, X.130, X.131, X.132, X.133 |
+| M250 | modelo: color sin comprobar | Muerta | X.126 |
+| M251 | modelo: marcador sin comprobar | Muerta | X.126 |
+| M252 | modelo: color y marcador en el estado sinEvaluar | Muerta | X.126, X.128, X.131, X.132, X.133 |
+| M253 | modelo: umbrales guardados en lugar de los efectivos | Muerta | X.126 |
+| M254 | modelo: efectivos con los colores intercambiados | Muerta | X.126 |
+| M255 | modelo: etiqueta fuera de la tabla aceptada | Muerta | X.126 |
+| M256 | modelo: avisos de hoja con == null | Muerta | X.126 |
+| M257 | modelo: avisos de renglón con == i | Muerta | X.126 |
+| M258 | modelo: los avisos de hoja incluyen los de renglón | Muerta | X.126, X.132 |
+| M259 | modelo: los avisos de renglón no se reparten | Muerta | X.126, X.132 |
+| M260 | modelo: nivel siempre advertencia | Muerta | X.126 |
+| M261 | modelo: nivel copiado sin normalizar | Muerta | X.126 |
+| M262 | modelo: claves del modelo en otro orden | Muerta | X.126 |
+| M263 | modelo: filas leídas por id y no por posición | Muerta | X.126, X.128, X.129, X.130, X.132, X.133 |
+| M264 | modelo: texto sin comprobar que es texto | Muerta | X.126 |
+| M265 | modelo: titulo de la otra hoja | Muerta | X.126, X.132 |
+| M266 | modelo: botonCargar de la otra hoja | Muerta | X.126, X.132 |
+| M267 | modelo: hoja desconocida da un modelo | Muerta | X.126 |
+| M268 | modelo: Date en el bloque puro | Muerta | X.134 |
+| M269 | modelo: Intl en el bloque puro | Muerta | X.134 |
+| M270 | modelo: forEach en el bloque puro | Muerta | X.134 |
+| M271 | modelo: nombra a MotorGraficos en el bloque puro | Muerta | X.134 |
+| M272 | modelo: usa this en el bloque puro | Muerta | X.134 |
+| M273 | modelo: lee la variable global estado | Equivalente | Ninguna: leer la variable global estado dentro de modeloEvaluacionPE sin usarla no cambia ningún resultado; el escaneo no puede prohibir la palabra porque estado es el nombre de un parámetro en otras funciones |
+| M274 | dibujarSemaforo: width 401 | Muerta | X.125 |
+| M275 | dibujarSemaforo: height 65 | Muerta | X.125 |
+| M276 | dibujarSemaforo: viewBox con otra medida | Muerta | X.125 |
+| M277 | dibujarSemaforo: tramos con y 15 | Muerta | X.125 |
+| M278 | dibujarSemaforo: tramos con height 21 | Muerta | X.125 |
+| M279 | dibujarSemaforo: origen 21 en lugar de 20 | Muerta | X.125 |
+| M280 | dibujarSemaforo: unidad 119 en lugar de 120 | Muerta | X.125 |
+| M281 | dibujarSemaforo: equis sin redondear | Muerta | X.125 |
+| M282 | dibujarSemaforo: el ancho de los tramos sin redondear | Muerta | X.125 |
+| M283 | dibujarSemaforo: el ancho del último tramo fijo | Muerta | X.125 |
+| M284 | dibujarSemaforo: bordes sin limitar el rojo | Muerta | X.125 |
+| M285 | dibujarSemaforo: borde amarillo sin limitar | Muerta | X.125 |
+| M286 | dibujarSemaforo: borde verde sin limitar | Muerta | X.125 |
+| M287 | dibujarSemaforo: el borde amarillo retrocede | Muerta | X.125 |
+| M288 | dibujarSemaforo: el borde verde retrocede | Muerta | X.125 |
+| M289 | dibujarSemaforo: el borde verde ignorado | Muerta | X.125 |
+| M290 | dibujarSemaforo: el borde rojo ignorado | Muerta | X.125 |
+| M291 | dibujarSemaforo: umbralEfectivoPE sin el color (rojo) | Muerta | X.125 |
+| M292 | dibujarSemaforo: umbralEfectivoPE sin el color (amarillo) | Muerta | X.125 |
+| M293 | dibujarSemaforo: umbralEfectivoPE sin el color (verde) | Muerta | X.125 |
+| M294 | dibujarSemaforo: los umbrales ignorados (usa los de por defecto) | Muerta | X.125 |
+| M295 | dibujarSemaforo: el marcador sin limitar | Muerta | X.125 |
+| M296 | dibujarSemaforo: el marcador limitado a [0, 4] | Muerta | X.125 |
+| M297 | dibujarSemaforo: el marcador limitado a [1, 5] | Muerta | X.125 |
+| M298 | dibujarSemaforo: xm desplazado | Muerta | X.125 |
+| M299 | dibujarSemaforo: el polígono con 5 en lugar de 6 | Muerta | X.125 |
+| M300 | dibujarSemaforo: el polígono con y 13 | Muerta | X.125 |
+| M301 | dibujarSemaforo: el polígono con y inicial 3 | Muerta | X.125 |
+| M302 | dibujarSemaforo: la línea del marcador con y1 11 | Muerta | X.125 |
+| M303 | dibujarSemaforo: la línea del marcador con y2 41 | Muerta | X.125 |
+| M304 | dibujarSemaforo: marcas de 0 a 3 | Muerta | X.125 |
+| M305 | dibujarSemaforo: solo tres marcas | Muerta | X.125 |
+| M306 | dibujarSemaforo: las marcas con y2 41 | Muerta | X.125 |
+| M307 | dibujarSemaforo: las marcas con y1 35 | Muerta | X.125 |
+| M308 | dibujarSemaforo: las marcas con clase g-texto | Muerta | X.125 |
+| M309 | dibujarSemaforo: los textos con y 55 | Muerta | X.125 |
+| M310 | dibujarSemaforo: los textos con otra clase | Muerta | X.125 |
+| M311 | dibujarSemaforo: los textos sin text-anchor | Muerta | X.125 |
+| M312 | dibujarSemaforo: los textos con text-anchor start | Muerta | X.125 |
+| M313 | dibujarSemaforo: aria-label sin "Semáforo, " | Muerta | X.125, X.133 |
+| M314 | dibujarSemaforo: aria-label sin el color | Muerta | X.125, X.133 |
+| M315 | dibujarSemaforo: aria-label con color inválido aceptado | Muerta | X.125 |
+| M316 | dibujarSemaforo: aria-label con "azul" no aceptado | Muerta | X.125 |
+| M317 | dibujarSemaforo: aria-label con el marcador sin dosDecimales | Muerta | X.125, X.133 |
+| M318 | dibujarSemaforo: aria-label con el marcador sin limitar | Muerta | X.125 |
+| M319 | dibujarSemaforo: role cambiado | Muerta | X.125 |
+| M320 | dibujarSemaforo: clase semaforo cambiada | Muerta | X.125 |
+| M321 | dibujarSemaforo: las clases de color invertidas | Muerta | X.125 |
+| M322 | dibujarSemaforo: clase de tramo sin g-semaforo-tramo | Muerta | X.125 |
+| M323 | dibujarSemaforo: la línea del marcador sin clase | Muerta | X.125 |
+| M324 | dibujarSemaforo: orden de creación (marcas antes que tramos) | Muerta | X.125 |
+| M325 | dibujarSemaforo: orden de creación (textos antes que marcas) | Muerta | X.125 |
+| M326 | dibujarSemaforo: orden de creación (textos entre la línea y el polígono del marcador) | Muerta | X.125 |
+| M327 | dibujarSemaforo: orden de creación (el polígono antes que la línea del marcador) | Muerta | X.125 |
+| M328 | dibujarSemaforo: sin replaceChildren | Muerta | X.125, X.133, X.134 |
+| M329 | dibujarSemaforo: se vacía solo cuando el estado es evaluado | Muerta | X.125, X.133 |
+| M330 | dibujarSemaforo: el estado evaluado sin comprobar | Muerta | X.125 |
+| M331 | dibujarSemaforo: un marcador no finito aceptado (Infinity) | Muerta | X.125 |
+| M332 | dibujarSemaforo: un marcador texto aceptado | Muerta | X.125 |
+| M333 | dibujarSemaforo: el contenedor null lanza | Muerta | X.112, X.125 |
+| M334 | dibujarSemaforo: el resultado null lanza | Muerta | X.125 |
+| M335 | dibujarSemaforo: usa this en el método | Muerta | X.125 |
+| M336 | dibujarSemaforo: el método con dos parámetros | Muerta | X.1, X.125, X.134 |
+| M337 | dibujarSemaforo: el método con valor por defecto (length 0) | Muerta | X.1, X.125, X.134 |
+| M338 | dibujarSemaforo: el método con otro nombre | Muerta | X.1, X.112, X.125, X.133, X.134 |
+| M339 | dibujarSemaforo: el contenedor con otro selector | Muerta | X.125, X.133, X.134 |
+| M340 | dibujarSemaforo: el contenedor con querySelectorAll | Muerta | X.125, X.133, X.134 |
+| M341 | dibujarSemaforo: el método movido al principio de MotorGraficos | Muerta | X.1, X.134 |
+| M342 | árbol: encabezado "N°" cambiado | Muerta | X.132 |
+| M343 | árbol: encabezado "Descripción" cambiado | Muerta | X.132 |
+| M344 | árbol: encabezado "Clasificación" cambiado | Muerta | X.132 |
+| M345 | árbol: encabezados "Ponderado" y "Marca" intercambiados | Muerta | X.132 |
+| M346 | árbol: encabezado "Acciones" cambiado | Muerta | X.132 |
+| M347 | árbol: falta el encabezado "Promedio" | Muerta | X.132 |
+| M348 | árbol: botón "Eliminar" con otro texto | Muerta | X.132 |
+| M349 | árbol: botón "+ Agregar criterio" con otro texto | Muerta | X.132 |
+| M350 | árbol: botón "− Quitar el último criterio" con guion | Muerta | X.132 |
+| M351 | árbol: botón "Prorratear" con otro texto | Muerta | X.132 |
+| M352 | árbol: botón de cargar sin el texto del modelo | Muerta | X.132 |
+| M353 | árbol: título h3 sin el título del modelo | Muerta | X.132 |
+| M354 | árbol: título con h2 | Muerta | X.132 |
+| M355 | árbol: rótulo de umbral cambiado | Muerta | X.132 |
+| M356 | árbol: aria-label del encabezado cambiado | Muerta | X.132 |
+| M357 | árbol: aria-label de los umbrales cambiado | Muerta | X.132 |
+| M358 | árbol: aria-label de la descripción cambiado | Muerta | X.132 |
+| M359 | árbol: aria-label del peso cambiado | Muerta | X.132 |
+| M360 | árbol: aria-label de la clasificación cambiado | Muerta | X.132 |
+| M361 | árbol: aria-label de Eliminar cambiado | Muerta | X.132 |
+| M362 | árbol: aria-label del umbral cambiado | Muerta | X.132 |
+| M363 | árbol: aria-label del cuadro de texto con dos puntos | Muerta | X.132 |
+| M364 | árbol: clase pe-pantalla cambiada | Muerta | X.132 |
+| M365 | árbol: data-pe-pantalla cambiado | Muerta | X.132, X.133 |
+| M366 | árbol: clase pe-campo-texto cambiada | Muerta | X.132, X.133 |
+| M367 | árbol: clase pe-encabezado cambiada | Muerta | X.132 |
+| M368 | árbol: clase pe-dato cambiada | Muerta | X.132 |
+| M369 | árbol: clase contenedor-tabla cambiada | Muerta | X.132 |
+| M370 | árbol: clase pe-tabla cambiada | Muerta | X.132 |
+| M371 | árbol: clase pe-fila cambiada | Muerta | X.132, X.133 |
+| M372 | árbol: clase pe-celda-numero cambiada | Muerta | X.132 |
+| M373 | árbol: clase pe-celda-ponderado cambiada | Muerta | X.132, X.133 |
+| M374 | árbol: clase pe-celda-marca cambiada | Muerta | X.132, X.133 |
+| M375 | árbol: clase pe-celda-promedio cambiada | Muerta | X.132, X.133 |
+| M376 | árbol: clase pe-avisos-renglon cambiada | Muerta | X.132, X.133 |
+| M377 | árbol: clase pe-acciones cambiada | Muerta | X.132 |
+| M378 | árbol: clase pe-mensaje cambiada | Muerta | X.132, X.133 |
+| M379 | árbol: clase pe-umbrales cambiada | Muerta | X.132 |
+| M380 | árbol: clase pe-umbral cambiada | Muerta | X.132 |
+| M381 | árbol: clase pe-etiqueta del cuadro de texto cambiada | Muerta | X.132 |
+| M382 | árbol: clase pe-etiqueta del umbral cambiada | Muerta | X.132 |
+| M383 | árbol: clase pe-umbral-texto cambiada | Muerta | X.132, X.133 |
+| M384 | árbol: clase pe-semaforo cambiada | Muerta | X.132, X.133 |
+| M385 | árbol: clase pe-semaforo-etiqueta cambiada | Muerta | X.132, X.133 |
+| M386 | árbol: clase pe-semaforo-color cambiada | Muerta | X.132, X.133 |
+| M387 | árbol: clase pe-avisos-hoja cambiada | Muerta | X.132, X.133 |
+| M388 | árbol: clase pe-aviso cambiada | Muerta | X.132 |
+| M389 | árbol: data-nivel quitado | Muerta | X.132, X.133 |
+| M390 | árbol: data-estado del semáforo fijo | Muerta | X.132 |
+| M391 | árbol: rows del cuadro de texto 2 | Muerta | X.132 |
+| M392 | árbol: rows de la descripción 3 | Muerta | X.132 |
+| M393 | árbol: data-pe-columna del peso cambiado | Muerta | X.132, X.133 |
+| M394 | árbol: data-pe-columna de la clasificación cambiado | Muerta | X.132, X.133 |
+| M395 | árbol: data-pe-columna del texto cambiado | Muerta | X.132, X.133 |
+| M396 | árbol: data-pe-columna del umbral cambiado | Muerta | X.132, X.133 |
+| M397 | árbol: data-clave del umbral quitado | Muerta | X.132, X.133 |
+| M398 | árbol: data-color del umbral quitado | Muerta | X.132 |
+| M399 | árbol: el cuadro de texto sin data-pe-hoja | Muerta | X.132, X.133 |
+| M400 | árbol: el peso sin data-indice | Muerta | X.132, X.133 |
+| M401 | árbol: la descripción con data-indice fijo | Muerta | X.132 |
+| M402 | árbol: el botón Eliminar con data-indice más 1 | Muerta | X.132, X.133 |
+| M403 | árbol: el botón Eliminar sin data-hoja | Muerta | X.132, X.133 |
+| M404 | árbol: el botón Agregar sin data-hoja | Muerta | X.132, X.133 |
+| M405 | árbol: el botón Prorratear sin data-hoja | Muerta | X.132, X.133 |
+| M406 | árbol: el botón Cargar sin data-hoja | Muerta | X.132, X.133 |
+| M407 | árbol: el botón Quitar con data-hoja de la otra hoja | Muerta | X.132, X.133 |
+| M408 | árbol: input del peso de tipo number | Muerta | X.132 |
+| M409 | árbol: input del peso con inputmode numeric | Muerta | X.132 |
+| M410 | árbol: input de la clasificación sin autocomplete | Muerta | X.132 |
+| M411 | árbol: input del umbral de tipo number | Muerta | X.132 |
+| M412 | árbol: valor del peso tomado de la clasificación | Muerta | X.132 |
+| M413 | árbol: valor de la clasificación tomado del peso | Muerta | X.132 |
+| M414 | árbol: valor del umbral tomado del efectivo | Muerta | X.132 |
+| M415 | árbol: Quitar siempre habilitado | Muerta | X.132 |
+| M416 | árbol: Quitar con disabled invertido | Muerta | X.132 |
+| M417 | árbol: Agregar deshabilitado en el máximo | Muerta | X.132 |
+| M418 | árbol: mensaje visible | Muerta | X.132, X.133 |
+| M419 | árbol: mensaje sin hidden | Muerta | X.132, X.133 |
+| M420 | árbol: mensaje sin role | Muerta | X.132 |
+| M421 | árbol: encabezado sin role group | Muerta | X.132 |
+| M422 | árbol: umbrales con role region | Muerta | X.132 |
+| M423 | árbol: orden (mensaje después de los umbrales) | Muerta | X.132 |
+| M424 | árbol: orden (acciones antes que la tabla) | Muerta | X.132 |
+| M425 | árbol: orden (semáforo antes que los umbrales) | Muerta | X.132 |
+| M426 | árbol: orden (encabezado antes que el cuadro de texto) | Muerta | X.132 |
+| M427 | árbol: orden de las claves del encabezado | Muerta | X.132, X.133 |
+| M428 | árbol: encabezado con cuatro cifras | Muerta | X.132, X.133 |
+| M429 | árbol: celda de acciones antes que el promedio | Muerta | X.132, X.133 |
+| M430 | árbol: la fila sin data-indice | Muerta | X.132 |
+| M431 | árbol: celda de número con el id | Muerta | X.132 |
+| M432 | árbol: avisos de renglón dentro de la celda de promedio | Muerta | X.132 |
+| M433 | árbol: avisos de hoja con los avisos de renglón | Muerta | X.132 |
+| M434 | árbol: color del semáforo escrito con comilla | Muerta | X.132 |
+| M435 | textoSinDosPuntosPE: no quita los dos puntos | Muerta | X.119, X.120, X.132 |
+| M436 | nodosAvisosPE: sin listaPE | Muerta | X.132 |
+| M437 | formularioEvaluacion: etapa desconocida devuelve un arreglo con un párrafo | Muerta | X.132 |
+| M438 | formularioEvaluacion: etapa desconocida usa la misión | Muerta | X.132 |
+| M439 | formularioEvaluacion: siempre la hoja mision | Muerta | X.132, X.133 |
+| M440 | formularioEvaluacion: etapa 4 con la hoja vision (resultado de la misión) | Muerta | X.132 |
+| M441 | formularioEvaluacion: advertencias de la misión | Muerta | X.132 |
+| M442 | formularioEvaluacion: sin resultado de hoja | Muerta | X.132 |
+| M443 | formularioEvaluacion: sin avisos | Muerta | X.132 |
+| M444 | formularioEvaluacion: parteA sin objetoPE (lanza con resultado dañado) | Muerta | X.132 |
+| M445 | formularioPE: A3 y A4 sin pantalla desde la 3 | Muerta | X.123, X.132, X.133, X.134 |
+| M446 | formularioPE: pantalla hasta la etapa 5 | Muerta | X.120, X.121, X.123, X.132, X.133, X.134 |
+| M447 | formularioPE: identidad hasta la etapa 1 | Muerta | X.120, X.121, X.122, X.123, X.132, X.134 |
+| M448 | formularioPE: identidad hasta la etapa 3 | Muerta | X.123, X.132, X.133, X.134 |
+| M449 | formularioPE: formularioEvaluacion sin resultado | Muerta | X.123, X.134 |
+| M450 | formularioPE: formularioEvaluacion con la etapa fija | Muerta | X.123, X.132, X.133, X.134 |
+| M451 | formularioPE: se restaura la línea anterior (sin pantalla para A3 y A4) | Muerta | X.123, X.132, X.133, X.134 |
+| M452 | sincronizar: sin comprobar la raíz | Muerta | X.133 |
+| M453 | sincronizar: sin comprobar el modelo | Muerta | X.112, X.121, X.122, X.133 |
+| M454 | sincronizar: sin comprobar la hoja de la pantalla | Muerta | X.133 |
+| M455 | sincronizar: busca otra pantalla | Muerta | X.133 |
+| M456 | sincronizar: poner sin comprobar el texto | Muerta | X.133 |
+| M457 | sincronizar: las cifras del encabezado no se escriben | Muerta | X.133 |
+| M458 | sincronizar: las cifras del encabezado sin hasOwnProperty | Muerta | X.133 |
+| M459 | sincronizar: el ponderado no se escribe | Muerta | X.133 |
+| M460 | sincronizar: la marca no se escribe | Muerta | X.133 |
+| M461 | sincronizar: el promedio no se escribe | Muerta | X.133 |
+| M462 | sincronizar: el ponderado se escribe en la marca | Muerta | X.133 |
+| M463 | sincronizar: los avisos del renglón no se reemplazan | Muerta | X.133 |
+| M464 | sincronizar: los avisos del renglón se agregan sin vaciar | Muerta | X.133 |
+| M465 | sincronizar: se recorren más filas que renglones | Muerta | X.133 |
+| M466 | sincronizar: se recorren más renglones que filas | Equivalente | Ninguna: recorrer más renglones que filas toca nodos que no existen y la función que escribe en un nodo ausente no hace nada, así que el DOM queda igual |
+| M467 | sincronizar: el texto de los umbrales no se escribe | Muerta | X.133 |
+| M468 | sincronizar: los umbrales sin el límite del modelo | Muerta | X.133 |
+| M469 | sincronizar: el data-estado no se escribe | Muerta | X.133 |
+| M470 | sincronizar: la etiqueta del semáforo no se escribe | Muerta | X.133 |
+| M471 | sincronizar: el color del semáforo no se escribe | Muerta | X.133 |
+| M472 | sincronizar: el color nulo se escribe como "null" | Muerta | X.133 |
+| M473 | sincronizar: los avisos de la hoja no se reemplazan | Muerta | X.133 |
+| M474 | sincronizar: los avisos de la hoja se agregan sin vaciar | Muerta | X.133 |
+| M475 | sincronizar: el dibujo no se actualiza | Muerta | X.133, X.134 |
+| M476 | sincronizar: el dibujo recibe el modelo entero | Muerta | X.133 |
+| M477 | sincronizar: el dibujo antes de las comprobaciones | Muerta | X.133 |
+| M478 | sincronizar: toca el valor de los controles | Muerta | X.134 |
+| M479 | sincronizar: redibuja el cuadro de texto | Muerta | X.133 |
+| M480 | sincronizar: varios sin querySelectorAll devuelve la raíz | Muerta | X.133 |
+| M481 | modeloActivoPE: etapa fija 3 | Muerta | X.132, X.133 |
+| M482 | modeloActivoPE: etapa desconocida usa la misión | Muerta | X.132 |
+| M483 | modeloActivoPE: resultado de la hoja equivocada | Muerta | X.132, X.133 |
+| M484 | modeloActivoPE: advertencias de la hoja equivocada | Muerta | X.132 |
+| M485 | modeloActivoPE: lanza con un estado dañado | Muerta | X.132 |
+| M486 | prorratear: sumaCero sin el título | Muerta | X.133 |
+| M487 | prorratear: sumaCero con otro separador | Muerta | X.133 |
+| M488 | prorratear: sumaCero no vuelve | Equivalente | Ninguna: tras sumaCero el código siguiente comprueba que el estado del prorrateo sea ok y devuelve el mismo estado, igual que la rama quitada |
+| M489 | prorratear: pesoNoNumerico no vuelve | Equivalente | Ninguna: tras pesoNoNumerico el código siguiente comprueba que el estado del prorrateo sea ok y devuelve el mismo estado, igual que la rama quitada |
+| M490 | prorratear: otro estado distinto de ok sigue | Equivalente | Ninguna: otro estado distinto de ok se detiene en la comprobación siguiente, así que seguir de largo no cambia el resultado |
+| M491 | prorratear: sin comprobar si cambia | Muerta | X.133 |
+| M492 | prorratear: sin guardar | Muerta | X.133, X.134 |
+| M493 | prorratear: sin redibujar | Muerta | X.133, X.134 |
+| M494 | prorratear: sin recalcular | Muerta | X.134 |
+| M495 | prorratear: pide confirmación | Muerta | X.133 |
+| M496 | prorratear: hoja desconocida no vuelve | Muerta | X.133 |
+| M497 | prorratear: usa los pesos de la otra hoja | Muerta | X.133 |
+| M498 | prorratear: usa el aviso de la hoja equivocada | Muerta | X.133 |
+| M499 | acción: el máximo muestra otro texto | Muerta | X.133 |
+| M500 | acción: el máximo no vuelve | Equivalente | Ninguna: la condición siguiente es falsa en ese caso y el resultado es el mismo |
+| M501 | acción: "agregado" no actualiza | Muerta | X.133 |
+| M502 | acción: "quitado" no actualiza | Muerta | X.133 |
+| M503 | acción: "cargado" no actualiza | Muerta | X.133 |
+| M504 | acción: "cancelado" actualiza | Muerta | X.133 |
+| M505 | acción: siempre asigna el estado | Muerta | X.133 |
+| M506 | acción: sin guardar | Muerta | X.134 |
+| M507 | acción: sin redibujar | Muerta | X.133, X.134 |
+| M508 | acción: sin recalcular | Muerta | X.133, X.134 |
+| M509 | acción: la confirmación siempre acepta | Muerta | X.133, X.134 |
+| M510 | acción: la confirmación siempre rechaza | Muerta | X.133, X.134 |
+| M511 | acción: sin confirmación (undefined) | Muerta | X.133, X.134 |
+| M512 | acción: el índice no se pasa | Muerta | X.133 |
+| M513 | acción: la hoja se toma del índice | Muerta | X.133 |
+| M514 | acción: sin comprobar que la acción es propia | Equivalente | Ninguna: las acciones que no son propias de la hoja terminan en desconocida en el caso por defecto, con o sin esa comprobación |
+| M515 | acción: prorratear no se atiende | Muerta | X.133 |
+| M516 | acción: prorratear sin vuelta | Equivalente | Ninguna: la guarda con hasOwnProperty devuelve lo mismo que la rama quitada |
+| M517 | acción: prorratear con otra hoja | Muerta | X.133 |
+| M518 | acción: confirm directo en ejecutarAccionHojaPE | Muerta | X.21, X.24, X.123, X.134 |
+| M519 | acción: confirm directo en accionHojaPE | Muerta | X.21, X.24, X.123, X.133, X.134 |
+| M520 | escribir: el umbral se guarda en cada evento | Muerta | X.133 |
+| M521 | escribir: el texto se guarda solo en change | Muerta | X.133 |
+| M522 | escribir: el índice del umbral no se toma de data-clave | Muerta | X.133 |
+| M523 | escribir: el índice del umbral tomado de data-color | Muerta | X.133 |
+| M524 | escribir: el tipo de validación cambiado | Muerta | X.133, X.134 |
+| M525 | escribir: el umbral sin validar | Muerta | X.133, X.134 |
+| M526 | escribir: el veredicto se ignora | Muerta | X.133 |
+| M527 | escribir: el valor inválido no se restaura | Muerta | X.133 |
+| M528 | escribir: el valor restaurado sin valorCampoPE | Muerta | X.133 |
+| M529 | escribir: el valor inválido se restaura a vacío | Muerta | X.133 |
+| M530 | escribir: el mensaje inválido no se muestra | Muerta | X.133 |
+| M531 | escribir: el mensaje inválido es otro | Muerta | X.133 |
+| M532 | escribir: el inválido no vuelve | Muerta | X.133 |
+| M533 | escribir: sin comprobar si cambia | Muerta | X.133 |
+| M534 | escribir: sin guardar | Muerta | X.133, X.134 |
+| M535 | escribir: sin recalcular | Muerta | X.133, X.134 |
+| M536 | escribir: redibuja el formulario | Muerta | X.133, X.134 |
+| M537 | escribir: guarda dos veces | Muerta | X.133 |
+| M538 | escribir: la hoja tomada de otro atributo | Muerta | X.133 |
+| M539 | escribir: la columna tomada de otro atributo | Muerta | X.133 |
+| M540 | escribir: el valor recortado | Muerta | X.133 |
+| M541 | despacharEvento: la rama de peHoja sin return | Muerta | X.134 |
+| M542 | despacharEvento: la rama de peHoja no pasa el tipo de evento | Muerta | X.133, X.134 |
+| M543 | despacharEvento: la rama de peHoja ausente | Muerta | X.133, X.134 |
+| M544 | despacharEvento: la rama de peHoja con otro atributo | Muerta | X.134 |
+| M545 | despacharEvento: la rama de peHoja después de peCampo | Muerta | X.123, X.134 |
+| M546 | despacharEvento: la rama de peHoja antes de la del cronograma | Muerta | X.134 |
+| M547 | despacharEvento: el caso agregarHojaPE sin break | Muerta | X.134 |
+| M548 | despacharEvento: el caso agregarHojaPE ausente | Muerta | X.133, X.134 |
+| M549 | despacharEvento: el caso quitarHojaPE ausente | Muerta | X.133, X.134 |
+| M550 | despacharEvento: el caso eliminarHojaPE ausente | Muerta | X.133, X.134 |
+| M551 | despacharEvento: el caso cargarHojaPE ausente | Muerta | X.133, X.134 |
+| M552 | despacharEvento: el caso prorratearHojaPE ausente | Muerta | X.133, X.134 |
+| M553 | despacharEvento: el caso prorratearHojaPE renombrado | Muerta | X.133, X.134 |
+| M554 | despacharEvento: el caso agregarHojaPE renombrado | Muerta | X.133, X.134 |
+| M555 | despacharEvento: el clic pasa otro dataset | Muerta | X.133, X.134 |
+| M556 | despacharEvento: el clic pasa la acción de la hoja equivocada | Muerta | X.133, X.134 |
+| M557 | despacharEvento: el clic sin dataset.accion | Muerta | X.133, X.134 |
+| M558 | actualizarMatriz: la línea de A3 y A4 ausente | Muerta | X.133, X.134 |
+| M559 | actualizarMatriz: sin la comprobación del resultado | Muerta | X.134 |
+| M560 | actualizarMatriz: la línea antes de la de identidad | Muerta | X.123, X.134 |
+| M561 | actualizarMatriz: la línea antes de la del recorrido | Muerta | X.134 |
+| M562 | actualizarMatriz: el modelo sin resultado | Muerta | X.133, X.134 |
+| M563 | actualizarMatriz: el modelo con otro estado | Muerta | X.133, X.134 |
+| M564 | actualizarMatriz: la matriz de la comprobación cambiada | Muerta | X.133, X.134 |
+| M565 | actualizarMatriz: la sección cambiada | Muerta | X.133, X.134 |
+| M566 | CSS: regla ausente (.pe-campo-texto { margin: 0.5rem 0 0.75rem; }) | Muerta | X.134 |
+| M567 | CSS: regla con un valor cambiado (.pe-campo-texto { margin: 0.5rem 0 0.75rem; }) | Muerta | X.134 |
+| M568 | CSS: regla ausente (.pe-campo-texto textarea { display: block; width) | Muerta | X.134 |
+| M569 | CSS: regla con un valor cambiado (.pe-campo-texto textarea { display: block; width) | Muerta | X.134 |
+| M570 | CSS: regla ausente (.pe-encabezado { display: flex; flex-wrap: wrap;) | Muerta | X.134 |
+| M571 | CSS: regla con un valor cambiado (.pe-encabezado { display: flex; flex-wrap: wrap;) | Muerta | X.134 |
+| M572 | CSS: regla ausente (.pe-dato { margin: 0; font-size: 0.9rem; color: ) | Muerta | X.134 |
+| M573 | CSS: regla con un valor cambiado (.pe-dato { margin: 0; font-size: 0.9rem; color: ) | Muerta | X.134 |
+| M574 | CSS: regla ausente (.pe-tabla { border-collapse: collapse; width: 10) | Muerta | X.134 |
+| M575 | CSS: regla con un valor cambiado (.pe-tabla { border-collapse: collapse; width: 10) | Muerta | X.134 |
+| M576 | CSS: regla ausente (.pe-tabla th, .pe-tabla td { border: 1px solid #) | Muerta | X.134 |
+| M577 | CSS: regla con un valor cambiado (.pe-tabla th, .pe-tabla td { border: 1px solid #) | Muerta | X.134 |
+| M578 | CSS: regla ausente (.pe-tabla textarea { width: 100%; min-width: 12r) | Muerta | X.134 |
+| M579 | CSS: regla con un valor cambiado (.pe-tabla textarea { width: 100%; min-width: 12r) | Muerta | X.134 |
+| M580 | CSS: regla ausente (.pe-tabla input { width: 5.5rem; font: inherit; ) | Muerta | X.134 |
+| M581 | CSS: regla con un valor cambiado (.pe-tabla input { width: 5.5rem; font: inherit; ) | Muerta | X.134 |
+| M582 | CSS: regla ausente (.pe-celda-ponderado, .pe-celda-promedio { white-) | Muerta | X.134 |
+| M583 | CSS: regla con un valor cambiado (.pe-celda-ponderado, .pe-celda-promedio { white-) | Muerta | X.134 |
+| M584 | CSS: regla ausente (.pe-avisos-renglon, .pe-avisos-hoja { margin: 0.) | Muerta | X.134 |
+| M585 | CSS: regla con un valor cambiado (.pe-avisos-renglon, .pe-avisos-hoja { margin: 0.) | Muerta | X.134 |
+| M586 | CSS: regla ausente (.pe-aviso { margin: 0.15rem 0; font-size: 0.85re) | Muerta | X.134 |
+| M587 | CSS: regla con un valor cambiado (.pe-aviso { margin: 0.15rem 0; font-size: 0.85re) | Muerta | X.134 |
+| M588 | CSS: regla ausente (.pe-aviso[data-nivel="error"] { color: #b3261e; ) | Muerta | X.134 |
+| M589 | CSS: regla con un valor cambiado (.pe-aviso[data-nivel="error"] { color: #b3261e; ) | Muerta | X.134 |
+| M590 | CSS: regla ausente (.pe-umbrales { display: flex; flex-wrap: wrap; g) | Muerta | X.134 |
+| M591 | CSS: regla con un valor cambiado (.pe-umbrales { display: flex; flex-wrap: wrap; g) | Muerta | X.134 |
+| M592 | CSS: regla ausente (.pe-umbral { display: flex; align-items: center;) | Muerta | X.134 |
+| M593 | CSS: regla con un valor cambiado (.pe-umbral { display: flex; align-items: center;) | Muerta | X.134 |
+| M594 | CSS: regla ausente (.pe-umbral input { width: 5rem; font: inherit; p) | Muerta | X.134 |
+| M595 | CSS: regla con un valor cambiado (.pe-umbral input { width: 5rem; font: inherit; p) | Muerta | X.134 |
+| M596 | CSS: regla ausente (.pe-umbral-texto { font-size: 0.9rem; color: #4a) | Muerta | X.134 |
+| M597 | CSS: regla con un valor cambiado (.pe-umbral-texto { font-size: 0.9rem; color: #4a) | Muerta | X.134 |
+| M598 | CSS: regla ausente (.pe-semaforo { margin: 0.5rem 0; font-weight: 60) | Muerta | X.134 |
+| M599 | CSS: regla con un valor cambiado (.pe-semaforo { margin: 0.5rem 0; font-weight: 60) | Muerta | X.134 |
+| M600 | CSS: regla ausente (.pe-semaforo[data-estado="sinEvaluar"] { color: ) | Muerta | X.134 |
+| M601 | CSS: regla con un valor cambiado (.pe-semaforo[data-estado="sinEvaluar"] { color: ) | Muerta | X.134 |
+| M602 | CSS: regla ausente (.g-semaforo-rojo { fill: #c0392b; }) | Muerta | X.134 |
+| M603 | CSS: regla con un valor cambiado (.g-semaforo-rojo { fill: #c0392b; }) | Muerta | X.134 |
+| M604 | CSS: regla ausente (.g-semaforo-amarillo { fill: #f1c40f; }) | Muerta | X.134 |
+| M605 | CSS: regla con un valor cambiado (.g-semaforo-amarillo { fill: #f1c40f; }) | Muerta | X.134 |
+| M606 | CSS: regla ausente (.g-semaforo-verde { fill: #2e8b57; }) | Muerta | X.134 |
+| M607 | CSS: regla con un valor cambiado (.g-semaforo-verde { fill: #2e8b57; }) | Muerta | X.134 |
+| M608 | CSS: regla ausente (.g-semaforo-azul { fill: #1f6fb2; }) | Muerta | X.134 |
+| M609 | CSS: regla con un valor cambiado (.g-semaforo-azul { fill: #1f6fb2; }) | Muerta | X.134 |
+| M610 | CSS: regla ausente (.g-semaforo-marcador { fill: #1f2933; stroke: #1) | Muerta | X.134 |
+| M611 | CSS: regla con un valor cambiado (.g-semaforo-marcador { fill: #1f2933; stroke: #1) | Muerta | X.134 |
+| M612 | CSS: el comentario del bloque ausente | Muerta | X.134 |
+| M613 | CSS: el comentario del bloque cambiado | Muerta | X.134 |
+| M614 | CSS: el bloque movido después del comentario del séptimo bloque | Muerta | X.123, X.134 |
+| M615 | CSS: el bloque movido después de </style> | Muerta | X.134 |
+| M616 | bloque puro: la primera línea de comentario cambiada | Muerta | X.134 |
+| M617 | bloque puro: la primera línea sin "funciones puras" | Muerta | X.109, X.122, X.134 |
+| M618 | Vista: la primera línea de comentario cambiada | Muerta | X.134 |
+| M619 | Vista: la primera línea sin "la Vista" | Muerta | X.134 |
+| M620 | bloque puro: movido después de la Vista | Muerta | X.109, X.122, X.134 |
+| M621 | bloque puro y Vista: movidos después de quitarElemento (al final de la función) | Muerta | X.102, X.134 |
+| M622 | bloque puro: nombra a Persistencia | Equivalente | Ninguna: solo cambia un comentario y los escaneos quitan los comentarios antes de buscar |
+| M623 | bloque puro: nombra a Validador | Muerta | X.134 |
+| M624 | bloque puro: usa document | Muerta | X.134 |
+| M625 | bloque puro: usa localStorage | Muerta | X.134 |
+| M626 | bloque puro: usa Math.random | Muerta | X.134 |
+| M627 | bloque puro: usa .sort | Muerta | X.134 |
+| M628 | bloque puro: usa for...of | Muerta | X.134 |
+| M629 | bloque puro: usa map | Muerta | X.134 |
+| M630 | bloque puro: toLocaleString | Muerta | X.134 |
+| M631 | Vista: usa Date | Muerta | X.134 |
+| M632 | Vista: usa toLocaleString | Muerta | X.134 |
+| M633 | Vista: usa getTimezoneOffset | Muerta | X.134 |
+
+Las equivalentes lo son por esto: ninguna prueba puede distinguirlas porque el código que cambian no produce una diferencia observable, o porque lo que cambian no lo fija la especificación.
+
+Contraste adicional (H10). Antes de escribir el código nuevo de `index.html` se escribió, fuera del repositorio, un script con una referencia propia de `agregarRenglonPE`, `escribirHojaPE`, `escribirPesosPE`, `cargarEjemploPE`, `accionHojaPE`, `modeloEvaluacionPE` y de la geometría de `dibujarSemaforo`, hecha solo a partir de CD86 a CD95, de los hechos del prompt y de las fuentes de VUP.md, sin leer el código nuevo ni las pruebas X.124 a X.134, que todavía no existían. La referencia de `modeloEvaluacionPE` calcula con su propia aritmética de enteros, en centésimas, y no usa `calcularSemaforo` ni `calcularEvaluacion`; de `index.html` usa solo `peValido`, `quitarElemento`, `MotorCalculo.prorratear` y `evaluarPE` como cajas negras. El script compara por JSON y por identidad de objetos, con semilla fija.
+
+Contra el `index.html` final dio 0 diferencias en 88356 combinaciones: 7636 de `agregarRenglonPE`, 8000 de `escribirHojaPE`, 3000 de `escribirPesosPE`, 52242 pasos de `accionHojaPE` en 8000 secuencias de hasta doce acciones (con respuestas de confirmación al azar, comparando después de cada paso el estado por JSON, el resultado y la lista de mensajes pedidos), 6978 de `cargarEjemploPE`, 8500 de `modeloEvaluacionPE` y 2000 de `dibujarSemaforo` (la lista de [x, width] de los cuatro tramos, el x1 del marcador y el `aria-label`). Las entradas de cada llamada se comprobaron intactas. La referencia no se ajustó después de ver el código. Lo que sí se corrigió, después de la primera corrida, fueron defectos del arnés y no de la referencia: dos generadores fallaban con una Parte A dañada sin `mision` (se agregaron guardas) y comparaba con `!==` estados que contienen NaN (que nunca son iguales entre sí), lo que dio 82 diferencias falsas que desaparecieron al comparar con `Object.is`; el script se escribió antes de implementar y no se leyó el código nuevo antes de escribirlo.
+
+Zonas horarias. Este bloque no trata fechas y no hay corridas por zonas horarias (CD94).
+
+Lo que no se pudo comprobar. El DOM de las pruebas es simulado: el clic, el teclado, el foco y el dibujo del semáforo en un navegador real son del plan manual de la Construction III [PENDIENTE VERIFICAR]. Tampoco se comprobó en un navegador que el cursor no se pierda al escribir; lo que las pruebas fijan es que escribir no redibuja (los nodos siguen siendo los mismos).
+
+Escaneos. El código nuevo de `index.html` no contiene `Date`, `Intl`, `toLocale`, `getTimezoneOffset`, `valueAsDate` ni `valueAsNumber`; `confirm(` aparece una sola vez en todo el script, dentro de `confirmarAccion` (lo exige `X.24`), y las tres acciones que piden confirmación la reciben como argumento. El bloque puro no usa `forEach`, `map`, `filter`, `some`, `every`, `reduce`, `find`, `for...of`, `for...in`, `.sort`, `.reverse` ni `.splice`, no usa `this`, `document`, almacenamiento, reloj ni azar, y no nombra `Persistencia`, `Vista`, `MotorGraficos`, `MotorCalculo` ni `Validador`; el bloque de la Vista no toca el almacenamiento, el reloj ni el azar y no contiene `confirm(`. Lo vigilan `X.109` (c), `X.122` (f) y `X.134`. El texto agregado a los tres archivos no tiene rayas largas ni medias, barras como conector, emojis, retornos de carro ni espacios de no separación nuevos, y las cuentas se mantienen en 0 en `index.html`, 6 en las pruebas y 2 en `VUP.md`.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Este bloque no agrega puntos numerados. Agrega las letras (aa), (ab), (ac), (ad) y (ae) al punto 33 (el alcance y el mecanismo compartido de A3 y A4 con los textos de diseño, los nueve criterios de ejemplo que son propios de Mtx [PENDIENTE VERIFICAR], el formato "título: texto" de PESOS VACIOS, que la barra del semáforo siga a los umbrales y lo que guarda Prorratear, y que el foco no se restituya y el mensaje de un aviso quede visible hasta el siguiente redibujo), refina el punto 35 (`formularioEvaluacion` pasa a recibir la Parte A, el resultado y la etapa y queda definitiva; las otras seis funciones de CD16 siguen provisionales) y deja abiertos los demás.
