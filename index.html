@@ -129,6 +129,18 @@
     .cifra-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .aviso-seguimiento { color: #7a1c14; font-size: 0.85rem; }
     .seguimiento-dato { margin: 0.2rem 0; }
+    /* PE: el recorrido de las once etapas de la Parte A (CD69 y CD73) */
+    .recorrido-pe { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1rem; }
+    .grupo-pe { flex: 1 1 15rem; border: 1px solid #d9e0e7; border-radius: 4px; padding: 0.5rem 0.75rem; }
+    .grupo-pe h3 { margin: 0 0 0.35rem; font-size: 0.95rem; color: #1f4e79; }
+    .etapa-pe { display: flex; align-items: baseline; gap: 0.5rem; width: 100%; margin: 0.2rem 0; text-align: left; }
+    .etapa-pe[aria-current="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+    .etapa-sigla { font-weight: 600; min-width: 2.5rem; }
+    .etapa-nombre { flex: 1; }
+    .etapa-estado { font-size: 0.85rem; white-space: nowrap; }
+    .etapa-pe[data-estado="conDatos"] .etapa-estado { color: #1e6b34; }
+    .etapa-pe[data-estado="conAvisos"] .etapa-estado { color: #7c5e10; }
+    .etapa-pe[aria-current="true"] .etapa-estado { color: #fff; }
   </style>
 </head>
 <body>
@@ -4338,8 +4350,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (matriz === 'GE') return { estado: 'pendiente', errores: [] };
       // PI se evalúa por unidades independientes; la Casa es la primera (D1).
       if (matriz === 'PI') return evaluarPI(estado).casa;
-      // PE: evaluación provisional hasta evaluarPE (bloque 6).
-      if (matriz === 'PE') return { estado: 'vacia', errores: [] };
+      // PE: la evaluación de la Parte A la hace evaluarPE (bloque 6).
+      if (matriz === 'PE') return { estado: 'ok', errores: [], resultado: evaluarPE(estado) };
       let datos;
       if (matriz === 'MIE') {
         const derivados = derivarMIE();
@@ -4399,6 +4411,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (matriz === 'PI') sincronizarCasaPI(evaluacion);
         if (matriz === 'PI') sincronizarFichasPI();
         if (matriz === 'PI') sincronizarPantallaPI();
+        if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));
       } finally {
         contextoMatriz = null;
       }
@@ -4804,6 +4817,258 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return guardado;
     }
 
+    // PE: recorrido de las once etapas, estado de cada etapa y evaluarPE (Construction II, sexto bloque; CD66 a CD70).
+    // ETAPAS_PE, GRUPOS_PE y ESTADOS_ETAPA_PE son las constantes del recorrido (CD8 y CD69), congeladas. estadoEtapasPE aplica las reglas de CD8 y nunca
+    // guarda su resultado (CD68): el estado de cada etapa se deriva siempre, y lo único que persiste es etapaActiva (CD70). evaluarPE (CD67) es la única
+    // función de este bloque que llama a Validador y a MotorCalculo, como cajas negras; las demás no llaman a ningún componente. Todas son puras y
+    // tolerantes: no lanzan con ningún estado, no modifican sus argumentos, no tocan el DOM ni el almacenamiento y no leen la variable global estado (sus
+    // parámetros se llaman igual y la sombrean). Recorren listas, votos y llaves con un for de índice, de modo que un hueco cuenta como un elemento vacío.
+    const ETAPAS_PE = Object.freeze([
+      Object.freeze({ numero: 1, sigla: 'A1', nombre: 'Objetivos Generales', grupo: 'Identidad', hojas: Object.freeze([]) }),
+      Object.freeze({ numero: 2, sigla: 'A2', nombre: 'Información General', grupo: 'Identidad', hojas: Object.freeze(['informacion']) }),
+      Object.freeze({ numero: 3, sigla: 'A3', nombre: 'Misión', grupo: 'Misión, Visión y Valores', hojas: Object.freeze(['mision']) }),
+      Object.freeze({ numero: 4, sigla: 'A4', nombre: 'Visión', grupo: 'Misión, Visión y Valores', hojas: Object.freeze(['vision']) }),
+      Object.freeze({ numero: 5, sigla: 'A5', nombre: 'Valores', grupo: 'Misión, Visión y Valores', hojas: Object.freeze(['valores']) }),
+      Object.freeze({ numero: 6, sigla: 'A6', nombre: 'EFI', grupo: 'Diagnóstico', hojas: Object.freeze(['efi']) }),
+      Object.freeze({ numero: 7, sigla: 'A7', nombre: 'EFE', grupo: 'Diagnóstico', hojas: Object.freeze(['efe']) }),
+      Object.freeze({ numero: 8, sigla: 'A8', nombre: 'Objetivos Estratégicos', grupo: 'Objetivos', hojas: Object.freeze(['objetivosEstrategicos']) }),
+      Object.freeze({ numero: 9, sigla: 'A9', nombre: 'ADN de Misión y Visión', grupo: 'Objetivos', hojas: Object.freeze(['adnMision', 'adnVision']) }),
+      Object.freeze({ numero: 10, sigla: 'A10', nombre: 'Validación y Alineamiento', grupo: 'Objetivos', hojas: Object.freeze(['respuestas']) }),
+      Object.freeze({ numero: 11, sigla: 'A11', nombre: 'Objetivos Finales', grupo: 'Objetivos', hojas: Object.freeze([]) })
+    ]);
+    const GRUPOS_PE = Object.freeze(['Identidad', 'Misión, Visión y Valores', 'Diagnóstico', 'Objetivos']);
+    const ESTADOS_ETAPA_PE = Object.freeze({ vacia: 'Vacía', conDatos: 'Con datos', conAvisos: 'Con avisos' });
+    // PE: lo que muestra una etapa que todavía no tiene pantalla (CD71). Cada bloque posterior reemplaza el texto de su etapa y el último quita la constante.
+    const TEXTO_ETAPA_SIN_PANTALLA_PE = 'Esta etapa todavía no tiene pantalla en esta versión.';
+    // PE: las once hojas de listarAdvertencias, en el orden de las claves de evaluarPE (CD67). Las hojas de ETAPAS_PE son las diez primeras.
+    const HOJAS_AVISOS_PE = Object.freeze(['informacion', 'mision', 'vision', 'valores', 'efi', 'efe', 'objetivosEstrategicos', 'adnMision', 'adnVision', 'respuestas', 'finales']);
+
+    // PE: true si algún elemento de la lista, leído como objeto, cumple el criterio.
+    function algunoPE(lista, criterio) {
+      const elementos = listaPE(lista);
+      for (let i = 0; i < elementos.length; i++) {
+        if (criterio(objetoPE(elementos[i]))) return true;
+      }
+      return false;
+    }
+
+    function tieneTextoPE(elemento) {
+      return tieneDescripcion(elemento.texto);
+    }
+
+    // PE: un criterio o un factor tiene algo escrito si su descripción tiene texto o su peso o su clasificación no están vacíos (el 0 cuenta).
+    function tieneRenglonPE(elemento) {
+      return tieneDescripcion(elemento.descripcion) || !esVacio(elemento.peso) || !esVacio(elemento.clasificacion);
+    }
+
+    function tieneValorPE(elemento) {
+      return tieneDescripcion(elemento.nombre) || tieneDescripcion(elemento.descripcion) || !esVacio(elemento.calificacion);
+    }
+
+    function tieneRespuestaPE(elemento) {
+      return esRespondidaPE(elemento.respuesta);
+    }
+
+    // PE: true si algún participante tiene un voto escrito en alguna posición (el 0 cuenta).
+    function hayVotoEscritoPE(votos) {
+      const participantes = listaPE(votos);
+      for (let p = 0; p < participantes.length; p++) {
+        const fila = listaPE(participantes[p]);
+        for (let i = 0; i < fila.length; i++) {
+          if (!esVacio(fila[i])) return true;
+        }
+      }
+      return false;
+    }
+
+    // PE: true si alguna llave propia de la tabla de marcas guarda una lista con al menos un elemento, exista o no el elemento de esa llave (letra u del punto 33).
+    function hayMarcaGuardadaPE(tabla) {
+      const marcas = objetoPE(tabla);
+      const llaves = Object.keys(marcas);
+      for (let k = 0; k < llaves.length; k++) {
+        const lista = marcas[llaves[k]];
+        if (Array.isArray(lista) && lista.length > 0) return true;
+      }
+      return false;
+    }
+
+    // PE: true si alguna de las hojas es una propiedad propia de advertencias con al menos un aviso, de cualquier nivel.
+    function tieneAvisosPE(advertencias, hojas) {
+      for (let h = 0; h < hojas.length; h++) {
+        if (Object.prototype.hasOwnProperty.call(advertencias, hojas[h]) && Array.isArray(advertencias[hojas[h]]) && advertencias[hojas[h]].length > 0) return true;
+      }
+      return false;
+    }
+
+    // PE: true si la etapa de A1 a A10 tiene algo escrito (CD8). Los umbrales, las etiquetas, siguienteId, etapaActiva y alineamientosGenerales no cuentan.
+    function tieneDatosEtapaPE(numero, parteA) {
+      switch (numero) {
+        case 1: return algunoPE(parteA.objetivosGenerales, tieneTextoPE);
+        case 2: {
+          const identidad = objetoPE(parteA.identidad);
+          for (let c = 0; c < CAMPOS_IDENTIDAD_PE.length; c++) {
+            if (tieneDescripcion(identidad[CAMPOS_IDENTIDAD_PE[c]])) return true;
+          }
+          return false;
+        }
+        case 3:
+        case 4: {
+          const hoja = objetoPE(parteA[numero === 3 ? 'mision' : 'vision']);
+          return tieneDescripcion(hoja.texto) || algunoPE(hoja.criterios, tieneRenglonPE) || hayVotoEscritoPE(hoja.votos);
+        }
+        case 5: {
+          const hoja = objetoPE(parteA.valores);
+          return algunoPE(hoja.lista, tieneValorPE) || hayVotoEscritoPE(hoja.votos);
+        }
+        case 6:
+        case 7: {
+          const hoja = objetoPE(parteA[numero === 6 ? 'efi' : 'efe']);
+          return algunoPE(hoja.factores, tieneRenglonPE) || hayVotoEscritoPE(hoja.votos);
+        }
+        case 8: return algunoPE(parteA.objetivosEstrategicos, tieneTextoPE) || hayMarcaGuardadaPE(parteA.flor);
+        case 9: return algunoPE(parteA.adnMision, tieneTextoPE) || algunoPE(parteA.adnVision, tieneTextoPE);
+        case 10: return hayMarcaGuardadaPE(parteA.alineamientos) || algunoPE(parteA.adnMision, tieneRespuestaPE) || algunoPE(parteA.adnVision, tieneRespuestaPE);
+        default: return false;
+      }
+    }
+
+    // PE: el estado de las once etapas (CD8 y CD68), un arreglo nuevo de { numero, sigla, nombre, estado } con estado "vacia", "conDatos" o "conAvisos". De A1
+    // a A10: con avisos si alguna de sus hojas tiene un aviso, con datos si no y tiene algo escrito, y vacía en los demás casos. A11 depende solo de
+    // estadoFinal.estado ("conAvisos" da con avisos, "listo" da con datos y cualquier otro valor da vacía): los avisos de la hoja "finales" no se leen.
+    function estadoEtapasPE(parteA, advertencias, estadoFinal) {
+      const datos = objetoPE(parteA);
+      const avisos = objetoPE(advertencias);
+      const veredicto = objetoPE(estadoFinal).estado;
+      const etapas = [];
+      for (let e = 0; e < ETAPAS_PE.length; e++) {
+        const etapa = ETAPAS_PE[e];
+        let estado;
+        if (etapa.numero === 11) estado = veredicto === 'conAvisos' ? 'conAvisos' : (veredicto === 'listo' ? 'conDatos' : 'vacia');
+        else if (tieneAvisosPE(avisos, etapa.hojas)) estado = 'conAvisos';
+        else estado = tieneDatosEtapaPE(etapa.numero, datos) ? 'conDatos' : 'vacia';
+        etapas.push({ numero: etapa.numero, sigla: etapa.sigla, nombre: etapa.nombre, estado });
+      }
+      return etapas;
+    }
+
+    // PE: la evaluación completa de la Parte A (CD67, punto 38). Devuelve un objeto plano nuevo con ocho claves, en este orden: etapas, advertencias (un
+    // arreglo por cada una de las once hojas), hojas (calcularEvaluacion de Misión, Visión, Valores, EFI y EFE), variables, flor (un elemento por objetivo
+    // estratégico, con sus cruces), validacion, finales y estadoFinal. No exige que la Parte A sea válida: lo que no tiene la forma esperada equivale a vacío.
+    // Incluye tal cual lo que devuelven el Motor y el Validador.
+    function evaluarPE(estado) {
+      const parteA = objetoPE(objetoPE(objetoPE(objetoPE(estado).datos).PE).parteA);
+      const advertencias = {};
+      for (let h = 0; h < HOJAS_AVISOS_PE.length; h++) {
+        advertencias[HOJAS_AVISOS_PE[h]] = Validador.listarAdvertencias(HOJAS_AVISOS_PE[h], parteA).advertencias;
+      }
+      const hojas = {};
+      for (let h = 0; h < HOJAS_EVALUACION_PE.length; h++) {
+        hojas[HOJAS_EVALUACION_PE[h]] = MotorCalculo.calcularEvaluacion(HOJAS_EVALUACION_PE[h], parteA);
+      }
+      const variables = MotorCalculo.calcularVariables(parteA.efi, parteA.efe);
+      const objetivos = listaPE(parteA.objetivosEstrategicos);
+      const marcasFlor = objetoPE(parteA.flor);
+      const flor = [];
+      for (let i = 0; i < objetivos.length; i++) {
+        const id = idGuardadoPE(objetoPE(objetivos[i]));
+        let cruces = [];
+        if (typeof id === 'number' && Number.isFinite(id) && Object.prototype.hasOwnProperty.call(marcasFlor, String(id)) && Array.isArray(marcasFlor[String(id)])) {
+          cruces = marcasFlor[String(id)];
+        }
+        flor.push(MotorCalculo.calcularFLOR(id, parteA.efi, parteA.efe, cruces));
+      }
+      const adn = { mision: parteA.adnMision, vision: parteA.adnVision };
+      const validacion = MotorCalculo.calcularValidacion(parteA.objetivosEstrategicos, adn, parteA.alineamientos);
+      const finales = MotorCalculo.calcularFinales(parteA.objetivosEstrategicos, adn, parteA.alineamientos, parteA.objetivosGenerales, parteA.alineamientosGenerales);
+      const estadoFinal = MotorCalculo.calcularEstadoFinal(finales);
+      const etapas = estadoEtapasPE(parteA, advertencias, estadoFinal);
+      return { etapas, advertencias, hojas, variables, flor, validacion, finales, estadoFinal };
+    }
+
+    // PE: la etapa activa guardada, si es un entero de 1 a 11, y 1 en cualquier otro caso (CD70).
+    function etapaActivaPE(estado) {
+      const guardada = objetoPE(objetoPE(objetoPE(objetoPE(estado).datos).PE).parteA).etapaActiva;
+      return Number.isInteger(guardada) && guardada >= 1 && guardada <= 11 ? guardada : 1;
+    }
+
+    // PE: un estado nuevo con la etapa activa cambiada (CD70). Copia solo la raíz, datos, datos.PE y la Parte A, y comparte todo lo demás por referencia. Si el
+    // número no es un entero de 1 a 11 o el estado no tiene una Parte A de forma válida, devuelve el mismo objeto recibido, sin copiar y sin lanzar.
+    function elegirEtapaPE(estado, numero) {
+      if (typeof numero !== 'number' || !Number.isInteger(numero) || numero < 1 || numero > 11) return estado;
+      if (!esObjetoFormaPE(estado) || !esObjetoFormaPE(estado.datos) || !esObjetoFormaPE(estado.datos.PE) || !peValido(estado.datos.PE.parteA)) return estado;
+      const parteA = Object.assign({}, estado.datos.PE.parteA, { etapaActiva: numero });
+      return Object.assign({}, estado, { datos: Object.assign({}, estado.datos, { PE: Object.assign({}, estado.datos.PE, { parteA }) }) });
+    }
+
+    // PE: el modelo plano del recorrido (CD69): cuatro grupos, cada uno con sus etapas en el orden de ETAPAS_PE. El estado de cada etapa es el de la misma
+    // posición de la lista recibida si es uno de los tres conocidos, y "vacia" en cualquier otro caso. actual es true solo si el número es exactamente la etapa activa.
+    function modeloRecorridoPE(etapas, etapaActiva) {
+      const lista = listaPE(etapas);
+      const modelo = [];
+      for (let g = 0; g < GRUPOS_PE.length; g++) {
+        const delGrupo = [];
+        for (let k = 0; k < ETAPAS_PE.length; k++) {
+          const etapa = ETAPAS_PE[k];
+          if (etapa.grupo !== GRUPOS_PE[g]) continue;
+          const dicho = objetoPE(lista[k]).estado;
+          const estado = typeof dicho === 'string' && Object.prototype.hasOwnProperty.call(ESTADOS_ETAPA_PE, dicho) ? dicho : 'vacia';
+          delGrupo.push({ numero: etapa.numero, sigla: etapa.sigla, nombre: etapa.nombre, estado, textoEstado: ESTADOS_ETAPA_PE[estado], actual: etapa.numero === etapaActiva });
+        }
+        modelo.push({ grupo: GRUPOS_PE[g], etapas: delGrupo });
+      }
+      return modelo;
+    }
+
+    // PE: el recorrido y el formulario de la Vista (Construction II, sexto bloque; CD69, CD71 y CD73).
+    // recorridoPE arma los cuatro grupos con un botón por etapa a partir del modelo plano, y sincronizarRecorridoPE lo actualiza en el lugar, sin reconstruir
+    // ni reemplazar ningún nodo. Ningún botón se deshabilita (D8). formularioPE devuelve el recorrido y, debajo, el texto de las etapas sin pantalla.
+    function recorridoPE(etapas, etapaActiva) {
+      const modelo = modeloRecorridoPE(etapas, etapaActiva);
+      const grupos = [];
+      for (let g = 0; g < modelo.length; g++) {
+        const nodos = [el('h3', { texto: modelo[g].grupo })];
+        for (let k = 0; k < modelo[g].etapas.length; k++) {
+          const etapa = modelo[g].etapas[k];
+          nodos.push(el('button', {
+            clase: 'etapa-pe', type: 'button', 'data-accion': 'etapaPE', 'data-etapa': etapa.numero, 'data-estado': etapa.estado, 'aria-current': etapa.actual ? 'true' : 'false'
+          }, [
+            el('span', { clase: 'etapa-sigla', texto: etapa.sigla }),
+            el('span', { clase: 'etapa-nombre', texto: etapa.nombre }),
+            el('span', { clase: 'etapa-estado', texto: etapa.textoEstado })
+          ]));
+        }
+        grupos.push(el('div', { clase: 'grupo-pe', 'data-grupo': modelo[g].grupo }, nodos));
+      }
+      return el('div', { clase: 'recorrido-pe', role: 'group', 'aria-label': 'Etapas de la Parte A' }, grupos);
+    }
+
+    function sincronizarRecorridoPE(raiz, etapas, etapaActiva) {
+      if (raiz === null || raiz === undefined || typeof raiz.querySelectorAll !== 'function') return;
+      const botones = raiz.querySelectorAll('[data-etapa]');
+      if (botones === null || botones === undefined) return;
+      const modelo = modeloRecorridoPE(etapas, etapaActiva);
+      const planas = [];
+      for (let g = 0; g < modelo.length; g++) {
+        for (let k = 0; k < modelo[g].etapas.length; k++) planas.push(modelo[g].etapas[k]);
+      }
+      for (let k = 0; k < planas.length && k < botones.length; k++) {
+        const boton = botones[k];
+        boton.setAttribute('data-estado', planas[k].estado);
+        boton.setAttribute('aria-current', planas[k].actual ? 'true' : 'false');
+        const celda = typeof boton.querySelector === 'function' ? boton.querySelector('.etapa-estado') : null;
+        if (celda !== null && celda !== undefined) celda.textContent = planas[k].textoEstado;
+      }
+    }
+
+    function formularioPE(datos) {
+      const estadoLocal = { datos: { PE: datos } };
+      const activa = etapaActivaPE(estadoLocal);
+      return [
+        recorridoPE(evaluarPE(estadoLocal).etapas, activa),
+        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })])
+      ];
+    }
+
     // PE: quitarElemento (Construction II, quinto bloque; CD7, CD60 y CD61). Función suelta y pura, que no es método de ningún objeto: devuelve un estado
     // nuevo sin el elemento y sin sus marcas, sin modificar el recibido, sin guardar, sin tocar el DOM y sin leer la variable global estado (su parámetro
     // se llama igual y la sombrea). Copia solo lo que cambia y comparte el resto por referencia. Un tipo desconocido lanza un Error, antes de mirar el
@@ -4918,6 +5183,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'AE': nodos = formularioAE(datos); break;
           case 'RADAR': nodos = formularioRadar(datos); break;
           case 'PI': nodos = formularioPI(datos); break;
+          case 'PE': nodos = formularioPE(datos); break;
         }
         contenedor.replaceChildren(...nodos);
       },
@@ -5074,6 +5340,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'agregarAvance':
           case 'quitarAvance':
             ejecutarAccionSeguimientoPI(boton.dataset.accion);
+            break;
+          case 'etapaPE':
+            estado = elegirEtapaPE(estado, Number(boton.dataset.etapa));
+            guardarEstado(estado);
+            Vista.renderFormulario('PE');
+            actualizarMatriz('PE');
             break;
           case 'exportar':
             exportarActiva();

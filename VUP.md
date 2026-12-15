@@ -9487,7 +9487,7 @@ Siguen la numeración de la Elaboration II, que llegó al 20. Cada uno lleva su 
 30. **Nombre repetido `ResultadoValidacion`.** El diagrama de clases daba a `validar` y a `calcularValidacion` el mismo tipo de retorno, `ResultadoValidacion`, con dos formas distintas. Resuelto en la segunda corrida (CD17): el tipo de retorno de `calcularValidacion` pasa a llamarse `ResultadoValidacionADN` y `validar` conserva `ResultadoValidacion`.
 31. **`validar` y la Parte A.** Si el `validar(matriz, datos)` general suma un caso `"PE"` que siempre devuelve válido, o si `evaluarPE` no lo llama. Razón: la Parte A no tiene un estado inválido que impida calcular (tercera precisión de los principios de la Elaboration II) y CD5 manda el error visible por `listarAdvertencias`; ningún texto dice qué hace `validar` con `"PE"`.
 32. **Criterios de CD8 que ninguna prueba fija.** Qué cuenta como "tiene datos" en cada hoja (la tabla de CD8 es una propuesta; solo el estado de la hoja final y las advertencias están fijados por pruebas); si el SÍ o NO de cada ADN pertenece a A9, como dice la guía, o a A10, como lo recorre el libro (P2); y si las advertencias de la lista de finales ("sin descripción") cambian también el estado de A11, que por CD8 depende solo de E21.
-33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). (l) Que `respuestaInvalida` salga en la hoja `"respuestas"`, con el campo `"adnMision"` o `"adnVision"`, y no en las hojas `"adnMision"` y `"adnVision"` (la forma de `ResultadoAdvertencias` usa el campo para decir de qué lista es el ADN); sigue abierto si el SÍ o NO pertenece a A9 o a A10 (punto 32). (m) Que solo "SÍ", "NO" y "" no avisen, de modo que una respuesta ausente, `null`, en minúsculas o con espacios avise (PA.35 iv dice "un valor que no es SÍ ni NO" y el estado guardado dice que sin responder es ""). (n) Que `textoRepetido` compare solo los textos con descripción, recorte únicamente el espacio, la tabulación, el salto de línea y el retorno de carro y pase a minúsculas con `toLowerCase`, de modo que dos textos vacíos no sean repetidos (E13 y E16 permiten las dos lecturas). (o) Que `listarAdvertencias` lance un `Error` con una hoja que no es una de las once, y que dentro de una hoja las entradas salgan en el orden de CD46: por renglón, descripción, peso, clasificación y votos por participante, y después suma de pesos, umbrales inválidos y umbrales fuera de orden. (p) Que `peValido` acepte cualquier número, texto o `null` en los lugares de valor (peso, clasificación, calificación, voto y umbral) y cualquier texto en los de texto, sin revisar rangos ni formato, y rechace un tipo distinto (por ejemplo `true`, un arreglo o un objeto) o una clave ausente: la forma dañada se descarta y los datos fuera de rango se conservan (PA.20 y PA.35). (q) Que `etapaActiva` válida sea solo un entero de 1 a 11, de modo que 2.5 o "3" pasan a 1 (CD19 decía un número de 1 a 11). (r) Que un `siguienteId` que no es un entero mayor que el mayor identificador (cero, negativo o decimal incluidos) pase a ese mayor más 1 (CD17 hablaba de menor o igual). (s) Que `quitarElemento` lance un `Error` con un tipo desconocido y devuelva el mismo estado, sin quitar nada, con un índice que no es un entero de la lista o con un estado sin Parte A válida (CD7 no dice qué hacer con entradas inválidas). (t) Que `validar` no tenga caso propio para "PE": con "PE" en `MATRICES` deja de decir "Matriz desconocida" y solo corre la revisión de campos vacíos que es común a todas las matrices (con la Parte A limpia devuelve { valido: false } con el aviso de campos vacíos, con `null` el de datos ausentes y con un objeto sin valores vacíos { valido: true, errores: [] }), pero la Vista no la llama para PE, así que no se agrega código ni prueba (CD17). Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
+33. **Detalles de forma que ninguna prueba fija.** (a) El símbolo de un valor sin calificación numérica: esta fase propone null. (b) El color del promedio en Valores: la Inception dice que la calificación y el promedio siguen los mismos cuatro tramos, y las pruebas fijan solo el símbolo de la calificación. (c) Qué aviso sale cuando en Prorratear coexisten una suma 0 y un peso no numérico, y qué renglón se cita cuando hay más de un peso no numérico: esta fase propone el primero. (d) Que el marcador del semáforo use el total redondeado a 6 decimales. (e) A qué campo se refiere "sin descripción" en un valor (el nombre o la descripción). (f) Si un voto de texto lleva advertencia: PA.20 (iv) dice que cuenta como vacío y no menciona una. (g) Si la suma de pesos distinta de 1 lleva advertencia en una hoja sin renglones o sin pesos, como queda tras "Cargar Misión" (PA.4). (h) Que una etiqueta guardada vacía se muestre con su texto por defecto. (i) Que `cruces` de `calcularFLOR` sea la lista de identificadores de factor marcados del objetivo. (j) Que `datos` de `calcularEvaluacion` y de `listarAdvertencias` sea `datos.PE.parteA`. (k) Que un umbral guardado inválido sea uno que no es un número mayor o igual que 0, la misma regla que para escribirlo (E8, PA.7). (l) Que `respuestaInvalida` salga en la hoja `"respuestas"`, con el campo `"adnMision"` o `"adnVision"`, y no en las hojas `"adnMision"` y `"adnVision"` (la forma de `ResultadoAdvertencias` usa el campo para decir de qué lista es el ADN); sigue abierto si el SÍ o NO pertenece a A9 o a A10 (punto 32). (m) Que solo "SÍ", "NO" y "" no avisen, de modo que una respuesta ausente, `null`, en minúsculas o con espacios avise (PA.35 iv dice "un valor que no es SÍ ni NO" y el estado guardado dice que sin responder es ""). (n) Que `textoRepetido` compare solo los textos con descripción, recorte únicamente el espacio, la tabulación, el salto de línea y el retorno de carro y pase a minúsculas con `toLowerCase`, de modo que dos textos vacíos no sean repetidos (E13 y E16 permiten las dos lecturas). (o) Que `listarAdvertencias` lance un `Error` con una hoja que no es una de las once, y que dentro de una hoja las entradas salgan en el orden de CD46: por renglón, descripción, peso, clasificación y votos por participante, y después suma de pesos, umbrales inválidos y umbrales fuera de orden. (p) Que `peValido` acepte cualquier número, texto o `null` en los lugares de valor (peso, clasificación, calificación, voto y umbral) y cualquier texto en los de texto, sin revisar rangos ni formato, y rechace un tipo distinto (por ejemplo `true`, un arreglo o un objeto) o una clave ausente: la forma dañada se descarta y los datos fuera de rango se conservan (PA.20 y PA.35). (q) Que `etapaActiva` válida sea solo un entero de 1 a 11, de modo que 2.5 o "3" pasan a 1 (CD19 decía un número de 1 a 11). (r) Que un `siguienteId` que no es un entero mayor que el mayor identificador (cero, negativo o decimal incluidos) pase a ese mayor más 1 (CD17 hablaba de menor o igual). (s) Que `quitarElemento` lance un `Error` con un tipo desconocido y devuelva el mismo estado, sin quitar nada, con un índice que no es un entero de la lista o con un estado sin Parte A válida (CD7 no dice qué hacer con entradas inválidas). (t) Que `validar` no tenga caso propio para "PE": con "PE" en `MATRICES` deja de decir "Matriz desconocida" y solo corre la revisión de campos vacíos que es común a todas las matrices (con la Parte A limpia devuelve { valido: false } con el aviso de campos vacíos, con `null` el de datos ausentes y con un objeto sin valores vacíos { valido: true, errores: [] }), pero la Vista no la llama para PE, así que no se agrega código ni prueba (CD17). (u) Que una marca guardada del FLOR o de los alineamientos sea cualquier lista no vacía bajo cualquier llave propia, incluso la de un objetivo que ya no existe, de modo que A8 o A10 queden "con datos" por una marca huérfana (CD68). (v) Que una etapa con solo renglones vacíos quede "con avisos" por el aviso sinDescripcion del Validador: pulsar el botón "+" basta en A3 a A9, mientras que A1 no avisa (PA.1) (CD68). Razón: son decisiones de forma que esta fase tomó para poder escribir las formas, sin una prueba que las respalde.
 34. **`siguienteId` alterado.** Qué hace `cargar` cuando un estado guardado trae un `siguienteId` menor o igual que algún identificador existente. Razón: CD6 hace que `peValido` compruebe solo la forma, y un valor así haría que un elemento nuevo repitiera un identificador; ningún texto lo decide.
 
 Puntos para el profesor. Esta corrida no agrega ninguno: los puntos 21 a 34 son de diseño o se contrastan con el libro, y ninguna respuesta depende de lo que diga el profesor. Siguen abiertos P1 a P24 de la Inception y de la Elaboration I. Si alguno dependiera de él, se numeraría desde P25.
@@ -9574,10 +9574,10 @@ Siguen abiertos también los puntos 11, 13, 17 y 18 de la Elaboration II (CD18).
 
 Siguen la numeración de la primera corrida, que llegó al 34. Cada uno lleva su razón.
 
-35. **Parámetros y valores de `hoja` de las diez funciones de la Vista.** Los nombres de las diez funciones son definitivos (CD16), pero los parámetros y los valores que toma `hoja` en `formularioEvaluacion`, `resultadosEvaluacion`, `formularioLista` y `formularioAlineamiento` son provisionales hasta diseñar las pantallas en la Construction II. Razón: CD16 los fija sin pantallas que los pongan a prueba, de modo que el nombre es definitivo y el parámetro puede afinarse al diseñar las pantallas; afinar un parámetro no cambia ninguna decisión.
+35. **Parámetros y valores de `hoja` de las diez funciones de la Vista.** Los nombres de las diez funciones son definitivos (CD16), pero los parámetros y los valores que toma `hoja` en `formularioEvaluacion`, `resultadosEvaluacion`, `formularioLista` y `formularioAlineamiento` son provisionales hasta diseñar las pantallas en la Construction II. Razón: CD16 los fija sin pantallas que los pongan a prueba, de modo que el nombre es definitivo y el parámetro puede afinarse al diseñar las pantallas; afinar un parámetro no cambia ninguna decisión. Actualización del sexto bloque (CD75): evaluarPE(estado) y quitarElemento ya están implementadas y su forma es definitiva; formularioPE(datos) y recorridoPE(etapas, etapaActiva) son funciones nuevas que CD16 no nombra y sus parámetros quedan fijados por las pruebas X.111 y X.112; las otras ocho funciones de CD16 siguen provisionales.
 36. **Excepción de `data-campo` con identificadores, y cómo el manejador de eventos valida el identificador que recibe.** Las casillas del FLOR y de los alineamientos se nombran con identificadores y no con posiciones (CD17), y es la única excepción a los índices desde 0. Qué hace el manejador de eventos cuando el identificador que lee de `data-campo` ya no pertenece a un elemento existente (por ejemplo, una pantalla que quedó vieja tras quitar un elemento) no está fijado por ninguna decisión ni prueba y se resuelve en la Construction II, con el diseño de pantallas. Razón: PA.35 fija qué hace el Motor con una marca que apunta a un elemento que no existe, no qué hace la Vista al recibir un identificador así.
 37. **Qué identificadores cuenta `cargar` para calcular el mayor.** CD17 dice que `cargar` deja `siguienteId` en el mayor identificador más 1, pero no dice si el mayor se busca solo entre los elementos de las listas o también entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, que pueden apuntar a elementos que ya no existen (PA.35). Resuelto en el quinto bloque (CD59): `cargar` busca el mayor entre los identificadores de las nueve listas y entre las llaves y los valores de `flor`, `alineamientos` y `alineamientosGenerales`, y cuenta solo los enteros positivos cuyo sucesor es un entero seguro. Razón: ninguna decisión ni prueba lo fijaba.
-38. **Qué devuelve `evaluarPE(estado)`.** CD16 la define como el evaluador propio de PE, que llama a `listarAdvertencias` y al Motor por hoja (CD17), pero ni esta fase ni la primera fijan la forma de lo que devuelve, como pasó con `evaluarPI` en el Módulo 4. Razón: depende del diseño de las pantallas y se define en la Construction II.
+38. **Qué devuelve `evaluarPE(estado)`.** CD16 la define como el evaluador propio de PE, que llama a `listarAdvertencias` y al Motor por hoja (CD17), pero ni esta fase ni la primera fijan la forma de lo que devuelve, como pasó con `evaluarPI` en el Módulo 4. Resuelto en el sexto bloque (CD67): devuelve un objeto plano nuevo con las claves etapas, advertencias, hojas, variables, flor, validacion, finales y estadoFinal, en ese orden. Razón: ninguna decisión ni prueba lo fijaba.
 
 Puntos para el profesor. Esta corrida no agrega ninguno: los puntos nuevos son de diseño y ninguna respuesta depende de lo que diga el profesor. Siguen abiertos P1 a P24 de la Inception y de la Elaboration I. Si alguno dependiera de él, se numeraría desde P25.
 
@@ -9600,15 +9600,15 @@ Objetivo de la fase: implementar la Parte A de PE-BSC en `index.html` (las once 
 | Pregunta | Decisión |
 |---|---|
 | ¿Qué abarca la Construction II de la Parte A y cuándo se publica? | **CD23.** La Construction II implementa la Parte A en `index.html` (las once etapas, el Resumen de variables y las hojas derivadas), con sus pruebas en `tests/elaboration1.test.js` y su documentación en `VUP.md`. La Parte B, la medición de capacidad (punto 28) y el plan de pruebas manuales son de la Construction III. Las otras nueve matrices no se tocan. No se publica ningún commit hasta que la Construction III de la Parte A cierre, porque el botón PE mostraría un módulo sin terminar (precedente: Módulo 4). |
-| ¿Cómo se divide la fase? | **CD24.** La fase se divide en trece bloques, un commit por bloque, en el orden de la tabla de bloques. Razón: cada bloque queda verificable por separado, con el patrón de los nueve commits de la Construction II del Módulo 4. |
-| ¿Qué toca cada commit y cómo se documenta? | **CD25.** Cada commit toca `index.html`, las pruebas y `VUP.md`, con el mensaje "Construction II (Modulo 5, Parte A), commit N de 13: ...". El bloque 1 crea en `VUP.md` el encabezado "## Construction II del Módulo 5, Parte A: Plan Estratégico (PE-BSC)" con el plan; cada bloque agrega una subsección con Qué se implementó, Criterios aplicados donde las fases anteriores no fijaban un valor, Verificación y Puntos nuevos marcados [VERIFICAR]; el último bloque actualiza la línea 3 y el estado de la fase. Los valores esperados de las pruebas se transcriben a mano desde `VUP.md` y no se derivan de `index.html`. |
-| ¿Qué verifica el juez en cada bloque? | **CD26.** El juez comprueba hashes, padre y árbol limpio; los archivos tocados; los escaneos de caracteres y de secretos; la suite sobre una copia limpia con la cuenta exacta de pruebas nuevas; sus propias mutaciones; y, en los bloques 4, 6 y 13 (que tratan fechas), las zonas horarias New York, Madrid, Auckland y Lima. La suite no ejecuta eventos: las comprobaciones en un navegador real son el plan manual de la Construction III. |
-| ¿Cuándo vuelve a verde X.1 y cómo se listan los cambios a líneas existentes? | **CD27.** La prueba X.1 sigue en rojo hasta el bloque 7, que agrega el último método pendiente (`dibujarSemaforo`). Su mensaje tras cada bloque debe nombrar solo métodos pendientes. Todo cambio a una línea existente de `index.html` o de las pruebas se lista en el prompt del bloque. Hay dos previstos: el bloque 5 (la línea del botón de exportar en `mostrarMatriz` y la prueba X.21, para deshabilitarlo en PE) y el bloque 13 (que lo deshace). |
+| ¿Cómo se divide la fase? | **CD24.** La fase se divide en catorce bloques, un commit por bloque, en el orden de la tabla de bloques. El bloque 6 original se partió en dos por CD66 y los bloques 7 a 13 originales pasaron a ser el 8 a 14. Razón: cada bloque queda verificable por separado, con el patrón de los nueve commits de la Construction II del Módulo 4. |
+| ¿Qué toca cada commit y cómo se documenta? | **CD25.** Cada commit toca `index.html`, las pruebas y `VUP.md`, con el mensaje "Construction II (Modulo 5, Parte A), commit N de 14: ...". Los commits 1 a 5 dicen "de 13" y quedan así (CD66). El bloque 1 crea en `VUP.md` el encabezado "## Construction II del Módulo 5, Parte A: Plan Estratégico (PE-BSC)" con el plan; cada bloque agrega una subsección con Qué se implementó, Criterios aplicados donde las fases anteriores no fijaban un valor, Verificación y Puntos nuevos marcados [VERIFICAR]; el último bloque actualiza la línea 3 y el estado de la fase. Los valores esperados de las pruebas se transcriben a mano desde `VUP.md` y no se derivan de `index.html`. |
+| ¿Qué verifica el juez en cada bloque? | **CD26.** El juez comprueba hashes, padre y árbol limpio; los archivos tocados; los escaneos de caracteres y de secretos; la suite sobre una copia limpia con la cuenta exacta de pruebas nuevas; sus propias mutaciones; y, en los bloques 4, 7 y 14 (que tratan fechas), las zonas horarias New York, Madrid, Auckland y Lima. La suite no ejecuta eventos: las comprobaciones en un navegador real son el plan manual de la Construction III. |
+| ¿Cuándo vuelve a verde X.1 y cómo se listan los cambios a líneas existentes? | **CD27.** La prueba X.1 sigue en rojo hasta el bloque 8, que agrega el último método pendiente (`dibujarSemaforo`). Su mensaje tras cada bloque debe nombrar solo métodos pendientes. Todo cambio a una línea existente de `index.html` o de las pruebas se lista en el prompt del bloque. Hay dos previstos: el bloque 5 (la línea del botón de exportar en `mostrarMatriz` y la prueba X.21, para deshabilitarlo en PE) y el bloque 14 (que lo deshace). |
 | ¿Qué contiene el Excel de la Parte A? (puntos 13 y 18) | **CD28.** El archivo se llama Mtx-PE.xlsx, con las hojas "Datos" y "Resultados" en bloques apilados (los bloques vacíos se omiten). Tres partes con los colores D1: azul para identidad y diagnóstico (A1 a A7 y Resumen de variables), verde para objetivos estratégicos, FLOR, ADN y alineamiento, naranja para objetivos finales y hoja final; y un bloque rojo para los avisos y errores de `listarAdvertencias`. "Datos" es el respaldo de lo escrito (votos, umbrales, etiquetas renombradas) y "Resultados" es la salida del Motor. Solo se bloquea el módulo vacío; las advertencias no bloquean, y el aviso va en un párrafo estático como en PI. Las fechas salen como texto dd/mm/aaaa y los decimales siguen D6. El contenido exacto es decisión de diseño [VERIFICAR, punto 25 para la profesora]. |
-| ¿Cuándo se resuelve cada punto abierto? | **CD29.** El 37 (identificadores que cuenta `cargar`) se resuelve en el bloque 5; el 38 (retorno de `evaluarPE`) en el 6; el 25 en el 8; el 26 en el 9; el 32 y el 36 en los bloques 10 a 12; el 35 conforme se escriban las funciones; el 33 conforme aparezcan los detalles; el 13 y el 18 en el 13. Siguen abiertos el 22, el 23 y el 24 (contraste con el libro, sin bloquear, con textos por analogía), el 11 (Parte B) y el 17 (transversal, tras la Parte B). El 28 se mide en la Construction III. |
+| ¿Cuándo se resuelve cada punto abierto? | **CD29.** El 37 (identificadores que cuenta `cargar`) se resuelve en el bloque 5; el 38 (retorno de `evaluarPE`) en el 6; el 25 en el 9; el 26 en el 10; el 32 y el 36 en los bloques 11 a 13; el 35 conforme se escriban las funciones; el 33 conforme aparezcan los detalles; el 13 y el 18 en el 14. Siguen abiertos el 22, el 23 y el 24 (contraste con el libro, sin bloquear, con textos por analogía), el 11 (Parte B) y el 17 (transversal, tras la Parte B). El 28 se mide en la Construction III. |
 | ¿Cuándo se parte un bloque? | **CD30.** Los commits grandes del Módulo 4 insertaron entre 570 y 950 líneas. Si un bloque se acerca al doble, se parte y se renumera "commit N de M", avisando antes de entregar el prompt. |
 
-### Los trece bloques
+### Los catorce bloques
 
 | Bloque | Qué implementa | Pruebas que cubre |
 |---|---|---|
@@ -9617,14 +9617,15 @@ Objetivo de la fase: implementar la Parte A de PE-BSC en `index.html` (las once 
 | 3 | Motor de la Historia 3: `calcularValidacion`, `calcularFinales`, `calcularEstadoFinal`. | PA.26 a PA.30, PA.32, PA.33. |
 | 4 | Validador: el campo "umbral" en `validarEntrada` y `listarAdvertencias`. | Partes del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30, PA.35. |
 | 5 | Estado: `peVacio`, `peValido`, `cargar`, `estadoVacio`, "PE" en `MATRICES`, `quitarElemento` y la puerta mínima (sección, botón de navegación, exportar deshabilitado en PE). | PA.18, PA.20, PA.34 (Persistencia), PA.31, PA.35, PA.36 a PA.38 (parte del estado). |
-| 6 | Vista, recorrido de once etapas: estado derivado (CD8), `etapaActiva`, A1, A2 y `evaluarPE`. | PA.1, PA.2, CD8. |
-| 7 | Vista, Misión y Visión, y `dibujarSemaforo`. | PA.3 a PA.8 y PA.36 (Vista). |
-| 8 | Vista, Valores, EFI, EFE y Resumen de variables. | PA.9 a PA.13, PA.37, PA.38 (Vista). |
-| 9 | Vista, votación y "Usar promedios". | PA.14 a PA.17. |
-| 10 | Vista, objetivos estratégicos y FLOR. | PA.22 a PA.24. |
-| 11 | Vista, ADN, validación, alineamiento y SÍ o NO. | PA.21, PA.25 a PA.27. |
-| 12 | Vista, objetivos finales, alineamiento con los generales y hoja final. | PA.28 a PA.30, PA.32 a PA.35 (Vista). |
-| 13 | Exportador. | Pruebas X desde X.80 en adelante (la numeración exacta la fija el prompt de ese bloque). |
+| 6 | Recorrido de las once etapas: estado derivado de cada etapa (CD8), `etapaActiva`, `evaluarPE` y la integración mínima de la Vista. | CD8 y punto 38 (pruebas X.104 a X.113). |
+| 7 | Vista, pantallas A1 y A2, con el bloque de fechas. | PA.1, PA.2. |
+| 8 | Vista, Misión y Visión, y `dibujarSemaforo`. | PA.3 a PA.8 y PA.36 (Vista). |
+| 9 | Vista, Valores, EFI, EFE y Resumen de variables. | PA.9 a PA.13, PA.37, PA.38 (Vista). |
+| 10 | Vista, votación y "Usar promedios". | PA.14 a PA.17. |
+| 11 | Vista, objetivos estratégicos y FLOR. | PA.22 a PA.24. |
+| 12 | Vista, ADN, validación, alineamiento y SÍ o NO. | PA.21, PA.25 a PA.27. |
+| 13 | Vista, objetivos finales, alineamiento con los generales y hoja final. | PA.28 a PA.30, PA.32 a PA.35 (Vista). |
+| 14 | Exportador. | Pruebas X desde X.80 en adelante (la numeración exacta la fija el prompt de ese bloque). |
 
 ### Primer bloque: el Motor de evaluación
 
@@ -10741,3 +10742,473 @@ Escaneos antes del commit: los tres archivos tocados quedan con LF, sin CR, sin 
 Los puntos de este bloque siguen la numeración de la Construction I y de los bloques anteriores, que llegó al 39.
 
 Este bloque no agrega ningún punto numerado. Agrega las letras (p) a (t) al punto 33: que `peValido` revise solo la forma y no los rangos (p), que `etapaActiva` válida sea un entero de 1 a 11 (q), que un `siguienteId` que no es un entero mayor que el mayor identificador pase a ese mayor más 1 (r), qué hace `quitarElemento` con entradas inválidas (s) y qué devuelve `validar` con "PE" (t). Resuelve el punto 37 (CD59): `cargar` calcula el mayor identificador y corrige `siguienteId`. Los demás puntos siguen abiertos como los dejaron los bloques anteriores: el punto 32 y el punto 33 con sus letras anteriores, el punto 35 (este bloque no agrega ninguna función de la Vista) y los puntos 22 a 24 y 38, como los dejó la Construction I (CD29).
+
+### Sexto bloque: el recorrido, el estado de las etapas y evaluarPE
+
+Este bloque es el sexto commit de la Construction II de la Parte A del Módulo 5. Agrega el estado derivado de cada una de las once etapas (`estadoEtapasPE`), la función `evaluarPE` que resuelve el punto 38, la etapa activa y su cambio (`etapaActivaPE` y `elegirEtapaPE`), el recorrido de las once etapas en la Vista (`recorridoPE`, `sincronizarRecorridoPE` y `formularioPE`) y el cableado mínimo de la Vista para PE, con las pruebas X.104 a X.113. Sobre la numeración: el bloque 6 original (recorrido, estado derivado, A1, A2 y `evaluarPE`) se partió en dos por CD66, de modo que los bloques 7 a 13 originales son ahora el 8 a 14 y la fase queda en catorce bloques. Los commits 1 a 5 dicen "de 13" y no se reescriben, y las subsecciones históricas de este documento conservan su numeración original: allí "bloque 7" es el de Misión y Visión y "bloque 13" el del Exportador, que desde este commit son el 8 y el 14. La prueba X.1 sigue en rojo hasta el bloque 8 (`dibujarSemaforo`), como estaba previsto.
+
+#### Decisiones de este bloque (CD66 a CD75)
+
+Las aprobó el estudiante, dueño del proyecto; aquí se registran con su razón y no se discuten.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Cómo se parte el bloque 6 y cómo queda la numeración? | **CD66.** El bloque 6 original (recorrido, estado derivado, A1, A2 y `evaluarPE`) se parte en dos. El nuevo bloque 6 hace el recorrido de las once etapas, el estado derivado de cada etapa, `evaluarPE` y la integración mínima de la Vista; el bloque 7 hace las pantallas A1 y A2 (PA.1 y PA.2) con el manejo de fechas y las cuatro corridas de zona horaria. Los bloques 7 a 13 originales pasan a ser el 8 a 14, y la fase queda en catorce bloques. Los commits 1 a 5 dicen "de 13" y no se reescriben; desde el 6 el mensaje dice "de 14". CD26 nombra los bloques 4, 7 y 14 como los que tratan fechas, CD27 mueve el regreso a verde de X.1 al bloque 8 y el Exportador al 14, y CD29 corre sus números. Razón: aplica CD30, porque juntos el recorrido y las dos pantallas se acercaban al doble del tamaño de un bloque. |
+| ¿Qué devuelve `evaluarPE(estado)`? | **CD67.** Un objeto plano nuevo con ocho claves, en este orden: `etapas` (el estado de las once etapas), `advertencias` (un arreglo por cada una de las once hojas de `listarAdvertencias`, incluida "finales"), `hojas` (`calcularEvaluacion` de Misión, Visión, Valores, EFI y EFE), `variables`, `flor` (un elemento por objetivo estratégico, con sus cruces), `validacion`, `finales` y `estadoFinal`. Es una función pura y tolerante: no lanza con ningún estado, no modifica nada, no guarda, no toca el DOM y no lee la variable global. Incluye tal cual lo que devuelven el Motor y el Validador. Resuelve el punto 38. |
+| ¿Cómo se calcula el estado de cada etapa? | **CD68.** Se aplican literalmente las reglas de CD8. Una etapa de A1 a A10 está "con avisos" si alguna de sus hojas tiene al menos un aviso, "con datos" si no tiene avisos y tiene algo escrito, y "vacía" en cualquier otro caso; A1 no tiene hojas y por eso nunca avisa. A11 depende solo de `estadoFinal`: "conAvisos" da con avisos, "listo" da con datos y cualquier otro valor da vacía; los avisos de la hoja "finales" no se leen y el punto 32 sigue abierto. Un valor "escrito" es un texto con descripción (`tieneDescripcion`) o un valor de campo no vacío (el 0 cuenta). Quedan marcados como letras (u) y (v) del punto 33 que una marca huérfana del FLOR o de los alineamientos cuente como dato, y que un renglón vacío deje la etapa con avisos. |
+| ¿Cómo es el recorrido? | **CD69.** Once botones en los cuatro grupos de ED5(a): Identidad (A1 y A2), Misión, Visión y Valores (A3 a A5), Diagnóstico (A6 y A7) y Objetivos (A8 a A11). Cada botón dice la sigla, el nombre y el estado en palabras (Vacía, Con datos o Con avisos) además del color, lleva `data-estado` y `aria-current`, y ninguno se deshabilita (D8). Lo arma `recorridoPE` a partir de un modelo plano (`modeloRecorridoPE`) y lo actualiza en el lugar `sincronizarRecorridoPE`, sin reconstruir ni reemplazar nodos. |
+| ¿Qué pasa al pulsar una etapa? | **CD70.** El botón lleva `data-accion="etapaPE"` y `despacharEvento` llama a la función pura `elegirEtapaPE(estado, numero)`, que devuelve un estado nuevo con `etapaActiva` cambiada y todo lo demás compartido por referencia (o el mismo objeto si el número o el estado no valen); la Vista asigna el resultado a `estado`, guarda, vuelve a dibujar el formulario de PE y recalcula. El estado derivado nunca se guarda: lo único que persiste es `etapaActiva`. `etapaActivaPE` devuelve la guardada si es un entero de 1 a 11 y 1 en cualquier otro caso. |
+| ¿Qué muestra una etapa que todavía no tiene pantalla? | **CD71.** Un párrafo con la clase "pendiente" y el texto "Esta etapa todavía no tiene pantalla en esta versión.", guardado en la constante `TEXTO_ETAPA_SIN_PANTALLA_PE`. Las once etapas lo muestran en este bloque; cada bloque posterior reemplaza el texto de su etapa y el último quita la constante. |
+| ¿Qué líneas existentes cambian (CD27) y dónde va el código? | **CD72.** En `index.html` cambia la línea provisional de `evaluarMatriz` (dos líneas) y se insertan una línea en `renderFormulario`, una en `actualizarMatriz`, seis en `despacharEvento` y las del CSS; el código nuevo va en dos bloques entre `guardarEstado` y `quitarElemento` (para que el escaneo de X.102 sobre `quitarElemento` no lo vea), uno puro (constantes y funciones sin DOM) y otro de la Vista (`recorridoPE`, `sincronizarRecorridoPE` y `formularioPE`). En las pruebas cambian el comentario de la línea 3 y seis líneas de X.103, que descubrió el juez con una sonda; `cargarApp` y `cargarAppPE` no cambian. En `VUP.md` cambian los puntos 33, 35 y 38, CD24 a CD29, el encabezado y las filas 6 a 13 de la tabla de bloques. |
+| ¿Cómo se ve el recorrido? | **CD73.** Doce líneas de CSS (un comentario y once reglas) con clases de sufijo "-pe" para no chocar con `.grupo` y `.grupo h3`, que ya existen: grupos en tarjetas que se envuelven, botones de ancho completo con sigla, nombre y estado, la etapa activa con fondo azul y letra blanca, y el color del estado (verde para con datos, ámbar para con avisos) siempre acompañado de la palabra. |
+| ¿Qué pruebas entran y cuánto debe dar la suite? | **CD74.** Diez pruebas nuevas, X.104 a X.113: X.104 constantes, X.105 `estadoEtapasPE` (las reglas de CD8 por etapa), X.106 `evaluarPE` con la Parte A limpia, X.107 `evaluarPE` con la rica y con avisos reales, X.108 pureza y estados dañados, X.109 contraste con una referencia independiente y escaneo del código, X.110 `etapaActivaPE` y `elegirEtapaPE`, X.111 el modelo y el árbol del recorrido y su sincronización, X.112 `formularioPE`, `evaluarMatriz`, `actualizarMatriz` y el clic, y X.113 las anclas del código y del CSS. Los esperados se transcriben a mano y las referencias se escriben antes del código. Las pruebas del DOM usan un DOM simulado. La suite esperada es 235 de 236 con X.1 como único fallo y su mensaje nombrando solo `dibujarSemaforo`. No hay corrida en cuatro zonas horarias porque el bloque no usa fechas. |
+| ¿Qué se marca como [VERIFICAR] y cómo se cierra el bloque? | **CD75.** No se agregan puntos numerados nuevos. Las letras (u) y (v) del punto 33 recogen la marca huérfana y el renglón vacío; el punto 38 queda resuelto por CD67; el punto 35 se refina (`formularioPE(datos)` y `recorridoPE(etapas, etapaActiva)` son funciones nuevas que CD16 no nombra, y `evaluarPE` queda definitiva); el punto 32 sigue abierto. El commit es el sexto de catorce, con el asunto "Construction II (Modulo 5, Parte A), commit 6 de 14: ...". No se publica nada hasta que cierre la Construction III (CD23). |
+
+#### 1. Qué se implementó
+
+| Pieza | Dónde | Pruebas que la cubren |
+|---|---|---|
+| Constantes del recorrido | `ETAPAS_PE` (once etapas congeladas con número, sigla, nombre, grupo y hojas de avisos), `GRUPOS_PE` (cuatro grupos), `ESTADOS_ETAPA_PE` (las palabras Vacía, Con datos y Con avisos), `TEXTO_ETAPA_SIN_PANTALLA_PE` (CD71) y `HOJAS_AVISOS_PE` (las once hojas de `listarAdvertencias`, en su orden), en el bloque puro, antes de `quitarElemento` (líneas 4826 a 4844) | X.104, X.113 |
+| `estadoEtapasPE(parteA, advertencias, estadoFinal)` | Bloque puro (línea 4938), con `tieneDatosEtapaPE(numero, parteA)` (línea 4904) y los ayudantes de lo "escrito". Devuelve once elementos `{numero, sigla, nombre, estado}`; tolera cualquier entrada | X.105, X.109 |
+| `evaluarPE(estado)` | Bloque puro (línea 4958). Único lugar de este bloque que llama al Validador y al Motor; devuelve las ocho claves de CD67 | X.103, X.106 a X.109, X.112 |
+| `etapaActivaPE(estado)` y `elegirEtapaPE(estado, numero)` | Bloque puro (líneas 4989 y 4996). Esta última devuelve un estado nuevo que comparte por referencia todo lo que no cambia, o el mismo objeto si no hace nada | X.109, X.110, X.112 |
+| `modeloRecorridoPE(etapas, etapaActiva)` | Bloque puro (línea 5005). Convierte etapas y etapa activa en un modelo plano de cuatro grupos | X.109, X.111 |
+| `recorridoPE`, `sincronizarRecorridoPE` y `formularioPE` | Bloque de la Vista (comentario inicial en la línea 5022; funciones en las líneas 5025, 5045 y 5063). Solo usan `el` y `evaluarPE`; el recorrido se actualiza en el lugar | X.111, X.112, X.113 |
+| Líneas existentes de `index.html` | La línea provisional de `evaluarMatriz` (su comentario y su `return` pasan de la respuesta "vacia" a `evaluarPE(estado)`, líneas 4353 y 4354) | X.103, X.112, X.113 |
+| Líneas nuevas en funciones existentes | Una en `renderFormulario` (`case 'PE'`, línea 5186), una en `actualizarMatriz` (línea 4414), seis en `despacharEvento` (`case 'etapaPE'`, línea 5344) y doce de CSS (líneas 132 a 143, entre `.seguimiento-dato` y `</style>`) | X.112, X.113 |
+| Líneas existentes de las pruebas | El comentario de la línea 3 (suma las pruebas nuevas) y seis líneas de X.103 (el título, un comentario, dos comprobaciones de la parte (a), la ancla de la parte (b) y la del orden). `cargarApp` no cambia | X.103 |
+| Líneas existentes de VUP.md | Los puntos 33, 35 y 38 de la Construction I; CD24, CD25, CD26, CD27 y CD29; el encabezado "Los catorce bloques" y las filas 6 a 13 de la tabla de bloques, que pasan a ser nueve | Ninguna: es documentación |
+
+Lo que este bloque no hace: no implementa las pantallas de etapa ni A1 ni A2, no implementa `dibujarSemaforo`, ni la Parte B, ni el Exportador. No toca el Motor, el Validador, `Persistencia`, `peValido`, `quitarElemento`, `renderResultados`, `mostrarMatriz` ni el HTML de la página. Las once etapas muestran el texto pendiente de CD71.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+Además de CD66 a CD75, este bloque aplicó estos criterios, que no dependen de un dato del libro ni de la profesora:
+
+- **A1 nunca tiene avisos.** Su lista de hojas es vacía (PA.1 no define avisos para ella), de modo que su estado es "con datos" si algún objetivo general tiene una descripción con texto y "vacía" en otro caso.
+- **A11 se lee solo de `estadoFinal`.** Los avisos de la hoja "finales" se calculan y se devuelven en `advertencias`, pero no cuentan para el estado de la etapa; el punto 32 sigue abierto.
+- **Una marca guardada es cualquier lista no vacía bajo cualquier llave propia (letra (u) del punto 33).** Una llave heredada no cuenta, y una marca a un objetivo que ya no existe deja la etapa A8 o A10 "con datos".
+- **Pulsar "+" deja una etapa "con avisos" (letra (v) del punto 33).** Un renglón vacío produce el aviso `sinDescripcion` del Validador, y por eso A3 a A9 quedan con avisos apenas se agrega un renglón.
+- **Un estado dañado da once etapas vacías sin lanzar.** `evaluarPE` con un estado `null`, ausente, sin Parte A o con la Parte A dañada devuelve las ocho claves, y lo que no tiene la forma esperada se lee como vacío, y las once etapas quedan vacías.
+- **`elegirEtapaPE` devuelve el mismo objeto cuando no hace nada.** Un número que no es un entero de 1 a 11 (de texto, decimal, `NaN`, infinito, 0, 12, negativo, `null` o ausente) y un estado sin Parte A válida devuelven el argumento tal cual, sin copiarlo. Cuando sí cambia algo, el estado nuevo comparte por referencia todo lo que no cambia.
+- **El recorrido se actualiza en el lugar y el estado derivado no se guarda.** `sincronizarRecorridoPE` cambia `data-estado`, `aria-current` y el texto del estado de los botones que ya existen, sin crear ni reemplazar nodos; lo único que persiste del recorrido es `etapaActiva`.
+- **Las pruebas del DOM usan un DOM simulado y las referencias se escribieron antes del código.** El DOM simulado de las pruebas implementa solo lo que la Vista usa; la referencia de contraste de X.109 y la de H10 (fuera del repositorio) se escribieron antes de escribir el código nuevo.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, sobre el árbol de trabajo. Resultado: 235 de 236 comprobaciones correctas, que son las 225 de antes más las 10 pruebas nuevas, menos X.1. El único fallo es X.1, que compara los nombres de método y el número de parámetros de los diagramas de clases con los objetos de `index.html`. Su mensaje sigue nombrando solo el método pendiente de `MotorGraficos`: `métodos y cantidad de parámetros de MotorGraficos: se esperaba {"dibujarBCG":1,"dibujarPEYEA":1,"dibujarMIE":1,"dibujarGE":1,"dibujarAE":1,"dibujarRadar":1,"dibujarCronograma":1,"dibujarSemaforo":1} y salió {"dibujarBCG":1,"dibujarPEYEA":1,"dibujarMIE":1,"dibujarGE":1,"dibujarAE":1,"dibujarRadar":1,"dibujarCronograma":1}`. Sigue en rojo hasta el bloque 8 (CD27). Antes de cambiar las líneas existentes de X.103, con el código nuevo y las pruebas sin tocar, la suite dio 224 de 226, con dos fallos: X.1 y X.103. X.103 fallaba porque comprobaba la línea provisional que este bloque reemplaza (la parte (a) esperaba `{"estado":"vacia","errores":[]}` y la parte (b) buscaba la línea provisional, que ya no aparece). Con las seis líneas de X.103 cambiadas la suite dio 225 de 226, con X.1 como único fallo, y con las diez pruebas nuevas dio 235 de 236.
+
+Qué comprueba cada prueba nueva (entre paréntesis, el número de comprobaciones internas):
+
+- **X.104.** Las constantes del recorrido (15 comprobaciones internas): el JSON de `ETAPAS_PE`, escrito a mano, con las once etapas (número, sigla, nombre, grupo y hojas de avisos) y todo congelado, el arreglo, cada etapa y cada lista de hojas; `GRUPOS_PE` con los cuatro grupos de ED5(a), también congelado, y el grupo de cada etapa en el orden de CD69; `ESTADOS_ETAPA_PE` con las tres palabras; `TEXTO_ETAPA_SIN_PANTALLA_PE` con el texto de CD71; las hojas de avisos de las once etapas, y `HOJAS_AVISOS_PE`, congelada, con las once hojas de `listarAdvertencias` en su orden.
+- **X.105.** `estadoEtapasPE`, las reglas de CD8 etapa por etapa (782 comprobaciones internas): una tabla escrita a mano de unos 140 casos con avisos sintéticos y con cada tipo de dato escrito (descripciones, pesos, clasificaciones, calificaciones, votos y respuestas, el 0 incluido), los valores que no cuentan (el texto de una hoja de EFI o de EFE, umbrales, etiquetas, `siguienteId`, `etapaActiva` y `alineamientosGenerales`), los espacios exóticos que `tieneDescripcion` no cuenta, las marcas huérfanas y las heredadas, A11 con "conAvisos", "listo" y cualquier otro valor, y la tolerancia a entradas que no son objetos, sin lanzar y sin modificar nada.
+- **X.106.** `evaluarPE` con la Parte A limpia (5 comprobaciones internas): el resultado completo comparado con un literal escrito a mano, con las ocho claves en orden, las once etapas vacías y las once listas de avisos vacías.
+- **X.107.** `evaluarPE` con la Parte A rica y con avisos reales del Validador (174 comprobaciones internas): las ocho claves con lo que dan el Motor y el Validador por separado, el estado de las once etapas de la rica, un elemento del FLOR por objetivo estratégico con sus cruces, y los casos integrados (h), en los que un renglón vacío, una marca huérfana, una respuesta "TAL VEZ" y un estado final con avisos cambian la etapa que dice CD68.
+- **X.108.** `evaluarPE`, pureza y estados dañados (73 comprobaciones internas): con la entrada congelada en profundidad no lanza y su JSON no cambia; no lee la variable global `estado`; con estados que no son objetos, sin `datos`, sin `PE`, sin Parte A o con la Parte A dañada no lanza y da las once etapas vacías; una lista con un hueco cuenta como un elemento que no es un objeto; los identificadores de los objetivos que llegan al FLOR son exactamente los guardados; y los cruces del FLOR solo llegan al Motor con un id que es un número finito, una llave propia y una lista (un id NaN o Infinito con su llave y una llave solo heredada no reciben cruces, y el control con un id finito cuenta su marca).
+- **X.109.** `estadoEtapasPE` y `evaluarPE`, contraste con una referencia independiente y escaneo del código (43 comprobaciones internas): una referencia escrita dentro de las pruebas antes del código se compara, con semilla fija y por JSON, con `estadoEtapasPE` sobre 4000 combinaciones (con Partes A válidas, dañadas y que no son objetos, avisos al azar y estados finales de todo tipo) y con `evaluarPE` sobre 4000 estados válidos y 1500 dañados, comprobando también que las entradas no cambian; después, el escaneo del bloque puro (sin `document`, almacenamiento, `Persistencia`, `Vista`, `MotorGraficos`, azar, `Date`, `toLocale`, `this`, `.sort`, `.reverse`, `.splice`, `.forEach`, `.map`, `.filter`, `.some`, `.every`, `.reduce` ni `for` con `of`, y con `hasOwnProperty.call`), la comprobación de que el bloque llama a las siete funciones del Validador y del Motor y de que solo `evaluarPE` nombra a `Validador` y a `MotorCalculo`, y el escaneo del bloque de la Vista (sin almacenamiento, `Persistencia`, azar, `Date`, `toLocale`, `Validador`, `MotorCalculo` ni `this`, y con el ayudante `el` y `evaluarPE`).
+- **X.110.** `etapaActivaPE` y `elegirEtapaPE` (148 comprobaciones internas): la etapa guardada si es un entero de 1 a 11 y 1 en cualquier otro caso; `elegirEtapaPE` devuelve un estado nuevo con la etapa cambiada y todo lo demás compartido por referencia en la raíz, `datos`, `PE` y `parteA`, devuelve el mismo objeto con un número que no vale (de texto, decimal, 0, 12, `NaN`, infinito, `null` o ausente) y con un estado sin Parte A válida, y no modifica el estado recibido, ni siquiera congelado.
+- **X.111.** `modeloRecorridoPE`, `recorridoPE` y `sincronizarRecorridoPE` con un DOM simulado (80 comprobaciones internas): el modelo plano de cuatro grupos con la etapa activa marcada, tolerante a listas que no lo son; el árbol de `recorridoPE` (clases, `role`, `aria-label`, `data-grupo`, `data-accion`, `data-etapa`, `data-estado`, `aria-current` y las tres partes de cada botón); y la sincronización en el lugar, que cambia atributos y textos sin crear ni reemplazar nodos, pide el selector `[data-etapa]`, tolera una raíz sin `querySelectorAll` o cuyo `querySelectorAll` devuelve `null` o `undefined`, y no lanza con listas incompletas.
+- **X.112.** `formularioPE`, `evaluarMatriz`, `actualizarMatriz` y el clic en una etapa (53 comprobaciones internas): `formularioPE` devuelve el recorrido y el cuerpo de la etapa activa con el párrafo pendiente de CD71; `evaluarMatriz("PE")` devuelve `{ estado: "ok", errores: [], resultado }` con el resultado de `evaluarPE`; con la aplicación arrancada en un documento simulado y un almacén simulado, un clic en el botón de una etapa cambia `etapaActiva`, guarda, vuelve a dibujar el formulario y sincroniza el recorrido, sin guardar el estado derivado; y `mostrarMatriz("PE")` no lanza, deja visible solo la sección de PE y deja deshabilitado el botón de exportar (que `mostrarMatriz("BCG")` vuelve a habilitar).
+- **X.113.** Las anclas del código y del CSS (41 comprobaciones internas): cada línea existente cambiada, cada línea nueva, las aperturas de los dos bloques y cada una de las doce líneas de CSS aparecen una sola vez, y lo que se reemplazó (el comentario y la línea provisionales) ya no está; el orden (`guardarEstado`, el bloque puro, el de la Vista, `quitarElemento` y el comentario de la Vista como orquestador; el caso de PE después del de PI en `renderFormulario` y en `evaluarMatriz`; `etapaPE` antes de `exportar`; el CSS entre `.seguimiento-dato` y `</style>`); cada función y cada constante nuevas se declara una sola vez; y el botón y la sección de PE del HTML siguen como estaban.
+
+Los valores esperados se transcribieron a mano del texto del prompt del juez y de las pruebas existentes, no se derivaron de la aplicación. Ningún valor esperado contradijo la implementación: no hubo que cambiar ninguno después de la primera corrida de las pruebas nuevas, que dio 235 de 236.
+
+Mutaciones. Cada una se aplicó sobre una copia de `index.html` en un directorio temporal fuera del repositorio (con las pruebas, los archivos `instantanea_exportacion` y este documento copiados con la misma estructura), formulada como un texto exacto de `index.html` que se cambia por otro (que debe aparecer una sola vez; si no, la tanda lo reporta como error), y se corrió la suite de la copia. Una mutación está muerta si falla alguna prueba distinta de X.1 o si la suite se detiene sin dar su resumen. En la tanda final, con las pruebas finales, se corrieron 383 mutaciones: 378 quedaron muertas y 5 sobreviven (D60, A12, E04, M03 y S16), que son equivalentes y cada una explica en la tabla por qué no cambia ninguna salida. Las familias cubiertas son: las constantes del recorrido (nombres, siglas, grupos, textos, congelado y orden), la precedencia entre avisos y datos, A11, los datos escritos de cada etapa (qué cuenta y qué no en A1 a A10), la forma y el orden de las ocho claves de `evaluarPE`, sus llamadas al Motor y al Validador y los cruces del FLOR, su pureza y su tolerancia a estados dañados, `etapaActivaPE` y `elegirEtapaPE`, el modelo del recorrido, el árbol de `recorridoPE`, la sincronización en el lugar, `formularioPE` y el cableado de la Vista (las líneas de `evaluarMatriz`, `renderFormulario`, `actualizarMatriz` y `despacharEvento`, el CSS, las anclas y el orden de los bloques).
+
+La primera tanda, con las pruebas de ese momento, dio 364 muertas, 10 sobrevivientes y 9 con error de ancla (el texto de la mutación aparecía dos veces en `index.html`, o ninguna). Las nueve de error se corrigieron formulando sus anclas con más contexto (C30, A29, E25 a E28 y E32 a E34) y corrieron bien. De los 10 sobrevivientes, cinco son los equivalentes de la tabla y cinco eran huecos de prueba, que se resolvieron reforzando las pruebas existentes, sin agregar ninguna: D35 (A6 y A7 que cuentan el texto de la hoja, ahora en X.105), F17 (una hoja repetida en `HOJAS_AVISOS_PE`, ahora comprobada en X.104), A13 (cruces con un id NaN o Infinito) y A14 (cruces con una llave solo heredada), ambas en X.108, y S21 (una raíz cuyo `querySelectorAll` devuelve `null` o `undefined`, ahora en X.111). Después de reforzar se volvió a correr la tanda completa con las pruebas finales, y de ahí salen las cifras de arriba y la tabla.
+
+| Id | Qué se cambió | Resultado | Pruebas que la matan |
+|---|---|---|---|
+| C01 | nombre de A1 cambiado | Muerta | X.104, X.105, X.106, X.107, X.109, X.111 |
+| C02 | nombre de A4 cambiado | Muerta | X.104, X.105, X.106, X.107, X.109, X.111 |
+| C03 | nombre de A7 cambiado | Muerta | X.104, X.105, X.106, X.107, X.109, X.111 |
+| C04 | nombre de A9 cambiado | Muerta | X.104, X.105, X.106, X.107, X.109, X.111 |
+| C05 | nombre de A11 cambiado | Muerta | X.104, X.105, X.106, X.107, X.109, X.111 |
+| C06 | sigla de A2 cambiada | Muerta | X.104, X.105, X.106, X.107, X.109, X.111 |
+| C07 | sigla de A5 cambiada | Muerta | X.104, X.105, X.106, X.107, X.109, X.111 |
+| C08 | sigla de A8 cambiada | Muerta | X.104, X.105, X.106, X.107, X.109, X.111 |
+| C09 | sigla de A10 cambiada | Muerta | X.104, X.105, X.106, X.107, X.109, X.111 |
+| C10 | número de A6 cambiado | Muerta | X.104, X.105, X.106, X.107, X.109, X.111, X.112 |
+| C11 | grupo de A2 cambiado | Muerta | X.104, X.111, X.112 |
+| C12 | grupo de A5 cambiado | Muerta | X.104, X.111, X.112 |
+| C13 | grupo de A7 cambiado | Muerta | X.104, X.111 |
+| C14 | grupo de A10 cambiado | Muerta | X.104, X.111 |
+| C15 | hojas de A2 vacías | Muerta | X.104, X.105, X.107, X.109 |
+| C16 | hojas de A2 con mision | Muerta | X.104, X.105, X.107, X.109 |
+| C17 | hojas de A9 sin adnVision | Muerta | X.104, X.105, X.107, X.109 |
+| C18 | hojas de A9 sin adnMision | Muerta | X.104, X.105, X.107, X.109 |
+| C19 | hojas de A10 con finales | Muerta | X.104, X.105, X.107, X.109 |
+| C20 | hojas de A1 con una hoja | Muerta | X.104, X.105, X.107, X.109 |
+| C21 | hojas de A11 con una hoja | Muerta | X.104 |
+| C22 | A3 y A4 intercambiadas de lugar | Muerta | X.104, X.105, X.106, X.107, X.109, X.111, X.112 |
+| C23 | ETAPAS_PE sin congelar el arreglo | Muerta | X.104 |
+| C24 | una entrada de ETAPAS_PE sin congelar | Muerta | X.104 |
+| C25 | las hojas de A2 sin congelar | Muerta | X.104 |
+| C26 | las hojas de A1 sin congelar | Muerta | X.104 |
+| C27 | GRUPOS_PE sin congelar | Muerta | X.104 |
+| C28 | ESTADOS_ETAPA_PE sin congelar | Muerta | X.104 |
+| C29 | los grupos en otro orden | Muerta | X.104, X.111, X.112 |
+| C30 | texto de vacia cambiado | Muerta | X.104, X.111, X.112 |
+| C31 | texto de conDatos cambiado | Muerta | X.104, X.111, X.112 |
+| C32 | texto de conAvisos cambiado | Muerta | X.104, X.111, X.112 |
+| C33 | TEXTO_ETAPA_SIN_PANTALLA_PE con otro texto | Muerta | X.104 |
+| C34 | ESTADOS_ETAPA_PE con las claves en otro orden | Muerta | X.104 |
+| C35 | HOJAS_AVISOS_PE sin finales | Muerta | X.104, X.106, X.107, X.108, X.109 |
+| C36 | HOJAS_AVISOS_PE con las hojas en otro orden | Muerta | X.104, X.106, X.107, X.108, X.109 |
+| G01 | precedencia: datos antes que avisos | Muerta | X.105, X.107, X.108, X.109 |
+| G02 | solo cuentan los avisos de nivel error | Muerta | X.105, X.107, X.108, X.109 |
+| G03 | solo cuentan los avisos de nivel advertencia | Muerta | X.105, X.107, X.109 |
+| G04 | se exige más de un aviso | Muerta | X.105, X.107, X.109 |
+| G05 | hasOwnProperty quitado de tieneAvisosPE | Muerta | X.105, X.109 |
+| G06 | advertencias sin objetoPE | Muerta | X.105, X.109 |
+| G07 | un valor que no es arreglo contado como aviso | Muerta | X.105, X.109 |
+| G08 | A9 mira solo adnMision | Muerta | X.105, X.109 |
+| G09 | A9 mira solo adnVision | Muerta | X.105, X.109 |
+| G10 | el arreglo de resultado compartido entre llamadas | Muerta | X.105, X.108 |
+| G11 | las claves de cada etapa en otro orden | Muerta | X.105, X.106, X.107, X.109 |
+| G12 | conDatos como conDato en estadoEtapasPE | Muerta | X.105, X.107, X.108, X.109, X.112 |
+| G13 | parteA sin objetoPE en estadoEtapasPE | Muerta | X.105, X.109 |
+| G14 | las claves de cada etapa sin nombre | Muerta | X.105, X.106, X.107, X.109 |
+| G15 | A1 con avisos de la hoja informacion en el código (A1 con hojas en la regla) | Muerta | X.105, X.107, X.109 |
+| G16 | A2 mira la hoja mision en el código | Muerta | X.105, X.107, X.109 |
+| G17 | la etapa 11 se detecta por la posición 10 pero con el número 10 | Muerta | X.105, X.107, X.109, X.112 |
+| K01 | A11: listo da conAvisos | Muerta | X.105, X.107, X.109 |
+| K02 | A11: conAvisos da conDatos | Muerta | X.105, X.107, X.109, X.112 |
+| K03 | A11: sinFinales da conDatos | Muerta | X.105, X.106, X.107, X.108, X.109, X.112 |
+| K04 | A11: un estado desconocido da conDatos | Muerta | X.105, X.109 |
+| K05 | A11 lee advertencias.finales | Muerta | X.105, X.109 |
+| K06 | A11 mira el número de finales y no el estado | Muerta | X.105 |
+| K07 | A11 se calcula con el estadoFinal de otra llamada | Muerta | X.105, X.106, X.107, X.108, X.109, X.112 |
+| K08 | A11 sin objetoPE sobre estadoFinal | Muerta | X.105, X.109 |
+| K09 | A11 con los avisos de las hojas (usa tieneDatos) | Muerta | X.105, X.109 |
+| D01 | A1 con !esVacio en lugar de tieneDescripcion | Muerta | X.105 |
+| D02 | A1 mira solo el primer objetivo | Muerta | X.105, X.109 |
+| D03 | A2 sin el campo institucion | Muerta | X.105, X.109 |
+| D04 | A2 sin el campo siglas | Muerta | X.105, X.109 |
+| D05 | A2 sin el campo fechaFundacion | Muerta | X.105, X.109 |
+| D06 | A2 sin el campo cargo2 | Muerta | X.105, X.109 |
+| D07 | A2 sin el campo telefono | Muerta | X.105, X.109 |
+| D08 | A2 sin el campo email | Muerta | X.105, X.109 |
+| D09 | A2 sin el campo lema | Muerta | X.105, X.109 |
+| D10 | A2 con una etiqueta que cuenta | Muerta | X.105, X.109 |
+| D11 | A2 con tieneDescripcion cambiado por texto no vacío | Muerta | X.105, X.109 |
+| D12 | A3 y A4 con el texto de la hoja que no cuenta | Muerta | X.105, X.109 |
+| D13 | A3 y A4 con la descripción que no cuenta | Muerta | X.105, X.109 |
+| D14 | A3 y A4 con el peso que cuenta solo si es mayor que cero | Muerta | X.105, X.109 |
+| D15 | A3 y A4 con la clasificación que no cuenta | Muerta | X.105, X.109 |
+| D16 | A3 y A4 con el peso que no cuenta | Muerta | X.105, X.109 |
+| D17 | A3 y A4 con los votos que no cuentan | Muerta | X.105, X.109 |
+| D18 | A3 y A4 con los umbrales que cuentan | Muerta | X.105, X.106, X.107, X.109, X.112 |
+| D19 | A3 y A4 con la hoja equivocada | Muerta | X.105, X.109 |
+| D20 | A3 con la hoja equivocada solo para A3 | Muerta | X.105, X.109 |
+| D21 | un voto 0 no cuenta | Muerta | X.105, X.109 |
+| D22 | solo los votos del primer participante | Muerta | X.105, X.109 |
+| D23 | solo la primera posición de cada participante | Muerta | X.109 |
+| D24 | A5 con el nombre que no cuenta | Muerta | X.105, X.109 |
+| D25 | A5 con la descripción que no cuenta | Muerta | X.105, X.109 |
+| D26 | A5 con la calificación que no cuenta | Muerta | X.105, X.109 |
+| D27 | A5 con los votos que no cuentan | Muerta | X.105, X.109 |
+| D28 | A5 con la calificación 0 que no cuenta | Muerta | X.105, X.109 |
+| D29 | A6 y A7 con la descripción que no cuenta | Muerta | X.105, X.109 |
+| D30 | A6 y A7 con el peso que no cuenta | Muerta | X.105, X.109 |
+| D31 | A6 y A7 con la clasificación que no cuenta | Muerta | X.105, X.109 |
+| D32 | A6 y A7 con los votos que no cuentan | Muerta | X.105, X.109 |
+| D33 | A6 y A7 con los umbrales que cuentan | Muerta | X.105, X.106, X.107, X.109, X.112 |
+| D34 | A6 y A7 con la hoja equivocada | Muerta | X.105, X.109 |
+| D35 | A6 y A7 con el texto de una hoja de texto (usa texto) | Muerta | X.105 |
+| D36 | A6 con el peso 0 que no cuenta | Muerta | X.105, X.109 |
+| D37 | A8 con el texto que no cuenta | Muerta | X.105, X.109 |
+| D38 | A8 con la flor que no cuenta | Muerta | X.105, X.108, X.109 |
+| D39 | A8 con la flor que cuenta aunque la lista sea vacía | Muerta | X.105, X.109 |
+| D40 | A8 con la flor que cuenta solo si el objetivo existe | Muerta | X.105, X.108, X.109 |
+| D41 | la marca leída con for in | Muerta | X.105 |
+| D42 | A9 con la respuesta que cuenta | Muerta | X.105, X.109 |
+| D43 | A10 con los alineamientos que no cuentan | Muerta | X.105, X.109 |
+| D44 | A10 con las respuestas que no cuentan | Muerta | X.105, X.107, X.109 |
+| D45 | A10 con solo la respuesta SÍ | Muerta | X.105, X.109 |
+| D46 | A10 con solo la respuesta NO | Muerta | X.105, X.109 |
+| D47 | A10 con esRespondidaPE cambiado por !esVacio | Muerta | X.105, X.109 |
+| D48 | A10 con alineamientosGenerales que cuenta | Muerta | X.105, X.109 |
+| D49 | A10 con una lista vacía en alineamientos que cuenta | Muerta | X.105, X.109 |
+| D50 | A10 con la respuesta de solo adnMision | Muerta | X.105, X.109 |
+| D51 | siguienteId cuenta en A1 | Muerta | X.105, X.108, X.109, X.112 |
+| D52 | etapaActiva cuenta en A9 | Muerta | X.105, X.108, X.109, X.112 |
+| D53 | tieneTextoPE cambiado por un texto no vacío sin quitar espacios | Muerta | X.105, X.109 |
+| D54 | A3 y A4 con el texto no vacío sin quitar espacios | Muerta | X.105, X.109 |
+| D55 | tieneRenglonPE con la descripción que no cuenta | Muerta | X.105, X.109 |
+| D56 | tieneRenglonPE con el peso que cuenta solo si es mayor que cero | Muerta | X.105, X.109 |
+| D57 | tieneRenglonPE con la clasificación que no cuenta | Muerta | X.105, X.109 |
+| D58 | tieneRenglonPE con el peso con tieneDescripcion | Muerta | X.105, X.109 |
+| D59 | el peso que cuenta solo si es un número (aNumero) | Muerta | X.105, X.109 |
+| D60 | un hueco de la lista no cuenta como objeto vacío (forEach) | Equivalente: un hueco leído como objeto vacío no cumple ningún criterio de las etapas (todos dan falso con un objeto vacío), así que saltarlo no cambia ninguna salida | Ninguna |
+| D61 | algunoPE sin objetoPE sobre el elemento | Muerta | X.109 |
+| D62 | algunoPE sin listaPE | Muerta | X.105, X.108, X.109, X.112 |
+| D63 | hayVotoEscritoPE sin listaPE en los participantes | Muerta | X.109 |
+| D64 | hayMarcaGuardadaPE sin objetoPE | Muerta | X.105, X.108, X.109, X.112 |
+| D65 | hayMarcaGuardadaPE con lista no arreglo que cuenta | Muerta | X.109 |
+| D66 | A2 con identidad sin objetoPE | Muerta | X.105, X.108, X.109, X.112 |
+| F01 | evaluarPE con las claves etapas y advertencias intercambiadas | Muerta | X.103, X.106, X.108, X.109 |
+| F02 | evaluarPE con las claves advertencias y hojas intercambiadas | Muerta | X.103, X.106, X.108, X.109 |
+| F03 | evaluarPE con las claves hojas y variables intercambiadas | Muerta | X.103, X.106, X.108, X.109 |
+| F04 | evaluarPE con las claves variables y flor intercambiadas | Muerta | X.103, X.106, X.108, X.109 |
+| F05 | evaluarPE con las claves flor y validacion intercambiadas | Muerta | X.103, X.106, X.108, X.109 |
+| F06 | evaluarPE con las claves validacion y finales intercambiadas | Muerta | X.103, X.106, X.108, X.109 |
+| F07 | evaluarPE con las claves finales y estadoFinal intercambiadas | Muerta | X.103, X.106, X.108, X.109 |
+| F08 | evaluarPE sin la clave etapas | Muerta | X.103, X.106, X.107, X.108, X.109, X.112 |
+| F09 | evaluarPE sin la clave advertencias | Muerta | X.103, X.104, X.106, X.107, X.108, X.109 |
+| F10 | evaluarPE sin la clave hojas | Muerta | X.103, X.106, X.107, X.108, X.109 |
+| F11 | evaluarPE sin la clave variables | Muerta | X.103, X.106, X.107, X.108, X.109 |
+| F12 | evaluarPE sin la clave flor | Muerta | X.103, X.106, X.107, X.108, X.109 |
+| F13 | evaluarPE sin la clave validacion | Muerta | X.103, X.106, X.107, X.108, X.109 |
+| F14 | evaluarPE sin la clave finales | Muerta | X.103, X.106, X.107, X.108, X.109 |
+| F15 | evaluarPE sin la clave estadoFinal | Muerta | X.103, X.106, X.107, X.108, X.109 |
+| F16 | advertencias con el objeto envoltorio en lugar del arreglo | Muerta | X.106, X.107, X.108, X.109 |
+| F17 | advertencias con una hoja de más | Muerta | X.104 |
+| F18 | hojas con las cinco claves en orden inverso | Muerta | X.106, X.107, X.109 |
+| F19 | hojas con valores intercambiada con efi | Muerta | X.106, X.107, X.109 |
+| F20 | el resultado de evaluarPE compartido entre llamadas | Muerta | X.108 |
+| F21 | las ocho claves dentro de otro objeto | Muerta | X.103, X.104, X.106, X.107, X.108, X.109, X.112 |
+| F22 | advertencias compartido entre llamadas | Muerta | X.108 |
+| F23 | flor compartido entre llamadas | Muerta | X.108 |
+| A01 | calcularEvaluacion con la hoja equivocada en mision | Muerta | X.106, X.107, X.109 |
+| A02 | calcularEvaluacion con la hoja equivocada en vision | Muerta | X.106, X.107, X.109 |
+| A03 | calcularEvaluacion con la hoja equivocada en valores | Muerta | X.106, X.107, X.109 |
+| A04 | calcularEvaluacion con la hoja equivocada en efi | Muerta | X.106, X.107, X.109 |
+| A05 | calcularEvaluacion con la hoja equivocada en efe | Muerta | X.106, X.107, X.109 |
+| A06 | calcularEvaluacion sin parteA | Muerta | X.107, X.109 |
+| A07 | calcularVariables con efi y efe intercambiadas | Muerta | X.107, X.109 |
+| A08 | calcularFLOR con el id como texto | Muerta | X.107, X.108, X.109 |
+| A09 | calcularFLOR sin cruces | Muerta | X.107, X.108, X.109 |
+| A10 | calcularFLOR con los cruces de otra llave | Muerta | X.107, X.108, X.109 |
+| A11 | calcularFLOR con la lista de la llave del índice | Muerta | X.107, X.108, X.109 |
+| A12 | cruces sin comprobar Array.isArray | Equivalente: calcularFLOR lee los cruces con listaPE, que ya convierte en lista vacía lo que no es un arreglo, así que la comprobación previa no cambia el resultado | Ninguna |
+| A13 | cruces sin comprobar Number.isFinite | Muerta | X.108 |
+| A14 | cruces sin comprobar hasOwnProperty | Muerta | X.108 |
+| A15 | id null cambiado por undefined | Muerta | X.108, X.109 |
+| A16 | un hueco de la lista de objetivos omitido | Muerta | X.108, X.109 |
+| A17 | flor armado con forEach | Muerta | X.108, X.109 |
+| A18 | calcularValidacion con las hojas de ADN intercambiadas | Muerta | X.107, X.109 |
+| A19 | calcularValidacion sin alineamientos | Muerta | X.107, X.109 |
+| A20 | calcularFinales sin alineamientosGenerales | Muerta | X.107, X.109 |
+| A21 | calcularFinales sin objetivosGenerales | Muerta | X.107, X.109 |
+| A22 | calcularEstadoFinal con la validación | Muerta | X.107, X.109, X.112 |
+| A23 | etapas con un estadoFinal que no es el de este resultado | Muerta | X.107, X.109, X.112 |
+| A24 | las advertencias de listarAdvertencias con otra parteA | Muerta | X.107, X.108, X.109 |
+| A25 | etapas calculadas con las advertencias vacías | Muerta | X.107, X.108, X.109 |
+| A26 | etapas calculadas con otra parteA | Muerta | X.107, X.108, X.109, X.112 |
+| A27 | calcularFinales con los objetivos y el ADN cambiados de lugar (adn sin objetivos) | Muerta | X.107, X.109 |
+| A28 | calcularFLOR con efi y efe intercambiadas | Muerta | X.107, X.109 |
+| A29 | la lista de objetivos de flor sin listaPE | Muerta | X.108, X.109, X.112 |
+| A30 | las marcas de flor sin objetoPE | Muerta | X.108, X.109 |
+| P01 | evaluarPE lee la variable global estado | Muerta | X.107, X.108, X.109, X.112 |
+| P02 | evaluarPE modifica el estado recibido | Muerta | X.108, X.109, X.112 |
+| P03 | evaluarPE lanza con undefined (sin objetoPE) | Muerta | X.108, X.109, X.112 |
+| P04 | evaluarPE devuelve una constante con un estado inválido | Muerta | X.108, X.109 |
+| P05 | evaluarPE llama a Persistencia | Muerta | X.14, X.109 |
+| P06 | evaluarPE usa document | Muerta | X.103, X.104, X.106, X.107, X.108, X.109 |
+| P07 | evaluarPE usa Date | Muerta | X.109 |
+| P08 | evaluarPE no lanza pero deja marca en el estado (agrega una clave) | Muerta | X.108, X.109, X.112 |
+| P09 | estadoEtapasPE modifica la Parte A | Muerta | X.105, X.108, X.109, X.112 |
+| P10 | estadoEtapasPE modifica las advertencias | Muerta | X.104, X.105, X.106, X.107, X.108, X.109 |
+| P11 | estadoEtapasPE usa Math.random | Muerta | X.109 |
+| P12 | estadoEtapasPE usa localStorage | Muerta | X.103, X.104, X.105, X.106, X.107, X.108, X.109, X.112 |
+| P13 | el bloque puro usa this | Muerta | X.109 |
+| P14 | el bloque puro ordena en el lugar | Muerta | X.109 |
+| P15 | el bloque puro usa map | Muerta | X.109 |
+| P16 | el bloque puro usa for of | Muerta | X.109 |
+| P17 | el bloque puro nombra a MotorGraficos | Muerta | X.109 |
+| P18 | estadoEtapasPE llama a Validador | Muerta | X.109 |
+| P19 | modeloRecorridoPE llama a MotorCalculo | Muerta | X.109 |
+| P20 | el bloque de la Vista usa Date | Muerta | X.109 |
+| P21 | el bloque de la Vista llama a Validador | Muerta | X.109 |
+| P22 | el bloque de la Vista usa localStorage | Muerta | X.109, X.112 |
+| P23 | el bloque de la Vista usa this | Muerta | X.109 |
+| E01 | etapaActivaPE con el límite inferior 0 | Muerta | X.110, X.112 |
+| E02 | etapaActivaPE con el límite superior 12 | Muerta | X.110, X.112 |
+| E03 | etapaActivaPE con el límite superior 10 | Muerta | X.110, X.112 |
+| E04 | etapaActivaPE con el límite inferior 2 | Equivalente: con la etapa guardada igual a 1 el resultado es 1 de las dos maneras, porque lo que no entra en el rango también da 1 | Ninguna |
+| E05 | etapaActivaPE sin Number.isInteger | Muerta | X.110, X.112 |
+| E06 | etapaActivaPE acepta un texto numérico | Muerta | X.110, X.112 |
+| E07 | etapaActivaPE devuelve 0 por defecto | Muerta | X.110, X.112 |
+| E08 | etapaActivaPE devuelve null por defecto | Muerta | X.110, X.112 |
+| E09 | etapaActivaPE lee la variable global | Muerta | X.110, X.112 |
+| E10 | etapaActivaPE sin objetoPE (lanza con undefined) | Muerta | X.110, X.112 |
+| E11 | elegirEtapaPE acepta un número no entero | Muerta | X.110, X.112 |
+| E12 | elegirEtapaPE acepta el 0 | Muerta | X.110, X.112 |
+| E13 | elegirEtapaPE acepta el 12 | Muerta | X.110 |
+| E14 | elegirEtapaPE acepta un texto numérico | Muerta | X.110 |
+| E15 | elegirEtapaPE rechaza el 11 | Muerta | X.110 |
+| E16 | elegirEtapaPE rechaza el 1 | Muerta | X.110 |
+| E17 | elegirEtapaPE no copia la Parte A (y la modifica) | Muerta | X.110 |
+| E18 | elegirEtapaPE no copia datos.PE | Muerta | X.110 |
+| E19 | elegirEtapaPE no copia datos | Muerta | X.110 |
+| E20 | elegirEtapaPE no copia la raíz | Muerta | X.110, X.112 |
+| E21 | elegirEtapaPE copia la Parte A en profundidad | Muerta | X.110 |
+| E22 | elegirEtapaPE copia datos en profundidad | Muerta | X.110 |
+| E23 | elegirEtapaPE pierde parteB | Muerta | X.110 |
+| E24 | elegirEtapaPE cambia el orden de las claves de la Parte A | Muerta | X.110, X.112 |
+| E25 | elegirEtapaPE no comprueba peValido | Muerta | X.110 |
+| E26 | elegirEtapaPE devuelve una copia cuando el número es inválido | Muerta | X.110, X.112 |
+| E27 | elegirEtapaPE devuelve una copia cuando el estado es inválido | Muerta | X.110 |
+| E28 | elegirEtapaPE lanza con un estado inválido | Muerta | X.110 |
+| E29 | elegirEtapaPE devuelve el mismo objeto cuando el número ya es el activo | Muerta | X.110, X.112 |
+| E30 | elegirEtapaPE guarda con Persistencia | Muerta | X.14, X.109, X.110 |
+| E31 | elegirEtapaPE lee la variable global | Muerta | X.110 |
+| E32 | elegirEtapaPE no comprueba que la raíz sea un objeto | Muerta | X.110 |
+| E33 | elegirEtapaPE no comprueba que datos.PE sea un objeto | Muerta | X.110 |
+| E34 | elegirEtapaPE no comprueba que datos sea un objeto | Muerta | X.110 |
+| E35 | elegirEtapaPE con una etapa activa que no cambia (guarda la anterior) | Muerta | X.110, X.112 |
+| E36 | elegirEtapaPE guarda el número como texto | Muerta | X.110, X.112 |
+| M01 | modelo con un grupo equivocado para una etapa | Muerta | X.111 |
+| M02 | modelo con actual por == | Muerta | X.111 |
+| M03 | modelo con actual por posición | Equivalente: en ETAPAS_PE el número de cada etapa es siempre su posición más 1, así que comparar por posición da lo mismo | Ninguna |
+| M04 | modelo con un estado desconocido que pasa tal cual | Muerta | X.111 |
+| M05 | modelo con hasOwnProperty cambiado por in | Muerta | X.111 |
+| M06 | modelo sin listaPE | Muerta | X.111 |
+| M07 | modelo con el estado de la posición k más 1 | Muerta | X.111, X.112 |
+| M08 | modelo con el estado de la posición k menos 1 | Muerta | X.111, X.112 |
+| M09 | modelo con textoEstado de otra clave | Muerta | X.111, X.112 |
+| M10 | modelo con las seis claves de una etapa en otro orden | Muerta | X.111 |
+| M11 | modelo con las etapas de un grupo en orden inverso | Muerta | X.111, X.112 |
+| M12 | modelo con un grupo menos | Muerta | X.111, X.112 |
+| M13 | modelo con un grupo de más | Muerta | X.111 |
+| M14 | modelo con el estado sin objetoPE | Muerta | X.111 |
+| M15 | modelo sin el número en la etapa | Muerta | X.111, X.112 |
+| M16 | modelo con la sigla en el nombre | Muerta | X.111 |
+| M17 | modelo que modifica la lista de entrada | Muerta | X.111 |
+| M18 | modelo con el grupo guardado en minúsculas | Muerta | X.111 |
+| M19 | modelo con actual que acepta etapaActiva como texto | Muerta | X.111 |
+| M20 | modelo con delGrupo compartido entre grupos | Muerta | X.111, X.112 |
+| R01 | raíz con otra clase | Muerta | X.111, X.112 |
+| R02 | raíz sin role | Muerta | X.111 |
+| R03 | raíz con otro role | Muerta | X.111 |
+| R04 | raíz sin aria-label | Muerta | X.111 |
+| R05 | raíz con otro aria-label | Muerta | X.111 |
+| R06 | raíz con los atributos en otro orden | Muerta | X.111 |
+| R07 | grupo sin data-grupo | Muerta | X.111 |
+| R08 | grupo con otra clase | Muerta | X.111 |
+| R09 | grupo sin h3 | Muerta | X.111 |
+| R10 | h3 con otro texto | Muerta | X.111 |
+| R11 | h3 como h4 | Muerta | X.111 |
+| R12 | botón sin type | Muerta | X.111 |
+| R13 | botón con otro data-accion | Muerta | X.111, X.112 |
+| R14 | botón con la sigla en data-etapa | Muerta | X.111, X.112 |
+| R15 | botón sin data-estado | Muerta | X.111, X.112 |
+| R16 | botón con aria-current true en todos | Muerta | X.111, X.112 |
+| R17 | botón sin aria-current cuando es false | Muerta | X.111, X.112 |
+| R18 | botón con aria-current booleano | Muerta | X.111, X.112 |
+| R19 | botón con disabled en las etapas vacías | Muerta | X.111 |
+| R20 | botón con los atributos en otro orden | Muerta | X.111 |
+| R21 | botón con otra clase | Muerta | X.111 |
+| R22 | span de sigla y de nombre intercambiados | Muerta | X.111 |
+| R23 | span de sigla con otra clase | Muerta | X.111 |
+| R24 | span de nombre con otra clase | Muerta | X.111 |
+| R25 | span de estado con otra clase | Muerta | X.111, X.112 |
+| R26 | span de sigla con el nombre | Muerta | X.111 |
+| R27 | span de nombre con la sigla | Muerta | X.111 |
+| R28 | span de estado con el estado crudo | Muerta | X.111 |
+| R29 | span de estado ausente | Muerta | X.111, X.112 |
+| R30 | un grupo con una etapa de menos | Muerta | X.111, X.112 |
+| R31 | un grupo con la etapa repetida | Muerta | X.111, X.112 |
+| R32 | el recorrido sin los grupos (botones sueltos) | Muerta | X.111 |
+| R33 | recorridoPE sin pasar por el modelo (etapaActiva fija) | Muerta | X.111, X.112 |
+| R34 | recorridoPE con el h3 como último hijo | Muerta | X.111 |
+| S01 | sincronizar reemplaza los nodos | Muerta | X.103, X.111, X.112 |
+| S02 | sincronizar sin actualizar data-estado | Muerta | X.111, X.112 |
+| S03 | sincronizar sin actualizar aria-current | Muerta | X.111, X.112 |
+| S04 | sincronizar sin actualizar el texto del estado | Muerta | X.111, X.112 |
+| S05 | sincronizar actualiza también la sigla | Muerta | X.111 |
+| S06 | sincronizar actualiza también el nombre | Muerta | X.111 |
+| S07 | sincronizar actualiza también el h3 | Muerta | X.111 |
+| S08 | sincronizar cambia también la clase del botón | Muerta | X.111 |
+| S09 | sincronizar lanza con null | Muerta | X.111 |
+| S10 | sincronizar lanza sin querySelectorAll | Muerta | X.111 |
+| S11 | sincronizar recorre solo diez nodos | Muerta | X.111, X.112 |
+| S12 | sincronizar recorre más de once nodos | Muerta | X.111 |
+| S13 | sincronizar usa [data-accion] como selector | Muerta | X.111 |
+| S14 | sincronizar toma el estado del vecino | Muerta | X.111, X.112 |
+| S15 | sincronizar lanza cuando querySelector devuelve null | Muerta | X.111 |
+| S16 | sincronizar con aria-current como booleano | Equivalente: setAttribute convierte el valor a texto, así que true y "true" (y false y "false") dejan el mismo atributo | Ninguna |
+| S17 | sincronizar lanza sin querySelector en el botón | Muerta | X.111 |
+| S18 | sincronizar devuelve un valor | Muerta | X.111 |
+| S19 | sincronizar con la etapa activa del vecino | Muerta | X.111, X.112 |
+| S20 | sincronizar con el texto del vecino | Muerta | X.111, X.112 |
+| S21 | sincronizar sin comprobar que querySelectorAll devuelva algo | Muerta | X.111 |
+| B01 | formularioPE devuelve un solo nodo | Muerta | X.112 |
+| B02 | formularioPE con el cuerpo sin data-etapa-activa | Muerta | X.112 |
+| B03 | formularioPE con la etapa activa sin normalizar | Muerta | X.112 |
+| B04 | formularioPE sin el párrafo pendiente | Muerta | X.112 |
+| B05 | formularioPE con otro texto | Muerta | X.112 |
+| B06 | formularioPE con el párrafo de otra clase | Muerta | X.112 |
+| B07 | formularioPE lanza con datos undefined | Muerta | X.112 |
+| B08 | formularioPE con estadoLocal con datos en lugar de datos.PE | Muerta | X.112 |
+| B09 | formularioPE con el cuerpo de otra clase | Muerta | X.112 |
+| B10 | formularioPE con el cuerpo antes del recorrido | Muerta | X.112 |
+| B11 | formularioPE con la etapa activa fija en 1 | Muerta | X.112 |
+| B12 | formularioPE con las etapas de la limpia | Muerta | X.112 |
+| B13 | formularioPE con un párrafo por etapa extra | Muerta | X.112 |
+| W01 | evaluarMatriz con estado vacia | Muerta | X.103, X.112, X.113 |
+| W02 | evaluarMatriz sin resultado | Muerta | X.103, X.112, X.113 |
+| W03 | evaluarMatriz con estado invalida | Muerta | X.103, X.112, X.113 |
+| W04 | evaluarMatriz con evaluarPE(estadoVacio()) | Muerta | X.103, X.112, X.113 |
+| W05 | evaluarMatriz con errores no vacíos | Muerta | X.103, X.112, X.113 |
+| W06 | renderFormulario sin el caso de PE | Muerta | X.112, X.113 |
+| W07 | renderFormulario con el caso de PE apuntando a formularioPI | Muerta | X.103, X.112, X.113 |
+| W08 | renderFormulario con el caso de PE vacío | Muerta | X.112, X.113 |
+| W09 | renderFormulario con el caso de PE antes del de PI | Muerta | X.113 |
+| W10 | renderFormulario con el caso de PE que usa estado.datos | Muerta | X.112, X.113 |
+| W11 | actualizarMatriz sin la línea de PE | Muerta | X.112, X.113 |
+| W12 | actualizarMatriz sin comprobar evaluacion.resultado | Muerta | X.113 |
+| W13 | actualizarMatriz con seccionDe PI | Muerta | X.112, X.113 |
+| W14 | actualizarMatriz con una etapa activa fija | Muerta | X.112, X.113 |
+| W15 | actualizarMatriz con un resultado equivocado | Muerta | X.112, X.113 |
+| W16 | actualizarMatriz que lee las etapas de la evaluación anterior (sin etapas) | Muerta | X.112, X.113 |
+| W17 | actualizarMatriz con la etapa activa de otro estado | Muerta | X.112, X.113 |
+| W18 | actualizarMatriz con la línea de PE solo si es la matriz activa | Muerta | X.112, X.113 |
+| W19 | etapaPE sin guardarEstado | Muerta | X.112, X.113 |
+| W20 | etapaPE sin renderFormulario | Muerta | X.112, X.113 |
+| W21 | etapaPE sin actualizarMatriz | Muerta | X.113 |
+| W22 | etapaPE sin asignar estado | Muerta | X.112, X.113 |
+| W23 | etapaPE sin Number() | Muerta | X.112, X.113 |
+| W24 | etapaPE con otro nombre en dataset | Muerta | X.112, X.113 |
+| W25 | etapaPE guardando antes de asignar | Muerta | X.112, X.113 |
+| W26 | etapaPE colocado después de exportar | Muerta | X.113 |
+| W27 | etapaPE con otro nombre de acción | Muerta | X.112, X.113 |
+| W28 | etapaPE redibuja otra matriz | Muerta | X.113 |
+| W29 | etapaPE que cae en exportar (sin break) | Muerta | X.113 |
+| S30 | CSS: la línea 1 ausente | Muerta | X.113 |
+| S31 | CSS: la línea 2 ausente | Muerta | X.113 |
+| S32 | CSS: la línea 3 ausente | Muerta | X.113 |
+| S33 | CSS: la línea 4 ausente | Muerta | X.113 |
+| S34 | CSS: la línea 5 ausente | Muerta | X.113 |
+| S35 | CSS: la línea 6 ausente | Muerta | X.113 |
+| S36 | CSS: la línea 7 ausente | Muerta | X.113 |
+| S37 | CSS: la línea 8 ausente | Muerta | X.113 |
+| S38 | CSS: la línea 9 ausente | Muerta | X.113 |
+| S39 | CSS: la línea 10 ausente | Muerta | X.113 |
+| S40 | CSS: la línea 11 ausente | Muerta | X.113 |
+| S41 | CSS: la línea 12 ausente | Muerta | X.113 |
+| S42 | CSS: la regla de .recorrido-pe con otro gap | Muerta | X.113 |
+| S43 | CSS: el color de con datos cambiado | Muerta | X.113 |
+| S44 | CSS: el color de con avisos cambiado | Muerta | X.113 |
+| S45 | CSS: la etapa activa con fondo distinto | Muerta | X.113 |
+| S46 | CSS: .grupo-pe con otro borde | Muerta | X.113 |
+| S47 | CSS: la regla de .etapa-pe con otro ancho | Muerta | X.113 |
+| W30 | el bloque puro movido después de quitarElemento | Muerta | X.102, X.109, X.113 |
+| W31 | el bloque de la Vista movido después de quitarElemento | Muerta | X.109, X.113 |
+| W32 | el bloque de CSS movido después de </style> | Muerta | X.113 |
+| W33 | despacharEvento con el caso etapaPE después del de agregar | Muerta | X.112, X.113 |
+| W34 | el marcador del bloque puro con otro texto | Muerta | X.109, X.113 |
+| W35 | el marcador del bloque de la Vista con otro texto | Muerta | X.109, X.113 |
+| W36 | la línea provisional de evaluarMatriz vuelve | Muerta | X.103, X.112, X.113 |
+| W37 | el comentario de evaluarMatriz con el texto antiguo | Muerta | X.113 |
+
+Contraste adicional (H10). Antes de escribir el código nuevo de `index.html` se escribió, en un directorio temporal fuera del repositorio, un script con una referencia propia de `estadoEtapasPE`, `evaluarPE` (que llama al Validador y al Motor como cajas negras), `etapaActivaPE`, `elegirEtapaPE` y `modeloRecorridoPE`, escrita solo desde CD66 a CD75 y desde las reglas del prompt, sin leer el código ni X.104 a X.113. Se escribió antes de implementar y no se ajustó después: la única corrección fue de su propio arnés (una expresión del detalle de las diferencias que lanzaba con `undefined`), no de la referencia. Después de implementar se corrieron 34000 combinaciones al azar con semilla fija, comparadas por JSON, y no hubo ninguna diferencia: `estadoEtapasPE` 12000 combinaciones (con Partes A válidas, avisos sintéticos, estados finales de todo tipo y entradas que no son objetos), `evaluarPE` 8000 Partes A válidas y 4000 dañadas (las cuatro familias de daño de `peValido`), `elegirEtapaPE` 4000 (comprobando también la identidad, el compartir por referencia y que lo recibido no cambia), `etapaActivaPE` 4000 y `modeloRecorridoPE` 2000. En las 12000 combinaciones de `estadoEtapasPE` los estados de las etapas se repartieron entre 43622 vacías, 55347 con datos y 33031 con avisos, y de las 4000 Partes A dañadas 3513 las rechazó `peValido`. Ninguna entrada cambió. Este contraste es distinto del de X.109, que trae su propia referencia dentro de las pruebas.
+
+Lo que no se pudo comprobar. El DOM de las pruebas es simulado: el clic y el dibujo del recorrido en un navegador real son del plan manual de la Construction III. No hubo corrida en las cuatro zonas horarias porque este bloque no usa fechas. Tampoco se probó `exportarActiva` con PE: con `evaluarMatriz("PE")` devolviendo "ok", esa función ya no se detendría en el aviso "Complete los datos antes de exportar." y llamaría al Exportador sin resultado de PE, pero el botón de exportar queda deshabilitado en PE (X.103 y X.112) y por eso no se llega a ella desde la interfaz.
+
+Escaneos. X.109 escanea el bloque puro y el de la Vista (sin `forEach`, `map`, `filter`, `some`, `every` ni `reduce`, sin `this`, sin el documento, el almacenamiento, el reloj ni el azar, sin `.sort`, `.reverse` ni `.splice`, sin nombrar a `Persistencia`, a la Vista ni a `MotorGraficos` en el bloque puro, y con solo `evaluarPE` llamando al Validador y al Motor). X.102 sigue escaneando `quitarElemento` y no ve el código nuevo, que está antes de su comentario inicial. X.113 comprueba que cada ancla aparece una sola vez y en su orden.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Este bloque no agrega puntos numerados. Agrega las letras (u) y (v) al punto 33 (que una marca guardada huérfana del FLOR o de los alineamientos cuente como dato, y que un renglón vacío deje la etapa "con avisos"), resuelve el punto 38 (`evaluarPE` devuelve un objeto plano con ocho claves, CD67), refina el punto 35 (`evaluarPE` y `quitarElemento` quedan definitivas; `formularioPE(datos)` y `recorridoPE(etapas, etapaActiva)` son funciones nuevas que CD16 no nombra, con parámetros fijados por X.111 y X.112; las otras ocho funciones de CD16 siguen provisionales) y deja abiertos los demás. El punto 32 sigue abierto: A11 se lee solo de `estadoFinal` y los avisos de la hoja "finales" no cuentan para el estado de la etapa.
