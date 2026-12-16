@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -11888,7 +11888,7 @@ prueba('X.120', 'El árbol de A1 y de A2 con un DOM simulado (CD77 a CD79)', (es
   exactoPI(esperar, [c1.className, c1.hijos.length, c1.hijos[0].atributos['data-pe-pantalla']], ['etapa-pe-cuerpo', 1, 'objetivosGenerales'], '(f) con la limpia el cuerpo tiene la pantalla de A1');
   const c2 = cuerpoDe(conParteA((pa) => { pa.etapaActiva = 2; }));
   exactoPI(esperar, [c2.hijos.length, c2.hijos[0].atributos['data-pe-pantalla']], [1, 'identidad'], '(f) con etapaActiva 2 el cuerpo tiene la pantalla de A2');
-  [5, 6, 11].forEach((n) => {
+  [8, 9, 11].forEach((n) => {
     const c = cuerpoDe(conParteA((pa) => { pa.etapaActiva = n; }));
     exactoPI(esperar, [c.hijos.length, c.hijos[0].etiqueta, c.hijos[0].className, c.hijos[0].textContent], [1, 'p', 'pendiente', app.TEXTO_ETAPA_SIN_PANTALLA_PE], '(f) con etapaActiva ' + n + ' el único hijo es el párrafo pendiente');
   });
@@ -12067,8 +12067,8 @@ prueba('X.121', 'La Vista de A1 y A2: clics, escritura sin redibujar, fecha en e
   guardadoIgual('(g) tras borrar');
   exactoPI(esperar, [seccion.querySelectorAll('.pe-valor').every((n) => n.atributos.value === ''), controlesPE(formulario(), 'etiqueta').map((n) => n.atributos.value), botonEtapa(2).atributos['data-estado']], [true, ['Institución o empresa:', 'Cargo 1:', 'Cargo 2:', 'Cargo 3:'], 'vacia'], '(g) todos los valores vacíos, las etiquetas por defecto y A2 vacía');
   // (h) Cambio de etapa.
-  clicPE(app, seccion, botonEtapa(5));
-  exactoPI(esperar, [formulario().hijos[1].hijos.length, formulario().hijos[1].hijos[0].className], [1, 'pendiente'], '(h) la etapa 5 muestra el párrafo pendiente');
+  clicPE(app, seccion, botonEtapa(8));
+  exactoPI(esperar, [formulario().hijos[1].hijos.length, formulario().hijos[1].hijos[0].className], [1, 'pendiente'], '(h) la etapa 8 muestra el párrafo pendiente');
   clicPE(app, seccion, botonEtapa(1));
   exactoPI(esperar, [pantalla().atributos['data-pe-pantalla'], seccion.querySelectorAll('.pe-renglon').length], ['objetivosGenerales', 0], '(h) volver a la etapa 1 muestra A1 sin renglones');
   // (i) Ningún paso escribió un aviso de guardado.
@@ -12219,7 +12219,7 @@ prueba('X.123', 'Anclas del código y del CSS de A1 y A2 y líneas existentes ca
   const comentarioNuevo = '    // ni reemplazar ningún nodo. Ningún botón se deshabilita (D8). formularioPE devuelve el recorrido y, debajo, la pantalla de A1 o de A2, o el texto de las etapas sin pantalla.';
   const lineasFormulario = [
     '      const resultado = evaluarPE(estadoLocal);',
-    "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];",
+    "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];",
     '      return ['
   ].join('\n');
   const lineasCambiadas = [
@@ -13083,7 +13083,7 @@ prueba('X.132', 'El árbol de A3 y A4 con un DOM simulado (CD88)', (esperar) => 
     const f = cuerpoDe(etapa);
     exactoPI(esperar, [f.length, f[1].className, f[1].hijos.length, f[1].hijos[0].atributos['data-pe-pantalla'], f[0].querySelectorAll('[data-etapa]').length], [2, 'etapa-pe-cuerpo', 1, nombre, 11], '(e) con la etapa ' + etapa + ' el cuerpo muestra la pantalla ' + nombre);
   });
-  [5, 6, 11].forEach((etapa) => {
+  [8, 9, 11].forEach((etapa) => {
     const f = cuerpoDe(etapa);
     exactoPI(esperar, [f[1].hijos.length, f[1].hijos[0].etiqueta, f[1].hijos[0].className, f[1].hijos[0].textContent], [1, 'p', 'pendiente', app8.TEXTO_ETAPA_SIN_PANTALLA_PE], '(e) con la etapa ' + etapa + ' el único hijo es el párrafo pendiente');
   });
@@ -13253,8 +13253,8 @@ prueba('X.133', 'La Vista de A3 y A4: escritura sin redibujar, semáforo dibujad
   escribirControlPE(app, control('peso', { 'data-indice': '0' }), '0.5');
   escribirControlPE(app, control('clasificacion', { 'data-indice': '0' }), '4');
   exactoPI(esperar, grafico().hijos.length, 1, '(g) con Misión evaluada el semáforo está dibujado');
-  clicPE(app, seccion, botonEtapa(5));
-  exactoPI(esperar, [formulario().hijos[1].hijos.length, formulario().hijos[1].hijos[0].className, grafico().hijos.length], [1, 'pendiente', 0], '(g) la etapa 5 muestra el párrafo pendiente y vacía el gráfico');
+  clicPE(app, seccion, botonEtapa(8));
+  exactoPI(esperar, [formulario().hijos[1].hijos.length, formulario().hijos[1].hijos[0].className, grafico().hijos.length], [1, 'pendiente', 0], '(g) la etapa 8 muestra el párrafo pendiente y vacía el gráfico');
   clicPE(app, seccion, botonEtapa(3));
   exactoPI(esperar, [pantalla().atributos['data-pe-pantalla'], filas().length, grafico().hijos.length], ['mision', 10, 1], '(g) volver a la etapa 3 muestra Misión con diez filas y el semáforo dibujado');
   clicPE(app, seccion, botonEtapa(1));
@@ -13413,7 +13413,7 @@ prueba('X.134', 'Anclas del código y del CSS de A3 y A4, líneas existentes cam
   const marcaVista7 = '    // PE: A1 y A2, la Vista: las pantallas, la fecha en el lugar y las acciones (Construction II, séptimo bloque; CD79, CD80 y CD82).';
   const marcaPuro7 = '    // PE: A1 y A2, funciones puras: agregar, escribir, borrar, acción con confirmación y modelo de las pantallas (Construction II, séptimo bloque; CD77 a CD81).';
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
+  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
   const lineaFormularioVieja = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
   const lineaIdentidad = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarIdentidadPE(seccionDe('PE'), parteADeEstadoPE(estado), evaluacion.resultado.advertencias.informacion);";
   const lineaEvaluacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));";
@@ -13536,6 +13536,1057 @@ prueba('X.134', 'Anclas del código y del CSS de A3 y A4, líneas existentes cam
   // (j) El cuerpo de dibujarSemaforo.
   const cuerpoSemaforo = sinComentarios(restoSemaforo.slice(0, restoSemaforo.indexOf('\n      }\n    };')));
   esperar(cuerpoSemaforo.includes("document.querySelector('#matriz-pe .grafico')") && cuerpoSemaforo.includes('replaceChildren()'), "(j) dibujarSemaforo busca el contenedor con document.querySelector('#matriz-pe .grafico') y lo vacía con replaceChildren()");
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, noveno bloque: las pantallas A5 (Valores), A6 (EFI) y A7 (EFE) y el Resumen de variables (pruebas X.135 a X.145). Cargador propio: los cargadores anteriores no cambian.
+// ---------------------------------------------------------------------------
+function cargarAppListaPE(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, Persistencia, Vista, MotorGraficos, estadoVacio, quitarElemento, evaluarPE, formularioPE, actualizarMatriz, parteADeEstadoPE, MAXIMO_VALORES_PE, MAXIMO_FACTORES_PE, TEXTOS_LISTA_PE, HOJAS_LISTA_PE, ACCIONES_LISTA_PE, ETIQUETAS_SEMAFORO_EFE_PE, SIMBOLOS_VALOR_PE, TIPOS_FACTOR_PE, LISTAS_RESUMEN_PE, reglaListaPE, hojaListaDeEtapaPE, filaVaciaPE, agregarFilaPE, escribirFilaPE, escribirPesosListaPE, accionListaPE, textoAvisoListaPE, modeloListaPE, modeloResumenPE, pantallaListaPE, nodosEntradasPE, resultadosVariables, formularioDiagnosticoPE, modeloActivoListaPE, sincronizarListaPE, sincronizarResumenPE, ejecutarProrratearListaPE, ejecutarAccionListaPE, alEscribirListaPE, fijarEstado: (nuevo) => { estado = nuevo; }, leerEstado: () => estado });',
+    contexto
+  );
+  // El contexto de vm viaja con la interfaz: una prueba le asigna document después de cargar, y así arrancar no corre.
+  return Object.assign({ contexto }, interfaz);
+}
+const app9 = cargarAppListaPE();
+
+const facPE = (id, descripcion, peso, clasificacion) => ({ id, descripcion, peso, clasificacion });
+const valPE = (id, nombre, descripcion, calificacion) => ({ id, nombre, descripcion, calificacion });
+const EFI10PE = () => [facPE(1, 'F1', '0.20', '4'), facPE(2, 'F2', '0.15', '3'), facPE(3, 'F3', '0.25', '2'), facPE(4, 'F4', '0.20', '1'), facPE(5, 'F5', '0.20', '4')];
+const EFE11PE = () => [facPE(6, 'X1', '0.5', '2'), facPE(7, 'X2', '0.3', '4'), facPE(8, 'X3', '0.2', '1')];
+const VALORES9PE = () => [valPE(9, 'Respeto', 'Trato digno', '3'), valPE(10, 'Innovación', 'Mejora continua', '5'), valPE(11, 'Honestidad', 'Decir la verdad', '2')];
+const estadoDiagPE = (extra) => conParteAPE(modificarPE((pa) => { pa.valores.lista = VALORES9PE(); pa.efi.factores = EFI10PE(); pa.efe.factores = EFE11PE(); pa.siguienteId = 12; if (extra) extra(pa); }));
+const estadoListaPE = (hoja, filas, extra) => conParteAPE(modificarPE((pa) => { if (hoja === 'valores') pa.valores.lista = filas; else pa[hoja].factores = filas; pa.siguienteId = filas.length + 1; if (extra) extra(pa); }));
+const modeloDeListaPE = (estado, hoja) => {
+  const evaluacion = app9.evaluarPE(estado);
+  return app9.modeloListaPE(estado.datos.PE.parteA, hoja, evaluacion.hojas[hoja], evaluacion.advertencias[hoja]);
+};
+const resumenDeVariablesPE = (estado) => {
+  const evaluacion = app9.evaluarPE(estado);
+  return app9.modeloResumenPE(estado.datos.PE.parteA, evaluacion.variables).listas.map((l) => [l.encabezado, l.entradas.map((e) => e.texto)]);
+};
+const INVALIDOS_LISTA_PE = ['criterios', 'mision', '', null, undefined, 5, {}, [], true, 'constructor', '__proto__', 'toString', 'hasOwnProperty'];
+const controlesListaPE = (raiz, columna, extra) => raiz.querySelectorAll('[data-pe-lista]').filter((n) => n.atributos['data-pe-columna'] === columna && Object.keys(extra || {}).every((k) => n.atributos[k] === extra[k]));
+function montarListaPE(estadoInicial, respuesta) {
+  const almacen = crearAlmacenPE();
+  const registro = registroPE(respuesta === undefined ? true : respuesta);
+  const app = cargarAppListaPE({ localStorage: almacen, confirm: registro.confirmar });
+  const documento = documentoGraficoPE();
+  app.contexto.document = documento;
+  const seccion = documento.getElementById('matriz-pe');
+  const m = { app, almacen, registro, seccion };
+  m.formulario = () => seccion.querySelector('.formulario');
+  m.pantalla = () => m.formulario().hijos[1].hijos[0];
+  m.resumen = () => m.formulario().hijos[1].hijos[1];
+  m.grafico = () => seccion.querySelector('.grafico');
+  m.dato = (clave) => seccion.querySelectorAll('[data-dato]').filter((n) => n.atributos['data-dato'] === clave)[0].textContent;
+  m.sem = () => [seccion.querySelector('.pe-semaforo-etiqueta').textContent, seccion.querySelector('.pe-semaforo-color').textContent];
+  m.guardado = () => JSON.parse(almacen.datos['mtx.estado']).datos.PE.parteA;
+  m.parteA = () => app.leerEstado().datos.PE.parteA;
+  m.etiquetaSvg = () => (m.grafico().hijos.length === 0 ? null : m.grafico().hijos[0].atributos['aria-label']);
+  m.mensaje = () => seccion.querySelector('.pe-mensaje');
+  m.control = (columna, extra) => controlesListaPE(m.pantalla(), columna, extra)[0];
+  m.filas = () => seccion.querySelectorAll('.pe-fila');
+  m.celdas = (clase) => seccion.querySelectorAll('.' + clase).map((n) => n.textContent);
+  m.clic = (accion, extra) => clicPE(app, seccion, botonesPE(m.formulario(), accion, extra)[0]);
+  m.escribir = (nodo, valor, tipo) => escribirControlPE(app, nodo, valor, tipo);
+  m.resumenTextos = () => seccion.querySelectorAll('.pe-resumen-lista').map((n) => [n.hijos[0].textContent, n.hijos[1].hijos.map((h) => h.textContent)]);
+  app.fijarEstado(estadoInicial);
+  app.Vista.renderFormulario('PE');
+  app.actualizarMatriz('PE');
+  return m;
+}
+const FLOR38PE = (pa) => {
+  pa.objetivosEstrategicos = [{ id: 12, texto: 'OE1' }, { id: 13, texto: 'OE2' }, { id: 14, texto: 'OE3' }, { id: 15, texto: 'OE4' }];
+  pa.siguienteId = 16;
+  pa.flor = { 12: [1, 4, 5, 6, 7], 13: [2, 7], 14: [], 15: [3] };
+  pa.efi.votos = [[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]];
+};
+const CONFIRMAR_VALOR_PE = '¿Está seguro que desea eliminar el Valor?';
+const CONFIRMAR_FACTOR_PE = '¿Está seguro que desea eliminar el Factor?';
+
+prueba('X.135', 'Constantes de A5, A6 y A7: los máximos, los textos, las hojas, las acciones, las etiquetas y los ayudantes (CD96 a CD98 y CD100)', (esperar) => {
+  // (a) Los máximos.
+  exactoPI(esperar, [app9.MAXIMO_VALORES_PE, app9.MAXIMO_FACTORES_PE], [20, 50], '(a) los dos máximos');
+  // (b) Los textos.
+  exactoPI(esperar, JSON.stringify(app9.TEXTOS_LISTA_PE), '{"confirmarEliminarValor":"¿Está seguro que desea eliminar el Valor?","confirmarEliminarFactor":"¿Está seguro que desea eliminar el Factor?","maximoValores":"Se llegó al número máximo de Valores","maximoFactores":"Se llegó al número máximo de Factores","sinDescripcion":"sin descripción"}', '(b) JSON de TEXTOS_LISTA_PE');
+  exactoPI(esperar, Object.isFrozen(app9.TEXTOS_LISTA_PE), true, '(b) TEXTOS_LISTA_PE está congelado');
+  // (c) Las hojas.
+  const HOJAS_JSON = '{"valores":{"etapa":5,"titulo":"Valores","lista":"lista","tipoQuitar":"valor","maximo":20,"confirmacion":"¿Está seguro que desea eliminar el Valor?","mensajeMaximo":"Se llegó al número máximo de Valores","columna":"Valores","conPesos":false,"botonAgregar":"+ Agregar valor","botonQuitar":"− Quitar el último valor","prefijoSemaforo":null},"efi":{"etapa":6,"titulo":"EFI","lista":"factores","tipoQuitar":"factorEFI","maximo":50,"confirmacion":"¿Está seguro que desea eliminar el Factor?","mensajeMaximo":"Se llegó al número máximo de Factores","columna":"Factores Internos Claves","conPesos":true,"botonAgregar":"+ Agregar factor","botonQuitar":"− Quitar el último factor","prefijoSemaforo":"ORGANIZACIÓN CON"},"efe":{"etapa":7,"titulo":"EFE","lista":"factores","tipoQuitar":"factorEFE","maximo":50,"confirmacion":"¿Está seguro que desea eliminar el Factor?","mensajeMaximo":"Se llegó al número máximo de Factores","columna":"Factores Externos Claves","conPesos":true,"botonAgregar":"+ Agregar factor","botonQuitar":"− Quitar el último factor","prefijoSemaforo":"ORGANIZACIÓN CON"}}';
+  exactoPI(esperar, JSON.stringify(app9.HOJAS_LISTA_PE), HOJAS_JSON, '(c) JSON de HOJAS_LISTA_PE');
+  exactoPI(esperar, [Object.isFrozen(app9.HOJAS_LISTA_PE), Object.isFrozen(app9.HOJAS_LISTA_PE.valores), Object.isFrozen(app9.HOJAS_LISTA_PE.efi), Object.isFrozen(app9.HOJAS_LISTA_PE.efe)], [true, true, true, true], '(c) el objeto y cada una de las tres hojas están congelados');
+  esperar(app9.HOJAS_LISTA_PE.valores.confirmacion === app9.TEXTOS_LISTA_PE.confirmarEliminarValor && app9.HOJAS_LISTA_PE.efi.confirmacion === app9.TEXTOS_LISTA_PE.confirmarEliminarFactor && app9.HOJAS_LISTA_PE.efe.confirmacion === app9.TEXTOS_LISTA_PE.confirmarEliminarFactor, '(c) la confirmación de cada hoja es la de TEXTOS_LISTA_PE');
+  esperar(app9.HOJAS_LISTA_PE.valores.maximo === app9.MAXIMO_VALORES_PE && app9.HOJAS_LISTA_PE.efi.maximo === app9.MAXIMO_FACTORES_PE && app9.HOJAS_LISTA_PE.efe.maximo === app9.MAXIMO_FACTORES_PE, '(c) el máximo de cada hoja es el de su constante');
+  // (d) Las acciones.
+  exactoPI(esperar, [JSON.stringify(app9.ACCIONES_LISTA_PE), Object.isFrozen(app9.ACCIONES_LISTA_PE), Object.prototype.hasOwnProperty.call(app9.ACCIONES_LISTA_PE, 'prorratearListaPE')], ['{"agregarListaPE":"agregar","quitarListaPE":"quitar","eliminarListaPE":"eliminar"}', true, false], '(d) ACCIONES_LISTA_PE, congelada y sin prorratearListaPE');
+  // (e) Las etiquetas de EFE.
+  exactoPI(esperar, [JSON.stringify(app9.ETIQUETAS_SEMAFORO_EFE_PE), Object.isFrozen(app9.ETIQUETAS_SEMAFORO_EFE_PE)], ['{"limitacionesMayores":"RIESGOS MAYORES","limitacionesMenores":"RIESGOS MENORES","fortalezasMenores":"OPORTUNIDADES MENORES","fortalezasMayores":"OPORTUNIDADES MAYORES"}', true], '(e) ETIQUETAS_SEMAFORO_EFE_PE, congelada');
+  // (f) Los símbolos.
+  exactoPI(esperar, [JSON.stringify(app9.SIMBOLOS_VALOR_PE), Object.isFrozen(app9.SIMBOLOS_VALOR_PE), Object.isFrozen(app9.SIMBOLOS_VALOR_PE.JJ)], ['{"JJ":{"texto":"Muy alto","color":"azul"},"J":{"texto":"Alto","color":"verde"},"K":{"texto":"Medio","color":"amarillo"},"L":{"texto":"Bajo","color":"rojo"}}', true, true], '(f) SIMBOLOS_VALOR_PE, congelada con su elemento JJ');
+  // (g) Los tipos.
+  exactoPI(esperar, [JSON.stringify(app9.TIPOS_FACTOR_PE), Object.isFrozen(app9.TIPOS_FACTOR_PE)], ['{"F":"Fortaleza","L":"Limitación","O":"Oportunidad","R":"Riesgo"}', true], '(g) TIPOS_FACTOR_PE, congelada');
+  // (h) Las listas del Resumen.
+  exactoPI(esperar, [JSON.stringify(app9.LISTAS_RESUMEN_PE), Object.isFrozen(app9.LISTAS_RESUMEN_PE), Object.isFrozen(app9.LISTAS_RESUMEN_PE[0])], ['[{"clave":"fortalezas","titulo":"FORTALEZAS","hoja":"efi"},{"clave":"limitaciones","titulo":"LIMITACIONES","hoja":"efi"},{"clave":"oportunidades","titulo":"OPORTUNIDADES","hoja":"efe"},{"clave":"riesgos","titulo":"RIESGOS","hoja":"efe"}]', true, true], '(h) LISTAS_RESUMEN_PE, congelada con su primer elemento');
+  // (i) reglaListaPE.
+  esperar(app9.reglaListaPE('valores') === app9.HOJAS_LISTA_PE.valores && app9.reglaListaPE('efi') === app9.HOJAS_LISTA_PE.efi && app9.reglaListaPE('efe') === app9.HOJAS_LISTA_PE.efe, '(i) reglaListaPE da la configuración de cada hoja');
+  INVALIDOS_LISTA_PE.forEach((v) => exactoPI(esperar, app9.reglaListaPE(v), null, '(i) reglaListaPE(' + String(JSON.stringify(v)) + ') es null'));
+  // (j) hojaListaDeEtapaPE.
+  exactoPI(esperar, [app9.hojaListaDeEtapaPE(5), app9.hojaListaDeEtapaPE(6), app9.hojaListaDeEtapaPE(7)], ['valores', 'efi', 'efe'], '(j) las etapas 5, 6 y 7');
+  [1, 2, 3, 4, 8, 11, 0, -5, 5.5, '5', '6', '7', null, undefined, NaN, true, []].forEach((v) => exactoPI(esperar, app9.hojaListaDeEtapaPE(v), null, '(j) hojaListaDeEtapaPE(' + String(JSON.stringify(v)) + ', ' + typeof v + ') es null'));
+  // (k) filaVaciaPE.
+  exactoPI(esperar, JSON.stringify(app9.filaVaciaPE('valores', 7)), '{"id":7,"nombre":"","descripcion":"","calificacion":""}', '(k) la fila vacía de Valores');
+  exactoPI(esperar, JSON.stringify(app9.filaVaciaPE('efi', 8)), '{"id":8,"descripcion":"","peso":"","clasificacion":""}', '(k) la fila vacía de EFI');
+  exactoPI(esperar, JSON.stringify(app9.filaVaciaPE('efe', 9)), '{"id":9,"descripcion":"","peso":"","clasificacion":""}', '(k) la fila vacía de EFE');
+});
+
+prueba('X.136', 'modeloListaPE: la forma, PA.9, PA.10, PA.11, PA.12, PA.37 y PA.38 (CD98 y CD99)', (esperar) => {
+  // (a) PA.9, Valores.
+  const mA = modeloDeListaPE(estadoDiagPE(), 'valores');
+  exactoPI(esperar, Object.keys(mA), ['hoja', 'titulo', 'tituloColumna', 'conPesos', 'botonAgregar', 'botonQuitar', 'cuenta', 'maximo', 'puedeAgregar', 'puedeQuitar', 'encabezado', 'renglones', 'umbrales', 'semaforo', 'avisos'], '(a) las claves del modelo');
+  exactoPI(esperar, [mA.hoja, mA.titulo, mA.tituloColumna, mA.conPesos, mA.botonAgregar, mA.botonQuitar, mA.cuenta, mA.maximo, mA.puedeAgregar, mA.puedeQuitar, mA.umbrales, mA.semaforo, mA.avisos], ['valores', 'Valores', 'Valores (3)', false, '+ Agregar valor', '− Quitar el último valor', 3, 20, true, true, [], null, []], '(a) los campos del modelo de Valores');
+  exactoPI(esperar, JSON.stringify(mA.encabezado), '{"cuenta":"Valores: 3 de 20","participantes":"Participantes: 0"}', '(a) el encabezado de Valores');
+  exactoPI(esperar, JSON.stringify(mA.renglones), '[{"numero":1,"id":9,"nombre":"Respeto","descripcion":"Trato digno","calificacion":"3","simbolo":"K","etiquetaSimbolo":"K Medio","colorSimbolo":"amarillo","promedio":"","avisos":[]},{"numero":2,"id":10,"nombre":"Innovación","descripcion":"Mejora continua","calificacion":"5","simbolo":"JJ","etiquetaSimbolo":"JJ Muy alto","colorSimbolo":"azul","promedio":"","avisos":[]},{"numero":3,"id":11,"nombre":"Honestidad","descripcion":"Decir la verdad","calificacion":"2","simbolo":"L","etiquetaSimbolo":"L Bajo","colorSimbolo":"rojo","promedio":"","avisos":[]}]', '(a) los renglones de Valores');
+  const mA2 = modeloDeListaPE(estadoListaPE('valores', [1, 2, 3, 4, 5].map((c, k) => valPE(k + 1, 'V' + (k + 1), '', String(c)))), 'valores');
+  exactoPI(esperar, mA2.renglones.map((r) => [r.simbolo, r.colorSimbolo]), [['L', 'rojo'], ['L', 'rojo'], ['K', 'amarillo'], ['J', 'verde'], ['JJ', 'azul']], '(a2) los cinco símbolos con su color');
+  const mA3 = modeloDeListaPE(estadoDiagPE((pa) => { pa.valores.votos = [[2, 3, 4], [3, 4, 5]]; }), 'valores');
+  exactoPI(esperar, [mA3.renglones.map((r) => r.promedio), mA3.renglones.map((r) => r.simbolo), mA3.encabezado.participantes], [['2.50', '3.50', '4.50'], ['K', 'JJ', 'L'], 'Participantes: 2'], '(a3) los promedios, los símbolos (de la calificación y no del promedio) y los participantes');
+  // (b) PA.10, EFI.
+  const mB = modeloDeListaPE(estadoDiagPE(), 'efi');
+  exactoPI(esperar, [mB.hoja, mB.titulo, mB.tituloColumna, mB.conPesos, mB.botonAgregar, mB.botonQuitar, mB.cuenta, mB.maximo, mB.puedeAgregar, mB.puedeQuitar, mB.avisos], ['efi', 'EFI', 'Factores Internos Claves (5)', true, '+ Agregar factor', '− Quitar el último factor', 5, 50, true, true, []], '(b) los campos del modelo de EFI');
+  exactoPI(esperar, JSON.stringify(mB.encabezado), '{"cuenta":"Factores: 5 de 50","participantes":"Participantes: 0","sumaPesos":"Suma de pesos: 1.00","total":"Total ponderado: 2.75","promedioPonderado":"Promedio ponderado de los votos: 0.00"}', '(b) el encabezado de EFI');
+  exactoPI(esperar, mB.renglones.map((r) => r.ponderado), ['0.80', '0.45', '0.50', '0.20', '0.80'], '(b) los ponderados');
+  exactoPI(esperar, mB.renglones.map((r) => r.tipo), ['F', 'F', 'L', 'L', 'F'], '(b) los tipos');
+  exactoPI(esperar, mB.renglones.map((r) => r.etiquetaTipo), ['F Fortaleza', 'F Fortaleza', 'L Limitación', 'L Limitación', 'F Fortaleza'], '(b) las etiquetas de tipo');
+  exactoPI(esperar, mB.renglones.map((r) => r.promedio), ['', '', '', '', ''], '(b) sin votos los promedios son vacíos');
+  exactoPI(esperar, [mB.renglones.map((r) => r.numero), mB.renglones.map((r) => r.id)], [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5]], '(b) los números y los id');
+  exactoPI(esperar, JSON.stringify(mB.renglones[0]), '{"numero":1,"id":1,"descripcion":"F1","peso":"0.20","clasificacion":"4","ponderado":"0.80","tipo":"F","etiquetaTipo":"F Fortaleza","promedio":"","avisos":[]}', '(b) el primer renglón completo');
+  exactoPI(esperar, JSON.stringify(mB.umbrales), '[{"color":"rojo","valor":"2.5","efectivo":2.5,"texto":"> 2.50"},{"color":"amarillo","valor":"3","efectivo":3,"texto":"> 3.00"},{"color":"verde","valor":"3.5","efectivo":3.5,"texto":"> 3.50"}]', '(b) los umbrales');
+  exactoPI(esperar, JSON.stringify(mB.semaforo), '{"estado":"evaluado","texto":"ORGANIZACIÓN CON FORTALEZAS MENORES","color":"amarillo","marcador":2.75,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}}', '(b) el semáforo');
+  // (c) PA.11, EFE.
+  const mC = modeloDeListaPE(estadoDiagPE(), 'efe');
+  exactoPI(esperar, [mC.hoja, mC.titulo, mC.tituloColumna, mC.cuenta, mC.renglones.map((r) => r.tipo), mC.renglones.map((r) => r.etiquetaTipo), mC.renglones.map((r) => r.ponderado), mC.renglones.map((r) => r.id)], ['efe', 'EFE', 'Factores Externos Claves (3)', 3, ['R', 'O', 'R'], ['R Riesgo', 'O Oportunidad', 'R Riesgo'], ['1.00', '1.20', '0.20'], [6, 7, 8]], '(c) los campos del modelo de EFE');
+  exactoPI(esperar, JSON.stringify(mC.encabezado), '{"cuenta":"Factores: 3 de 50","participantes":"Participantes: 0","sumaPesos":"Suma de pesos: 1.00","total":"Total ponderado: 2.40","promedioPonderado":"Promedio ponderado de los votos: 0.00"}', '(c) el encabezado de EFE');
+  exactoPI(esperar, JSON.stringify(mC.semaforo), '{"estado":"evaluado","texto":"ORGANIZACIÓN CON RIESGOS MENORES","color":"rojo","marcador":2.4,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}}', '(c) el semáforo de EFE');
+  const palabras = (hoja, clasificacion) => modeloDeListaPE(estadoListaPE(hoja, [facPE(1, 'A', '1', clasificacion)]), hoja).semaforo.texto;
+  exactoPI(esperar, ['1', '3', '3.5', '4'].map((c) => palabras('efe', c)), ['ORGANIZACIÓN CON RIESGOS MAYORES', 'ORGANIZACIÓN CON OPORTUNIDADES MENORES', 'ORGANIZACIÓN CON OPORTUNIDADES MAYORES', 'ORGANIZACIÓN CON OPORTUNIDADES MAYORES'], '(c2) las palabras del semáforo de EFE');
+  exactoPI(esperar, ['1', '3', '3.5', '4'].map((c) => palabras('efi', c)), ['ORGANIZACIÓN CON LIMITACIONES MAYORES', 'ORGANIZACIÓN CON FORTALEZAS MENORES', 'ORGANIZACIÓN CON FORTALEZAS MAYORES', 'ORGANIZACIÓN CON FORTALEZAS MAYORES'], '(c2) las palabras del semáforo de EFI');
+  // (d) PA.12.
+  const mD = modeloDeListaPE(estadoListaPE('efi', EFI10PE().slice(0, 4)), 'efi');
+  exactoPI(esperar, [mD.tituloColumna, mD.renglones.map((r) => r.ponderado), JSON.stringify(mD.encabezado), mD.semaforo.texto, mD.semaforo.color], ['Factores Internos Claves (4)', ['0.80', '0.45', '0.50', '0.20'], '{"cuenta":"Factores: 4 de 50","participantes":"Participantes: 0","sumaPesos":"Suma de pesos: 0.80","total":"Total ponderado: 1.95","promedioPonderado":"Promedio ponderado de los votos: 0.00"}', 'ORGANIZACIÓN CON LIMITACIONES MENORES', 'rojo'], '(d) PA.12: cuatro factores');
+  // (e) PA.38.
+  const mE = modeloDeListaPE(estadoListaPE('efi', [EFI10PE()[0], EFI10PE()[1], EFI10PE()[3], EFI10PE()[4]], (pa) => { pa.efi.votos = [[4, 3, 1, 4], [3, 3, 1, 4]]; }), 'efi');
+  exactoPI(esperar, mE.renglones.map((r) => r.ponderado), ['0.80', '0.45', '0.20', '0.80'], '(e) PA.38: los ponderados');
+  exactoPI(esperar, mE.renglones.map((r) => r.tipo), ['F', 'F', 'L', 'F'], '(e) PA.38: los tipos');
+  exactoPI(esperar, mE.renglones.map((r) => r.promedio), ['3.50', '3.00', '1.00', '4.00'], '(e) PA.38: los promedios');
+  exactoPI(esperar, JSON.stringify(mE.encabezado), '{"cuenta":"Factores: 4 de 50","participantes":"Participantes: 2","sumaPesos":"Suma de pesos: 0.75","total":"Total ponderado: 2.25","promedioPonderado":"Promedio ponderado de los votos: 2.15"}', '(e) PA.38: el encabezado');
+  exactoPI(esperar, mE.semaforo.texto, 'ORGANIZACIÓN CON LIMITACIONES MENORES', '(e) PA.38: el semáforo');
+  // (f) PA.37.
+  const mF = modeloDeListaPE(estadoListaPE('valores', [VALORES9PE()[0], VALORES9PE()[2]], (pa) => { pa.valores.votos = [[2, 4], [3, 5]]; }), 'valores');
+  exactoPI(esperar, [mF.tituloColumna, mF.renglones.map((r) => r.nombre), mF.renglones.map((r) => r.simbolo), mF.renglones.map((r) => r.promedio), mF.encabezado.cuenta], ['Valores (2)', ['Respeto', 'Honestidad'], ['K', 'L'], ['2.50', '4.50'], 'Valores: 2 de 20'], '(f) PA.37: dos valores');
+  // (g) Un EFI sin factores.
+  const mG = modeloDeListaPE(estadoListaPE('efi', []), 'efi');
+  exactoPI(esperar, [JSON.stringify(mG.semaforo), mG.puedeQuitar, mG.puedeAgregar, mG.tituloColumna, mG.renglones], ['{"estado":"sinEvaluar","texto":"sin evaluar","color":null,"marcador":null,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}}', false, true, 'Factores Internos Claves (0)', []], '(g) un EFI sin factores');
+  // (h) Umbrales propios y uno inválido.
+  const mH = modeloDeListaPE(estadoListaPE('efe', EFE11PE(), (pa) => { pa.efe.umbrales = { rojo: '3.2', amarillo: 'x', verde: '5' }; }), 'efe');
+  exactoPI(esperar, JSON.stringify(mH.umbrales), '[{"color":"rojo","valor":"3.2","efectivo":3.2,"texto":"> 3.20"},{"color":"amarillo","valor":"x","efectivo":3,"texto":"> 3.00"},{"color":"verde","valor":"5","efectivo":5,"texto":"> 5.00"}]', '(h) los umbrales propios, con el inválido en su defecto');
+  exactoPI(esperar, mH.avisos.map((a) => a.texto), ['El umbral amarillo guardado no es válido: se usa el valor por defecto.', 'Los umbrales no están en orden creciente.'], '(h) los dos avisos de umbrales');
+  exactoPI(esperar, JSON.stringify(mH.semaforo.umbrales), '{"rojo":3.2,"amarillo":3,"verde":5}', '(h) el semáforo recibe los umbrales efectivos y no los guardados');
+  // (i) Tolerancia.
+  [undefined, null, 0, 'x', [], true, {}].forEach((v) => {
+    ['valores', 'efi', 'efe'].forEach((hoja) => {
+      let salida = null;
+      const error = lanzaPE(() => { salida = JSON.stringify(app9.modeloListaPE(v, hoja, v, v).renglones); });
+      exactoPI(esperar, [error, salida], [null, '[]'], '(i) ' + hoja + ' con ' + String(JSON.stringify(v)) + ' no lanza y no tiene renglones');
+    });
+  });
+  INVALIDOS_LISTA_PE.forEach((v) => exactoPI(esperar, app9.modeloListaPE(estadoDiagPE().datos.PE.parteA, v, {}, []), null, '(i) con la hoja ' + String(JSON.stringify(v)) + ' el modelo es null'));
+  // (j) Avisos de Valores.
+  const mJ = modeloDeListaPE(estadoListaPE('valores', [valPE(1, '', '', '9'), valPE(2, 'N', '', 'abc')], (pa) => { pa.valores.votos = [[3, 7]]; }), 'valores');
+  exactoPI(esperar, mJ.renglones.map((r) => r.avisos.map((a) => a.texto)), [['Falta el nombre o la descripción.', 'La calificación debe ser un número de 1 a 5.'], ['La calificación debe ser un número de 1 a 5.', 'Hay un voto fuera del rango de 1 a 5 (participante 1).']], '(j) los avisos de cada renglón de Valores');
+  exactoPI(esperar, mJ.avisos, [], '(j) Valores no tiene avisos de hoja');
+  // (k) Avisos de EFI.
+  const mK = modeloDeListaPE(estadoListaPE('efi', [facPE(1, '', 'abc', '9'), facPE(2, 'F', '-1', '2')], (pa) => { pa.efi.votos = [[2, 7]]; }), 'efi');
+  exactoPI(esperar, mK.renglones.map((r) => r.avisos.map((a) => a.texto)), [['Falta la descripción.', 'El peso no es un número.', 'La clasificación debe ser un número de 1 a 4.'], ['El peso es negativo.', 'Hay un voto fuera del rango de 1 a 4 (participante 1).']], '(k) los avisos de cada renglón de EFI');
+  exactoPI(esperar, mK.avisos.map((a) => a.texto), ['Los pesos suman -1.00 y no 1.'], '(k) los avisos de la hoja de EFI');
+  // (l) Las formas completas.
+  const A_VALORES = '{"hoja":"valores","titulo":"Valores","tituloColumna":"Valores (0)","conPesos":false,"botonAgregar":"+ Agregar valor","botonQuitar":"− Quitar el último valor","cuenta":0,"maximo":20,"puedeAgregar":true,"puedeQuitar":false,"encabezado":{"cuenta":"Valores: 0 de 20","participantes":"Participantes: 0"},"renglones":[],"umbrales":[],"semaforo":null,"avisos":[]}';
+  const A_EFI = '{"hoja":"efi","titulo":"EFI","tituloColumna":"Factores Internos Claves (0)","conPesos":true,"botonAgregar":"+ Agregar factor","botonQuitar":"− Quitar el último factor","cuenta":0,"maximo":50,"puedeAgregar":true,"puedeQuitar":false,"encabezado":{"cuenta":"Factores: 0 de 50","participantes":"Participantes: 0","sumaPesos":"Suma de pesos: ","total":"Total ponderado: ","promedioPonderado":"Promedio ponderado de los votos: "},"renglones":[],"umbrales":[{"color":"rojo","valor":"2.5","efectivo":2.5,"texto":"> 2.50"},{"color":"amarillo","valor":"3","efectivo":3,"texto":"> 3.00"},{"color":"verde","valor":"3.5","efectivo":3.5,"texto":"> 3.50"}],"semaforo":{"estado":"sinEvaluar","texto":"sin evaluar","color":null,"marcador":null,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}},"avisos":[]}';
+  const A_EFE = A_EFI.split('"hoja":"efi"').join('"hoja":"efe"').split('"titulo":"EFI"').join('"titulo":"EFE"').split('Factores Internos Claves (0)').join('Factores Externos Claves (0)');
+  const limpia = () => estadoLimpioPE().datos.PE.parteA;
+  exactoPI(esperar, JSON.stringify(app9.modeloListaPE(limpia(), 'valores', undefined, [])), A_VALORES, '(l) A para valores');
+  exactoPI(esperar, JSON.stringify(app9.modeloListaPE(limpia(), 'efi', undefined, [])), A_EFI, '(l) A para efi');
+  exactoPI(esperar, JSON.stringify(app9.modeloListaPE(limpia(), 'efe', undefined, [])), A_EFE, '(l) A para efe');
+  exactoPI(esperar, JSON.stringify(app9.modeloListaPE(limpia(), 'efi', app9.evaluarPE(estadoLimpioPE()).hojas.efi, []).encabezado), '{"cuenta":"Factores: 0 de 50","participantes":"Participantes: 0","sumaPesos":"Suma de pesos: 0.00","total":"Total ponderado: 0.00","promedioPonderado":"Promedio ponderado de los votos: 0.00"}', '(l) con el resultado real de la hoja limpia las cifras son 0.00');
+  const R = estadoDiagPE((pa) => { pa.valores.votos = [[2, 3, 4], [3, 4, 5]]; pa.efi.votos = [[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]]; pa.efe.votos = [[2, 4, 1], [3, 4, 1]]; });
+  exactoPI(esperar, JSON.stringify(modeloDeListaPE(R, 'valores')), '{"hoja":"valores","titulo":"Valores","tituloColumna":"Valores (3)","conPesos":false,"botonAgregar":"+ Agregar valor","botonQuitar":"− Quitar el último valor","cuenta":3,"maximo":20,"puedeAgregar":true,"puedeQuitar":true,"encabezado":{"cuenta":"Valores: 3 de 20","participantes":"Participantes: 2"},"renglones":[{"numero":1,"id":9,"nombre":"Respeto","descripcion":"Trato digno","calificacion":"3","simbolo":"K","etiquetaSimbolo":"K Medio","colorSimbolo":"amarillo","promedio":"2.50","avisos":[]},{"numero":2,"id":10,"nombre":"Innovación","descripcion":"Mejora continua","calificacion":"5","simbolo":"JJ","etiquetaSimbolo":"JJ Muy alto","colorSimbolo":"azul","promedio":"3.50","avisos":[]},{"numero":3,"id":11,"nombre":"Honestidad","descripcion":"Decir la verdad","calificacion":"2","simbolo":"L","etiquetaSimbolo":"L Bajo","colorSimbolo":"rojo","promedio":"4.50","avisos":[]}],"umbrales":[],"semaforo":null,"avisos":[]}', '(l) R para valores');
+  exactoPI(esperar, JSON.stringify(modeloDeListaPE(R, 'efi')), '{"hoja":"efi","titulo":"EFI","tituloColumna":"Factores Internos Claves (5)","conPesos":true,"botonAgregar":"+ Agregar factor","botonQuitar":"− Quitar el último factor","cuenta":5,"maximo":50,"puedeAgregar":true,"puedeQuitar":true,"encabezado":{"cuenta":"Factores: 5 de 50","participantes":"Participantes: 2","sumaPesos":"Suma de pesos: 1.00","total":"Total ponderado: 2.75","promedioPonderado":"Promedio ponderado de los votos: 2.52"},"renglones":[{"numero":1,"id":1,"descripcion":"F1","peso":"0.20","clasificacion":"4","ponderado":"0.80","tipo":"F","etiquetaTipo":"F Fortaleza","promedio":"3.50","avisos":[]},{"numero":2,"id":2,"descripcion":"F2","peso":"0.15","clasificacion":"3","ponderado":"0.45","tipo":"F","etiquetaTipo":"F Fortaleza","promedio":"3.00","avisos":[]},{"numero":3,"id":3,"descripcion":"F3","peso":"0.25","clasificacion":"2","ponderado":"0.50","tipo":"L","etiquetaTipo":"L Limitación","promedio":"1.50","avisos":[]},{"numero":4,"id":4,"descripcion":"F4","peso":"0.20","clasificacion":"1","ponderado":"0.20","tipo":"L","etiquetaTipo":"L Limitación","promedio":"1.00","avisos":[]},{"numero":5,"id":5,"descripcion":"F5","peso":"0.20","clasificacion":"4","ponderado":"0.80","tipo":"F","etiquetaTipo":"F Fortaleza","promedio":"4.00","avisos":[]}],"umbrales":[{"color":"rojo","valor":"2.5","efectivo":2.5,"texto":"> 2.50"},{"color":"amarillo","valor":"3","efectivo":3,"texto":"> 3.00"},{"color":"verde","valor":"3.5","efectivo":3.5,"texto":"> 3.50"}],"semaforo":{"estado":"evaluado","texto":"ORGANIZACIÓN CON FORTALEZAS MENORES","color":"amarillo","marcador":2.75,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}},"avisos":[]}', '(l) R para efi');
+  exactoPI(esperar, JSON.stringify(modeloDeListaPE(R, 'efe')), '{"hoja":"efe","titulo":"EFE","tituloColumna":"Factores Externos Claves (3)","conPesos":true,"botonAgregar":"+ Agregar factor","botonQuitar":"− Quitar el último factor","cuenta":3,"maximo":50,"puedeAgregar":true,"puedeQuitar":true,"encabezado":{"cuenta":"Factores: 3 de 50","participantes":"Participantes: 2","sumaPesos":"Suma de pesos: 1.00","total":"Total ponderado: 2.40","promedioPonderado":"Promedio ponderado de los votos: 2.65"},"renglones":[{"numero":1,"id":6,"descripcion":"X1","peso":"0.5","clasificacion":"2","ponderado":"1.00","tipo":"R","etiquetaTipo":"R Riesgo","promedio":"2.50","avisos":[]},{"numero":2,"id":7,"descripcion":"X2","peso":"0.3","clasificacion":"4","ponderado":"1.20","tipo":"O","etiquetaTipo":"O Oportunidad","promedio":"4.00","avisos":[]},{"numero":3,"id":8,"descripcion":"X3","peso":"0.2","clasificacion":"1","ponderado":"0.20","tipo":"R","etiquetaTipo":"R Riesgo","promedio":"1.00","avisos":[]}],"umbrales":[{"color":"rojo","valor":"2.5","efectivo":2.5,"texto":"> 2.50"},{"color":"amarillo","valor":"3","efectivo":3,"texto":"> 3.00"},{"color":"verde","valor":"3.5","efectivo":3.5,"texto":"> 3.50"}],"semaforo":{"estado":"evaluado","texto":"ORGANIZACIÓN CON RIESGOS MENORES","color":"rojo","marcador":2.4,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}},"avisos":[]}', '(l) R para efe');
+  const M = estadoListaPE('efi', [facPE(1, '', 'abc', '9'), facPE(2, 'B', '-1', '2')], (pa) => { pa.efi.votos = [[4, 9]]; });
+  exactoPI(esperar, JSON.stringify(modeloDeListaPE(M, 'efi')), '{"hoja":"efi","titulo":"EFI","tituloColumna":"Factores Internos Claves (2)","conPesos":true,"botonAgregar":"+ Agregar factor","botonQuitar":"− Quitar el último factor","cuenta":2,"maximo":50,"puedeAgregar":true,"puedeQuitar":true,"encabezado":{"cuenta":"Factores: 2 de 50","participantes":"Participantes: 1","sumaPesos":"Suma de pesos: -1.00","total":"Total ponderado: -2.00","promedioPonderado":"Promedio ponderado de los votos: -9.00"},"renglones":[{"numero":1,"id":1,"descripcion":"","peso":"abc","clasificacion":"9","ponderado":"","tipo":"F","etiquetaTipo":"F Fortaleza","promedio":"4.00","avisos":[{"nivel":"advertencia","texto":"Falta la descripción."},{"nivel":"advertencia","texto":"El peso no es un número."},{"nivel":"advertencia","texto":"La clasificación debe ser un número de 1 a 4."}]},{"numero":2,"id":2,"descripcion":"B","peso":"-1","clasificacion":"2","ponderado":"-2.00","tipo":"L","etiquetaTipo":"L Limitación","promedio":"9.00","avisos":[{"nivel":"advertencia","texto":"El peso es negativo."},{"nivel":"advertencia","texto":"Hay un voto fuera del rango de 1 a 4 (participante 1)."}]}],"umbrales":[{"color":"rojo","valor":"2.5","efectivo":2.5,"texto":"> 2.50"},{"color":"amarillo","valor":"3","efectivo":3,"texto":"> 3.00"},{"color":"verde","valor":"3.5","efectivo":3.5,"texto":"> 3.50"}],"semaforo":{"estado":"evaluado","texto":"ORGANIZACIÓN CON LIMITACIONES MAYORES","color":"rojo","marcador":1,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}},"avisos":[{"nivel":"advertencia","texto":"Los pesos suman -1.00 y no 1."}]}', '(l) M para efi');
+  const N = estadoListaPE('valores', [valPE(1, '', '', '9'), valPE(2, 'B', 'b', 'abc')], (pa) => { pa.valores.votos = [[4, 9]]; });
+  exactoPI(esperar, JSON.stringify(modeloDeListaPE(N, 'valores')), '{"hoja":"valores","titulo":"Valores","tituloColumna":"Valores (2)","conPesos":false,"botonAgregar":"+ Agregar valor","botonQuitar":"− Quitar el último valor","cuenta":2,"maximo":20,"puedeAgregar":true,"puedeQuitar":true,"encabezado":{"cuenta":"Valores: 2 de 20","participantes":"Participantes: 1"},"renglones":[{"numero":1,"id":1,"nombre":"","descripcion":"","calificacion":"9","simbolo":"JJ","etiquetaSimbolo":"JJ Muy alto","colorSimbolo":"azul","promedio":"4.00","avisos":[{"nivel":"advertencia","texto":"Falta el nombre o la descripción."},{"nivel":"advertencia","texto":"La calificación debe ser un número de 1 a 5."}]},{"numero":2,"id":2,"nombre":"B","descripcion":"b","calificacion":"abc","simbolo":"","etiquetaSimbolo":"","colorSimbolo":"","promedio":"9.00","avisos":[{"nivel":"advertencia","texto":"La calificación debe ser un número de 1 a 5."},{"nivel":"advertencia","texto":"Hay un voto fuera del rango de 1 a 5 (participante 1)."}]}],"umbrales":[],"semaforo":null,"avisos":[]}', '(l) N para valores');
+  // (m) Textos de aviso.
+  exactoPI(esperar, app9.textoAvisoListaPE('valores', { codigo: 'sinDescripcion' }, 1), 'Falta el nombre o la descripción.', '(m) sinDescripcion en Valores');
+  exactoPI(esperar, app9.textoAvisoListaPE('valores', { codigo: 'clasificacionInvalida' }, 1), 'La calificación debe ser un número de 1 a 5.', '(m) clasificacionInvalida en Valores');
+  exactoPI(esperar, app9.textoAvisoListaPE('valores', { codigo: 'votoFueraDeRango', participante: 0 }, 1), 'Hay un voto fuera del rango de 1 a 5 (participante 1).', '(m) votoFueraDeRango en Valores');
+  exactoPI(esperar, app9.textoAvisoListaPE('valores', { codigo: 'votoFueraDeRango', participante: 'x' }, 1), 'Hay un voto fuera del rango de 1 a 5 (participante ?).', '(m) un participante que no es número da ?');
+  exactoPI(esperar, app9.textoAvisoListaPE('valores', { codigo: 'pesoNegativo' }, 1), 'El peso es negativo.', '(m) otro código cae en textoAdvertenciaPE');
+  ['efi', 'efe'].forEach((hoja) => {
+    exactoPI(esperar, [app9.textoAvisoListaPE(hoja, { codigo: 'sinDescripcion' }, 1), app9.textoAvisoListaPE(hoja, { codigo: 'clasificacionInvalida' }, 1), app9.textoAvisoListaPE(hoja, { codigo: 'votoFueraDeRango', participante: 0 }, 1)], ['Falta la descripción.', 'La clasificación debe ser un número de 1 a 4.', 'Hay un voto fuera del rango de 1 a 4 (participante 1).'], '(m) los tres códigos en ' + hoja);
+  });
+  [undefined, null].forEach((aviso) => {
+    ['valores', 'efi', 'efe'].forEach((hoja) => {
+      let salida = null;
+      const error = lanzaPE(() => { salida = app9.textoAvisoListaPE(hoja, aviso, 1); });
+      exactoPI(esperar, [error, salida], [null, app8.textoAdvertenciaPE(aviso, 1)], '(m) ' + hoja + ' con el aviso ' + String(aviso) + ' no lanza y da lo de textoAdvertenciaPE');
+    });
+  });
+  // (n) Lo que no tiene la forma esperada no se muestra tal cual: id, textos, símbolo, tipo, nivel y semáforo.
+  const nV = app9.modeloListaPE({ valores: { lista: [{ id: 'x', nombre: 7, descripcion: {}, calificacion: true }, { id: Infinity }], votos: [] } }, 'valores', { filas: [{ simbolo: 'constructor', promedio: 'x' }, { simbolo: 'Z' }] }, []);
+  exactoPI(esperar, JSON.stringify(nV.renglones), '[{"numero":1,"id":null,"nombre":"","descripcion":"","calificacion":"","simbolo":"","etiquetaSimbolo":"","colorSimbolo":"","promedio":"","avisos":[]},{"numero":2,"id":null,"nombre":"","descripcion":"","calificacion":"","simbolo":"","etiquetaSimbolo":"","colorSimbolo":"","promedio":"","avisos":[]}]', '(n) un valor sin forma da un renglón vacío');
+  const nF = app9.modeloListaPE({ efi: { factores: [{ id: NaN, descripcion: 3, peso: true, clasificacion: {} }] } }, 'efi', { filas: [{ tipo: 'toString' }], semaforo: { estado: 'evaluado', etiqueta: 'constructor', color: 'rojo', marcador: 2 } }, [{ nivel: 'error', codigo: 'sinDescripcion', indice: 0 }, { nivel: 'otro', codigo: 'sinDescripcion', indice: null }, { codigo: 'sinDescripcion', indice: '0' }, { codigo: 'sinDescripcion' }]);
+  exactoPI(esperar, JSON.stringify(nF.renglones), '[{"numero":1,"id":null,"descripcion":"","peso":"","clasificacion":"","ponderado":"","tipo":"","etiquetaTipo":"","promedio":"","avisos":[{"nivel":"error","texto":"Falta la descripción."}]}]', '(n) un factor sin forma da un renglón vacío con su aviso de nivel error');
+  exactoPI(esperar, JSON.stringify(nF.avisos), '[{"nivel":"advertencia","texto":"Falta la descripción."}]', '(n) solo el aviso con índice null es de la hoja, y un nivel desconocido es advertencia');
+  exactoPI(esperar, JSON.stringify(nF.semaforo), '{"estado":"sinEvaluar","texto":"sin evaluar","color":null,"marcador":null,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}}', '(n) una etiqueta fuera de la tabla deja el semáforo sin evaluar');
+  const nS = app9.modeloListaPE({ efe: { factores: [] } }, 'efe', { semaforo: { estado: 'evaluado', etiqueta: 'fortalezasMayores', color: 5, marcador: 'x' } }, []);
+  exactoPI(esperar, JSON.stringify(nS.semaforo), '{"estado":"evaluado","texto":"ORGANIZACIÓN CON OPORTUNIDADES MAYORES","color":null,"marcador":null,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}}', '(n) un color que no es texto y un marcador que no es número dan null');
+  const nE = app9.modeloListaPE({ efi: { factores: [] } }, 'efi', { semaforo: { estado: 'sinEvaluar', etiqueta: 'fortalezasMayores', color: 'azul', marcador: 4 } }, []);
+  exactoPI(esperar, JSON.stringify(nE.semaforo), '{"estado":"sinEvaluar","texto":"sin evaluar","color":null,"marcador":null,"umbrales":{"rojo":2.5,"amarillo":3,"verde":3.5}}', '(n) sin evaluar no conserva color ni marcador');
+  // (o) Los avisos conservan su orden y las filas se leen por posición, no por identificador.
+  const nO = app9.modeloListaPE({ efi: { factores: [facPE(2, 'a', '', ''), facPE(1, 'b', '', '')] } }, 'efi', { filas: [{ ponderado: 1, tipo: 'F', promedio: 1 }, { ponderado: 2, tipo: 'L', promedio: 2 }] }, []);
+  exactoPI(esperar, nO.renglones.map((r) => [r.id, r.ponderado, r.tipo, r.promedio]), [[2, '1.00', 'F', '1.00'], [1, '2.00', 'L', '2.00']], '(o) la fila i corresponde al renglón i');
+  // (p) El máximo deja puedeAgregar en false.
+  const lleno = app9.modeloListaPE(estadoListaPE('valores', Array.from({ length: 20 }, (x, k) => valPE(k + 1, 'V', '', '3'))).datos.PE.parteA, 'valores', undefined, []);
+  exactoPI(esperar, [lleno.cuenta, lleno.puedeAgregar, lleno.puedeQuitar], [20, false, true], '(p) con veinte valores no se puede agregar');
+  const uno = app9.modeloListaPE(estadoListaPE('efi', [facPE(1, 'a', '', '')], (pa) => { pa.efi.votos = [['']]; }).datos.PE.parteA, 'efi', undefined, []);
+  exactoPI(esperar, [uno.cuenta, uno.puedeQuitar, uno.encabezado.participantes], [1, true, 'Participantes: 1'], '(p) con un factor se puede quitar y los participantes salen de los votos');
+});
+
+prueba('X.137', 'agregarFilaPE, escribirFilaPE y escribirPesosListaPE: renglón vacío, texto tal como se escribe, posiciones inválidas, umbrales y pesos (CD101 y CD102)', (esperar) => {
+  const eV = congelarPE(estadoDiagPE((pa) => { pa.valores.votos = [[2, 3, 4], [3, 4, 5]]; pa.efi.votos = [[4, 3, 2, 1, 4]]; }));
+  const antesV = JSON.stringify(eV);
+  const pV = eV.datos.PE.parteA;
+  // (a) Agregar un valor.
+  const nV = app9.agregarFilaPE(eV, 'valores');
+  const qV = nV.datos.PE.parteA;
+  exactoPI(esperar, [nV !== eV, qV.valores.lista.length, JSON.stringify(qV.valores.lista[3]), qV.siguienteId, JSON.stringify(qV.valores.votos), pV.valores.lista.length, pV.siguienteId], [true, 4, '{"id":12,"nombre":"","descripcion":"","calificacion":""}', 13, '[[2,3,4,""],[3,4,5,""]]', 3, 12], '(a) el valor nuevo, siguienteId y los votos');
+  esperar(qV.efi === pV.efi && qV.efe === pV.efe && qV.mision === pV.mision && qV.valores.lista[0] === pV.valores.lista[0], '(a) las otras hojas y el primer valor se comparten por referencia');
+  esperar(nV.datos !== eV.datos && nV.datos.PE !== eV.datos.PE && qV !== pV && qV.valores !== pV.valores && qV.valores.lista !== pV.valores.lista && qV.valores.votos !== pV.valores.votos, '(a) datos, PE, parteA, la hoja, la lista y los votos son nuevos');
+  esperar(Object.keys(eV.datos).every((k) => k === 'PE' || nV.datos[k] === eV.datos[k]), '(a) las demás claves de datos son los mismos objetos');
+  exactoPI(esperar, [Object.keys(qV), Object.keys(qV.valores)], [Object.keys(pV), Object.keys(pV.valores)], '(a) el orden de las claves no cambia');
+  esperar(app6.peValido(nV.datos.PE.parteA), '(a) el estado nuevo cumple peValido');
+  exactoPI(esperar, JSON.stringify(eV), antesV, '(a) el recibido no cambió');
+  // (b) Agregar un factor.
+  const nI = app9.agregarFilaPE(eV, 'efi');
+  const qI = nI.datos.PE.parteA;
+  exactoPI(esperar, [qI.efi.factores.length, JSON.stringify(qI.efi.factores[5]), qI.siguienteId, JSON.stringify(qI.efi.votos)], [6, '{"id":12,"descripcion":"","peso":"","clasificacion":""}', 13, '[[4,3,2,1,4,""]]'], '(b) el factor nuevo de EFI');
+  esperar(qI.efe === pV.efe && qI.valores === pV.valores && qI.efi.umbrales === pV.efi.umbrales, '(b) efe, valores y los umbrales de efi se comparten por referencia');
+  esperar(qI.efi.votos[0] !== pV.efi.votos[0], '(b) el arreglo de votos del participante es nuevo');
+  const nIE = app9.agregarFilaPE(nI, 'efe').datos.PE.parteA;
+  exactoPI(esperar, [nIE.efi.factores.length, nIE.efe.factores.length, nIE.efi.factores[5].id, nIE.efe.factores[3].id, nIE.siguienteId], [6, 4, 12, 13, 14], '(b) agregar a efi y luego a efe');
+  // (c) Hoja desconocida y estado inválido.
+  INVALIDOS_LISTA_PE.concat(['criterios', 'mision']).forEach((v) => {
+    const mensaje = lanzaPE(() => app9.agregarFilaPE(undefined, v));
+    esperar(typeof mensaje === 'string' && mensaje.startsWith('agregarFilaPE: '), '(c) con la hoja ' + String(JSON.stringify(v)) + ' lanza antes de mirar el estado: ' + mensaje);
+  });
+  estadosInvalidosPE().forEach((malo, k) => {
+    ['valores', 'efi', 'efe'].forEach((hoja) => {
+      let salida = null;
+      const error = lanzaPE(() => { salida = app9.agregarFilaPE(malo, hoja); });
+      esperar(error === null && salida === malo, '(c) el estado inválido ' + k + ' con ' + hoja + ' devuelve el mismo objeto');
+    });
+  });
+  // (d) Máximos, cada hoja por separado.
+  const valoresDe = (n) => Array.from({ length: n }, (x, k) => valPE(k + 1, 'V', '', '3'));
+  const factoresDe = (n) => Array.from({ length: n }, (x, k) => facPE(k + 1, 'F', '0.02', '3'));
+  const e20 = congelarPE(estadoListaPE('valores', valoresDe(20)));
+  esperar(app9.agregarFilaPE(e20, 'valores') === e20 && app9.agregarFilaPE(e20, 'efi') !== e20, '(d) con 20 valores no entra otro valor y sí un factor');
+  exactoPI(esperar, app9.agregarFilaPE(congelarPE(estadoListaPE('valores', valoresDe(19))), 'valores').datos.PE.parteA.valores.lista.length, 20, '(d) con 19 valores entra el 20');
+  exactoPI(esperar, app9.agregarFilaPE(congelarPE(estadoListaPE('efi', factoresDe(49))), 'efi').datos.PE.parteA.efi.factores.length, 50, '(d) con 49 factores entra el 50');
+  const e50 = congelarPE(estadoListaPE('efi', factoresDe(50)));
+  esperar(app9.agregarFilaPE(e50, 'efi') === e50, '(d) con 50 factores en EFI no entra otro');
+  const e50efe = app9.agregarFilaPE(e50, 'efe');
+  esperar(e50efe !== e50 && e50efe.datos.PE.parteA.efe.factores.length === 1, '(d) con 50 factores en EFI sí entra uno en EFE');
+  const e49efe = congelarPE(estadoListaPE('efe', factoresDe(49)));
+  exactoPI(esperar, app9.agregarFilaPE(e49efe, 'efe').datos.PE.parteA.efe.factores.length, 50, '(d) con 49 factores en EFE entra el 50');
+  // (e) siguienteId inválido.
+  [0, -1, 1.5, '5', null, undefined, NaN].forEach((s) => {
+    const e = estadoListaPE('efi', [], (pa) => { pa.siguienteId = s; });
+    const salida = app9.agregarFilaPE(e, 'efi');
+    esperar(salida === e || salida.datos.PE.parteA.efi.factores.length === 0, '(e) con siguienteId ' + String(s) + ' no entra ningún renglón');
+  });
+  // (f) escribirFilaPE en Valores.
+  const base = congelarPE(estadoDiagPE());
+  const pB = base.datos.PE.parteA;
+  const w = (hoja, campo, indice, valor) => app9.escribirFilaPE(base, hoja, campo, indice, valor);
+  const f1 = w('valores', 'nombre', 1, '  Innovación y "mejora"  ').datos.PE.parteA;
+  exactoPI(esperar, [f1.valores.lista[1].nombre, f1.valores.lista[1].id, f1.valores.lista[0] === pB.valores.lista[0], f1.efi === pB.efi], ['  Innovación y "mejora"  ', 10, true, true], '(f) el nombre se guarda tal cual');
+  exactoPI(esperar, [Object.keys(f1.valores.lista[1]), Object.keys(f1.valores), Object.keys(f1), f1.valores.votos === pB.valores.votos, f1.valores.lista !== pB.valores.lista, f1.valores.lista[2] === pB.valores.lista[2]], [Object.keys(pB.valores.lista[1]), Object.keys(pB.valores), Object.keys(pB), true, true, true], '(f) solo se reemplaza ese renglón, con las claves en su orden');
+  exactoPI(esperar, w('valores', 'descripcion', '2', 'L1\nL2').datos.PE.parteA.valores.lista[2].descripcion, 'L1\nL2', '(f) la descripción, con el índice como texto');
+  exactoPI(esperar, w('valores', 'calificacion', 0, '4,5').datos.PE.parteA.valores.lista[0].calificacion, '4,5', '(f) la calificación con coma');
+  exactoPI(esperar, w('valores', 'calificacion', 0, '').datos.PE.parteA.valores.lista[0].calificacion, '', '(f) la calificación en blanco');
+  // (g) En EFI y EFE.
+  exactoPI(esperar, w('efi', 'peso', 0, ' 0.3 ').datos.PE.parteA.efi.factores[0].peso, ' 0.3 ', '(g) el peso con espacios');
+  exactoPI(esperar, w('efi', 'clasificacion', 4, '3').datos.PE.parteA.efi.factores[4].clasificacion, '3', '(g) la clasificación del quinto factor');
+  exactoPI(esperar, w('efe', 'descripcion', 2, 'Nueva').datos.PE.parteA.efe.factores[2].descripcion, 'Nueva', '(g) la descripción del tercero de EFE');
+  esperar(w('efe', 'peso', 1, '0.4').datos.PE.parteA.efi === pB.efi, '(g) escribir en EFE no toca EFI');
+  // (h) Devuelve el mismo objeto.
+  [
+    ['efi', 'nombre', 0, 'x'], ['valores', 'peso', 0, '1'], ['valores', 'clasificacion', 0, '1'], ['efi', 'id', 0, '9'], ['efi', '__proto__', 0, 'x'], ['efi', 'constructor', 0, 'x'], ['efi', 'color', 0, 'x'],
+    ['efi', 'peso', 5, '1'], ['efi', 'peso', -1, '1'], ['efi', 'peso', 1.5, '1'], ['efi', 'peso', '01', '1'], ['efi', 'peso', 'x', '1'], ['efi', 'peso', null, '1'], ['efi', 'peso', undefined, '1'],
+    ['efi', 'peso', 0, 0.5], ['efi', 'peso', 0, null], ['efi', 'peso', 0, undefined], ['efi', 'peso', 0, {}], ['efi', 'peso', 0, '0.20'], ['valores', 'nombre', 0, 'Respeto'],
+    ['mision', 'peso', 0, '1'], ['criterios', 'peso', 0, '1'], [null, 'peso', 0, '1'], ['valores', 'umbral', 'rojo', '2'], ['efi', 'umbral', 'azul', '2'], ['efi', 'umbral', 0, '2'], ['efi', 'umbral', 'rojo', 2.5]
+  ].forEach((caso) => {
+    let salida = null;
+    const error = lanzaPE(() => { salida = w(caso[0], caso[1], caso[2], caso[3]); });
+    esperar(error === null && salida === base, '(h) ' + String(JSON.stringify(caso)) + ' devuelve el mismo objeto');
+  });
+  esperar(w('efi', 'umbral', 'constructor', '2') === base, '(h) un color heredado devuelve el mismo objeto');
+  esperar(w('valores', 'id', 0, '99') === base && w('efe', 'calificacion', 0, '3') === base, '(h) id en Valores y calificacion en EFE devuelven el mismo objeto');
+  estadosInvalidosPE().forEach((malo, k) => {
+    let salida = null;
+    const error = lanzaPE(() => { salida = app9.escribirFilaPE(malo, 'efi', 'peso', 0, '1'); });
+    esperar(error === null && salida === malo, '(h) el estado inválido ' + k + ' devuelve el mismo objeto');
+  });
+  const malaConFactor = estadoDiagPE();
+  malaConFactor.datos.PE.parteA.mision.texto = 7;
+  esperar(app9.escribirFilaPE(malaConFactor, 'efi', 'peso', 0, '1') === malaConFactor && app9.agregarFilaPE(malaConFactor, 'efi') === malaConFactor, '(h) una Parte A que no cumple peValido no se escribe ni crece');
+  // (i) Umbrales independientes.
+  const u1 = app9.escribirFilaPE(base, 'efi', 'umbral', 'rojo', '3.2');
+  const u2 = app9.escribirFilaPE(u1, 'efe', 'umbral', 'verde', '3.8');
+  exactoPI(esperar, [JSON.stringify(u2.datos.PE.parteA.efi.umbrales), JSON.stringify(u2.datos.PE.parteA.efe.umbrales), JSON.stringify(u2.datos.PE.parteA.mision.umbrales)], ['{"rojo":"3.2","amarillo":3,"verde":3.5}', '{"rojo":2.5,"amarillo":3,"verde":"3.8"}', '{"rojo":2.5,"amarillo":3,"verde":3.5}'], '(i) los umbrales de efi, efe y mision');
+  esperar(u1.datos.PE.parteA.efi.factores === pB.efi.factores && u1.datos.PE.parteA.efi.votos === pB.efi.votos && u1.datos.PE.parteA.efe === pB.efe, '(i) escribir un umbral comparte los factores, los votos y la otra hoja');
+  const conNumero = app9.escribirFilaPE(base, 'efi', 'umbral', 'amarillo', '3');
+  esperar(conNumero !== base && conNumero.datos.PE.parteA.efi.umbrales.amarillo === '3', '(i) el texto "3" no es igual al número 3 guardado: se escribe');
+  esperar(app9.escribirFilaPE(u1, 'efi', 'umbral', 'rojo', '3.2') === u1, '(i) escribir en un umbral el mismo texto ya guardado devuelve el mismo objeto');
+  // (j) escribirPesosListaPE.
+  const p1 = app9.escribirPesosListaPE(base, 'efi', [0.25, '0.15', 0.2, 0.2, null]);
+  const q1 = p1.datos.PE.parteA;
+  exactoPI(esperar, [q1.efi.factores.map((f) => f.peso), q1.efi.factores.map((f) => f.id), q1.efe === pB.efe], [[0.25, '0.15', 0.2, 0.2, null], [1, 2, 3, 4, 5], true], '(j) los pesos nuevos, tal como llegan');
+  esperar(q1.efi.umbrales === pB.efi.umbrales && q1.efi.votos === pB.efi.votos && q1.valores === pB.valores, '(j) los umbrales, los votos y Valores se comparten por referencia');
+  exactoPI(esperar, [Object.keys(q1.efi.factores[0]), q1.efi.factores[0].descripcion, q1.efi.factores[0].clasificacion, Object.keys(q1.efi)], [['id', 'descripcion', 'peso', 'clasificacion'], 'F1', '4', Object.keys(pB.efi)], '(j) las demás claves del factor y de la hoja siguen en su orden');
+  const p1e = app9.escribirPesosListaPE(base, 'efe', [0.1234, 0.3, '0.2']).datos.PE.parteA;
+  exactoPI(esperar, [p1e.efe.factores.map((f) => f.peso), p1e.efi === pB.efi], [[0.1234, 0.3, '0.2'], true], '(j) en EFE, sin redondear');
+  [
+    ['efi', ['0.20', '0.15', '0.25', '0.20', '0.20']], ['efi', ['0.2', '0.15']], ['efi', [1, 1, 1, 1, 1, 1]], ['valores', ['1', '1', '1']], ['mision', ['1']], ['efi', 'x'], ['efi', null],
+    ['efi', [{}, '0.15', '0.25', '0.20', '0.20']], ['efi', [undefined, '0.15', '0.25', '0.20', '0.20']], ['efi', [true, '0.15', '0.25', '0.20', '0.20']], ['efi', [[], '0.15', '0.25', '0.20', '0.20']],
+    ['efi', [1, 1, 1, 1]], ['efi', 'abcde']
+  ].forEach((caso) => {
+    let salida = null;
+    const error = lanzaPE(() => { salida = app9.escribirPesosListaPE(base, caso[0], caso[1]); });
+    esperar(error === null && salida === base, '(j) ' + String(JSON.stringify(caso)) + ' devuelve el mismo objeto');
+  });
+  estadosInvalidosPE().forEach((malo, k) => {
+    let salida = null;
+    const error = lanzaPE(() => { salida = app9.escribirPesosListaPE(malo, 'efi', ['1']); });
+    esperar(error === null && salida === malo, '(j) el estado inválido ' + k + ' devuelve el mismo objeto');
+  });
+  // (k) El estado congelado quedó intacto.
+  exactoPI(esperar, JSON.stringify(base), JSON.stringify(estadoDiagPE()), '(k) el estado recibido no cambió');
+});
+
+prueba('X.138', 'accionListaPE: agregar, máximo, quitar, eliminar y cancelar, PA.12, PA.37 y PA.38 (CD102)', (esperar) => {
+  const eD = congelarPE(estadoDiagPE(FLOR38PE));
+  const antesD = JSON.stringify(eD);
+  const si = () => true;
+  // (a) Agregar y máximo.
+  const r1 = app9.accionListaPE(eD, 'efi', 'agregar', {}, undefined);
+  exactoPI(esperar, [r1.resultado, r1.estado.datos.PE.parteA.efi.factores.length, Object.keys(r1)], ['agregado', 6, ['estado', 'resultado']], '(a) agregar un factor');
+  const e50 = congelarPE(estadoListaPE('efe', Array.from({ length: 50 }, (x, k) => facPE(k + 1, 'X', '0.02', '3'))));
+  const r50 = app9.accionListaPE(e50, 'efe', 'agregar', {}, si);
+  esperar(r50.resultado === 'maximo' && r50.estado === e50, '(a) con 50 factores en EFE, maximo con el mismo estado');
+  exactoPI(esperar, app9.accionListaPE(e50, 'efi', 'agregar', {}, si).resultado, 'agregado', '(a) con 50 en EFE, EFI sigue agregando');
+  const e20 = congelarPE(estadoListaPE('valores', Array.from({ length: 20 }, (x, k) => valPE(k + 1, 'V', '', '3'))));
+  const e19 = congelarPE(estadoListaPE('valores', Array.from({ length: 19 }, (x, k) => valPE(k + 1, 'V', '', '3'))));
+  exactoPI(esperar, [app9.accionListaPE(e20, 'valores', 'agregar', {}, si).resultado, app9.accionListaPE(e19, 'valores', 'agregar', {}, si).resultado], ['maximo', 'agregado'], '(a) veinte valores es el máximo y diecinueve no');
+  const regA = registroPE(true);
+  app9.accionListaPE(eD, 'efi', 'agregar', {}, regA.confirmar);
+  app9.accionListaPE(e20, 'valores', 'agregar', {}, regA.confirmar);
+  exactoPI(esperar, regA.mensajes, [], '(a) agregar no pide confirmación, ni en el máximo');
+  const eSinId = estadoListaPE('efi', [], (pa) => { pa.siguienteId = 0; });
+  const rSinId = app9.accionListaPE(eSinId, 'efi', 'agregar', {}, si);
+  esperar(rSinId.estado.datos.PE.parteA.efi.factores.length === 0 && rSinId.resultado === 'desconocida' && rSinId.estado === eSinId, '(a) con un siguienteId inválido, desconocida con el mismo estado');
+  // (b) Quitar el último (PA.12).
+  const rec = registroPE(false);
+  const rb = app9.accionListaPE(eD, 'efi', 'quitar', {}, rec.confirmar);
+  esperar(rb.resultado === 'cancelado' && rb.estado === eD, '(b) quitar cancelado deja el mismo estado');
+  exactoPI(esperar, rec.mensajes, [CONFIRMAR_FACTOR_PE], '(b) se pidió la confirmación del Factor una vez');
+  const rec2 = registroPE(true);
+  const rb2 = app9.accionListaPE(eD, 'efi', 'quitar', {}, rec2.confirmar);
+  const qb = rb2.estado.datos.PE.parteA;
+  exactoPI(esperar, [rb2.resultado, rec2.mensajes, qb.efi.factores.map((f) => f.id), qb.efi.votos, qb.efe === eD.datos.PE.parteA.efe, JSON.stringify(qb.flor)], ['quitado', [CONFIRMAR_FACTOR_PE], [1, 2, 3, 4], [[4, 3, 2, 1], [3, 3, 1, 1]], true, '{"12":[1,4,6,7],"13":[2,7],"14":[],"15":[3]}'], '(b) quitar confirmado: el último factor, sus votos y su marca de FLOR');
+  exactoPI(esperar, Object.keys(rb2), ['estado', 'resultado'], '(b) el resultado de quitar tiene sus claves en orden');
+  const recV = registroPE(true);
+  app9.accionListaPE(eD, 'valores', 'quitar', {}, recV.confirmar);
+  exactoPI(esperar, recV.mensajes, [CONFIRMAR_VALOR_PE], '(b) en Valores se pide la confirmación del Valor');
+  const recE = registroPE(true);
+  const rbe = app9.accionListaPE(eD, 'efe', 'quitar', {}, recE.confirmar);
+  exactoPI(esperar, [recE.mensajes, rbe.estado.datos.PE.parteA.efe.factores.map((f) => f.id)], [[CONFIRMAR_FACTOR_PE], [6, 7]], '(b) en EFE se pide la del Factor y se quita el último');
+  const vacio = congelarPE(estadoListaPE('efi', []));
+  const recVacio = registroPE(true);
+  const rvacio = app9.accionListaPE(vacio, 'efi', 'quitar', {}, recVacio.confirmar);
+  exactoPI(esperar, [rvacio.resultado, rvacio.estado === vacio, recVacio.mensajes], ['sinElementos', true, []], '(b) con la lista vacía, sinElementos y ningún mensaje');
+  // (c) Solo vale exactamente true.
+  ['yes', 1, {}, [], 'true', undefined, null, 0, false, NaN].forEach((respuesta) => {
+    let llamadas = 0;
+    const r = app9.accionListaPE(eD, 'efi', 'quitar', {}, () => { llamadas++; return respuesta; });
+    exactoPI(esperar, [r.resultado, r.estado === eD, llamadas], ['cancelado', true, 1], '(c) la respuesta ' + String(JSON.stringify(respuesta)) + ' cancela');
+  });
+  [undefined, null, 'x', 1, {}].forEach((confirmar) => {
+    let r = null;
+    const error = lanzaPE(() => { r = app9.accionListaPE(eD, 'efi', 'eliminar', { indice: 0 }, confirmar); });
+    esperar(error === null && r.resultado === 'cancelado' && r.estado === eD, '(c) una confirmación que no es función (' + typeof confirmar + ') cancela sin lanzar');
+  });
+  // (d) PA.37.
+  const eV = congelarPE(estadoDiagPE((pa) => { pa.valores.votos = [[2, 3, 4], [3, 4, 5]]; }));
+  const regNo = registroPE(false);
+  const rdNo = app9.accionListaPE(eV, 'valores', 'eliminar', { indice: '1' }, regNo.confirmar);
+  exactoPI(esperar, [rdNo.resultado, rdNo.estado === eV, regNo.mensajes], ['cancelado', true, [CONFIRMAR_VALOR_PE]], '(d) PA.37: eliminar cancelado');
+  const regSi = registroPE(true);
+  const rdSi = app9.accionListaPE(eV, 'valores', 'eliminar', { indice: '1' }, regSi.confirmar);
+  exactoPI(esperar, [rdSi.resultado, rdSi.estado.datos.PE.parteA.valores.lista.map((v) => v.nombre), rdSi.estado.datos.PE.parteA.valores.votos, regSi.mensajes.length], ['quitado', ['Respeto', 'Honestidad'], [[2, 4], [3, 5]], 1], '(d) PA.37: eliminar el valor 2 confirmado');
+  // (e) PA.38.
+  const reNo = app9.accionListaPE(eD, 'efi', 'eliminar', { indice: 2 }, () => false);
+  esperar(reNo.resultado === 'cancelado' && reNo.estado === eD, '(e) PA.38: eliminar cancelado deja el mismo estado');
+  const reSi = app9.accionListaPE(eD, 'efi', 'eliminar', { indice: 2 }, si);
+  const qe = reSi.estado.datos.PE.parteA;
+  exactoPI(esperar, [reSi.resultado, qe.efi.factores.map((f) => f.id), qe.efi.votos, JSON.stringify(qe.flor), qe.efe === eD.datos.PE.parteA.efe, qe.siguienteId], ['quitado', [1, 2, 4, 5], [[4, 3, 1, 4], [3, 3, 1, 4]], '{"12":[1,4,5,6,7],"13":[2,7],"14":[],"15":[]}', true, 16], '(e) PA.38: eliminar el factor 3');
+  const reMas = app9.accionListaPE(reSi.estado, 'efi', 'agregar', {}, si).estado.datos.PE.parteA;
+  exactoPI(esperar, [JSON.stringify(reMas.efi.factores[4]), JSON.stringify(reMas.efi.votos), JSON.stringify(reMas.flor), reMas.siguienteId], ['{"id":16,"descripcion":"","peso":"","clasificacion":""}', '[[4,3,1,4,""],[3,3,1,4,""]]', '{"12":[1,4,5,6,7],"13":[2,7],"14":[],"15":[]}', 17], '(e) PA.38: agregar después no reutiliza el id');
+  // (f) Casos desconocidos, sin pedir confirmación.
+  const recF = registroPE(true);
+  const desconocida = (estado, hoja, accion, argumentos, rotulo) => {
+    let r = null;
+    const error = lanzaPE(() => { r = app9.accionListaPE(estado, hoja, accion, argumentos, recF.confirmar); });
+    esperar(error === null && r.resultado === 'desconocida' && r.estado === estado, '(f) ' + rotulo + ' da desconocida con el mismo estado');
+  };
+  [-1, 5, 1.5, '01', 'x', null, undefined, true, {}, [], NaN, Infinity].forEach((indice) => desconocida(eD, 'efi', 'eliminar', { indice }, 'eliminar con indice ' + String(JSON.stringify(indice))));
+  [undefined, null, 0, 'x', [], true, 5].forEach((argumentos) => desconocida(eD, 'efi', 'eliminar', argumentos, 'eliminar con argumentos ' + String(JSON.stringify(argumentos))));
+  ['', 'prorratear', 'Quitar', 'agregarListaPE', null, undefined, 5, {}, 'constructor', 'cargar'].forEach((accion) => desconocida(eD, 'efi', accion, { indice: 0 }, 'la acción ' + String(JSON.stringify(accion))));
+  INVALIDOS_LISTA_PE.forEach((hoja) => desconocida(eD, hoja, 'agregar', {}, 'la hoja ' + String(JSON.stringify(hoja))));
+  estadosInvalidosPE().forEach((malo, k) => {
+    desconocida(malo, 'efi', 'agregar', {}, 'el estado inválido ' + k + ' con agregar');
+    desconocida(malo, 'efi', 'quitar', {}, 'el estado inválido ' + k + ' con quitar');
+  });
+  exactoPI(esperar, recF.mensajes, [], '(f) ningún caso desconocido pidió confirmación');
+  // (g) Eliminar el primero y el último de EFE.
+  const rg0 = app9.accionListaPE(eD, 'efe', 'eliminar', { indice: 0 }, si).estado.datos.PE.parteA;
+  const rg2 = app9.accionListaPE(eD, 'efe', 'eliminar', { indice: 2 }, si).estado.datos.PE.parteA;
+  exactoPI(esperar, [rg0.efe.factores.map((f) => f.id), rg2.efe.factores.map((f) => f.id), JSON.stringify(rg0.flor)], [[7, 8], [6, 7], '{"12":[1,4,5,7],"13":[2,7],"14":[],"15":[3]}'], '(g) eliminar el primero y el último de EFE');
+  exactoPI(esperar, JSON.stringify(eD), antesD, '(g) el estado recibido no cambió');
+});
+
+prueba('X.139', 'modeloResumenPE: PA.13 y PA.38 (CD100)', (esperar) => {
+  // (a) PA.13.
+  exactoPI(esperar, resumenDeVariablesPE(estadoDiagPE()), [['FORTALEZAS (3)', ['1. F1', '2. F2', '5. F5']], ['LIMITACIONES (2)', ['3. F3', '4. F4']], ['OPORTUNIDADES (1)', ['2. X2']], ['RIESGOS (2)', ['1. X1', '3. X3']]], '(a) las cuatro listas');
+  const mA = app9.modeloResumenPE(estadoDiagPE().datos.PE.parteA, app9.evaluarPE(estadoDiagPE()).variables);
+  exactoPI(esperar, JSON.stringify(mA.listas[0]), '{"clave":"fortalezas","titulo":"FORTALEZAS","cuenta":3,"encabezado":"FORTALEZAS (3)","entradas":[{"numero":1,"descripcion":"F1","texto":"1. F1"},{"numero":2,"descripcion":"F2","texto":"2. F2"},{"numero":5,"descripcion":"F5","texto":"5. F5"}]}', '(a) la primera lista completa');
+  exactoPI(esperar, [Object.keys(mA), mA.listas.map((l) => l.clave)], [['listas'], ['fortalezas', 'limitaciones', 'oportunidades', 'riesgos']], '(a) las claves, en orden');
+  // (b) Cambiar una clasificación.
+  exactoPI(esperar, resumenDeVariablesPE(estadoDiagPE((pa) => { pa.efi.factores[2].clasificacion = '3'; })).slice(0, 2), [['FORTALEZAS (4)', ['1. F1', '2. F2', '3. F3', '5. F5']], ['LIMITACIONES (1)', ['4. F4']]], '(b) con F3 en 3');
+  // (c) Los umbrales no cambian el Resumen.
+  exactoPI(esperar, resumenDeVariablesPE(estadoDiagPE((pa) => { pa.efi.umbrales.rojo = '3.2'; })), [['FORTALEZAS (3)', ['1. F1', '2. F2', '5. F5']], ['LIMITACIONES (2)', ['3. F3', '4. F4']], ['OPORTUNIDADES (1)', ['2. X2']], ['RIESGOS (2)', ['1. X1', '3. X3']]], '(c) con el umbral rojo en 3.2');
+  // (d) El 2.5 va a fortalezas.
+  exactoPI(esperar, resumenDeVariablesPE(estadoDiagPE((pa) => { pa.efi.factores[3].clasificacion = '2.5'; })).slice(0, 2), [['FORTALEZAS (4)', ['1. F1', '2. F2', '4. F4', '5. F5']], ['LIMITACIONES (1)', ['3. F3']]], '(d) con F4 en 2.5');
+  // (e) Sin clasificación.
+  exactoPI(esperar, resumenDeVariablesPE(estadoDiagPE((pa) => { pa.efi.factores[1].clasificacion = ''; pa.efe.factores[0].clasificacion = ''; })), [['FORTALEZAS (2)', ['1. F1', '5. F5']], ['LIMITACIONES (2)', ['3. F3', '4. F4']], ['OPORTUNIDADES (1)', ['2. X2']], ['RIESGOS (1)', ['3. X3']]], '(e) con F2 y X1 sin clasificación');
+  // (f) Sin descripción.
+  exactoPI(esperar, resumenDeVariablesPE(estadoDiagPE((pa) => { pa.efi.factores[0].descripcion = ''; pa.efi.factores[1].descripcion = '   '; }))[0], ['FORTALEZAS (3)', ['1. sin descripción', '2. sin descripción', '5. F5']], '(f) una descripción vacía y otra en blanco');
+  // (g) PA.38.
+  exactoPI(esperar, resumenDeVariablesPE(estadoListaPE('efi', [EFI10PE()[0], EFI10PE()[1], EFI10PE()[3], EFI10PE()[4]])).slice(0, 2), [['FORTALEZAS (3)', ['1. F1', '2. F2', '4. F5']], ['LIMITACIONES (1)', ['3. F4']]], '(g) PA.38: sin F3 los números se corren');
+  // (h) El estado limpio y las entradas dañadas.
+  exactoPI(esperar, resumenDeVariablesPE(estadoLimpioPE()), [['FORTALEZAS (0)', []], ['LIMITACIONES (0)', []], ['OPORTUNIDADES (0)', []], ['RIESGOS (0)', []]], '(h) el estado limpio');
+  const parteA = estadoDiagPE().datos.PE.parteA;
+  [undefined, null, 0, 'x', [], true, {}, { fortalezas: null }, { fortalezas: { factores: 'x' } }, { fortalezas: { factores: [0, -1, 1.5, '1', null, {}, 99] } }].forEach((variables) => {
+    let titulos = null;
+    const error = lanzaPE(() => { titulos = app9.modeloResumenPE(parteA, variables).listas.map((l) => l.titulo); });
+    exactoPI(esperar, [error, titulos], [null, ['FORTALEZAS', 'LIMITACIONES', 'OPORTUNIDADES', 'RIESGOS']], '(h) con variables ' + String(JSON.stringify(variables)) + ' hay cuatro listas y no lanza');
+  });
+  exactoPI(esperar, JSON.stringify(app9.modeloResumenPE(parteA, { fortalezas: { factores: [0, -1, 1.5, '1', null, {}, 99] } }).listas[0].entradas.map((e) => [e.numero, e.descripcion, e.texto])), '[[0,"","0. sin descripción"],[-1,"","-1. sin descripción"],[1.5,"","1.5. sin descripción"],["1","","1. sin descripción"],[null,"","null. sin descripción"],[{},"","[object Object]. sin descripción"],[99,"","99. sin descripción"]]', '(h) un número fuera de la lista, no entero o no numérico no toma ninguna descripción');
+  exactoPI(esperar, app9.modeloResumenPE(parteA, { fortalezas: { factores: [99, 1] } }).listas[0].entradas.map((e) => e.texto), ['99. sin descripción', '1. F1'], '(h) se conserva el orden recibido');
+  exactoPI(esperar, app9.modeloResumenPE(undefined, { fortalezas: { factores: [1] } }).listas[0].entradas.map((e) => e.texto), ['1. sin descripción'], '(h) sin Parte A');
+  let sinForma = null;
+  const errorForma = lanzaPE(() => { sinForma = app9.modeloResumenPE({ efi: { factores: [null, { descripcion: 7 }] } }, { fortalezas: { factores: [1, 2] } }).listas[0].entradas.map((e) => e.texto); });
+  exactoPI(esperar, [errorForma, sinForma], [null, ['1. sin descripción', '2. sin descripción']], '(h) un factor sin forma no lanza');
+  const conPropiedad = [];
+  conPropiedad['-1'] = { descripcion: 'fuera de la lista' };
+  exactoPI(esperar, app9.modeloResumenPE({ efi: { factores: conPropiedad } }, { fortalezas: { factores: [0] } }).listas[0].entradas.map((e) => e.texto), ['0. sin descripción'], '(h) el número 0 no lee ninguna posición de la lista');
+  // (i) Los literales completos.
+  exactoPI(esperar, JSON.stringify(app9.modeloResumenPE(estadoLimpioPE().datos.PE.parteA, app9.evaluarPE(estadoLimpioPE()).variables)), '{"listas":[{"clave":"fortalezas","titulo":"FORTALEZAS","cuenta":0,"encabezado":"FORTALEZAS (0)","entradas":[]},{"clave":"limitaciones","titulo":"LIMITACIONES","cuenta":0,"encabezado":"LIMITACIONES (0)","entradas":[]},{"clave":"oportunidades","titulo":"OPORTUNIDADES","cuenta":0,"encabezado":"OPORTUNIDADES (0)","entradas":[]},{"clave":"riesgos","titulo":"RIESGOS","cuenta":0,"encabezado":"RIESGOS (0)","entradas":[]}]}', '(i) el Resumen limpio');
+  const R = estadoDiagPE((pa) => { pa.valores.votos = [[2, 3, 4], [3, 4, 5]]; pa.efi.votos = [[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]]; pa.efe.votos = [[2, 4, 1], [3, 4, 1]]; });
+  exactoPI(esperar, JSON.stringify(app9.modeloResumenPE(R.datos.PE.parteA, app9.evaluarPE(R).variables)), '{"listas":[{"clave":"fortalezas","titulo":"FORTALEZAS","cuenta":3,"encabezado":"FORTALEZAS (3)","entradas":[{"numero":1,"descripcion":"F1","texto":"1. F1"},{"numero":2,"descripcion":"F2","texto":"2. F2"},{"numero":5,"descripcion":"F5","texto":"5. F5"}]},{"clave":"limitaciones","titulo":"LIMITACIONES","cuenta":2,"encabezado":"LIMITACIONES (2)","entradas":[{"numero":3,"descripcion":"F3","texto":"3. F3"},{"numero":4,"descripcion":"F4","texto":"4. F4"}]},{"clave":"oportunidades","titulo":"OPORTUNIDADES","cuenta":1,"encabezado":"OPORTUNIDADES (1)","entradas":[{"numero":2,"descripcion":"X2","texto":"2. X2"}]},{"clave":"riesgos","titulo":"RIESGOS","cuenta":2,"encabezado":"RIESGOS (2)","entradas":[{"numero":1,"descripcion":"X1","texto":"1. X1"},{"numero":3,"descripcion":"X3","texto":"3. X3"}]}]}', '(i) el Resumen de R');
+  const congelada = congelarPE(estadoDiagPE());
+  app9.modeloResumenPE(congelada.datos.PE.parteA, app9.evaluarPE(congelada).variables);
+  exactoPI(esperar, JSON.stringify(congelada), JSON.stringify(estadoDiagPE()), '(i) la Parte A recibida no cambió');
+});
+
+prueba('X.140', 'El árbol de A5, A6 y A7 con un DOM simulado (CD98 a CD100)', (esperar) => {
+  app9.contexto.document = documentoDOMPE();
+  const ARBOL_A5 = '{"etiqueta":"div","atributos":{"data-pe-pantalla":"valores"},"className":"pe-pantalla","textContent":"","hijos":[{"etiqueta":"h3","atributos":{},"className":"","textContent":"Valores","hijos":[]},{"etiqueta":"div","atributos":{"role":"group","aria-label":"Resumen de la hoja"},"className":"pe-encabezado","textContent":"","hijos":[{"etiqueta":"p","atributos":{"data-dato":"cuenta"},"className":"pe-dato","textContent":"Valores: 0 de 20","hijos":[]},{"etiqueta":"p","atributos":{"data-dato":"participantes"},"className":"pe-dato","textContent":"Participantes: 0","hijos":[]}]},{"etiqueta":"div","atributos":{},"className":"contenedor-tabla","textContent":"","hijos":[{"etiqueta":"table","atributos":{},"className":"pe-tabla","textContent":"","hijos":[{"etiqueta":"thead","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"tr","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"th","atributos":{},"className":"","textContent":"N°","hijos":[]},{"etiqueta":"th","atributos":{},"className":"pe-titulo-columna","textContent":"Valores (0)","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Descripción","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Calificación","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Símbolo","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Promedio","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Acciones","hijos":[]}]}]},{"etiqueta":"tbody","atributos":{},"className":"","textContent":"","hijos":[]}]}]},{"etiqueta":"div","atributos":{},"className":"pe-acciones","textContent":"","hijos":[{"etiqueta":"button","atributos":{"type":"button","data-accion":"agregarListaPE","data-hoja":"valores"},"className":"","textContent":"+ Agregar valor","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"quitarListaPE","data-hoja":"valores","disabled":""},"className":"","textContent":"− Quitar el último valor","hijos":[]}]},{"etiqueta":"p","atributos":{"role":"status"},"className":"pe-mensaje","textContent":"","hijos":[]},{"etiqueta":"div","atributos":{},"className":"pe-avisos-hoja","textContent":"","hijos":[]}]}';
+  const FILA_A5_1 = '{"etiqueta":"tr","atributos":{"data-indice":"0"},"className":"pe-fila","textContent":"","hijos":[{"etiqueta":"td","atributos":{},"className":"pe-celda-numero","textContent":"1","hijos":[]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","autocomplete":"off","data-pe-lista":"valores","data-pe-columna":"nombre","data-indice":"0","aria-label":"Nombre del valor 1","value":"Respeto"},"className":"pe-entrada-nombre","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"textarea","atributos":{"rows":"2","data-pe-lista":"valores","data-pe-columna":"descripcion","data-indice":"0","aria-label":"Descripción del valor 1"},"className":"","textContent":"Trato\\ndigno","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-lista":"valores","data-pe-columna":"calificacion","data-indice":"0","aria-label":"Calificación del valor 1","value":"3"},"className":"","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{"data-simbolo":"K","data-color":"amarillo"},"className":"pe-celda-simbolo","textContent":"K Medio","hijos":[]},{"etiqueta":"td","atributos":{},"className":"pe-celda-promedio","textContent":"2.50","hijos":[]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"button","atributos":{"type":"button","data-accion":"eliminarListaPE","data-hoja":"valores","data-indice":"0","aria-label":"Eliminar el valor 1"},"className":"","textContent":"Eliminar","hijos":[]},{"etiqueta":"div","atributos":{},"className":"pe-avisos-renglon","textContent":"","hijos":[]}]}]}';
+  const FILA_A5_2 = '{"etiqueta":"tr","atributos":{"data-indice":"1"},"className":"pe-fila","textContent":"","hijos":[{"etiqueta":"td","atributos":{},"className":"pe-celda-numero","textContent":"2","hijos":[]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","autocomplete":"off","data-pe-lista":"valores","data-pe-columna":"nombre","data-indice":"1","aria-label":"Nombre del valor 2","value":""},"className":"pe-entrada-nombre","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"textarea","atributos":{"rows":"2","data-pe-lista":"valores","data-pe-columna":"descripcion","data-indice":"1","aria-label":"Descripción del valor 2"},"className":"","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-lista":"valores","data-pe-columna":"calificacion","data-indice":"1","aria-label":"Calificación del valor 2","value":"9"},"className":"","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{"data-simbolo":"JJ","data-color":"azul"},"className":"pe-celda-simbolo","textContent":"JJ Muy alto","hijos":[]},{"etiqueta":"td","atributos":{},"className":"pe-celda-promedio","textContent":"6.50","hijos":[]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"button","atributos":{"type":"button","data-accion":"eliminarListaPE","data-hoja":"valores","data-indice":"1","aria-label":"Eliminar el valor 2"},"className":"","textContent":"Eliminar","hijos":[]},{"etiqueta":"div","atributos":{},"className":"pe-avisos-renglon","textContent":"","hijos":[{"etiqueta":"p","atributos":{"data-nivel":"advertencia"},"className":"pe-aviso","textContent":"Falta el nombre o la descripción.","hijos":[]},{"etiqueta":"p","atributos":{"data-nivel":"advertencia"},"className":"pe-aviso","textContent":"La calificación debe ser un número de 1 a 5.","hijos":[]},{"etiqueta":"p","atributos":{"data-nivel":"advertencia"},"className":"pe-aviso","textContent":"Hay un voto fuera del rango de 1 a 5 (participante 1).","hijos":[]}]}]}]}';
+  const ARBOL_A6 = '{"etiqueta":"div","atributos":{"data-pe-pantalla":"efi"},"className":"pe-pantalla","textContent":"","hijos":[{"etiqueta":"h3","atributos":{},"className":"","textContent":"EFI","hijos":[]},{"etiqueta":"div","atributos":{"role":"group","aria-label":"Resumen de la hoja"},"className":"pe-encabezado","textContent":"","hijos":[{"etiqueta":"p","atributos":{"data-dato":"cuenta"},"className":"pe-dato","textContent":"Factores: 0 de 50","hijos":[]},{"etiqueta":"p","atributos":{"data-dato":"participantes"},"className":"pe-dato","textContent":"Participantes: 0","hijos":[]},{"etiqueta":"p","atributos":{"data-dato":"sumaPesos"},"className":"pe-dato","textContent":"Suma de pesos: 0.00","hijos":[]},{"etiqueta":"p","atributos":{"data-dato":"total"},"className":"pe-dato","textContent":"Total ponderado: 0.00","hijos":[]},{"etiqueta":"p","atributos":{"data-dato":"promedioPonderado"},"className":"pe-dato","textContent":"Promedio ponderado de los votos: 0.00","hijos":[]}]},{"etiqueta":"div","atributos":{},"className":"contenedor-tabla","textContent":"","hijos":[{"etiqueta":"table","atributos":{},"className":"pe-tabla","textContent":"","hijos":[{"etiqueta":"thead","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"tr","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"th","atributos":{},"className":"","textContent":"N°","hijos":[]},{"etiqueta":"th","atributos":{},"className":"pe-titulo-columna","textContent":"Factores Internos Claves (0)","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Peso","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Clasificación","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Ponderado","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Tipo","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Promedio","hijos":[]},{"etiqueta":"th","atributos":{},"className":"","textContent":"Acciones","hijos":[]}]}]},{"etiqueta":"tbody","atributos":{},"className":"","textContent":"","hijos":[]}]}]},{"etiqueta":"div","atributos":{},"className":"pe-acciones","textContent":"","hijos":[{"etiqueta":"button","atributos":{"type":"button","data-accion":"agregarListaPE","data-hoja":"efi"},"className":"","textContent":"+ Agregar factor","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"quitarListaPE","data-hoja":"efi","disabled":""},"className":"","textContent":"− Quitar el último factor","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"prorratearListaPE","data-hoja":"efi"},"className":"","textContent":"Prorratear","hijos":[]}]},{"etiqueta":"p","atributos":{"role":"status"},"className":"pe-mensaje","textContent":"","hijos":[]},{"etiqueta":"div","atributos":{"role":"group","aria-label":"Umbrales del semáforo"},"className":"pe-umbrales","textContent":"","hijos":[{"etiqueta":"div","atributos":{"data-color":"rojo"},"className":"pe-umbral","textContent":"","hijos":[{"etiqueta":"span","atributos":{},"className":"pe-etiqueta","textContent":"Umbral rojo:","hijos":[]},{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-lista":"efi","data-pe-columna":"umbral","data-clave":"rojo","aria-label":"Umbral rojo","value":"2.5"},"className":"","textContent":"","hijos":[]},{"etiqueta":"span","atributos":{},"className":"pe-umbral-texto","textContent":"> 2.50","hijos":[]}]},{"etiqueta":"div","atributos":{"data-color":"amarillo"},"className":"pe-umbral","textContent":"","hijos":[{"etiqueta":"span","atributos":{},"className":"pe-etiqueta","textContent":"Umbral amarillo:","hijos":[]},{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-lista":"efi","data-pe-columna":"umbral","data-clave":"amarillo","aria-label":"Umbral amarillo","value":"3"},"className":"","textContent":"","hijos":[]},{"etiqueta":"span","atributos":{},"className":"pe-umbral-texto","textContent":"> 3.00","hijos":[]}]},{"etiqueta":"div","atributos":{"data-color":"verde"},"className":"pe-umbral","textContent":"","hijos":[{"etiqueta":"span","atributos":{},"className":"pe-etiqueta","textContent":"Umbral verde:","hijos":[]},{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-lista":"efi","data-pe-columna":"umbral","data-clave":"verde","aria-label":"Umbral verde","value":"3.5"},"className":"","textContent":"","hijos":[]},{"etiqueta":"span","atributos":{},"className":"pe-umbral-texto","textContent":"> 3.50","hijos":[]}]}]},{"etiqueta":"div","atributos":{"data-estado":"sinEvaluar"},"className":"pe-semaforo","textContent":"","hijos":[{"etiqueta":"span","atributos":{},"className":"pe-semaforo-etiqueta","textContent":"sin evaluar","hijos":[]},{"etiqueta":"span","atributos":{},"className":"pe-semaforo-color","textContent":"","hijos":[]}]},{"etiqueta":"div","atributos":{},"className":"pe-avisos-hoja","textContent":"","hijos":[]}]}';
+  const ARBOL_RESUMEN_VACIO = '{"etiqueta":"div","atributos":{"data-pe-resumen":"variables"},"className":"pe-resumen","textContent":"","hijos":[{"etiqueta":"h3","atributos":{},"className":"","textContent":"Resumen de variables","hijos":[]},{"etiqueta":"div","atributos":{"role":"group","aria-label":"Listas del resumen de variables"},"className":"pe-resumen-listas","textContent":"","hijos":[{"etiqueta":"div","atributos":{"data-lista":"fortalezas"},"className":"pe-resumen-lista","textContent":"","hijos":[{"etiqueta":"h4","atributos":{},"className":"pe-resumen-titulo","textContent":"FORTALEZAS (0)","hijos":[]},{"etiqueta":"ul","atributos":{},"className":"pe-resumen-entradas","textContent":"","hijos":[]}]},{"etiqueta":"div","atributos":{"data-lista":"limitaciones"},"className":"pe-resumen-lista","textContent":"","hijos":[{"etiqueta":"h4","atributos":{},"className":"pe-resumen-titulo","textContent":"LIMITACIONES (0)","hijos":[]},{"etiqueta":"ul","atributos":{},"className":"pe-resumen-entradas","textContent":"","hijos":[]}]},{"etiqueta":"div","atributos":{"data-lista":"oportunidades"},"className":"pe-resumen-lista","textContent":"","hijos":[{"etiqueta":"h4","atributos":{},"className":"pe-resumen-titulo","textContent":"OPORTUNIDADES (0)","hijos":[]},{"etiqueta":"ul","atributos":{},"className":"pe-resumen-entradas","textContent":"","hijos":[]}]},{"etiqueta":"div","atributos":{"data-lista":"riesgos"},"className":"pe-resumen-lista","textContent":"","hijos":[{"etiqueta":"h4","atributos":{},"className":"pe-resumen-titulo","textContent":"RIESGOS (0)","hijos":[]},{"etiqueta":"ul","atributos":{},"className":"pe-resumen-entradas","textContent":"","hijos":[]}]}]}]}';
+  const FILA_A6_1 = '{"etiqueta":"tr","atributos":{"data-indice":"0"},"className":"pe-fila","textContent":"","hijos":[{"etiqueta":"td","atributos":{},"className":"pe-celda-numero","textContent":"1","hijos":[]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"textarea","atributos":{"rows":"2","data-pe-lista":"efi","data-pe-columna":"descripcion","data-indice":"0","aria-label":"Descripción del factor 1"},"className":"","textContent":"F1","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-lista":"efi","data-pe-columna":"peso","data-indice":"0","aria-label":"Peso del factor 1","value":"0.4"},"className":"","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-lista":"efi","data-pe-columna":"clasificacion","data-indice":"0","aria-label":"Clasificación del factor 1","value":"4"},"className":"","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"pe-celda-ponderado","textContent":"1.60","hijos":[]},{"etiqueta":"td","atributos":{},"className":"pe-celda-tipo","textContent":"F Fortaleza","hijos":[]},{"etiqueta":"td","atributos":{},"className":"pe-celda-promedio","textContent":"3.50","hijos":[]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"button","atributos":{"type":"button","data-accion":"eliminarListaPE","data-hoja":"efi","data-indice":"0","aria-label":"Eliminar el factor 1"},"className":"","textContent":"Eliminar","hijos":[]},{"etiqueta":"div","atributos":{},"className":"pe-avisos-renglon","textContent":"","hijos":[]}]}]}';
+  const FILA_A6_2 = '{"etiqueta":"tr","atributos":{"data-indice":"1"},"className":"pe-fila","textContent":"","hijos":[{"etiqueta":"td","atributos":{},"className":"pe-celda-numero","textContent":"2","hijos":[]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"textarea","atributos":{"rows":"2","data-pe-lista":"efi","data-pe-columna":"descripcion","data-indice":"1","aria-label":"Descripción del factor 2"},"className":"","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-lista":"efi","data-pe-columna":"peso","data-indice":"1","aria-label":"Peso del factor 2","value":"abc"},"className":"","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-lista":"efi","data-pe-columna":"clasificacion","data-indice":"1","aria-label":"Clasificación del factor 2","value":"9"},"className":"","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"pe-celda-ponderado","textContent":"","hijos":[]},{"etiqueta":"td","atributos":{},"className":"pe-celda-tipo","textContent":"F Fortaleza","hijos":[]},{"etiqueta":"td","atributos":{},"className":"pe-celda-promedio","textContent":"5.50","hijos":[]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"button","atributos":{"type":"button","data-accion":"eliminarListaPE","data-hoja":"efi","data-indice":"1","aria-label":"Eliminar el factor 2"},"className":"","textContent":"Eliminar","hijos":[]},{"etiqueta":"div","atributos":{},"className":"pe-avisos-renglon","textContent":"","hijos":[{"etiqueta":"p","atributos":{"data-nivel":"advertencia"},"className":"pe-aviso","textContent":"Falta la descripción.","hijos":[]},{"etiqueta":"p","atributos":{"data-nivel":"advertencia"},"className":"pe-aviso","textContent":"El peso no es un número.","hijos":[]},{"etiqueta":"p","atributos":{"data-nivel":"advertencia"},"className":"pe-aviso","textContent":"La clasificación debe ser un número de 1 a 4.","hijos":[]},{"etiqueta":"p","atributos":{"data-nivel":"advertencia"},"className":"pe-aviso","textContent":"Hay un voto fuera del rango de 1 a 4 (participante 1).","hijos":[]}]}]}]}';
+  const pantallaDe = (estado, etapa) => app9.formularioDiagnosticoPE(estado.datos.PE.parteA, app9.evaluarPE(estado), etapa);
+  const json = (nodo) => JSON.stringify(arbolPE(nodo));
+  const boton = (raiz, accion) => botonesPE(raiz, accion)[0];
+  const ths = (raiz) => aplanarPE(raiz).filter((n) => n.etiqueta === 'th').map((n) => n.textContent);
+  // (a) A5 vacía.
+  const nodosA = pantallaDe(estadoListaPE('valores', [], (q) => { q.etapaActiva = 5; }), 5);
+  exactoPI(esperar, [nodosA.length, json(nodosA[0])], [1, ARBOL_A5], '(a) A5 es un solo nodo, sin Resumen, con su árbol exacto');
+  exactoPI(esperar, [nodosA[0].querySelector('.pe-mensaje').hidden, nodosA[0].querySelectorAll('[data-pe-resumen]').length, nodosA[0].querySelectorAll('.pe-umbrales').length, nodosA[0].querySelectorAll('.pe-semaforo').length], [true, 0, 0, 0], '(a) el mensaje oculto, sin Resumen, sin umbrales y sin semáforo');
+  // (b) A5 con dos valores.
+  const nodoB = pantallaDe(estadoListaPE('valores', [valPE(1, 'Respeto', 'Trato\ndigno', '3'), valPE(2, '', '', '9')], (q) => { q.etapaActiva = 5; q.valores.votos = [[2, 9], [3, 4]]; }), 5)[0];
+  exactoPI(esperar, nodoB.querySelectorAll('.pe-fila').map(json), [FILA_A5_1, FILA_A5_2], '(b) los árboles de las dos filas de A5');
+  exactoPI(esperar, [nodoB.querySelectorAll('[data-dato]').map((n) => n.textContent), nodoB.querySelector('.pe-titulo-columna').textContent, nodoB.querySelector('.pe-avisos-hoja').hijos.length, Object.prototype.hasOwnProperty.call(boton(nodoB, 'quitarListaPE').atributos, 'disabled'), ths(nodoB)], [['Valores: 2 de 20', 'Participantes: 2'], 'Valores (2)', 0, false, ['N°', 'Valores (2)', 'Descripción', 'Calificación', 'Símbolo', 'Promedio', 'Acciones']], '(b) el encabezado, el título de columna, los avisos, el botón de quitar y los th');
+  // (c) A6 vacía.
+  const nodosC = pantallaDe(estadoListaPE('efi', [], (q) => { q.etapaActiva = 6; }), 6);
+  exactoPI(esperar, [nodosC.length, json(nodosC[0]), json(nodosC[1])], [2, ARBOL_A6, ARBOL_RESUMEN_VACIO], '(c) A6 es la pantalla y el Resumen, con sus árboles exactos');
+  exactoPI(esperar, [nodosC[0].querySelector('.pe-mensaje').hidden, nodosC[0].querySelector('.pe-semaforo').atributos['data-estado'], nodosC[0].querySelectorAll('.pe-umbral').length, aplanarPE(nodosC[0]).filter((n) => n.etiqueta === 'button').length], [true, 'sinEvaluar', 3, 3], '(c) el mensaje, el semáforo, los tres umbrales y los tres botones');
+  exactoPI(esperar, Object.prototype.hasOwnProperty.call(boton(nodosC[0], 'agregarListaPE').atributos, 'disabled'), false, '(c) "+" no se deshabilita');
+  // (d) A6 con dos factores.
+  const eD = estadoListaPE('efi', [facPE(1, 'F1', '0.4', '4'), facPE(2, '', 'abc', '9')], (q) => { q.etapaActiva = 6; q.efi.votos = [[4, 9], [3, 2]]; });
+  const nodoD = pantallaDe(eD, 6)[0];
+  exactoPI(esperar, nodoD.querySelectorAll('.pe-fila').map(json), [FILA_A6_1, FILA_A6_2], '(d) los árboles de las dos filas de A6');
+  exactoPI(esperar, nodoD.querySelectorAll('[data-dato]').map((n) => n.textContent), ['Factores: 2 de 50', 'Participantes: 2', 'Suma de pesos: 0.40', 'Total ponderado: 1.60', 'Promedio ponderado de los votos: 1.40'], '(d) el encabezado');
+  exactoPI(esperar, ths(nodoD), ['N°', 'Factores Internos Claves (2)', 'Peso', 'Clasificación', 'Ponderado', 'Tipo', 'Promedio', 'Acciones'], '(d) los ocho th');
+  exactoPI(esperar, nodoD.querySelector('.pe-avisos-hoja').hijos.map((n) => [n.atributos['data-nivel'], n.textContent]), [['advertencia', 'Los pesos suman 0.40 y no 1.']], '(d) el aviso de hoja');
+  exactoPI(esperar, nodoD.querySelector('.pe-semaforo-etiqueta').textContent, 'ORGANIZACIÓN CON LIMITACIONES MENORES', '(d) el semáforo escrito');
+  const conValue = (raiz, columnas) => columnas.map((c) => { const n = controlesListaPE(raiz, c)[0]; return [Object.prototype.hasOwnProperty.call(n.atributos, 'value'), n.atributos.value]; });
+  exactoPI(esperar, conValue(pantallaDe(estadoListaPE('efi', [facPE(1, '', '', '')], (q) => { q.etapaActiva = 6; }), 6)[0], ['peso', 'clasificacion']), [[true, ''], [true, '']], '(d) un peso y una clasificación en blanco llevan el atributo value vacío');
+  exactoPI(esperar, conValue(pantallaDe(estadoListaPE('valores', [valPE(1, '', '', '')], (q) => { q.etapaActiva = 5; }), 5)[0], ['nombre', 'calificacion']), [[true, ''], [true, '']], '(d) un nombre y una calificación en blanco llevan el atributo value vacío');
+  // (e) A7 vacía.
+  const nodosE = pantallaDe(estadoListaPE('efe', [], (q) => { q.etapaActiva = 7; }), 7);
+  const ARBOL_A7 = ARBOL_A6.split('"efi"').join('"efe"').split('EFI').join('EFE').split('Internos').join('Externos');
+  exactoPI(esperar, [nodosE.length, json(nodosE[0]), json(nodosE[1])], [2, ARBOL_A7, ARBOL_RESUMEN_VACIO], '(e) A7 es la pantalla y el Resumen, con sus árboles exactos');
+  exactoPI(esperar, [nodosE[0].atributos['data-pe-pantalla'], nodosE[0].hijos[0].textContent, nodosE[0].querySelectorAll('[data-pe-lista]').every((n) => n.atributos['data-pe-lista'] === 'efe'), boton(nodosE[0], 'agregarListaPE').atributos['data-hoja']], ['efe', 'EFE', true, 'efe'], '(e) los controles y los botones son de EFE');
+  // (f) Las demás etapas y las entradas dañadas.
+  [1, 2, 3, 4, 8, 11, 0, null, undefined, '5', 5.5, true].forEach((etapa) => exactoPI(esperar, pantallaDe(eD, etapa), [], '(f) con la etapa ' + String(JSON.stringify(etapa)) + ' no hay nodos'));
+  [undefined, null, 0, 'x', [], true, {}].forEach((v) => {
+    let largos = null;
+    const error = lanzaPE(() => { largos = [5, 6, 7, 3].map((etapa) => app9.formularioDiagnosticoPE(v, v, etapa).length); });
+    exactoPI(esperar, [error, largos], [null, [1, 2, 2, 0]], '(f) con ' + String(JSON.stringify(v)) + ' arma la pantalla vacía sin lanzar');
+  });
+  // (g) El Resumen de PA.13.
+  const resumen = pantallaDe(estadoDiagPE((pa) => { pa.etapaActiva = 6; }), 6)[1];
+  exactoPI(esperar, [resumen.atributos['data-pe-resumen'], resumen.className, resumen.hijos[0].etiqueta, resumen.hijos[0].textContent, resumen.hijos[1].className, resumen.hijos[1].atributos.role, resumen.hijos[1].atributos['aria-label']], ['variables', 'pe-resumen', 'h3', 'Resumen de variables', 'pe-resumen-listas', 'group', 'Listas del resumen de variables'], '(g) la envoltura del Resumen');
+  exactoPI(esperar, resumen.querySelectorAll('.pe-resumen-lista').map((n) => [n.atributos['data-lista'], n.hijos[0].etiqueta, n.hijos[0].className, n.hijos[0].textContent, n.hijos[1].etiqueta, n.hijos[1].className, n.hijos[1].hijos.map((h) => [h.etiqueta, h.className, h.atributos['data-numero'], h.textContent])]), [
+    ['fortalezas', 'h4', 'pe-resumen-titulo', 'FORTALEZAS (3)', 'ul', 'pe-resumen-entradas', [['li', 'pe-resumen-entrada', '1', '1. F1'], ['li', 'pe-resumen-entrada', '2', '2. F2'], ['li', 'pe-resumen-entrada', '5', '5. F5']]],
+    ['limitaciones', 'h4', 'pe-resumen-titulo', 'LIMITACIONES (2)', 'ul', 'pe-resumen-entradas', [['li', 'pe-resumen-entrada', '3', '3. F3'], ['li', 'pe-resumen-entrada', '4', '4. F4']]],
+    ['oportunidades', 'h4', 'pe-resumen-titulo', 'OPORTUNIDADES (1)', 'ul', 'pe-resumen-entradas', [['li', 'pe-resumen-entrada', '2', '2. X2']]],
+    ['riesgos', 'h4', 'pe-resumen-titulo', 'RIESGOS (2)', 'ul', 'pe-resumen-entradas', [['li', 'pe-resumen-entrada', '1', '1. X1'], ['li', 'pe-resumen-entrada', '3', '3. X3']]]
+  ], '(g) las cuatro listas con sus entradas');
+  exactoPI(esperar, json(resumen.querySelector('.pe-resumen-entrada')), '{"etiqueta":"li","atributos":{"data-numero":"1"},"className":"pe-resumen-entrada","textContent":"1. F1","hijos":[]}', '(g) el árbol de una entrada');
+  exactoPI(esperar, aplanarPE(resumen).filter((n) => ['input', 'textarea', 'button', 'select', 'a'].includes(n.etiqueta)).length, 0, '(g) el Resumen no tiene controles');
+  // (h) resultadosVariables con entradas dañadas.
+  [undefined, null, 0, 'x', [], true, {}].forEach((v) => {
+    let visto = null;
+    const error = lanzaPE(() => {
+      const nodo = app9.resultadosVariables(v, v);
+      visto = [nodo.querySelectorAll('.pe-resumen-lista').length, nodo.querySelectorAll('.pe-resumen-entrada').length, nodo.querySelectorAll('.pe-resumen-titulo').map((n) => n.textContent)];
+    });
+    exactoPI(esperar, [error, visto], [null, [4, 0, ['FORTALEZAS (0)', 'LIMITACIONES (0)', 'OPORTUNIDADES (0)', 'RIESGOS (0)']]], '(h) resultadosVariables con ' + String(JSON.stringify(v)));
+  });
+  [undefined, null, 0, 'x', true, {}].forEach((v) => exactoPI(esperar, app9.nodosEntradasPE(v), [], '(h) nodosEntradasPE con ' + String(JSON.stringify(v)) + ' da un arreglo vacío'));
+});
+
+prueba('X.141', 'La Vista de A5: escritura sin redibujar, símbolo, +, −, Eliminar, máximo, guardado y recarga (CD98, CD101 y CD102)', (esperar) => {
+  const m = montarListaPE(estadoDiagPE((pa) => { pa.etapaActiva = 5; pa.valores.votos = [[2, 3, 4], [3, 4, 5]]; }));
+  const celdasSimbolo = () => m.seccion.querySelectorAll('.pe-celda-simbolo');
+  const primera = () => [celdasSimbolo()[0].textContent, celdasSimbolo()[0].atributos['data-color']];
+  const avisosPrimero = () => m.seccion.querySelectorAll('.pe-avisos-renglon')[0].hijos.map((n) => n.textContent);
+  // (a) Inicio.
+  exactoPI(esperar, [m.pantalla().atributos['data-pe-pantalla'], m.dato('cuenta'), m.dato('participantes'), m.celdas('pe-celda-simbolo'), m.celdas('pe-celda-promedio'), m.etiquetaSvg(), m.grafico().hijos.length, m.resumen() === undefined], ['valores', 'Valores: 3 de 20', 'Participantes: 2', ['K Medio', 'JJ Muy alto', 'L Bajo'], ['2.50', '3.50', '4.50'], null, 0, true], '(a) la pantalla de Valores, sin semáforo dibujado ni Resumen');
+  exactoPI(esperar, celdasSimbolo().map((n) => [n.atributos['data-simbolo'], n.atributos['data-color']]), [['K', 'amarillo'], ['JJ', 'azul'], ['L', 'rojo']], '(a) el símbolo y el color de cada celda');
+  const nodoPantalla = m.pantalla();
+  // (b) Una calificación actualiza el símbolo en el lugar.
+  const ctlCal0 = m.control('calificacion', { 'data-indice': '0' });
+  m.escribir(ctlCal0, '5');
+  exactoPI(esperar, [m.pantalla() === nodoPantalla, m.control('calificacion', { 'data-indice': '0' }) === ctlCal0, m.parteA().valores.lista[0].calificacion, m.guardado().valores.lista[0].calificacion, celdasSimbolo()[0].textContent, celdasSimbolo()[0].atributos['data-color'], m.celdas('pe-celda-promedio')], [true, true, '5', '5', 'JJ Muy alto', 'azul', ['2.50', '3.50', '4.50']], '(b) escribir 5: JJ Muy alto en azul, guardado y sin redibujar');
+  [['4', ['J Alto', 'verde']], ['1', ['L Bajo', 'rojo']], ['2', ['L Bajo', 'rojo']], ['3', ['K Medio', 'amarillo']]].forEach((caso) => {
+    m.escribir(ctlCal0, caso[0]);
+    exactoPI(esperar, primera(), caso[1], '(b) la calificación ' + caso[0]);
+  });
+  m.escribir(ctlCal0, 'abc');
+  exactoPI(esperar, [celdasSimbolo()[0].textContent, celdasSimbolo()[0].atributos['data-simbolo'], celdasSimbolo()[0].atributos['data-color'], avisosPrimero(), m.pantalla() === nodoPantalla], ['', '', '', ['La calificación debe ser un número de 1 a 5.'], true], '(b) con abc no hay símbolo y aparece el aviso');
+  m.escribir(ctlCal0, '3');
+  exactoPI(esperar, [celdasSimbolo()[0].textContent, avisosPrimero()], ['K Medio', []], '(b) volver a 3 quita el aviso');
+  // (c) Los textos se guardan tal como se escriben.
+  const ctlNombre = m.control('nombre', { 'data-indice': '0' });
+  m.escribir(ctlNombre, '  Respeto "a"  ');
+  exactoPI(esperar, [m.parteA().valores.lista[0].nombre, m.guardado().valores.lista[0].nombre, m.pantalla() === nodoPantalla], ['  Respeto "a"  ', '  Respeto "a"  ', true], '(c) el nombre tal cual');
+  const ctlDesc = m.control('descripcion', { 'data-indice': '0' });
+  m.escribir(ctlDesc, 'L1\nL2', 'change');
+  exactoPI(esperar, [m.parteA().valores.lista[0].descripcion, m.guardado().valores.lista[0].descripcion], ['L1\nL2', 'L1\nL2'], '(c) la descripción, también con change');
+  m.escribir(ctlNombre, '');
+  exactoPI(esperar, avisosPrimero(), [], '(c) sin nombre pero con descripción no hay aviso');
+  m.escribir(ctlDesc, '');
+  exactoPI(esperar, avisosPrimero(), ['Falta el nombre o la descripción.'], '(c) sin nombre ni descripción aparece el aviso');
+  m.escribir(ctlNombre, 'Respeto');
+  m.escribir(ctlDesc, 'Trato digno');
+  const antes = m.app.leerEstado();
+  const setOriginal = m.almacen.setItem;
+  let guardados = 0;
+  m.almacen.setItem = function (clave, valor) { guardados++; return setOriginal.call(m.almacen, clave, valor); };
+  m.escribir(ctlNombre, 'Respeto');
+  exactoPI(esperar, [m.app.leerEstado() === antes, guardados], [true, 0], '(c) escribir otra vez lo mismo deja el mismo estado y no guarda');
+  m.almacen.setItem = setOriginal;
+  // (d) "+".
+  const antesAgregar = m.app.leerEstado();
+  m.clic('agregarListaPE', { 'data-hoja': 'valores' });
+  exactoPI(esperar, [m.app.leerEstado() === antesAgregar, m.pantalla() === nodoPantalla, m.filas().length, m.dato('cuenta'), m.parteA().valores.lista.length, JSON.stringify(m.parteA().valores.lista[3]), JSON.stringify(m.parteA().valores.votos), m.parteA().siguienteId, m.mensaje().hidden], [false, false, 4, 'Valores: 4 de 20', 4, '{"id":12,"nombre":"","descripcion":"","calificacion":""}', '[[2,3,4,""],[3,4,5,""]]', 13, true], '(d) "+" agrega un valor vacío y redibuja');
+  exactoPI(esperar, [JSON.stringify(m.guardado().valores.votos), m.guardado().siguienteId, m.registro.mensajes.length], ['[[2,3,4,""],[3,4,5,""]]', 13, 0], '(d) "+" guarda y no pide confirmación');
+  // (e) "−".
+  m.registro.respuesta = false;
+  const antesCancelar = m.app.leerEstado();
+  m.clic('quitarListaPE', { 'data-hoja': 'valores' });
+  exactoPI(esperar, [m.app.leerEstado() === antesCancelar, m.registro.mensajes, m.filas().length], [true, [CONFIRMAR_VALOR_PE], 4], '(e) "−" cancelado no cambia nada');
+  exactoPI(esperar, m.mensaje().hidden, true, '(e) cancelar no muestra el aviso de máximo');
+  m.registro.respuesta = true;
+  m.clic('quitarListaPE', { 'data-hoja': 'valores' });
+  exactoPI(esperar, [m.filas().length, m.dato('cuenta'), JSON.stringify(m.parteA().valores.votos), m.parteA().siguienteId, m.registro.mensajes.length], [3, 'Valores: 3 de 20', '[[2,3,4],[3,4,5]]', 13, 2], '(e) "−" confirmado quita el último con sus votos');
+  // (f) PA.37.
+  m.registro.respuesta = false;
+  const antesEliminar = m.app.leerEstado();
+  m.clic('eliminarListaPE', { 'data-hoja': 'valores', 'data-indice': '1' });
+  exactoPI(esperar, [m.app.leerEstado() === antesEliminar, m.registro.mensajes[m.registro.mensajes.length - 1], m.filas().length], [true, CONFIRMAR_VALOR_PE, 3], '(f) Eliminar cancelado');
+  m.registro.respuesta = true;
+  m.clic('eliminarListaPE', { 'data-hoja': 'valores', 'data-indice': '1' });
+  exactoPI(esperar, [m.parteA().valores.lista.map((v) => v.nombre), m.parteA().valores.votos, m.dato('cuenta'), m.celdas('pe-celda-simbolo'), m.celdas('pe-celda-promedio'), m.pantalla().hijos[2].hijos[0].hijos[0].hijos[0].hijos[1].textContent], [['Respeto', 'Honestidad'], [[2, 4], [3, 5]], 'Valores: 2 de 20', ['K Medio', 'L Bajo'], ['2.50', '4.50'], 'Valores (2)'], '(f) Eliminar el valor 2 confirmado');
+  exactoPI(esperar, [m.guardado().valores.lista.map((v) => v.nombre), JSON.stringify(m.guardado().valores.votos)], [['Respeto', 'Honestidad'], '[[2,4],[3,5]]'], '(f) lo eliminado queda guardado');
+  // (g) Máximo.
+  const m20 = montarListaPE(estadoListaPE('valores', Array.from({ length: 20 }, (x, k) => valPE(k + 1, 'V' + (k + 1), '', '3')), (pa) => { pa.etapaActiva = 5; }));
+  const antes20 = m20.app.leerEstado();
+  const pantalla20 = m20.pantalla();
+  let guardados20 = 0;
+  const set20 = m20.almacen.setItem;
+  m20.almacen.setItem = function (clave, valor) { guardados20++; return set20.call(m20.almacen, clave, valor); };
+  m20.clic('agregarListaPE', { 'data-hoja': 'valores' });
+  exactoPI(esperar, [m20.app.leerEstado() === antes20, m20.filas().length, m20.mensaje().hidden, m20.mensaje().textContent, m20.registro.mensajes.length], [true, 20, false, 'Se llegó al número máximo de Valores', 0], '(g) en el máximo solo avisa');
+  exactoPI(esperar, [m20.pantalla() === pantalla20, guardados20], [true, 0], '(g) en el máximo no redibuja ni guarda');
+  m20.almacen.setItem = set20;
+  m20.registro.respuesta = true;
+  m20.clic('quitarListaPE', { 'data-hoja': 'valores' });
+  m20.clic('agregarListaPE', { 'data-hoja': 'valores' });
+  exactoPI(esperar, [m20.filas().length, m20.mensaje().hidden, m20.parteA().valores.lista[19].id], [20, true, 21], '(g) tras quitar uno vuelve a entrar, con un id nuevo');
+  // (h) Sin valores.
+  const m0 = montarListaPE(estadoListaPE('valores', [], (pa) => { pa.etapaActiva = 5; }));
+  exactoPI(esperar, botonesPE(m0.formulario(), 'quitarListaPE')[0].atributos.disabled, '', '(h) con la lista vacía "−" está deshabilitado');
+  m0.clic('quitarListaPE', { 'data-hoja': 'valores' });
+  exactoPI(esperar, [m0.registro.mensajes.length, m0.filas().length], [0, 0], '(h) sin valores no se pide confirmación');
+  // (i) Recarga.
+  const otro = cargarAppListaPE({ localStorage: m.almacen });
+  const cargado = otro.Persistencia.cargar();
+  exactoPI(esperar, [cargado.datos.PE.parteA.valores.lista.map((v) => v.nombre), JSON.stringify(cargado.datos.PE.parteA.valores.votos), typeof m.almacen.datos['mtx.estado']], [['Respeto', 'Honestidad'], '[[2,4],[3,5]]', 'string'], '(i) otra carga de la aplicación lee lo guardado');
+});
+
+prueba('X.142', 'La Vista de A6 y A7: escritura sin redibujar, semáforo dibujado, independencia, umbrales, Prorratear, +, −, Eliminar, máximo y guardado (CD99, CD101 y CD102)', (esperar) => {
+  [
+    ['efi', 6, 'efe', 'ORGANIZACIÓN CON FORTALEZAS MENORES', 'amarillo', 2.75, 'Semáforo, amarillo, marcador en 2.75', 'Total ponderado: 2.75'],
+    ['efe', 7, 'efi', 'ORGANIZACIÓN CON RIESGOS MENORES', 'rojo', 2.4, 'Semáforo, rojo, marcador en 2.40', 'Total ponderado: 2.40']
+  ].forEach(([hoja, etapa, otra, textoSem, colorSem, marcador, etiquetaSvg, totalTexto]) => {
+    const esEFI = hoja === 'efi';
+    const r = (rotulo) => hoja + ' ' + rotulo;
+    const m = montarListaPE(estadoDiagPE((pa) => { pa.etapaActiva = etapa; }));
+    const P = (campo) => m.parteA()[hoja][campo];
+    const antesOtra = JSON.stringify(m.parteA()[otra]);
+    const nodoPantalla = m.pantalla();
+    const texto = (selector) => m.seccion.querySelector(selector).textContent;
+    const th = () => aplanarPE(m.pantalla()).filter((n) => n.etiqueta === 'th')[1].textContent;
+    // (a) Inicio.
+    exactoPI(esperar, [m.pantalla().atributos['data-pe-pantalla'], m.dato('total'), m.sem(), m.etiquetaSvg(), m.grafico().hijos.length], [hoja, totalTexto, [textoSem, colorSem], etiquetaSvg, 1], r('(a) la pantalla, el total, el semáforo escrito y el dibujado'));
+    exactoPI(esperar, app9.modeloActivoListaPE(m.app.leerEstado(), m.app.evaluarPE(m.app.leerEstado())).semaforo.marcador, marcador, r('(a) el marcador del modelo de la etapa activa'));
+    // (b) Un peso.
+    const ctlPeso0 = m.control('peso', { 'data-indice': '0' });
+    const pesoNuevo = esEFI ? '0.30' : '0.6';
+    m.escribir(ctlPeso0, pesoNuevo);
+    exactoPI(esperar, [m.pantalla() === nodoPantalla, m.control('peso', { 'data-indice': '0' }) === ctlPeso0, P('factores')[0].peso, m.guardado()[hoja].factores[0].peso], [true, true, pesoNuevo, pesoNuevo], r('(b) el peso se guarda como texto sin redibujar'));
+    exactoPI(esperar, [m.dato('sumaPesos'), m.dato('total'), m.etiquetaSvg() !== etiquetaSvg, m.grafico().hijos.length], esEFI ? ['Suma de pesos: 1.10', 'Total ponderado: 3.15', true, 1] : ['Suma de pesos: 1.10', 'Total ponderado: 2.60', true, 1], r('(b) las cifras y el semáforo dibujado se actualizan'));
+    exactoPI(esperar, JSON.stringify(m.parteA()[otra]), antesOtra, r('(b) la otra hoja no cambia'));
+    exactoPI(esperar, m.seccion.querySelector('.pe-avisos-hoja').hijos.map((n) => n.textContent), ['Los pesos suman 1.10 y no 1.'], r('(b) el aviso de hoja'));
+    m.escribir(ctlPeso0, esEFI ? '0.20' : '0.5');
+    // (c) Una clasificación.
+    const ctlCla2 = m.control('clasificacion', { 'data-indice': '2' });
+    m.escribir(ctlCla2, '4');
+    exactoPI(esperar, [m.celdas('pe-celda-tipo')[2], m.celdas('pe-celda-ponderado')[2], m.pantalla() === nodoPantalla], esEFI ? ['F Fortaleza', '1.00', true] : ['O Oportunidad', '0.80', true], r('(c) el tipo y el ponderado se actualizan en el lugar'));
+    m.escribir(ctlCla2, esEFI ? '2' : '1');
+    // (d) Una descripción.
+    const ctlDesc1 = m.control('descripcion', { 'data-indice': '1' });
+    const DESCRIPCION = 'Línea 1\nLínea 2 "x"';
+    m.escribir(ctlDesc1, DESCRIPCION);
+    exactoPI(esperar, [P('factores')[1].descripcion === DESCRIPCION, m.guardado()[hoja].factores[1].descripcion === DESCRIPCION, m.pantalla() === nodoPantalla], [true, true, true], r('(d) la descripción tal cual'));
+    let antes = m.app.leerEstado();
+    m.escribir(ctlDesc1, DESCRIPCION);
+    exactoPI(esperar, m.app.leerEstado() === antes, true, r('(d) escribir otra vez lo mismo deja el mismo estado'));
+    m.escribir(ctlDesc1, esEFI ? 'F2' : 'X2');
+    // (e) Umbrales.
+    const ctlRojo = m.control('umbral', { 'data-clave': 'rojo' });
+    antes = m.app.leerEstado();
+    m.escribir(ctlRojo, '3.2', 'input');
+    exactoPI(esperar, m.app.leerEstado() === antes, true, r('(e) un input en un umbral no cambia el estado'));
+    const objetivoMalo = m.escribir(ctlRojo, 'abc', 'input');
+    exactoPI(esperar, [objetivoMalo.value, m.mensaje().hidden], ['abc', true], r('(e) un input inválido en un umbral no restaura ni avisa'));
+    m.escribir(ctlRojo, '3.2', 'change');
+    exactoPI(esperar, [P('umbrales').rojo, m.guardado()[hoja].umbrales.rojo, texto('.pe-umbral-texto'), m.mensaje().hidden, m.pantalla() === nodoPantalla, m.parteA()[otra].umbrales.rojo], ['3.2', '3.2', '> 3.20', true, true, 2.5], r('(e) un umbral válido se guarda con change'));
+    ['abc', '-1', ''].forEach((valor, k) => {
+      const antesRechazo = m.app.leerEstado();
+      const objetivo = m.escribir(ctlRojo, valor, 'change');
+      exactoPI(esperar, [objetivo.value, m.app.leerEstado() === antesRechazo, P('umbrales').rojo], ['3.2', true, '3.2'], r('(e) el umbral ' + JSON.stringify(valor) + ' se rechaza y el control recupera 3.2'));
+      if (k === 0) exactoPI(esperar, [m.mensaje().hidden, m.mensaje().textContent], [false, 'El umbral debe ser un número mayor o igual que 0.'], r('(e) el rechazo muestra el mensaje del Validador'));
+    });
+    const ctlVerde = m.control('umbral', { 'data-clave': 'verde' });
+    m.escribir(ctlVerde, '3.9', 'change');
+    exactoPI(esperar, [P('umbrales').rojo, P('umbrales').amarillo, P('umbrales').verde], ['3.2', 3, '3.9'], r('(e) el umbral verde se escribe en su color'));
+    m.escribir(ctlVerde, '3.5', 'change');
+    m.escribir(ctlRojo, '2.5', 'change');
+    // (f) "−" y PA.12.
+    m.registro.respuesta = false;
+    antes = m.app.leerEstado();
+    m.clic('quitarListaPE', { 'data-hoja': hoja });
+    exactoPI(esperar, [m.app.leerEstado() === antes, m.registro.mensajes, m.filas().length], [true, [CONFIRMAR_FACTOR_PE], esEFI ? 5 : 3], r('(f) "−" cancelado'));
+    m.registro.respuesta = true;
+    m.clic('quitarListaPE', { 'data-hoja': hoja });
+    if (esEFI) {
+      exactoPI(esperar, [m.filas().length, m.dato('cuenta'), m.dato('sumaPesos'), m.dato('total'), m.sem(), m.celdas('pe-celda-ponderado'), th()], [4, 'Factores: 4 de 50', 'Suma de pesos: 0.80', 'Total ponderado: 1.95', ['ORGANIZACIÓN CON LIMITACIONES MENORES', 'rojo'], ['0.80', '0.45', '0.50', '0.20'], 'Factores Internos Claves (4)'], r('(f) PA.12: "−" confirmado'));
+      exactoPI(esperar, [m.parteA().efe.factores.length, m.etiquetaSvg()], [3, 'Semáforo, rojo, marcador en 1.95'], r('(f) EFE intacta y el semáforo redibujado'));
+    } else {
+      exactoPI(esperar, [m.filas().length, m.dato('cuenta'), m.celdas('pe-celda-ponderado'), m.parteA().efi.factores.length], [2, 'Factores: 2 de 50', ['1.00', '1.20'], 5], r('(f) "−" confirmado en EFE, EFI intacta'));
+    }
+    // (g) "+".
+    m.clic('agregarListaPE', { 'data-hoja': hoja });
+    exactoPI(esperar, [m.filas().length, JSON.stringify(P('factores')[P('factores').length - 1]), m.parteA()[otra].factores.length, m.mensaje().hidden], [esEFI ? 5 : 3, '{"id":12,"descripcion":"","peso":"","clasificacion":""}', esEFI ? 3 : 5, true], r('(g) "+" agrega un factor vacío'));
+  });
+  // (h) Prorratear.
+  const mP = montarListaPE(estadoListaPE('efi', [facPE(1, 'a', '2', '4'), facPE(2, 'b', '3', '3'), facPE(3, 'c', '5', '2')], (pa) => { pa.etapaActiva = 6; }));
+  exactoPI(esperar, [mP.dato('sumaPesos'), mP.dato('total'), mP.sem()], ['Suma de pesos: 10.00', 'Total ponderado: 27.00', ['ORGANIZACIÓN CON FORTALEZAS MAYORES', 'azul']], '(h) antes de Prorratear');
+  const pantallaAntes = mP.pantalla();
+  mP.clic('prorratearListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [mP.parteA().efi.factores.map((f) => f.peso), mP.dato('sumaPesos'), mP.dato('total'), mP.sem(), mP.registro.mensajes.length, mP.mensaje().hidden], [[0.2, 0.3, 0.5], 'Suma de pesos: 1.00', 'Total ponderado: 2.70', ['ORGANIZACIÓN CON FORTALEZAS MENORES', 'amarillo'], 0, true], '(h) Prorratear escribe los pesos, sin confirmación y sin mensaje');
+  exactoPI(esperar, [mP.guardado().efi.factores.map((f) => f.peso), mP.pantalla() !== pantallaAntes, mP.control('peso', { 'data-indice': '0' }).atributos.value], [[0.2, 0.3, 0.5], true, '0.2'], '(h) Prorratear guarda y redibuja el formulario con los pesos nuevos');
+  const antesP = mP.app.leerEstado();
+  const pantallaP = mP.pantalla();
+  let guardadosP = 0;
+  const setP = mP.almacen.setItem;
+  mP.almacen.setItem = function (clave, valor) { guardadosP++; return setP.call(mP.almacen, clave, valor); };
+  mP.clic('prorratearListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [mP.app.leerEstado() === antesP, mP.pantalla() === pantallaP, guardadosP], [true, true, 0], '(h) Prorratear por segunda vez no cambia, no redibuja y no guarda');
+  exactoPI(esperar, mP.mensaje().hidden, true, '(h) Prorratear con "ok" no muestra ningún aviso cuando no cambia nada');
+  mP.almacen.setItem = setP;
+  const mV = montarListaPE(estadoListaPE('efi', [facPE(1, 'a', '', '4'), facPE(2, 'b', '', '3')], (pa) => { pa.etapaActiva = 6; }));
+  const antesMV = mV.app.leerEstado();
+  mV.clic('prorratearListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [mV.app.leerEstado() === antesMV, mV.mensaje().hidden, mV.mensaje().textContent, mV.registro.mensajes.length], [true, false, 'PESOS VACIOS: NO INGRESOS NINGUN PESO, INGRESE LOS PESOS Y TRATE NUEVAMENTE', 0], '(h) con la suma en cero solo avisa');
+  const mN = montarListaPE(estadoListaPE('efi', [facPE(1, 'a', '0.5', '4'), facPE(2, 'b', 'abc', '3'), facPE(3, 'c', '0.5', '2')], (pa) => { pa.etapaActiva = 6; }));
+  const antesMN = mN.app.leerEstado();
+  mN.clic('prorratearListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [mN.app.leerEstado() === antesMN, mN.mensaje().hidden, mN.mensaje().textContent], [true, false, 'El renglón 2 no tiene un peso numérico. No se cambió ningún peso.'], '(h) con un peso no numérico solo avisa, con el número del renglón');
+  const mE = montarListaPE(estadoListaPE('efe', [facPE(1, 'a', '1', '4'), facPE(2, 'b', '', '3'), facPE(3, 'c', '3', '1')], (pa) => { pa.etapaActiva = 7; }));
+  mE.clic('prorratearListaPE', { 'data-hoja': 'efe' });
+  exactoPI(esperar, [mE.parteA().efe.factores.map((f) => f.peso), mE.sem(), mE.parteA().efi.factores.length], [[0.25, '', 0.75], ['ORGANIZACIÓN CON RIESGOS MENORES', 'rojo'], 0], '(h) Prorratear en EFE');
+  const mVal = montarListaPE(estadoDiagPE((pa) => { pa.etapaActiva = 5; }));
+  const antesVal = mVal.app.leerEstado();
+  const errorVal = lanzaPE(() => { mVal.app.ejecutarProrratearListaPE('valores'); mVal.app.ejecutarProrratearListaPE('mision'); mVal.app.ejecutarAccionListaPE('constructor', { hoja: 'valores' }); mVal.app.ejecutarAccionListaPE('toString', { hoja: 'valores' }); });
+  exactoPI(esperar, [errorVal, mVal.app.leerEstado() === antesVal, mVal.mensaje().hidden, mVal.registro.mensajes.length], [null, true, true, 0], '(h) Prorratear en Valores o en una hoja desconocida y una acción heredada no hacen nada');
+  let lecturasIndice = 0;
+  mVal.app.ejecutarAccionListaPE('constructor', { hoja: 'valores', get indice() { lecturasIndice++; return '0'; } });
+  exactoPI(esperar, lecturasIndice, 0, '(h) una acción heredada se descarta antes de leer el índice del botón');
+  // (i) PA.38.
+  const m38 = montarListaPE(estadoDiagPE((pa) => { FLOR38PE(pa); pa.etapaActiva = 6; }), false);
+  const antes38 = m38.app.leerEstado();
+  m38.clic('eliminarListaPE', { 'data-hoja': 'efi', 'data-indice': '2' });
+  exactoPI(esperar, [m38.app.leerEstado() === antes38, m38.registro.mensajes, m38.filas().length], [true, [CONFIRMAR_FACTOR_PE], 5], '(i) PA.38: Eliminar cancelado');
+  m38.registro.respuesta = true;
+  m38.clic('eliminarListaPE', { 'data-hoja': 'efi', 'data-indice': '2' });
+  exactoPI(esperar, [m38.celdas('pe-celda-ponderado'), m38.dato('sumaPesos'), m38.dato('total'), m38.sem(), m38.celdas('pe-celda-tipo'), m38.celdas('pe-celda-promedio'), m38.dato('promedioPonderado'), aplanarPE(m38.pantalla()).filter((n) => n.etiqueta === 'th')[1].textContent], [['0.80', '0.45', '0.20', '0.80'], 'Suma de pesos: 0.75', 'Total ponderado: 2.25', ['ORGANIZACIÓN CON LIMITACIONES MENORES', 'rojo'], ['F Fortaleza', 'F Fortaleza', 'L Limitación', 'F Fortaleza'], ['3.50', '3.00', '1.00', '4.00'], 'Promedio ponderado de los votos: 2.15', 'Factores Internos Claves (4)'], '(i) PA.38: la pantalla tras eliminar el factor 3');
+  exactoPI(esperar, [m38.parteA().efi.factores.map((f) => f.id), JSON.stringify(m38.parteA().efi.votos), JSON.stringify(m38.guardado().flor), JSON.stringify(m38.guardado().efi.votos), m38.resumenTextos().slice(0, 2)], [[1, 2, 4, 5], '[[4,3,1,4],[3,3,1,4]]', '{"12":[1,4,5,6,7],"13":[2,7],"14":[],"15":[]}', '[[4,3,1,4],[3,3,1,4]]', [['FORTALEZAS (3)', ['1. F1', '2. F2', '4. F5']], ['LIMITACIONES (1)', ['3. F4']]]], '(i) PA.38: los votos, el FLOR guardado y el Resumen');
+  m38.clic('agregarListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [JSON.stringify(m38.parteA().efi.factores[4]), JSON.stringify(m38.parteA().efi.votos), JSON.stringify(m38.parteA().flor)], ['{"id":16,"descripcion":"","peso":"","clasificacion":""}', '[[4,3,1,4,""],[3,3,1,4,""]]', '{"12":[1,4,5,6,7],"13":[2,7],"14":[],"15":[]}'], '(i) PA.38: agregar después');
+  // (j) Eliminar en EFE.
+  const mX = montarListaPE(estadoDiagPE((pa) => { FLOR38PE(pa); pa.etapaActiva = 7; }), true);
+  mX.clic('eliminarListaPE', { 'data-hoja': 'efe', 'data-indice': '1' });
+  exactoPI(esperar, [mX.parteA().efe.factores.map((f) => f.id), JSON.stringify(mX.parteA().flor), mX.parteA().efi.factores.length, mX.dato('cuenta')], [[6, 8], '{"12":[1,4,5,6],"13":[2],"14":[],"15":[3]}', 5, 'Factores: 2 de 50'], '(j) Eliminar el segundo factor de EFE');
+  // (k) Máximo, cada hoja por separado.
+  const cincuenta = () => Array.from({ length: 50 }, (x, k) => facPE(k + 1, 'F' + (k + 1), '0.02', '3'));
+  const m50 = montarListaPE(estadoListaPE('efi', cincuenta(), (pa) => { pa.etapaActiva = 6; }));
+  const antes50 = m50.app.leerEstado();
+  m50.clic('agregarListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [m50.app.leerEstado() === antes50, m50.filas().length, m50.mensaje().hidden, m50.mensaje().textContent], [true, 50, false, 'Se llegó al número máximo de Factores'], '(k) con 50 factores en EFI solo avisa');
+  const mEnE = montarListaPE(estadoListaPE('efi', cincuenta(), (pa) => { pa.etapaActiva = 7; }));
+  mEnE.clic('agregarListaPE', { 'data-hoja': 'efe' });
+  exactoPI(esperar, [mEnE.filas().length, mEnE.parteA().efe.factores.length, mEnE.parteA().efi.factores.length], [1, 1, 50], '(k) con 50 en EFI, en EFE se agrega');
+  // (l) La sincronización tolera raíces y modelos dañados, no toca otra pantalla ni el valor de ningún control, y completa lo que hay.
+  const mS = montarListaPE(estadoDiagPE((pa) => { pa.etapaActiva = 6; }));
+  const modeloOtro = modeloDeListaPE(estadoListaPE('efe', [facPE(1, 'z', '1', '1')]), 'efe');
+  const fotoSeccion = () => JSON.stringify(mS.seccion);
+  const antesSeccion = fotoSeccion();
+  const errorS = lanzaPE(() => {
+    [undefined, null, 0, 'x', true, {}].forEach((raiz) => { mS.app.sincronizarListaPE(raiz, modeloOtro); mS.app.sincronizarResumenPE(raiz, { listas: [] }); });
+    [undefined, null, 0, 'x', true].forEach((modelo) => { mS.app.sincronizarListaPE(mS.seccion, modelo); mS.app.sincronizarResumenPE(mS.seccion, modelo); });
+    mS.app.sincronizarListaPE(mS.seccion, modeloOtro);
+    mS.app.sincronizarListaPE({ querySelector: () => ({}) }, modeloOtro);
+    const dibujarReal = mS.app.MotorGraficos.dibujarSemaforo;
+    mS.app.MotorGraficos.dibujarSemaforo = () => {};
+    mS.app.sincronizarListaPE({ querySelector: () => ({ getAttribute: () => 'efe' }) }, modeloOtro);
+    mS.app.MotorGraficos.dibujarSemaforo = dibujarReal;
+    mS.app.sincronizarResumenPE({ querySelector: () => ({}) }, { listas: [] });
+    mS.app.sincronizarResumenPE({ querySelector: () => ({ querySelectorAll: () => null }) }, { listas: [] });
+    mS.app.sincronizarResumenPE({ querySelector: () => ({ querySelectorAll: () => [null, {}, { querySelector: () => null }] }) }, { listas: [{}, {}, {}] });
+  });
+  exactoPI(esperar, [errorS, fotoSeccion() === antesSeccion], [null, true], '(l) con raíces o modelos dañados, o con el modelo de otra hoja, no lanza y no toca nada');
+  const controlDesc = mS.control('descripcion', { 'data-indice': '0' });
+  controlDesc.value = 'sin tocar';
+  const controlPeso = mS.control('peso', { 'data-indice': '0' });
+  controlPeso.value = 'intacto';
+  const nodosAntes = mS.seccion.querySelectorAll('[data-pe-lista]');
+  const modeloNuevo = modeloDeListaPE(estadoDiagPE((pa) => { pa.efi.factores = [facPE(5, '', 'abc', '1'), facPE(1, 'b', '0.5', '4')]; pa.efi.umbrales = { rojo: '1.1', amarillo: '1.2', verde: '1.3' }; pa.efi.votos = [[2, 3]]; }), 'efi');
+  mS.app.sincronizarListaPE(mS.seccion, modeloNuevo);
+  const nodosDespues = mS.seccion.querySelectorAll('[data-pe-lista]');
+  esperar(nodosDespues.length === nodosAntes.length && nodosDespues.every((n, k) => n === nodosAntes[k]), '(l) sincronizar no crea, quita ni reemplaza ningún campo');
+  exactoPI(esperar, [controlDesc.value, controlPeso.value], ['sin tocar', 'intacto'], '(l) sincronizar no toca el valor de ningún control');
+  exactoPI(esperar, [mS.dato('cuenta'), mS.dato('participantes'), mS.dato('sumaPesos'), mS.dato('total'), mS.dato('promedioPonderado'), aplanarPE(mS.pantalla()).filter((n) => n.etiqueta === 'th')[1].textContent], ['Factores: 2 de 50', 'Participantes: 1', modeloNuevo.encabezado.sumaPesos, modeloNuevo.encabezado.total, modeloNuevo.encabezado.promedioPonderado, 'Factores Internos Claves (2)'], '(l) cada dato del encabezado y el título de la columna');
+  exactoPI(esperar, [mS.celdas('pe-celda-tipo').slice(0, 2), mS.celdas('pe-celda-ponderado').slice(0, 2), mS.celdas('pe-celda-promedio').slice(0, 2), mS.seccion.querySelectorAll('.pe-avisos-renglon')[0].hijos.map((n) => n.textContent)], [['L Limitación', 'F Fortaleza'], ['', '2.00'], ['2.00', '3.00'], ['Falta la descripción.', 'El peso no es un número.']], '(l) las filas se emparejan por posición, con sus avisos');
+  exactoPI(esperar, [mS.celdas('pe-umbral-texto'), mS.seccion.querySelector('.pe-semaforo').atributos['data-estado'], mS.sem()], [['> 1.10', '> 1.20', '> 1.30'], 'evaluado', ['ORGANIZACIÓN CON FORTALEZAS MAYORES', 'azul']], '(l) los textos de los umbrales y el semáforo escrito');
+  mS.app.sincronizarListaPE(mS.seccion, modeloDeListaPE(estadoListaPE('efi', []), 'efi'));
+  exactoPI(esperar, [mS.seccion.querySelector('.pe-semaforo').atributos['data-estado'], mS.sem()], ['sinEvaluar', ['sin evaluar', '']], '(l) sin evaluar, el color escrito es ""');
+  const dibujos = [];
+  const dibujarOriginal = mS.app.MotorGraficos.dibujarSemaforo;
+  mS.app.MotorGraficos.dibujarSemaforo = (resultado) => { dibujos.push(resultado); };
+  mS.app.sincronizarListaPE(mS.seccion, modeloNuevo);
+  mS.app.sincronizarListaPE(mS.seccion, Object.assign({}, modeloNuevo, { conPesos: 'si' }));
+  esperar(dibujos.length === 1 && dibujos[0] === modeloNuevo.semaforo, '(l) dibuja con el semáforo del modelo solo cuando conPesos es exactamente true');
+  mS.app.MotorGraficos.dibujarSemaforo = dibujarOriginal;
+  const soloRotulos = { querySelector: () => ({ getAttribute: () => 'efi' }) };
+  mS.app.MotorGraficos.dibujarSemaforo = () => {};
+  exactoPI(esperar, lanzaPE(() => mS.app.sincronizarListaPE(soloRotulos, modeloNuevo)), null, '(l) tolera que falten todas las partes de la pantalla');
+  mS.app.MotorGraficos.dibujarSemaforo = dibujarOriginal;
+  // (m) La sincronización de Valores no dibuja y deja "" en el símbolo si el modelo no trae un texto.
+  const mT = montarListaPE(estadoDiagPE((pa) => { pa.etapaActiva = 5; }));
+  const dibujosV = [];
+  const dibujarV = mT.app.MotorGraficos.dibujarSemaforo;
+  mT.app.MotorGraficos.dibujarSemaforo = (resultado) => { dibujosV.push(resultado); };
+  const modeloV = modeloDeListaPE(estadoDiagPE(), 'valores');
+  mT.app.sincronizarListaPE(mT.seccion, Object.assign({}, modeloV, { renglones: [{}] }));
+  const celda0 = mT.seccion.querySelectorAll('.pe-celda-simbolo')[0];
+  exactoPI(esperar, [dibujosV.length, celda0.atributos['data-simbolo'], celda0.atributos['data-color'], celda0.textContent, mT.celdas('pe-celda-simbolo')[1]], [0, '', '', '', 'JJ Muy alto'], '(m) Valores no dibuja, un renglón sin textos deja la celda vacía y solo se tocan los renglones que trae el modelo');
+  mT.app.MotorGraficos.dibujarSemaforo = dibujarV;
+});
+
+prueba('X.143', 'El Resumen de variables al instante (PA.13): clasificación, descripción, umbral, 2.5, sin clasificación y sin controles (CD100 y CD101)', (esperar) => {
+  const PA13 = [['FORTALEZAS (3)', ['1. F1', '2. F2', '5. F5']], ['LIMITACIONES (2)', ['3. F3', '4. F4']], ['OPORTUNIDADES (1)', ['2. X2']], ['RIESGOS (2)', ['1. X1', '3. X3']]];
+  // (a) Inicio en A6.
+  const m = montarListaPE(estadoDiagPE((pa) => { pa.etapaActiva = 6; }));
+  exactoPI(esperar, [m.resumenTextos(), m.resumen().atributos['data-pe-resumen']], [PA13, 'variables'], '(a) el Resumen de PA.13 al pie de A6');
+  const nodoResumen = m.resumen();
+  const nodoPantalla = m.pantalla();
+  // (b) Una clasificación.
+  const ctl3 = m.control('clasificacion', { 'data-indice': '2' });
+  m.escribir(ctl3, '3');
+  exactoPI(esperar, [m.resumenTextos().slice(0, 2), m.resumenTextos().slice(2), m.resumen() === nodoResumen, m.pantalla() === nodoPantalla], [[['FORTALEZAS (4)', ['1. F1', '2. F2', '3. F3', '5. F5']], ['LIMITACIONES (1)', ['4. F4']]], PA13.slice(2), true, true], '(b) con F3 en 3, en el lugar');
+  m.escribir(ctl3, '2');
+  exactoPI(esperar, m.resumenTextos(), PA13, '(b) con F3 en 2 vuelve PA.13');
+  // (c) Un umbral.
+  m.escribir(m.control('umbral', { 'data-clave': 'rojo' }), '3.2', 'change');
+  exactoPI(esperar, m.resumenTextos(), PA13, '(c) un umbral no cambia el Resumen');
+  m.escribir(m.control('umbral', { 'data-clave': 'rojo' }), '2.5', 'change');
+  // (d) El 2.5 y sin clasificación.
+  const ctl4 = m.control('clasificacion', { 'data-indice': '3' });
+  m.escribir(ctl4, '2.5');
+  exactoPI(esperar, m.resumenTextos().slice(0, 2), [['FORTALEZAS (4)', ['1. F1', '2. F2', '4. F4', '5. F5']], ['LIMITACIONES (1)', ['3. F3']]], '(d) el 2.5 va a fortalezas');
+  m.escribir(ctl4, '');
+  exactoPI(esperar, m.resumenTextos().slice(0, 2), [['FORTALEZAS (3)', ['1. F1', '2. F2', '5. F5']], ['LIMITACIONES (1)', ['3. F3']]], '(d) sin clasificación no está en ninguna lista');
+  m.escribir(ctl4, '1');
+  // (e) Una descripción.
+  const ctlDesc = m.control('descripcion', { 'data-indice': '0' });
+  m.escribir(ctlDesc, 'Marca fuerte');
+  exactoPI(esperar, m.resumenTextos()[0], ['FORTALEZAS (3)', ['1. Marca fuerte', '2. F2', '5. F5']], '(e) la descripción nueva');
+  m.escribir(ctlDesc, '  ');
+  exactoPI(esperar, m.resumenTextos()[0], ['FORTALEZAS (3)', ['1. sin descripción', '2. F2', '5. F5']], '(e) dos espacios son sin descripción');
+  m.escribir(ctlDesc, 'F1');
+  // (f) En A7.
+  const m7 = montarListaPE(estadoDiagPE((pa) => { pa.etapaActiva = 7; }));
+  exactoPI(esperar, [m7.resumenTextos(), m7.resumen().atributos['data-pe-resumen']], [PA13, 'variables'], '(f) el Resumen al pie de A7');
+  m7.escribir(m7.control('clasificacion', { 'data-indice': '0' }), '4');
+  exactoPI(esperar, m7.resumenTextos().slice(2), [['OPORTUNIDADES (2)', ['1. X1', '2. X2']], ['RIESGOS (1)', ['3. X3']]], '(f) con X1 en 4');
+  m7.escribir(m7.control('clasificacion', { 'data-indice': '0' }), '2');
+  exactoPI(esperar, m7.resumenTextos(), PA13, '(f) con X1 en 2 vuelve PA.13');
+  // (g) Eliminar y agregar.
+  m.registro.respuesta = true;
+  m.clic('eliminarListaPE', { 'data-hoja': 'efi', 'data-indice': '2' });
+  const sinF3 = [['FORTALEZAS (3)', ['1. F1', '2. F2', '4. F5']], ['LIMITACIONES (1)', ['3. F4']]];
+  exactoPI(esperar, m.resumenTextos().slice(0, 2), sinF3, '(g) Eliminar renumera');
+  m.clic('agregarListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [m.resumenTextos().slice(0, 2), m.resumenTextos().length], [sinF3, 4], '(g) un factor nuevo no entra hasta que se clasifica');
+  // (h) Sin controles y sin Resumen en A5.
+  exactoPI(esperar, aplanarPE(m.resumen()).filter((n) => ['input', 'textarea', 'button', 'select', 'a'].includes(n.etiqueta)).length, 0, '(h) el Resumen no tiene controles');
+  const m5 = montarListaPE(estadoDiagPE((pa) => { pa.etapaActiva = 5; }));
+  exactoPI(esperar, [m5.seccion.querySelectorAll('[data-pe-resumen]').length, m5.seccion.querySelectorAll('.pe-resumen-lista').length], [0, 0], '(h) A5 no lleva Resumen');
+  // (i) Las etapas sin Resumen ni controles de lista.
+  [3, 4, 8].forEach((etapa) => {
+    const mo = montarListaPE(estadoDiagPE((pa) => { pa.etapaActiva = etapa; }));
+    exactoPI(esperar, [mo.seccion.querySelectorAll('[data-pe-resumen]').length, mo.seccion.querySelectorAll('[data-pe-lista]').length], [0, 0], '(i) la etapa ' + etapa + ' no lleva Resumen ni controles de lista');
+  });
+  // (j) El recorrido no cambió.
+  exactoPI(esperar, m.formulario().hijos[0].querySelectorAll('[data-etapa]').length, 11, '(j) el recorrido sigue con once botones');
+});
+
+prueba('X.144', 'Cierre de N8-1: Eliminar en las posiciones 1, 2 y última de listas de cuatro renglones, en Misión, Visión, Valores, EFI y EFE, con las dos respuestas (CD103)', (esperar) => {
+  const IDS = [1, 2, 3, 4];
+  const VOTOS = [4, 3, 2, 1];
+  [
+    ['mision', 3, 'eliminarHojaPE', () => estadoHojaPE('mision', P4PE(), (pa) => { pa.etapaActiva = 3; pa.mision.votos = [[4, 3, 2, 1]]; }), (pa) => pa.mision.criterios.map((x) => x.id), (pa) => pa.mision.votos, '¿Está seguro que desea eliminar el Criterio?'],
+    ['vision', 4, 'eliminarHojaPE', () => estadoHojaPE('vision', P4PE(), (pa) => { pa.etapaActiva = 4; pa.vision.votos = [[4, 3, 2, 1]]; }), (pa) => pa.vision.criterios.map((x) => x.id), (pa) => pa.vision.votos, '¿Está seguro que desea eliminar el Criterio?'],
+    ['valores', 5, 'eliminarListaPE', () => estadoListaPE('valores', IDS.map((id) => valPE(id, 'V' + id, '', '3')), (pa) => { pa.etapaActiva = 5; pa.valores.votos = [[4, 3, 2, 1]]; }), (pa) => pa.valores.lista.map((x) => x.id), (pa) => pa.valores.votos, CONFIRMAR_VALOR_PE],
+    ['efi', 6, 'eliminarListaPE', () => estadoListaPE('efi', IDS.map((id) => facPE(id, 'F' + id, '0.25', '3')), (pa) => { pa.etapaActiva = 6; pa.efi.votos = [[4, 3, 2, 1]]; }), (pa) => pa.efi.factores.map((x) => x.id), (pa) => pa.efi.votos, CONFIRMAR_FACTOR_PE],
+    ['efe', 7, 'eliminarListaPE', () => estadoListaPE('efe', IDS.map((id) => facPE(id, 'X' + id, '0.25', '3')), (pa) => { pa.etapaActiva = 7; pa.efe.votos = [[4, 3, 2, 1]]; }), (pa) => pa.efe.factores.map((x) => x.id), (pa) => pa.efe.votos, CONFIRMAR_FACTOR_PE]
+  ].forEach(([hoja, etapa, accion, crear, ids, votos, mensajeEsperado]) => {
+    [1, 2, 3].forEach((posicion) => {
+      const quedan = IDS.filter((id) => id !== posicion + 1);
+      const extra = { 'data-hoja': hoja, 'data-indice': String(posicion) };
+      const mT = montarListaPE(crear(), true);
+      mT.clic(accion, extra);
+      exactoPI(esperar, [ids(mT.parteA()), votos(mT.parteA()), mT.registro.mensajes, mT.filas().length, ids(mT.guardado())], [quedan, [VOTOS.filter((v, k) => k !== posicion)], [mensajeEsperado], 3, quedan], hoja + ' (etapa ' + etapa + '), posición ' + posicion + ', confirmado');
+      const mF = montarListaPE(crear(), false);
+      const antes = mF.app.leerEstado();
+      mF.clic(accion, extra);
+      exactoPI(esperar, [mF.app.leerEstado() === antes, mF.registro.mensajes, mF.filas().length], [true, [mensajeEsperado], 4], hoja + ' (etapa ' + etapa + '), posición ' + posicion + ', cancelado');
+    });
+  });
+});
+
+prueba('X.145', 'Anclas del código y del CSS de A5, A6 y A7, líneas existentes cambiadas, el bloque del octavo bloque intacto, escaneos y contraste (CD97, CD100 y CD105)', (esperar) => {
+  const cuenta = (texto) => html.split(texto).length - 1;
+  const pos = (texto) => html.indexOf(texto);
+  const marcaPuro8 = '    // PE: Misión y Visión, funciones puras: agregar, escribir, cargar, acción con confirmación y modelo de la pantalla (Construction II, octavo bloque; CD86 a CD93).';
+  const marcaVista8 = '    // PE: Misión y Visión, la Vista: la pantalla, su sincronización en el lugar y las acciones (Construction II, octavo bloque; CD88 a CD93).';
+  const marcaPuro9 = '    // PE: Valores, EFI y EFE, funciones puras: agregar, escribir, acción con confirmación y modelos de las pantallas y del Resumen (Construction II, noveno bloque; CD96 a CD102).';
+  const marcaVista9 = '    // PE: Valores, EFI y EFE, la Vista: las pantallas, el Resumen de variables, su sincronización en el lugar y las acciones (Construction II, noveno bloque; CD98 a CD102).';
+  const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
+  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
+  const lineaFormularioVieja = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
+  const lineaEvaluacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));";
+  const lineaLista = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarListaPE(seccionDe('PE'), modeloActivoListaPE(estado, evaluacion.resultado));";
+  const lineaResumen = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarResumenPE(seccionDe('PE'), modeloResumenPE(parteADeEstadoPE(estado), evaluacion.resultado.variables));";
+  const ramaLista = [
+    '          if (objetivo.dataset.peLista) {',
+    '            alEscribirListaPE(objetivo, evento.type);',
+    '            return;',
+    '          }',
+    '          if (objetivo.dataset.peHoja) {'
+  ].join('\n');
+  const casosLista = [
+    "          case 'agregarListaPE':",
+    "          case 'quitarListaPE':",
+    "          case 'eliminarListaPE':",
+    "          case 'prorratearListaPE':",
+    '            ejecutarAccionListaPE(boton.dataset.accion, boton.dataset);',
+    '            break;',
+    "          case 'agregarHojaPE':"
+  ].join('\n');
+  const comentarioCss8 = '    /* PE: las pantallas de Misión y Visión y el semáforo (CD87 a CD91) */';
+  const reglasCss9 = [
+    '    /* PE: Valores, EFI, EFE y el Resumen de variables (CD98 a CD100) */',
+    '    .pe-tabla input.pe-entrada-nombre { width: 12rem; }',
+    '    .pe-celda-simbolo, .pe-celda-tipo { white-space: nowrap; font-weight: 600; }',
+    '    .pe-celda-simbolo[data-color="rojo"] { background: #f8d7d3; color: #7a1d14; }',
+    '    .pe-celda-simbolo[data-color="amarillo"] { background: #fbeeb8; color: #5c4600; }',
+    '    .pe-celda-simbolo[data-color="verde"] { background: #cfe9d9; color: #14502f; }',
+    '    .pe-celda-simbolo[data-color="azul"] { background: #cfe0f3; color: #123f6b; }',
+    '    .pe-resumen { margin: 1.25rem 0 0.5rem; }',
+    '    .pe-resumen-listas { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem 1.5rem; }',
+    '    .pe-resumen-titulo { margin: 0 0 0.25rem; font-size: 0.95rem; }',
+    '    .pe-resumen-entradas { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; }',
+    '    .pe-resumen-entrada { margin: 0.1rem 0; }'
+  ];
+  // (a) Cada ancla aparece exactamente una vez.
+  [
+    ['la línea nueva de formularioPE seguida de return', lineaFormulario + '\n      return ['],
+    ['las tres líneas de actualizarMatriz en orden', lineaEvaluacion + '\n' + lineaLista + '\n' + lineaResumen],
+    ['la rama de escritura de A5 a A7 seguida de la de A3 y A4', ramaLista],
+    ['los casos de A5 a A7 seguidos de los de A3 y A4', casosLista],
+    ['la apertura del bloque puro', marcaPuro9],
+    ['la apertura del bloque de la Vista', marcaVista9],
+    ['las doce líneas de CSS seguidas del comentario del octavo bloque', reglasCss9.join('\n') + '\n' + comentarioCss8]
+  ].forEach(([nombre, ancla]) => exactoPI(esperar, cuenta(ancla), 1, '(a) aparece una vez: ' + nombre));
+  exactoPI(esperar, reglasCss9.length, 12, '(a) las reglas de CSS son doce líneas');
+  // (b) La forma vieja de la línea de formularioPE ya no está.
+  exactoPI(esperar, cuenta(lineaFormularioVieja), 0, '(b) ya no aparece la forma vieja de la línea de formularioPE');
+  // (c) El orden.
+  esperar(pos(marcaVista8) < pos(marcaPuro9) && pos(marcaPuro9) < pos(marcaVista9) && pos(marcaVista9) < pos(marcaQuitar), '(c) la Vista del octavo bloque, el bloque puro, el bloque de la Vista y quitarElemento');
+  [marcaPuro9, marcaVista9, marcaQuitar].forEach((marca) => esperar(html.slice(0, pos(marca)).endsWith('    }\n\n'), '(c) antes de "' + marca.slice(0, 50) + '" hay una función cerrada y una línea en blanco'));
+  esperar(pos('if (objetivo.dataset.peLista) {') < pos('if (objetivo.dataset.peHoja) {'), '(c) la rama de peLista antes de la de peHoja');
+  esperar(pos("case 'agregarListaPE':") < pos("case 'agregarHojaPE':") && pos("case 'agregarHojaPE':") < pos("case 'agregarPE':"), '(c) los casos de A5 a A7 antes de los de A3 y A4, y estos antes de agregarPE');
+  esperar(pos('.seguimiento-dato { margin: 0.2rem 0; }') < pos(reglasCss9[0]) && pos(reglasCss9[11]) < pos(comentarioCss8), '(c) el CSS nuevo va después de .seguimiento-dato y antes del CSS del octavo bloque');
+  // (d) Cada función y cada constante nuevas se declara una sola vez.
+  ['reglaListaPE', 'hojaListaDeEtapaPE', 'filaVaciaPE', 'agregarFilaPE', 'escribirFilaPE', 'escribirPesosListaPE', 'accionListaPE', 'textoAvisoListaPE', 'modeloListaPE', 'modeloResumenPE',
+    'entradaListaPE', 'pantallaListaPE', 'nodosEntradasPE', 'resultadosVariables', 'formularioDiagnosticoPE', 'modeloActivoListaPE', 'sincronizarListaPE', 'sincronizarResumenPE', 'ejecutarProrratearListaPE', 'ejecutarAccionListaPE', 'alEscribirListaPE'].forEach((nombre) => {
+    exactoPI(esperar, cuenta('function ' + nombre + '('), 1, '(d) function ' + nombre + ' se declara una vez');
+  });
+  ['MAXIMO_VALORES_PE', 'MAXIMO_FACTORES_PE', 'TEXTOS_LISTA_PE', 'HOJAS_LISTA_PE', 'ACCIONES_LISTA_PE', 'ETIQUETAS_SEMAFORO_EFE_PE', 'SIMBOLOS_VALOR_PE', 'TIPOS_FACTOR_PE', 'LISTAS_RESUMEN_PE'].forEach((nombre) => {
+    exactoPI(esperar, cuenta('const ' + nombre + ' = '), 1, '(d) const ' + nombre + ' se declara una vez');
+  });
+  // (e) La palabra confirm seguida de un paréntesis aparece una sola vez en todo el script.
+  const guion = scriptPorId('app');
+  exactoPI(esperar, guion.split('confirm(').length - 1, 1, '(e) confirm( aparece una sola vez en el script');
+  // (f) El código del octavo bloque quedó idéntico.
+  const bloque8 = html.slice(pos(marcaPuro8), pos(marcaPuro9));
+  exactoPI(esperar, [bloque8.length, require('crypto').createHash('sha256').update(Buffer.from(bloque8, 'utf8')).digest('hex')], [32612, 'c470caaf662f3bd455a3253dbc78da496fc571c27a797065be9536284dea04f9'], '(f) el largo y la huella del octavo bloque');
+  // (g) Escaneo del bloque puro, sin las líneas de comentario.
+  const sinComentarios = (texto) => texto.split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  const puro = sinComentarios(html.slice(pos(marcaPuro9), pos(marcaVista9)));
+  ['document', 'localStorage', 'Persistencia', 'Math.random', 'Math.', 'Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'valueAsDate', 'valueAsNumber', 'this', 'MotorGraficos', 'MotorCalculo', 'Validador', 'Vista',
+    '.forEach(', '.map(', '.filter(', '.some(', '.every(', '.reduce(', '.find(', '.sort(', '.reverse(', '.splice(', 'for (const', ' in ', 'guardarEstado', 'actualizarMatriz', 'renderFormulario'].forEach((prohibido) => {
+    esperar(!puro.includes(prohibido), '(g) el bloque puro no contiene ' + prohibido);
+  });
+  ['quitarElemento(', 'Object.prototype.hasOwnProperty.call', 'agregarFilaPE(', 'escribirFilaPE('].forEach((debe) => esperar(puro.includes(debe), '(g) el bloque puro contiene ' + debe));
+  // (h) Escaneo del bloque de la Vista, sin las líneas de comentario.
+  const vista = sinComentarios(html.slice(pos(marcaVista9), pos(marcaQuitar)));
+  ['localStorage', 'Persistencia', 'Math.random', 'Math.', 'Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'valueAsDate', 'valueAsNumber', 'this', '.forEach(', '.map(', '.filter(', 'confirm('].forEach((prohibido) => {
+    esperar(!vista.includes(prohibido), '(h) el bloque de la Vista no contiene ' + prohibido);
+  });
+  esperar(vista.includes("el('"), "(h) el bloque de la Vista contiene el('");
+  // (i) Los cuerpos de las funciones, desde su declaración hasta la siguiente función o constante de primer nivel.
+  const cuerpoDe = (nombre) => {
+    const resto = sinComentarios(guion.slice(guion.indexOf('function ' + nombre + '(') + 10));
+    return resto.slice(0, resto.search(/\n    (function |const )/));
+  };
+  const enOrden = (texto, partes) => partes.every((parte, k) => texto.includes(parte) && (k === 0 || texto.indexOf(parte) > texto.indexOf(partes[k - 1])));
+  const escribir = cuerpoDe('alEscribirListaPE');
+  esperar(enOrden(escribir, ["Validador.validarEntrada('umbral'", 'escribirFilaPE(', 'guardarEstado(estado);', "actualizarMatriz('PE');"]), '(i) alEscribirListaPE valida, escribe, guarda y actualiza, en ese orden');
+  esperar(!escribir.includes('renderFormulario(') && !escribir.includes('replaceChildren('), '(i) alEscribirListaPE no redibuja');
+  esperar(cuerpoDe('sincronizarListaPE').includes('MotorGraficos.dibujarSemaforo(') && cuerpoDe('sincronizarListaPE').includes('modelo.conPesos === true'), '(i) sincronizarListaPE dibuja el semáforo solo con pesos');
+  ['sincronizarListaPE', 'sincronizarResumenPE'].forEach((nombre) => {
+    ['.value =', 'renderFormulario(', 'guardarEstado', 'createElement'].forEach((prohibido) => esperar(!cuerpoDe(nombre).includes(prohibido), '(i) ' + nombre + ' no contiene ' + prohibido));
+  });
+  const prorratear = cuerpoDe('ejecutarProrratearListaPE');
+  esperar(enOrden(prorratear, ['MotorCalculo.prorratear(', 'mostrarMensajePE(', 'escribirPesosListaPE(', 'guardarEstado(estado);', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(i) ejecutarProrratearListaPE prorratea, avisa, escribe, guarda, redibuja y actualiza, en ese orden');
+  esperar(!prorratear.includes('confirmarAccion'), '(i) ejecutarProrratearListaPE no pide confirmación');
+  const ejecutar = cuerpoDe('ejecutarAccionListaPE');
+  esperar(enOrden(ejecutar, ['accionListaPE(', 'confirmarAccion']) && enOrden(ejecutar, ['guardarEstado(estado);', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(i) ejecutarAccionListaPE llama accionListaPE con confirmarAccion y luego guarda, redibuja y actualiza');
+  const accion = cuerpoDe('accionListaPE');
+  esperar(accion.includes('quitarElemento(') && accion.includes('agregarFilaPE('), '(i) accionListaPE usa quitarElemento y agregarFilaPE');
+  esperar(!cuerpoDe('formularioDiagnosticoPE').includes('formularioEvaluacion'), '(i) formularioDiagnosticoPE no usa formularioEvaluacion');
+  // (j) El HTML de la página no cambió.
+  exactoPI(esperar, [cuenta('data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>'), cuenta('<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>')], [1, 1], '(j) el botón y la sección de PE siguen como estaban');
+  // (k) Contraste WCAG de los cuatro pares de colores del símbolo.
+  const luminancia = (hex) => {
+    const canal = (k) => {
+      const c = parseInt(hex.slice(1 + 2 * k, 3 + 2 * k), 16)/255;
+      return c <= 0.03928 ? c/12.92 : Math.pow((c + 0.055)/1.055, 2.4);
+    };
+    return 0.2126 * canal(0) + 0.7152 * canal(1) + 0.0722 * canal(2);
+  };
+  ['rojo', 'amarillo', 'verde', 'azul'].forEach((color) => {
+    const regla = reglasCss9.filter((linea) => linea.includes('[data-color="' + color + '"]'))[0];
+    const fondo = /background: (#[0-9a-f]{6});/.exec(regla)[1];
+    const tinta = /; color: (#[0-9a-f]{6});/.exec(regla)[1];
+    const par = [luminancia(fondo), luminancia(tinta)];
+    const razon = (Math.max(par[0], par[1]) + 0.05)/(Math.min(par[0], par[1]) + 0.05);
+    esperar(razon >= 4.5, '(k) el símbolo ' + color + ' tiene contraste de al menos 4.5 a 1: ' + razon.toFixed(2));
+  });
 });
 
 // ---------------------------------------------------------------------------
