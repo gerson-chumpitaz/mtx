@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -12224,7 +12224,7 @@ prueba('X.123', 'Anclas del código y del CSS de A1 y A2 y líneas existentes ca
   ].join('\n');
   const lineasCambiadas = [
     '        recorridoPE(resultado.etapas, activa),',
-    "        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo)"
+    "        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo.concat(formularioVotacionPE(parteADeEstadoPE(estadoLocal), resultado, activa)))"
   ].join('\n');
   const lineaActualizar = [
     "        if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));",
@@ -13081,7 +13081,7 @@ prueba('X.132', 'El árbol de A3 y A4 con un DOM simulado (CD88)', (esperar) => 
   const cuerpoDe = (etapa) => app8.formularioPE({ parteA: modificarPE((q) => { q.etapaActiva = etapa; }) });
   [[3, 'mision'], [4, 'vision'], [1, 'objetivosGenerales'], [2, 'identidad']].forEach(([etapa, nombre]) => {
     const f = cuerpoDe(etapa);
-    exactoPI(esperar, [f.length, f[1].className, f[1].hijos.length, f[1].hijos[0].atributos['data-pe-pantalla'], f[0].querySelectorAll('[data-etapa]').length], [2, 'etapa-pe-cuerpo', 1, nombre, 11], '(e) con la etapa ' + etapa + ' el cuerpo muestra la pantalla ' + nombre);
+    exactoPI(esperar, [f.length, f[1].className, f[1].hijos.length, f[1].hijos[0].atributos['data-pe-pantalla'], f[0].querySelectorAll('[data-etapa]').length], [2, 'etapa-pe-cuerpo', etapa <= 2 ? 1 : 2, nombre, 11], '(e) con la etapa ' + etapa + ' el cuerpo muestra la pantalla ' + nombre);
   });
   [8, 9, 11].forEach((etapa) => {
     const f = cuerpoDe(etapa);
@@ -14100,7 +14100,7 @@ prueba('X.141', 'La Vista de A5: escritura sin redibujar, símbolo, +, −, Elim
   const primera = () => [celdasSimbolo()[0].textContent, celdasSimbolo()[0].atributos['data-color']];
   const avisosPrimero = () => m.seccion.querySelectorAll('.pe-avisos-renglon')[0].hijos.map((n) => n.textContent);
   // (a) Inicio.
-  exactoPI(esperar, [m.pantalla().atributos['data-pe-pantalla'], m.dato('cuenta'), m.dato('participantes'), m.celdas('pe-celda-simbolo'), m.celdas('pe-celda-promedio'), m.etiquetaSvg(), m.grafico().hijos.length, m.resumen() === undefined], ['valores', 'Valores: 3 de 20', 'Participantes: 2', ['K Medio', 'JJ Muy alto', 'L Bajo'], ['2.50', '3.50', '4.50'], null, 0, true], '(a) la pantalla de Valores, sin semáforo dibujado ni Resumen');
+  exactoPI(esperar, [m.pantalla().atributos['data-pe-pantalla'], m.dato('cuenta'), m.dato('participantes'), m.celdas('pe-celda-simbolo'), m.celdas('pe-celda-promedio'), m.etiquetaSvg(), m.grafico().hijos.length, m.seccion.querySelector('[data-pe-resumen]') === null], ['valores', 'Valores: 3 de 20', 'Participantes: 2', ['K Medio', 'JJ Muy alto', 'L Bajo'], ['2.50', '3.50', '4.50'], null, 0, true], '(a) la pantalla de Valores, sin semáforo dibujado ni Resumen');
   exactoPI(esperar, celdasSimbolo().map((n) => [n.atributos['data-simbolo'], n.atributos['data-color']]), [['K', 'amarillo'], ['JJ', 'azul'], ['L', 'rojo']], '(a) el símbolo y el color de cada celda');
   const nodoPantalla = m.pantalla();
   // (b) Una calificación actualiza el símbolo en el lugar.
@@ -14587,6 +14587,1053 @@ prueba('X.145', 'Anclas del código y del CSS de A5, A6 y A7, líneas existentes
     const razon = (Math.max(par[0], par[1]) + 0.05)/(Math.min(par[0], par[1]) + 0.05);
     esperar(razon >= 4.5, '(k) el símbolo ' + color + ' tiene contraste de al menos 4.5 a 1: ' + razon.toFixed(2));
   });
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, décimo bloque: el panel de votación y "Usar promedios" (pruebas X.146 a X.154). Cargador propio: los cargadores anteriores no cambian.
+// ---------------------------------------------------------------------------
+function cargarAppVotacionPE(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, Persistencia, Vista, MotorGraficos, estadoVacio, quitarElemento, evaluarPE, formularioPE, actualizarMatriz, parteADeEstadoPE, peValido, MAXIMO_CRITERIOS_PE, MAXIMO_VALORES_PE, MAXIMO_FACTORES_PE, HOJAS_PANTALLA_PE, HOJAS_LISTA_PE, TEXTOS_LISTA_PE, modeloListaPE, sincronizarListaPE, MAXIMO_PARTICIPANTES_PE, TEXTOS_VOTACION_PE, HOJAS_VOTACION_PE, ACCIONES_VOTACION_PE, reglaVotacionPE, hojaVotacionDeEtapaPE, agregarParticipantePE, quitarParticipantePE, borrarVotosPE, escribirVotoPE, usarPromediosPE, textoConfirmarUsarPE, accionVotacionPE, modeloVotacionPE, panelVotacionPE, formularioVotacionPE, modeloActivoVotacionPE, sincronizarVotacionPE, mostrarMensajeVotacionPE, ejecutarAccionVotacionPE, alEscribirVotoPE, fijarEstado: (nuevo) => { estado = nuevo; }, leerEstado: () => estado });',
+    contexto
+  );
+  // El contexto de vm viaja con la interfaz: una prueba le asigna document después de cargar, y así arrancar no corre.
+  return Object.assign({ contexto }, interfaz);
+}
+const app10 = cargarAppVotacionPE();
+
+const HOJAS_VOT_PE = ['mision', 'vision', 'valores', 'efi', 'efe'];
+const ETAPA_VOT_PE = { mision: 3, vision: 4, valores: 5, efi: 6, efe: 7 };
+const LISTA_VOT_PE = { mision: 'criterios', vision: 'criterios', valores: 'lista', efi: 'factores', efe: 'factores' };
+const CAMPO_CLAS_PE = { mision: 'clasificacion', vision: 'clasificacion', valores: 'calificacion', efi: 'clasificacion', efe: 'clasificacion' };
+const CAMPO_ETIQ_PE = { mision: 'descripcion', vision: 'descripcion', valores: 'nombre', efi: 'descripcion', efe: 'descripcion' };
+const INVALIDOS_VOT_PE = ['criterios', 'factores', 'lista', 'informacion', '', null, undefined, 5, {}, [], true, 'constructor', '__proto__', 'toString', 'hasOwnProperty'];
+const renglonVotPE = (hoja, id, etiqueta, clasificacion, peso) => (hoja === 'valores'
+  ? valPE(id, etiqueta, '', clasificacion)
+  : { id, descripcion: etiqueta, peso: peso === undefined ? '0.1' : peso, clasificacion });
+const renglonesVotPE = (hoja, n, peso) => Array.from({ length: n }, (x, k) => renglonVotPE(hoja, k + 1, 'R' + (k + 1), '3', peso));
+const estadoVotPE = (hoja, renglones, votos, extra) => conParteAPE(modificarPE((pa) => {
+  pa[hoja][LISTA_VOT_PE[hoja]] = renglones;
+  pa[hoja].votos = votos;
+  pa.siguienteId = renglones.length + 1;
+  pa.etapaActiva = ETAPA_VOT_PE[hoja];
+  if (extra) extra(pa);
+}));
+const parteVotPE = (estado) => estado.datos.PE.parteA;
+const votosVotPE = (estado, hoja) => parteVotPE(estado)[hoja].votos;
+const clasesVotPE = (estado, hoja) => parteVotPE(estado)[hoja][LISTA_VOT_PE[hoja]].map((r) => r[CAMPO_CLAS_PE[hoja]]);
+const deshabilitadoVotPE = (nodo) => nodo.disabled === true || Object.prototype.hasOwnProperty.call(nodo.atributos, 'disabled');
+
+prueba('X.146', 'Constantes de la votación: el máximo, los textos, las hojas, las acciones y los ayudantes (CD106, CD107 y CD111 a CD113)', (esperar) => {
+  // (a) El máximo.
+  exactoPI(esperar, app10.MAXIMO_PARTICIPANTES_PE, 50, '(a) el máximo de participantes');
+  // (b) Los textos.
+  const TEXTOS_JSON = '{"titulo":"Votación","renglon":"Renglón","participantes":"Participantes: ","mas":"Más","menos":"Menos","borrar":"Borrar votos","usar":"Usar promedios","maximoParticipantes":"No se puede agregar mas Encuestados","confirmarMenos":"¿Está seguro que desea eliminar la votación?","confirmarBorrar":"BORRADO DE ENCUESTAS\\nEL CONTENIDO DE LAS ENCUESTAS SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN RECUPERARSE\\n¿DESEA CONTINUAR?","confirmarUsarAntes":"Los valores de la ","confirmarUsarDespues":" se perderán\\n¿Está seguro que desea continuar?","ayudaSinRenglones":"Todavía no hay renglones que votar. Agregue uno en la hoja.","ayudaSinParticipantes":"Todavía no hay participantes. Use \\"Más\\" para agregar uno."}';
+  exactoPI(esperar, JSON.stringify(app10.TEXTOS_VOTACION_PE), TEXTOS_JSON, '(b) JSON de TEXTOS_VOTACION_PE');
+  exactoPI(esperar, Object.isFrozen(app10.TEXTOS_VOTACION_PE), true, '(b) TEXTOS_VOTACION_PE está congelado');
+  const t = app10.TEXTOS_VOTACION_PE;
+  exactoPI(esperar, t.maximoParticipantes, 'No se puede agregar mas Encuestados', '(b) el aviso de máximo, sin tilde en mas');
+  exactoPI(esperar, t.confirmarMenos, '¿Está seguro que desea eliminar la votación?', '(b) la confirmación de Menos');
+  exactoPI(esperar, t.confirmarBorrar.split('\n'), ['BORRADO DE ENCUESTAS', 'EL CONTENIDO DE LAS ENCUESTAS SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN RECUPERARSE', '¿DESEA CONTINUAR?'], '(b) las tres líneas de la confirmación de Borrar votos');
+  exactoPI(esperar, (t.confirmarUsarAntes + 'clasificación' + t.confirmarUsarDespues).split('\n'), ['Los valores de la clasificación se perderán', '¿Está seguro que desea continuar?'], '(b) las dos líneas de la confirmación de Usar promedios');
+  // (c) Las hojas.
+  const HOJAS_JSON = '{"mision":{"etapa":3,"lista":"criterios","campoClasificacion":"clasificacion","campoEtiqueta":"descripcion","maximo":10,"palabra":"clasificación"},"vision":{"etapa":4,"lista":"criterios","campoClasificacion":"clasificacion","campoEtiqueta":"descripcion","maximo":10,"palabra":"clasificación"},"valores":{"etapa":5,"lista":"lista","campoClasificacion":"calificacion","campoEtiqueta":"nombre","maximo":20,"palabra":"calificación"},"efi":{"etapa":6,"lista":"factores","campoClasificacion":"clasificacion","campoEtiqueta":"descripcion","maximo":50,"palabra":"clasificación"},"efe":{"etapa":7,"lista":"factores","campoClasificacion":"clasificacion","campoEtiqueta":"descripcion","maximo":50,"palabra":"clasificación"}}';
+  exactoPI(esperar, JSON.stringify(app10.HOJAS_VOTACION_PE), HOJAS_JSON, '(c) JSON de HOJAS_VOTACION_PE');
+  exactoPI(esperar, [Object.isFrozen(app10.HOJAS_VOTACION_PE)].concat(HOJAS_VOT_PE.map((h) => Object.isFrozen(app10.HOJAS_VOTACION_PE[h]))), [true, true, true, true, true, true], '(c) el objeto y cada una de las cinco hojas están congelados');
+  exactoPI(esperar, Object.keys(app10.HOJAS_VOTACION_PE), ['mision', 'vision', 'valores', 'efi', 'efe'], '(c) las claves, en orden');
+  ['mision', 'vision'].forEach((hoja) => {
+    const regla = app10.HOJAS_VOTACION_PE[hoja];
+    exactoPI(esperar, [regla.etapa === app10.HOJAS_PANTALLA_PE[hoja].etapa, regla.maximo === app10.HOJAS_PANTALLA_PE[hoja].maximo, regla.maximo === app10.MAXIMO_CRITERIOS_PE], [true, true, true], '(c) ' + hoja + ' coincide con HOJAS_PANTALLA_PE y con MAXIMO_CRITERIOS_PE');
+  });
+  ['valores', 'efi', 'efe'].forEach((hoja) => {
+    const regla = app10.HOJAS_VOTACION_PE[hoja];
+    exactoPI(esperar, [regla.etapa === app10.HOJAS_LISTA_PE[hoja].etapa, regla.maximo === app10.HOJAS_LISTA_PE[hoja].maximo, regla.lista === app10.HOJAS_LISTA_PE[hoja].lista], [true, true, true], '(c) ' + hoja + ' coincide con HOJAS_LISTA_PE');
+  });
+  // (d) Las acciones.
+  exactoPI(esperar, [JSON.stringify(app10.ACCIONES_VOTACION_PE), Object.isFrozen(app10.ACCIONES_VOTACION_PE)], ['{"masVotacionPE":"mas","menosVotacionPE":"menos","borrarVotosPE":"borrar","usarPromediosPE":"usar"}', true], '(d) ACCIONES_VOTACION_PE, congelada');
+  // (e) reglaVotacionPE.
+  HOJAS_VOT_PE.forEach((hoja) => esperar(app10.reglaVotacionPE(hoja) === app10.HOJAS_VOTACION_PE[hoja], '(e) reglaVotacionPE de ' + hoja + ' da su configuración'));
+  INVALIDOS_VOT_PE.forEach((v, k) => exactoPI(esperar, app10.reglaVotacionPE(v), null, '(e) reglaVotacionPE de un valor no válido (posición ' + k + ') da null'));
+  [['efi'], ['mision'], { toString: () => 'valores' }].forEach((v, k) => exactoPI(esperar, app10.reglaVotacionPE(v), null, '(e) reglaVotacionPE de un valor que no es un texto pero se convierte en el nombre de una hoja (posición ' + k + ') da null'));
+  // (f) hojaVotacionDeEtapaPE.
+  exactoPI(esperar, [3, 4, 5, 6, 7].map((e) => app10.hojaVotacionDeEtapaPE(e)), ['mision', 'vision', 'valores', 'efi', 'efe'], '(f) las etapas 3 a 7');
+  [1, 2, 8, 9, 10, 11, 0, -5, 5.5, '5', '3', '7', null, undefined, NaN, true, []].forEach((v, k) => exactoPI(esperar, app10.hojaVotacionDeEtapaPE(v), null, '(f) hojaVotacionDeEtapaPE de un valor sin votos (posición ' + k + ') da null'));
+  // (g) textoConfirmarUsarPE.
+  exactoPI(esperar, HOJAS_VOT_PE.map((h) => app10.textoConfirmarUsarPE(h)), [
+    'Los valores de la clasificación se perderán\n¿Está seguro que desea continuar?',
+    'Los valores de la clasificación se perderán\n¿Está seguro que desea continuar?',
+    'Los valores de la calificación se perderán\n¿Está seguro que desea continuar?',
+    'Los valores de la clasificación se perderán\n¿Está seguro que desea continuar?',
+    'Los valores de la clasificación se perderán\n¿Está seguro que desea continuar?'
+  ], '(g) la confirmación de cada hoja');
+  INVALIDOS_VOT_PE.forEach((v, k) => exactoPI(esperar, app10.textoConfirmarUsarPE(v), '', '(g) textoConfirmarUsarPE de un valor no válido (posición ' + k + ') es el texto vacío'));
+});
+
+prueba('X.147', 'agregarParticipantePE, quitarParticipantePE, borrarVotosPE y escribirVotoPE: participantes, votos tal como se escriben, posiciones inválidas, máximo y estados inválidos (CD110 a CD112)', (esperar) => {
+  const VOTOS = () => [[1, '2', ''], [3, 'x', null]];
+  const base = (hoja) => congelarPE(estadoVotPE(hoja, renglonesVotPE(hoja, 3), VOTOS()));
+  const esperadoCon = (hoja, votos) => JSON.stringify(estadoVotPE(hoja, renglonesVotPE(hoja, 3), votos));
+  // (a) agregarParticipantePE.
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const e = base(hoja);
+    const antes = JSON.stringify(e);
+    const r = app10.agregarParticipantePE(e, hoja);
+    exactoPI(esperar, JSON.stringify(r), esperadoCon(hoja, [[1, '2', ''], [3, 'x', null], ['', '', '']]), '(a) ' + hoja + ': un participante más, con un voto vacío por renglón');
+    exactoPI(esperar, [r !== e, JSON.stringify(e) === antes], [true, true], '(a) ' + hoja + ': otro objeto, y el recibido no cambió');
+    exactoPI(esperar, [votosVotPE(r, hoja)[0] === votosVotPE(e, hoja)[0], votosVotPE(r, hoja)[1] === votosVotPE(e, hoja)[1], parteVotPE(r)[hoja][LISTA_VOT_PE[hoja]] === parteVotPE(e)[hoja][LISTA_VOT_PE[hoja]]], [true, true, true], '(a) ' + hoja + ': los participantes anteriores y la lista se comparten');
+    exactoPI(esperar, HOJAS_VOT_PE.filter((h) => h !== hoja).concat(['objetivosGenerales', 'identidad', 'flor']).map((k) => parteVotPE(r)[k] === parteVotPE(e)[k]), [true, true, true, true, true, true, true], '(a) ' + hoja + ': lo demás de la Parte A se comparte');
+    exactoPI(esperar, app10.peValido(parteVotPE(r)), true, '(a) ' + hoja + ': el resultado es válido');
+  });
+  // (b) Bordes de agregar.
+  const sinNada = congelarPE(estadoVotPE('efi', [], []));
+  esperar(app10.agregarParticipantePE(sinNada, 'efi') === sinNada, '(b) sin renglones devuelve el mismo objeto');
+  const sinRenglonesConGente = congelarPE(estadoVotPE('efi', [], [[], []]));
+  exactoPI(esperar, app10.peValido(parteVotPE(sinRenglonesConGente)), true, '(b) dos participantes con cero posiciones son válidos');
+  esperar(app10.agregarParticipantePE(sinRenglonesConGente, 'efi') === sinRenglonesConGente, '(b) sin renglones y con participantes guardados devuelve el mismo objeto');
+  const conVacios = (n) => congelarPE(estadoVotPE('valores', renglonesVotPE('valores', 2), Array.from({ length: n }, () => ['', ''])));
+  exactoPI(esperar, votosVotPE(app10.agregarParticipantePE(conVacios(49), 'valores'), 'valores').length, 50, '(b) con 49 se llega a 50');
+  [50, 51].forEach((n) => {
+    const e = conVacios(n);
+    esperar(app10.agregarParticipantePE(e, 'valores') === e, '(b) con ' + n + ' participantes devuelve el mismo objeto');
+  });
+  // (c) quitarParticipantePE.
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const e = base(hoja);
+    const antes = JSON.stringify(e);
+    const r1 = app10.quitarParticipantePE(e, hoja);
+    exactoPI(esperar, JSON.stringify(r1), esperadoCon(hoja, [[1, '2', '']]), '(c) ' + hoja + ': se va el último con sus votos');
+    exactoPI(esperar, [r1 !== e, votosVotPE(r1, hoja)[0] === votosVotPE(e, hoja)[0], JSON.stringify(e) === antes], [true, true, true], '(c) ' + hoja + ': otro objeto, el que queda se comparte y el recibido no cambió');
+    const r2 = app10.quitarParticipantePE(congelarPE(r1), hoja);
+    exactoPI(esperar, [JSON.stringify(votosVotPE(r2, hoja)), app10.peValido(parteVotPE(r2))], ['[]', true], '(c) ' + hoja + ': quitar de nuevo deja la hoja sin participantes');
+    esperar(app10.quitarParticipantePE(r2, hoja) === r2, '(c) ' + hoja + ': sin participantes devuelve el mismo objeto');
+  });
+  esperar(app10.quitarParticipantePE(sinNada, 'efi') === sinNada, '(c) sin renglones y sin participantes devuelve el mismo objeto');
+  esperar(app10.quitarParticipantePE(sinRenglonesConGente, 'efi') === sinRenglonesConGente, '(c) sin renglones y con participantes guardados devuelve el mismo objeto');
+  // (d) borrarVotosPE.
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const e = base(hoja);
+    const antes = JSON.stringify(e);
+    const r = app10.borrarVotosPE(e, hoja);
+    exactoPI(esperar, JSON.stringify(r), esperadoCon(hoja, [['', '', ''], ['', '', '']]), '(d) ' + hoja + ': todos los votos vacíos y los dos participantes');
+    exactoPI(esperar, [r !== e, JSON.stringify(e) === antes, app10.peValido(parteVotPE(r))], [true, true, true], '(d) ' + hoja + ': otro objeto, válido, y el recibido no cambió');
+    exactoPI(esperar, [parteVotPE(r)[hoja][LISTA_VOT_PE[hoja]] === parteVotPE(e)[hoja][LISTA_VOT_PE[hoja]], parteVotPE(r)[hoja].umbrales === parteVotPE(e)[hoja].umbrales].concat(HOJAS_VOT_PE.filter((h) => h !== hoja).map((h) => parteVotPE(r)[h] === parteVotPE(e)[h])), [true, true, true, true, true, true], '(d) ' + hoja + ': la lista, los umbrales y las otras hojas se comparten');
+    esperar(app10.borrarVotosPE(r, hoja) === r, '(d) ' + hoja + ': borrar otra vez devuelve el mismo objeto');
+  });
+  const conNulos = congelarPE(estadoVotPE('efe', renglonesVotPE('efe', 2), [[null, null]]));
+  const sinNulos = app10.borrarVotosPE(conNulos, 'efe');
+  exactoPI(esperar, [sinNulos !== conNulos, JSON.stringify(votosVotPE(sinNulos, 'efe'))], [true, '[["",""]]'], '(d) un null no cuenta como vacío');
+  [[0], [' '], ['0']].forEach(([voto]) => {
+    const e = congelarPE(estadoVotPE('efe', renglonesVotPE('efe', 2), [['', voto]]));
+    exactoPI(esperar, JSON.stringify(votosVotPE(app10.borrarVotosPE(e, 'efe'), 'efe')), '[["",""]]', '(d) el voto ' + JSON.stringify(voto) + ' en el último renglón también se borra');
+  });
+  const mezcla = congelarPE(estadoVotPE('efe', renglonesVotPE('efe', 2), [['', ''], ['4', '']]));
+  const mezclaBorrada = app10.borrarVotosPE(mezcla, 'efe');
+  exactoPI(esperar, [votosVotPE(mezclaBorrada, 'efe')[0] === votosVotPE(mezcla, 'efe')[0], votosVotPE(mezclaBorrada, 'efe')[1] === votosVotPE(mezcla, 'efe')[1]], [true, false], '(d) el participante que ya estaba vacío conserva su arreglo y el otro recibe uno nuevo');
+  const sinGente = congelarPE(estadoVotPE('efi', renglonesVotPE('efi', 2), []));
+  [sinGente, sinNada, sinRenglonesConGente].forEach((e, k) => esperar(app10.borrarVotosPE(e, 'efi') === e, '(d) sin participantes o sin renglones (posición ' + k + ') devuelve el mismo objeto'));
+  // (e) escribirVotoPE.
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const e = base(hoja);
+    const antes = JSON.stringify(e);
+    const r = app10.escribirVotoPE(e, hoja, 1, 2, ' 4,5 ');
+    exactoPI(esperar, JSON.stringify(r), esperadoCon(hoja, [[1, '2', ''], [3, 'x', ' 4,5 ']]), '(e) ' + hoja + ': el texto se guarda tal como se escribe');
+    exactoPI(esperar, [votosVotPE(r, hoja)[0] === votosVotPE(e, hoja)[0], votosVotPE(r, hoja)[1] !== votosVotPE(e, hoja)[1], parteVotPE(r)[hoja][LISTA_VOT_PE[hoja]] === parteVotPE(e)[hoja][LISTA_VOT_PE[hoja]]].concat(HOJAS_VOT_PE.filter((h) => h !== hoja).map((h) => parteVotPE(r)[h] === parteVotPE(e)[h])), [true, true, true, true, true, true, true], '(e) ' + hoja + ': solo cambia el arreglo del participante escrito');
+    exactoPI(esperar, JSON.stringify(votosVotPE(app10.escribirVotoPE(e, hoja, '0', '1', ''), hoja)), JSON.stringify([[1, '', ''], [3, 'x', null]]), '(e) ' + hoja + ': posiciones como texto de dígitos');
+    exactoPI(esperar, JSON.stringify(votosVotPE(app10.escribirVotoPE(e, hoja, 0, 0, '0'), hoja)), JSON.stringify([['0', '2', ''], [3, 'x', null]]), '(e) ' + hoja + ': el texto 0 reemplaza al número 1');
+    [[0, 1, '2'], [0, 2, ''], [1, 1, 'x']].forEach(([p, i, v]) => esperar(app10.escribirVotoPE(e, hoja, p, i, v) === e, '(e) ' + hoja + ': escribir lo que ya está en (' + p + ', ' + i + ') devuelve el mismo objeto'));
+    [[0, 0, '1'], [1, 2, '']].forEach(([p, i, v]) => esperar(app10.escribirVotoPE(e, hoja, p, i, v) !== e, '(e) ' + hoja + ': un texto sobre un valor de otro tipo en (' + p + ', ' + i + ') es un cambio'));
+    exactoPI(esperar, JSON.stringify(e) === antes, true, '(e) ' + hoja + ': el recibido no cambió');
+  });
+  const efi = base('efi');
+  const efiAntes = JSON.stringify(efi);
+  const POSICIONES = [-1, 2, 5, 1.5, '01', '-1', 'x', '', null, undefined, true, {}, [], NaN, Infinity];
+  POSICIONES.forEach((p, k) => {
+    esperar(app10.escribirVotoPE(efi, 'efi', p, 0, '9') === efi, '(e) la posición de participante número ' + k + ' no sirve');
+    const comoRenglon = app10.escribirVotoPE(efi, 'efi', 0, p, '9');
+    if (p === 2) exactoPI(esperar, JSON.stringify(votosVotPE(comoRenglon, 'efi')), JSON.stringify([[1, '2', '9'], [3, 'x', null]]), '(e) el 2 sí es un renglón de tres');
+    else esperar(comoRenglon === efi, '(e) la posición de renglón número ' + k + ' no sirve');
+  });
+  [5, null, undefined, {}, [], true, NaN].forEach((v, k) => esperar(app10.escribirVotoPE(efi, 'efi', 0, 0, v) === efi, '(e) el valor número ' + k + ', que no es un texto, devuelve el mismo objeto'));
+  [sinNada, sinRenglonesConGente, sinGente].forEach((e, k) => esperar(app10.escribirVotoPE(e, 'efi', 0, 0, '9') === e, '(e) sin renglones o sin participantes (posición ' + k + ') devuelve el mismo objeto'));
+  exactoPI(esperar, JSON.stringify(efi) === efiAntes, true, '(e) el EFI recibido no cambió');
+  // (f) Hojas desconocidas y estados inválidos.
+  const cuatro = (e, hoja) => [
+    () => app10.agregarParticipantePE(e, hoja), () => app10.quitarParticipantePE(e, hoja),
+    () => app10.borrarVotosPE(e, hoja), () => app10.escribirVotoPE(e, hoja, 0, 0, '9')
+  ];
+  INVALIDOS_VOT_PE.forEach((hoja, k) => {
+    cuatro(efi, hoja).forEach((llamada, f) => {
+      let salida = null;
+      const error = lanzaPE(() => { salida = llamada(); });
+      exactoPI(esperar, [error, salida === efi], [null, true], '(f) la hoja no válida ' + k + ' con la función ' + f + ' devuelve el mismo objeto');
+    });
+  });
+  estadosInvalidosPE().forEach((e, k) => {
+    cuatro(e, 'efi').forEach((llamada, f) => {
+      let salida = null;
+      const error = lanzaPE(() => { salida = llamada(); });
+      exactoPI(esperar, [error, salida === e], [null, true], '(f) el estado inválido ' + k + ' con la función ' + f + ' devuelve el mismo objeto');
+    });
+  });
+  // (g) Una secuencia en Visión.
+  let s = estadoVotPE('vision', renglonesVotPE('vision', 2), []);
+  s = app10.agregarParticipantePE(s, 'vision');
+  s = app10.escribirVotoPE(s, 'vision', 0, 0, '4');
+  s = app10.agregarParticipantePE(s, 'vision');
+  s = app10.escribirVotoPE(s, 'vision', 1, 1, '2');
+  exactoPI(esperar, JSON.stringify(votosVotPE(s, 'vision')), '[["4",""],["","2"]]', '(g) agregar, escribir, agregar y escribir');
+  s = app10.quitarParticipantePE(app10.borrarVotosPE(s, 'vision'), 'vision');
+  exactoPI(esperar, [JSON.stringify(votosVotPE(s, 'vision')), parteVotPE(s).vision.criterios.map((c) => c.id), parteVotPE(s).siguienteId], ['[["",""]]', [1, 2], 3], '(g) borrar y quitar dejan un participante vacío y los identificadores intactos');
+});
+
+const CONFIRMAR_MENOS_PE = '¿Está seguro que desea eliminar la votación?';
+const CONFIRMAR_BORRAR_VOTOS_PE = 'BORRADO DE ENCUESTAS\nEL CONTENIDO DE LAS ENCUESTAS SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN RECUPERARSE\n¿DESEA CONTINUAR?';
+const CONFIRMAR_USAR_PE = 'Los valores de la clasificación se perderán\n¿Está seguro que desea continuar?';
+const CONFIRMAR_USAR_VALORES_PE = 'Los valores de la calificación se perderán\n¿Está seguro que desea continuar?';
+const MAXIMO_VOTACION_PE = 'No se puede agregar mas Encuestados';
+const modeloListaDeVotPE = (estado, hoja) => {
+  const evaluacion = app10.evaluarPE(estado);
+  return app10.modeloListaPE(parteVotPE(estado), hoja, evaluacion.hojas[hoja], evaluacion.advertencias[hoja]);
+};
+const factoresVotPE = (ids) => ids.map((k) => facPE(k[0], k[1], k[2], k[3]));
+
+prueba('X.148', 'usarPromediosPE: PA.14, PA.16, PA.17 y PA.10 (d), sin redondear y con la igualdad numérica (CD113)', (esperar) => {
+  const fijo2 = (valores) => valores.map((v) => (v === null ? null : v.toFixed(2)));
+  // (a) PA.14, Misión.
+  const eM = congelarPE(estadoVotPE('mision', P4PE(), VOTOS36PE()));
+  const antesM = JSON.stringify(eM);
+  const hM = app10.evaluarPE(eM).hojas.mision;
+  exactoPI(esperar, [fijo2(hM.filas.map((f) => f.promedio)), hM.total.toFixed(2), hM.promedioPonderado.toFixed(2), hM.filas.map((f) => f.marca)], [['3.67', '2.67', '2.67', '1.33'], '3.00', '2.93', ['fortaleza', 'fortaleza', 'limitacion', 'limitacion']], '(a) Misión antes de usar los promedios');
+  const nM = app10.usarPromediosPE(eM, 'mision');
+  exactoPI(esperar, clasesVotPE(nM, 'mision'), [3.6666666666666665, 2.6666666666666665, 2.6666666666666665, 1.3333333333333333], '(a) las clasificaciones, sin redondear');
+  exactoPI(esperar, clasesVotPE(nM, 'mision').map((c) => typeof c), ['number', 'number', 'number', 'number'], '(a) se escriben como números');
+  const hN = app10.evaluarPE(nM).hojas.mision;
+  exactoPI(esperar, [hN.total.toFixed(2), hN.promedioPonderado.toFixed(2), hN.filas.map((f) => f.marca), fijo2(hN.filas.map((f) => f.promedio))], ['2.93', '2.93', ['fortaleza', 'fortaleza', 'fortaleza', 'limitacion'], ['3.67', '2.67', '2.67', '1.33']], '(a) Misión después de usar los promedios');
+  exactoPI(esperar, parteVotPE(nM).mision.criterios.map((c) => [c.id, c.descripcion, c.peso]), [[1, 'C1', 0.4], [2, 'C2', 0.3], [3, 'C3', 0.2], [4, 'C4', 0.1]], '(a) el id, la descripción y el peso no cambian');
+  exactoPI(esperar, [votosVotPE(nM, 'mision') === votosVotPE(eM, 'mision'), parteVotPE(nM).mision.criterios[0] !== parteVotPE(eM).mision.criterios[0], nM !== eM, JSON.stringify(eM) === antesM], [true, true, true, true], '(a) los votos se comparten, el renglón es otro objeto y el recibido no cambió');
+  esperar(app10.usarPromediosPE(nM, 'mision') === nM, '(a) repetirlo devuelve el mismo objeto');
+  exactoPI(esperar, [parteVotPE(nM).vision === parteVotPE(eM).vision, parteVotPE(nM).efi === parteVotPE(eM).efi, parteVotPE(nM).valores === parteVotPE(eM).valores, app10.peValido(parteVotPE(nM))], [true, true, true, true], '(a) las otras hojas se comparten y el resultado es válido');
+  // (b) PA.14, caso límite.
+  const eC = congelarPE(estadoVotPE('mision', [critPE(1, 'A', 0.6, '1'), critPE(2, 'B', 0.4, '2')], [[4, ''], ['', ''], [2, '']]));
+  const hC = app10.evaluarPE(eC).hojas.mision;
+  exactoPI(esperar, [hC.filas.map((f) => f.promedio), hC.promedioPonderado.toFixed(2)], [[3, null], '1.80'], '(b) los promedios y el promedio ponderado');
+  exactoPI(esperar, clasesVotPE(app10.usarPromediosPE(eC, 'mision'), 'mision'), [3, '2'], '(b) el renglón sin promedio conserva su clasificación');
+  // (c) PA.16.
+  const eI = congelarPE(estadoVotPE('efi', EFI10PE(), [[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]]));
+  const mI = modeloListaDeVotPE(eI, 'efi');
+  exactoPI(esperar, [mI.renglones.map((r) => r.promedio), mI.renglones.map((r) => r.tipo), mI.encabezado.promedioPonderado, mI.encabezado.total], [['3.50', '3.00', '1.50', '1.00', '4.00'], ['F', 'F', 'L', 'L', 'F'], 'Promedio ponderado de los votos: 2.52', 'Total ponderado: 2.75'], '(c) EFI antes de usar los promedios');
+  const nI = app10.usarPromediosPE(eI, 'efi');
+  exactoPI(esperar, clasesVotPE(nI, 'efi'), [3.5, '3', 1.5, '1', '4'], '(c) EFI: donde el promedio ya vale lo que dice el texto, el renglón no se toca');
+  const mNI = modeloListaDeVotPE(nI, 'efi');
+  exactoPI(esperar, [mNI.renglones.map((r) => r.ponderado), mNI.renglones.map((r) => r.tipo), mNI.encabezado.total, mNI.encabezado.promedioPonderado, [mNI.semaforo.estado, mNI.semaforo.texto, mNI.semaforo.color]], [['0.70', '0.45', '0.38', '0.20', '0.80'], ['F', 'F', 'L', 'L', 'F'], 'Total ponderado: 2.52', 'Promedio ponderado de los votos: 2.52', ['evaluado', 'ORGANIZACIÓN CON FORTALEZAS MENORES', 'amarillo']], '(c) EFI después de usar los promedios');
+  const eV = congelarPE(estadoVotPE('valores', VALORES9PE(), [[4, 1, 3], [4, 2, 4], [5, 2, 3]]));
+  const mV = modeloListaDeVotPE(eV, 'valores');
+  exactoPI(esperar, [mV.renglones.map((r) => r.promedio), mV.renglones.map((r) => r.simbolo)], [['4.33', '1.67', '3.33'], ['K', 'JJ', 'L']], '(c) Valores antes de usar los promedios');
+  const nV = app10.usarPromediosPE(eV, 'valores');
+  exactoPI(esperar, clasesVotPE(nV, 'valores'), [4.333333333333333, 1.6666666666666667, 3.3333333333333335], '(c) Valores: las calificaciones');
+  exactoPI(esperar, modeloListaDeVotPE(nV, 'valores').renglones.map((r) => r.simbolo), ['J', 'L', 'K'], '(c) Valores: los símbolos');
+  exactoPI(esperar, parteVotPE(nV).valores.lista.map((v) => [v.id, v.nombre, v.descripcion]), [[9, 'Respeto', 'Trato digno'], [10, 'Innovación', 'Mejora continua'], [11, 'Honestidad', 'Decir la verdad']], '(c) Valores: el id, el nombre y la descripción no cambian');
+  const eE = congelarPE(estadoVotPE('efe', EFE11PE(), [[4, 3, 2], [3, 3, 1]]));
+  const nE = app10.usarPromediosPE(eE, 'efe');
+  const mNE = modeloListaDeVotPE(nE, 'efe');
+  exactoPI(esperar, clasesVotPE(nE, 'efe'), [3.5, 3, 1.5], '(c) EFE: las clasificaciones');
+  exactoPI(esperar, [mNE.renglones.map((r) => r.tipo), mNE.renglones.map((r) => r.ponderado), mNE.encabezado.total, mNE.semaforo.texto, mNE.semaforo.color], [['O', 'O', 'R'], ['1.75', '0.90', '0.30'], 'Total ponderado: 2.95', 'ORGANIZACIÓN CON OPORTUNIDADES MENORES', 'amarillo'], '(c) EFE después de usar los promedios');
+  // (d) PA.17.
+  const e17 = congelarPE(estadoVotPE('efi', factoresVotPE([[1, 'F1', '0.4', '4'], [2, 'F2', '0.3', '3'], [3, 'F3', '0.3', '2']]), [[3, '', 1], [3, '', 2]]));
+  const m17 = modeloListaDeVotPE(e17, 'efi');
+  exactoPI(esperar, [m17.renglones.map((r) => r.promedio), m17.renglones.map((r) => r.tipo)], [['3.00', '', '1.50'], ['F', 'F', 'L']], '(d) PA.17 antes de usar los promedios');
+  const n17 = app10.usarPromediosPE(e17, 'efi');
+  const mN17 = modeloListaDeVotPE(n17, 'efi');
+  exactoPI(esperar, clasesVotPE(n17, 'efi'), [3, '3', 1.5], '(d) el renglón sin votos conserva su 3');
+  exactoPI(esperar, [mN17.renglones.map((r) => r.clasificacion), mN17.renglones.map((r) => r.tipo), mN17.renglones.map((r) => r.promedio)], [['3', '3', '1.5'], ['F', 'F', 'L'], ['3.00', '', '1.50']], '(d) PA.17 después de usar los promedios');
+  esperar(app10.usarPromediosPE(n17, 'efi') === n17, '(d) repetirlo devuelve el mismo objeto');
+  const recargado = JSON.parse(JSON.stringify(n17));
+  exactoPI(esperar, clasesVotPE(recargado, 'efi'), [3, '3', 1.5], '(d) tras recargar, la clasificación 1.5 se conserva sin redondear');
+  esperar(app10.usarPromediosPE(recargado, 'efi') === recargado, '(d) repetirlo sobre lo recargado devuelve el mismo objeto');
+  // (e) PA.10 (d).
+  const e10 = congelarPE(estadoVotPE('efi', factoresVotPE([[1, 'A', '0.5', '4'], [2, 'B', '0.5', ''], [3, 'C', '0.2', '2']]), [['', '', 2], ['', '', 3]]));
+  const m10 = modeloListaDeVotPE(e10, 'efi');
+  exactoPI(esperar, [m10.renglones.map((r) => r.promedio), m10.encabezado.total, m10.encabezado.promedioPonderado], [['', '', '2.50'], 'Total ponderado: 2.40', 'Promedio ponderado de los votos: 0.50'], '(e) PA.10 (d) antes de usar los promedios');
+  const n10 = app10.usarPromediosPE(e10, 'efi');
+  const mN10 = modeloListaDeVotPE(n10, 'efi');
+  exactoPI(esperar, clasesVotPE(n10, 'efi'), ['4', '', 2.5], '(e) solo cambia la clasificación del tercero');
+  exactoPI(esperar, [mN10.renglones.map((r) => r.ponderado), mN10.renglones.map((r) => r.tipo), mN10.encabezado.sumaPesos, mN10.encabezado.total, mN10.encabezado.promedioPonderado, mN10.semaforo.texto, mN10.semaforo.color], [['2.00', '0.00', '0.50'], ['F', '', 'F'], 'Suma de pesos: 1.20', 'Total ponderado: 2.50', 'Promedio ponderado de los votos: 0.50', 'ORGANIZACIÓN CON LIMITACIONES MENORES', 'rojo'], '(e) PA.10 (d) después de usar los promedios');
+  // (f) La igualdad es numérica.
+  const unVoto = (c) => congelarPE(estadoVotPE('efi', factoresVotPE([[1, 'A', '0.5', c], [2, 'B', '0.5', '1']]), [[3, ''], [3, '']]));
+  [3, '3', '3.0', ' 3 ', '3,0', '03', '+3', '3.'].forEach((c) => {
+    const e = unVoto(c);
+    esperar(app10.usarPromediosPE(e, 'efi') === e, '(f) la clasificación ' + JSON.stringify(c) + ' ya vale 3 y no se toca');
+  });
+  ['3.1', 3.1, '2.9999', 4, '4', '', ' ', null, 'abc', '1e1'].forEach((c) => {
+    const e = unVoto(c);
+    const r = app10.usarPromediosPE(e, 'efi');
+    exactoPI(esperar, [r !== e, clasesVotPE(r, 'efi')], [true, [3, '1']], '(f) la clasificación ' + JSON.stringify(c) + ' pasa al número 3');
+  });
+  // (g) Sin promedio nada cambia.
+  [estadoVotPE('efi', EFI10PE(), []), estadoVotPE('efi', EFI10PE(), [['a', 'b', 'c', 'd', 'e'], [' ', '', null, 'x', '']]), estadoVotPE('efi', [], [])].forEach((e, k) => {
+    congelarPE(e);
+    esperar(app10.usarPromediosPE(e, 'efi') === e, '(g) sin promedios (posición ' + k + ') devuelve el mismo objeto');
+  });
+  // (h) El voto fuera de rango cuenta y el texto no.
+  const eH = congelarPE(estadoVotPE('efi', factoresVotPE([[1, 'A', '0.5', '1'], [2, 'B', '0.5', '1']]), [[9, 1], [1, 1], ['x', 2]]));
+  exactoPI(esperar, clasesVotPE(app10.usarPromediosPE(eH, 'efi'), 'efi'), [5, 4/3], '(h) el 9 cuenta, el texto x no cuenta y nada se redondea');
+  const eH1 = congelarPE(estadoVotPE('efi', factoresVotPE([[1, 'A', '0.5', '1']]), [[1], [1], [2]]));
+  exactoPI(esperar, clasesVotPE(app10.usarPromediosPE(eH1, 'efi'), 'efi'), [4/3], '(h) con un renglón, 4 tercios sin redondear');
+  // (i) Las cinco hojas.
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const e = congelarPE(estadoVotPE(hoja, renglonesVotPE(hoja, 3), [[1, 2, 3], [3, 2, 1]], (pa) => { pa.objetivosGenerales = [{ id: 40, texto: 'OG' }]; pa.siguienteId = 41; }));
+    const r = app10.usarPromediosPE(e, hoja);
+    exactoPI(esperar, clasesVotPE(r, hoja), [2, 2, 2], '(i) ' + hoja + ': las tres clasificaciones pasan a 2');
+    exactoPI(esperar, HOJAS_VOT_PE.filter((h) => h !== hoja).map((h) => parteVotPE(r)[h] === parteVotPE(e)[h]).concat([parteVotPE(r).objetivosGenerales === parteVotPE(e).objetivosGenerales, votosVotPE(r, hoja) === votosVotPE(e, hoja)]), [true, true, true, true, true, true], '(i) ' + hoja + ': las otras hojas, los objetivos generales y los votos se comparten');
+    exactoPI(esperar, [parteVotPE(r).siguienteId, parteVotPE(r).etapaActiva === parteVotPE(e).etapaActiva, app10.peValido(parteVotPE(r))], [41, true, true], '(i) ' + hoja + ': siguienteId, etapa activa y validez');
+    exactoPI(esperar, parteVotPE(r)[hoja][LISTA_VOT_PE[hoja]].map((x) => [x.id, x[CAMPO_ETIQ_PE[hoja]]]), [[1, 'R1'], [2, 'R2'], [3, 'R3']], '(i) ' + hoja + ': cada renglón conserva su id y su etiqueta');
+  });
+  // (j) Hojas desconocidas y estados inválidos.
+  INVALIDOS_VOT_PE.forEach((hoja, k) => {
+    let salida = null;
+    const error = lanzaPE(() => { salida = app10.usarPromediosPE(eI, hoja); });
+    exactoPI(esperar, [error, salida === eI], [null, true], '(j) la hoja no válida ' + k + ' devuelve el mismo objeto');
+  });
+  estadosInvalidosPE().forEach((e, k) => {
+    let salida = null;
+    const error = lanzaPE(() => { salida = app10.usarPromediosPE(e, 'efi'); });
+    exactoPI(esperar, [error, salida === e], [null, true], '(j) el estado inválido ' + k + ' devuelve el mismo objeto');
+  });
+});
+
+prueba('X.149', 'accionVotacionPE: Más, Menos, Borrar votos y Usar promedios, con el máximo, las confirmaciones y los casos sin cambio (CD111 a CD113)', (esperar) => {
+  const si = () => true;
+  const VOTOS = () => [[3, 2, 1], [1, 2, 3]];
+  const base = (hoja) => congelarPE(estadoVotPE(hoja, renglonesVotPE(hoja, 3), VOTOS()));
+  // (a) "mas".
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const e = base(hoja);
+    const reg = registroPE(true);
+    const salida = app10.accionVotacionPE(e, hoja, 'mas', reg.confirmar);
+    exactoPI(esperar, [Object.keys(salida), salida.resultado, JSON.stringify(votosVotPE(salida.estado, hoja)), reg.mensajes], [['estado', 'resultado'], 'agregado', '[[3,2,1],[1,2,3],["","",""]]', []], '(a) ' + hoja + ': Más agrega sin preguntar');
+  });
+  const conVacios = (n) => congelarPE(estadoVotPE('efe', renglonesVotPE('efe', 2), Array.from({ length: n }, () => ['', ''])));
+  const s49 = app10.accionVotacionPE(conVacios(49), 'efe', 'mas', si);
+  exactoPI(esperar, [s49.resultado, votosVotPE(s49.estado, 'efe').length], ['agregado', 50], '(a) con 49 llega a 50');
+  [50, 51].forEach((n) => {
+    const e = conVacios(n);
+    const reg = registroPE(true);
+    const salida = app10.accionVotacionPE(e, 'efe', 'mas', reg.confirmar);
+    exactoPI(esperar, [Object.keys(salida), salida.resultado, salida.estado === e, reg.mensajes], [['estado', 'resultado'], 'maximo', true, []], '(a) con ' + n + ' participantes da maximo sin preguntar');
+  });
+  // (b) "menos".
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const e = base(hoja);
+    const no = registroPE(false);
+    const cancelado = app10.accionVotacionPE(e, hoja, 'menos', no.confirmar);
+    exactoPI(esperar, [cancelado.resultado, cancelado.estado === e, no.mensajes], ['cancelado', true, [CONFIRMAR_MENOS_PE]], '(b) ' + hoja + ': Menos cancelado');
+    const reg = registroPE(true);
+    const quitado = app10.accionVotacionPE(e, hoja, 'menos', reg.confirmar);
+    exactoPI(esperar, [Object.keys(quitado), quitado.resultado, JSON.stringify(votosVotPE(quitado.estado, hoja)), reg.mensajes], [['estado', 'resultado'], 'quitado', '[[3,2,1]]', [CONFIRMAR_MENOS_PE]], '(b) ' + hoja + ': Menos confirmado');
+  });
+  // (c) "borrar".
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const e = base(hoja);
+    const no = registroPE(false);
+    const cancelado = app10.accionVotacionPE(e, hoja, 'borrar', no.confirmar);
+    exactoPI(esperar, [cancelado.resultado, cancelado.estado === e, no.mensajes], ['cancelado', true, [CONFIRMAR_BORRAR_VOTOS_PE]], '(c) ' + hoja + ': Borrar votos cancelado');
+    const reg = registroPE(true);
+    const borrado = app10.accionVotacionPE(e, hoja, 'borrar', reg.confirmar);
+    exactoPI(esperar, [borrado.resultado, JSON.stringify(votosVotPE(borrado.estado, hoja)), reg.mensajes], ['borrado', '[["","",""],["","",""]]', [CONFIRMAR_BORRAR_VOTOS_PE]], '(c) ' + hoja + ': Borrar votos confirmado');
+  });
+  const yaVacio = congelarPE(estadoVotPE('vision', renglonesVotPE('vision', 2), [['', ''], ['', '']]));
+  const regVacio = registroPE(true);
+  const sVacio = app10.accionVotacionPE(yaVacio, 'vision', 'borrar', regVacio.confirmar);
+  exactoPI(esperar, [Object.keys(sVacio), sVacio.resultado, sVacio.estado === yaVacio, regVacio.mensajes], [['estado', 'resultado'], 'sinCambio', true, [CONFIRMAR_BORRAR_VOTOS_PE]], '(c) con los votos ya vacíos pregunta y no cambia nada');
+  // (d) "usar".
+  const eI = congelarPE(estadoVotPE('efi', EFI10PE(), [[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]]));
+  const regI = registroPE(true);
+  const usadoI = app10.accionVotacionPE(eI, 'efi', 'usar', regI.confirmar);
+  exactoPI(esperar, [usadoI.resultado, usadoI.estado !== null && usadoI.estado !== eI, clasesVotPE(usadoI.estado, 'efi'), regI.mensajes], ['usado', true, [3.5, '3', 1.5, '1', '4'], [CONFIRMAR_USAR_PE]], '(d) Usar promedios en EFI');
+  const eV = congelarPE(estadoVotPE('valores', VALORES9PE(), [[4, 1, 3], [4, 2, 4], [5, 2, 3]]));
+  const regV = registroPE(true);
+  const usadoV = app10.accionVotacionPE(eV, 'valores', 'usar', regV.confirmar);
+  exactoPI(esperar, [usadoV.resultado, regV.mensajes], ['usado', [CONFIRMAR_USAR_VALORES_PE]], '(d) Usar promedios en Valores dice calificación');
+  const eM = congelarPE(estadoVotPE('mision', P4PE(), VOTOS36PE()));
+  const regM = registroPE(false);
+  const canceladoM = app10.accionVotacionPE(eM, 'mision', 'usar', regM.confirmar);
+  exactoPI(esperar, [canceladoM.resultado, canceladoM.estado === eM, regM.mensajes], ['cancelado', true, [CONFIRMAR_USAR_PE]], '(d) Usar promedios cancelado en Misión');
+  const usadoYa = congelarPE(usadoI.estado);
+  const regYa = registroPE(true);
+  const otraVez = app10.accionVotacionPE(usadoYa, 'efi', 'usar', regYa.confirmar);
+  exactoPI(esperar, [otraVez.resultado, otraVez.estado === usadoYa, regYa.mensajes], ['sinCambio', true, [CONFIRMAR_USAR_PE]], '(d) repetirlo pregunta y no cambia nada');
+  const sinGenteI = congelarPE(estadoVotPE('efi', EFI10PE(), []));
+  const regSG = registroPE(true);
+  const sSG = app10.accionVotacionPE(sinGenteI, 'efi', 'usar', regSG.confirmar);
+  exactoPI(esperar, [sSG.resultado, sSG.estado === sinGenteI, regSG.mensajes], ['sinCambio', true, [CONFIRMAR_USAR_PE]], '(d) sin participantes pregunta y no cambia nada');
+  // (e) Sin renglones y sin participantes.
+  [estadoVotPE('efi', [], []), estadoVotPE('efi', [], [[], []])].forEach((e, k) => {
+    congelarPE(e);
+    ['mas', 'menos', 'borrar', 'usar'].forEach((accion) => {
+      const reg = registroPE(true);
+      const salida = app10.accionVotacionPE(e, 'efi', accion, reg.confirmar);
+      exactoPI(esperar, [Object.keys(salida), salida.resultado, salida.estado === e, reg.mensajes], [['estado', 'resultado'], 'sinRenglones', true, []], '(e) sin renglones (posición ' + k + '), la acción ' + accion + ' no pregunta');
+    });
+  });
+  const sinGente = congelarPE(estadoVotPE('efi', renglonesVotPE('efi', 2), []));
+  ['menos', 'borrar'].forEach((accion) => {
+    const reg = registroPE(true);
+    const salida = app10.accionVotacionPE(sinGente, 'efi', accion, reg.confirmar);
+    exactoPI(esperar, [Object.keys(salida), salida.resultado, salida.estado === sinGente, reg.mensajes], [['estado', 'resultado'], 'sinParticipantes', true, []], '(e) sin participantes, la acción ' + accion + ' no pregunta');
+  });
+  // (f) Solo vale exactamente true.
+  const efi = base('efi');
+  ['menos', 'borrar', 'usar'].forEach((accion) => {
+    ['yes', 1, {}, [], 'true', undefined, null, 0, false, NaN].forEach((respuesta, k) => {
+      let llamadas = 0;
+      const salida = app10.accionVotacionPE(efi, 'efi', accion, () => { llamadas++; return respuesta; });
+      exactoPI(esperar, [salida.resultado, salida.estado === efi, llamadas], ['cancelado', true, 1], '(f) ' + accion + ' con la respuesta número ' + k + ' queda cancelado');
+    });
+    [undefined, null, 'x', 1, {}].forEach((confirmar, k) => {
+      let salida = null;
+      const error = lanzaPE(() => { salida = app10.accionVotacionPE(efi, 'efi', accion, confirmar); });
+      exactoPI(esperar, [error, salida && salida.resultado, salida && salida.estado === efi], [null, 'cancelado', true], '(f) ' + accion + ' con una confirmación que no es función (posición ' + k + ')');
+    });
+  });
+  // La confirmación recibe un solo argumento, el texto.
+  const argumentos = [];
+  app10.accionVotacionPE(efi, 'efi', 'menos', (...todos) => { argumentos.push(todos); return false; });
+  exactoPI(esperar, argumentos, [[CONFIRMAR_MENOS_PE]], '(f) la confirmación se llama una vez y con un solo argumento');
+  // (g) Casos desconocidos.
+  const regG = registroPE(true);
+  ['', 'Mas', 'agregar', 'quitar', 'masVotacionPE', 'prorratear', 'cargar', null, undefined, 5, {}, 'constructor', '__proto__'].forEach((accion, k) => {
+    let salida = null;
+    const error = lanzaPE(() => { salida = app10.accionVotacionPE(efi, 'efi', accion, regG.confirmar); });
+    exactoPI(esperar, [error, salida && salida.resultado, salida && salida.estado === efi], [null, 'desconocida', true], '(g) la acción número ' + k + ' es desconocida');
+  });
+  INVALIDOS_VOT_PE.forEach((hoja, k) => {
+    let salida = null;
+    const error = lanzaPE(() => { salida = app10.accionVotacionPE(efi, hoja, 'mas', regG.confirmar); });
+    exactoPI(esperar, [error, salida && salida.resultado, salida && salida.estado === efi], [null, 'desconocida', true], '(g) la hoja no válida ' + k + ' es desconocida');
+  });
+  estadosInvalidosPE().forEach((e, k) => {
+    ['mas', 'usar'].forEach((accion) => {
+      let salida = null;
+      const error = lanzaPE(() => { salida = app10.accionVotacionPE(e, 'efi', accion, regG.confirmar); });
+      exactoPI(esperar, [error, salida && salida.resultado, salida && salida.estado === e], [null, 'desconocida', true], '(g) el estado inválido ' + k + ' con ' + accion + ' es desconocido');
+    });
+  });
+  exactoPI(esperar, regG.mensajes, [], '(g) ningún caso desconocido pide confirmación');
+  const vacioG = congelarPE(estadoVotPE('efi', [], []));
+  exactoPI(esperar, app10.accionVotacionPE(vacioG, 'efi', 'constructor', regG.confirmar).resultado, 'desconocida', '(g) una acción desconocida se decide antes que la falta de renglones');
+  exactoPI(esperar, app10.accionVotacionPE(vacioG, 'criterios', 'mas', regG.confirmar).resultado, 'desconocida', '(g) una hoja desconocida se decide antes que la falta de renglones');
+  // (h) Encadenado.
+  const inicio = base('efi');
+  const antes = JSON.stringify(inicio);
+  let actual = inicio;
+  ['mas', 'menos', 'borrar', 'usar'].forEach((accion) => { actual = app10.accionVotacionPE(actual, 'efi', accion, si).estado; });
+  exactoPI(esperar, [JSON.stringify(votosVotPE(actual, 'efi')), clasesVotPE(actual, 'efi'), JSON.stringify(inicio) === antes], ['[["","",""],["","",""]]', ['3', '3', '3'], true], '(h) Más, Menos, Borrar votos y Usar promedios, encadenados');
+});
+
+prueba('X.150', 'modeloVotacionPE y modeloActivoVotacionPE: la forma, las etiquetas, los botones, los votos como texto y la tolerancia a entradas dañadas (CD107 y CD109)', (esperar) => {
+  const modelo = (estado, hoja) => app10.modeloVotacionPE(parteVotPE(estado), hoja);
+  // (a) El literal de referencia.
+  const eA = estadoVotPE('efi', [facPE(1, 'Calidad', '0.5', '4'), facPE(2, '', '0.3', '3'), facPE(3, '  ', '0.2', '2')], [[4, '2', null], [3.5, 'x', '']]);
+  const LITERAL = '{"hoja":"efi","titulo":"Votación","participantes":2,"textoParticipantes":"Participantes: 2","puedeMas":true,"puedeMenos":true,"puedeBorrar":true,"puedeUsar":true,"ayuda":"","renglones":[{"numero":1,"etiqueta":"1. Calidad"},{"numero":2,"etiqueta":"2. sin descripción"},{"numero":3,"etiqueta":"3. sin descripción"}],"columnas":[{"numero":1,"titulo":"P1","etiqueta":"Participante 1"},{"numero":2,"titulo":"P2","etiqueta":"Participante 2"}],"votos":[["4","2",""],["3.5","x",""]]}';
+  exactoPI(esperar, JSON.stringify(modelo(eA, 'efi')), LITERAL, '(a) el modelo completo de EFI');
+  // (b) Las etiquetas.
+  const eB = estadoVotPE('valores', [valPE(1, 'Respeto', 'Trato digno', '3'), valPE(2, '', 'Mejora', '4'), valPE(3, ' \n ', 'x', '5')], [[1, 2, 3]]);
+  exactoPI(esperar, modelo(eB, 'valores').renglones.map((r) => r.etiqueta), ['1. Respeto', '2. sin descripción', '3. sin descripción'], '(b) en Valores la etiqueta sale del nombre');
+  ['mision', 'vision', 'efi', 'efe'].forEach((hoja) => {
+    const e = estadoVotPE(hoja, [renglonVotPE(hoja, 1, '  hola "x"\n', '3'), renglonVotPE(hoja, 2, '', '3')], [['1', '2']]);
+    exactoPI(esperar, modelo(e, hoja).renglones.map((r) => r.etiqueta), ['1.   hola "x"\n', '2. sin descripción'], '(b) ' + hoja + ': la etiqueta no recorta el texto');
+    exactoPI(esperar, modelo(e, hoja).hoja, hoja, '(b) ' + hoja + ': el modelo dice su hoja');
+  });
+  // (c) Sin renglones.
+  const campos = (m) => [m.ayuda, m.puedeMas, m.puedeMenos, m.puedeBorrar, m.puedeUsar, m.participantes, m.textoParticipantes, m.renglones, m.columnas, m.votos];
+  exactoPI(esperar, campos(modelo(estadoVotPE('mision', [], []), 'mision')), ['Todavía no hay renglones que votar. Agregue uno en la hoja.', false, false, false, false, 0, 'Participantes: 0', [], [], []], '(c) sin renglones ni participantes');
+  const mC = modelo(estadoVotPE('mision', [], [[], []]), 'mision');
+  exactoPI(esperar, [mC.ayuda, mC.participantes, mC.puedeMas, mC.puedeMenos, mC.puedeBorrar, mC.puedeUsar, mC.columnas.length, mC.votos], ['Todavía no hay renglones que votar. Agregue uno en la hoja.', 2, false, false, false, false, 2, [[], []]], '(c) sin renglones gana la primera ayuda aunque haya participantes');
+  // (d) Sin participantes.
+  const mD = modelo(estadoVotPE('vision', renglonesVotPE('vision', 2), []), 'vision');
+  exactoPI(esperar, [mD.ayuda, mD.puedeMas, mD.puedeMenos, mD.puedeBorrar, mD.puedeUsar, mD.textoParticipantes, mD.renglones.length, mD.columnas, mD.votos], ['Todavía no hay participantes. Use "Más" para agregar uno.', true, false, false, true, 'Participantes: 0', 2, [], []], '(d) con renglones y sin participantes');
+  // (e) Cincuenta participantes.
+  const mE = modelo(estadoVotPE('efe', renglonesVotPE('efe', 2), Array.from({ length: 50 }, () => ['', ''])), 'efe');
+  exactoPI(esperar, [mE.puedeMas, mE.textoParticipantes, mE.columnas.length, mE.columnas[49].titulo, mE.columnas[49].etiqueta, mE.votos.length], [true, 'Participantes: 50', 50, 'P50', 'Participante 50', 50], '(e) con 50 participantes Más sigue habilitado');
+  // (f) Los votos como texto.
+  const mF = modelo(estadoVotPE('efi', renglonesVotPE('efi', 5), [[' 4,5 ', 3, null, '', 'abc']]), 'efi');
+  exactoPI(esperar, mF.votos, [[' 4,5 ', '3', '', '', 'abc']], '(f) los votos como texto');
+  const mF2 = app10.modeloVotacionPE({ efi: { factores: [{}, {}, {}], votos: [[1], [], 'x', null, [1, 2, 3, 4]] } }, 'efi');
+  exactoPI(esperar, [mF2.participantes, mF2.columnas.map((c) => c.titulo), mF2.votos, mF2.renglones.map((r) => r.etiqueta)], [5, ['P1', 'P2', 'P3', 'P4', 'P5'], [['1', '', ''], ['', '', ''], ['', '', ''], ['', '', ''], ['1', '2', '3']], ['1. sin descripción', '2. sin descripción', '3. sin descripción']], '(f) participantes que no son listas o a los que les faltan posiciones');
+  const mF3 = app10.modeloVotacionPE({ efi: { factores: [{}, {}, {}], votos: [[NaN, Infinity, true]] } }, 'efi');
+  exactoPI(esperar, mF3.votos, [['', '', '']], '(f) un número no finito y un booleano se leen como vacíos');
+  // (g) Nunca lanza.
+  const CLAVES = ['hoja', 'titulo', 'participantes', 'textoParticipantes', 'puedeMas', 'puedeMenos', 'puedeBorrar', 'puedeUsar', 'ayuda', 'renglones', 'columnas', 'votos'];
+  [undefined, null, 0, 'x', [], true, {}, { efi: null }, { efi: 5 }, { efi: [] }, { efi: { factores: 5, votos: 'x' } }, { efi: { factores: [null, 5, {}], votos: [null, 5, [1], 'x'] } }, { efi: { factores: [], votos: [[], []] } }].forEach((pa, k) => {
+    let claves = null;
+    const error = lanzaPE(() => { claves = Object.keys(app10.modeloVotacionPE(pa, 'efi')); });
+    exactoPI(esperar, [error, claves], [null, CLAVES], '(g) la Parte A número ' + k + ' no lanza y da las doce claves');
+  });
+  INVALIDOS_VOT_PE.forEach((hoja, k) => exactoPI(esperar, app10.modeloVotacionPE(parteVotPE(eA), hoja), null, '(g) con la hoja no válida ' + k + ' el modelo es null'));
+  const mG = app10.modeloVotacionPE({ efi: { factores: [null, 5, {}], votos: [null, 5, [1], 'x'] } }, 'efi');
+  exactoPI(esperar, [mG.participantes, mG.renglones.map((r) => r.etiqueta), mG.votos, mG.ayuda, mG.puedeMas, mG.puedeMenos], [4, ['1. sin descripción', '2. sin descripción', '3. sin descripción'], [['', '', ''], ['', '', ''], ['1', '', ''], ['', '', '']], '', true, true], '(g) renglones y participantes dañados');
+  // (h) No modifica la Parte A.
+  const congelada = congelarPE(parteVotPE(estadoVotPE('efi', [facPE(1, 'A', '1', '2')], [[2]])));
+  let mH = null;
+  exactoPI(esperar, [lanzaPE(() => { mH = app10.modeloVotacionPE(congelada, 'efi'); }), mH && mH.votos, JSON.stringify(congelada.efi.votos)], [null, [['2']], '[[2]]'], '(h) con una Parte A congelada');
+  // (i) El modelo de la etapa activa.
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const e = estadoVotPE(hoja, renglonesVotPE(hoja, 2), [['1', '2']]);
+    exactoPI(esperar, JSON.stringify(app10.modeloActivoVotacionPE(e)), JSON.stringify(modelo(e, hoja)), '(i) con la etapa ' + ETAPA_VOT_PE[hoja] + ' el modelo es el de ' + hoja);
+  });
+  [1, 2, 8, 9, 10, 11].forEach((etapa) => {
+    const e = estadoVotPE('efi', renglonesVotPE('efi', 2), [['1', '2']], (pa) => { pa.etapaActiva = etapa; });
+    exactoPI(esperar, app10.modeloActivoVotacionPE(e), null, '(i) con la etapa ' + etapa + ' no hay modelo');
+  });
+  estadosInvalidosPE().forEach((e, k) => {
+    let salida = 'sin asignar';
+    const error = lanzaPE(() => { salida = app10.modeloActivoVotacionPE(e); });
+    exactoPI(esperar, [error, salida === null || (typeof salida === 'object' && !Array.isArray(salida))], [null, true], '(i) el estado inválido ' + k + ' no lanza');
+  });
+});
+
+function montarVotacionPE(estadoInicial, respuesta) {
+  const almacen = crearAlmacenPE();
+  const registro = registroPE(respuesta === undefined ? true : respuesta);
+  const app = cargarAppVotacionPE({ localStorage: almacen, confirm: registro.confirmar });
+  const documento = documentoGraficoPE();
+  app.contexto.document = documento;
+  const seccion = documento.getElementById('matriz-pe');
+  const m = { app, almacen, registro, seccion };
+  m.formulario = () => seccion.querySelector('.formulario');
+  m.cuerpo = () => m.formulario().hijos[1];
+  m.pantalla = () => m.cuerpo().hijos[0];
+  m.panel = () => seccion.querySelector('[data-pe-votacion]');
+  m.mensaje = () => seccion.querySelector('.pe-votacion-mensaje');
+  m.cuenta = () => seccion.querySelector('.pe-votacion-cuenta').textContent;
+  m.boton = (accion) => botonesPE(m.formulario(), accion)[0];
+  m.clic = (accion) => clicPE(app, seccion, m.boton(accion));
+  m.votos = () => seccion.querySelectorAll('[data-pe-voto]');
+  m.voto = (p, r) => m.votos().filter((n) => n.atributos['data-participante'] === String(p) && n.atributos['data-renglon'] === String(r))[0];
+  m.etiquetas = () => seccion.querySelectorAll('.pe-votacion-etiqueta').map((n) => n.textContent);
+  m.escribir = (nodo, valor, tipo) => escribirControlPE(app, nodo, valor, tipo);
+  m.guardado = () => JSON.parse(almacen.datos['mtx.estado']).datos.PE.parteA;
+  m.parteA = () => app.leerEstado().datos.PE.parteA;
+  m.etapa = (n) => clicPE(app, seccion, botonesPE(m.formulario(), 'etapaPE', { 'data-etapa': String(n) })[0]);
+  m.celdas = (clase) => seccion.querySelectorAll('.' + clase).map((n) => n.textContent);
+  m.dato = (clave) => seccion.querySelectorAll('[data-dato]').filter((n) => n.atributos['data-dato'] === clave)[0].textContent;
+  m.grafico = () => seccion.querySelector('.grafico');
+  m.etiquetaSvg = () => (m.grafico().hijos.length === 0 ? null : m.grafico().hijos[0].atributos['aria-label']);
+  m.control = (atributo, columna, extra) => m.pantalla().querySelectorAll('[' + atributo + ']').filter((n) => n.atributos['data-pe-columna'] === columna && Object.keys(extra || {}).every((k) => n.atributos[k] === extra[k]))[0];
+  app.fijarEstado(estadoInicial);
+  app.Vista.renderFormulario('PE');
+  app.actualizarMatriz('PE');
+  return m;
+}
+// El árbol del panel de Misión con un criterio y dos participantes, escrito a mano.
+const ARBOL_PANEL_PE = '{"etiqueta":"div","atributos":{"data-pe-votacion":"mision"},"className":"pe-votacion","textContent":"","hijos":[{"etiqueta":"h3","atributos":{},"className":"","textContent":"Votación","hijos":[]},{"etiqueta":"div","atributos":{"role":"group","aria-label":"Acciones de la votación"},"className":"pe-votacion-barra","textContent":"","hijos":[{"etiqueta":"span","atributos":{},"className":"pe-votacion-cuenta","textContent":"Participantes: 2","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"masVotacionPE","data-hoja":"mision"},"className":"","textContent":"Más","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"menosVotacionPE","data-hoja":"mision"},"className":"","textContent":"Menos","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"borrarVotosPE","data-hoja":"mision"},"className":"","textContent":"Borrar votos","hijos":[]},{"etiqueta":"button","atributos":{"type":"button","data-accion":"usarPromediosPE","data-hoja":"mision"},"className":"","textContent":"Usar promedios","hijos":[]}]},{"etiqueta":"p","atributos":{"role":"status"},"className":"pe-votacion-mensaje","textContent":"","hijos":[]},{"etiqueta":"div","atributos":{},"className":"contenedor-tabla pe-votacion-contenedor","textContent":"","hijos":[{"etiqueta":"table","atributos":{},"className":"pe-votacion-tabla","textContent":"","hijos":[{"etiqueta":"thead","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"tr","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"th","atributos":{"scope":"col"},"className":"pe-votacion-esquina","textContent":"Renglón","hijos":[]},{"etiqueta":"th","atributos":{"scope":"col","aria-label":"Participante 1"},"className":"pe-votacion-participante","textContent":"P1","hijos":[]},{"etiqueta":"th","atributos":{"scope":"col","aria-label":"Participante 2"},"className":"pe-votacion-participante","textContent":"P2","hijos":[]}]}]},{"etiqueta":"tbody","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"tr","atributos":{},"className":"pe-votacion-fila","textContent":"","hijos":[{"etiqueta":"th","atributos":{"scope":"row"},"className":"pe-votacion-etiqueta","textContent":"1. Clientes","hijos":[]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-voto":"mision","data-participante":"0","data-renglon":"0","aria-label":"Voto del participante 1 al renglón 1","value":"4"},"className":"","textContent":"","hijos":[]}]},{"etiqueta":"td","atributos":{},"className":"","textContent":"","hijos":[{"etiqueta":"input","atributos":{"type":"text","inputmode":"decimal","autocomplete":"off","data-pe-voto":"mision","data-participante":"1","data-renglon":"0","aria-label":"Voto del participante 2 al renglón 1","value":""},"className":"","textContent":"","hijos":[]}]}]}]}]}]}]}';
+
+prueba('X.151', 'El panel de votación: su árbol con un DOM simulado, su lugar en el cuerpo de A3 a A7 y su sincronización en el lugar (CD108, CD109 y CD114)', (esperar) => {
+  app10.contexto.document = documentoDOMPE();
+  const panelDe = (estado, etapa) => app10.formularioVotacionPE(parteVotPE(estado), app10.evaluarPE(estado), etapa)[0];
+  // (a) Qué etapas tienen panel.
+  const eA = estadoVotPE('efi', renglonesVotPE('efi', 2), [['1', '2']]);
+  const resultadoA = app10.evaluarPE(eA);
+  [3, 4, 5, 6, 7].forEach((etapa, k) => {
+    const r = app10.formularioVotacionPE(parteVotPE(eA), resultadoA, etapa);
+    exactoPI(esperar, [r.length, r[0].className, r[0].atributos['data-pe-votacion']], [1, 'pe-votacion', HOJAS_VOT_PE[k]], '(a) la etapa ' + etapa + ' tiene el panel de ' + HOJAS_VOT_PE[k]);
+  });
+  [1, 2, 8, 9, 10, 11, 0, 12, -1, 3.5, '3', '6', null, undefined, NaN, true, [], {}].forEach((etapa, k) => {
+    exactoPI(esperar, app10.formularioVotacionPE(parteVotPE(eA), resultadoA, etapa).length, 0, '(a) la etapa número ' + k + ' de las que no tienen panel da un arreglo vacío');
+  });
+  [undefined, null, 0, 'x', [], true, {}, { efi: 5 }].forEach((pa, k) => {
+    let largo = null;
+    const error = lanzaPE(() => { largo = app10.formularioVotacionPE(pa, pa, 6).length; });
+    exactoPI(esperar, [error, largo], [null, 1], '(a) la Parte A dañada número ' + k + ' no lanza y da un panel');
+  });
+  // (b) El árbol de referencia.
+  const eB = estadoVotPE('mision', [{ id: 1, descripcion: 'Clientes', peso: '0.5', clasificacion: '3' }], [['4'], ['']]);
+  const panelB = panelDe(eB, 3);
+  exactoPI(esperar, JSON.stringify(arbolPE(panelB)), ARBOL_PANEL_PE, '(b) el árbol del panel de Misión');
+  exactoPI(esperar, [panelB.hijos[2].hidden, panelB.hijos[2].textContent], [true, ''], '(b) el aviso nace oculto y vacío');
+  // (c) La rejilla.
+  const eC = estadoVotPE('efi', renglonesVotPE('efi', 3), [['1', '2', '3'], ['4', '5', '']]);
+  const panelC = panelDe(eC, 6);
+  const cuadros = panelC.querySelectorAll('[data-pe-voto]');
+  exactoPI(esperar, cuadros.map((n) => [n.atributos['data-participante'], n.atributos['data-renglon'], n.atributos.value]), [['0', '0', '1'], ['1', '0', '4'], ['0', '1', '2'], ['1', '1', '5'], ['0', '2', '3'], ['1', '2', '']], '(c) los seis cuadros, por renglón y después por participante');
+  exactoPI(esperar, cuadros.map((n) => [n.etiqueta, n.atributos.type, n.atributos.inputmode, n.atributos.autocomplete, n.atributos['data-pe-voto']].join(' ')), ['input text decimal off efi', 'input text decimal off efi', 'input text decimal off efi', 'input text decimal off efi', 'input text decimal off efi', 'input text decimal off efi'], '(c) la forma de cada cuadro');
+  exactoPI(esperar, cuadros.map((n) => n.atributos['aria-label']), ['Voto del participante 1 al renglón 1', 'Voto del participante 2 al renglón 1', 'Voto del participante 1 al renglón 2', 'Voto del participante 2 al renglón 2', 'Voto del participante 1 al renglón 3', 'Voto del participante 2 al renglón 3'], '(c) los nombres accesibles de los cuadros');
+  esperar(cuadros.every((n) => ['data-pe-hoja', 'data-pe-lista', 'data-indice'].every((a) => !Object.prototype.hasOwnProperty.call(n.atributos, a))), '(c) ningún cuadro lleva los atributos de las otras pantallas');
+  exactoPI(esperar, [panelC.querySelectorAll('.pe-votacion-fila').length, panelC.querySelectorAll('.pe-votacion-participante').map((n) => n.textContent), panelC.querySelectorAll('.pe-votacion-etiqueta').map((n) => n.textContent), panelC.querySelectorAll('.pe-votacion-participante').map((n) => n.atributos['aria-label'])], [3, ['P1', 'P2'], ['1. R1', '2. R2', '3. R3'], ['Participante 1', 'Participante 2']], '(c) las filas, los encabezados y las etiquetas');
+  esperar(aplanarPE(panelC).every((n) => !Object.prototype.hasOwnProperty.call(n.atributos, 'disabled')), '(c) ningún nodo está deshabilitado');
+  // (d) Las dos ayudas.
+  const panelD = panelDe(estadoVotPE('vision', [], []), 4);
+  exactoPI(esperar, [panelD.hijos.map((n) => n.etiqueta), panelD.hijos[3].className, panelD.hijos[3].textContent], [['h3', 'div', 'p', 'p'], 'pe-votacion-ayuda', 'Todavía no hay renglones que votar. Agregue uno en la hoja.'], '(d) sin renglones se muestra solo la ayuda');
+  exactoPI(esperar, [panelD.querySelectorAll('[data-pe-voto]').length, panelD.querySelectorAll('.pe-votacion-tabla').length], [0, 0], '(d) sin renglones no hay rejilla');
+  const disabledDe = (panel) => ['masVotacionPE', 'menosVotacionPE', 'borrarVotosPE', 'usarPromediosPE'].map((a) => { const v = botonesPE(panel, a)[0].atributos.disabled; return v === undefined ? 'sin atributo' : v; });
+  exactoPI(esperar, disabledDe(panelD), ['', '', '', ''], '(d) sin renglones los cuatro botones están deshabilitados');
+  const panelD2 = panelDe(estadoVotPE('valores', renglonesVotPE('valores', 2), []), 5);
+  exactoPI(esperar, [panelD2.hijos[3].textContent, panelD2.querySelectorAll('.pe-votacion-tabla').length, disabledDe(panelD2), panelD2.querySelectorAll('.pe-votacion-cuenta')[0].textContent], ['Todavía no hay participantes. Use "Más" para agregar uno.', 0, ['sin atributo', '', '', 'sin atributo'], 'Participantes: 0'], '(d) sin participantes: la ayuda, sin rejilla y con Más y Usar promedios habilitados');
+  // (e) Cincuenta participantes.
+  const panelE = panelDe(estadoVotPE('efe', renglonesVotPE('efe', 3), Array.from({ length: 50 }, () => ['', '', ''])), 7);
+  const encabezadosE = panelE.querySelectorAll('.pe-votacion-participante');
+  exactoPI(esperar, [panelE.querySelectorAll('[data-pe-voto]').length, encabezadosE.length, encabezadosE[49].textContent, panelE.querySelectorAll('.pe-votacion-cuenta')[0].textContent, disabledDe(panelE)[0]], [150, 50, 'P50', 'Participantes: 50', 'sin atributo'], '(e) con 50 participantes la rejilla lleva 50 columnas');
+  exactoPI(esperar, panelE.querySelectorAll('.contenedor-tabla').map((n) => n.className), ['contenedor-tabla pe-votacion-contenedor'], '(e) un solo contenedor que se desplaza');
+  // (f) El lugar del panel en el cuerpo.
+  [[3, 'mision', ['pe-pantalla']], [4, 'vision', ['pe-pantalla']], [5, 'valores', ['pe-pantalla']], [6, 'efi', ['pe-pantalla', 'pe-resumen']], [7, 'efe', ['pe-pantalla', 'pe-resumen']]].forEach(([etapa, hoja, anteriores]) => {
+    const m = montarVotacionPE(estadoVotPE(hoja, renglonesVotPE(hoja, 2), [['1', '2']]));
+    const hijos = m.cuerpo().hijos;
+    exactoPI(esperar, [m.formulario().hijos.length, m.cuerpo().className, hijos.map((n) => n.className), hijos[hijos.length - 1].atributos['data-pe-votacion'], m.seccion.querySelectorAll('[data-pe-votacion]').length], [2, 'etapa-pe-cuerpo', anteriores.concat(['pe-votacion']), hoja, 1], '(f) con la etapa ' + etapa + ' el panel es el último hijo del cuerpo');
+    exactoPI(esperar, m.pantalla().atributos['data-pe-pantalla'], hoja, '(f) con la etapa ' + etapa + ' la pantalla sigue en el índice 0');
+    if (etapa >= 6) exactoPI(esperar, hijos[1].atributos['data-pe-resumen'], 'variables', '(f) con la etapa ' + etapa + ' el Resumen sigue en el índice 1');
+    else exactoPI(esperar, hijos.length, 2, '(f) con la etapa ' + etapa + ' el cuerpo tiene dos hijos');
+  });
+  [1, 2, 8, 9, 10, 11].forEach((etapa) => {
+    const m = montarVotacionPE(estadoVotPE('efi', renglonesVotPE('efi', 2), [['1', '2']], (pa) => { pa.etapaActiva = etapa; }));
+    exactoPI(esperar, [m.seccion.querySelectorAll('[data-pe-votacion]').length, m.formulario().hijos.length], [0, 2], '(f) con la etapa ' + etapa + ' no hay panel');
+  });
+  // (g) La sincronización en el lugar.
+  const mG = montarVotacionPE(estadoVotPE('efi', [facPE(1, 'A', '0.5', '4'), facPE(2, 'B', '0.5', '3')], [['4', '3'], ['2', '1']]));
+  const panelG = mG.panel();
+  const nodosG = aplanarPE(panelG);
+  const pantallaG = mG.pantalla();
+  mG.escribir(mG.voto(1, 1), '2,5');
+  mG.escribir(mG.control('data-pe-lista', 'descripcion', { 'data-indice': '0' }), 'Nuevo texto');
+  exactoPI(esperar, [mG.etiquetas(), mG.cuenta()], [['1. Nuevo texto', '2. B'], 'Participantes: 2'], '(g) el nombre del renglón sigue a la descripción');
+  mG.escribir(mG.control('data-pe-lista', 'descripcion', { 'data-indice': '1' }), '   ');
+  exactoPI(esperar, mG.etiquetas(), ['1. Nuevo texto', '2. sin descripción'], '(g) una descripción en blanco pasa a sin descripción');
+  const nodosDespues = aplanarPE(mG.panel());
+  esperar(mG.panel() === panelG && nodosDespues.length === nodosG.length && nodosDespues.every((n, k) => n === nodosG[k]), '(g) el panel y todos sus nodos son los mismos');
+  esperar(mG.pantalla() === pantallaG, '(g) la pantalla no se redibujó');
+  exactoPI(esperar, [mG.voto(0, 0).atributos.value, mG.voto(1, 1).atributos.value, mG.parteA().efi.votos[1][1]], ['4', '1', '2,5'], '(g) el valor de los cuadros no se toca y el voto quedó guardado');
+  esperar(nodosG.every((n) => !Object.prototype.hasOwnProperty.call(n, 'value')), '(g) la sincronización no escribe la propiedad value de ningún nodo');
+  const modeloG = app10.modeloVotacionPE(mG.parteA(), 'efi');
+  Object.assign(modeloG, { puedeMas: false, puedeMenos: false, puedeBorrar: false, puedeUsar: false, textoParticipantes: 'Participantes: 9' });
+  app10.sincronizarVotacionPE(mG.seccion, modeloG);
+  const propiedades = () => ['masVotacionPE', 'menosVotacionPE', 'borrarVotosPE', 'usarPromediosPE'].map((a) => mG.boton(a).disabled);
+  exactoPI(esperar, [mG.cuenta(), propiedades()], ['Participantes: 9', [true, true, true, true]], '(g) la cuenta y los cuatro botones deshabilitados con la propiedad');
+  esperar(['masVotacionPE', 'menosVotacionPE', 'borrarVotosPE', 'usarPromediosPE'].every((a) => !Object.prototype.hasOwnProperty.call(mG.boton(a).atributos, 'disabled')), '(g) la sincronización usa la propiedad disabled y no el atributo');
+  Object.assign(modeloG, { puedeMas: true, puedeUsar: true });
+  app10.sincronizarVotacionPE(mG.seccion, modeloG);
+  exactoPI(esperar, propiedades(), [false, true, true, false], '(g) cada botón sigue a su propio permiso');
+  Object.assign(modeloG, { puedeMas: false, puedeMenos: true, puedeBorrar: false, puedeUsar: false });
+  app10.sincronizarVotacionPE(mG.seccion, modeloG);
+  exactoPI(esperar, propiedades(), [true, false, true, true], '(g) Menos sigue a puedeMenos');
+  Object.assign(modeloG, { puedeMenos: false, puedeBorrar: true });
+  app10.sincronizarVotacionPE(mG.seccion, modeloG);
+  exactoPI(esperar, propiedades(), [true, true, false, true], '(g) Borrar votos sigue a puedeBorrar');
+  // (h) Entradas dañadas.
+  const modeloOk = app10.modeloVotacionPE(mG.parteA(), 'efi');
+  const fotoAntes = JSON.stringify(arbolPE(mG.panel()));
+  const propiedadesAntes = propiedades();
+  [undefined, null, 0, 'x', [], true, {}, { querySelector: 5 }, { querySelector: () => null }, { querySelector: () => ({}) }, { querySelector: () => ({ getAttribute: () => 'efi' }) }].forEach((raiz, k) => {
+    exactoPI(esperar, lanzaPE(() => app10.sincronizarVotacionPE(raiz, modeloOk)), null, '(h) la raíz dañada número ' + k + ' no lanza');
+  });
+  [undefined, null, 0, 'x', [], true, {}, { hoja: 'mision' }, { hoja: 'efi' }, { hoja: 'efi', renglones: 'x', textoParticipantes: 5 }].forEach((modelo, k) => {
+    exactoPI(esperar, lanzaPE(() => app10.sincronizarVotacionPE(mG.seccion, modelo)), null, '(h) el modelo dañado número ' + k + ' no lanza');
+  });
+  app10.sincronizarVotacionPE(mG.seccion, Object.assign({}, modeloOk, { hoja: 'efe', textoParticipantes: 'Participantes: 77' }));
+  exactoPI(esperar, mG.cuenta(), 'Participantes: 9', '(h) un modelo de otra hoja no cambia la cuenta');
+  exactoPI(esperar, lanzaPE(() => app10.sincronizarVotacionPE(mG.seccion, Object.assign({}, modeloOk, { textoParticipantes: 5 }))), null, '(h) un modelo con solo el texto dañado no lanza');
+  exactoPI(esperar, lanzaPE(() => app10.sincronizarVotacionPE(mG.seccion, Object.assign({}, modeloOk, { textoParticipantes: 'Participantes: 77', renglones: 'x' }))), null, '(h) un modelo con solo la lista dañada no lanza');
+  exactoPI(esperar, [JSON.stringify(arbolPE(mG.panel())), propiedades()], [fotoAntes, propiedadesAntes], '(h) el panel quedó como estaba');
+  app10.sincronizarVotacionPE(mG.seccion, Object.assign({}, modeloOk, { renglones: [{ numero: 1, etiqueta: '1. solo uno' }] }));
+  exactoPI(esperar, mG.etiquetas(), ['1. solo uno', '2. sin descripción'], '(h) con menos renglones en el modelo que en el panel solo se tocan los del modelo');
+  exactoPI(esperar, lanzaPE(() => app10.sincronizarVotacionPE(mG.seccion, Object.assign({}, modeloOk, { renglones: [{ etiqueta: 'a' }, { etiqueta: 'b' }, { etiqueta: 'c' }] }))), null, '(h) con más renglones en el modelo que en el panel no lanza');
+  exactoPI(esperar, mG.etiquetas(), ['a', 'b'], '(h) con más renglones en el modelo solo se tocan los del panel');
+  app10.sincronizarVotacionPE(mG.seccion, Object.assign({}, modeloOk, { renglones: [{ numero: 1, etiqueta: 5 }, { numero: 2 }] }));
+  exactoPI(esperar, mG.etiquetas(), ['', ''], '(h) una etiqueta que no es un texto se escribe vacía');
+  app10.sincronizarVotacionPE(mG.seccion, modeloOk);
+  exactoPI(esperar, lanzaPE(() => app10.sincronizarVotacionPE(mG.seccion, Object.assign({}, modeloOk, { renglones: [null, 5] }))), null, '(h) un renglón del modelo que no es un objeto no lanza');
+  exactoPI(esperar, mG.etiquetas(), ['', ''], '(h) un renglón del modelo que no es un objeto se escribe vacío');
+  const sinCuenta = { getAttribute: () => 'efi', querySelector: () => null, querySelectorAll: () => [] };
+  exactoPI(esperar, lanzaPE(() => app10.sincronizarVotacionPE({ querySelector: () => sinCuenta }, modeloOk)), null, '(h) un panel sin el lugar de la cuenta no lanza');
+});
+
+prueba('X.152', 'La Vista del panel en EFI: Más, escribir votos sin redibujar, Menos, Borrar votos, Usar promedios, máximo, controles de la hoja y recarga (CD110 a CD114, PA.15 y PA.17)', (esperar) => {
+  const F3 = () => [facPE(1, 'F1', '0.5', '4'), facPE(2, 'F2', '0.3', '3'), facPE(3, 'F3', '0.2', '2')];
+  const m = montarVotacionPE(estadoVotPE('efi', F3(), []));
+  const habilitados = () => ['masVotacionPE', 'menosVotacionPE', 'borrarVotosPE', 'usarPromediosPE'].map((a) => !deshabilitadoVotPE(m.boton(a)));
+  const contarGuardados = (montado, f) => {
+    const original = montado.almacen.setItem;
+    let veces = 0;
+    montado.almacen.setItem = (clave, valor) => { veces++; original(clave, valor); };
+    try { f(); } finally { montado.almacen.setItem = original; }
+    return veces;
+  };
+  const guardadosDe = (f) => contarGuardados(m, f);
+  const votosDe = (parteA) => JSON.stringify(parteA.efi.votos);
+  const clasDe = (parteA) => JSON.stringify(parteA.efi.factores.map((f) => f.clasificacion));
+  const ultimo = () => m.registro.mensajes[m.registro.mensajes.length - 1];
+  // (a) Al inicio.
+  exactoPI(esperar, [m.panel().atributos['data-pe-votacion'], m.cuenta(), m.dato('participantes'), m.votos().length, habilitados(), m.mensaje().hidden, m.seccion.querySelector('.pe-votacion-ayuda').textContent], ['efi', 'Participantes: 0', 'Participantes: 0', 0, [true, false, false, true], true, 'Todavía no hay participantes. Use "Más" para agregar uno.'], '(a) el panel de EFI sin participantes');
+  // (b) Más.
+  const estado0 = m.app.leerEstado();
+  const panel0 = m.panel();
+  const pantalla0 = m.pantalla();
+  const antesMas = m.registro.mensajes.length;
+  exactoPI(esperar, guardadosDe(() => m.clic('masVotacionPE')), 1, '(b) Más guarda una vez');
+  exactoPI(esperar, [m.app.leerEstado() !== estado0, votosDe(m.parteA()), votosDe(m.guardado()), m.registro.mensajes.length - antesMas, m.panel() !== panel0, m.pantalla() !== pantalla0], [true, '[["","",""]]', '[["","",""]]', 0, true, true], '(b) Más asigna, guarda, no pregunta y redibuja');
+  exactoPI(esperar, [m.cuenta(), m.dato('participantes'), m.votos().length, habilitados(), m.seccion.querySelectorAll('.pe-votacion-ayuda').length], ['Participantes: 1', 'Participantes: 1', 3, [true, true, true, true], 0], '(b) con un participante hay rejilla');
+  m.clic('masVotacionPE');
+  exactoPI(esperar, [m.cuenta(), m.votos().length, votosDe(m.parteA())], ['Participantes: 2', 6, '[["","",""],["","",""]]'], '(b) otro Más agrega el segundo');
+  // (c) Escribir.
+  const panel1 = m.panel();
+  const pantalla1 = m.pantalla();
+  const cuadro00 = m.voto(0, 0);
+  const mensajesAntesDeEscribir = m.registro.mensajes.length;
+  exactoPI(esperar, guardadosDe(() => m.escribir(cuadro00, '4')), 1, '(c) escribir un voto guarda una vez');
+  exactoPI(esperar, [m.parteA().efi.votos[0][0], m.guardado().efi.votos[0][0], m.panel() === panel1, m.pantalla() === pantalla1, m.voto(0, 0) === cuadro00, m.celdas('pe-celda-promedio')[0], m.registro.mensajes.length - mensajesAntesDeEscribir], ['4', '4', true, true, true, '4.00', 0], '(c) escribir guarda y recalcula sin redibujar ni preguntar');
+  [[0, 1, '3'], [0, 2, '2'], [1, 0, '3'], [1, 1, '3'], [1, 2, '1']].forEach(([p, r, v]) => m.escribir(m.voto(p, r), v, 'change'));
+  exactoPI(esperar, [votosDe(m.parteA()), votosDe(m.guardado()), m.celdas('pe-celda-promedio'), m.dato('promedioPonderado'), m.panel() === panel1, m.pantalla() === pantalla1], ['[["4","3","2"],["3","3","1"]]', '[["4","3","2"],["3","3","1"]]', ['3.50', '3.00', '1.50'], 'Promedio ponderado de los votos: 2.95', true, true], '(c) los seis votos, con sus promedios');
+  const estadoC = m.app.leerEstado();
+  exactoPI(esperar, [guardadosDe(() => m.escribir(m.voto(0, 0), '4', 'input')), guardadosDe(() => m.escribir(m.voto(0, 0), '4', 'change')), m.app.leerEstado() === estadoC], [0, 0, true], '(c) escribir lo que ya está no guarda ni cambia el estado');
+  m.escribir(m.voto(1, 2), 'abc');
+  exactoPI(esperar, [m.parteA().efi.votos[1][2], m.celdas('pe-celda-promedio')[2], m.seccion.querySelectorAll('.pe-aviso').length], ['abc', '2.00', 0], '(c) un voto de texto cuenta como vacío y no avisa');
+  m.escribir(m.voto(0, 0), '9');
+  exactoPI(esperar, [m.parteA().efi.votos[0][0], m.celdas('pe-celda-promedio')[0], m.seccion.querySelectorAll('.pe-aviso').length > 0], ['9', '6.00', true], '(c) un voto fuera de rango cuenta y avisa');
+  const objetivo = m.escribir(m.voto(0, 0), ' 3,5 ');
+  exactoPI(esperar, [m.parteA().efi.votos[0][0], objetivo.value, m.celdas('pe-celda-promedio')[0], m.seccion.querySelectorAll('.pe-aviso').length], [' 3,5 ', ' 3,5 ', '3.25', 0], '(c) el voto se guarda con sus espacios y su coma, y el control no se toca');
+  m.escribir(m.voto(0, 0), '4');
+  m.escribir(m.voto(1, 2), '1');
+  exactoPI(esperar, [votosDe(m.parteA()), m.celdas('pe-celda-promedio')], ['[["4","3","2"],["3","3","1"]]', ['3.50', '3.00', '1.50']], '(c) de vuelta a los seis votos');
+  let errorFoco = null;
+  errorFoco = lanzaPE(() => m.app.Vista.despacharEvento({ type: 'focusout', target: { closest: () => null, dataset: m.voto(0, 0).dataset, value: '4' } }));
+  exactoPI(esperar, errorFoco, null, '(c) perder el foco en un cuadro de voto no lanza');
+  // (d) PA.15.
+  m.registro.respuesta = false;
+  const estadoD = m.app.leerEstado();
+  const panelD = m.panel();
+  m.clic('menosVotacionPE');
+  exactoPI(esperar, [m.app.leerEstado() === estadoD, m.registro.mensajes, m.panel() === panelD, m.cuenta()], [true, [CONFIRMAR_MENOS_PE], true, 'Participantes: 2'], '(d) Menos cancelado no cambia nada');
+  m.registro.respuesta = true;
+  exactoPI(esperar, guardadosDe(() => m.clic('menosVotacionPE')), 1, '(d) Menos confirmado guarda una vez');
+  exactoPI(esperar, [m.registro.mensajes, votosDe(m.parteA()), votosDe(m.guardado()), m.cuenta(), m.dato('participantes'), m.celdas('pe-celda-promedio'), m.dato('promedioPonderado'), m.panel() !== panelD], [[CONFIRMAR_MENOS_PE, CONFIRMAR_MENOS_PE], '[["4","3","2"]]', '[["4","3","2"]]', 'Participantes: 1', 'Participantes: 1', ['4.00', '3.00', '2.00'], 'Promedio ponderado de los votos: 3.30', true], '(d) Menos confirmado quita el último participante');
+  m.clic('masVotacionPE');
+  exactoPI(esperar, [votosDe(m.parteA()), m.celdas('pe-celda-promedio'), m.votos().length], ['[["4","3","2"],["","",""]]', ['4.00', '3.00', '2.00'], 6], '(d) Más no hace reaparecer los votos quitados');
+  const totalAntes = m.dato('total');
+  m.registro.respuesta = false;
+  const estadoD2 = m.app.leerEstado();
+  m.clic('borrarVotosPE');
+  exactoPI(esperar, [m.app.leerEstado() === estadoD2, ultimo()], [true, CONFIRMAR_BORRAR_VOTOS_PE], '(d) Borrar votos cancelado no cambia nada');
+  m.registro.respuesta = true;
+  m.clic('borrarVotosPE');
+  exactoPI(esperar, [votosDe(m.parteA()), votosDe(m.guardado()), m.cuenta(), m.celdas('pe-celda-promedio'), m.dato('promedioPonderado'), m.dato('total') === totalAntes, clasDe(m.parteA())], ['[["","",""],["","",""]]', '[["","",""],["","",""]]', 'Participantes: 2', ['', '', ''], 'Promedio ponderado de los votos: 0.00', true, '["4","3","2"]'], '(d) Borrar votos confirmado vacía los votos y no toca las clasificaciones');
+  const estadoD3 = m.app.leerEstado();
+  const mensajesAntes = m.registro.mensajes.length;
+  exactoPI(esperar, [guardadosDe(() => m.clic('borrarVotosPE')), m.app.leerEstado() === estadoD3, m.registro.mensajes.length - mensajesAntes, ultimo()], [0, true, 1, CONFIRMAR_BORRAR_VOTOS_PE], '(d) con los votos ya vacíos pregunta, no guarda y deja el mismo estado');
+  // (e) PA.17.
+  [[0, 0, '4'], [0, 1, '3'], [0, 2, '2'], [1, 0, '3'], [1, 1, '3'], [1, 2, '1']].forEach(([p, r, v]) => m.escribir(m.voto(p, r), v));
+  m.registro.respuesta = false;
+  const estadoE = m.app.leerEstado();
+  const panelE = m.panel();
+  const pantallaE = m.pantalla();
+  m.clic('usarPromediosPE');
+  exactoPI(esperar, [m.app.leerEstado() === estadoE, ultimo(), m.panel() === panelE], [true, CONFIRMAR_USAR_PE, true], '(e) Usar promedios cancelado no cambia nada');
+  m.registro.respuesta = true;
+  exactoPI(esperar, guardadosDe(() => m.clic('usarPromediosPE')), 1, '(e) Usar promedios confirmado guarda una vez');
+  exactoPI(esperar, [clasDe(m.parteA()), clasDe(m.guardado()), m.panel() !== panelE, m.pantalla() !== pantallaE], ['[3.5,"3",1.5]', '[3.5,"3",1.5]', true, true], '(e) las clasificaciones pasan a los promedios y se redibuja');
+  exactoPI(esperar, [m.pantalla().querySelectorAll('[data-pe-lista]').filter((n) => n.atributos['data-pe-columna'] === 'clasificacion').map((n) => n.atributos.value), m.celdas('pe-celda-ponderado'), m.celdas('pe-celda-tipo'), m.dato('total')], [['3.5', '3', '1.5'], ['1.75', '0.90', '0.30'], ['F Fortaleza', 'F Fortaleza', 'L Limitación'], 'Total ponderado: 2.95'], '(e) la pantalla muestra las clasificaciones nuevas');
+  const estadoE2 = m.app.leerEstado();
+  const panelE2 = m.panel();
+  const mensajesE = m.registro.mensajes.length;
+  exactoPI(esperar, [guardadosDe(() => m.clic('usarPromediosPE')), m.app.leerEstado() === estadoE2, m.panel() === panelE2, m.registro.mensajes.length - mensajesE], [0, true, true, 1], '(e) repetirlo pregunta, no guarda y no redibuja');
+  // (f) El máximo.
+  const m49 = montarVotacionPE(estadoVotPE('efi', F3(), Array.from({ length: 49 }, () => ['', '', ''])));
+  m49.clic('masVotacionPE');
+  exactoPI(esperar, [m49.cuenta(), m49.votos().length, m49.mensaje().hidden], ['Participantes: 50', 150, true], '(f) con 49, Más llega a 50 sin aviso');
+  const estado50 = m49.app.leerEstado();
+  const panel50 = m49.panel();
+  exactoPI(esperar, contarGuardados(m49, () => m49.clic('masVotacionPE')), 0, '(f) con 50, Más no guarda');
+  exactoPI(esperar, [m49.app.leerEstado() === estado50, m49.panel() === panel50, m49.mensaje().hidden, m49.mensaje().textContent, m49.registro.mensajes, m49.cuenta()], [true, true, false, MAXIMO_VOTACION_PE, [], 'Participantes: 50'], '(f) con 50, Más muestra el aviso del libro en el panel');
+  exactoPI(esperar, [m49.seccion.querySelector('.pe-mensaje').hidden, m49.seccion.querySelector('.pe-mensaje').textContent], [true, ''], '(f) el aviso de la pantalla sigue oculto y vacío');
+  m49.clic('menosVotacionPE');
+  exactoPI(esperar, [m49.cuenta(), m49.mensaje().hidden, m49.mensaje().textContent], ['Participantes: 49', true, ''], '(f) el redibujo borra el aviso');
+  m49.clic('masVotacionPE');
+  exactoPI(esperar, [m49.cuenta(), m49.mensaje().hidden], ['Participantes: 50', true], '(f) otra vez 50, con el aviso oculto');
+  // (g) Los botones de la hoja también redibujan el panel.
+  const mG = montarVotacionPE(estadoVotPE('efi', F3(), [['4', '3', '2'], ['3', '3', '1']]));
+  const botonLista = (accion, extra) => clicPE(mG.app, mG.seccion, botonesPE(mG.formulario(), accion, extra)[0]);
+  botonLista('agregarListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [votosDe(mG.parteA()), mG.etiquetas(), mG.votos().length], ['[["4","3","2",""],["3","3","1",""]]', ['1. F1', '2. F2', '3. F3', '4. sin descripción'], 8], '(g) agregar un factor agrega su fila en el panel');
+  mG.registro.respuesta = true;
+  botonLista('eliminarListaPE', { 'data-hoja': 'efi', 'data-indice': '1' });
+  exactoPI(esperar, [votosDe(mG.parteA()), mG.etiquetas(), mG.votos().length], ['[["4","2",""],["3","1",""]]', ['1. F1', '2. F3', '3. sin descripción'], 6], '(g) eliminar un factor quita su fila en el panel');
+  botonLista('quitarListaPE', { 'data-hoja': 'efi' });
+  botonLista('quitarListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [mG.etiquetas(), mG.votos().length, mG.cuenta()], [['1. F1'], 2, 'Participantes: 2'], '(g) con un factor quedan dos cuadros');
+  botonLista('quitarListaPE', { 'data-hoja': 'efi' });
+  exactoPI(esperar, [mG.parteA().efi.votos.length, mG.cuenta(), mG.seccion.querySelector('.pe-votacion-ayuda').textContent, mG.votos().length], [0, 'Participantes: 0', 'Todavía no hay renglones que votar. Agregue uno en la hoja.', 0], '(g) quitar el último factor deja la hoja sin participantes');
+  // (h) Recarga.
+  const otro = cargarAppVotacionPE({ localStorage: m.almacen });
+  const cargado = otro.Persistencia.cargar();
+  exactoPI(esperar, [votosDe(parteVotPE(cargado)), clasDe(parteVotPE(cargado))], ['[["4","3","2"],["3","3","1"]]', '[3.5,"3",1.5]'], '(h) los votos y las clasificaciones se recuperan');
+  const mR = montarVotacionPE(cargado);
+  exactoPI(esperar, [mR.cuenta(), mR.celdas('pe-celda-promedio'), mR.voto(1, 2).atributos.value], ['Participantes: 2', ['3.50', '3.00', '1.50'], '1'], '(h) la pantalla recargada');
+  // (i) Los controladores, llamados directamente: la hoja sale del botón, una acción heredada no lee los datos y nada lanza sin datos ni sin panel.
+  const mD = montarVotacionPE(estadoVotPE('efi', F3(), [['4', '3', '2']], (pa) => {
+    pa.efe.factores = EFE11PE();
+    pa.efe.votos = [[4, 3, 2]];
+    pa.siguienteId = 50;
+  }));
+  mD.app.ejecutarAccionVotacionPE('masVotacionPE', { hoja: 'efe' });
+  exactoPI(esperar, [mD.parteA().efe.votos.length, mD.parteA().efi.votos.length, mD.parteA().etapaActiva], [2, 1, 6], '(i) la hoja es la del data-hoja del botón y no la de la etapa activa');
+  let lecturas = 0;
+  const conTestigo = {};
+  Object.defineProperty(conTestigo, 'hoja', { enumerable: true, get: () => { lecturas++; return 'efi'; } });
+  const estadoI = mD.app.leerEstado();
+  ['constructor', '__proto__', 'toString', 'hasOwnProperty'].forEach((accion) => {
+    exactoPI(esperar, [lanzaPE(() => mD.app.ejecutarAccionVotacionPE(accion, conTestigo)), mD.app.leerEstado() === estadoI], [null, true], '(i) la acción heredada ' + accion + ' no lanza ni cambia el estado');
+  });
+  exactoPI(esperar, lecturas, 0, '(i) una acción heredada se descarta antes de leer la hoja del botón');
+  [null, undefined].forEach((datos, k) => {
+    exactoPI(esperar, [lanzaPE(() => mD.app.ejecutarAccionVotacionPE('masVotacionPE', datos)), mD.app.leerEstado() === estadoI], [null, true], '(i) sin datos (posición ' + k + ') no lanza ni cambia el estado');
+  });
+  const mSin = montarVotacionPE(estadoVotPE('efi', F3(), [], (pa) => { pa.etapaActiva = 8; }));
+  exactoPI(esperar, [mSin.mensaje(), lanzaPE(() => mSin.app.mostrarMensajeVotacionPE('aviso'))], [null, null], '(i) avisar sin un panel dibujado no lanza');
+});
+
+prueba('X.153', 'La votación de punta a punta con Usar promedios en las cinco hojas: PA.14, PA.16, PA.17 y PA.10 (d), la independencia entre hojas, la recarga y el cierre de N9-1 y N9-2 (CD113 y CD114)', (esperar) => {
+  const clasDe = (m, hoja) => m.parteA()[hoja][LISTA_VOT_PE[hoja]].map((r) => r[CAMPO_CLAS_PE[hoja]]);
+  const ponderadosDe = (m) => m.celdas('pe-celda-ponderado');
+  const MEDIAS = [3.6666666666666665, 2.6666666666666665, 2.6666666666666665, 1.3333333333333333];
+  // (a) PA.14, Misión y Visión.
+  const mM = montarVotacionPE(estadoVotPE('mision', P4PE(), VOTOS36PE()));
+  exactoPI(esperar, [mM.cuenta(), mM.celdas('pe-celda-promedio'), ponderadosDe(mM), mM.dato('total'), mM.dato('promedioPonderado'), mM.etiquetaSvg()], ['Participantes: 3', ['3.67', '2.67', '2.67', '1.33'], ['1.60', '0.90', '0.40', '0.10'], 'Total ponderado: 3.00', 'Promedio ponderado de los votos: 2.93', 'Semáforo, amarillo, marcador en 3.00'], '(a) Misión antes de usar los promedios');
+  mM.registro.respuesta = false;
+  const estadoM = mM.app.leerEstado();
+  mM.clic('usarPromediosPE');
+  exactoPI(esperar, [mM.app.leerEstado() === estadoM, mM.registro.mensajes], [true, [CONFIRMAR_USAR_PE]], '(a) cancelar no cambia nada');
+  mM.registro.respuesta = true;
+  mM.clic('usarPromediosPE');
+  exactoPI(esperar, [clasDe(mM, 'mision'), JSON.stringify(mM.guardado().mision.criterios.map((c) => c.clasificacion)), JSON.stringify(mM.parteA().mision.votos)], [MEDIAS, JSON.stringify(MEDIAS), JSON.stringify(VOTOS36PE())], '(a) Misión: las clasificaciones nuevas, guardadas, y los votos intactos');
+  exactoPI(esperar, [mM.dato('total'), mM.dato('promedioPonderado'), ponderadosDe(mM), mM.etiquetaSvg(), mM.celdas('pe-semaforo-etiqueta'), mM.cuenta()], ['Total ponderado: 2.93', 'Promedio ponderado de los votos: 2.93', ['1.47', '0.80', '0.53', '0.13'], 'Semáforo, amarillo, marcador en 2.93', ['MISIÓN CON FORTALEZAS MENORES'], 'Participantes: 3'], '(a) Misión después de usar los promedios');
+  exactoPI(esperar, mM.control('data-pe-hoja', 'clasificacion', { 'data-indice': '0' }).atributos.value, '3.6666666666666665', '(a) el control muestra el promedio sin redondear');
+  const estadoM2 = mM.app.leerEstado();
+  mM.clic('usarPromediosPE');
+  exactoPI(esperar, [mM.app.leerEstado() === estadoM2, mM.registro.mensajes.length], [true, 3], '(a) repetirlo pregunta y no cambia nada');
+  const mVi = montarVotacionPE(estadoVotPE('vision', P4PE(), VOTOS36PE()));
+  mVi.clic('usarPromediosPE');
+  exactoPI(esperar, [clasDe(mVi, 'vision'), mVi.dato('total'), mVi.celdas('pe-semaforo-etiqueta'), mVi.registro.mensajes], [MEDIAS, 'Total ponderado: 2.93', ['VISIÓN CON FORTALEZAS MENORES'], [CONFIRMAR_USAR_PE]], '(a) Visión con los mismos números');
+  // (b) Valores.
+  const mVa = montarVotacionPE(estadoVotPE('valores', VALORES9PE(), [[4, 1, 3], [4, 2, 4], [5, 2, 3]]));
+  exactoPI(esperar, [mVa.cuenta(), mVa.celdas('pe-celda-promedio'), mVa.celdas('pe-celda-simbolo')], ['Participantes: 3', ['4.33', '1.67', '3.33'], ['K Medio', 'JJ Muy alto', 'L Bajo']], '(b) Valores antes de usar los promedios');
+  mVa.clic('usarPromediosPE');
+  exactoPI(esperar, [mVa.registro.mensajes, clasDe(mVa, 'valores'), mVa.celdas('pe-celda-simbolo'), mVa.guardado().valores.lista.map((v) => v.nombre)], [[CONFIRMAR_USAR_VALORES_PE], [4.333333333333333, 1.6666666666666667, 3.3333333333333335], ['J Alto', 'L Bajo', 'K Medio'], ['Respeto', 'Innovación', 'Honestidad']], '(b) Valores después de usar los promedios');
+  // (c) EFI y EFE.
+  const mI = montarVotacionPE(estadoVotPE('efi', EFI10PE(), [[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]]));
+  exactoPI(esperar, [mI.dato('total'), mI.dato('promedioPonderado'), ponderadosDe(mI), mI.celdas('pe-celda-tipo')], ['Total ponderado: 2.75', 'Promedio ponderado de los votos: 2.52', ['0.80', '0.45', '0.50', '0.20', '0.80'], ['F Fortaleza', 'F Fortaleza', 'L Limitación', 'L Limitación', 'F Fortaleza']], '(c) EFI antes de usar los promedios');
+  mI.clic('usarPromediosPE');
+  exactoPI(esperar, [clasDe(mI, 'efi'), mI.dato('total'), ponderadosDe(mI), mI.celdas('pe-celda-tipo'), mI.etiquetaSvg(), mI.celdas('pe-semaforo-etiqueta'), mI.registro.mensajes], [[3.5, '3', 1.5, '1', '4'], 'Total ponderado: 2.52', ['0.70', '0.45', '0.38', '0.20', '0.80'], ['F Fortaleza', 'F Fortaleza', 'L Limitación', 'L Limitación', 'F Fortaleza'], 'Semáforo, amarillo, marcador en 2.52', ['ORGANIZACIÓN CON FORTALEZAS MENORES'], [CONFIRMAR_USAR_PE]], '(c) EFI después de usar los promedios');
+  const mE = montarVotacionPE(estadoVotPE('efe', EFE11PE(), [[4, 3, 2], [3, 3, 1]]));
+  exactoPI(esperar, [mE.dato('total'), mE.celdas('pe-celda-tipo'), ponderadosDe(mE)], ['Total ponderado: 2.40', ['R Riesgo', 'O Oportunidad', 'R Riesgo'], ['1.00', '1.20', '0.20']], '(c) EFE antes de usar los promedios');
+  mE.clic('usarPromediosPE');
+  exactoPI(esperar, [clasDe(mE, 'efe'), mE.dato('total'), ponderadosDe(mE), mE.celdas('pe-celda-tipo'), mE.celdas('pe-semaforo-etiqueta'), mE.etiquetaSvg()], [[3.5, 3, 1.5], 'Total ponderado: 2.95', ['1.75', '0.90', '0.30'], ['O Oportunidad', 'O Oportunidad', 'R Riesgo'], ['ORGANIZACIÓN CON OPORTUNIDADES MENORES'], 'Semáforo, amarillo, marcador en 2.95'], '(c) EFE después de usar los promedios');
+  // (d) PA.17.
+  const m17 = montarVotacionPE(estadoVotPE('efi', [facPE(1, 'F1', '0.4', '4'), facPE(2, 'F2', '0.3', '3'), facPE(3, 'F3', '0.3', '2')], [[3, '', 1], [3, '', 2]]));
+  m17.clic('usarPromediosPE');
+  exactoPI(esperar, [clasDe(m17, 'efi'), m17.celdas('pe-celda-tipo'), m17.celdas('pe-celda-promedio')], [[3, '3', 1.5], ['F Fortaleza', 'F Fortaleza', 'L Limitación'], ['3.00', '', '1.50']], '(d) PA.17 después de usar los promedios');
+  const estado17 = m17.app.leerEstado();
+  const pantalla17 = m17.pantalla();
+  m17.clic('usarPromediosPE');
+  exactoPI(esperar, [m17.app.leerEstado() === estado17, m17.pantalla() === pantalla17], [true, true], '(d) un segundo clic deja el mismo estado y la misma pantalla');
+  // (e) PA.10 (d).
+  const m10 = montarVotacionPE(estadoVotPE('efi', [facPE(1, 'F1', '0.5', '4'), facPE(2, 'F2', '0.5', ''), facPE(3, 'F3', '0.2', '2')], [['', '', 2], ['', '', 3]]));
+  exactoPI(esperar, [m10.dato('total'), m10.dato('sumaPesos'), m10.dato('promedioPonderado'), ponderadosDe(m10)], ['Total ponderado: 2.40', 'Suma de pesos: 1.20', 'Promedio ponderado de los votos: 0.50', ['2.00', '0.00', '0.40']], '(e) PA.10 (d) antes de usar los promedios');
+  m10.clic('usarPromediosPE');
+  exactoPI(esperar, [clasDe(m10, 'efi'), m10.dato('total'), m10.dato('sumaPesos'), m10.dato('promedioPonderado'), ponderadosDe(m10), m10.celdas('pe-semaforo-etiqueta'), m10.etiquetaSvg()], [['4', '', 2.5], 'Total ponderado: 2.50', 'Suma de pesos: 1.20', 'Promedio ponderado de los votos: 0.50', ['2.00', '0.00', '0.50'], ['ORGANIZACIÓN CON LIMITACIONES MENORES'], 'Semáforo, rojo, marcador en 2.50'], '(e) PA.10 (d) después de usar los promedios');
+  // (f) Independencia entre hojas.
+  const mT = montarVotacionPE(conParteAPE(modificarPE((pa) => {
+    pa.mision.criterios = P4PE();
+    pa.mision.votos = VOTOS36PE();
+    pa.vision.criterios = P4PE();
+    pa.vision.votos = [[1, 1, 1, 1]];
+    pa.valores.lista = VALORES9PE();
+    pa.valores.votos = [[4, 1, 3]];
+    pa.efi.factores = EFI10PE();
+    pa.efi.votos = [[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]];
+    pa.efe.factores = EFE11PE();
+    pa.efe.votos = [[4, 3, 2]];
+    pa.siguienteId = 50;
+    pa.etapaActiva = 3;
+  })));
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const antes = HOJAS_VOT_PE.map((h) => JSON.stringify(mT.parteA()[h]));
+    mT.etapa(ETAPA_VOT_PE[hoja]);
+    exactoPI(esperar, [mT.panel().atributos['data-pe-votacion'], mT.parteA().etapaActiva], [hoja, ETAPA_VOT_PE[hoja]], '(f) ' + hoja + ': se ve su panel');
+    mT.clic('usarPromediosPE');
+    exactoPI(esperar, HOJAS_VOT_PE.map((h, k) => JSON.stringify(mT.parteA()[h]) !== antes[k]), HOJAS_VOT_PE.map((h) => h === hoja), '(f) ' + hoja + ': Usar promedios cambia solo su hoja');
+  });
+  exactoPI(esperar, HOJAS_VOT_PE.map((h) => clasDe(mT, h)), [MEDIAS, [1, 1, 1, 1], [4, 1, 3], [3.5, '3', 1.5, '1', '4'], [4, 3, 2]], '(f) las clasificaciones de las cinco hojas');
+  exactoPI(esperar, mT.registro.mensajes, [CONFIRMAR_USAR_PE, CONFIRMAR_USAR_PE, CONFIRMAR_USAR_VALORES_PE, CONFIRMAR_USAR_PE, CONFIRMAR_USAR_PE], '(f) los mensajes pedidos, en orden');
+  // (g) Recarga.
+  const otro = cargarAppVotacionPE({ localStorage: mT.almacen });
+  const cargado = otro.Persistencia.cargar();
+  exactoPI(esperar, HOJAS_VOT_PE.map((h) => JSON.stringify(parteVotPE(cargado)[h])), HOJAS_VOT_PE.map((h) => JSON.stringify(mT.parteA()[h])), '(g) las cinco hojas se recuperan');
+  const mR = montarVotacionPE(cargado);
+  exactoPI(esperar, [mR.cuenta(), mR.voto(0, 0).atributos.value, mR.panel().atributos['data-pe-votacion']], ['Participantes: 1', '4', 'efe'], '(g) la última etapa visitada fue la 7');
+  // (h) Cierre de N9-1: sincronizarListaPE sale sin hacer nada si no encuentra la pantalla.
+  const mS = montarVotacionPE(estadoVotPE('efi', EFI10PE(), [[4, 3, 2, 1, 4], [3, 3, 1, 1, 4]]));
+  const evaluacionS = app10.evaluarPE(mS.app.leerEstado());
+  const modeloS = app10.modeloListaPE(mS.parteA(), 'efi', evaluacionS.hojas.efi, evaluacionS.advertencias.efi);
+  exactoPI(esperar, modeloS.hoja, 'efi', '(h) el modelo es el de EFI');
+  modeloS.encabezado = { total: 'Total ponderado: 9.99', cuenta: 'X', participantes: 'Y' };
+  modeloS.tituloColumna = 'TITULO NUEVO';
+  const selectores = [];
+  const raizS = {
+    querySelector: (selector) => { selectores.push(selector); return selector === '[data-pe-pantalla]' ? null : mS.seccion.querySelector(selector); },
+    querySelectorAll: (selector) => { selectores.push(selector); return mS.seccion.querySelectorAll(selector); }
+  };
+  const fotoS = JSON.stringify([arbolPE(mS.pantalla()), arbolPE(mS.panel())]);
+  const errorS = lanzaPE(() => mS.app.sincronizarListaPE(raizS, modeloS));
+  exactoPI(esperar, [errorS, JSON.stringify([arbolPE(mS.pantalla()), arbolPE(mS.panel())]) === fotoS, selectores], [null, true, ['[data-pe-pantalla]']], '(h) sin pantalla no toca nada ni consulta otro selector');
+  // (i) Cierre de N9-2: un data-dato desconocido o heredado no se toca.
+  const CLAVES_AJENAS = ['desconocido', 'toString', 'constructor', '__proto__', 'hasOwnProperty', ''];
+  const ajenos = CLAVES_AJENAS.map((clave) => {
+    const parrafo = mS.app.contexto.document.createElement('p');
+    parrafo.setAttribute('data-dato', clave);
+    parrafo.textContent = 'intacto ' + clave;
+    mS.seccion.querySelector('[data-pe-pantalla]').append(parrafo);
+    return parrafo;
+  });
+  mS.app.sincronizarListaPE(mS.seccion, modeloS);
+  exactoPI(esperar, ajenos.map((n) => n.textContent), ['intacto desconocido', 'intacto toString', 'intacto constructor', 'intacto __proto__', 'intacto hasOwnProperty', 'intacto '], '(i) los seis textos quedan como estaban');
+  exactoPI(esperar, [mS.dato('total'), mS.seccion.querySelector('.pe-titulo-columna').textContent], ['Total ponderado: 9.99', 'TITULO NUEVO'], '(i) los nodos conocidos sí se actualizan');
+  // (j) Cada cuadro escribe en la hoja de su data-pe-voto.
+  HOJAS_VOT_PE.forEach((hoja) => {
+    const mW = montarVotacionPE(estadoVotPE(hoja, renglonesVotPE(hoja, 2), [['', '']]));
+    const antesW = HOJAS_VOT_PE.map((h) => JSON.stringify(mW.parteA()[h]));
+    mW.escribir(mW.voto(0, 1), '5');
+    exactoPI(esperar, [JSON.stringify(mW.parteA()[hoja].votos), JSON.stringify(mW.guardado()[hoja].votos)], ['[["","5"]]', '[["","5"]]'], '(j) ' + hoja + ': el voto se escribe y se guarda en su hoja');
+    exactoPI(esperar, HOJAS_VOT_PE.map((h, k) => JSON.stringify(mW.parteA()[h]) !== antesW[k]), HOJAS_VOT_PE.map((h) => h === hoja), '(j) ' + hoja + ': ninguna otra hoja cambia');
+  });
+});
+
+prueba('X.154', 'Anclas del código y del CSS del panel de votación, la línea existente cambiada, el bloque del noveno bloque intacto, escaneos y contraste (CD108, CD114 y CD115)', (esperar) => {
+  const cuenta = (texto) => html.split(texto).length - 1;
+  const pos = (texto) => html.indexOf(texto);
+  const marcaPuro9 = '    // PE: Valores, EFI y EFE, funciones puras: agregar, escribir, acción con confirmación y modelos de las pantallas y del Resumen (Construction II, noveno bloque; CD96 a CD102).';
+  const marcaVista9 = '    // PE: Valores, EFI y EFE, la Vista: las pantallas, el Resumen de variables, su sincronización en el lugar y las acciones (Construction II, noveno bloque; CD98 a CD102).';
+  const marcaPuro10 = '    // PE: la votación de Misión, Visión, Valores, EFI y EFE, funciones puras: participantes, votos, "Usar promedios" y modelo del panel (Construction II, décimo bloque; CD106 a CD113).';
+  const marcaVista10 = '    // PE: la votación de Misión, Visión, Valores, EFI y EFE, la Vista: el panel, su sincronización en el lugar y las acciones (Construction II, décimo bloque; CD108 a CD114).';
+  const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
+  const lineaCuerpo = "        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo.concat(formularioVotacionPE(parteADeEstadoPE(estadoLocal), resultado, activa)))";
+  const lineaCuerpoVieja = "        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo)";
+  const lineaResumen = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarResumenPE(seccionDe('PE'), modeloResumenPE(parteADeEstadoPE(estado), evaluacion.resultado.variables));";
+  const lineaVotacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarVotacionPE(seccionDe('PE'), modeloActivoVotacionPE(estado));";
+  const ramaVoto = [
+    '          if (objetivo.dataset.peVoto) {',
+    '            alEscribirVotoPE(objetivo);',
+    '            return;',
+    '          }',
+    '          if (objetivo.dataset.peLista) {'
+  ].join('\n');
+  const casosVoto = [
+    "          case 'masVotacionPE':",
+    "          case 'menosVotacionPE':",
+    "          case 'borrarVotosPE':",
+    "          case 'usarPromediosPE':",
+    '            ejecutarAccionVotacionPE(boton.dataset.accion, boton.dataset);',
+    '            break;',
+    "          case 'agregarListaPE':"
+  ].join('\n');
+  const seguimiento = '    .seguimiento-dato { margin: 0.2rem 0; }';
+  const comentarioCss9 = '    /* PE: Valores, EFI, EFE y el Resumen de variables (CD98 a CD100) */';
+  const reglasCss10 = [
+    '    /* PE: el panel de votación de A3 a A7 (CD108 y CD109) */',
+    '    .pe-votacion { margin: 1.25rem 0 0.5rem; }',
+    '    .pe-votacion h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: #1f4e79; }',
+    '    .pe-votacion-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }',
+    '    .pe-votacion-cuenta { margin-right: 0.5rem; font-size: 0.9rem; color: #4a5560; font-variant-numeric: tabular-nums; }',
+    '    .pe-votacion-mensaje { margin: 0.5rem 0; color: #7c5e10; }',
+    '    .pe-votacion-ayuda { margin: 0.5rem 0; font-size: 0.9rem; color: #4a5560; }',
+    '    .pe-votacion-tabla { border-collapse: collapse; }',
+    '    .pe-votacion-tabla th, .pe-votacion-tabla td { border: 1px solid #d9e0e7; padding: 0.25rem 0.4rem; text-align: left; vertical-align: top; }',
+    '    .pe-votacion-tabla th.pe-votacion-etiqueta { position: sticky; left: 0; z-index: 1; min-width: 12rem; max-width: 20rem; background: #fff; font-weight: 400; overflow-wrap: anywhere; }',
+    '    .pe-votacion-tabla th.pe-votacion-esquina { position: sticky; left: 0; z-index: 2; background: #fff; }',
+    '    .pe-votacion-tabla th.pe-votacion-participante { text-align: center; white-space: nowrap; }',
+    '    .pe-votacion-tabla input { width: 4rem; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; text-align: center; }'
+  ];
+  // (a) Cada ancla aparece exactamente una vez.
+  [
+    ['la línea nueva del contenedor del cuerpo seguida del cierre', lineaCuerpo + '\n      ];'],
+    ['la línea nueva de actualizarMatriz entre la del Resumen y el finally', lineaResumen + '\n' + lineaVotacion + '\n      } finally {'],
+    ['la rama de escritura de los votos seguida de la de A5 a A7', ramaVoto],
+    ['los casos del panel seguidos de los de A5 a A7', casosVoto],
+    ['la apertura del bloque puro', marcaPuro10],
+    ['la apertura del bloque de la Vista', marcaVista10],
+    ['las trece líneas de CSS entre .seguimiento-dato y el comentario del noveno bloque', seguimiento + '\n' + reglasCss10.join('\n') + '\n' + comentarioCss9]
+  ].forEach(([nombre, ancla]) => exactoPI(esperar, cuenta(ancla), 1, '(a) aparece una vez: ' + nombre));
+  exactoPI(esperar, reglasCss10.length, 13, '(a) las reglas de CSS son trece líneas');
+  // (b) La forma vieja ya no está.
+  exactoPI(esperar, [cuenta(lineaCuerpoVieja + '\n      ];'), cuenta('cuerpo.concat(')], [0, 1], '(b) la forma vieja no está y cuerpo.concat( aparece una vez');
+  // (c) El orden.
+  esperar(pos(marcaVista9) < pos(marcaPuro10) && pos(marcaPuro10) < pos(marcaVista10) && pos(marcaVista10) < pos(marcaQuitar), '(c) la Vista del noveno bloque, el bloque puro, el bloque de la Vista y quitarElemento');
+  [marcaPuro10, marcaVista10, marcaQuitar].forEach((marca) => esperar(html.slice(0, pos(marca)).endsWith('    }\n\n'), '(c) antes de "' + marca.slice(0, 60) + '" hay una función cerrada y una línea en blanco'));
+  esperar(pos('if (objetivo.dataset.peVoto) {') < pos('if (objetivo.dataset.peLista) {') && pos('if (objetivo.dataset.peLista) {') < pos('if (objetivo.dataset.peHoja) {'), '(c) las ramas de peVoto, peLista y peHoja, en ese orden');
+  esperar(pos("case 'masVotacionPE':") < pos("case 'agregarListaPE':") && pos("case 'agregarListaPE':") < pos("case 'agregarHojaPE':"), '(c) los casos del panel, los de A5 a A7 y los de A3 y A4, en ese orden');
+  esperar(pos(seguimiento) < pos(reglasCss10[0]) && pos(reglasCss10[12]) < pos(comentarioCss9), '(c) el CSS nuevo va después de .seguimiento-dato y antes del CSS del noveno bloque');
+  // (d) Cada función y cada constante nuevas se declara una sola vez.
+  ['reglaVotacionPE', 'hojaVotacionDeEtapaPE', 'agregarParticipantePE', 'quitarParticipantePE', 'borrarVotosPE', 'escribirVotoPE', 'usarPromediosPE', 'textoConfirmarUsarPE', 'accionVotacionPE', 'modeloVotacionPE',
+    'panelVotacionPE', 'formularioVotacionPE', 'modeloActivoVotacionPE', 'sincronizarVotacionPE', 'mostrarMensajeVotacionPE', 'ejecutarAccionVotacionPE', 'alEscribirVotoPE'].forEach((nombre) => {
+    exactoPI(esperar, cuenta('function ' + nombre + '('), 1, '(d) function ' + nombre + ' se declara una vez');
+  });
+  ['MAXIMO_PARTICIPANTES_PE', 'TEXTOS_VOTACION_PE', 'HOJAS_VOTACION_PE', 'ACCIONES_VOTACION_PE'].forEach((nombre) => {
+    exactoPI(esperar, cuenta('const ' + nombre + ' = '), 1, '(d) const ' + nombre + ' se declara una vez');
+  });
+  // (e) La palabra confirm seguida de un paréntesis aparece una sola vez en todo el script.
+  const guion = scriptPorId('app');
+  exactoPI(esperar, guion.split('confirm(').length - 1, 1, '(e) confirm( aparece una sola vez en el script');
+  // (f) El código del noveno bloque quedó idéntico.
+  const bloque9 = html.slice(pos(marcaPuro9), pos(marcaPuro10));
+  exactoPI(esperar, [bloque9.length, require('crypto').createHash('sha256').update(Buffer.from(bloque9, 'utf8')).digest('hex')], [38114, '8cd3cc67d38f5833bcc958635963c498074944f411411d9293a60e1be993a5d8'], '(f) el largo y la huella del noveno bloque');
+  // (g) Escaneo del bloque puro, sin las líneas de comentario.
+  const sinComentarios = (texto) => texto.split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  const puro = sinComentarios(html.slice(pos(marcaPuro10), pos(marcaVista10)));
+  ['document', 'localStorage', 'Persistencia', 'Math.random', 'Math.', 'Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'valueAsDate', 'valueAsNumber', 'this', 'MotorGraficos', 'Validador', 'Vista', 'confirm(',
+    '.forEach(', '.map(', '.filter(', '.some(', '.every(', '.reduce(', '.find(', '.sort(', '.reverse(', '.splice(', 'for (const', ' in ', 'guardarEstado', 'actualizarMatriz', 'renderFormulario'].forEach((prohibido) => {
+    esperar(!puro.includes(prohibido), '(g) el bloque puro no contiene ' + prohibido);
+  });
+  ['MotorCalculo.usarPromedios(', 'evaluarPE(', 'estadoConParteAPE(', 'Object.prototype.hasOwnProperty.call', 'numeroPE('].forEach((debe) => esperar(puro.includes(debe), '(g) el bloque puro contiene ' + debe));
+  // (h) Escaneo del bloque de la Vista, sin las líneas de comentario.
+  const vista = sinComentarios(html.slice(pos(marcaVista10), pos(marcaQuitar)));
+  ['localStorage', 'Persistencia', 'Math.random', 'Math.', 'Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'valueAsDate', 'valueAsNumber', 'this', '.forEach(', '.map(', '.filter(', 'confirm(', 'MotorCalculo', 'evaluarPE('].forEach((prohibido) => {
+    esperar(!vista.includes(prohibido), '(h) el bloque de la Vista no contiene ' + prohibido);
+  });
+  esperar(vista.includes("el('"), "(h) el bloque de la Vista contiene el('");
+  // (i) Los cuerpos de las funciones, desde su declaración hasta la siguiente función o constante de primer nivel.
+  const cuerpoDe = (nombre) => {
+    const resto = sinComentarios(guion.slice(guion.indexOf('function ' + nombre + '(') + 10));
+    return resto.slice(0, resto.search(/\n    (function |const )/));
+  };
+  const enOrden = (texto, partes) => partes.every((parte, k) => texto.includes(parte) && (k === 0 || texto.indexOf(parte) > texto.indexOf(partes[k - 1])));
+  const escribir = cuerpoDe('alEscribirVotoPE');
+  esperar(enOrden(escribir, ['escribirVotoPE(', 'guardarEstado(estado);', "actualizarMatriz('PE');"]), '(i) alEscribirVotoPE escribe, guarda y recalcula, en ese orden');
+  ['renderFormulario(', 'replaceChildren(', 'Validador', 'confirmarAccion'].forEach((prohibido) => esperar(!escribir.includes(prohibido), '(i) alEscribirVotoPE no contiene ' + prohibido));
+  const ejecutar = cuerpoDe('ejecutarAccionVotacionPE');
+  esperar(enOrden(ejecutar, ['accionVotacionPE(', 'confirmarAccion', 'guardarEstado(estado);', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(i) ejecutarAccionVotacionPE pregunta con confirmarAccion, guarda, redibuja y recalcula, en ese orden');
+  esperar(enOrden(ejecutar, ["'maximo'", 'mostrarMensajeVotacionPE(', 'guardarEstado(estado);']), '(i) ejecutarAccionVotacionPE avisa del máximo antes de guardar');
+  const sincronizar = cuerpoDe('sincronizarVotacionPE');
+  ['.value =', 'renderFormulario(', 'guardarEstado', 'createElement', 'replaceChildren('].forEach((prohibido) => esperar(!sincronizar.includes(prohibido), '(i) sincronizarVotacionPE no contiene ' + prohibido));
+  esperar(sincronizar.includes('.disabled ='), '(i) sincronizarVotacionPE asigna la propiedad disabled');
+  esperar(enOrden(cuerpoDe('usarPromediosPE'), ['evaluarPE(', 'MotorCalculo.usarPromedios(', 'estadoConParteAPE(']), '(i) usarPromediosPE evalúa, llama al Motor y arma el estado, en ese orden');
+  const accion = cuerpoDe('accionVotacionPE');
+  esperar(['agregarParticipantePE(', 'quitarParticipantePE(', 'borrarVotosPE(', 'usarPromediosPE('].every((debe) => accion.includes(debe)), '(i) accionVotacionPE usa las cuatro funciones');
+  const formulario = cuerpoDe('formularioVotacionPE');
+  esperar(!formulario.includes('formularioEvaluacion') && !formulario.includes('formularioDiagnosticoPE'), '(i) formularioVotacionPE no usa los formularios de las hojas');
+  // (j) El HTML de la página no cambió.
+  exactoPI(esperar, [cuenta('data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>'), cuenta('<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>')], [1, 1], '(j) el botón y la sección de PE siguen como estaban');
+  // (k) Contraste WCAG de los tres colores de texto sobre blanco.
+  const luminancia = (hex) => {
+    const canal = (k) => {
+      const c = parseInt(hex.slice(1 + 2 * k, 3 + 2 * k), 16)/255;
+      return c <= 0.03928 ? c/12.92 : Math.pow((c + 0.055)/1.055, 2.4);
+    };
+    return 0.2126 * canal(0) + 0.7152 * canal(1) + 0.0722 * canal(2);
+  };
+  const css = reglasCss10.join('\n');
+  ['#1f4e79', '#4a5560', '#7c5e10'].forEach((tinta) => {
+    const razon = (luminancia('#ffffff') + 0.05)/(luminancia(tinta) + 0.05);
+    esperar(razon >= 4.5, '(k) la tinta ' + tinta + ' tiene contraste de al menos 4.5 a 1 sobre blanco: ' + razon.toFixed(2));
+    esperar(css.includes('color: ' + tinta + ';'), '(k) el CSS usa la tinta ' + tinta);
+  });
+  exactoPI(esperar, css.match(/#[0-9a-f]{3,6}/g), ['#1f4e79', '#4a5560', '#7c5e10', '#4a5560', '#d9e0e7', '#fff', '#fff', '#9aa5b1'], '(k) los colores del CSS nuevo, en orden');
 });
 
 // ---------------------------------------------------------------------------

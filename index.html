@@ -129,6 +129,19 @@
     .cifra-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .aviso-seguimiento { color: #7a1c14; font-size: 0.85rem; }
     .seguimiento-dato { margin: 0.2rem 0; }
+    /* PE: el panel de votación de A3 a A7 (CD108 y CD109) */
+    .pe-votacion { margin: 1.25rem 0 0.5rem; }
+    .pe-votacion h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: #1f4e79; }
+    .pe-votacion-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
+    .pe-votacion-cuenta { margin-right: 0.5rem; font-size: 0.9rem; color: #4a5560; font-variant-numeric: tabular-nums; }
+    .pe-votacion-mensaje { margin: 0.5rem 0; color: #7c5e10; }
+    .pe-votacion-ayuda { margin: 0.5rem 0; font-size: 0.9rem; color: #4a5560; }
+    .pe-votacion-tabla { border-collapse: collapse; }
+    .pe-votacion-tabla th, .pe-votacion-tabla td { border: 1px solid #d9e0e7; padding: 0.25rem 0.4rem; text-align: left; vertical-align: top; }
+    .pe-votacion-tabla th.pe-votacion-etiqueta { position: sticky; left: 0; z-index: 1; min-width: 12rem; max-width: 20rem; background: #fff; font-weight: 400; overflow-wrap: anywhere; }
+    .pe-votacion-tabla th.pe-votacion-esquina { position: sticky; left: 0; z-index: 2; background: #fff; }
+    .pe-votacion-tabla th.pe-votacion-participante { text-align: center; white-space: nowrap; }
+    .pe-votacion-tabla input { width: 4rem; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; text-align: center; }
     /* PE: Valores, EFI, EFE y el Resumen de variables (CD98 a CD100) */
     .pe-tabla input.pe-entrada-nombre { width: 12rem; }
     .pe-celda-simbolo, .pe-celda-tipo { white-space: nowrap; font-weight: 600; }
@@ -4496,6 +4509,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));
         if (matriz === 'PE' && evaluacion.resultado) sincronizarListaPE(seccionDe('PE'), modeloActivoListaPE(estado, evaluacion.resultado));
         if (matriz === 'PE' && evaluacion.resultado) sincronizarResumenPE(seccionDe('PE'), modeloResumenPE(parteADeEstadoPE(estado), evaluacion.resultado.variables));
+        if (matriz === 'PE' && evaluacion.resultado) sincronizarVotacionPE(seccionDe('PE'), modeloActivoVotacionPE(estado));
       } finally {
         contextoMatriz = null;
       }
@@ -5151,7 +5165,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];
       return [
         recorridoPE(resultado.etapas, activa),
-        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo)
+        el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo.concat(formularioVotacionPE(parteADeEstadoPE(estadoLocal), resultado, activa)))
       ];
     }
 
@@ -6666,6 +6680,355 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       actualizarMatriz('PE');
     }
 
+    // PE: la votación de Misión, Visión, Valores, EFI y EFE, funciones puras: participantes, votos, "Usar promedios" y modelo del panel (Construction II, décimo bloque; CD106 a CD113).
+    // Cumplen CD107 a CD113: ninguna toca el DOM, el almacenamiento ni la variable global estado (sus parámetros se llaman igual y la sombrean) y ninguna modifica sus argumentos.
+    // Devuelven un estado nuevo que comparte por referencia lo que no cambia, o el mismo objeto cuando no hacen nada. Los votos se guardan tal como se escriben (D9) y todas recorren las listas guardadas con un for de índice.
+    // PE: el máximo de participantes de cada hoja (PA.15). Cada hoja cuenta los suyos por separado.
+    const MAXIMO_PARTICIPANTES_PE = 50;
+    // PE: los textos del panel de votación. Las tres confirmaciones y el aviso de máximo son del libro (PA.14 y PA.15); lo demás es de diseño.
+    const TEXTOS_VOTACION_PE = Object.freeze({
+      titulo: 'Votación',
+      renglon: 'Renglón',
+      participantes: 'Participantes: ',
+      mas: 'Más',
+      menos: 'Menos',
+      borrar: 'Borrar votos',
+      usar: 'Usar promedios',
+      maximoParticipantes: 'No se puede agregar mas Encuestados',
+      confirmarMenos: '¿Está seguro que desea eliminar la votación?',
+      confirmarBorrar: 'BORRADO DE ENCUESTAS\nEL CONTENIDO DE LAS ENCUESTAS SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN RECUPERARSE\n¿DESEA CONTINUAR?',
+      confirmarUsarAntes: 'Los valores de la ',
+      confirmarUsarDespues: ' se perderán\n¿Está seguro que desea continuar?',
+      ayudaSinRenglones: 'Todavía no hay renglones que votar. Agregue uno en la hoja.',
+      ayudaSinParticipantes: 'Todavía no hay participantes. Use "Más" para agregar uno.'
+    });
+    // PE: lo que distingue a las cinco hojas con votos (CD107): la etapa, la lista guardada, el campo que escribe "Usar promedios", el campo que nombra
+    // el renglón, el máximo de renglones y la palabra de la confirmación.
+    const HOJAS_VOTACION_PE = Object.freeze({
+      mision: Object.freeze({ etapa: 3, lista: 'criterios', campoClasificacion: 'clasificacion', campoEtiqueta: 'descripcion', maximo: MAXIMO_CRITERIOS_PE, palabra: 'clasificación' }),
+      vision: Object.freeze({ etapa: 4, lista: 'criterios', campoClasificacion: 'clasificacion', campoEtiqueta: 'descripcion', maximo: MAXIMO_CRITERIOS_PE, palabra: 'clasificación' }),
+      valores: Object.freeze({ etapa: 5, lista: 'lista', campoClasificacion: 'calificacion', campoEtiqueta: 'nombre', maximo: MAXIMO_VALORES_PE, palabra: 'calificación' }),
+      efi: Object.freeze({ etapa: 6, lista: 'factores', campoClasificacion: 'clasificacion', campoEtiqueta: 'descripcion', maximo: MAXIMO_FACTORES_PE, palabra: 'clasificación' }),
+      efe: Object.freeze({ etapa: 7, lista: 'factores', campoClasificacion: 'clasificacion', campoEtiqueta: 'descripcion', maximo: MAXIMO_FACTORES_PE, palabra: 'clasificación' })
+    });
+    // PE: la acción que pide cada botón del panel: la clave es el data-accion del botón y el valor es lo que entiende accionVotacionPE.
+    const ACCIONES_VOTACION_PE = Object.freeze({ masVotacionPE: 'mas', menosVotacionPE: 'menos', borrarVotosPE: 'borrar', usarPromediosPE: 'usar' });
+
+    // PE: la configuración de la hoja si hoja es un texto que es propiedad propia de HOJAS_VOTACION_PE, y null en cualquier otro caso.
+    function reglaVotacionPE(hoja) {
+      return typeof hoja === 'string' && Object.prototype.hasOwnProperty.call(HOJAS_VOTACION_PE, hoja) ? HOJAS_VOTACION_PE[hoja] : null;
+    }
+
+    // PE: la hoja con votos cuya etapa es exactamente el número recibido (de 3 a 7), y null en cualquier otro caso.
+    function hojaVotacionDeEtapaPE(etapa) {
+      const hojas = Object.keys(HOJAS_VOTACION_PE);
+      for (let h = 0; h < hojas.length; h++) {
+        if (HOJAS_VOTACION_PE[hojas[h]].etapa === etapa) return hojas[h];
+      }
+      return null;
+    }
+
+    // PE: lo que necesitan las funciones de votos: la Parte A, la regla, el bloque de la hoja, cuántos renglones tiene y sus votos; null con una hoja desconocida o un estado inválido.
+    function datosVotacionPE(estado, hoja) {
+      const regla = reglaVotacionPE(hoja);
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (regla === null || parteA === null) return null;
+      const bloque = parteA[hoja];
+      return { parteA, regla, bloque, renglones: bloque[regla.lista].length, votos: bloque.votos };
+    }
+
+    // PE: un estado nuevo con la hoja de votos reemplazada. Copia el objeto de la hoja, conservando el orden de sus claves, y comparte todo lo demás.
+    function estadoConVotosPE(estado, datos, hoja, votos) {
+      const cambios = {};
+      cambios[hoja] = Object.assign({}, datos.bloque, { votos });
+      return estadoConParteAPE(estado, Object.assign({}, datos.parteA, cambios));
+    }
+
+    // PE: agrega un participante al final, con un voto vacío por renglón (CD111). Sin renglones o en el máximo devuelve el mismo objeto.
+    function agregarParticipantePE(estado, hoja) {
+      const datos = datosVotacionPE(estado, hoja);
+      if (datos === null || datos.renglones === 0 || datos.votos.length >= MAXIMO_PARTICIPANTES_PE) return estado;
+      const votos = [];
+      for (let p = 0; p < datos.votos.length; p++) votos.push(datos.votos[p]);
+      const vacios = [];
+      for (let i = 0; i < datos.renglones; i++) vacios.push('');
+      votos.push(vacios);
+      return estadoConVotosPE(estado, datos, hoja, votos);
+    }
+
+    // PE: quita el último participante con todos sus votos (CD111). Sin renglones o sin participantes devuelve el mismo objeto.
+    function quitarParticipantePE(estado, hoja) {
+      const datos = datosVotacionPE(estado, hoja);
+      if (datos === null || datos.renglones === 0 || datos.votos.length === 0) return estado;
+      const votos = [];
+      for (let p = 0; p < datos.votos.length - 1; p++) votos.push(datos.votos[p]);
+      return estadoConVotosPE(estado, datos, hoja, votos);
+    }
+
+    // PE: deja "" en cada voto y conserva a los participantes (CD112); el participante que ya estaba vacío conserva su arreglo. Sin nada que borrar devuelve el mismo objeto.
+    function borrarVotosPE(estado, hoja) {
+      const datos = datosVotacionPE(estado, hoja);
+      if (datos === null || datos.renglones === 0 || datos.votos.length === 0) return estado;
+      let cambia = false;
+      const votos = [];
+      for (let p = 0; p < datos.votos.length; p++) {
+        let vacio = true;
+        const vacios = [];
+        for (let i = 0; i < datos.renglones; i++) {
+          if (datos.votos[p][i] !== '') vacio = false;
+          vacios.push('');
+        }
+        votos.push(vacio ? datos.votos[p] : vacios);
+        if (!vacio) cambia = true;
+      }
+      return cambia ? estadoConVotosPE(estado, datos, hoja, votos) : estado;
+    }
+
+    // PE: escribe un texto, tal como llega, como el voto de un participante a un renglón, los dos por posición (CD110). Con un valor que no es un texto,
+    // una posición inválida o un valor igual al guardado devuelve el mismo objeto. No valida el contenido: eso lo resuelve el Motor.
+    function escribirVotoPE(estado, hoja, participante, renglon, valor) {
+      const datos = datosVotacionPE(estado, hoja);
+      if (datos === null || typeof valor !== 'string') return estado;
+      const p = indiceListaPE(participante, datos.votos.length);
+      const r = indiceListaPE(renglon, datos.renglones);
+      if (p === -1 || r === -1 || datos.votos[p][r] === valor) return estado;
+      const delParticipante = [];
+      for (let i = 0; i < datos.renglones; i++) delParticipante.push(i === r ? valor : datos.votos[p][i]);
+      const votos = [];
+      for (let q = 0; q < datos.votos.length; q++) votos.push(q === p ? delParticipante : datos.votos[q]);
+      return estadoConVotosPE(estado, datos, hoja, votos);
+    }
+
+    // PE: "Usar promedios" sin la confirmación (CD113): escribe el promedio de cada renglón que lo tiene, como número y sin redondear, solo donde difiere
+    // numéricamente de lo que dice hoy la clasificación. Si ningún renglón cambia devuelve el mismo objeto, de modo que repetirlo no cambia nada.
+    function usarPromediosPE(estado, hoja) {
+      const datos = datosVotacionPE(estado, hoja);
+      if (datos === null || datos.renglones === 0) return estado;
+      const campo = datos.regla.campoClasificacion;
+      const lista = datos.bloque[datos.regla.lista];
+      const filas = evaluarPE(estado).hojas[hoja].filas;
+      const pares = [];
+      for (let i = 0; i < lista.length; i++) pares.push({ clasificacion: lista[i][campo], promedio: filas[i].promedio });
+      const clasificaciones = MotorCalculo.usarPromedios(pares).clasificaciones;
+      let cambia = false;
+      const nuevaLista = [];
+      for (let i = 0; i < lista.length; i++) {
+        const valor = clasificaciones[i];
+        if (Number.isFinite(valor) && valor !== numeroPE(lista[i][campo])) {
+          const copia = Object.assign({}, lista[i]);
+          copia[campo] = valor;
+          nuevaLista.push(copia);
+          cambia = true;
+        } else {
+          nuevaLista.push(lista[i]);
+        }
+      }
+      if (!cambia) return estado;
+      const nuevoBloque = Object.assign({}, datos.bloque);
+      nuevoBloque[datos.regla.lista] = nuevaLista;
+      const cambios = {};
+      cambios[hoja] = nuevoBloque;
+      return estadoConParteAPE(estado, Object.assign({}, datos.parteA, cambios));
+    }
+
+    // PE: el texto de la confirmación de "Usar promedios", con "clasificación" o, en Valores, "calificación" (PA.14 y PA.16). Con una hoja desconocida es el texto vacío.
+    function textoConfirmarUsarPE(hoja) {
+      const regla = reglaVotacionPE(hoja);
+      return regla === null ? '' : TEXTOS_VOTACION_PE.confirmarUsarAntes + regla.palabra + TEXTOS_VOTACION_PE.confirmarUsarDespues;
+    }
+
+    // PE: aplica una acción del panel ("mas", "menos", "borrar" o "usar") y devuelve { estado, resultado } (CD111 a CD113). La confirmación llega inyectada
+    // en confirmar, se pide una sola vez y antes de cambiar nada, y solo se sigue si devuelve exactamente true. "mas" no la pide nunca.
+    function accionVotacionPE(estado, hoja, accion, confirmar) {
+      const datos = datosVotacionPE(estado, hoja);
+      if (datos === null) return { estado, resultado: 'desconocida' };
+      if (accion !== 'mas' && accion !== 'menos' && accion !== 'borrar' && accion !== 'usar') return { estado, resultado: 'desconocida' };
+      if (datos.renglones === 0) return { estado, resultado: 'sinRenglones' };
+      if (accion === 'mas') {
+        if (datos.votos.length >= MAXIMO_PARTICIPANTES_PE) return { estado, resultado: 'maximo' };
+        return { estado: agregarParticipantePE(estado, hoja), resultado: 'agregado' };
+      }
+      if (accion !== 'usar' && datos.votos.length === 0) return { estado, resultado: 'sinParticipantes' };
+      const mensaje = accion === 'menos' ? TEXTOS_VOTACION_PE.confirmarMenos : accion === 'borrar' ? TEXTOS_VOTACION_PE.confirmarBorrar : textoConfirmarUsarPE(hoja);
+      if (typeof confirmar !== 'function' || confirmar(mensaje) !== true) return { estado, resultado: 'cancelado' };
+      let nuevo;
+      let resultado;
+      if (accion === 'menos') {
+        nuevo = quitarParticipantePE(estado, hoja);
+        resultado = 'quitado';
+      } else if (accion === 'borrar') {
+        nuevo = borrarVotosPE(estado, hoja);
+        resultado = 'borrado';
+      } else {
+        nuevo = usarPromediosPE(estado, hoja);
+        resultado = 'usado';
+      }
+      return nuevo === estado ? { estado, resultado: 'sinCambio' } : { estado: nuevo, resultado };
+    }
+
+    // PE: el modelo plano del panel de una hoja (CD109): la cuenta, qué botones se pueden usar, la ayuda, las etiquetas de los renglones y los votos como texto.
+    // Tolera cualquier entrada y devuelve null con una hoja desconocida. No lee ningún resultado del Motor.
+    function modeloVotacionPE(parteA, hoja) {
+      const regla = reglaVotacionPE(hoja);
+      if (regla === null) return null;
+      const bloque = objetoPE(objetoPE(parteA)[hoja]);
+      const guardados = listaPE(bloque[regla.lista]);
+      const participantes = listaPE(bloque.votos);
+      const n = guardados.length;
+      const m = participantes.length;
+      const renglones = [];
+      for (let i = 0; i < n; i++) {
+        const texto = objetoPE(guardados[i])[regla.campoEtiqueta];
+        renglones.push({ numero: i + 1, etiqueta: (i + 1) + '. ' + (tieneDescripcion(texto) ? texto : TEXTOS_LISTA_PE.sinDescripcion) });
+      }
+      const columnas = [];
+      const votos = [];
+      for (let p = 0; p < m; p++) {
+        columnas.push({ numero: p + 1, titulo: 'P' + (p + 1), etiqueta: 'Participante ' + (p + 1) });
+        const suyos = listaPE(participantes[p]);
+        const textos = [];
+        for (let i = 0; i < n; i++) textos.push(valorCampoPE(suyos[i]));
+        votos.push(textos);
+      }
+      let ayuda = '';
+      if (n === 0) ayuda = TEXTOS_VOTACION_PE.ayudaSinRenglones;
+      else if (m === 0) ayuda = TEXTOS_VOTACION_PE.ayudaSinParticipantes;
+      return {
+        hoja,
+        titulo: TEXTOS_VOTACION_PE.titulo,
+        participantes: m,
+        textoParticipantes: TEXTOS_VOTACION_PE.participantes + m,
+        puedeMas: n > 0,
+        puedeMenos: n > 0 && m > 0,
+        puedeBorrar: n > 0 && m > 0,
+        puedeUsar: n > 0,
+        ayuda,
+        renglones,
+        columnas,
+        votos
+      };
+    }
+
+    // PE: la votación de Misión, Visión, Valores, EFI y EFE, la Vista: el panel, su sincronización en el lugar y las acciones (Construction II, décimo bloque; CD108 a CD114).
+    // El panel es un elemento hermano de la pantalla de la hoja: el último hijo del cuerpo de la etapa. Escribir un voto guarda y recalcula sin redibujar
+    // el formulario, de modo que el cursor no se pierde. "Más", "Menos", "Borrar votos" y "Usar promedios" sí lo redibujan y no restituyen el foco
+    // (letra (ae) del punto 33). El aviso del panel queda visible hasta el siguiente redibujo, porque el panel nuevo nace con el aviso oculto y vacío.
+
+    // PE: el panel de una hoja a partir del modelo plano: título, barra con la cuenta y los cuatro botones, lugar del aviso y, debajo, la ayuda o la rejilla
+    // (un renglón por fila y un participante por columna). El modelo es el de modeloVotacionPE.
+    function panelVotacionPE(modelo) {
+      const hoja = modelo.hoja;
+      const boton = (accion, texto, puede) => el('button', { type: 'button', 'data-accion': accion, 'data-hoja': hoja, disabled: !puede, texto });
+      const mensaje = el('p', { clase: 'pe-votacion-mensaje', role: 'status' });
+      mensaje.hidden = true;
+      const partes = [
+        el('h3', { texto: modelo.titulo }),
+        el('div', { clase: 'pe-votacion-barra', role: 'group', 'aria-label': 'Acciones de la votación' }, [
+          el('span', { clase: 'pe-votacion-cuenta', texto: modelo.textoParticipantes }),
+          boton('masVotacionPE', TEXTOS_VOTACION_PE.mas, modelo.puedeMas),
+          boton('menosVotacionPE', TEXTOS_VOTACION_PE.menos, modelo.puedeMenos),
+          boton('borrarVotosPE', TEXTOS_VOTACION_PE.borrar, modelo.puedeBorrar),
+          boton('usarPromediosPE', TEXTOS_VOTACION_PE.usar, modelo.puedeUsar)
+        ]),
+        mensaje
+      ];
+      if (modelo.ayuda !== '') {
+        partes.push(el('p', { clase: 'pe-votacion-ayuda', texto: modelo.ayuda }));
+      } else {
+        const encabezados = [el('th', { clase: 'pe-votacion-esquina', scope: 'col', texto: TEXTOS_VOTACION_PE.renglon })];
+        for (let p = 0; p < modelo.columnas.length; p++) {
+          encabezados.push(el('th', { clase: 'pe-votacion-participante', scope: 'col', 'aria-label': modelo.columnas[p].etiqueta, texto: modelo.columnas[p].titulo }));
+        }
+        const filas = [];
+        for (let i = 0; i < modelo.renglones.length; i++) {
+          const celdas = [el('th', { clase: 'pe-votacion-etiqueta', scope: 'row', texto: modelo.renglones[i].etiqueta })];
+          for (let p = 0; p < modelo.columnas.length; p++) {
+            celdas.push(el('td', {}, [el('input', {
+              type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-pe-voto': hoja, 'data-participante': p, 'data-renglon': i,
+              'aria-label': 'Voto del participante ' + (p + 1) + ' al renglón ' + (i + 1), value: modelo.votos[p][i]
+            })]));
+          }
+          filas.push(el('tr', { clase: 'pe-votacion-fila' }, celdas));
+        }
+        partes.push(el('div', { clase: 'contenedor-tabla pe-votacion-contenedor' }, [
+          el('table', { clase: 'pe-votacion-tabla' }, [el('thead', {}, [el('tr', {}, encabezados)]), el('tbody', {}, filas)])
+        ]));
+      }
+      return el('div', { clase: 'pe-votacion', 'data-pe-votacion': hoja }, partes);
+    }
+
+    // PE: lo que se agrega al final del cuerpo de la etapa: el panel en las etapas 3 a 7 y nada en cualquier otra (CD108). No lanza con ninguna entrada.
+    function formularioVotacionPE(parteA, resultado, etapa) {
+      const hoja = hojaVotacionDeEtapaPE(etapa);
+      if (hoja === null) return [];
+      return [panelVotacionPE(modeloVotacionPE(parteA, hoja))];
+    }
+
+    // PE: el modelo del panel de la etapa activa, o null si la etapa activa no tiene votos. No lanza con ninguna entrada.
+    function modeloActivoVotacionPE(estado) {
+      const hoja = hojaVotacionDeEtapaPE(etapaActivaPE(estado));
+      if (hoja === null) return null;
+      return modeloVotacionPE(parteADeEstadoPE(estado), hoja);
+    }
+
+    // PE: deja al día, sin crear, quitar ni reemplazar ningún nodo y sin tocar el valor de ningún cuadro, la cuenta, el nombre de cada renglón y la propiedad disabled
+    // de cada botón (CD114). No hace nada con un modelo dañado, sin panel o con el panel de otra hoja.
+    function sincronizarVotacionPE(raiz, modelo) {
+      if (raiz === null || raiz === undefined || typeof raiz.querySelector !== 'function') return;
+      if (modelo === null || typeof modelo !== 'object' || typeof modelo.textoParticipantes !== 'string' || !Array.isArray(modelo.renglones)) return;
+      const panel = raiz.querySelector('[data-pe-votacion]');
+      if (panel === null || panel === undefined || typeof panel.getAttribute !== 'function' || panel.getAttribute('data-pe-votacion') !== modelo.hoja) return;
+      if (typeof panel.querySelector !== 'function' || typeof panel.querySelectorAll !== 'function') return;
+      const cuenta = panel.querySelector('.pe-votacion-cuenta');
+      if (cuenta !== null && cuenta !== undefined) cuenta.textContent = modelo.textoParticipantes;
+      const etiquetas = panel.querySelectorAll('.pe-votacion-etiqueta');
+      for (let k = 0; k < etiquetas.length && k < modelo.renglones.length; k++) {
+        const dicho = objetoPE(modelo.renglones[k]).etiqueta;
+        etiquetas[k].textContent = typeof dicho === 'string' ? dicho : '';
+      }
+      const botones = panel.querySelectorAll('[data-accion]');
+      for (let b = 0; b < botones.length; b++) {
+        const accion = botones[b].getAttribute('data-accion');
+        if (accion === 'masVotacionPE') botones[b].disabled = modelo.puedeMas !== true;
+        else if (accion === 'menosVotacionPE') botones[b].disabled = modelo.puedeMenos !== true;
+        else if (accion === 'borrarVotosPE') botones[b].disabled = modelo.puedeBorrar !== true;
+        else if (accion === 'usarPromediosPE') botones[b].disabled = modelo.puedeUsar !== true;
+      }
+    }
+
+    // PE: muestra un texto en el lugar de aviso del panel (CD111), que es distinto del aviso de la pantalla de la hoja.
+    function mostrarMensajeVotacionPE(texto) {
+      const aviso = seccionDe('PE').querySelector('.pe-votacion-mensaje');
+      if (aviso === null || aviso === undefined) return;
+      aviso.textContent = texto;
+      aviso.hidden = false;
+    }
+
+    // PE: ejecuta un botón del panel. Con "maximo" solo avisa; si el estado cambia lo asigna, guarda, redibuja y recalcula; en cualquier otro caso no hace nada (CD114).
+    function ejecutarAccionVotacionPE(accion, datos) {
+      if (!Object.prototype.hasOwnProperty.call(ACCIONES_VOTACION_PE, accion)) return;
+      const argumentos = objetoPE(datos);
+      const salida = accionVotacionPE(estado, argumentos.hoja, ACCIONES_VOTACION_PE[accion], confirmarAccion);
+      if (salida.resultado === 'maximo') {
+        mostrarMensajeVotacionPE(TEXTOS_VOTACION_PE.maximoParticipantes);
+        return;
+      }
+      if (salida.estado === estado) return;
+      estado = salida.estado;
+      guardarEstado(estado);
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: escribe lo que se tecleó en un cuadro de voto, en cada input y en change (CD110). Si cambia el estado guarda y recalcula, sin redibujar el formulario.
+    function alEscribirVotoPE(objetivo) {
+      const nuevo = escribirVotoPE(estado, objetivo.dataset.peVoto, objetivo.dataset.participante, objetivo.dataset.renglon, objetivo.value);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
     // PE: quitarElemento (Construction II, quinto bloque; CD7, CD60 y CD61). Función suelta y pura, que no es método de ningún objeto: devuelve un estado
     // nuevo sin el elemento y sin sus marcas, sin modificar el recibido, sin guardar, sin tocar el DOM y sin leer la variable global estado (su parámetro
     // se llama igual y la sombrea). Copia solo lo que cambia y comparte el resto por referencia. Un tipo desconocido lanza un Error, antes de mirar el
@@ -6836,6 +7199,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             elegirIniciativaCronogramaPI(objetivo.value);
             return;
           }
+          if (objetivo.dataset.peVoto) {
+            alEscribirVotoPE(objetivo);
+            return;
+          }
           if (objetivo.dataset.peLista) {
             alEscribirListaPE(objetivo, evento.type);
             return;
@@ -6949,6 +7316,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'agregarAvance':
           case 'quitarAvance':
             ejecutarAccionSeguimientoPI(boton.dataset.accion);
+            break;
+          case 'masVotacionPE':
+          case 'menosVotacionPE':
+          case 'borrarVotosPE':
+          case 'usarPromediosPE':
+            ejecutarAccionVotacionPE(boton.dataset.accion, boton.dataset);
             break;
           case 'agregarListaPE':
           case 'quitarListaPE':
