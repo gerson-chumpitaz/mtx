@@ -128,6 +128,20 @@
     input.porcentaje-pi { width: 5rem; }
     .cifra-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .aviso-seguimiento { color: #7a1c14; font-size: 0.85rem; }
+    /* PE: la lista de objetivos estratégicos y la hoja del Análisis FLOR (CD120, CD121 y CD124) */
+    .pe-objetivo { flex-wrap: wrap; }
+    .pe-objetivo-cuerpo { flex: 1 1 16rem; min-width: 0; }
+    .pe-objetivo-cuerpo textarea { display: block; width: 100%; box-sizing: border-box; }
+    .pe-avisos-objetivo { margin: 0.2rem 0 0; }
+    .pe-flor-objetivo { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
+    .pe-flor-etiqueta, .pe-flor-numero-objetivo { font-weight: 600; }
+    .pe-flor-marcas { margin: 0 0 0.5rem; font-size: 0.9rem; color: #4a5560; font-variant-numeric: tabular-nums; }
+    .pe-flor-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem 1.5rem; }
+    .pe-flor-titulo { margin: 0 0 0.35rem; font-size: 0.95rem; color: #1f4e79; }
+    .pe-flor-variable { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.3rem 0; }
+    .pe-flor-casilla { margin-top: 0.25rem; }
+    .pe-flor-numero { min-width: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .pe-flor-descripcion { overflow-wrap: anywhere; }
     .seguimiento-dato { margin: 0.2rem 0; }
     /* PE: el panel de votación de A3 a A7 (CD108 y CD109) */
     .pe-votacion { margin: 1.25rem 0 0.5rem; }
@@ -4504,6 +4518,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (matriz === 'PI') sincronizarCasaPI(evaluacion);
         if (matriz === 'PI') sincronizarFichasPI();
         if (matriz === 'PI') sincronizarPantallaPI();
+        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaObjetivosPE(seccionDe('PE'), estado, evaluacion.resultado);
         if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));
         if (matriz === 'PE' && evaluacion.resultado) sincronizarIdentidadPE(seccionDe('PE'), parteADeEstadoPE(estado), evaluacion.resultado.advertencias.informacion);
         if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));
@@ -5162,7 +5177,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const estadoLocal = { datos: { PE: datos } };
       const activa = etapaActivaPE(estadoLocal);
       const resultado = evaluarPE(estadoLocal);
-      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];
+      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);
       return [
         recorridoPE(resultado.etapas, activa),
         el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo.concat(formularioVotacionPE(parteADeEstadoPE(estadoLocal), resultado, activa)))
@@ -6909,6 +6924,267 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       };
     }
 
+    // PE: los objetivos estratégicos y el Análisis FLOR, funciones puras: agregar, escribir, acción con confirmación, marcar y modelos de las pantallas (Construction II, undécimo bloque; CD116 a CD123).
+    // Cumplen CD119 a CD123: cada función devuelve un estado nuevo que comparte por referencia lo que no cambia, o el mismo objeto cuando no hay nada que cambiar, y ninguna lanza con ninguna entrada.
+    // Ninguna toca el DOM, el almacenamiento ni la variable global estado (sus parámetros se llaman igual y la sombrean) y ninguna modifica sus argumentos; los textos se guardan tal como se escriben (D9).
+    // La confirmación llega inyectada, como en accionPE, y solo se sigue si devuelve exactamente true. Todas recorren las listas guardadas con un for de índice.
+    // PE: el máximo de objetivos estratégicos (PA.22).
+    const MAXIMO_OBJETIVOS_ESTRATEGICOS_PE = 50;
+    // PE: los textos de la lista y de la hoja del FLOR. "Objetivo Estratégico", "Análisis FLOR", "Eliminar", "Todos" y "Ningunos" son del libro; lo demás es de diseño [VERIFICAR].
+    // La confirmación de eliminar es TEXTOS_PE.confirmarEliminarObjetivo.
+    const TEXTOS_OBJETIVOS_PE = Object.freeze({
+      titulo: 'Objetivo Estratégico',
+      agregar: '+ Agregar objetivo estratégico',
+      quitar: '− Quitar el último objetivo estratégico',
+      analisis: 'Análisis FLOR',
+      eliminar: 'Eliminar',
+      maximo: 'Se llegó al número máximo de Objetivos Estratégicos',
+      repetido: 'El texto está repetido.',
+      volver: 'Volver',
+      todos: 'Todos',
+      ningunos: 'Ningunos',
+      marcas: 'Marcas: '
+    });
+    // PE: las cuatro columnas del FLOR, en orden: la clave es la columna que devuelve calcularFLOR y la hoja es la lista de factores de la que salen las descripciones.
+    const COLUMNAS_FLOR_PE = Object.freeze([
+      Object.freeze({ clave: 'fortalezas', hoja: 'efi', titulo: 'FORTALEZAS' }),
+      Object.freeze({ clave: 'limitaciones', hoja: 'efi', titulo: 'LIMITACIONES' }),
+      Object.freeze({ clave: 'oportunidades', hoja: 'efe', titulo: 'OPORTUNIDADES' }),
+      Object.freeze({ clave: 'riesgos', hoja: 'efe', titulo: 'RIESGOS' })
+    ]);
+    // PE: la acción que pide cada botón de la lista: la clave es el data-accion del botón y el valor es lo que entiende accionObjetivoPE.
+    const ACCIONES_OBJETIVOS_PE = Object.freeze({ agregarObjetivoPE: 'agregar', quitarObjetivoPE: 'quitar', eliminarObjetivoPE: 'eliminar' });
+
+    // PE: el identificador como número si valor es un entero seguro mayor o igual que 1, escrito como número o como texto de dígitos sin ceros a la izquierda; null en cualquier otro caso.
+    function idDeTextoPE(valor) {
+      if (typeof valor === 'number') return Number.isSafeInteger(valor) && valor >= 1 ? valor : null;
+      if (typeof valor === 'string' && /^[1-9][0-9]*$/.test(valor)) {
+        const numero = Number(valor);
+        return Number.isSafeInteger(numero) ? numero : null;
+      }
+      return null;
+    }
+
+    // PE: la posición, desde 0, del primer objetivo cuyo id es exactamente id, y -1 si id no es un número finito o no está.
+    function posicionObjetivoPE(parteA, id) {
+      if (typeof id !== 'number' || !Number.isFinite(id)) return -1;
+      const lista = listaPE(objetoPE(parteA).objetivosEstrategicos);
+      for (let i = 0; i < lista.length; i++) {
+        if (objetoPE(lista[i]).id === id) return i;
+      }
+      return -1;
+    }
+
+    // PE: true si algún elemento de la lista (un arreglo) es estrictamente igual a id.
+    function contieneIdPE(lista, id) {
+      for (let i = 0; i < lista.length; i++) {
+        if (lista[i] === id) return true;
+      }
+      return false;
+    }
+
+    // PE: agrega un objetivo vacío al final, con el siguiente identificador, que sube en 1 y nunca baja (CD3 y CD119). Con un estado inválido, 50 objetivos o un
+    // siguienteId inválido devuelve el mismo objeto.
+    function agregarObjetivoPE(estado) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null) return estado;
+      const lista = parteA.objetivosEstrategicos;
+      if (lista.length >= MAXIMO_OBJETIVOS_ESTRATEGICOS_PE) return estado;
+      if (!Number.isInteger(parteA.siguienteId) || parteA.siguienteId < 1) return estado;
+      const nueva = [];
+      for (let i = 0; i < lista.length; i++) nueva.push(lista[i]);
+      nueva.push({ id: parteA.siguienteId, texto: '' });
+      return estadoConParteAPE(estado, Object.assign({}, parteA, { objetivosEstrategicos: nueva, siguienteId: parteA.siguienteId + 1 }));
+    }
+
+    // PE: escribe un texto, tal como llega, en el objetivo de la posición indice (CD119). Con un estado inválido, un valor que no es un texto o una posición que no
+    // cae en la lista devuelve el mismo objeto; con el mismo texto que ya estaba devuelve un estado nuevo, como escribirCampoPE.
+    function escribirObjetivoPE(estado, indice, valor) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || typeof valor !== 'string') return estado;
+      const lista = parteA.objetivosEstrategicos;
+      const posicion = indiceListaPE(indice, lista.length);
+      if (posicion === -1) return estado;
+      const nueva = [];
+      for (let i = 0; i < lista.length; i++) nueva.push(i === posicion ? Object.assign({}, lista[i], { texto: valor }) : lista[i]);
+      return estadoConParteAPE(estado, Object.assign({}, parteA, { objetivosEstrategicos: nueva }));
+    }
+
+    // PE: aplica "agregar", "quitar" o "eliminar" y devuelve { estado, resultado } con resultado "agregado", "maximo", "quitado", "sinElementos", "cancelado" o "desconocida"
+    // (CD119). La confirmación se pide una sola vez, solo cuando la acción va a quitar algo, y solo se sigue si devuelve exactamente true. quitarElemento descarta las
+    // marcas y las alineaciones del objetivo quitado (E15).
+    function accionObjetivoPE(estado, accion, argumentos, confirmar) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null) return { estado, resultado: 'desconocida' };
+      const largo = parteA.objetivosEstrategicos.length;
+      if (accion === 'agregar') {
+        if (largo >= MAXIMO_OBJETIVOS_ESTRATEGICOS_PE) return { estado, resultado: 'maximo' };
+        const nuevo = agregarObjetivoPE(estado);
+        return nuevo === estado ? { estado, resultado: 'desconocida' } : { estado: nuevo, resultado: 'agregado' };
+      }
+      if (accion !== 'quitar' && accion !== 'eliminar') return { estado, resultado: 'desconocida' };
+      let indice;
+      if (accion === 'quitar') {
+        if (largo === 0) return { estado, resultado: 'sinElementos' };
+        indice = largo - 1;
+      } else {
+        indice = indiceListaPE(objetoPE(argumentos).indice, largo);
+        if (indice === -1) return { estado, resultado: 'desconocida' };
+      }
+      if (typeof confirmar !== 'function' || confirmar(TEXTOS_PE.confirmarEliminarObjetivo) !== true) return { estado, resultado: 'cancelado' };
+      return { estado: quitarElemento(estado, 'objetivoEstrategico', indice), resultado: 'quitado' };
+    }
+
+    // PE: los identificadores de las variables que el FLOR está listando, en el orden de las cuatro columnas y, dentro de cada una, en el de calcularFLOR; solo los
+    // que son un número finito. El reparto es siempre el del Motor, sin objetivo y sin marcas: esta función no repite ninguna regla de corte (CD121).
+    function idsListadosFlorPE(parteA) {
+      const datos = objetoPE(parteA);
+      const calculado = MotorCalculo.calcularFLOR(null, datos.efi, datos.efe, []);
+      const ids = [];
+      for (let c = 0; c < COLUMNAS_FLOR_PE.length; c++) {
+        const variables = calculado.columnas[COLUMNAS_FLOR_PE[c].clave].variables;
+        for (let v = 0; v < variables.length; v++) {
+          const id = variables[v].id;
+          if (typeof id === 'number' && Number.isFinite(id)) ids.push(id);
+        }
+      }
+      return ids;
+    }
+
+    // PE: la lista de marcas guardada del objetivo (la propia lista, no una copia), o un arreglo vacío nuevo si no hay una propia que sea un arreglo.
+    function crucesDeObjetivoPE(parteA, id) {
+      const tabla = objetoPE(objetoPE(parteA).flor);
+      const llave = String(id);
+      return Object.prototype.hasOwnProperty.call(tabla, llave) && Array.isArray(tabla[llave]) ? tabla[llave] : [];
+    }
+
+    // PE: una tabla nueva con las llaves de la recibida en su orden, la lista de llave reemplazada por lista (o agregada al final) y las demás listas compartidas.
+    // Las propiedades se definen con defineProperty para que una llave como "__proto__" sea propia y no cambie el prototipo.
+    function tablaConLlavePE(tabla, llave, lista) {
+      const origen = objetoPE(tabla);
+      const llaves = Object.keys(origen);
+      const nueva = {};
+      let estaba = false;
+      for (let k = 0; k < llaves.length; k++) {
+        if (llaves[k] === llave) estaba = true;
+        Object.defineProperty(nueva, llaves[k], { value: llaves[k] === llave ? lista : origen[llaves[k]], enumerable: true, writable: true, configurable: true });
+      }
+      if (!estaba) Object.defineProperty(nueva, llave, { value: lista, enumerable: true, writable: true, configurable: true });
+      return nueva;
+    }
+
+    // PE: marca o desmarca una variable en un objetivo (CD122). Solo si el objetivo existe, la variable se está listando y la marca no estaba ya como se pide;
+    // marcar agrega el id al final, desmarcar quita todas sus apariciones y deja la llave aunque la lista quede vacía. Si no, devuelve el mismo objeto.
+    function marcarFlorPE(estado, idObjetivo, idFactor, marcada) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || typeof marcada !== 'boolean') return estado;
+      if (posicionObjetivoPE(parteA, idObjetivo) === -1) return estado;
+      if (!contieneIdPE(idsListadosFlorPE(parteA), idFactor)) return estado;
+      const actuales = crucesDeObjetivoPE(parteA, idObjetivo);
+      if (contieneIdPE(actuales, idFactor) === marcada) return estado;
+      const nuevas = [];
+      for (let i = 0; i < actuales.length; i++) {
+        if (actuales[i] !== idFactor) nuevas.push(actuales[i]);
+      }
+      if (marcada) nuevas.push(idFactor);
+      return estadoConParteAPE(estado, Object.assign({}, parteA, { flor: tablaConLlavePE(parteA.flor, String(idObjetivo), nuevas) }));
+    }
+
+    // PE: "Todos" (marcar true) y "Ningunos" (marcar false) sobre las variables que se están listando, solo en ese objetivo (CD122). "Todos" agrega al final, en el
+    // orden de las columnas, las que faltan; "Ningunos" quita solo las listadas y conserva las ocultas. Si no hay variables o nada cambia devuelve el mismo objeto.
+    function marcarTodosFlorPE(estado, idObjetivo, marcar) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || typeof marcar !== 'boolean') return estado;
+      if (posicionObjetivoPE(parteA, idObjetivo) === -1) return estado;
+      const listados = idsListadosFlorPE(parteA);
+      if (listados.length === 0) return estado;
+      const actuales = crucesDeObjetivoPE(parteA, idObjetivo);
+      const nuevas = [];
+      for (let i = 0; i < actuales.length; i++) {
+        if (marcar || !contieneIdPE(listados, actuales[i])) nuevas.push(actuales[i]);
+      }
+      if (marcar) {
+        for (let i = 0; i < listados.length; i++) {
+          if (!contieneIdPE(nuevas, listados[i])) nuevas.push(listados[i]);
+        }
+      }
+      if (nuevas.length === actuales.length) return estado;
+      return estadoConParteAPE(estado, Object.assign({}, parteA, { flor: tablaConLlavePE(parteA.flor, String(idObjetivo), nuevas) }));
+    }
+
+    // PE: el texto de un aviso de la lista de objetivos: el de textoRepetido es de este bloque y los demás los da textoAdvertenciaPE.
+    function textoAvisoObjetivoPE(aviso) {
+      return objetoPE(aviso).codigo === 'textoRepetido' ? TEXTOS_OBJETIVOS_PE.repetido : textoAdvertenciaPE(aviso, null);
+    }
+
+    // PE: el modelo plano de la lista de A8 (CD120): la cuenta, el encabezado, si se puede quitar y un renglón por objetivo con sus avisos. Tolera cualquier entrada.
+    function modeloObjetivosPE(parteA, advertencias) {
+      const objetivos = listaPE(objetoPE(parteA).objetivosEstrategicos);
+      const avisos = listaPE(advertencias);
+      const renglones = [];
+      for (let i = 0; i < objetivos.length; i++) {
+        const objetivo = objetoPE(objetivos[i]);
+        const delRenglon = [];
+        for (let a = 0; a < avisos.length; a++) {
+          const aviso = objetoPE(avisos[a]);
+          if (aviso.indice === i) delRenglon.push({ nivel: aviso.nivel, texto: textoAvisoObjetivoPE(aviso) });
+        }
+        renglones.push({
+          numero: i + 1,
+          id: typeof objetivo.id === 'number' && Number.isFinite(objetivo.id) ? objetivo.id : null,
+          texto: typeof objetivo.texto === 'string' ? objetivo.texto : '',
+          avisos: delRenglon
+        });
+      }
+      const cuenta = objetivos.length;
+      return { cuenta, maximo: MAXIMO_OBJETIVOS_ESTRATEGICOS_PE, encabezado: TEXTOS_OBJETIVOS_PE.titulo + ' (' + cuenta + ')', puedeQuitar: cuenta > 0, renglones };
+    }
+
+    // PE: el modelo plano de la hoja del FLOR de un objetivo (CD121), o null si el objetivo no existe. El reparto y las marcas son los del resultado (el ResultadoFLOR
+    // del objetivo en la misma posición); la descripción se lee del estado porque calcularFLOR no la trae. Tolera cualquier entrada.
+    function modeloFlorPE(parteA, resultado, idObjetivo) {
+      const datos = objetoPE(parteA);
+      const posicion = posicionObjetivoPE(datos, idObjetivo);
+      if (posicion === -1) return null;
+      const texto = typeof objetoPE(listaPE(datos.objetivosEstrategicos)[posicion]).texto === 'string' ? listaPE(datos.objetivosEstrategicos)[posicion].texto : '';
+      const calculado = objetoPE(listaPE(objetoPE(resultado).flor)[posicion]);
+      const marcas = typeof calculado.cuentaMarcas === 'number' ? calculado.cuentaMarcas : 0;
+      const columnas = [];
+      for (let c = 0; c < COLUMNAS_FLOR_PE.length; c++) {
+        const regla = COLUMNAS_FLOR_PE[c];
+        const dadas = listaPE(objetoPE(objetoPE(calculado.columnas)[regla.clave]).variables);
+        const factores = listaPE(objetoPE(datos[regla.hoja]).factores);
+        const variables = [];
+        for (let v = 0; v < dadas.length; v++) {
+          const dada = objetoPE(dadas[v]);
+          let descripcion = '';
+          if (Number.isInteger(dada.numero) && dada.numero >= 1) {
+            const guardada = objetoPE(factores[dada.numero - 1]).descripcion;
+            descripcion = typeof guardada === 'string' ? guardada : '';
+          }
+          const id = typeof dada.id === 'number' && Number.isFinite(dada.id) ? dada.id : null;
+          variables.push({
+            numero: dada.numero,
+            id,
+            descripcion,
+            texto: tieneDescripcion(descripcion) ? descripcion : TEXTOS_LISTA_PE.sinDescripcion,
+            marcada: dada.marcada === true,
+            puedeMarcar: id !== null
+          });
+        }
+        columnas.push({ clave: regla.clave, titulo: regla.titulo + ' (' + variables.length + ')', cuenta: variables.length, variables });
+      }
+      return {
+        id: idObjetivo,
+        numero: posicion + 1,
+        texto,
+        textoMostrado: tieneDescripcion(texto) ? texto : TEXTOS_LISTA_PE.sinDescripcion,
+        marcas,
+        textoMarcas: TEXTOS_OBJETIVOS_PE.marcas + marcas,
+        columnas
+      };
+    }
+
     // PE: la votación de Misión, Visión, Valores, EFI y EFE, la Vista: el panel, su sincronización en el lugar y las acciones (Construction II, décimo bloque; CD108 a CD114).
     // El panel es un elemento hermano de la pantalla de la hoja: el último hijo del cuerpo de la etapa. Escribir un voto guarda y recalcula sin redibujar
     // el formulario, de modo que el cursor no se pierde. "Más", "Menos", "Borrar votos" y "Usar promedios" sí lo redibujan y no restituyen el foco
@@ -7023,6 +7299,222 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // PE: escribe lo que se tecleó en un cuadro de voto, en cada input y en change (CD110). Si cambia el estado guarda y recalcula, sin redibujar el formulario.
     function alEscribirVotoPE(objetivo) {
       const nuevo = escribirVotoPE(estado, objetivo.dataset.peVoto, objetivo.dataset.participante, objetivo.dataset.renglon, objetivo.value);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
+    // PE: los objetivos estratégicos y el Análisis FLOR, la Vista: la lista, la hoja, su sincronización en el lugar y las acciones (Construction II, undécimo bloque; CD117, CD118 y CD120 a CD124).
+    // La etapa A8 muestra la lista de objetivos o, si florAbiertoPE tiene el id de un objetivo que existe, la hoja de su Análisis FLOR. Escribir un texto y marcar o desmarcar
+    // una casilla guardan y recalculan sin redibujar el formulario, de modo que el cursor no se pierde; "+", "−", "Eliminar", abrir la hoja y "Volver" sí lo redibujan y el foco
+    // no se restituye (letra (ae) del punto 33). "Todos" y "Ningunos" guardan y dejan las casillas al día en el lugar. El aviso de máximo queda visible hasta el siguiente redibujo.
+    let florAbiertoPE = null;
+
+    // PE: la pantalla de la lista (PA.22): el encabezado con la cuenta, un renglón por objetivo con su cuadro de texto, sus avisos, "Análisis FLOR" y "Eliminar", y debajo
+    // "+", "−" y el lugar del aviso de máximo. El modelo es el de modeloObjetivosPE.
+    function pantallaObjetivosPE(modelo) {
+      const renglones = [];
+      for (let i = 0; i < modelo.renglones.length; i++) {
+        const renglon = modelo.renglones[i];
+        renglones.push(el('div', { clase: 'pe-renglon pe-objetivo', 'data-indice': i }, [
+          el('span', { clase: 'pe-numero', texto: String(renglon.numero) }),
+          el('div', { clase: 'pe-objetivo-cuerpo' }, [
+            el('textarea', { rows: 2, 'data-pe-objetivo': i, 'aria-label': 'Objetivo estratégico ' + renglon.numero, texto: renglon.texto }),
+            el('div', { clase: 'pe-avisos-objetivo' }, nodosAvisosPE(renglon.avisos))
+          ]),
+          el('button', {
+            type: 'button', 'data-accion': 'abrirFlorPE', 'data-objetivo': renglon.id, disabled: renglon.id === null,
+            'aria-label': 'Análisis FLOR del objetivo estratégico ' + renglon.numero, texto: TEXTOS_OBJETIVOS_PE.analisis
+          }),
+          el('button', { type: 'button', 'data-accion': 'eliminarObjetivoPE', 'data-indice': i, 'aria-label': 'Eliminar el objetivo estratégico ' + renglon.numero, texto: TEXTOS_OBJETIVOS_PE.eliminar })
+        ]));
+      }
+      const mensaje = el('p', { clase: 'pe-mensaje', role: 'status' });
+      mensaje.hidden = true;
+      return el('div', { clase: 'pe-pantalla', 'data-pe-pantalla': 'objetivosEstrategicos' }, [
+        el('h3', { clase: 'pe-objetivos-encabezado', texto: modelo.encabezado }),
+        el('div', { clase: 'pe-lista' }, renglones),
+        el('div', { clase: 'pe-acciones' }, [
+          el('button', { type: 'button', 'data-accion': 'agregarObjetivoPE', texto: TEXTOS_OBJETIVOS_PE.agregar }),
+          el('button', { type: 'button', 'data-accion': 'quitarObjetivoPE', disabled: modelo.puedeQuitar !== true, texto: TEXTOS_OBJETIVOS_PE.quitar })
+        ]),
+        mensaje
+      ]);
+    }
+
+    // PE: la hoja del Análisis FLOR de un objetivo (PA.23): el título, el número y el texto del objetivo, la cuenta de marcas, "Todos", "Ningunos" y "Volver", y las cuatro
+    // columnas con una casilla por variable. La casilla se marca con la propiedad checked, no con el atributo. El modelo es el de modeloFlorPE.
+    function pantallaFlorPE(modelo) {
+      const columnas = [];
+      for (let c = 0; c < modelo.columnas.length; c++) {
+        const columna = modelo.columnas[c];
+        const variables = [];
+        for (let v = 0; v < columna.variables.length; v++) {
+          const variable = columna.variables[v];
+          const casilla = el('input', { clase: 'pe-flor-casilla', type: 'checkbox', 'data-pe-flor': modelo.id, 'data-factor': variable.id, disabled: !variable.puedeMarcar });
+          casilla.checked = variable.marcada;
+          variables.push(el('label', { clase: 'pe-flor-variable' }, [
+            casilla,
+            el('span', { clase: 'pe-flor-numero', texto: String(variable.numero) }),
+            el('span', { clase: 'pe-flor-descripcion', texto: variable.texto })
+          ]));
+        }
+        columnas.push(el('section', { clase: 'pe-flor-columna', 'data-columna': columna.clave }, [
+          el('h4', { clase: 'pe-flor-titulo', texto: columna.titulo }),
+          el('div', { clase: 'pe-flor-variables' }, variables)
+        ]));
+      }
+      return el('div', { clase: 'pe-pantalla pe-flor', 'data-pe-pantalla': 'flor', 'data-objetivo': modelo.id }, [
+        el('h3', { texto: TEXTOS_OBJETIVOS_PE.analisis }),
+        el('p', { clase: 'pe-flor-objetivo' }, [
+          el('span', { clase: 'pe-flor-etiqueta', texto: TEXTOS_OBJETIVOS_PE.titulo }),
+          el('span', { clase: 'pe-flor-numero-objetivo', texto: String(modelo.numero) }),
+          el('span', { clase: 'pe-flor-texto', texto: modelo.textoMostrado })
+        ]),
+        el('p', { clase: 'pe-flor-marcas', texto: modelo.textoMarcas }),
+        el('div', { clase: 'pe-acciones' }, [
+          el('button', { type: 'button', 'data-accion': 'todosFlorPE', 'data-objetivo': modelo.id, texto: TEXTOS_OBJETIVOS_PE.todos }),
+          el('button', { type: 'button', 'data-accion': 'ningunosFlorPE', 'data-objetivo': modelo.id, texto: TEXTOS_OBJETIVOS_PE.ningunos }),
+          el('button', { type: 'button', 'data-accion': 'volverFlorPE', texto: TEXTOS_OBJETIVOS_PE.volver })
+        ]),
+        el('div', { clase: 'pe-flor-columnas' }, columnas)
+      ]);
+    }
+
+    // PE: el cuerpo de la etapa A8 (CD117): la hoja del FLOR si florAbierto es el id de un objetivo que existe, y si no la lista. Con cualquier otra etapa da el párrafo de
+    // las etapas sin pantalla (A9 a A11). Devuelve siempre un arreglo y no lanza con ninguna entrada.
+    function formularioObjetivosPE(parteA, resultado, etapa, florAbierto) {
+      if (etapa !== 8) return [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];
+      const hoja = modeloFlorPE(parteA, resultado, florAbierto);
+      if (hoja !== null) return [pantallaFlorPE(hoja)];
+      return [pantallaObjetivosPE(modeloObjetivosPE(parteA, objetoPE(objetoPE(resultado).advertencias).objetivosEstrategicos))];
+    }
+
+    // PE: deja al día, sin crear, quitar ni reemplazar ningún nodo y sin tocar el valor de ningún cuadro, el encabezado, los avisos de cada renglón y la propiedad disabled de
+    // "−" (CD123). No hace nada con un modelo dañado, con una raíz sin pantalla o con la pantalla de la hoja.
+    function sincronizarObjetivosPE(raiz, modelo) {
+      if (raiz === null || raiz === undefined || typeof raiz.querySelector !== 'function') return;
+      if (modelo === null || typeof modelo !== 'object' || !Array.isArray(modelo.renglones)) return;
+      const pantalla = raiz.querySelector('[data-pe-pantalla]');
+      if (pantalla === null || pantalla === undefined || typeof pantalla.getAttribute !== 'function') return;
+      if (pantalla.getAttribute('data-pe-pantalla') !== 'objetivosEstrategicos') return;
+      if (typeof pantalla.querySelector !== 'function' || typeof pantalla.querySelectorAll !== 'function') return;
+      const encabezado = pantalla.querySelector('.pe-objetivos-encabezado');
+      if (encabezado !== null && encabezado !== undefined && typeof modelo.encabezado === 'string') encabezado.textContent = modelo.encabezado;
+      const lugares = pantalla.querySelectorAll('.pe-avisos-objetivo');
+      for (let k = 0; k < lugares.length && k < modelo.renglones.length; k++) {
+        if (lugares[k] !== null && lugares[k] !== undefined) lugares[k].replaceChildren(...nodosAvisosPE(objetoPE(modelo.renglones[k]).avisos));
+      }
+      const botones = pantalla.querySelectorAll('[data-accion]');
+      for (let b = 0; b < botones.length; b++) {
+        if (botones[b].getAttribute('data-accion') === 'quitarObjetivoPE') botones[b].disabled = modelo.puedeQuitar !== true;
+      }
+    }
+
+    // PE: deja al día, sin crear, quitar ni reemplazar ningún nodo, la hoja del FLOR de la raíz si es la del objetivo del modelo: el número, el texto, la cuenta de marcas,
+    // el título de cada columna y, por variable, su número, su descripción y las propiedades checked y disabled de su casilla (CD123). No usa el atributo checked.
+    function sincronizarFlorPE(raiz, modelo) {
+      if (raiz === null || raiz === undefined || typeof raiz.querySelector !== 'function') return;
+      if (modelo === null || typeof modelo !== 'object' || !Array.isArray(modelo.columnas)) return;
+      const hoja = raiz.querySelector('[data-pe-pantalla]');
+      if (hoja === null || hoja === undefined || typeof hoja.getAttribute !== 'function') return;
+      if (hoja.getAttribute('data-pe-pantalla') !== 'flor' || hoja.getAttribute('data-objetivo') !== String(modelo.id)) return;
+      if (typeof hoja.querySelector !== 'function' || typeof hoja.querySelectorAll !== 'function') return;
+      const poner = (nodo, texto) => {
+        if (nodo !== null && nodo !== undefined) nodo.textContent = typeof texto === 'string' ? texto : '';
+      };
+      poner(hoja.querySelector('.pe-flor-numero-objetivo'), String(modelo.numero));
+      poner(hoja.querySelector('.pe-flor-texto'), modelo.textoMostrado);
+      poner(hoja.querySelector('.pe-flor-marcas'), modelo.textoMarcas);
+      const columnas = hoja.querySelectorAll('.pe-flor-columna');
+      for (let c = 0; c < columnas.length && c < modelo.columnas.length; c++) {
+        const columna = columnas[c];
+        if (columna === null || columna === undefined || typeof columna.querySelector !== 'function' || typeof columna.querySelectorAll !== 'function') continue;
+        const dada = objetoPE(modelo.columnas[c]);
+        poner(columna.querySelector('.pe-flor-titulo'), dada.titulo);
+        const nodos = columna.querySelectorAll('.pe-flor-variable');
+        const variables = listaPE(dada.variables);
+        for (let v = 0; v < nodos.length && v < variables.length; v++) {
+          const nodo = nodos[v];
+          if (nodo === null || nodo === undefined || typeof nodo.querySelector !== 'function') continue;
+          const variable = objetoPE(variables[v]);
+          poner(nodo.querySelector('.pe-flor-numero'), String(variable.numero));
+          poner(nodo.querySelector('.pe-flor-descripcion'), variable.texto);
+          const casilla = nodo.querySelector('.pe-flor-casilla');
+          if (casilla !== null && casilla !== undefined) {
+            casilla.checked = variable.marcada === true;
+            casilla.disabled = variable.puedeMarcar !== true;
+          }
+        }
+      }
+    }
+
+    // PE: la sincronización de la etapa A8: no hace nada fuera de la etapa 8. Cada sincronización ignora la pantalla que no es la suya, de modo que con la lista a la vista
+    // solo se sincroniza la lista y con la hoja a la vista solo la hoja. No lanza con ninguna entrada.
+    function sincronizarEtapaObjetivosPE(raiz, estado, resultado) {
+      if (etapaActivaPE(estado) !== 8) return;
+      const parteA = parteADeEstadoPE(estado);
+      sincronizarObjetivosPE(raiz, modeloObjetivosPE(parteA, objetoPE(objetoPE(resultado).advertencias).objetivosEstrategicos));
+      const flor = modeloFlorPE(parteA, resultado, florAbiertoPE);
+      if (flor !== null) sincronizarFlorPE(raiz, flor);
+    }
+
+    // PE: ejecuta un botón de la lista ("+", "−" o "Eliminar"). Con "maximo" solo avisa; con "agregado" o "quitado" asigna el estado nuevo, guarda, redibuja y recalcula;
+    // en cualquier otro caso no hace nada (CD123). La confirmación es confirmarAccion.
+    function ejecutarAccionObjetivoPE(accion, datos) {
+      if (!Object.prototype.hasOwnProperty.call(ACCIONES_OBJETIVOS_PE, accion)) return;
+      const salida = accionObjetivoPE(estado, ACCIONES_OBJETIVOS_PE[accion], { indice: objetoPE(datos).indice }, confirmarAccion);
+      if (salida.resultado === 'maximo') {
+        mostrarMensajePE(TEXTOS_OBJETIVOS_PE.maximo);
+        return;
+      }
+      if (salida.resultado !== 'agregado' && salida.resultado !== 'quitado') return;
+      estado = salida.estado;
+      guardarEstado(estado);
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: escribe lo que se tecleó en el cuadro de un objetivo, en cada input y en change (CD123). Si cambia el estado guarda y recalcula, sin redibujar el formulario.
+    function alEscribirObjetivoPE(objetivo) {
+      const nuevo = escribirObjetivoPE(estado, objetivo.dataset.peObjetivo, objetivo.value);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
+    // PE: abre la hoja del FLOR de un objetivo (CD118). Solo si el texto es el id de un objetivo que existe; la hoja abierta es estado de pantalla y no se guarda.
+    function abrirHojaFlorPE(texto) {
+      const id = idDeTextoPE(texto);
+      if (id === null || posicionObjetivoPE(parteADeEstadoPE(estado), id) === -1) return;
+      florAbiertoPE = id;
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: cierra la hoja del FLOR y vuelve a la lista. Las marcas ya estaban guardadas, así que no guarda.
+    function cerrarHojaFlorPE() {
+      florAbiertoPE = null;
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: marca o desmarca una casilla del FLOR, en change y en input (CD123). Si cambia el estado guarda y recalcula, sin redibujar ni pedir confirmación; un segundo
+    // evento idéntico ya no cambia nada.
+    function alMarcarFlorPE(objetivo) {
+      const nuevo = marcarFlorPE(estado, idDeTextoPE(objetivo.dataset.peFlor), idDeTextoPE(objetivo.dataset.factor), objetivo.checked === true);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
+    // PE: "Todos" y "Ningunos" en la hoja abierta (CD122 y CD123). Si cambia el estado guarda y recalcula; las casillas quedan al día en el lugar.
+    function ejecutarAccionFlorPE(accion, datos) {
+      if (accion !== 'todosFlorPE' && accion !== 'ningunosFlorPE') return;
+      const nuevo = marcarTodosFlorPE(estado, idDeTextoPE(objetoPE(datos).objetivo), accion === 'todosFlorPE');
       if (nuevo === estado) return;
       estado = nuevo;
       guardarEstado(estado);
@@ -7199,6 +7691,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             elegirIniciativaCronogramaPI(objetivo.value);
             return;
           }
+          if (objetivo.dataset.peObjetivo) {
+            alEscribirObjetivoPE(objetivo);
+            return;
+          }
+          if (objetivo.dataset.peFlor) {
+            alMarcarFlorPE(objetivo);
+            return;
+          }
           if (objetivo.dataset.peVoto) {
             alEscribirVotoPE(objetivo);
             return;
@@ -7316,6 +7816,21 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'agregarAvance':
           case 'quitarAvance':
             ejecutarAccionSeguimientoPI(boton.dataset.accion);
+            break;
+          case 'agregarObjetivoPE':
+          case 'quitarObjetivoPE':
+          case 'eliminarObjetivoPE':
+            ejecutarAccionObjetivoPE(boton.dataset.accion, boton.dataset);
+            break;
+          case 'abrirFlorPE':
+            abrirHojaFlorPE(boton.dataset.objetivo);
+            break;
+          case 'volverFlorPE':
+            cerrarHojaFlorPE();
+            break;
+          case 'todosFlorPE':
+          case 'ningunosFlorPE':
+            ejecutarAccionFlorPE(boton.dataset.accion, boton.dataset);
             break;
           case 'masVotacionPE':
           case 'menosVotacionPE':

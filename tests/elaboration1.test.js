@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -11888,7 +11888,7 @@ prueba('X.120', 'El árbol de A1 y de A2 con un DOM simulado (CD77 a CD79)', (es
   exactoPI(esperar, [c1.className, c1.hijos.length, c1.hijos[0].atributos['data-pe-pantalla']], ['etapa-pe-cuerpo', 1, 'objetivosGenerales'], '(f) con la limpia el cuerpo tiene la pantalla de A1');
   const c2 = cuerpoDe(conParteA((pa) => { pa.etapaActiva = 2; }));
   exactoPI(esperar, [c2.hijos.length, c2.hijos[0].atributos['data-pe-pantalla']], [1, 'identidad'], '(f) con etapaActiva 2 el cuerpo tiene la pantalla de A2');
-  [8, 9, 11].forEach((n) => {
+  [9, 11].forEach((n) => {
     const c = cuerpoDe(conParteA((pa) => { pa.etapaActiva = n; }));
     exactoPI(esperar, [c.hijos.length, c.hijos[0].etiqueta, c.hijos[0].className, c.hijos[0].textContent], [1, 'p', 'pendiente', app.TEXTO_ETAPA_SIN_PANTALLA_PE], '(f) con etapaActiva ' + n + ' el único hijo es el párrafo pendiente');
   });
@@ -12068,7 +12068,7 @@ prueba('X.121', 'La Vista de A1 y A2: clics, escritura sin redibujar, fecha en e
   exactoPI(esperar, [seccion.querySelectorAll('.pe-valor').every((n) => n.atributos.value === ''), controlesPE(formulario(), 'etiqueta').map((n) => n.atributos.value), botonEtapa(2).atributos['data-estado']], [true, ['Institución o empresa:', 'Cargo 1:', 'Cargo 2:', 'Cargo 3:'], 'vacia'], '(g) todos los valores vacíos, las etiquetas por defecto y A2 vacía');
   // (h) Cambio de etapa.
   clicPE(app, seccion, botonEtapa(8));
-  exactoPI(esperar, [formulario().hijos[1].hijos.length, formulario().hijos[1].hijos[0].className], [1, 'pendiente'], '(h) la etapa 8 muestra el párrafo pendiente');
+  exactoPI(esperar, [formulario().hijos[1].hijos.length, formulario().hijos[1].hijos[0].className], [1, 'pe-pantalla'], '(h) la etapa 8 muestra la pantalla de los objetivos estratégicos');
   clicPE(app, seccion, botonEtapa(1));
   exactoPI(esperar, [pantalla().atributos['data-pe-pantalla'], seccion.querySelectorAll('.pe-renglon').length], ['objetivosGenerales', 0], '(h) volver a la etapa 1 muestra A1 sin renglones');
   // (i) Ningún paso escribió un aviso de guardado.
@@ -12219,7 +12219,7 @@ prueba('X.123', 'Anclas del código y del CSS de A1 y A2 y líneas existentes ca
   const comentarioNuevo = '    // ni reemplazar ningún nodo. Ningún botón se deshabilita (D8). formularioPE devuelve el recorrido y, debajo, la pantalla de A1 o de A2, o el texto de las etapas sin pantalla.';
   const lineasFormulario = [
     '      const resultado = evaluarPE(estadoLocal);',
-    "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];",
+    "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);",
     '      return ['
   ].join('\n');
   const lineasCambiadas = [
@@ -13083,7 +13083,7 @@ prueba('X.132', 'El árbol de A3 y A4 con un DOM simulado (CD88)', (esperar) => 
     const f = cuerpoDe(etapa);
     exactoPI(esperar, [f.length, f[1].className, f[1].hijos.length, f[1].hijos[0].atributos['data-pe-pantalla'], f[0].querySelectorAll('[data-etapa]').length], [2, 'etapa-pe-cuerpo', etapa <= 2 ? 1 : 2, nombre, 11], '(e) con la etapa ' + etapa + ' el cuerpo muestra la pantalla ' + nombre);
   });
-  [8, 9, 11].forEach((etapa) => {
+  [9, 11].forEach((etapa) => {
     const f = cuerpoDe(etapa);
     exactoPI(esperar, [f[1].hijos.length, f[1].hijos[0].etiqueta, f[1].hijos[0].className, f[1].hijos[0].textContent], [1, 'p', 'pendiente', app8.TEXTO_ETAPA_SIN_PANTALLA_PE], '(e) con la etapa ' + etapa + ' el único hijo es el párrafo pendiente');
   });
@@ -13254,7 +13254,7 @@ prueba('X.133', 'La Vista de A3 y A4: escritura sin redibujar, semáforo dibujad
   escribirControlPE(app, control('clasificacion', { 'data-indice': '0' }), '4');
   exactoPI(esperar, grafico().hijos.length, 1, '(g) con Misión evaluada el semáforo está dibujado');
   clicPE(app, seccion, botonEtapa(8));
-  exactoPI(esperar, [formulario().hijos[1].hijos.length, formulario().hijos[1].hijos[0].className, grafico().hijos.length], [1, 'pendiente', 0], '(g) la etapa 8 muestra el párrafo pendiente y vacía el gráfico');
+  exactoPI(esperar, [formulario().hijos[1].hijos.length, formulario().hijos[1].hijos[0].className, grafico().hijos.length], [1, 'pe-pantalla', 0], '(g) la etapa 8 muestra la pantalla de los objetivos estratégicos y vacía el gráfico');
   clicPE(app, seccion, botonEtapa(3));
   exactoPI(esperar, [pantalla().atributos['data-pe-pantalla'], filas().length, grafico().hijos.length], ['mision', 10, 1], '(g) volver a la etapa 3 muestra Misión con diez filas y el semáforo dibujado');
   clicPE(app, seccion, botonEtapa(1));
@@ -13413,7 +13413,7 @@ prueba('X.134', 'Anclas del código y del CSS de A3 y A4, líneas existentes cam
   const marcaVista7 = '    // PE: A1 y A2, la Vista: las pantallas, la fecha en el lugar y las acciones (Construction II, séptimo bloque; CD79, CD80 y CD82).';
   const marcaPuro7 = '    // PE: A1 y A2, funciones puras: agregar, escribir, borrar, acción con confirmación y modelo de las pantallas (Construction II, séptimo bloque; CD77 a CD81).';
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
+  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);";
   const lineaFormularioVieja = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
   const lineaIdentidad = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarIdentidadPE(seccionDe('PE'), parteADeEstadoPE(estado), evaluacion.resultado.advertencias.informacion);";
   const lineaEvaluacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));";
@@ -14465,7 +14465,7 @@ prueba('X.145', 'Anclas del código y del CSS de A5, A6 y A7, líneas existentes
   const marcaPuro9 = '    // PE: Valores, EFI y EFE, funciones puras: agregar, escribir, acción con confirmación y modelos de las pantallas y del Resumen (Construction II, noveno bloque; CD96 a CD102).';
   const marcaVista9 = '    // PE: Valores, EFI y EFE, la Vista: las pantallas, el Resumen de variables, su sincronización en el lugar y las acciones (Construction II, noveno bloque; CD98 a CD102).';
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
+  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);";
   const lineaFormularioVieja = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
   const lineaEvaluacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));";
   const lineaLista = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarListaPE(seccionDe('PE'), modeloActivoListaPE(estado, evaluacion.resultado));";
@@ -15634,6 +15634,1205 @@ prueba('X.154', 'Anclas del código y del CSS del panel de votación, la línea 
     esperar(css.includes('color: ' + tinta + ';'), '(k) el CSS usa la tinta ' + tinta);
   });
   exactoPI(esperar, css.match(/#[0-9a-f]{3,6}/g), ['#1f4e79', '#4a5560', '#7c5e10', '#4a5560', '#d9e0e7', '#fff', '#fff', '#9aa5b1'], '(k) los colores del CSS nuevo, en orden');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, undécimo bloque: la lista de objetivos estratégicos (A8) y el Análisis FLOR (pruebas X.155 a X.163). Cargador propio: los cargadores anteriores no cambian.
+// Los esperados se transcriben a mano de los hechos del bloque (PA.22 a PA.24 y CD116 a CD125); no se derivan corriendo index.html.
+// ---------------------------------------------------------------------------
+function cargarAppObjetivosPE(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, Persistencia, Vista, MotorGraficos, estadoVacio, quitarElemento, evaluarPE, formularioPE, actualizarMatriz, parteADeEstadoPE, peValido, TEXTOS_PE, TEXTOS_LISTA_PE, TEXTO_ETAPA_SIN_PANTALLA_PE, MAXIMO_OBJETIVOS_ESTRATEGICOS_PE, TEXTOS_OBJETIVOS_PE, COLUMNAS_FLOR_PE, ACCIONES_OBJETIVOS_PE, idDeTextoPE, posicionObjetivoPE, contieneIdPE, agregarObjetivoPE, escribirObjetivoPE, accionObjetivoPE, idsListadosFlorPE, crucesDeObjetivoPE, tablaConLlavePE, marcarFlorPE, marcarTodosFlorPE, textoAvisoObjetivoPE, modeloObjetivosPE, modeloFlorPE, pantallaObjetivosPE, pantallaFlorPE, formularioObjetivosPE, sincronizarObjetivosPE, sincronizarFlorPE, sincronizarEtapaObjetivosPE, ejecutarAccionObjetivoPE, alEscribirObjetivoPE, abrirHojaFlorPE, cerrarHojaFlorPE, alMarcarFlorPE, ejecutarAccionFlorPE, fijarEstado: (nuevo) => { estado = nuevo; }, leerEstado: () => estado, fijarFlorAbierto: (id) => { florAbiertoPE = id; }, leerFlorAbierto: () => florAbiertoPE, peVacio });',
+    contexto
+  );
+  // El contexto de vm viaja con la interfaz: una prueba le asigna document después de cargar, y así arrancar no corre.
+  return Object.assign({ contexto }, interfaz);
+}
+const app11 = cargarAppObjetivosPE();
+
+// El estado base de la Historia 3 para el FLOR, con copias nuevas en cada llamada.
+const EFI11PE = () => [facPE(1, 'Personal capacitado', '0.20', '4'), facPE(2, 'Marca reconocida', '0.15', '3'), facPE(3, 'Procesos lentos', '0.25', '2'), facPE(4, 'Poca liquidez', '0.20', '1'), facPE(5, 'Buena ubicación', '0.20', '4')];
+const EFE12PE = () => [facPE(6, 'Competencia agresiva', '0.5', '2'), facPE(7, 'Demanda creciente', '0.3', '4'), facPE(8, 'Regulación nueva', '0.2', '1')];
+const OBJ11PE = () => [{ id: 9, texto: 'Aumentar la participación de mercado' }, { id: 10, texto: 'Mejorar la satisfacción de los clientes' }, { id: 11, texto: 'Optimizar los procesos internos' }, { id: 12, texto: 'Fortalecer la liquidez de la institución' }];
+const FLOR11PE = () => ({ '9': [1, 4, 5, 6, 7], '10': [2, 7], '12': [3] });
+const baseFlorPE = (extra) => conParteAPE(modificarPE((pa) => {
+  pa.efi.factores = EFI11PE();
+  pa.efe.factores = EFE12PE();
+  pa.objetivosEstrategicos = OBJ11PE();
+  pa.flor = FLOR11PE();
+  pa.siguienteId = 13;
+  pa.etapaActiva = 8;
+  if (extra) extra(pa);
+}));
+const limpioA8PE = () => conParteAPE(modificarPE((pa) => { pa.etapaActiva = 8; }));
+const conObjetivosPE = (n, extra) => conParteAPE(modificarPE((pa) => {
+  pa.objetivosEstrategicos = Array.from({ length: n }, (x, k) => ({ id: k + 1, texto: 'O' + (k + 1) }));
+  pa.siguienteId = n + 1;
+  pa.etapaActiva = 8;
+  if (extra) extra(pa);
+}));
+const listaObjPE = (estado) => estado.datos.PE.parteA.objetivosEstrategicos;
+const florPE = (estado) => estado.datos.PE.parteA.flor;
+// Cuenta las escrituras que recibe un almacén desde ahora: la función devuelta da el número.
+const contarEscriturasPE = (almacen) => {
+  let escrituras = 0;
+  const original = almacen.setItem;
+  almacen.setItem = (clave, valor) => { escrituras++; original(clave, valor); };
+  return () => escrituras;
+};
+const sinMutarPE = (esperar, estado, funcion, mensaje) => {
+  const antes = JSON.stringify(estado);
+  funcion();
+  exactoPI(esperar, JSON.stringify(estado) === antes, true, mensaje);
+};
+const marcarCasillaPE = (app, nodo, marcada, tipo) => {
+  nodo.checked = marcada;
+  app.Vista.despacharEvento({ type: tipo || 'change', target: { closest: () => null, dataset: nodo.dataset, checked: marcada } });
+};
+function montarObjetivosPE(estadoInicial, respuesta) {
+  const almacen = crearAlmacenPE();
+  const registro = registroPE(respuesta === undefined ? true : respuesta);
+  const app = cargarAppObjetivosPE({ localStorage: almacen, confirm: registro.confirmar });
+  const documento = documentoGraficoPE();
+  app.contexto.document = documento;
+  const seccion = documento.getElementById('matriz-pe');
+  const m = { app, almacen, registro, seccion };
+  m.formulario = () => seccion.querySelector('.formulario');
+  m.cuerpo = () => m.formulario().hijos[1];
+  m.pantalla = () => m.cuerpo().hijos[0];
+  m.nombrePantalla = () => m.pantalla().atributos['data-pe-pantalla'];
+  m.boton = (accion, extra) => botonesPE(m.formulario(), accion, extra)[0];
+  m.clic = (accion, extra) => clicPE(app, seccion, m.boton(accion, extra));
+  m.areas = () => seccion.querySelectorAll('[data-pe-objetivo]');
+  m.escribir = (k, valor, tipo) => escribirPE(app, m.areas()[k], valor, tipo);
+  m.textos = () => m.areas().map((n) => n.textContent);
+  m.encabezado = () => seccion.querySelector('.pe-objetivos-encabezado').textContent;
+  m.mensaje = () => seccion.querySelector('.pe-mensaje');
+  m.renglones = () => seccion.querySelectorAll('.pe-objetivo');
+  m.avisos = () => seccion.querySelectorAll('.pe-avisos-objetivo').map((n) => n.hijos.map((h) => h.textContent));
+  m.casillas = () => seccion.querySelectorAll('.pe-flor-casilla');
+  m.marcadas = () => m.casillas().map((n) => n.checked === true);
+  m.columnas = () => seccion.querySelectorAll('.pe-flor-columna').map((c) => ({
+    titulo: c.querySelector('.pe-flor-titulo').textContent,
+    variables: c.querySelectorAll('.pe-flor-variable').map((v) => [v.querySelector('.pe-flor-numero').textContent, v.querySelector('.pe-flor-descripcion').textContent, v.querySelector('.pe-flor-casilla').checked === true])
+  }));
+  m.marcas = () => seccion.querySelector('.pe-flor-marcas').textContent;
+  m.textoObjetivo = () => [seccion.querySelector('.pe-flor-numero-objetivo').textContent, seccion.querySelector('.pe-flor-texto').textContent];
+  m.guardado = () => JSON.parse(almacen.datos['mtx.estado']).datos.PE.parteA;
+  m.parteA = () => app.leerEstado().datos.PE.parteA;
+  m.etapa = (n) => clicPE(app, seccion, botonesPE(m.formulario(), 'etapaPE', { 'data-etapa': String(n) })[0]);
+  m.botonEtapa = (n) => botonesPE(m.formulario(), 'etapaPE', { 'data-etapa': String(n) })[0];
+  m.marcar = (idFactor, marcada, tipo) => marcarCasillaPE(app, m.casillas().filter((n) => n.atributos['data-factor'] === String(idFactor))[0], marcada, tipo);
+  m.abrir = (idObjetivo) => m.clic('abrirFlorPE', { 'data-objetivo': String(idObjetivo) });
+  app.fijarEstado(estadoInicial);
+  app.Vista.renderFormulario('PE');
+  app.actualizarMatriz('PE');
+  return m;
+}
+// Lo que ve el estudiante al recargar la página: una aplicación nueva sobre el mismo almacén.
+function recargarObjetivosPE(m, respuesta) {
+  const registro = registroPE(respuesta === undefined ? true : respuesta);
+  const app = cargarAppObjetivosPE({ localStorage: m.almacen, confirm: registro.confirmar });
+  const documento = documentoGraficoPE();
+  app.contexto.document = documento;
+  app.fijarEstado(app.Persistencia.cargar());
+  app.Vista.renderFormulario('PE');
+  app.actualizarMatriz('PE');
+  return { app, registro, seccion: documento.getElementById('matriz-pe') };
+}
+
+prueba('X.155', 'Constantes de A8 y del FLOR y los ayudantes: el máximo, los textos, las columnas, las acciones, idDeTextoPE, posicionObjetivoPE, contieneIdPE y el texto de los avisos (CD116 a CD123)', (esperar) => {
+  // (a) El máximo de PA.22.
+  exactoPI(esperar, app11.MAXIMO_OBJETIVOS_ESTRATEGICOS_PE, 50, '(a) el máximo de objetivos estratégicos');
+  // (b) Los once textos, con el JSON escrito a mano.
+  exactoPI(esperar, JSON.stringify(app11.TEXTOS_OBJETIVOS_PE), '{"titulo":"Objetivo Estratégico","agregar":"+ Agregar objetivo estratégico","quitar":"− Quitar el último objetivo estratégico","analisis":"Análisis FLOR","eliminar":"Eliminar","maximo":"Se llegó al número máximo de Objetivos Estratégicos","repetido":"El texto está repetido.","volver":"Volver","todos":"Todos","ningunos":"Ningunos","marcas":"Marcas: "}', '(b) el JSON de los textos');
+  exactoPI(esperar, [Object.isFrozen(app11.TEXTOS_OBJETIVOS_PE), app11.TEXTOS_PE.confirmarEliminarObjetivo, app11.TEXTOS_OBJETIVOS_PE.quitar.charCodeAt(0)], [true, '¿Está seguro que desea eliminar el Objetivo?', 0x2212], '(b) congelado, la confirmación del libro y el signo menos de "−"');
+  // (c) Las cuatro columnas.
+  exactoPI(esperar, JSON.stringify(app11.COLUMNAS_FLOR_PE), '[{"clave":"fortalezas","hoja":"efi","titulo":"FORTALEZAS"},{"clave":"limitaciones","hoja":"efi","titulo":"LIMITACIONES"},{"clave":"oportunidades","hoja":"efe","titulo":"OPORTUNIDADES"},{"clave":"riesgos","hoja":"efe","titulo":"RIESGOS"}]', '(c) el JSON de las columnas');
+  exactoPI(esperar, [Object.isFrozen(app11.COLUMNAS_FLOR_PE)].concat(app11.COLUMNAS_FLOR_PE.map((c) => Object.isFrozen(c))), [true, true, true, true, true], '(c) el arreglo y las cuatro columnas están congelados');
+  // (d) Las acciones de los botones.
+  exactoPI(esperar, JSON.stringify(app11.ACCIONES_OBJETIVOS_PE), '{"agregarObjetivoPE":"agregar","quitarObjetivoPE":"quitar","eliminarObjetivoPE":"eliminar"}', '(d) el JSON de las acciones');
+  exactoPI(esperar, Object.isFrozen(app11.ACCIONES_OBJETIVOS_PE), true, '(d) las acciones están congeladas');
+  // (e) idDeTextoPE: el número solo si es un entero seguro mayor o igual que 1, escrito como número o como texto de dígitos sin ceros a la izquierda.
+  [['1', 1], ['12', 12], ['9007199254740991', 9007199254740991], [1, 1], [2, 2], [7, 7], [9007199254740991, 9007199254740991]].forEach(([entrada, salida]) => {
+    exactoPI(esperar, app11.idDeTextoPE(entrada), salida, '(e) idDeTextoPE de ' + JSON.stringify(entrada));
+  });
+  ['0', '01', '-1', '1.5', '1e3', '', ' 1', '1 ', '+1', '9007199254740993', 1.5, 0, -3, NaN, Infinity, 9007199254740993, null, undefined, true, [], ['1'], {}].forEach((entrada, k) => {
+    exactoPI(esperar, app11.idDeTextoPE(entrada), null, '(e) la entrada número ' + k + ' da null');
+  });
+  // (f) posicionObjetivoPE.
+  const parteF = baseFlorPE().datos.PE.parteA;
+  [[9, 0], [10, 1], [11, 2], [12, 3]].forEach(([id, posicion]) => exactoPI(esperar, app11.posicionObjetivoPE(parteF, id), posicion, '(f) la posición del objetivo ' + id));
+  [13, 0, 1, '9', '10', NaN, Infinity, -9, 9.5, null, undefined, true, [], {}].forEach((id, k) => {
+    exactoPI(esperar, app11.posicionObjetivoPE(parteF, id), -1, '(f) el id número ' + k + ' que no es de un objetivo da -1');
+  });
+  [undefined, null, 5, 'x', [], {}, { objetivosEstrategicos: 5 }, { objetivosEstrategicos: [null, 3, 'a'] }, { objetivosEstrategicos: [{ id: '9' }] }].forEach((pa, k) => {
+    exactoPI(esperar, app11.posicionObjetivoPE(pa, 9), -1, '(f) la Parte A dañada número ' + k + ' da -1');
+  });
+  [Infinity, -Infinity, NaN].forEach((id) => {
+    exactoPI(esperar, app11.posicionObjetivoPE({ objetivosEstrategicos: [{ id: Infinity }, { id: -Infinity }, { id: NaN }] }, id), -1, '(f) el id ' + String(id) + ' no finito da -1 aunque el renglón lo guarde');
+  });
+  exactoPI(esperar, app11.posicionObjetivoPE({ objetivosEstrategicos: [3, { id: 4 }, { id: 4 }] }, 4), 1, '(f) gana la primera posición válida');
+  // (g) contieneIdPE compara con igualdad estricta.
+  [[[1, 2, 3], 2, true], [[1, '2'], 2, false], [[], 1, false], [[NaN], NaN, false], [[1, 1], 1, true], [['a'], 'a', true]].forEach(([lista, id, esperado], k) => {
+    exactoPI(esperar, app11.contieneIdPE(lista, id), esperado, '(g) contieneIdPE, caso ' + k);
+  });
+  // (h) El texto de los avisos.
+  exactoPI(esperar, [app11.textoAvisoObjetivoPE({ codigo: 'sinDescripcion' }), app11.textoAvisoObjetivoPE({ codigo: 'textoRepetido' }), app11.textoAvisoObjetivoPE({ codigo: 'otro' })], ['Falta la descripción.', 'El texto está repetido.', 'otro'], '(h) los textos de los avisos');
+  [undefined, null, 5, 'x', [], {}, { codigo: 5 }].forEach((aviso, k) => {
+    exactoPI(esperar, app11.textoAvisoObjetivoPE(aviso), '', '(h) el aviso dañado número ' + k + ' da el texto vacío');
+  });
+});
+
+prueba('X.156', 'agregarObjetivoPE, escribirObjetivoPE y accionObjetivoPE: PA.22 en el Estado, con las confirmaciones, el máximo, las marcas que se descartan y los estados dañados (CD119)', (esperar) => {
+  const INVALIDOS = [undefined, null, 5, 'x', [], {}, { datos: 5 }, { datos: { PE: 5 } }, { datos: { PE: { parteA: 5 } } }, { datos: { PE: { parteA: { siguienteId: 1 } } } }];
+  const CONFIRMA = '¿Está seguro que desea eliminar el Objetivo?';
+  // (a) agregarObjetivoPE.
+  const base = baseFlorPE();
+  const mas = app11.agregarObjetivoPE(base);
+  exactoPI(esperar, [mas === base, listaObjPE(mas).length, listaObjPE(mas)[4], mas.datos.PE.parteA.siguienteId, listaObjPE(base).length, base.datos.PE.parteA.siguienteId], [false, 5, { id: 13, texto: '' }, 14, 4, 13], '(a) agregar un objetivo');
+  exactoPI(esperar, [0, 1, 2, 3].map((k) => listaObjPE(mas)[k] === listaObjPE(base)[k]), [true, true, true, true], '(a) los cuatro objetivos anteriores son los mismos objetos');
+  exactoPI(esperar, [mas.datos.PE.parteA.efi === base.datos.PE.parteA.efi, florPE(mas) === florPE(base), mas.datos.PE.parteA.objetivosGenerales === base.datos.PE.parteA.objetivosGenerales, mas.datos.PE.parteA.etapaActiva], [true, true, true, 8], '(a) lo que no cambia se comparte');
+  exactoPI(esperar, Object.keys(mas.datos.PE.parteA), Object.keys(base.datos.PE.parteA), '(a) las claves de la Parte A, en el mismo orden');
+  const con49 = conObjetivosPE(49);
+  const con50 = app11.agregarObjetivoPE(con49);
+  exactoPI(esperar, [listaObjPE(con50).length, listaObjPE(con50)[49], app11.agregarObjetivoPE(con50) === con50], [50, { id: 50, texto: '' }, true], '(a) el objetivo 50 y el máximo');
+  INVALIDOS.forEach((e, k) => esperar(app11.agregarObjetivoPE(e) === e, '(a) el estado inválido ' + k + ' devuelve el mismo objeto'));
+  [0, -1, 1.5, '5', NaN, null, undefined].forEach((id) => {
+    const e = baseFlorPE((pa) => { pa.siguienteId = id; });
+    esperar(app11.agregarObjetivoPE(e) === e, '(a) un siguienteId ' + String(id) + ' devuelve el mismo objeto');
+  });
+  sinMutarPE(esperar, base, () => app11.agregarObjetivoPE(base), '(a) agregar no modifica el estado recibido');
+  // (b) escribirObjetivoPE.
+  const TEXTO = 'Primera línea\nSegunda línea con "comillas" y d\'apóstrofe';
+  const escrito = app11.escribirObjetivoPE(base, 1, TEXTO);
+  exactoPI(esperar, [escrito === base, listaObjPE(escrito)[1], listaObjPE(escrito)[0] === listaObjPE(base)[0], listaObjPE(escrito)[2] === listaObjPE(base)[2], listaObjPE(base)[1].texto], [false, { id: 10, texto: TEXTO }, true, true, 'Mejorar la satisfacción de los clientes'], '(b) escribir en la posición 1');
+  exactoPI(esperar, listaObjPE(app11.escribirObjetivoPE(base, '2', '  X  '))[2], { id: 11, texto: '  X  ' }, '(b) la posición como texto de dígitos vale y el texto no se recorta');
+  exactoPI(esperar, listaObjPE(app11.escribirObjetivoPE(base, 0, ''))[0], { id: 9, texto: '' }, '(b) escribir el texto vacío');
+  const igualTexto = app11.escribirObjetivoPE(base, 1, 'Mejorar la satisfacción de los clientes');
+  exactoPI(esperar, [igualTexto !== base, JSON.stringify(igualTexto) === JSON.stringify(base)], [true, true], '(b) escribir el mismo texto da un estado nuevo con el mismo JSON');
+  exactoPI(esperar, [escrito.datos.PE.parteA.objetivosGenerales === base.datos.PE.parteA.objetivosGenerales, florPE(escrito) === florPE(base), escrito.datos.PE.parteA.siguienteId], [true, true, 13], '(b) lo que no cambia se comparte');
+  [-1, 4, '04', '', 1.5, null, 'x', undefined, NaN, '1.0', [], {}].forEach((posicion, k) => {
+    esperar(app11.escribirObjetivoPE(base, posicion, 'X') === base, '(b) la posición inválida número ' + k + ' devuelve base');
+  });
+  [5, null, undefined, {}, [], true, ['a']].forEach((valor, k) => {
+    esperar(app11.escribirObjetivoPE(base, 0, valor) === base, '(b) el valor que no es un texto número ' + k + ' devuelve base');
+  });
+  INVALIDOS.forEach((e, k) => esperar(app11.escribirObjetivoPE(e, 0, 'X') === e, '(b) el estado inválido ' + k + ' devuelve el mismo objeto'));
+  sinMutarPE(esperar, base, () => app11.escribirObjetivoPE(base, 1, TEXTO), '(b) escribir no modifica el estado recibido');
+  // (c) PA.22 completo.
+  const textosDe = (estado) => listaObjPE(estado).map((o) => o.texto);
+  let e = limpioA8PE();
+  const regVacio = registroPE(true);
+  const vacio = app11.accionObjetivoPE(e, 'quitar', {}, regVacio.confirmar);
+  exactoPI(esperar, [vacio.resultado, vacio.estado === e, regVacio.mensajes.length], ['sinElementos', true, 0], '(c) quitar sin objetivos');
+  for (let k = 0; k < 4; k++) {
+    const s = app11.accionObjetivoPE(e, 'agregar', {}, registroPE(true).confirmar);
+    exactoPI(esperar, [s.resultado, s.estado !== e], ['agregado', true], '(c) agregar el objetivo ' + (k + 1));
+    e = app11.escribirObjetivoPE(s.estado, k, 'OE' + (k + 1));
+  }
+  exactoPI(esperar, [listaObjPE(e), e.datos.PE.parteA.siguienteId], [[{ id: 1, texto: 'OE1' }, { id: 2, texto: 'OE2' }, { id: 3, texto: 'OE3' }, { id: 4, texto: 'OE4' }], 5], '(c) los cuatro objetivos');
+  const regNo = registroPE(false);
+  const cancelado = app11.accionObjetivoPE(e, 'quitar', {}, regNo.confirmar);
+  exactoPI(esperar, [cancelado.resultado, cancelado.estado === e, regNo.mensajes], ['cancelado', true, [CONFIRMA]], '(c) quitar cancelado');
+  const regSi = registroPE(true);
+  const quitado = app11.accionObjetivoPE(e, 'quitar', {}, regSi.confirmar);
+  exactoPI(esperar, [quitado.resultado, textosDe(quitado.estado), regSi.mensajes], ['quitado', ['OE1', 'OE2', 'OE3'], [CONFIRMA]], '(c) quitar confirmado');
+  let e2 = app11.accionObjetivoPE(quitado.estado, 'agregar', {}, registroPE(true).confirmar).estado;
+  e2 = app11.escribirObjetivoPE(e2, 3, 'OE4');
+  exactoPI(esperar, [listaObjPE(e2), e2.datos.PE.parteA.siguienteId], [[{ id: 1, texto: 'OE1' }, { id: 2, texto: 'OE2' }, { id: 3, texto: 'OE3' }, { id: 5, texto: 'OE4' }], 6], '(c) el id 4 no se reutiliza');
+  const regElimNo = registroPE(false);
+  const elimNo = app11.accionObjetivoPE(e2, 'eliminar', { indice: '1' }, regElimNo.confirmar);
+  exactoPI(esperar, [elimNo.resultado, elimNo.estado === e2], ['cancelado', true], '(c) eliminar cancelado');
+  const elimSi = app11.accionObjetivoPE(e2, 'eliminar', { indice: '1' }, registroPE(true).confirmar);
+  exactoPI(esperar, [elimSi.resultado, textosDe(elimSi.estado), listaObjPE(elimSi.estado).map((o) => o.id)], ['quitado', ['OE1', 'OE3', 'OE4'], [1, 3, 5]], '(c) eliminar confirmado');
+  const eC = elimSi.estado;
+  // (d) Los resultados que no cambian nada, sobre el estado final de (c) (tres objetivos).
+  ['', 'x', 'agregarObjetivoPE', null, undefined, 5, 'constructor', '__proto__', 'toString', 'hasOwnProperty', 'borrar'].forEach((accion, k) => {
+    const reg = registroPE(true);
+    const s = app11.accionObjetivoPE(eC, accion, { indice: 0 }, reg.confirmar);
+    exactoPI(esperar, [s.resultado, s.estado === eC, reg.mensajes.length], ['desconocida', true, 0], '(d) la acción desconocida número ' + k);
+  });
+  [-1, 4, 99, '04', '', 1.5, null, undefined, 'x', NaN, {}].forEach((indice, k) => {
+    const reg = registroPE(true);
+    const s = app11.accionObjetivoPE(eC, 'eliminar', { indice }, reg.confirmar);
+    exactoPI(esperar, [s.resultado, s.estado === eC, reg.mensajes.length], ['desconocida', true, 0], '(d) el índice inválido número ' + k);
+  });
+  [undefined, null, 5, 'x', {}].forEach((argumentos, k) => {
+    const s = app11.accionObjetivoPE(eC, 'eliminar', argumentos, () => true);
+    exactoPI(esperar, [s.resultado, s.estado === eC], ['desconocida', true], '(d) los argumentos inválidos número ' + k);
+  });
+  [1, 'sí', {}, [], 'true', undefined, null].forEach((respuesta, k) => {
+    const s = app11.accionObjetivoPE(eC, 'quitar', {}, () => respuesta);
+    exactoPI(esperar, [s.resultado, s.estado === eC], ['cancelado', true], '(d) una confirmación que no es true número ' + k);
+  });
+  [undefined, null, 5, 'x', {}, true].forEach((confirmar, k) => {
+    const s = app11.accionObjetivoPE(eC, 'eliminar', { indice: 0 }, confirmar);
+    exactoPI(esperar, [s.resultado, s.estado === eC], ['cancelado', true], '(d) una confirmación que no es una función número ' + k);
+  });
+  INVALIDOS.forEach((estado, k) => {
+    ['agregar', 'quitar', 'eliminar'].forEach((accion) => {
+      const s = app11.accionObjetivoPE(estado, accion, { indice: 0 }, () => true);
+      exactoPI(esperar, [s.resultado, s.estado === estado], ['desconocida', true], '(d) el estado inválido ' + k + ' con ' + accion);
+    });
+  });
+  ['Agregar', 'AGREGAR', ' agregar', 'Quitar', 'QUITAR', 'Eliminar', 'ELIMINAR'].forEach((accion, k) => {
+    const s = app11.accionObjetivoPE(eC, accion, { indice: 0 }, () => true);
+    exactoPI(esperar, [s.resultado, s.estado === eC], ['desconocida', true], '(d) la acción con otras mayúsculas número ' + k);
+  });
+  const sinObjetivosPE = limpioA8PE();
+  [['otra', {}], ['Agregar', {}], ['eliminar', { indice: 0 }], ['constructor', {}]].forEach(([accion, argumentos], k) => {
+    const s = app11.accionObjetivoPE(sinObjetivosPE, accion, argumentos, () => true);
+    exactoPI(esperar, [s.resultado, s.estado === sinObjetivosPE], ['desconocida', true], '(d) sin objetivos la acción no válida número ' + k + ' sigue siendo desconocida');
+  });
+  const sinObjetivosQuitar = app11.accionObjetivoPE(sinObjetivosPE, 'quitar', {}, () => true);
+  exactoPI(esperar, [sinObjetivosQuitar.resultado, sinObjetivosQuitar.estado === sinObjetivosPE], ['sinElementos', true], '(d) quitar sin objetivos da sinElementos');
+  [0, 1.5, -1, NaN].forEach((siguiente, k) => {
+    const roto = conObjetivosPE(2, (pa) => { pa.siguienteId = siguiente; });
+    const s = app11.accionObjetivoPE(roto, 'agregar', {}, () => true);
+    exactoPI(esperar, [s.resultado, s.estado === roto, listaObjPE(s.estado).length], ['desconocida', true, 2], '(d) agregar con el siguienteId inválido número ' + k + ' no cambia nada');
+  });
+  // (e) El máximo.
+  const a50 = app11.accionObjetivoPE(con49, 'agregar', {});
+  exactoPI(esperar, [a50.resultado, listaObjPE(a50.estado).length], ['agregado', 50], '(e) con 49 objetivos se agrega el 50');
+  const aMax = app11.accionObjetivoPE(a50.estado, 'agregar', {});
+  exactoPI(esperar, [aMax.resultado, aMax.estado === a50.estado], ['maximo', true], '(e) con 50 objetivos da maximo');
+  const registroMax = registroPE(true);
+  const aMaxPregunta = app11.accionObjetivoPE(a50.estado, 'agregar', {}, registroMax.confirmar);
+  exactoPI(esperar, [aMaxPregunta.resultado, registroMax.mensajes.length], ['maximo', 0], '(e) con 50 objetivos "+" no pide ninguna confirmación');
+  const q49 = app11.accionObjetivoPE(a50.estado, 'quitar', {}, () => true);
+  exactoPI(esperar, [q49.resultado, listaObjPE(q49.estado).length, app11.accionObjetivoPE(q49.estado, 'agregar', {}).resultado], ['quitado', 49, 'agregado'], '(e) quitar y volver a agregar');
+  // (f) Quitar descarta las marcas del objetivo y no toca las de los demás.
+  const conTablas = baseFlorPE((pa) => {
+    pa.alineamientos = { '9': [20], '10': [21], '12': [22] };
+    pa.alineamientosGenerales = { '9': [30], '11': [31], '12': [32] };
+    pa.adnMision = [{ id: 20, texto: 'AM1', respuesta: '' }, { id: 21, texto: 'AM2', respuesta: '' }, { id: 22, texto: 'AM3', respuesta: '' }];
+    pa.objetivosGenerales = [{ id: 30, texto: 'G1' }, { id: 31, texto: 'G2' }, { id: 32, texto: 'G3' }];
+    pa.siguienteId = 33;
+  });
+  const sinOE1 = app11.accionObjetivoPE(conTablas, 'eliminar', { indice: 0 }, () => true).estado;
+  const pSin = sinOE1.datos.PE.parteA;
+  exactoPI(esperar, [listaObjPE(sinOE1).map((o) => o.id), pSin.flor, pSin.alineamientos, pSin.alineamientosGenerales], [[10, 11, 12], { '10': [2, 7], '12': [3] }, { '10': [21], '12': [22] }, { '11': [31], '12': [32] }], '(f) eliminar la posición 0 descarta sus marcas');
+  exactoPI(esperar, [pSin.objetivosGenerales === conTablas.datos.PE.parteA.objetivosGenerales, pSin.adnMision === conTablas.datos.PE.parteA.adnMision, pSin.efi === conTablas.datos.PE.parteA.efi], [true, true, true], '(f) lo que no cambia se comparte');
+  const sinUlt = app11.accionObjetivoPE(conTablas, 'quitar', {}, () => true).estado;
+  const pUlt = sinUlt.datos.PE.parteA;
+  exactoPI(esperar, [listaObjPE(sinUlt).map((o) => o.id), pUlt.flor, pUlt.alineamientos, pUlt.alineamientosGenerales], [[9, 10, 11], { '9': [1, 4, 5, 6, 7], '10': [2, 7] }, { '9': [20], '10': [21] }, { '9': [30], '11': [31] }], '(f) quitar el último descarta sus marcas');
+  // (g) Independencia y pureza.
+  const conGenerales = conObjetivosPE(2, (pa) => { pa.objetivosGenerales = [{ id: 10, texto: 'General uno' }]; pa.siguienteId = 11; });
+  const generalesAntes = JSON.stringify(conGenerales.datos.PE.parteA.objetivosGenerales);
+  exactoPI(esperar, JSON.stringify(app11.escribirObjetivoPE(conGenerales, 0, 'Cambiado').datos.PE.parteA.objetivosGenerales), generalesAntes, '(g) escribir un objetivo estratégico no cambia los generales');
+  sinMutarPE(esperar, con49, () => app11.accionObjetivoPE(con49, 'agregar', {}), '(g) agregar por la acción no modifica el estado recibido');
+  sinMutarPE(esperar, conTablas, () => app11.accionObjetivoPE(conTablas, 'eliminar', { indice: 0 }, () => true), '(g) eliminar por la acción no modifica el estado recibido');
+});
+
+prueba('X.157', 'idsListadosFlorPE, crucesDeObjetivoPE, marcarFlorPE y marcarTodosFlorPE: las marcas del FLOR de PA.23 y PA.24 en el Estado, con las ocultas, los límites y los estados dañados (CD122)', (esperar) => {
+  const base = baseFlorPE();
+  const parteBase = base.datos.PE.parteA;
+  const INVALIDOS = [undefined, null, 5, 'x', [], {}, { datos: 5 }, { datos: { PE: { parteA: 5 } } }, { datos: { PE: { parteA: { siguienteId: 1 } } } }];
+  const cuentas = (estado) => app11.evaluarPE(estado).flor.map((f) => f.cuentaMarcas);
+  const parteDe = (extra) => baseFlorPE(extra).datos.PE.parteA;
+  // (a) idsListadosFlorPE.
+  exactoPI(esperar, app11.idsListadosFlorPE(parteBase), [1, 2, 5, 3, 4, 7, 6, 8], '(a) los ids listados, en el orden de las cuatro columnas');
+  exactoPI(esperar, app11.idsListadosFlorPE(parteDe((pa) => { pa.efi.factores[4].clasificacion = ''; })), [1, 2, 3, 4, 7, 6, 8], '(a) un factor sin clasificación no se lista');
+  exactoPI(esperar, app11.idsListadosFlorPE(parteDe((pa) => { pa.efi.factores[3].clasificacion = '2.5'; })), [1, 2, 4, 5, 3, 7, 6, 8], '(a) con 2.5 exacto pasa a FORTALEZAS: el corte es fijo');
+  exactoPI(esperar, app11.idsListadosFlorPE(parteDe((pa) => { pa.efi.factores[1].id = NaN; })), [1, 5, 3, 4, 7, 6, 8], '(a) un id que no es un número finito no entra');
+  exactoPI(esperar, app11.idsListadosFlorPE(modificarPE((pa) => { pa.etapaActiva = 8; })), [], '(a) con el EFI y el EFE vacíos no hay ninguno');
+  [undefined, null, 5, 'x', [], {}, { efi: 5, efe: 'a' }].forEach((pa, k) => {
+    let salida = 'sin asignar';
+    const error = lanzaPE(() => { salida = app11.idsListadosFlorPE(pa); });
+    exactoPI(esperar, [error, salida], [null, []], '(a) la Parte A dañada número ' + k + ' no lanza y da []');
+  });
+  // (b) crucesDeObjetivoPE.
+  [[9, [1, 4, 5, 6, 7]], [10, [2, 7]], [11, []], [12, [3]], [99, []]].forEach(([id, esperado]) => exactoPI(esperar, app11.crucesDeObjetivoPE(parteBase, id), esperado, '(b) las marcas del objetivo ' + id));
+  esperar(app11.crucesDeObjetivoPE(parteBase, 9) === parteBase.flor['9'], '(b) para el 9 devuelve la propia lista guardada');
+  exactoPI(esperar, [app11.crucesDeObjetivoPE({ flor: { '9': 'x' } }, 9), app11.crucesDeObjetivoPE({ flor: 5 }, 9), app11.crucesDeObjetivoPE({}, 9)], [[], [], []], '(b) una llave que no guarda un arreglo, una flor dañada y una Parte A vacía dan []');
+  // (c) tablaConLlavePE.
+  const tabla = { '9': [1], '10': [2] };
+  const t1 = app11.tablaConLlavePE(tabla, '10', [7]);
+  const t2 = app11.tablaConLlavePE(tabla, '12', [3]);
+  exactoPI(esperar, [JSON.stringify(t1), JSON.stringify(t2), t1['9'] === tabla['9'], t2['9'] === tabla['9'], t2['10'] === tabla['10'], JSON.stringify(tabla)], ['{"9":[1],"10":[7]}', '{"9":[1],"10":[2],"12":[3]}', true, true, true, '{"9":[1],"10":[2]}'], '(c) la tabla nueva y la recibida intacta');
+  const descriptores = (objeto, llave) => { const d = Object.getOwnPropertyDescriptor(objeto, llave); return [d.enumerable, d.writable, d.configurable]; };
+  exactoPI(esperar, [descriptores(t1, '9'), descriptores(t1, '10'), descriptores(t2, '9'), descriptores(t2, '12'), Object.keys(t2)], [[true, true, true], [true, true, true], [true, true, true], [true, true, true], ['9', '10', '12']], '(c) las llaves son propias, enumerables, escribibles y configurables');
+  const origenProto = JSON.parse('{"__proto__":[1],"9":[2]}');
+  const tProto1 = app11.tablaConLlavePE(origenProto, '__proto__', [5]);
+  const tProto2 = app11.tablaConLlavePE({ '9': [2] }, '__proto__', [6]);
+  exactoPI(esperar, [Object.keys(tProto1), Array.isArray(Object.getPrototypeOf(tProto1)), Object.getOwnPropertyDescriptor(tProto1, '__proto__').value, Object.keys(tProto2), Array.isArray(Object.getPrototypeOf(tProto2)), Object.getOwnPropertyDescriptor(tProto2, '__proto__').value], [['9', '__proto__'], false, [5], ['9', '__proto__'], false, [6]], '(c) una llave __proto__ es propia y no cambia el prototipo');
+  exactoPI(esperar, [Object.keys(app11.tablaConLlavePE({ b: [1], a: [2] }, 'c', [3])), Object.keys(app11.tablaConLlavePE({ b: [1], a: [2] }, 'a', [3]))], [['b', 'a', 'c'], ['b', 'a']], '(c) la llave nueva va al final y la reemplazada conserva su lugar');
+  // (d) marcarFlorPE: marcar X3 en OE2, como en PA.23.
+  const m1 = app11.marcarFlorPE(base, 10, 8, true);
+  exactoPI(esperar, [m1 !== base, florPE(m1), florPE(base)['10']], [true, { '9': [1, 4, 5, 6, 7], '10': [2, 7, 8], '12': [3] }, [2, 7]], '(d) marcar X3 en OE2');
+  esperar(florPE(m1)['9'] === florPE(base)['9'] && florPE(m1)['12'] === florPE(base)['12'], '(d) las listas de los objetivos 9 y 12 son las mismas');
+  exactoPI(esperar, [m1.datos.PE.parteA.efi === parteBase.efi, m1.datos.PE.parteA.objetivosEstrategicos === parteBase.objetivosEstrategicos, m1.datos.PE.parteA.siguienteId, Object.keys(m1.datos.PE.parteA)], [true, true, 13, Object.keys(parteBase)], '(d) lo que no cambia se comparte');
+  exactoPI(esperar, [cuentas(base), cuentas(m1)], [[5, 2, 0, 1], [5, 3, 0, 1]], '(d) las cuentas de marcas antes y después');
+  // (e) Desmarcar y los casos sin cambio.
+  exactoPI(esperar, florPE(app11.marcarFlorPE(base, 10, 7, false))['10'], [2], '(e) desmarcar X2 en OE2');
+  exactoPI(esperar, florPE(app11.marcarFlorPE(base, 12, 3, false)), { '9': [1, 4, 5, 6, 7], '10': [2, 7], '12': [] }, '(e) desmarcar deja la llave con la lista vacía');
+  exactoPI(esperar, florPE(app11.marcarFlorPE(base, 11, 1, true)), { '9': [1, 4, 5, 6, 7], '10': [2, 7], '11': [1], '12': [3] }, '(e) marcar en un objetivo sin llave la crea');
+  [[10, 2, true], [10, 8, false], [11, 1, false], [9, 3, false]].forEach(([o, f, marcada]) => esperar(app11.marcarFlorPE(base, o, f, marcada) === base, '(e) (' + o + ', ' + f + ', ' + marcada + ') ya está como se pide y devuelve base'));
+  const conRepetida = baseFlorPE((pa) => { pa.flor['9'] = [1, 1, 4]; });
+  exactoPI(esperar, florPE(app11.marcarFlorPE(conRepetida, 9, 1, false))['9'], [4], '(e) desmarcar quita todas las apariciones');
+  const marcarRepetida = app11.marcarFlorPE(conRepetida, 9, 4, true);
+  exactoPI(esperar, [marcarRepetida === conRepetida, florPE(conRepetida)['9']], [true, [1, 1, 4]], '(e) marcar lo ya marcado devuelve el mismo estado');
+  // (f) Lo que no se acepta devuelve el mismo objeto.
+  [99, '9', 0, -1, NaN, Infinity, null, undefined, true, [], {}].forEach((objetivo, k) => esperar(app11.marcarFlorPE(base, objetivo, 1, true) === base, '(f) el objetivo inválido número ' + k));
+  [99, '1', 0, -1, NaN, Infinity, null, undefined, true, [], {}, 9].forEach((factor, k) => esperar(app11.marcarFlorPE(base, 9, factor, true) === base, '(f) el factor inválido número ' + k));
+  [1, 0, 'true', 'false', null, undefined, {}, []].forEach((marcada, k) => esperar(app11.marcarFlorPE(base, 9, 2, marcada) === base, '(f) la marca que no es booleano número ' + k));
+  INVALIDOS.forEach((estado, k) => {
+    esperar(app11.marcarFlorPE(estado, 9, 1, true) === estado, '(f) marcarFlorPE con el estado inválido ' + k);
+    esperar(app11.marcarTodosFlorPE(estado, 9, true) === estado, '(f) marcarTodosFlorPE con el estado inválido ' + k);
+  });
+  sinMutarPE(esperar, base, () => {
+    app11.marcarFlorPE(base, 10, 8, true);
+    app11.marcarFlorPE(base, 9, 1, false);
+    app11.marcarTodosFlorPE(base, 11, true);
+    app11.marcarTodosFlorPE(base, 9, false);
+  }, '(f) las cuatro llamadas no modifican base');
+  // (g) Las marcas ocultas (PA.24, caso 2).
+  const sinClas = baseFlorPE((pa) => { pa.efi.factores[4].clasificacion = ''; });
+  exactoPI(esperar, cuentas(sinClas), [4, 2, 0, 1], '(g) la marca oculta del id 5 no cuenta');
+  esperar(app11.marcarFlorPE(sinClas, 9, 5, false) === sinClas && app11.marcarFlorPE(sinClas, 10, 5, true) === sinClas, '(g) una variable que no se lista no se marca ni se desmarca');
+  exactoPI(esperar, florPE(app11.marcarFlorPE(sinClas, 9, 1, false))['9'], [4, 5, 6, 7], '(g) desmarcar conserva la marca oculta');
+  // (h) "Todos" y "Ningunos".
+  const t3 = app11.marcarTodosFlorPE(base, 11, true);
+  exactoPI(esperar, [florPE(t3)['11'], cuentas(t3)], [[1, 2, 5, 3, 4, 7, 6, 8], [5, 2, 8, 1]], '(h) "Todos" en OE3');
+  esperar(['9', '10', '12'].every((k) => florPE(t3)[k] === florPE(base)[k]), '(h) las listas de los otros objetivos son las mismas');
+  const t4 = app11.marcarTodosFlorPE(t3, 11, false);
+  exactoPI(esperar, [florPE(t4)['11'], cuentas(t4)], [[], [5, 2, 0, 1]], '(h) "Ningunos" deja la llave con la lista vacía');
+  exactoPI(esperar, florPE(app11.marcarTodosFlorPE(base, 9, true))['9'], [1, 4, 5, 6, 7, 2, 3, 8], '(h) "Todos" agrega solo las que faltan');
+  exactoPI(esperar, florPE(app11.marcarTodosFlorPE(base, 9, false))['9'], [], '(h) "Ningunos" en OE1');
+  exactoPI(esperar, [florPE(app11.marcarTodosFlorPE(sinClas, 9, false))['9'], florPE(app11.marcarTodosFlorPE(sinClas, 9, true))['9']], [[5], [1, 4, 5, 6, 7, 2, 3, 8]], '(h) con una marca oculta');
+  esperar(app11.marcarTodosFlorPE(t3, 11, true) === t3, '(h) "Todos" con todo marcado devuelve el mismo estado');
+  esperar(app11.marcarTodosFlorPE(base, 11, false) === base, '(h) "Ningunos" sin marcas devuelve el mismo estado');
+  esperar(app11.marcarTodosFlorPE(t4, 11, false) === t4, '(h) "Ningunos" otra vez devuelve el mismo estado');
+  [[99, true], ['9', true], [null, false]].forEach(([objetivo, marcar]) => esperar(app11.marcarTodosFlorPE(base, objetivo, marcar) === base, '(h) el objetivo ' + String(objetivo) + ' no existe'));
+  [1, 'true', undefined].forEach((marcar) => esperar(app11.marcarTodosFlorPE(base, 9, marcar) === base, '(h) marcar ' + String(marcar) + ' no es un booleano'));
+  const unaSola = baseFlorPE((pa) => { pa.efi.factores = [pa.efi.factores[0]]; pa.efe.factores = []; });
+  exactoPI(esperar, [app11.idsListadosFlorPE(unaSola.datos.PE.parteA), florPE(app11.marcarTodosFlorPE(unaSola, 11, true))['11'], florPE(app11.marcarTodosFlorPE(unaSola, 10, true))['10'], florPE(app11.marcarTodosFlorPE(unaSola, 9, false))['9'], app11.marcarTodosFlorPE(unaSola, 9, true) === unaSola], [[1], [1], [2, 7, 1], [4, 5, 6, 7], true], '(h) con una sola variable listada');
+  const primeraOculta = baseFlorPE((pa) => { pa.efi.factores[0].clasificacion = ''; });
+  exactoPI(esperar, [florPE(app11.marcarTodosFlorPE(primeraOculta, 9, false))['9'], florPE(app11.marcarTodosFlorPE(primeraOculta, 9, true))['9']], [[1], [1, 4, 5, 6, 7, 2, 3, 8]], '(h) la marca oculta es la primera de la lista');
+  const sinVariables = conParteAPE(modificarPE((pa) => { pa.objetivosEstrategicos = [{ id: 1, texto: 'A' }]; pa.siguienteId = 2; pa.etapaActiva = 8; }));
+  esperar(app11.marcarTodosFlorPE(sinVariables, 1, true) === sinVariables && app11.marcarTodosFlorPE(sinVariables, 1, false) === sinVariables, '(h) sin variables listadas no cambia nada');
+  // (i) Las marcas siguen al factor y no a su número (E15 y PA.24, caso 3).
+  const quitado = app11.quitarElemento(base, 'factorEFI', 4);
+  exactoPI(esperar, [florPE(quitado), cuentas(quitado), app11.idsListadosFlorPE(quitado.datos.PE.parteA)], [{ '9': [1, 4, 6, 7], '10': [2, 7], '12': [3] }, [4, 2, 0, 1], [1, 2, 3, 4, 7, 6, 8]], '(i) quitar el factor de id 5');
+  const paNuevo = JSON.parse(JSON.stringify(quitado.datos.PE.parteA));
+  paNuevo.efi.factores.push(facPE(13, 'Factor nuevo', '0.1', '4'));
+  paNuevo.efi.votos = [];
+  paNuevo.siguienteId = 14;
+  const nuevoFactor = conParteAPE(paNuevo);
+  exactoPI(esperar, [cuentas(nuevoFactor), app11.idsListadosFlorPE(paNuevo), app11.crucesDeObjetivoPE(paNuevo, 9)], [[4, 2, 0, 1], [1, 2, 13, 3, 4, 7, 6, 8], [1, 4, 6, 7]], '(i) el factor nuevo aparece sin marca y no hereda la del quitado');
+});
+
+prueba('X.158', 'modeloObjetivosPE y modeloFlorPE: la forma plana de la lista y de la hoja del FLOR, los avisos, los textos, las marcas y la tolerancia a entradas dañadas (CD120 y CD121)', (esperar) => {
+  const avisosDe = (estado) => app11.evaluarPE(estado).advertencias.objetivosEstrategicos;
+  const modeloLista = (estado) => app11.modeloObjetivosPE(estado.datos.PE.parteA, avisosDe(estado));
+  const modeloHoja = (estado, id) => app11.modeloFlorPE(estado.datos.PE.parteA, app11.evaluarPE(estado), id);
+  const base = baseFlorPE();
+  // (a) La lista de la base.
+  exactoPI(esperar, JSON.stringify(modeloLista(base)), '{"cuenta":4,"maximo":50,"encabezado":"Objetivo Estratégico (4)","puedeQuitar":true,"renglones":[{"numero":1,"id":9,"texto":"Aumentar la participación de mercado","avisos":[]},{"numero":2,"id":10,"texto":"Mejorar la satisfacción de los clientes","avisos":[]},{"numero":3,"id":11,"texto":"Optimizar los procesos internos","avisos":[]},{"numero":4,"id":12,"texto":"Fortalecer la liquidez de la institución","avisos":[]}]}', '(a) el modelo de la lista de la base');
+  // (b) La lista vacía.
+  exactoPI(esperar, JSON.stringify(modeloLista(limpioA8PE())), '{"cuenta":0,"maximo":50,"encabezado":"Objetivo Estratégico (0)","puedeQuitar":false,"renglones":[]}', '(b) el modelo de la lista vacía');
+  // (c) Los avisos en su renglón.
+  const conAvisos = conObjetivosPE(4, (pa) => { pa.objetivosEstrategicos[1].texto = ''; pa.objetivosEstrategicos[2].texto = '  optimizar los procesos internos '; pa.objetivosEstrategicos[3].texto = 'Optimizar los procesos internos'; });
+  exactoPI(esperar, modeloLista(conAvisos).renglones.map((r) => [r.numero, r.id, r.texto, r.avisos]), [[1, 1, 'O1', []], [2, 2, '', [{ nivel: 'advertencia', texto: 'Falta la descripción.' }]], [3, 3, '  optimizar los procesos internos ', [{ nivel: 'advertencia', texto: 'El texto está repetido.' }]], [4, 4, 'Optimizar los procesos internos', [{ nivel: 'advertencia', texto: 'El texto está repetido.' }]]], '(c) cada aviso aparece en su renglón');
+  // (d) Un texto de solo espacios cuenta como sin descripción.
+  const soloEspacio = conObjetivosPE(2, (pa) => { pa.objetivosEstrategicos[0].texto = '   '; });
+  exactoPI(esperar, modeloLista(soloEspacio).renglones.map((r) => r.avisos.length), [1, 0], '(d) la cantidad de avisos de cada renglón');
+  // (e) modeloObjetivosPE no lanza con ninguna entrada.
+  const VACIO = '{"cuenta":0,"maximo":50,"encabezado":"Objetivo Estratégico (0)","puedeQuitar":false,"renglones":[]}';
+  [[undefined, undefined], [null, null], [5, 'x'], [[], {}], [{}, []], [{ objetivosEstrategicos: 5 }, [1]]].forEach(([pa, avisos], k) => {
+    let salida;
+    const error = lanzaPE(() => { salida = JSON.stringify(app11.modeloObjetivosPE(pa, avisos)); });
+    exactoPI(esperar, [error, salida], [null, VACIO], '(e) el par dañado número ' + k + ' da la lista vacía');
+  });
+  let salidaE2;
+  const errorE2 = lanzaPE(() => { salidaE2 = JSON.stringify(app11.modeloObjetivosPE({ objetivosEstrategicos: [null, 5, 'a', {}] }, [null, 5, { indice: 'x' }])); });
+  exactoPI(esperar, [errorE2, salidaE2], [null, '{"cuenta":4,"maximo":50,"encabezado":"Objetivo Estratégico (4)","puedeQuitar":true,"renglones":[{"numero":1,"id":null,"texto":"","avisos":[]},{"numero":2,"id":null,"texto":"","avisos":[]},{"numero":3,"id":null,"texto":"","avisos":[]},{"numero":4,"id":null,"texto":"","avisos":[]}]}'], '(e) cuatro renglones dañados');
+  let salidaE3;
+  const errorE3 = lanzaPE(() => { salidaE3 = JSON.stringify(app11.modeloObjetivosPE({ objetivosEstrategicos: [{ id: '3', texto: 7 }] }, [{ indice: 0, nivel: 'advertencia', codigo: 'sinDescripcion' }])); });
+  exactoPI(esperar, [errorE3, salidaE3], [null, '{"cuenta":1,"maximo":50,"encabezado":"Objetivo Estratégico (1)","puedeQuitar":true,"renglones":[{"numero":1,"id":null,"texto":"","avisos":[{"nivel":"advertencia","texto":"Falta la descripción."}]}]}'], '(e) un id que no es un número finito sale null y un texto que no es un texto sale vacío');
+  exactoPI(esperar, [app11.modeloObjetivosPE({ objetivosEstrategicos: [{ id: 1, texto: 'a' }] }, [{ codigo: 'sinDescripcion', nivel: 'advertencia', indice: '0' }]).renglones[0].avisos, app11.modeloObjetivosPE({ objetivosEstrategicos: [{ id: 1, texto: 'a' }] }, [{ codigo: 'sinDescripcion', nivel: 'advertencia', indice: 0 }]).renglones[0].avisos.length], [[], 1], '(e) un aviso solo cae en el renglón cuya posición es exactamente la suya');
+  // (f) La hoja del FLOR de OE1 (PA.23).
+  const hoja1 = modeloHoja(base, 9);
+  exactoPI(esperar, [hoja1.id, hoja1.numero, hoja1.texto, hoja1.textoMostrado, hoja1.marcas, hoja1.textoMarcas], [9, 1, 'Aumentar la participación de mercado', 'Aumentar la participación de mercado', 5, 'Marcas: 5'], '(f) los datos de la hoja de OE1');
+  const resumen = (hoja) => hoja.columnas.map((c) => [c.clave, c.titulo, c.cuenta, c.variables.map((v) => [v.numero, v.id, v.texto, v.marcada, v.puedeMarcar])]);
+  exactoPI(esperar, JSON.stringify(resumen(hoja1)), '[["fortalezas","FORTALEZAS (3)",3,[[1,1,"Personal capacitado",true,true],[2,2,"Marca reconocida",false,true],[5,5,"Buena ubicación",true,true]]],["limitaciones","LIMITACIONES (2)",2,[[3,3,"Procesos lentos",false,true],[4,4,"Poca liquidez",true,true]]],["oportunidades","OPORTUNIDADES (1)",1,[[2,7,"Demanda creciente",true,true]]],["riesgos","RIESGOS (2)",2,[[1,6,"Competencia agresiva",true,true],[3,8,"Regulación nueva",false,true]]]]', '(f) las cuatro columnas de la hoja de OE1');
+  exactoPI(esperar, [Object.keys(hoja1), Object.keys(hoja1.columnas[0]), Object.keys(hoja1.columnas[0].variables[0])], [['id', 'numero', 'texto', 'textoMostrado', 'marcas', 'textoMarcas', 'columnas'], ['clave', 'titulo', 'cuenta', 'variables'], ['numero', 'id', 'descripcion', 'texto', 'marcada', 'puedeMarcar']], '(f) el orden de las claves del modelo');
+  exactoPI(esperar, hoja1.columnas[0].variables.map((v) => v.descripcion), ['Personal capacitado', 'Marca reconocida', 'Buena ubicación'], '(f) la descripción de cada variable');
+  // (g) Las marcas visibles de los cuatro objetivos.
+  exactoPI(esperar, [9, 10, 11, 12].map((id) => modeloHoja(base, id).marcas), [5, 2, 0, 1], '(g) las marcas visibles');
+  const idsMarcados = (hoja) => hoja.columnas.map((c) => c.variables.filter((v) => v.marcada).map((v) => v.id));
+  exactoPI(esperar, [idsMarcados(modeloHoja(base, 10)), idsMarcados(modeloHoja(base, 12)), idsMarcados(modeloHoja(base, 11)), modeloHoja(base, 11).numero, modeloHoja(base, 12).numero], [[[2], [], [7], []], [[], [3], [], []], [[], [], [], []], 3, 4], '(g) las variables marcadas de los objetivos 10, 12 y 11 y sus números');
+  // (h) Una marca oculta no cuenta.
+  const sinClas = baseFlorPE((pa) => { pa.efi.factores[4].clasificacion = ''; });
+  const hojaOculta = modeloHoja(sinClas, 9);
+  exactoPI(esperar, [hojaOculta.marcas, hojaOculta.textoMarcas, hojaOculta.columnas[0].titulo, hojaOculta.columnas[0].variables.map((v) => v.id)], [4, 'Marcas: 4', 'FORTALEZAS (2)', [1, 2]], '(h) la marca oculta no cuenta');
+  // (i) Los textos vacíos se muestran como "sin descripción" y lo guardado no se toca.
+  const sinTextos = baseFlorPE((pa) => { pa.objetivosEstrategicos[0].texto = ''; pa.efi.factores[1].descripcion = ' '; });
+  const hojaVacia = modeloHoja(sinTextos, 9);
+  exactoPI(esperar, [hojaVacia.texto, hojaVacia.textoMostrado, hojaVacia.columnas[0].variables[1].descripcion, hojaVacia.columnas[0].variables[1].texto, hojaVacia.columnas[0].variables[0].texto], ['', 'sin descripción', ' ', 'sin descripción', 'Personal capacitado'], '(i) un objetivo y una variable sin descripción');
+  // (j) Una variable sin id no se puede marcar.
+  const sinId = baseFlorPE((pa) => { pa.efi.factores[1].id = null; });
+  exactoPI(esperar, modeloHoja(sinId, 9).columnas[0].variables.map((v) => [v.numero, v.id, v.puedeMarcar]), [[1, 1, true], [2, null, false], [5, 5, true]], '(j) la variable sin id');
+  // (k) modeloFlorPE con ids que no son de un objetivo y con entradas dañadas.
+  const resultadoBase = app11.evaluarPE(base);
+  [99, '9', null, undefined, NaN, 0, -1, true, [], {}].forEach((id, k) => {
+    exactoPI(esperar, app11.modeloFlorPE(base.datos.PE.parteA, resultadoBase, id), null, '(k) el id número ' + k + ' da null');
+  });
+  [[undefined, undefined], [null, null], [5, 'x'], [[], {}], [{}, {}], [{ objetivosEstrategicos: 5 }, {}]].forEach(([pa, resultado], k) => {
+    let salida = 'sin asignar';
+    const error = lanzaPE(() => { salida = app11.modeloFlorPE(pa, resultado, 1); });
+    exactoPI(esperar, [error, salida], [null, null], '(k) el par dañado número ' + k + ' no lanza y da null');
+  });
+  [[{ objetivosEstrategicos: [{ id: 1, texto: 'A' }] }, undefined], [{ objetivosEstrategicos: [{ id: 1, texto: 'A' }], efi: 5, efe: [] }, { flor: 5 }], [{ objetivosEstrategicos: [{ id: 1, texto: 'A' }] }, { flor: [null] }]].forEach(([pa, resultado], k) => {
+    let modelo;
+    const error = lanzaPE(() => { modelo = app11.modeloFlorPE(pa, resultado, 1); });
+    exactoPI(esperar, [error, modelo.id, modelo.numero, modelo.texto, modelo.marcas, modelo.textoMarcas], [null, 1, 1, 'A', 0, 'Marcas: 0'], '(k) el objetivo sin datos del cálculo número ' + k + ' da una hoja vacía');
+    exactoPI(esperar, modelo.columnas.map((c) => [c.titulo, c.cuenta]), [['FORTALEZAS (0)', 0], ['LIMITACIONES (0)', 0], ['OPORTUNIDADES (0)', 0], ['RIESGOS (0)', 0]], '(k) las cuatro columnas vacías número ' + k);
+  });
+  const manual = app11.modeloFlorPE({ objetivosEstrategicos: [{ id: 1, texto: 7 }], efi: { factores: [{ descripcion: 'D1' }, { descripcion: 5 }] } }, { flor: [{ cuentaMarcas: 2, columnas: { fortalezas: { variables: [{ numero: 0, id: 1 }, { numero: 1.5, id: 2 }, { numero: 'a', id: 3 }, { id: 4 }, { numero: 1, id: 5 }, { numero: 2, id: 6 }] } } }] }, 1);
+  exactoPI(esperar, [manual.texto, manual.textoMostrado, manual.marcas], ['', 'sin descripción', 2], '(k) el texto guardado que no es texto sale vacío');
+  exactoPI(esperar, manual.columnas[0].variables.map((v) => [String(v.numero), v.descripcion, v.texto]), [['0', '', 'sin descripción'], ['1.5', '', 'sin descripción'], ['a', '', 'sin descripción'], ['undefined', '', 'sin descripción'], ['1', 'D1', 'D1'], ['2', '', 'sin descripción']], '(k) la descripción solo se toma de un factor con número entero desde 1 y descripción de texto');
+  const parteMarcas = { objetivosEstrategicos: [{ id: 9, texto: 'a' }], efi: { factores: [] }, efe: { factores: [] } };
+  const resultadoMarcas = { flor: [{ cuentaMarcas: 1, columnas: { fortalezas: { variables: [{ numero: 1, id: 1, marcada: 'si' }, { numero: 2, id: 2, marcada: 1 }, { numero: 3, id: 3 }, { numero: 4, id: 4, marcada: true }] } } }] };
+  exactoPI(esperar, app11.modeloFlorPE(parteMarcas, resultadoMarcas, 9).columnas[0].variables.map((v) => v.marcada), [false, false, false, true], '(k) solo marcada igual a true es una variable marcada');
+  // (l) Los modelos no modifican el estado.
+  sinMutarPE(esperar, base, () => { modeloLista(base); modeloHoja(base, 9); }, '(l) los modelos no modifican el estado');
+});
+
+prueba('X.159', 'Los árboles de la lista de objetivos y de la hoja del FLOR con un DOM simulado, el cuerpo de la etapa 8 en formularioPE, las etapas 9 a 11 y la tolerancia a entradas dañadas (CD117, CD120, CD121 y CD123)', (esperar) => {
+  app11.contexto.document = documentoDOMPE();
+  const nPE = (etiqueta, atributos, clase, texto, hijos) => ({ etiqueta, atributos, className: clase, textContent: (hijos && hijos.length > 0 ? '' : texto), hijos: hijos || [] });
+  const botonN = (atributos, texto) => nPE('button', Object.assign({ type: 'button' }, atributos), '', texto, []);
+  const resultadoDe = (estado) => app11.evaluarPE(estado);
+  const envolverPE = (nodo) => { const padre = nodoDOMPE('div'); padre.append(nodo); return padre; };
+  const renglon = (i, id, texto, avisos) => nPE('div', { 'data-indice': String(i) }, 'pe-renglon pe-objetivo', '', [
+    nPE('span', {}, 'pe-numero', String(i + 1), []),
+    nPE('div', {}, 'pe-objetivo-cuerpo', '', [
+      nPE('textarea', { rows: '2', 'data-pe-objetivo': String(i), 'aria-label': 'Objetivo estratégico ' + (i + 1) }, '', texto, []),
+      nPE('div', {}, 'pe-avisos-objetivo', '', avisos.map((a) => nPE('p', { 'data-nivel': 'advertencia' }, 'pe-aviso', a, [])))
+    ]),
+    botonN({ 'data-accion': 'abrirFlorPE', 'data-objetivo': String(id), 'aria-label': 'Análisis FLOR del objetivo estratégico ' + (i + 1) }, 'Análisis FLOR'),
+    botonN({ 'data-accion': 'eliminarObjetivoPE', 'data-indice': String(i), 'aria-label': 'Eliminar el objetivo estratégico ' + (i + 1) }, 'Eliminar')
+  ]);
+  // (a) La lista con dos objetivos.
+  const dos = conObjetivosPE(2, (pa) => { pa.objetivosEstrategicos[0].texto = 'Crecer'; pa.objetivosEstrategicos[1].texto = ''; });
+  const nodosA8 = app11.formularioObjetivosPE(dos.datos.PE.parteA, resultadoDe(dos), 8, null);
+  exactoPI(esperar, nodosA8.length, 1, '(a) un solo nodo');
+  const ARBOL_LISTA = nPE('div', { 'data-pe-pantalla': 'objetivosEstrategicos' }, 'pe-pantalla', '', [
+    nPE('h3', {}, 'pe-objetivos-encabezado', 'Objetivo Estratégico (2)', []),
+    nPE('div', {}, 'pe-lista', '', [renglon(0, 1, 'Crecer', []), renglon(1, 2, '', ['Falta la descripción.'])]),
+    nPE('div', {}, 'pe-acciones', '', [
+      botonN({ 'data-accion': 'agregarObjetivoPE' }, '+ Agregar objetivo estratégico'),
+      botonN({ 'data-accion': 'quitarObjetivoPE' }, '− Quitar el último objetivo estratégico')
+    ]),
+    nPE('p', { role: 'status' }, 'pe-mensaje', '', [])
+  ]);
+  exactoPI(esperar, arbolPE(nodosA8[0]), ARBOL_LISTA, '(a) el árbol de la lista con dos objetivos');
+  exactoPI(esperar, [nodosA8[0].querySelector('.pe-mensaje').hidden, nodosA8[0].querySelectorAll('[data-pe-objetivo]').length], [true, 2], '(a) el aviso nace oculto y hay dos cuadros');
+  // (b) La lista vacía y la lista de 50.
+  const vacia = app11.formularioObjetivosPE(limpioA8PE().datos.PE.parteA, resultadoDe(limpioA8PE()), 8, null)[0];
+  const botonDe = (nodo, accion) => nodo.querySelectorAll('[data-accion]').filter((n) => n.atributos['data-accion'] === accion)[0];
+  exactoPI(esperar, [vacia.querySelector('.pe-objetivos-encabezado').textContent, vacia.querySelectorAll('.pe-objetivo').length, botonDe(vacia, 'quitarObjetivoPE').atributos.disabled, Object.prototype.hasOwnProperty.call(botonDe(vacia, 'agregarObjetivoPE').atributos, 'disabled')], ['Objetivo Estratégico (0)', 0, '', false], '(b) la lista vacía deshabilita "−" y no "+"');
+  const c50 = conObjetivosPE(50);
+  const lleno = app11.formularioObjetivosPE(c50.datos.PE.parteA, resultadoDe(c50), 8, null)[0];
+  exactoPI(esperar, [lleno.querySelector('.pe-objetivos-encabezado').textContent, lleno.querySelectorAll('.pe-objetivo').length, Object.prototype.hasOwnProperty.call(botonDe(lleno, 'agregarObjetivoPE').atributos, 'disabled'), Object.prototype.hasOwnProperty.call(botonDe(lleno, 'quitarObjetivoPE').atributos, 'disabled')], ['Objetivo Estratégico (50)', 50, false, false], '(b) con 50 objetivos ni "+" ni "−" se deshabilitan');
+  exactoPI(esperar, lleno.querySelectorAll('.pe-numero').map((n) => n.textContent), Array.from({ length: 50 }, (x, k) => String(k + 1)), '(b) los números de 1 a 50');
+  // (c) La hoja del FLOR de un caso pequeño.
+  const pequeno = conParteAPE(modificarPE((pa) => {
+    pa.efi.factores = [facPE(1, 'Personal capacitado', '1', '4')];
+    pa.efe.factores = [facPE(2, 'Regulación nueva', '0.5', '1'), facPE(null, 'Sin id', '0.5', '1')];
+    pa.objetivosEstrategicos = [{ id: 3, texto: 'Crecer' }];
+    pa.flor = { '3': [1] };
+    pa.siguienteId = 4;
+    pa.etapaActiva = 8;
+  }));
+  const hojaNodos = app11.formularioObjetivosPE(pequeno.datos.PE.parteA, resultadoDe(pequeno), 8, 3);
+  exactoPI(esperar, hojaNodos.length, 1, '(c) un solo nodo');
+  const columna = (clave, titulo, variables) => nPE('section', { 'data-columna': clave }, 'pe-flor-columna', '', [nPE('h4', {}, 'pe-flor-titulo', titulo, []), nPE('div', {}, 'pe-flor-variables', '', variables)]);
+  const variable = (atributos, numero, texto) => nPE('label', {}, 'pe-flor-variable', '', [
+    nPE('input', Object.assign({ type: 'checkbox', 'data-pe-flor': '3' }, atributos), 'pe-flor-casilla', '', []),
+    nPE('span', {}, 'pe-flor-numero', String(numero), []),
+    nPE('span', {}, 'pe-flor-descripcion', texto, [])
+  ]);
+  const ARBOL_HOJA = nPE('div', { 'data-pe-pantalla': 'flor', 'data-objetivo': '3' }, 'pe-pantalla pe-flor', '', [
+    nPE('h3', {}, '', 'Análisis FLOR', []),
+    nPE('p', {}, 'pe-flor-objetivo', '', [nPE('span', {}, 'pe-flor-etiqueta', 'Objetivo Estratégico', []), nPE('span', {}, 'pe-flor-numero-objetivo', '1', []), nPE('span', {}, 'pe-flor-texto', 'Crecer', [])]),
+    nPE('p', {}, 'pe-flor-marcas', 'Marcas: 1', []),
+    nPE('div', {}, 'pe-acciones', '', [
+      botonN({ 'data-accion': 'todosFlorPE', 'data-objetivo': '3' }, 'Todos'),
+      botonN({ 'data-accion': 'ningunosFlorPE', 'data-objetivo': '3' }, 'Ningunos'),
+      botonN({ 'data-accion': 'volverFlorPE' }, 'Volver')
+    ]),
+    nPE('div', {}, 'pe-flor-columnas', '', [
+      columna('fortalezas', 'FORTALEZAS (1)', [variable({ 'data-factor': '1' }, 1, 'Personal capacitado')]),
+      columna('limitaciones', 'LIMITACIONES (0)', []),
+      columna('oportunidades', 'OPORTUNIDADES (0)', []),
+      columna('riesgos', 'RIESGOS (2)', [variable({ 'data-factor': '2' }, 1, 'Regulación nueva'), variable({ disabled: '' }, 2, 'Sin id')])
+    ])
+  ]);
+  exactoPI(esperar, arbolPE(hojaNodos[0]), ARBOL_HOJA, '(c) el árbol de la hoja del FLOR');
+  exactoPI(esperar, hojaNodos[0].querySelectorAll('.pe-flor-casilla').map((n) => [n.checked === true, Object.prototype.hasOwnProperty.call(n.atributos, 'disabled'), Object.prototype.hasOwnProperty.call(n.atributos, 'checked')]), [[true, false, false], [false, false, false], [false, true, false]], '(c) checked es la propiedad y nunca el atributo');
+  // (d) Qué se muestra con cada id y con cada etapa.
+  [99, '3', 0, -1, NaN, undefined, {}].forEach((id, k) => {
+    const nodos = app11.formularioObjetivosPE(pequeno.datos.PE.parteA, resultadoDe(pequeno), 8, id);
+    exactoPI(esperar, nodos[0].atributos['data-pe-pantalla'], 'objetivosEstrategicos', '(d) el id número ' + k + ' muestra la lista');
+  });
+  [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 0, 12, '8', null, undefined, 8.5].forEach((etapa, k) => {
+    exactoPI(esperar, app11.formularioObjetivosPE(pequeno.datos.PE.parteA, resultadoDe(pequeno), etapa, 3).map(arbolPE), [nPE('p', {}, 'pendiente', 'Esta etapa todavía no tiene pantalla en esta versión.', [])], '(d) la etapa número ' + k + ' da el párrafo pendiente');
+  });
+  // (e) formularioPE con la etapa 8.
+  const enEtapa = (estado, etapa) => modificarPE((pa) => { Object.assign(pa, JSON.parse(JSON.stringify(estado.datos.PE.parteA))); pa.etapaActiva = etapa; });
+  const formularioConEtapa = (estado, etapa) => app11.formularioPE({ parteA: enEtapa(estado, etapa) })[1];
+  const pantallasDe = (nodo) => nodo.querySelectorAll('[data-pe-pantalla]').map((n) => n.atributos['data-pe-pantalla']);
+  const f8 = formularioConEtapa(pequeno, 8);
+  exactoPI(esperar, [pantallasDe(f8), f8.querySelectorAll('[data-pe-voto]').length, f8.querySelectorAll('.pendiente').length], [['objetivosEstrategicos'], 0, 0], '(e) la etapa 8 muestra la lista');
+  app11.fijarFlorAbierto(3);
+  const f8h = formularioConEtapa(pequeno, 8);
+  exactoPI(esperar, [pantallasDe(f8h), f8h.querySelectorAll('.pe-flor-casilla').length], [['flor'], 3], '(e) con la hoja abierta la etapa 8 muestra la hoja');
+  app11.fijarFlorAbierto(99);
+  exactoPI(esperar, pantallasDe(formularioConEtapa(pequeno, 8)), ['objetivosEstrategicos'], '(e) con un id que no existe muestra la lista');
+  app11.fijarFlorAbierto(3);
+  [9, 10, 11].forEach((etapa) => {
+    const f = formularioConEtapa(pequeno, etapa);
+    exactoPI(esperar, [f.querySelectorAll('.pendiente').length, f.querySelectorAll('.pendiente')[0].textContent, pantallasDe(f).length], [1, 'Esta etapa todavía no tiene pantalla en esta versión.', 0], '(e) la etapa ' + etapa + ' conserva el texto pendiente aun con la hoja abierta');
+  });
+  exactoPI(esperar, [pantallasDe(formularioConEtapa(pequeno, 1)), pantallasDe(formularioConEtapa(pequeno, 2))], [['objetivosGenerales'], ['identidad']], '(e) las etapas 1 y 2 conservan sus pantallas');
+  app11.fijarFlorAbierto(null);
+  // (f) Entradas dañadas.
+  const partesF = [undefined, null, 5, 'x', [], {}, { objetivosEstrategicos: 5 }, { objetivosEstrategicos: [null, 5, 'a', {}], efi: 5, efe: [] }];
+  const resultadosF = [undefined, null, 5, {}, { advertencias: 5 }, { advertencias: { objetivosEstrategicos: [null, 5, { indice: 0 }] }, flor: 5 }];
+  let sinLanzarF = 0;
+  let combinaciones = 0;
+  partesF.forEach((pa) => resultadosF.forEach((resultado) => [null, 1, 9, 'x', undefined].forEach((florAbierto) => {
+    combinaciones++;
+    if (lanzaPE(() => app11.formularioObjetivosPE(pa, resultado, 8, florAbierto)) === null) sinLanzarF++;
+  })));
+  exactoPI(esperar, [combinaciones, sinLanzarF], [240, 240], '(f) ninguna de las 240 combinaciones lanza');
+  const nodoVacio = app11.formularioObjetivosPE(undefined, undefined, 8, 3);
+  exactoPI(esperar, [nodoVacio.length, nodoVacio[0].atributos['data-pe-pantalla'], nodoVacio[0].querySelector('.pe-objetivos-encabezado').textContent, nodoVacio[0].querySelectorAll('.pe-objetivo').length], [1, 'objetivosEstrategicos', 'Objetivo Estratégico (0)', 0], '(f) sin datos se muestra la lista vacía');
+  const danados = app11.formularioObjetivosPE({ objetivosEstrategicos: [null, 5, 'a', { id: 'x', texto: 7 }] }, undefined, 8, null)[0];
+  const botonesFlor = danados.querySelectorAll('[data-accion]').filter((n) => n.atributos['data-accion'] === 'abrirFlorPE');
+  exactoPI(esperar, [danados.querySelectorAll('.pe-objetivo').length, danados.querySelectorAll('[data-pe-objetivo]').map((n) => n.textContent), botonesFlor.map((n) => n.atributos.disabled), botonesFlor.map((n) => Object.prototype.hasOwnProperty.call(n.atributos, 'data-objetivo'))], [4, ['', '', '', ''], ['', '', '', ''], [false, false, false, false]], '(f) los objetivos dañados se muestran como renglones vacíos con la hoja deshabilitada');
+  // (g) Sincronización de la lista.
+  const raiz = envolverPE(app11.formularioObjetivosPE(dos.datos.PE.parteA, resultadoDe(dos), 8, null)[0]);
+  const antes = aplanarPE(raiz);
+  raiz.querySelectorAll('[data-pe-objetivo]').forEach((n, k) => { n.value = 'escrito ' + k; });
+  const mas = conObjetivosPE(2, (pa) => { pa.objetivosEstrategicos[0].texto = 'Crecer'; pa.objetivosEstrategicos[1].texto = 'Crecer'; });
+  app11.sincronizarObjetivosPE(raiz, app11.modeloObjetivosPE(mas.datos.PE.parteA, resultadoDe(mas).advertencias.objetivosEstrategicos));
+  const sinAvisosPE = (nodos) => nodos.filter((n) => n.className !== 'pe-aviso');
+  const despues = sinAvisosPE(aplanarPE(raiz));
+  exactoPI(esperar, [despues.length, despues.every((n, k) => n === sinAvisosPE(antes)[k])], [sinAvisosPE(antes).length, true], '(g) los nodos que no son avisos son los mismos');
+  const hijosAvisos = () => raiz.querySelectorAll('.pe-avisos-objetivo').map((n) => n.hijos.map((h) => h.textContent));
+  exactoPI(esperar, [hijosAvisos(), raiz.querySelectorAll('[data-pe-objetivo]').map((n) => n.value)], [[['El texto está repetido.'], ['El texto está repetido.']], ['escrito 0', 'escrito 1']], '(g) los avisos cambian en el lugar y el valor de cada cuadro se conserva');
+  const sin = limpioA8PE();
+  app11.sincronizarObjetivosPE(raiz, app11.modeloObjetivosPE(sin.datos.PE.parteA, []));
+  exactoPI(esperar, [raiz.querySelector('.pe-objetivos-encabezado').textContent, botonDe(raiz, 'quitarObjetivoPE').disabled, raiz.querySelectorAll('.pe-objetivo').length, hijosAvisos()], ['Objetivo Estratégico (0)', true, 2, [['El texto está repetido.'], ['El texto está repetido.']]], '(g) con un modelo de menos renglones no se crea ni se quita nada y los avisos no se tocan');
+  const cuatro = conObjetivosPE(4);
+  exactoPI(esperar, lanzaPE(() => app11.sincronizarObjetivosPE(raiz, app11.modeloObjetivosPE(cuatro.datos.PE.parteA, []))), null, '(g) un modelo de más renglones no lanza');
+  exactoPI(esperar, [raiz.querySelectorAll('.pe-objetivo').length, raiz.querySelector('.pe-objetivos-encabezado').textContent, botonDe(raiz, 'quitarObjetivoPE').disabled], [2, 'Objetivo Estratégico (4)', false], '(g) no se crea nada y "−" sigue al modelo');
+  const botonPlano = { getAttribute: (a) => (a === 'data-accion' ? 'quitarObjetivoPE' : null), disabled: false };
+  const pantallaPlana = { getAttribute: (a) => (a === 'data-pe-pantalla' ? 'objetivosEstrategicos' : null), querySelector: () => null, querySelectorAll: (s) => (s === '[data-accion]' ? [botonPlano] : []) };
+  app11.sincronizarObjetivosPE({ querySelector: () => pantallaPlana }, app11.modeloObjetivosPE(sin.datos.PE.parteA, []));
+  esperar(botonPlano.disabled === true, '(g) el primer control de acción de la pantalla también se sincroniza');
+  const modeloValido = app11.modeloObjetivosPE(mas.datos.PE.parteA, []);
+  [undefined, null, 5, {}, { querySelector: 5 }, { querySelector: () => null }, { querySelector: () => undefined }, { querySelector: () => ({}) }, { querySelector: () => ({ getAttribute: () => 'otra' }) }, envolverPE(hojaNodos[0])].forEach((r, k) => {
+    exactoPI(esperar, lanzaPE(() => app11.sincronizarObjetivosPE(r, modeloValido)), null, '(g) la raíz dañada número ' + k + ' no lanza');
+  });
+  const raizHoja = envolverPE(hojaNodos[0]);
+  const fotoHoja = JSON.stringify(arbolPE(raizHoja));
+  app11.sincronizarObjetivosPE(raizHoja, modeloValido);
+  exactoPI(esperar, JSON.stringify(arbolPE(raizHoja)) === fotoHoja, true, '(g) la sincronización de la lista no toca la hoja del FLOR');
+  [undefined, null, 5, 'x', [], {}, { renglones: 5 }].forEach((m, k) => {
+    exactoPI(esperar, lanzaPE(() => app11.sincronizarObjetivosPE(raiz, m)), null, '(g) el modelo dañado número ' + k + ' no lanza');
+  });
+  const nodoEncabezadoPlano = { textContent: 'intacto' };
+  const pantallaListaSinFuncionPE = { getAttribute: (a) => (a === 'data-pe-pantalla' ? 'objetivosEstrategicos' : null), querySelector: () => nodoEncabezadoPlano, querySelectorAll: () => [] };
+  app11.sincronizarObjetivosPE({ querySelector: () => pantallaListaSinFuncionPE }, { renglones: [], encabezado: 5, puedeQuitar: true });
+  exactoPI(esperar, nodoEncabezadoPlano.textContent, 'intacto', '(g) un encabezado que no es texto no se escribe');
+  const pantallaFlorPlana = { getAttribute: (a) => (a === 'data-pe-pantalla' ? 'flor' : null), querySelector: () => nodoEncabezadoPlano, querySelectorAll: () => [] };
+  app11.sincronizarObjetivosPE({ querySelector: () => pantallaFlorPlana }, modeloValido);
+  exactoPI(esperar, nodoEncabezadoPlano.textContent, 'intacto', '(g) la lista no sincroniza una pantalla que no es la suya');
+  [{ querySelector: () => ({ getAttribute: () => 'objetivosEstrategicos' }) }, { querySelector: () => ({ getAttribute: () => 'objetivosEstrategicos', querySelector: () => null }) }, { querySelector: () => ({ getAttribute: () => 'objetivosEstrategicos', querySelectorAll: () => [] }) }].forEach((r, k) => {
+    exactoPI(esperar, lanzaPE(() => app11.sincronizarObjetivosPE(r, modeloValido)), null, '(g) la pantalla sin los dos métodos de búsqueda número ' + k + ' no lanza');
+  });
+  // (h) Sincronización de la hoja.
+  const valido = conParteAPE(modificarPE((pa) => {
+    pa.efi.factores = [facPE(1, 'Personal capacitado', '1', '4')];
+    pa.efe.factores = [facPE(2, 'Regulación nueva', '0.5', '1'), facPE(5, 'Segunda', '0.5', '1')];
+    pa.objetivosEstrategicos = [{ id: 3, texto: 'Crecer' }];
+    pa.flor = { '3': [1] };
+    pa.siguienteId = 6;
+    pa.etapaActiva = 8;
+  }));
+  const hoja = envolverPE(app11.formularioObjetivosPE(valido.datos.PE.parteA, resultadoDe(valido), 8, 3)[0]);
+  const nodosAntes = aplanarPE(hoja);
+  const cambiado = app11.marcarTodosFlorPE(valido, 3, true);
+  app11.sincronizarFlorPE(hoja, app11.modeloFlorPE(cambiado.datos.PE.parteA, resultadoDe(cambiado), 3));
+  const estadoCasillas = () => hoja.querySelectorAll('.pe-flor-casilla').map((n) => [n.checked === true, n.disabled === true, Object.prototype.hasOwnProperty.call(n.atributos, 'checked')]);
+  const nodosDespues = aplanarPE(hoja);
+  exactoPI(esperar, [nodosDespues.length === nodosAntes.length, nodosDespues.every((n, k) => n === nodosAntes[k]), estadoCasillas(), hoja.querySelector('.pe-flor-marcas').textContent], [true, true, [[true, false, false], [true, false, false], [true, false, false]], 'Marcas: 3'], '(h) las casillas se marcan en el lugar');
+  app11.sincronizarFlorPE(hoja, app11.modeloFlorPE(pequeno.datos.PE.parteA, resultadoDe(pequeno), 3));
+  exactoPI(esperar, [estadoCasillas(), hoja.querySelector('.pe-flor-marcas').textContent], [[[true, false, false], [false, false, false], [false, true, false]], 'Marcas: 1'], '(h) las casillas vuelven a su valor y la variable sin id queda deshabilitada, por propiedad');
+  app11.sincronizarFlorPE(hoja, Object.assign({}, app11.modeloFlorPE(pequeno.datos.PE.parteA, resultadoDe(pequeno), 3), { id: 4, textoMarcas: 'Marcas: 99' }));
+  exactoPI(esperar, hoja.querySelector('.pe-flor-marcas').textContent, 'Marcas: 1', '(h) un modelo de otro objetivo no cambia la hoja');
+  const grande = baseFlorPE();
+  const hojaGrande = envolverPE(app11.formularioObjetivosPE(grande.datos.PE.parteA, resultadoDe(grande), 8, 9)[0]);
+  const modeloGrande = app11.modeloFlorPE(grande.datos.PE.parteA, resultadoDe(grande), 9);
+  const modeloNuevo = JSON.parse(JSON.stringify(modeloGrande));
+  modeloNuevo.numero = 4;
+  modeloNuevo.textoMostrado = 'Otro texto';
+  modeloNuevo.columnas.forEach((c, k) => { c.titulo = 'T' + k; c.variables.forEach((v, j) => { v.numero = 30 + k * 10 + j; v.texto = 'D' + k + j; }); });
+  app11.sincronizarFlorPE(hojaGrande, modeloNuevo);
+  const leerHoja = (nodo) => [nodo.querySelector('.pe-flor-numero-objetivo').textContent, nodo.querySelector('.pe-flor-texto').textContent, nodo.querySelectorAll('.pe-flor-titulo').map((n) => n.textContent), nodo.querySelectorAll('.pe-flor-numero').map((n) => n.textContent), nodo.querySelectorAll('.pe-flor-descripcion').map((n) => n.textContent)];
+  exactoPI(esperar, leerHoja(hojaGrande), ['4', 'Otro texto', ['T0', 'T1', 'T2', 'T3'], ['30', '31', '32', '40', '41', '50', '60', '61'], ['D00', 'D01', 'D02', 'D10', 'D11', 'D20', 'D30', 'D31']], '(h) el número, el texto, los títulos y las variables se actualizan');
+  const corto = JSON.parse(JSON.stringify(modeloNuevo));
+  corto.columnas = corto.columnas.slice(0, 2);
+  corto.columnas[0].titulo = 'C0';
+  corto.columnas[1].titulo = 'C1';
+  corto.columnas[0].variables = [{ numero: 77, id: 1, descripcion: 'Solo', texto: 'Solo', marcada: true, puedeMarcar: true }];
+  app11.sincronizarFlorPE(hojaGrande, corto);
+  exactoPI(esperar, leerHoja(hojaGrande).slice(2), [['C0', 'C1', 'T2', 'T3'], ['77', '31', '32', '40', '41', '50', '60', '61'], ['Solo', 'D01', 'D02', 'D10', 'D11', 'D20', 'D30', 'D31']], '(h) con menos columnas y menos variables lo que sobra no se toca');
+  const modeloRaro = JSON.parse(JSON.stringify(modeloGrande));
+  modeloRaro.textoMostrado = 5;
+  modeloRaro.textoMarcas = null;
+  app11.sincronizarFlorPE(hojaGrande, modeloRaro);
+  exactoPI(esperar, [hojaGrande.querySelector('.pe-flor-texto').textContent, hojaGrande.querySelector('.pe-flor-marcas').textContent], ['', ''], '(h) un texto que no es texto deja el nodo vacío');
+  const marcaHojaGrande = JSON.stringify(arbolPE(hojaGrande));
+  [5, 'x', {}, null].forEach((columnas, k) => {
+    exactoPI(esperar, [lanzaPE(() => app11.sincronizarFlorPE(hojaGrande, { id: 9, numero: 9, textoMostrado: 'Z', textoMarcas: 'Marcas: 7', columnas })), JSON.stringify(arbolPE(hojaGrande)) === marcaHojaGrande], [null, true], '(h) las columnas dañadas número ' + k + ' no cambian nada');
+  });
+  const seccionPlana = { querySelector: () => undefined, querySelectorAll: () => [undefined, undefined] };
+  const hojaPlana = { getAttribute: (a) => (a === 'data-pe-pantalla' ? 'flor' : a === 'data-objetivo' ? '9' : null), querySelector: () => undefined, querySelectorAll: () => [seccionPlana, undefined] };
+  exactoPI(esperar, lanzaPE(() => app11.sincronizarFlorPE({ querySelector: () => hojaPlana }, modeloGrande)), null, '(h) una hoja cuyos nodos internos no existen no lanza');
+  [undefined, null, 5, {}, { querySelector: 5 }, { querySelector: () => null }, { querySelector: () => undefined }, raiz].forEach((r, k) => {
+    exactoPI(esperar, lanzaPE(() => app11.sincronizarFlorPE(r, modeloGrande)), null, '(h) la raíz dañada número ' + k + ' no lanza');
+  });
+  [undefined, null, 5, 'x', [], {}, { columnas: 5 }, { id: 3, columnas: [null, 5, { variables: 5 }, { variables: [null, {}] }] }].forEach((m, k) => {
+    exactoPI(esperar, lanzaPE(() => app11.sincronizarFlorPE(hoja, m)), null, '(h) el modelo dañado número ' + k + ' no lanza');
+  });
+  const hojaFresca = envolverPE(app11.formularioObjetivosPE(pequeno.datos.PE.parteA, resultadoDe(pequeno), 8, 3)[0]);
+  exactoPI(esperar, hoja.querySelectorAll('.pe-flor-casilla').map((n) => n.value), hojaFresca.querySelectorAll('.pe-flor-casilla').map((n) => n.value), '(h) sincronizar no escribe el valor de las casillas');
+  const nodoMarcasPlano = { textContent: 'intacto' };
+  const pantallaListaPlanaFlor = { getAttribute: (a) => (a === 'data-pe-pantalla' ? 'objetivosEstrategicos' : (a === 'data-objetivo' ? '3' : null)), querySelector: (s) => (s === '.pe-flor-marcas' ? nodoMarcasPlano : null), querySelectorAll: () => [] };
+  app11.sincronizarFlorPE({ querySelector: () => pantallaListaPlanaFlor }, app11.modeloFlorPE(pequeno.datos.PE.parteA, resultadoDe(pequeno), 3));
+  exactoPI(esperar, nodoMarcasPlano.textContent, 'intacto', '(h) la hoja solo se sincroniza en la pantalla del FLOR');
+  const casillaPlana = { checked: false, disabled: false };
+  const variablePlanaFlor = { querySelector: (s) => (s === '.pe-flor-casilla' ? casillaPlana : null) };
+  const columnaPlanaFlor = { querySelector: () => null, querySelectorAll: (s) => (s === '.pe-flor-variable' ? [variablePlanaFlor] : []) };
+  const hojaPlanaFlor = { getAttribute: (a) => (a === 'data-pe-pantalla' ? 'flor' : (a === 'data-objetivo' ? '3' : null)), querySelector: () => null, querySelectorAll: (s) => (s === '.pe-flor-columna' ? [columnaPlanaFlor] : []) };
+  const modeloPlano = (marcada) => ({ id: 3, numero: 1, textoMostrado: 'x', textoMarcas: 'Marcas: 1', columnas: [{ titulo: 'T', variables: [{ numero: 1, texto: 'v', marcada, puedeMarcar: true }] }] });
+  const marcadasPlanas = [1, 'si', undefined, true].map((marcada) => { app11.sincronizarFlorPE({ querySelector: () => hojaPlanaFlor }, modeloPlano(marcada)); return casillaPlana.checked; });
+  exactoPI(esperar, marcadasPlanas, [false, false, false, true], '(h) la casilla solo se marca con una variable marcada igual a true');
+  // (i) sincronizarEtapaObjetivosPE.
+  const otraRaiz = envolverPE(app11.formularioObjetivosPE(dos.datos.PE.parteA, resultadoDe(dos), 8, null)[0]);
+  const hijosDe = () => otraRaiz.querySelectorAll('.pe-avisos-objetivo').map((n) => n.hijos.length);
+  app11.sincronizarEtapaObjetivosPE(otraRaiz, conParteAPE(enEtapa(mas, 2)), resultadoDe(mas));
+  exactoPI(esperar, hijosDe(), [0, 1], '(i) fuera de la etapa 8 no se sincroniza nada');
+  app11.sincronizarEtapaObjetivosPE(otraRaiz, mas, resultadoDe(mas));
+  exactoPI(esperar, hijosDe(), [1, 1], '(i) en la etapa 8 se sincroniza la lista');
+  [[undefined, undefined, undefined], [null, null, null], [otraRaiz, 5, 5], [otraRaiz, {}, {}], [otraRaiz, { datos: 5 }, undefined]].forEach(([r, e, res], k) => {
+    exactoPI(esperar, lanzaPE(() => app11.sincronizarEtapaObjetivosPE(r, e, res)), null, '(i) la entrada dañada número ' + k + ' no lanza');
+  });
+});
+
+prueba('X.160', 'PA.22 de punta a punta por la interfaz: "+", "−", "Eliminar", el máximo de 50, el renglón vacío, los repetidos, el texto tal como se escribe, la independencia y la recarga (CD117, CD119, CD120 y CD123)', (esperar) => {
+  const CONFIRMA = '¿Está seguro que desea eliminar el Objetivo?';
+  const OE = ['Aumentar la participación de mercado', 'Mejorar la satisfacción de los clientes', 'Optimizar los procesos internos', 'Fortalecer la liquidez de la institución'];
+  const textosGuardados = (m) => m.parteA().objetivosEstrategicos.map((o) => o.texto);
+  const idsGuardados = (m) => m.parteA().objetivosEstrategicos.map((o) => o.id);
+  const seccionNumeros = (mm) => mm.seccion.querySelectorAll('.pe-numero').map((n) => n.textContent);
+  const tieneDisabled = (nodo) => Object.prototype.hasOwnProperty.call(nodo.atributos, 'disabled');
+  const textosDeBotones = (m, accion) => botonesPE(m.formulario(), accion).map((n) => n.textContent);
+  // (a) La lista vacía y "−" sin objetivos.
+  const m = montarObjetivosPE(limpioA8PE());
+  exactoPI(esperar, [m.nombrePantalla(), m.encabezado(), m.renglones().length, m.boton('quitarObjetivoPE').atributos.disabled, tieneDisabled(m.boton('agregarObjetivoPE'))], ['objetivosEstrategicos', 'Objetivo Estratégico (0)', 0, '', false], '(a) la lista vacía deshabilita "−" y no "+"');
+  const jsonVacio = JSON.stringify(m.app.leerEstado());
+  m.clic('quitarObjetivoPE');
+  const crudoA = m.almacen.datos['mtx.estado'];
+  exactoPI(esperar, [JSON.stringify(m.app.leerEstado()) === jsonVacio, m.registro.mensajes, crudoA === undefined || (typeof crudoA === 'string' && crudoA !== '')], [true, [], true], '(a) "−" sin objetivos no cambia nada ni pide confirmación');
+  const mVacio = montarObjetivosPE(limpioA8PE());
+  const escriturasVacio = contarEscriturasPE(mVacio.almacen);
+  const pantallaVacia = mVacio.pantalla();
+  mVacio.clic('quitarObjetivoPE');
+  exactoPI(esperar, [mVacio.mensaje().hidden, mVacio.pantalla() === pantallaVacia, escriturasVacio()], [true, true, 0], '(a) "−" sin objetivos no avisa, no redibuja ni guarda');
+  // (b) "+" cuatro veces y cuatro textos.
+  for (let k = 0; k < 4; k++) {
+    m.clic('agregarObjetivoPE');
+    m.escribir(k, OE[k]);
+  }
+  exactoPI(esperar, [m.renglones().length, m.encabezado(), textosGuardados(m), idsGuardados(m), m.parteA().siguienteId], [4, 'Objetivo Estratégico (4)', OE, [1, 2, 3, 4], 5], '(b) los cuatro objetivos escritos');
+  exactoPI(esperar, [seccionNumeros(m), textosDeBotones(m, 'abrirFlorPE'), textosDeBotones(m, 'eliminarObjetivoPE')], [['1', '2', '3', '4'], ['Análisis FLOR', 'Análisis FLOR', 'Análisis FLOR', 'Análisis FLOR'], ['Eliminar', 'Eliminar', 'Eliminar', 'Eliminar']], '(b) los números y los textos de los botones');
+  m.clic('agregarObjetivoPE');
+  exactoPI(esperar, [m.textos().slice(0, 4), m.textos().length], [OE, 5], '(b) tras redibujar los textos escritos se muestran');
+  const escrituras160 = [];
+  const guardar160 = m.almacen.setItem;
+  m.almacen.setItem = (clave, valor) => { escrituras160.push(clave); guardar160(clave, valor); };
+  escribirPE(m.app, { dataset: { peObjetivo: '99' } }, 'x');
+  escribirPE(m.app, { dataset: { peObjetivo: '-1' } }, 'x');
+  escribirPE(m.app, m.areas()[0], undefined);
+  escribirPE(m.app, m.areas()[0], 5);
+  exactoPI(esperar, [escrituras160.length, m.textos().slice(0, 4)], [0, OE], '(b) una escritura que no se acepta no guarda');
+  m.escribir(0, OE[0]);
+  m.escribir(1, OE[1], 'change');
+  exactoPI(esperar, escrituras160.length, 2, '(b) escribir el mismo texto sí guarda, una vez por evento');
+  m.escribir(0, OE[0] + 'x');
+  m.escribir(0, OE[0]);
+  exactoPI(esperar, [escrituras160.length, textosGuardados(m).slice(0, 4)], [4, OE], '(b) las escrituras guardan una vez por evento y el texto vuelve');
+  m.almacen.setItem = guardar160;
+  m.registro.respuesta = true;
+  m.clic('quitarObjetivoPE');
+  exactoPI(esperar, [m.renglones().length, m.registro.mensajes], [4, [CONFIRMA]], '(b) "−" pregunta y quita el quinto, vacío');
+  m.registro.mensajes.length = 0;
+  // (c) "−" cancelado y confirmado.
+  m.registro.respuesta = false;
+  m.clic('quitarObjetivoPE');
+  exactoPI(esperar, [m.renglones().length, m.registro.mensajes, textosGuardados(m)], [4, [CONFIRMA], OE], '(c) "−" cancelado');
+  m.registro.respuesta = true;
+  m.clic('quitarObjetivoPE');
+  exactoPI(esperar, [m.renglones().length, m.encabezado(), textosGuardados(m), m.registro.mensajes.length], [3, 'Objetivo Estratégico (3)', OE.slice(0, 3), 2], '(c) "−" confirmado');
+  m.clic('agregarObjetivoPE');
+  m.escribir(3, OE[3]);
+  exactoPI(esperar, [textosGuardados(m), idsGuardados(m), m.parteA().siguienteId], [OE, [1, 2, 3, 6], 7], '(c) los ids 4 y 5 no se reutilizan');
+  const mCancela = montarObjetivosPE(conObjetivosPE(2), false);
+  const escriturasCancela = contarEscriturasPE(mCancela.almacen);
+  const pantallaCancela = mCancela.pantalla();
+  mCancela.clic('quitarObjetivoPE');
+  mCancela.clic('eliminarObjetivoPE', { 'data-indice': '0' });
+  exactoPI(esperar, [mCancela.mensaje().hidden, mCancela.pantalla() === pantallaCancela, escriturasCancela(), mCancela.registro.mensajes.length, mCancela.renglones().length], [true, true, 0, 2, 2], '(c) cancelar no avisa, no redibuja ni guarda');
+  // (d) "Eliminar" en el renglón 2.
+  m.registro.mensajes.length = 0;
+  m.registro.respuesta = false;
+  m.clic('eliminarObjetivoPE', { 'data-indice': '1' });
+  exactoPI(esperar, [m.renglones().length, textosGuardados(m), m.registro.mensajes], [4, OE, [CONFIRMA]], '(d) "Eliminar" cancelado');
+  m.registro.respuesta = true;
+  m.clic('eliminarObjetivoPE', { 'data-indice': '1' });
+  exactoPI(esperar, [m.encabezado(), textosGuardados(m), idsGuardados(m), seccionNumeros(m), m.registro.mensajes], ['Objetivo Estratégico (3)', [OE[0], OE[2], OE[3]], [1, 3, 6], ['1', '2', '3'], [CONFIRMA, CONFIRMA]], '(d) "Eliminar" confirmado: los siguientes pasan a tener un número menos y los ids no cambian');
+  // (e) El máximo.
+  const m49 = montarObjetivosPE(conObjetivosPE(49));
+  m49.clic('agregarObjetivoPE');
+  exactoPI(esperar, [m49.renglones().length, m49.encabezado(), m49.mensaje().hidden, m49.parteA().objetivosEstrategicos.length], [50, 'Objetivo Estratégico (50)', true, 50], '(e) con 49 objetivos "+" agrega el 50');
+  const guardado50 = JSON.stringify(m49.app.leerEstado());
+  m49.clic('agregarObjetivoPE');
+  exactoPI(esperar, [m49.renglones().length, m49.mensaje().hidden, m49.mensaje().textContent, JSON.stringify(m49.app.leerEstado()) === guardado50, tieneDisabled(m49.boton('agregarObjetivoPE'))], [50, false, 'Se llegó al número máximo de Objetivos Estratégicos', true, false], '(e) con 50 objetivos "+" muestra el aviso y no cambia el estado');
+  m49.clic('quitarObjetivoPE');
+  exactoPI(esperar, [m49.renglones().length, m49.mensaje().hidden], [49, true], '(e) "−" deja 49 y el aviso oculto otra vez');
+  m49.clic('agregarObjetivoPE');
+  exactoPI(esperar, m49.renglones().length, 50, '(e) otro "+" deja 50');
+  const m50 = montarObjetivosPE(conObjetivosPE(50));
+  const escriturasMax = contarEscriturasPE(m50.almacen);
+  const pantallaMax = m50.pantalla();
+  m50.clic('agregarObjetivoPE');
+  exactoPI(esperar, [m50.mensaje().hidden, m50.registro.mensajes.length, escriturasMax(), m50.pantalla() === pantallaMax], [false, 0, 0, true], '(e) con 50 "+" solo avisa: no pregunta, no guarda y no redibuja');
+  // (f) El renglón vacío y los repetidos, con el aviso en el lugar.
+  const mAviso = montarObjetivosPE(conObjetivosPE(3));
+  const cuadro1 = mAviso.areas()[1];
+  const formularioAntes = mAviso.formulario();
+  mAviso.escribir(1, '');
+  exactoPI(esperar, [mAviso.avisos(), mAviso.areas()[1] === cuadro1, mAviso.formulario() === formularioAntes, mAviso.encabezado(), mAviso.botonEtapa(8).atributos['data-estado']], [[[], ['Falta la descripción.'], []], true, true, 'Objetivo Estratégico (3)', 'conAvisos'], '(f) el renglón vacío muestra su aviso en el lugar');
+  mAviso.escribir(1, 'algo');
+  exactoPI(esperar, [mAviso.avisos(), mAviso.botonEtapa(8).atributos['data-estado'], mAviso.areas()[1] === cuadro1], [[[], [], []], 'conDatos', true], '(f) al escribir el aviso se va');
+  mAviso.escribir(0, 'Optimizar los procesos internos');
+  mAviso.escribir(2, '  optimizar los procesos internos ');
+  exactoPI(esperar, [mAviso.avisos(), textosGuardados(mAviso), mAviso.encabezado()], [[['El texto está repetido.'], [], ['El texto está repetido.']], ['Optimizar los procesos internos', 'algo', '  optimizar los procesos internos '], 'Objetivo Estratégico (3)'], '(f) los repetidos');
+  mAviso.escribir(2, 'Otro');
+  exactoPI(esperar, mAviso.avisos(), [[], [], []], '(f) al cambiar el texto repetido los avisos se van');
+  // (g) El texto tal como se escribe.
+  const raro = 'Primera línea\nSegunda línea con "comillas" y d\'apóstrofe';
+  mAviso.escribir(0, raro);
+  exactoPI(esperar, [mAviso.parteA().objetivosEstrategicos[0].texto, JSON.parse(mAviso.almacen.datos['mtx.estado']).datos.PE.parteA.objetivosEstrategicos[0].texto], [raro, raro], '(g) el texto guardado y el leído del almacén');
+  mAviso.clic('agregarObjetivoPE');
+  exactoPI(esperar, [mAviso.textos()[0], mAviso.renglones().length], [raro, 4], '(g) tras redibujar el texto sigue igual');
+  // (h) Independencia con los objetivos generales.
+  const mInd = montarObjetivosPE(conObjetivosPE(2, (pa) => { pa.objetivosGenerales = [{ id: 10, texto: 'General uno' }]; pa.siguienteId = 11; }));
+  const generalesAntes = JSON.stringify(mInd.parteA().objetivosGenerales);
+  mInd.escribir(0, 'Cambiado');
+  mInd.clic('agregarObjetivoPE');
+  mInd.registro.respuesta = true;
+  mInd.clic('eliminarObjetivoPE', { 'data-indice': '0' });
+  exactoPI(esperar, [JSON.stringify(mInd.parteA().objetivosGenerales) === generalesAntes, textosGuardados(mInd)], [true, ['O2', '']], '(h) los generales no cambian');
+  const estratAntes = JSON.stringify(mInd.parteA().objetivosEstrategicos);
+  mInd.etapa(1);
+  mInd.clic('agregarPE');
+  exactoPI(esperar, [mInd.nombrePantalla(), mInd.parteA().objetivosGenerales.length, JSON.stringify(mInd.parteA().objetivosEstrategicos) === estratAntes], ['objetivosGenerales', 2, true], '(h) agregar un objetivo general no toca los estratégicos');
+  mInd.etapa(8);
+  exactoPI(esperar, [mInd.nombrePantalla(), mInd.encabezado()], ['objetivosEstrategicos', 'Objetivo Estratégico (2)'], '(h) al volver a la etapa 8 sigue la lista');
+  // (i) El recorrido.
+  const mRec = montarObjetivosPE(limpioA8PE());
+  const estadoRec = [mRec.botonEtapa(8).atributos['data-estado']];
+  mRec.clic('agregarObjetivoPE');
+  estadoRec.push(mRec.botonEtapa(8).atributos['data-estado']);
+  mRec.escribir(0, 'Uno');
+  estadoRec.push(mRec.botonEtapa(8).atributos['data-estado']);
+  exactoPI(esperar, estadoRec, ['vacia', 'conAvisos', 'conDatos'], '(i) el estado de la etapa 8 en el recorrido');
+  // (j) La recarga.
+  const recarga = recargarObjetivosPE(m);
+  const primera = recarga.seccion.querySelectorAll('[data-pe-pantalla]')[0];
+  exactoPI(esperar, [primera.atributos['data-pe-pantalla'], recarga.seccion.querySelectorAll('[data-pe-objetivo]').map((n) => n.textContent), recarga.seccion.querySelector('.pe-objetivos-encabezado').textContent], ['objetivosEstrategicos', [OE[0], OE[2], OE[3]], 'Objetivo Estratégico (3)'], '(j) tras recargar sale la lista con los tres objetivos guardados');
+});
+
+prueba('X.161', 'PA.23 de punta a punta por la interfaz: la hoja del Análisis FLOR, las marcas por objetivo, "Todos" y "Ningunos", el guardado al instante, la hoja abierta (CD118) y los casos sin variables, sin texto o con un id desconocido (CD118, CD121 a CD123)', (esperar) => {
+  const FORTALEZAS_OE1 = [['1', 'Personal capacitado', true], ['2', 'Marca reconocida', false], ['5', 'Buena ubicación', true]];
+  const LIMITACIONES_OE1 = [['3', 'Procesos lentos', false], ['4', 'Poca liquidez', true]];
+  const OPORTUNIDADES_OE1 = [['2', 'Demanda creciente', true]];
+  const RIESGOS_OE1 = [['1', 'Competencia agresiva', true], ['3', 'Regulación nueva', false]];
+  const m = montarObjetivosPE(baseFlorPE());
+  const cuantas = (accion) => botonesPE(m.formulario(), accion).length;
+  const marcadasDe = (mm) => mm.columnas().map((c) => c.variables.filter((v) => v[2]).map((v) => v[0]));
+  // (a) La hoja de OE1.
+  m.abrir(9);
+  exactoPI(esperar, [m.nombrePantalla(), m.pantalla().atributos['data-objetivo'], m.textoObjetivo(), m.marcas()], ['flor', '9', ['1', 'Aumentar la participación de mercado'], 'Marcas: 5'], '(a) la hoja de OE1');
+  exactoPI(esperar, m.columnas(), [{ titulo: 'FORTALEZAS (3)', variables: FORTALEZAS_OE1 }, { titulo: 'LIMITACIONES (2)', variables: LIMITACIONES_OE1 }, { titulo: 'OPORTUNIDADES (1)', variables: OPORTUNIDADES_OE1 }, { titulo: 'RIESGOS (2)', variables: RIESGOS_OE1 }], '(a) las cuatro columnas de OE1 con F1, F4, F5, X1 y X2 marcadas');
+  exactoPI(esperar, [m.casillas().length, cuantas('volverFlorPE'), cuantas('todosFlorPE'), cuantas('ningunosFlorPE'), m.renglones().length], [8, 1, 1, 1, 0], '(a) las casillas, los tres botones y ningún renglón de la lista');
+  // (b) Independencia entre objetivos.
+  m.clic('volverFlorPE');
+  exactoPI(esperar, [m.nombrePantalla(), m.encabezado()], ['objetivosEstrategicos', 'Objetivo Estratégico (4)'], '(b) "Volver" muestra la lista');
+  m.abrir(10);
+  exactoPI(esperar, [m.textoObjetivo(), m.marcas(), marcadasDe(m)], [['2', 'Mejorar la satisfacción de los clientes'], 'Marcas: 2', [['2'], [], ['2'], []]], '(b) OE2 trae F2 y X2');
+  const casillasAntes = m.casillas();
+  const formularioAntes = m.formulario();
+  m.marcar(8, true);
+  exactoPI(esperar, [m.marcas(), m.marcadas().filter(Boolean).length, m.casillas().length === casillasAntes.length && m.casillas().every((n, k) => n === casillasAntes[k]), m.formulario() === formularioAntes, JSON.stringify(m.guardado().flor['10']), JSON.stringify(m.guardado().flor['9'])], ['Marcas: 3', 3, true, true, '[2,7,8]', '[1,4,5,6,7]'], '(b) marcar X3 en OE2: cuenta en el lugar, guardado al instante y OE1 no cambia');
+  m.marcar(8, true, 'input');
+  m.marcar(8, true, 'change');
+  exactoPI(esperar, [JSON.stringify(m.guardado().flor['10']), m.marcas()], ['[2,7,8]', 'Marcas: 3'], '(b) repetir el evento con la misma marca no cambia nada');
+  const escrituras161 = [];
+  const guardar161 = m.almacen.setItem;
+  m.almacen.setItem = (clave, valor) => { escrituras161.push(clave); guardar161(clave, valor); };
+  m.marcar(8, true, 'input');
+  m.marcar(8, true, 'change');
+  exactoPI(esperar, escrituras161.length, 0, '(b) repetir el evento con la misma marca no guarda nada');
+  m.marcar(8, false, 'change');
+  m.marcar(8, true, 'change');
+  exactoPI(esperar, [escrituras161.length, JSON.stringify(m.guardado().flor['10'])], [2, '[2,7,8]'], '(b) cada marca que cambia guarda una vez');
+  m.almacen.setItem = guardar161;
+  m.marcar(8, false, 'input');
+  exactoPI(esperar, [JSON.stringify(m.guardado().flor['10']), m.marcas()], ['[2,7]', 'Marcas: 2'], '(b) desmarcar con el evento input');
+  m.marcar(8, true);
+  m.clic('volverFlorPE');
+  m.abrir(9);
+  exactoPI(esperar, [m.marcas(), m.marcadas().filter(Boolean).length], ['Marcas: 5', 5], '(b) OE1 sigue con sus cinco marcas');
+  // (c) "Todos" y "Ningunos" en OE3.
+  m.clic('volverFlorPE');
+  m.abrir(11);
+  exactoPI(esperar, [m.marcas(), m.marcadas().some(Boolean)], ['Marcas: 0', false], '(c) OE3 no trae marcas');
+  const casillas3 = m.casillas();
+  const formulario3 = m.formulario();
+  m.clic('todosFlorPE');
+  exactoPI(esperar, [m.marcas(), m.marcadas().every(Boolean), m.casillas().length === casillas3.length && m.casillas().every((n, k) => n === casillas3[k]), m.formulario() === formulario3, JSON.stringify(m.guardado().flor['11']), JSON.stringify(m.guardado().flor['9'])], ['Marcas: 8', true, true, true, '[1,2,5,3,4,7,6,8]', '[1,4,5,6,7]'], '(c) "Todos" marca las 8 variables en el lugar y OE1 no se toca');
+  m.clic('ningunosFlorPE');
+  exactoPI(esperar, [m.marcas(), m.marcadas().some(Boolean), JSON.stringify(m.guardado().flor['11']), JSON.stringify(m.guardado().flor['9']), JSON.stringify(m.guardado().flor['10'])], ['Marcas: 0', false, '[]', '[1,4,5,6,7]', '[2,7,8]'], '(c) "Ningunos" desmarca las 8 y no toca los otros objetivos');
+  const escrituras161c = [];
+  m.almacen.setItem = (clave, valor) => { escrituras161c.push(clave); guardar161(clave, valor); };
+  m.clic('ningunosFlorPE');
+  exactoPI(esperar, [escrituras161c.length, JSON.stringify(m.guardado().flor['11'])], [0, '[]'], '(c) "Ningunos" sin marcas no guarda nada');
+  m.clic('todosFlorPE');
+  m.clic('todosFlorPE');
+  exactoPI(esperar, escrituras161c.length, 1, '(c) "Todos" guarda una vez y repetirlo con todo marcado no guarda');
+  m.clic('ningunosFlorPE');
+  exactoPI(esperar, [escrituras161c.length, m.marcas()], [2, 'Marcas: 0'], '(c) "Ningunos" guarda una vez');
+  m.almacen.setItem = guardar161;
+  // (d) El guardado.
+  m.marcar(6, true);
+  m.clic('volverFlorPE');
+  const recarga = recargarObjetivosPE(m);
+  const primeraRecarga = recarga.seccion.querySelectorAll('[data-pe-pantalla]')[0];
+  exactoPI(esperar, [primeraRecarga.atributos['data-pe-pantalla'], recarga.app.leerFlorAbierto()], ['objetivosEstrategicos', null], '(d) al recargar la hoja no está abierta y vuelve la lista');
+  const abrirRecarga = (id) => clicPE(recarga.app, recarga.seccion, botonesPE(recarga.seccion.querySelector('.formulario'), 'abrirFlorPE', { 'data-objetivo': String(id) })[0]);
+  abrirRecarga(10);
+  exactoPI(esperar, [recarga.seccion.querySelector('.pe-flor-marcas').textContent, recarga.seccion.querySelectorAll('.pe-flor-casilla').map((n) => n.checked)], ['Marcas: 3', [false, true, false, false, false, true, false, true]], '(d) F2, X2 y X3 siguen marcadas tras recargar');
+  const mDesconocida = montarObjetivosPE(baseFlorPE());
+  const fotoDesconocida = JSON.stringify(mDesconocida.app.leerEstado());
+  ['otra', 'toString', '', undefined, 'agregarObjetivoPE'].forEach((accion, k) => {
+    mDesconocida.app.ejecutarAccionFlorPE(accion, { objetivo: '9' });
+    exactoPI(esperar, JSON.stringify(mDesconocida.app.leerEstado()) === fotoDesconocida, true, '(d) la acción desconocida número ' + k + ' no cambia las marcas');
+  });
+  // (e) La hoja abierta no se guarda y cambiar de etapa no la cierra.
+  const mE = montarObjetivosPE(baseFlorPE());
+  mE.abrir(9);
+  mE.marcar(2, true);
+  exactoPI(esperar, [mE.app.leerFlorAbierto(), JSON.stringify(mE.app.leerEstado()).indexOf('florAbierto') === -1, typeof mE.almacen.datos['mtx.estado'] === 'string' && mE.almacen.datos['mtx.estado'].indexOf('florAbierto') === -1], [9, true, true], '(e) la hoja abierta no entra al Estado ni al almacén');
+  mE.etapa(7);
+  exactoPI(esperar, [mE.nombrePantalla(), mE.app.leerFlorAbierto()], ['efe', 9], '(e) cambiar a la etapa 7 no cierra la hoja');
+  mE.etapa(8);
+  exactoPI(esperar, [mE.nombrePantalla(), mE.pantalla().atributos['data-objetivo']], ['flor', '9'], '(e) al volver a la etapa 8 sigue la hoja');
+  mE.etapa(9);
+  exactoPI(esperar, [mE.cuerpo().hijos[0].className, mE.cuerpo().hijos[0].textContent], ['pendiente', 'Esta etapa todavía no tiene pantalla en esta versión.'], '(e) la etapa 9 conserva el texto pendiente');
+  mE.etapa(8);
+  mE.clic('volverFlorPE');
+  exactoPI(esperar, [mE.app.leerFlorAbierto(), mE.nombrePantalla()], [null, 'objetivosEstrategicos'], '(e) "Volver" cierra la hoja');
+  // (f) Sin variables.
+  const mF = montarObjetivosPE(conObjetivosPE(1, (pa) => { pa.objetivosEstrategicos[0].texto = 'Solo'; }));
+  mF.abrir(1);
+  exactoPI(esperar, [mF.columnas(), mF.marcas(), mF.casillas().length], [[{ titulo: 'FORTALEZAS (0)', variables: [] }, { titulo: 'LIMITACIONES (0)', variables: [] }, { titulo: 'OPORTUNIDADES (0)', variables: [] }, { titulo: 'RIESGOS (0)', variables: [] }], 'Marcas: 0', 0], '(f) la hoja sin variables');
+  const jsonF = JSON.stringify(mF.app.leerEstado());
+  mF.clic('todosFlorPE');
+  mF.clic('ningunosFlorPE');
+  exactoPI(esperar, [JSON.stringify(mF.app.leerEstado()) === jsonF, mF.nombrePantalla(), mF.marcas()], [true, 'flor', 'Marcas: 0'], '(f) "Todos" y "Ningunos" no hacen nada y no hay error');
+  // (g) El objetivo sin texto.
+  const mG = montarObjetivosPE(conObjetivosPE(2, (pa) => { pa.objetivosEstrategicos[1].texto = ''; }));
+  mG.abrir(2);
+  exactoPI(esperar, [mG.nombrePantalla(), mG.textoObjetivo()], ['flor', ['2', 'sin descripción']], '(g) el objetivo sin texto se muestra como sin descripción');
+  // (h) Un id que no es de un objetivo.
+  const mH = montarObjetivosPE(baseFlorPE());
+  ['99', '9abc', '', '0', '-1', '1.5', 'x'].forEach((texto) => {
+    const falso = nodoDOMPE('button');
+    falso.setAttribute('data-accion', 'abrirFlorPE');
+    falso.setAttribute('data-objetivo', texto);
+    clicPE(mH.app, mH.seccion, falso);
+    exactoPI(esperar, [mH.nombrePantalla(), mH.app.leerFlorAbierto()], ['objetivosEstrategicos', null], '(h) el id ' + JSON.stringify(texto) + ' no abre ninguna hoja');
+  });
+  mH.app.fijarFlorAbierto(99);
+  mH.app.Vista.renderFormulario('PE');
+  exactoPI(esperar, mH.nombrePantalla(), 'objetivosEstrategicos', '(h) una hoja abierta con un id inexistente muestra la lista');
+  mH.app.fijarFlorAbierto(9);
+  mH.app.Vista.renderFormulario('PE');
+  const estadoSinOE1 = app11.quitarElemento(mH.app.leerEstado(), 'objetivoEstrategico', 0);
+  mH.app.fijarEstado(estadoSinOE1);
+  mH.app.Vista.renderFormulario('PE');
+  exactoPI(esperar, [mH.nombrePantalla(), mH.encabezado()], ['objetivosEstrategicos', 'Objetivo Estratégico (3)'], '(h) si el objetivo de la hoja abierta se eliminó se muestra la lista');
+});
+
+prueba('X.162', 'PA.24 de punta a punta por la interfaz: el FLOR frente a cambios del EFI y del EFE, los seis casos con los controles de A6 y A7 (CD118, CD121 y CD122)', (esperar) => {
+  const clasificacion = (m, hoja, indice, valor) => escribirPE(m.app, controlesListaPE(m.seccion, 'clasificacion', { 'data-pe-lista': hoja, 'data-indice': String(indice) })[0], valor);
+  const cuentas = (m) => m.columnas().map((c) => [c.titulo, c.variables.map((v) => v[0])]);
+  const abrirOE1 = (m) => {
+    m.etapa(8);
+    if (m.nombrePantalla() === 'flor') m.clic('volverFlorPE');
+    m.abrir(9);
+  };
+  const marcadasColumna = (m, k) => m.columnas()[k].variables.map((v) => v[2]);
+  // (1) Una variable cambia de lista (F4 pasa de 1 a 3).
+  const m1 = montarObjetivosPE(baseFlorPE());
+  m1.etapa(6);
+  clasificacion(m1, 'efi', 3, '3');
+  abrirOE1(m1);
+  exactoPI(esperar, [cuentas(m1), m1.marcas(), marcadasColumna(m1, 0), marcadasColumna(m1, 1)], [[['FORTALEZAS (4)', ['1', '2', '4', '5']], ['LIMITACIONES (1)', ['3']], ['OPORTUNIDADES (1)', ['2']], ['RIESGOS (2)', ['1', '3']]], 'Marcas: 5', [true, false, true, true], [false]], '(1) F4 pasa de LIMITACIONES a FORTALEZAS con su marca');
+  exactoPI(esperar, JSON.stringify(m1.guardado().flor['9']), '[1,4,5,6,7]', '(1) la marca sigue al factor y no a su columna');
+  // (2) Una variable pierde la clasificación y la recupera (F5).
+  const m2 = montarObjetivosPE(baseFlorPE());
+  m2.etapa(6);
+  clasificacion(m2, 'efi', 4, '');
+  abrirOE1(m2);
+  const f5EnFortalezas = m2.columnas().some((c) => c.titulo.indexOf('FORT') === 0 && c.variables.some((v) => v[0] === '5'));
+  exactoPI(esperar, [cuentas(m2)[0], m2.marcas(), f5EnFortalezas, JSON.stringify(m2.guardado().flor['9'])], [['FORTALEZAS (2)', ['1', '2']], 'Marcas: 4', false, '[1,4,5,6,7]'], '(2) F5 sale de la lista, OE1 muestra 4 marcas y la marca oculta sigue guardada');
+  m2.etapa(6);
+  clasificacion(m2, 'efi', 4, '4');
+  abrirOE1(m2);
+  exactoPI(esperar, [cuentas(m2)[0], m2.marcas(), marcadasColumna(m2, 0)], [['FORTALEZAS (3)', ['1', '2', '5']], 'Marcas: 5', [true, false, true]], '(2) F5 vuelve con su marca');
+  // (3) Una variable se quita y otra nueva ocupa su lugar.
+  const m3 = montarObjetivosPE(baseFlorPE());
+  m3.etapa(6);
+  m3.registro.respuesta = true;
+  m3.clic('quitarListaPE', { 'data-hoja': 'efi' });
+  abrirOE1(m3);
+  exactoPI(esperar, [cuentas(m3)[0], m3.marcas(), JSON.stringify(m3.guardado().flor['9']), m3.guardado().efi.factores.length], [['FORTALEZAS (2)', ['1', '2']], 'Marcas: 4', '[1,4,6,7]', 4], '(3) quitar el último factor del EFI descarta su marca');
+  m3.etapa(6);
+  m3.clic('agregarListaPE', { 'data-hoja': 'efi' });
+  escribirPE(m3.app, controlesListaPE(m3.seccion, 'descripcion', { 'data-pe-lista': 'efi', 'data-indice': '4' })[0], 'Factor nuevo');
+  clasificacion(m3, 'efi', 4, '4');
+  abrirOE1(m3);
+  exactoPI(esperar, [cuentas(m3)[0], m3.marcas(), marcadasColumna(m3, 0), m3.guardado().efi.factores[4].id, JSON.stringify(m3.guardado().flor['9'])], [['FORTALEZAS (3)', ['1', '2', '5']], 'Marcas: 4', [true, false, false], 13, '[1,4,6,7]'], '(3) el factor nuevo de id 13 aparece como 5 sin marca y no hereda la del quitado');
+  // (4) Se quita X3 del EFE.
+  const m4 = montarObjetivosPE(baseFlorPE());
+  m4.etapa(7);
+  m4.registro.respuesta = true;
+  m4.clic('quitarListaPE', { 'data-hoja': 'efe' });
+  abrirOE1(m4);
+  exactoPI(esperar, [cuentas(m4)[3], m4.marcas(), JSON.stringify(m4.guardado().flor['9'])], [['RIESGOS (1)', ['1']], 'Marcas: 5', '[1,4,5,6,7]'], '(4) quitar X3 del EFE no toca las marcas de OE1');
+  // (5) El corte.
+  const m5 = montarObjetivosPE(baseFlorPE());
+  m5.etapa(6);
+  clasificacion(m5, 'efi', 3, '2.5');
+  abrirOE1(m5);
+  exactoPI(esperar, [cuentas(m5)[0], cuentas(m5)[1]], [['FORTALEZAS (4)', ['1', '2', '4', '5']], ['LIMITACIONES (1)', ['3']]], '(5) con 2.5 exacto F4 va a FORTALEZAS');
+  m5.etapa(6);
+  escribirPE(m5.app, controlesListaPE(m5.seccion, 'umbral', { 'data-pe-lista': 'efi', 'data-clave': 'rojo' })[0], '3.9', 'change');
+  exactoPI(esperar, m5.parteA().efi.umbrales.rojo, '3.9', '(5) el umbral rojo quedó en 3.9');
+  abrirOE1(m5);
+  exactoPI(esperar, [cuentas(m5)[0], cuentas(m5)[1], m5.marcas()], [['FORTALEZAS (4)', ['1', '2', '4', '5']], ['LIMITACIONES (1)', ['3']], 'Marcas: 5'], '(5) el corte es fijo');
+  // (6) Cambia un peso y la descripción de F3.
+  const m6 = montarObjetivosPE(baseFlorPE());
+  m6.etapa(6);
+  escribirPE(m6.app, controlesListaPE(m6.seccion, 'peso', { 'data-pe-lista': 'efi', 'data-indice': '0' })[0], '0.55');
+  abrirOE1(m6);
+  exactoPI(esperar, [cuentas(m6), m6.marcas()], [[['FORTALEZAS (3)', ['1', '2', '5']], ['LIMITACIONES (2)', ['3', '4']], ['OPORTUNIDADES (1)', ['2']], ['RIESGOS (2)', ['1', '3']]], 'Marcas: 5'], '(6) cambiar un peso no cambia las columnas ni las marcas');
+  m6.etapa(6);
+  escribirPE(m6.app, controlesListaPE(m6.seccion, 'descripcion', { 'data-pe-lista': 'efi', 'data-indice': '2' })[0], 'Procesos más lentos');
+  abrirOE1(m6);
+  exactoPI(esperar, [m6.columnas()[1].variables.map((v) => v[1]), m6.marcas(), JSON.stringify(m6.guardado().flor['9'])], [['Procesos más lentos', 'Poca liquidez'], 'Marcas: 5', '[1,4,5,6,7]'], '(6) el cambio de descripción se ve en la columna y no cambia ninguna marca');
+});
+
+prueba('X.163', 'Anclas del código y del CSS de A8 y del Análisis FLOR, la única línea de código existente cambiada, el décimo bloque idéntico, escaneos, orden de las llamadas y contraste (CD117, CD123 a CD125)', (esperar) => {
+  const cuenta = (texto) => html.split(texto).length - 1;
+  const pos = (texto) => html.indexOf(texto);
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const sinComentarios = (texto) => texto.split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  const marcaPuro9 = '    // PE: Valores, EFI y EFE, funciones puras: agregar, escribir, acción con confirmación y modelos de las pantallas y del Resumen (Construction II, noveno bloque; CD96 a CD102).';
+  const marcaVista9 = '    // PE: Valores, EFI y EFE, la Vista: las pantallas, el Resumen de variables, su sincronización en el lugar y las acciones (Construction II, noveno bloque; CD98 a CD102).';
+  const marcaPuro10 = '    // PE: la votación de Misión, Visión, Valores, EFI y EFE, funciones puras: participantes, votos, "Usar promedios" y modelo del panel (Construction II, décimo bloque; CD106 a CD113).';
+  const marcaVista10 = '    // PE: la votación de Misión, Visión, Valores, EFI y EFE, la Vista: el panel, su sincronización en el lugar y las acciones (Construction II, décimo bloque; CD108 a CD114).';
+  const marcaPuro11 = '    // PE: los objetivos estratégicos y el Análisis FLOR, funciones puras: agregar, escribir, acción con confirmación, marcar y modelos de las pantallas (Construction II, undécimo bloque; CD116 a CD123).';
+  const marcaVista11 = '    // PE: los objetivos estratégicos y el Análisis FLOR, la Vista: la lista, la hoja, su sincronización en el lugar y las acciones (Construction II, undécimo bloque; CD117, CD118 y CD120 a CD124).';
+  const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
+  const lineaCuerpo = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);";
+  const lineaPI = "        if (matriz === 'PI') sincronizarPantallaPI();";
+  const lineaA8 = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaObjetivosPE(seccionDe('PE'), estado, evaluacion.resultado);";
+  const lineaRecorrido = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));";
+  const lineaVotacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarVotacionPE(seccionDe('PE'), modeloActivoVotacionPE(estado));";
+  const ramasObjetivo = [
+    '          if (objetivo.dataset.peObjetivo) {',
+    '            alEscribirObjetivoPE(objetivo);',
+    '            return;',
+    '          }',
+    '          if (objetivo.dataset.peFlor) {',
+    '            alMarcarFlorPE(objetivo);',
+    '            return;',
+    '          }'
+  ].join('\n');
+  const casosObjetivo = [
+    "          case 'agregarObjetivoPE':",
+    "          case 'quitarObjetivoPE':",
+    "          case 'eliminarObjetivoPE':",
+    '            ejecutarAccionObjetivoPE(boton.dataset.accion, boton.dataset);',
+    '            break;',
+    "          case 'abrirFlorPE':",
+    '            abrirHojaFlorPE(boton.dataset.objetivo);',
+    '            break;',
+    "          case 'volverFlorPE':",
+    '            cerrarHojaFlorPE();',
+    '            break;',
+    "          case 'todosFlorPE':",
+    "          case 'ningunosFlorPE':",
+    '            ejecutarAccionFlorPE(boton.dataset.accion, boton.dataset);',
+    '            break;'
+  ].join('\n');
+  const seguimiento = '    .seguimiento-dato { margin: 0.2rem 0; }';
+  const comentarioCss10 = '    /* PE: el panel de votación de A3 a A7 (CD108 y CD109) */';
+  const reglasCss11 = [
+    '    /* PE: la lista de objetivos estratégicos y la hoja del Análisis FLOR (CD120, CD121 y CD124) */',
+    '    .pe-objetivo { flex-wrap: wrap; }',
+    '    .pe-objetivo-cuerpo { flex: 1 1 16rem; min-width: 0; }',
+    '    .pe-objetivo-cuerpo textarea { display: block; width: 100%; box-sizing: border-box; }',
+    '    .pe-avisos-objetivo { margin: 0.2rem 0 0; }',
+    '    .pe-flor-objetivo { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }',
+    '    .pe-flor-etiqueta, .pe-flor-numero-objetivo { font-weight: 600; }',
+    '    .pe-flor-marcas { margin: 0 0 0.5rem; font-size: 0.9rem; color: #4a5560; font-variant-numeric: tabular-nums; }',
+    '    .pe-flor-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem 1.5rem; }',
+    '    .pe-flor-titulo { margin: 0 0 0.35rem; font-size: 0.95rem; color: #1f4e79; }',
+    '    .pe-flor-variable { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.3rem 0; }',
+    '    .pe-flor-casilla { margin-top: 0.25rem; }',
+    '    .pe-flor-numero { min-width: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }',
+    '    .pe-flor-descripcion { overflow-wrap: anywhere; }'
+  ];
+  // (a) Cada ancla aparece exactamente una vez.
+  [
+    ['la línea nueva de const cuerpo seguida de "return ["', lineaCuerpo + '\n      return ['],
+    ['la línea de PI, la nueva de A8 y la del recorrido', lineaPI + '\n' + lineaA8 + '\n' + lineaRecorrido],
+    ['las ocho líneas nuevas seguidas de la rama de los votos', ramasObjetivo + '\n          if (objetivo.dataset.peVoto) {'],
+    ["las quince líneas nuevas seguidas del caso de la votación", casosObjetivo + "\n          case 'masVotacionPE':"],
+    ['la apertura del bloque puro', marcaPuro11],
+    ['la apertura del bloque de la Vista', marcaVista11],
+    ['las catorce líneas de CSS seguidas de .seguimiento-dato y del comentario del décimo bloque', reglasCss11.join('\n') + '\n' + seguimiento + '\n' + comentarioCss10]
+  ].forEach(([nombre, ancla]) => exactoPI(esperar, cuenta(ancla), 1, '(a) aparece una vez: ' + nombre));
+  exactoPI(esperar, reglasCss11.length, 14, '(a) las reglas de CSS son catorce líneas (el comentario y trece reglas)');
+  // (b) La forma vieja ya no está.
+  exactoPI(esperar, [cuenta("activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];"), cuenta('cuerpo.concat('), cuenta('formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE)'), cuenta(lineaVotacion)], [0, 1, 1, 1], '(b) la última alternativa vieja no está y las otras líneas siguen una vez');
+  // (c) El orden.
+  esperar(pos(marcaVista9) < pos(marcaPuro10) && pos(marcaPuro10) < pos(marcaPuro11) && pos(marcaPuro11) < pos(marcaVista10) && pos(marcaVista10) < pos(marcaVista11) && pos(marcaVista11) < pos(marcaQuitar), '(c) el orden de los bloques: la Vista del noveno, el puro del décimo, el puro del undécimo, la Vista del décimo, la Vista del undécimo y quitarElemento');
+  [marcaPuro11, marcaVista11].forEach((marca) => esperar(html.slice(0, pos(marca)).endsWith('    }\n\n'), '(c) antes de "' + marca.slice(0, 60) + '" hay una función cerrada y una línea en blanco'));
+  esperar(pos(lineaPI) < pos(lineaA8) && pos(lineaA8) < pos(lineaRecorrido), '(c) la línea de PI, la de A8 y la del recorrido, en ese orden');
+  esperar(pos('if (objetivo.dataset.peObjetivo) {') < pos('if (objetivo.dataset.peFlor) {') && pos('if (objetivo.dataset.peFlor) {') < pos('if (objetivo.dataset.peVoto) {') && pos('if (objetivo.dataset.peVoto) {') < pos('if (objetivo.dataset.peLista) {'), '(c) las ramas de peObjetivo, peFlor, peVoto y peLista, en ese orden');
+  esperar(pos("case 'agregarObjetivoPE':") < pos("case 'masVotacionPE':") && pos("case 'masVotacionPE':") < pos("case 'agregarListaPE':"), '(c) los casos de A8, los del panel y los de A5 a A7, en ese orden');
+  esperar(pos(reglasCss11[0]) < pos(reglasCss11[13]) && pos(reglasCss11[13]) < pos(seguimiento) && pos(seguimiento) < pos(comentarioCss10), '(c) el CSS nuevo va antes de .seguimiento-dato y este antes del CSS del décimo bloque');
+  // (d) Cada función, constante y caso nuevos se declara una sola vez.
+  ['idDeTextoPE', 'posicionObjetivoPE', 'contieneIdPE', 'agregarObjetivoPE', 'escribirObjetivoPE', 'accionObjetivoPE', 'idsListadosFlorPE', 'crucesDeObjetivoPE', 'tablaConLlavePE', 'marcarFlorPE', 'marcarTodosFlorPE', 'textoAvisoObjetivoPE', 'modeloObjetivosPE', 'modeloFlorPE',
+    'pantallaObjetivosPE', 'pantallaFlorPE', 'formularioObjetivosPE', 'sincronizarObjetivosPE', 'sincronizarFlorPE', 'sincronizarEtapaObjetivosPE', 'ejecutarAccionObjetivoPE', 'alEscribirObjetivoPE', 'abrirHojaFlorPE', 'cerrarHojaFlorPE', 'alMarcarFlorPE', 'ejecutarAccionFlorPE'].forEach((nombre) => {
+    exactoPI(esperar, cuenta('function ' + nombre + '('), 1, '(d) function ' + nombre + ' se declara una vez');
+  });
+  ['MAXIMO_OBJETIVOS_ESTRATEGICOS_PE', 'TEXTOS_OBJETIVOS_PE', 'COLUMNAS_FLOR_PE', 'ACCIONES_OBJETIVOS_PE'].forEach((nombre) => {
+    exactoPI(esperar, cuenta('const ' + nombre + ' = '), 1, '(d) const ' + nombre + ' se declara una vez');
+  });
+  exactoPI(esperar, cuenta('let florAbiertoPE = null;'), 1, '(d) let florAbiertoPE = null; aparece una vez');
+  ['agregarObjetivoPE', 'quitarObjetivoPE', 'eliminarObjetivoPE', 'abrirFlorPE', 'volverFlorPE', 'todosFlorPE', 'ningunosFlorPE'].forEach((nombre) => {
+    exactoPI(esperar, cuenta("case '" + nombre + "':"), 1, '(d) case ' + nombre + ' aparece una vez');
+  });
+  // (e) La palabra confirm seguida de un paréntesis aparece una sola vez en todo el script.
+  const guion = scriptPorId('app');
+  exactoPI(esperar, guion.split('confirm(').length - 1, 1, '(e) confirm( aparece una sola vez en el script');
+  // (f) El código de los bloques anteriores quedó idéntico.
+  const bloque9 = html.slice(pos(marcaPuro9), pos(marcaPuro10));
+  exactoPI(esperar, [bloque9.length, sha(bloque9)], [38114, '8cd3cc67d38f5833bcc958635963c498074944f411411d9293a60e1be993a5d8'], '(f) el largo y la huella del tramo del noveno bloque');
+  const puro10 = html.slice(pos(marcaPuro10), pos(marcaPuro11));
+  exactoPI(esperar, [puro10.length, sha(puro10)], [13371, '71ef8cdda39281303c5fa001fd9944448ef4c8cf30c28d396644dbdd245c3f67'], '(f) el largo y la huella del bloque puro del décimo bloque');
+  const vista10 = html.slice(pos(marcaVista10), pos(marcaVista11));
+  exactoPI(esperar, [vista10.length, sha(vista10)], [7600, '7cff5eb42efd2b48f50cfe9fd7eb7d56821423c3c5dc8a7894cab778d5d0416a'], '(f) el largo y la huella del bloque de la Vista del décimo bloque');
+  // (g) Escaneo del bloque puro nuevo, sin las líneas de comentario.
+  const puro = sinComentarios(html.slice(pos(marcaPuro11), pos(marcaVista10)));
+  ['document', 'localStorage', 'Persistencia', 'Math.', 'Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'this', 'MotorGraficos', 'Validador', 'Vista', 'confirm(', 'evaluarPE(',
+    '.forEach(', '.map(', '.filter(', '.some(', '.every(', '.reduce(', '.find(', '.sort(', '.reverse(', '.splice(', 'for (const', ' in ', 'guardarEstado', 'actualizarMatriz', 'renderFormulario'].forEach((prohibido) => {
+    esperar(!puro.includes(prohibido), '(g) el bloque puro nuevo no contiene ' + prohibido);
+  });
+  ['MotorCalculo.calcularFLOR(', 'quitarElemento(', 'Object.prototype.hasOwnProperty.call', 'TEXTOS_OBJETIVOS_PE', 'TEXTOS_PE.confirmarEliminarObjetivo', 'parteAValidaDeEstadoPE('].forEach((debe) => esperar(puro.includes(debe), '(g) el bloque puro nuevo contiene ' + debe));
+  // (h) Escaneo del bloque de la Vista nuevo, sin las líneas de comentario.
+  const vista = sinComentarios(html.slice(pos(marcaVista11), pos(marcaQuitar)));
+  ['localStorage', 'Persistencia', 'Math.', 'Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'this', '.forEach(', '.map(', '.filter(', 'confirm(', 'MotorCalculo', 'evaluarPE(', 'innerHTML', "setAttribute('checked'", 'checked:', 'autofocus', '.focus('].forEach((prohibido) => {
+    esperar(!vista.includes(prohibido), '(h) el bloque de la Vista nuevo no contiene ' + prohibido);
+  });
+  ["el('", '.checked =', '.disabled =', 'replaceChildren(', "Vista.renderFormulario('PE')", 'guardarEstado(estado);', "actualizarMatriz('PE');", 'confirmarAccion'].forEach((debe) => esperar(vista.includes(debe), '(h) el bloque de la Vista nuevo contiene ' + debe));
+  // (i) Los cuerpos de las funciones, desde su declaración hasta la siguiente función, constante o variable de primer nivel.
+  const cuerpoDe = (nombre) => {
+    const resto = sinComentarios(guion.slice(guion.indexOf('function ' + nombre + '(') + 10));
+    return resto.slice(0, resto.search(/\n    (function |const |let )/));
+  };
+  const enOrden = (texto, partes) => partes.every((parte, k) => texto.includes(parte) && (k === 0 || texto.indexOf(parte) > texto.indexOf(partes[k - 1])));
+  const sinNinguno = (texto, prohibidos, nombre) => prohibidos.forEach((prohibido) => esperar(!texto.includes(prohibido), '(i) ' + nombre + ' no contiene ' + prohibido));
+  const escribirO = cuerpoDe('alEscribirObjetivoPE');
+  esperar(enOrden(escribirO, ['escribirObjetivoPE(', 'guardarEstado(estado);', "actualizarMatriz('PE');"]), '(i) alEscribirObjetivoPE escribe, guarda y recalcula, en ese orden');
+  sinNinguno(escribirO, ['renderFormulario(', 'replaceChildren(', 'Validador', 'confirmarAccion'], 'alEscribirObjetivoPE');
+  const marcarF = cuerpoDe('alMarcarFlorPE');
+  esperar(enOrden(marcarF, ['marcarFlorPE(', 'guardarEstado(estado);', "actualizarMatriz('PE');"]), '(i) alMarcarFlorPE marca, guarda y recalcula, en ese orden');
+  sinNinguno(marcarF, ['renderFormulario(', 'replaceChildren(', 'confirmarAccion'], 'alMarcarFlorPE');
+  const ejecutarO = cuerpoDe('ejecutarAccionObjetivoPE');
+  esperar(enOrden(ejecutarO, ['accionObjetivoPE(', 'confirmarAccion', "'maximo'", 'mostrarMensajePE(', 'guardarEstado(estado);', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(i) ejecutarAccionObjetivoPE acciona, pregunta, avisa del máximo, guarda, redibuja y recalcula, en ese orden');
+  const ejecutarF = cuerpoDe('ejecutarAccionFlorPE');
+  esperar(enOrden(ejecutarF, ['marcarTodosFlorPE(', 'guardarEstado(estado);', "actualizarMatriz('PE');"]), '(i) ejecutarAccionFlorPE marca todos, guarda y recalcula, en ese orden');
+  sinNinguno(ejecutarF, ['renderFormulario(', 'confirmarAccion'], 'ejecutarAccionFlorPE');
+  const abrir = cuerpoDe('abrirHojaFlorPE');
+  esperar(enOrden(abrir, ['idDeTextoPE(', 'posicionObjetivoPE(', 'florAbiertoPE = id;', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(i) abrirHojaFlorPE valida el id, abre, redibuja y recalcula, en ese orden');
+  sinNinguno(abrir, ['guardarEstado'], 'abrirHojaFlorPE');
+  const cerrar = cuerpoDe('cerrarHojaFlorPE');
+  esperar(enOrden(cerrar, ['florAbiertoPE = null;', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(i) cerrarHojaFlorPE cierra, redibuja y recalcula, en ese orden');
+  sinNinguno(cerrar, ['guardarEstado'], 'cerrarHojaFlorPE');
+  const sincronizarO = cuerpoDe('sincronizarObjetivosPE');
+  sinNinguno(sincronizarO, ['.value =', 'renderFormulario(', 'guardarEstado', 'createElement', 'appendChild('], 'sincronizarObjetivosPE');
+  ['.disabled =', 'replaceChildren('].forEach((debe) => esperar(sincronizarO.includes(debe), '(i) sincronizarObjetivosPE contiene ' + debe));
+  const sincronizarF = cuerpoDe('sincronizarFlorPE');
+  sinNinguno(sincronizarF, ['renderFormulario(', 'guardarEstado', 'createElement', 'replaceChildren(', "setAttribute('checked'", 'appendChild('], 'sincronizarFlorPE');
+  ['.checked =', '.disabled ='].forEach((debe) => esperar(sincronizarF.includes(debe), '(i) sincronizarFlorPE contiene ' + debe));
+  esperar(enOrden(cuerpoDe('sincronizarEtapaObjetivosPE'), ['etapaActivaPE(estado) !== 8', 'sincronizarObjetivosPE(', 'modeloFlorPE(', 'sincronizarFlorPE(']), '(i) sincronizarEtapaObjetivosPE comprueba la etapa y sincroniza la lista y la hoja, en ese orden');
+  esperar(enOrden(cuerpoDe('formularioObjetivosPE'), ['etapa !== 8', 'modeloFlorPE(', 'pantallaFlorPE(', 'pantallaObjetivosPE(', 'modeloObjetivosPE(']), '(i) formularioObjetivosPE decide la etapa, intenta la hoja y cae en la lista, en ese orden');
+  const ids = cuerpoDe('idsListadosFlorPE');
+  esperar(ids.includes('MotorCalculo.calcularFLOR(null,'), '(i) idsListadosFlorPE pide al Motor las columnas con objetivo nulo');
+  esperar(!/2\.5|>= *2|< *2/.test(cuerpoDe('marcarFlorPE') + cuerpoDe('marcarTodosFlorPE') + ids), '(i) ninguna repite el corte de 2.5');
+  // (j) El HTML de la página no cambió.
+  exactoPI(esperar, [cuenta('data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>'), cuenta('<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>')], [1, 1], '(j) el botón y la sección de PE siguen como estaban');
+  // (k) Contraste WCAG de los dos colores de texto sobre blanco.
+  const luminancia = (hex) => {
+    const canal = (k) => {
+      const c = parseInt(hex.slice(1 + 2 * k, 3 + 2 * k), 16)/255;
+      return c <= 0.03928 ? c/12.92 : Math.pow((c + 0.055)/1.055, 2.4);
+    };
+    return 0.2126 * canal(0) + 0.7152 * canal(1) + 0.0722 * canal(2);
+  };
+  const css = reglasCss11.join('\n');
+  ['#4a5560', '#1f4e79'].forEach((tinta) => {
+    const razon = (luminancia('#ffffff') + 0.05)/(luminancia(tinta) + 0.05);
+    esperar(razon >= 4.5, '(k) la tinta ' + tinta + ' tiene contraste de al menos 4.5 a 1 sobre blanco: ' + razon.toFixed(2));
+    esperar(css.includes('color: ' + tinta + ';'), '(k) el CSS usa la tinta ' + tinta);
+  });
+  exactoPI(esperar, css.match(/#[0-9a-f]{3,6}/g), ['#4a5560', '#1f4e79'], '(k) los colores del CSS nuevo, en orden');
 });
 
 // ---------------------------------------------------------------------------
