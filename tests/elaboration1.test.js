@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -20157,6 +20157,93 @@ prueba('X.192', 'Anclas del código y del CSS del Exportador de la Parte A, solo
     const k = appE14.ESTILOS_EXPORTACION_PE.colores[c];
     esperar(razonDe('#' + k.texto, '#' + k.relleno) >= 4.5, '(i) el texto ' + k.texto + ' sobre el relleno ' + k.relleno + ' del estado ' + c + ' tiene contraste de al menos 4.5 a 1');
   });
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, Construction III, primer bloque: cierre de los huecos de cobertura de los bloques 13 y 14 (pruebas X.193 y X.194). No cambia index.html.
+// X.193 cierra los huecos del Exportador de la Parte A que dejaron X.184 y X.188; X.194 fija las etiquetas HTML de las pantallas de A11 que dejó X.179.
+// ---------------------------------------------------------------------------
+prueba('X.193', 'Exportador de la Parte A, huecos de X.184 y X.188: el color de cada título de bloque y de su encabezado en las dos hojas, los siete colores de estado, la alineación y el ajuste de las celdas del cuerpo y la fila "ADN sin responder" con un solo objetivo (CD156, CD157 y CD160)', (esperar) => {
+  const A = appE14;
+  // (a) El color de cada título de bloque y de su encabezado, hoja por hoja, con los valores escritos a mano.
+  const PARTES = { identidad: ['1F4E79', 'DDEBF7'], fundamentos: ['548235', 'E2EFDA'], diagnostico: ['C55A11', 'FCE4D6'], objetivos: ['7030A0', 'E4DFEC'], avisos: ['BF8F00', 'FFF2CC'] };
+  const TITULOS = {
+    Datos: [
+      ['Objetivos generales', 'identidad'], ['Información general', 'identidad'], ['Texto de Misión y Visión', 'fundamentos'], ['Misión', 'fundamentos'], ['Visión', 'fundamentos'], ['Valores', 'fundamentos'],
+      ['EFI', 'diagnostico'], ['EFE', 'diagnostico'], ['Umbrales', 'diagnostico'], ['Votos de Misión', 'fundamentos'], ['Votos de Visión', 'fundamentos'], ['Votos de Valores', 'fundamentos'],
+      ['Votos de EFI', 'diagnostico'], ['Votos de EFE', 'diagnostico'], ['Objetivos estratégicos', 'objetivos'], ['Marcas del FLOR', 'objetivos'], ['ADN de misión', 'objetivos'], ['ADN de visión', 'objetivos'],
+      ['Alineamientos con el ADN', 'objetivos'], ['Alineamientos con los objetivos generales', 'objetivos']
+    ],
+    Resultados: [
+      ['Misión', 'fundamentos'], ['Visión', 'fundamentos'], ['Valores', 'fundamentos'], ['EFI', 'diagnostico'], ['EFE', 'diagnostico'], ['Resumen de variables', 'diagnostico'],
+      ['Análisis FLOR', 'objetivos'], ['Validación de los ADN', 'objetivos'], ['Objetivos finales', 'objetivos'], ['Hoja final', 'objetivos'], ['Avisos', 'avisos']
+    ]
+  };
+  let comprobados = 0;
+  Object.keys(TITULOS).forEach((hoja) => TITULOS[hoja].forEach(([titulo, parte]) => {
+    const filas = A.apilarBloquesPI([[titulo, ['Uno', 'Dos'], [['a', 'b']]]]);
+    const m = A.mapaHojaPE(hoja, filas, filas.bloques);
+    const [oscuro, claro] = PARTES[parte];
+    exactoPI(esperar, [m.celdas.A1, m.celdas.A2.relleno, m.celdas.A2.bordes.abajo, m.celdas.A3.relleno], [{ relleno: oscuro, texto: 'FFFFFF', negrita: true, vertical: 'center' }, claro, { estilo: 'thick', color: oscuro }, undefined], '(a) ' + hoja + ', ' + titulo + ': el color de su parte');
+    comprobados++;
+  }));
+  exactoPI(esperar, comprobados, 31, '(a) los 20 títulos de Datos y los 11 de Resultados');
+  exactoPI(esperar, Object.keys(A.ESTILOS_EXPORTACION_PE.bloques.Datos).length + Object.keys(A.ESTILOS_EXPORTACION_PE.bloques.Resultados).length, 31, '(a) la constante no tiene otros títulos');
+  // (b) Los siete textos de estado con su relleno y su texto, en la función y en la celda de la segunda columna.
+  const ESTADOS = [
+    ['Color del semáforo', 'Rojo', 'FFC7CE', '9C0006'], ['Color del semáforo', 'Amarillo', 'FFEB9C', '9C5700'], ['Color del semáforo', 'Verde', 'C6EFCE', '006100'], ['Color del semáforo', 'Azul', 'BDD7EE', '1F4E79'],
+    ['Estado de la hoja final', 'Listo', 'C6EFCE', '006100'], ['Estado de la hoja final', 'Con avisos', 'FFEB9C', '9C5700'], ['Estado de la hoja final', 'Sin objetivos finales', 'FFEB9C', '9C5700']
+  ];
+  ESTADOS.forEach(([rotulo, texto, relleno, color]) => {
+    exactoPI(esperar, A.colorEstadoExportarPE(rotulo, texto), { relleno, texto: color }, '(b) la función: ' + rotulo + ' ' + texto);
+    const filas = A.apilarBloquesPI([['Hoja final', ['Dato', 'Valor'], [[rotulo, texto]]]]);
+    const m = A.mapaHojaPE('Resultados', filas, filas.bloques);
+    exactoPI(esperar, [m.celdas.B3.relleno, m.celdas.B3.texto, m.celdas.A3.relleno, m.celdas.A3.texto], [relleno, color, undefined, undefined], '(b) la celda: ' + rotulo + ' ' + texto);
+  });
+  // (c) El cuerpo de un bloque: ajuste de texto, alineación arriba y centrado de las columnas "N.º" y "Posición" (no del título ni de las demás).
+  const fc = A.apilarBloquesPI([['Misión', ['N.º', 'Criterio', 'Posición'], [[1, 'Calidad', 2]]]]);
+  const mc = A.mapaHojaPE('Datos', fc, fc.bloques);
+  exactoPI(esperar, ['A2', 'C2', 'A3', 'C3'].map((d) => mc.celdas[d].horizontal), ['center', 'center', 'center', 'center'], '(c) "N.º" y "Posición" van centradas en el encabezado y en el cuerpo');
+  exactoPI(esperar, ['A1', 'B2', 'B3'].map((d) => mc.celdas[d].horizontal), [undefined, undefined, undefined], '(c) el título y la columna de texto no van centrados');
+  exactoPI(esperar, ['A3', 'B3', 'C3'].map((d) => [mc.celdas[d].vertical, mc.celdas[d].ajustar, Object.keys(mc.celdas[d].bordes).sort()]), [0, 1, 2].map(() => ['top', true, ['abajo', 'arriba', 'derecha', 'izquierda']]), '(c) el cuerpo va arriba, con texto ajustado y borde fino en los cuatro lados');
+  exactoPI(esperar, ['A2', 'B2'].map((d) => [mc.celdas[d].vertical, mc.celdas[d].ajustar, Object.keys(mc.celdas[d].bordes)]), [[undefined, true, ['abajo']], [undefined, true, ['abajo']]], '(c) el encabezado no lleva alineación vertical y solo borde abajo');
+  // (d) "ADN sin responder": sin objetivos no sale; con uno solo sale con la cuenta; con varios sale igual.
+  const filasValidacion = (extra) => {
+    const h = hojasDeE14(A, estadoExportarPE(extra));
+    const b = h.salida.bloques.filter((x) => x.titulo === 'Validación de los ADN')[0];
+    return b === undefined ? null : h.salida.slice(b.primeraFila - 1, b.ultimaFila).map((f) => f.filter((v) => v !== null && v !== undefined));
+  };
+  exactoPI(esperar, filasValidacion((pa) => { pa.objetivosEstrategicos = [{ id: 13, texto: 'Aumentar la participación' }]; }), [[1, 'Aumentar la participación', 'SÍ'], ['ADN sin responder', 1]], '(d) con un solo objetivo sale su fila y la de ADN sin responder');
+  exactoPI(esperar, filasValidacion((pa) => { pa.objetivosEstrategicos = []; }), null, '(d) sin objetivos no sale el bloque ni la fila de ADN sin responder');
+  exactoPI(esperar, filasValidacion()[3], ['ADN sin responder', 1], '(d) con tres objetivos la fila de ADN sin responder va al final');
+  // (e) El ancho de columna usa el largo visible: un entero en una columna con decimales se mide con dos decimales, y en una columna de enteros se mide tal cual.
+  const fe = A.apilarBloquesPI([['Misión', ['Criterio', 'Dec', 'Ent'], [['a', 123456, 123456], ['b', 1.5, 7]]]]);
+  const me = A.mapaHojaPE('Datos', fe, fe.bloques);
+  exactoPI(esperar, me.columnas.slice(1), [12, 10], '(e) el ancho de una columna con decimales cuenta "123456.00" y el de una de enteros cuenta "123456"');
+});
+
+prueba('X.194', 'Las pantallas de A11, etiquetas HTML que X.179 no fija: los encabezados y las filas de las dos tablas, las celdas de la hoja de alineamiento, el aviso de sin finales de la lista y la raíz de la pantalla de alineamiento de un final (CD141, CD143 y CD144)', (esperar) => {
+  app13.contexto.document = documentoGraficoPE();
+  const base = baseFinalesPE();
+  const c = montarCuerpoFinalesPE(base);
+  const etiquetas = (nodo) => nodo.hijos.map((h) => h.etiqueta);
+  // (a) La lista de finales: el encabezado es una fila de tres th y el cuerpo son seis filas.
+  const tl = c.pantalla('finales').querySelector('.pe-tabla');
+  exactoPI(esperar, [etiquetas(tl.hijos[0]), etiquetas(tl.hijos[0].hijos[0]), etiquetas(tl.hijos[1])], [['tr'], ['th', 'th', 'th'], ['tr', 'tr', 'tr', 'tr', 'tr', 'tr']], '(a) la lista: encabezado y cuerpo');
+  // (b) La hoja de alineamiento: el encabezado es una fila de cuatro th, y cada fila del cuerpo tiene cuatro td y el botón en el último.
+  const ta = c.pantalla('alineamiento-finales').querySelector('.pe-tabla');
+  exactoPI(esperar, [etiquetas(ta.hijos[0]), etiquetas(ta.hijos[0].hijos[0]), etiquetas(ta.hijos[1])], [['tr'], ['th', 'th', 'th', 'th'], ['tr', 'tr', 'tr', 'tr', 'tr', 'tr']], '(b) la hoja de alineamiento: encabezado y cuerpo');
+  exactoPI(esperar, ta.hijos[1].hijos.map((f) => etiquetas(f)), [0, 1, 2, 3, 4, 5].map(() => ['td', 'td', 'td', 'td']), '(b) cuatro celdas td por fila');
+  exactoPI(esperar, ta.hijos[1].hijos.map((f) => etiquetas(f.hijos[3])), [0, 1, 2, 3, 4, 5].map(() => ['button']), '(b) el botón Alinear va en la cuarta celda');
+  exactoPI(esperar, ta.hijos[1].hijos.map((f) => f.hijos.map((x) => x.className)), [0, 1, 2, 3, 4, 5].map(() => ['pe-celda-numero', 'pe-celda-objetivo', 'pe-celda-alineado', '']), '(b) las clases de las celdas');
+  // (c) El aviso de la lista sin finales es un p.
+  const cs = montarCuerpoFinalesPE(sinFinalesEstadoPE());
+  const v = cs.pantalla('finales').querySelector('.pe-finales-vacia');
+  exactoPI(esperar, [v.etiqueta, v.className, v.getAttribute('data-nivel')], ['p', 'pe-aviso pe-finales-vacia', 'advertencia'], '(c) el aviso de sin finales de la lista');
+  // (d) La pantalla de alineamiento de un final es un div y sus partes también.
+  const ab = montarCuerpoFinalesPE(base, 17);
+  exactoPI(esperar, [ab.nodos.length, ab.nodos[0].etiqueta, ab.nodos[0].className], [1, 'div', 'pe-pantalla pe-alinear-final'], '(d) la raíz de la pantalla de alineamiento de un final');
+  exactoPI(esperar, c.nodos.map((n) => n.etiqueta), ['div', 'div', 'div'], '(d) la raíz de cada una de las tres hojas');
 });
 
 // ---------------------------------------------------------------------------
