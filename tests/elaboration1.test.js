@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -11888,7 +11888,7 @@ prueba('X.120', 'El árbol de A1 y de A2 con un DOM simulado (CD77 a CD79)', (es
   exactoPI(esperar, [c1.className, c1.hijos.length, c1.hijos[0].atributos['data-pe-pantalla']], ['etapa-pe-cuerpo', 1, 'objetivosGenerales'], '(f) con la limpia el cuerpo tiene la pantalla de A1');
   const c2 = cuerpoDe(conParteA((pa) => { pa.etapaActiva = 2; }));
   exactoPI(esperar, [c2.hijos.length, c2.hijos[0].atributos['data-pe-pantalla']], [1, 'identidad'], '(f) con etapaActiva 2 el cuerpo tiene la pantalla de A2');
-  [9, 11].forEach((n) => {
+  [11].forEach((n) => {
     const c = cuerpoDe(conParteA((pa) => { pa.etapaActiva = n; }));
     exactoPI(esperar, [c.hijos.length, c.hijos[0].etiqueta, c.hijos[0].className, c.hijos[0].textContent], [1, 'p', 'pendiente', app.TEXTO_ETAPA_SIN_PANTALLA_PE], '(f) con etapaActiva ' + n + ' el único hijo es el párrafo pendiente');
   });
@@ -12219,7 +12219,7 @@ prueba('X.123', 'Anclas del código y del CSS de A1 y A2 y líneas existentes ca
   const comentarioNuevo = '    // ni reemplazar ningún nodo. Ningún botón se deshabilita (D8). formularioPE devuelve el recorrido y, debajo, la pantalla de A1 o de A2, o el texto de las etapas sin pantalla.';
   const lineasFormulario = [
     '      const resultado = evaluarPE(estadoLocal);',
-    "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);",
+    "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);",
     '      return ['
   ].join('\n');
   const lineasCambiadas = [
@@ -13083,7 +13083,7 @@ prueba('X.132', 'El árbol de A3 y A4 con un DOM simulado (CD88)', (esperar) => 
     const f = cuerpoDe(etapa);
     exactoPI(esperar, [f.length, f[1].className, f[1].hijos.length, f[1].hijos[0].atributos['data-pe-pantalla'], f[0].querySelectorAll('[data-etapa]').length], [2, 'etapa-pe-cuerpo', etapa <= 2 ? 1 : 2, nombre, 11], '(e) con la etapa ' + etapa + ' el cuerpo muestra la pantalla ' + nombre);
   });
-  [9, 11].forEach((etapa) => {
+  [11].forEach((etapa) => {
     const f = cuerpoDe(etapa);
     exactoPI(esperar, [f[1].hijos.length, f[1].hijos[0].etiqueta, f[1].hijos[0].className, f[1].hijos[0].textContent], [1, 'p', 'pendiente', app8.TEXTO_ETAPA_SIN_PANTALLA_PE], '(e) con la etapa ' + etapa + ' el único hijo es el párrafo pendiente');
   });
@@ -13413,7 +13413,7 @@ prueba('X.134', 'Anclas del código y del CSS de A3 y A4, líneas existentes cam
   const marcaVista7 = '    // PE: A1 y A2, la Vista: las pantallas, la fecha en el lugar y las acciones (Construction II, séptimo bloque; CD79, CD80 y CD82).';
   const marcaPuro7 = '    // PE: A1 y A2, funciones puras: agregar, escribir, borrar, acción con confirmación y modelo de las pantallas (Construction II, séptimo bloque; CD77 a CD81).';
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);";
+  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
   const lineaFormularioVieja = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
   const lineaIdentidad = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarIdentidadPE(seccionDe('PE'), parteADeEstadoPE(estado), evaluacion.resultado.advertencias.informacion);";
   const lineaEvaluacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));";
@@ -14465,7 +14465,7 @@ prueba('X.145', 'Anclas del código y del CSS de A5, A6 y A7, líneas existentes
   const marcaPuro9 = '    // PE: Valores, EFI y EFE, funciones puras: agregar, escribir, acción con confirmación y modelos de las pantallas y del Resumen (Construction II, noveno bloque; CD96 a CD102).';
   const marcaVista9 = '    // PE: Valores, EFI y EFE, la Vista: las pantallas, el Resumen de variables, su sincronización en el lugar y las acciones (Construction II, noveno bloque; CD98 a CD102).';
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);";
+  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
   const lineaFormularioVieja = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
   const lineaEvaluacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));";
   const lineaLista = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarListaPE(seccionDe('PE'), modeloActivoListaPE(estado, evaluacion.resultado));";
@@ -16194,7 +16194,7 @@ prueba('X.159', 'Los árboles de la lista de objetivos y de la hoja del FLOR con
   app11.fijarFlorAbierto(99);
   exactoPI(esperar, pantallasDe(formularioConEtapa(pequeno, 8)), ['objetivosEstrategicos'], '(e) con un id que no existe muestra la lista');
   app11.fijarFlorAbierto(3);
-  [9, 10, 11].forEach((etapa) => {
+  [11].forEach((etapa) => {
     const f = formularioConEtapa(pequeno, etapa);
     exactoPI(esperar, [f.querySelectorAll('.pendiente').length, f.querySelectorAll('.pendiente')[0].textContent, pantallasDe(f).length], [1, 'Esta etapa todavía no tiene pantalla en esta versión.', 0], '(e) la etapa ' + etapa + ' conserva el texto pendiente aun con la hoja abierta');
   });
@@ -16557,8 +16557,8 @@ prueba('X.161', 'PA.23 de punta a punta por la interfaz: la hoja del Análisis F
   exactoPI(esperar, [mE.nombrePantalla(), mE.app.leerFlorAbierto()], ['efe', 9], '(e) cambiar a la etapa 7 no cierra la hoja');
   mE.etapa(8);
   exactoPI(esperar, [mE.nombrePantalla(), mE.pantalla().atributos['data-objetivo']], ['flor', '9'], '(e) al volver a la etapa 8 sigue la hoja');
-  mE.etapa(9);
-  exactoPI(esperar, [mE.cuerpo().hijos[0].className, mE.cuerpo().hijos[0].textContent], ['pendiente', 'Esta etapa todavía no tiene pantalla en esta versión.'], '(e) la etapa 9 conserva el texto pendiente');
+  mE.etapa(11);
+  exactoPI(esperar, [mE.cuerpo().hijos[0].className, mE.cuerpo().hijos[0].textContent], ['pendiente', 'Esta etapa todavía no tiene pantalla en esta versión.'], '(e) la etapa 11 conserva el texto pendiente');
   mE.etapa(8);
   mE.clic('volverFlorPE');
   exactoPI(esperar, [mE.app.leerFlorAbierto(), mE.nombrePantalla()], [null, 'objetivosEstrategicos'], '(e) "Volver" cierra la hoja');
@@ -16676,7 +16676,7 @@ prueba('X.163', 'Anclas del código y del CSS de A8 y del Análisis FLOR, la ún
   const marcaPuro11 = '    // PE: los objetivos estratégicos y el Análisis FLOR, funciones puras: agregar, escribir, acción con confirmación, marcar y modelos de las pantallas (Construction II, undécimo bloque; CD116 a CD123).';
   const marcaVista11 = '    // PE: los objetivos estratégicos y el Análisis FLOR, la Vista: la lista, la hoja, su sincronización en el lugar y las acciones (Construction II, undécimo bloque; CD117, CD118 y CD120 a CD124).';
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaCuerpo = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);";
+  const lineaCuerpo = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
   const lineaPI = "        if (matriz === 'PI') sincronizarPantallaPI();";
   const lineaA8 = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaObjetivosPE(seccionDe('PE'), estado, evaluacion.resultado);";
   const lineaRecorrido = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));";
@@ -16729,7 +16729,7 @@ prueba('X.163', 'Anclas del código y del CSS de A8 y del Análisis FLOR, la ún
   // (a) Cada ancla aparece exactamente una vez.
   [
     ['la línea nueva de const cuerpo seguida de "return ["', lineaCuerpo + '\n      return ['],
-    ['la línea de PI, la nueva de A8 y la del recorrido', lineaPI + '\n' + lineaA8 + '\n' + lineaRecorrido],
+    ['la línea de PI, la de A8, la nueva de A9 y A10 y la del recorrido', lineaPI + '\n' + lineaA8 + "\n        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaAdnPE(seccionDe('PE'), estado, evaluacion.resultado);\n" + lineaRecorrido],
     ['las ocho líneas nuevas seguidas de la rama de los votos', ramasObjetivo + '\n          if (objetivo.dataset.peVoto) {'],
     ["las quince líneas nuevas seguidas del caso de la votación", casosObjetivo + "\n          case 'masVotacionPE':"],
     ['la apertura del bloque puro', marcaPuro11],
@@ -16835,6 +16835,1572 @@ prueba('X.163', 'Anclas del código y del CSS de A8 y del Análisis FLOR, la ún
   exactoPI(esperar, css.match(/#[0-9a-f]{3,6}/g), ['#4a5560', '#1f4e79'], '(k) los colores del CSS nuevo, en orden');
 });
 
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO (Construction II, duodécimo bloque; CD126 a CD139): pruebas X.164 a X.173. Cubren la parte de la Vista de PA.21 (c)
+// (el texto de la misión y de la visión en solo lectura) y PA.25 a PA.27: las constantes y las funciones puras con los estados de la Historia 3, los cuatro modelos, los árboles de A9
+// y A10 con un DOM simulado, la sincronización en el lugar, la interfaz de punta a punta y las anclas del código. Los esperados están transcritos a mano; las referencias de
+// contraste se escribieron antes del código.
+// ---------------------------------------------------------------------------
+
+function cargarAppAdnPE(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, Persistencia, Vista, MotorGraficos, estadoVacio, quitarElemento, evaluarPE, formularioPE, actualizarMatriz, parteADeEstadoPE, peValido, TEXTOS_PE, TEXTOS_LISTA_PE, TEXTOS_OBJETIVOS_PE, TEXTO_ETAPA_SIN_PANTALLA_PE, idDeTextoPE, posicionObjetivoPE, contieneIdPE, tablaConLlavePE, textoAvisoObjetivoPE, formularioObjetivosPE, MAXIMO_ADN_PE, LISTAS_ADN_PE, TEXTOS_ADN_PE, TEXTOS_ALINEAR_PE, TEXTOS_RESPUESTAS_PE, RESPUESTAS_PE, ACCIONES_ADN_PE, reglaAdnPE, agregarAdnPE, escribirAdnPE, accionAdnPE, escribirRespuestaPE, idsAdnPE, crucesDeAlineamientoPE, marcarAlineamientoPE, marcarTodosAlineamientoPE, textoAvisoRespuestaPE, textoFaltanRespuestasPE, idFinitoPE, modeloAdnPE, modeloValidacionPE, modeloAlinearPE, modeloRespuestasPE, pantallaAdnPE, pantallaValidacionPE, pantallaAlinearPE, pantallaRespuestasPE, formularioAdnPE, pantallaDePE, listaConClavePE, sincronizarAdnPE, sincronizarAlinearPE, sincronizarRespuestasPE, sincronizarEtapaAdnPE, mostrarMensajeAdnPE, ejecutarAccionAdnPE, alEscribirAdnPE, alEscribirRespuestaPE, abrirAlinearPE, cerrarAlinearPE, alMarcarAlineamientoPE, ejecutarAccionAlinearPE, fijarEstado: (nuevo) => { estado = nuevo; }, leerEstado: () => estado, fijarAlineacionAbierta: (id) => { alineacionAbiertaPE = id; }, leerAlineacionAbierta: () => alineacionAbiertaPE, peVacio });',
+    contexto
+  );
+  // El contexto de vm viaja con la interfaz: una prueba le asigna document después de cargar, y así arrancar no corre.
+  return Object.assign({ contexto }, interfaz);
+}
+const app12 = cargarAppAdnPE();
+
+// Los estados de PA.25 a PA.27, con copias nuevas en cada llamada: cuatro objetivos (ids 13 a 16), tres ADN de misión (17 a 19), dos de visión (20 y 21) y las cinco respuestas sin responder.
+const baseAdnPE = (extra) => conParteAPE(modificarPE((pa) => {
+  const base = baseH3PE();
+  pa.objetivosEstrategicos = base.objetivos;
+  pa.adnMision = base.adn.mision.map((a) => Object.assign({}, a, { respuesta: '' }));
+  pa.adnVision = base.adn.vision.map((a) => Object.assign({}, a, { respuesta: '' }));
+  pa.alineamientos = base.alineamientos;
+  pa.objetivosGenerales = base.generales;
+  pa.alineamientosGenerales = base.alineamientosGenerales;
+  pa.mision.texto = 'Formar profesionales competentes y comprometidos con su entorno.';
+  pa.vision.texto = 'Ser la institución de referencia de la región en 2030.';
+  pa.siguienteId = 30;
+  pa.etapaActiva = 10;
+  if (extra) extra(pa);
+}));
+// Cambia las cinco respuestas del estado dado (AM1, AM2, AM3, AV1, AV2): una sola para todas, o una lista de cinco. Devuelve el mismo estado.
+const conRespuestasAdnPE = (e, respuestas) => {
+  const pa = e.datos.PE.parteA;
+  pa.adnMision.concat(pa.adnVision).forEach((a, k) => { a.respuesta = Array.isArray(respuestas) ? respuestas[k] : respuestas; });
+  return e;
+};
+const sinAdnEstadoPE = (etapa) => conParteAPE(modificarPE((pa) => { pa.etapaActiva = etapa; }));
+const conAdnMisionPE = (n, etapa, respuesta) => conParteAPE(modificarPE((pa) => {
+  pa.adnMision = Array.from({ length: n }, (x, k) => ({ id: k + 1, texto: 'M' + (k + 1), respuesta: respuesta === undefined ? '' : respuesta }));
+  pa.siguienteId = n + 1;
+  pa.etapaActiva = etapa;
+}));
+const adnMisionPE = (e) => e.datos.PE.parteA.adnMision;
+const adnVisionPE = (e) => e.datos.PE.parteA.adnVision;
+const alineamientosPE = (e) => e.datos.PE.parteA.alineamientos;
+const alineadosPE = (e) => app12.evaluarPE(e).validacion.renglones.map((r) => r.alineado);
+const textosAdnPE = (lista) => lista.map((a) => a.texto);
+const respuestasAdnPE = (lista) => lista.map((a) => a.respuesta);
+const estadosMalosAdnPE = () => estadosInvalidosPE();
+
+prueba('X.164', 'Constantes de A9 y A10 y los ayudantes: el máximo, los textos del libro y de diseño, las listas, las respuestas, las acciones, reglaAdnPE, idFinitoPE, idsAdnPE, crucesDeAlineamientoPE y los avisos (CD126 a CD136)', (esperar) => {
+  // (a) Las constantes están congeladas y sus valores son los de H2, transcritos a mano.
+  exactoPI(esperar, app12.MAXIMO_ADN_PE, 10, '(a) MAXIMO_ADN_PE es 10');
+  [['LISTAS_ADN_PE', app12.LISTAS_ADN_PE], ['TEXTOS_ADN_PE', app12.TEXTOS_ADN_PE], ['TEXTOS_ALINEAR_PE', app12.TEXTOS_ALINEAR_PE], ['TEXTOS_RESPUESTAS_PE', app12.TEXTOS_RESPUESTAS_PE], ['RESPUESTAS_PE', app12.RESPUESTAS_PE], ['ACCIONES_ADN_PE', app12.ACCIONES_ADN_PE]].forEach(([nombre, valor]) => {
+    esperar(Object.isFrozen(valor), '(a) ' + nombre + ' está congelada');
+  });
+  app12.LISTAS_ADN_PE.forEach((lista, k) => esperar(Object.isFrozen(lista), '(a) la lista ' + k + ' de LISTAS_ADN_PE está congelada'));
+  exactoPI(esperar, JSON.parse(JSON.stringify(app12.LISTAS_ADN_PE)), [
+    { clave: 'adnMision', origen: 'mision', nombre: 'ADN de la misión', titulo: 'ADN de la Misión', etiquetaOrigen: 'Texto de la misión', sinTexto: 'Falta escribir el texto de la misión en la hoja Misión.', tituloAlinear: "ADN's de la Misión", tituloRespuestas: "ADN's de Misión" },
+    { clave: 'adnVision', origen: 'vision', nombre: 'ADN de la visión', titulo: 'ADN de la Visión', etiquetaOrigen: 'Texto de la visión', sinTexto: 'Falta escribir el texto de la visión en la hoja Visión.', tituloAlinear: "ADN's de la Visión", tituloRespuestas: "ADN's de Visión" }
+  ], '(a) LISTAS_ADN_PE');
+  exactoPI(esperar, JSON.parse(JSON.stringify(app12.TEXTOS_ADN_PE)), {
+    confirmarEliminar: '¿Está seguro que desea eliminar el ADN?', agregar: '+ Agregar ADN', quitar: '− Quitar el último ADN', eliminar: 'Eliminar', maximo: 'Se llegó al número máximo de ADN'
+  }, '(a) TEXTOS_ADN_PE');
+  exactoPI(esperar, app12.TEXTOS_ADN_PE.quitar.charCodeAt(0), 0x2212, '(a) el primer carácter de "quitar" es el signo menos U+2212');
+  exactoPI(esperar, JSON.parse(JSON.stringify(app12.TEXTOS_ALINEAR_PE)), {
+    titulo: 'Alineamiento de Objetivos Estratégicos con la Misión y la Visión', columnaNumero: 'N°', columnaObjetivo: 'Objetivo Estratégico', columnaAlineado: '¿Alineado?', columnaAcciones: 'Acciones', alinear: 'Alinear',
+    si: 'SÍ', no: 'NO', sinObjetivos: 'No hay objetivos estratégicos. Escríbalos en la etapa Objetivos Estratégicos.', tituloAlinear: 'Alinear Objetivos Estratégicos con la Misión y la Visión', estado: '¿Alineado?: ',
+    sinAdn: 'No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.', todos: 'Todos', ningunos: 'Ningunos', volver: 'Volver'
+  }, '(a) TEXTOS_ALINEAR_PE');
+  exactoPI(esperar, JSON.parse(JSON.stringify(app12.TEXTOS_RESPUESTAS_PE)), {
+    titulo: "¿Desea incorporar estos ADN's?", sinResponder: 'sin responder', si: 'SÍ', no: 'NO', sinAdn: 'No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.',
+    respuestaInvalida: 'La respuesta guardada no es SÍ ni NO: se muestra como sin responder.'
+  }, '(a) TEXTOS_RESPUESTAS_PE');
+  exactoPI(esperar, JSON.parse(JSON.stringify(app12.RESPUESTAS_PE)), ['', 'SÍ', 'NO'], '(a) RESPUESTAS_PE');
+  exactoPI(esperar, [app12.RESPUESTAS_PE[1].length, app12.RESPUESTAS_PE[1].charCodeAt(1)], [2, 205], '(a) la Í de RESPUESTAS_PE es un solo carácter');
+  exactoPI(esperar, JSON.parse(JSON.stringify(app12.ACCIONES_ADN_PE)), { agregarAdnPE: 'agregar', quitarAdnPE: 'quitar', eliminarAdnPE: 'eliminar' }, '(a) ACCIONES_ADN_PE');
+  // (b) reglaAdnPE devuelve el mismo objeto de la lista con las dos claves exactas y null con todo lo demás.
+  esperar(app12.reglaAdnPE('adnMision') === app12.LISTAS_ADN_PE[0], '(b) reglaAdnPE("adnMision") es la primera lista');
+  esperar(app12.reglaAdnPE('adnVision') === app12.LISTAS_ADN_PE[1], '(b) reglaAdnPE("adnVision") es la segunda lista');
+  [['mision', 'mision'], ['vision', 'vision'], ['vacío', ''], ['mayúsculas', 'ADNMISION'], ['espacio final', 'adnMision '], ['espacio inicial', ' adnMision'], ['constructor', 'constructor'], ['__proto__', '__proto__'], ['toString', 'toString'],
+    ['hasOwnProperty', 'hasOwnProperty'], ['length', 'length'], ['"0"', '0'], ['null', null], ['undefined', undefined], ['0', 0], ['1', 1], ['true', true], ['{}', {}], ['[]', []], ['["adnMision"]', ['adnMision']], ['{ clave }', { clave: 'adnMision' }]].forEach(([nombre, valor]) => {
+    exactoPI(esperar, app12.reglaAdnPE(valor), null, '(b) reglaAdnPE da null con ' + nombre);
+  });
+  // (c) textoFaltanRespuestasPE.
+  [[0, ''], [1, 'Falta 1 respuesta.'], [2, 'Faltan 2 respuestas.'], [3, 'Faltan 3 respuestas.'], [5, 'Faltan 5 respuestas.'], [9, 'Faltan 9 respuestas.'], [10, 'Faltan 10 respuestas.']].forEach(([n, texto]) => {
+    exactoPI(esperar, app12.textoFaltanRespuestasPE(n), texto, '(c) textoFaltanRespuestasPE(' + n + ')');
+  });
+  [['-1', -1], ['-5', -5], ['0.5', 0.5], ['1.5', 1.5], ['NaN', NaN], ['Infinity', Infinity], ['-Infinity', -Infinity], ['"3"', '3'], ['"1"', '1'], ['""', ''], ['null', null], ['undefined', undefined], ['true', true], ['{}', {}], ['[]', []], ['[3]', [3]]].forEach(([nombre, valor]) => {
+    exactoPI(esperar, app12.textoFaltanRespuestasPE(valor), '', '(c) textoFaltanRespuestasPE da vacío con ' + nombre);
+  });
+  // (d) idFinitoPE.
+  [[{ id: 3 }, 3], [{ id: 0 }, 0], [{ id: -1 }, -1], [{ id: 2.5 }, 2.5]].forEach(([elemento, id]) => exactoPI(esperar, app12.idFinitoPE(elemento), id, '(d) idFinitoPE de un id finito: ' + id));
+  [['NaN', { id: NaN }], ['Infinity', { id: Infinity }], ['-Infinity', { id: -Infinity }], ['"3"', { id: '3' }], ['null', { id: null }], ['true', { id: true }], ['[3]', { id: [3] }], ['sin id', {}], ['otro campo', { texto: 'x' }], ['undefined', undefined], ['null', null],
+    ['5', 5], ['"x"', 'x'], ['[]', []], ['[{ id: 3 }]', [{ id: 3 }]]].forEach(([nombre, elemento]) => {
+    exactoPI(esperar, app12.idFinitoPE(elemento), null, '(d) idFinitoPE da null con ' + nombre);
+  });
+  // (e) textoAvisoRespuestaPE.
+  exactoPI(esperar, app12.textoAvisoRespuestaPE({ codigo: 'respuestaInvalida' }), 'La respuesta guardada no es SÍ ni NO: se muestra como sin responder.', '(e) respuestaInvalida');
+  exactoPI(esperar, app12.textoAvisoRespuestaPE({ codigo: 'sinDescripcion' }), 'Falta la descripción.', '(e) sinDescripcion');
+  exactoPI(esperar, app12.textoAvisoRespuestaPE({ codigo: 'otro' }), 'otro', '(e) un código desconocido da el código');
+  [undefined, null, 5].forEach((valor) => exactoPI(esperar, app12.textoAvisoRespuestaPE(valor), '', '(e) sin código da vacío: ' + String(valor)));
+  // (f) idsAdnPE.
+  exactoPI(esperar, app12.idsAdnPE(baseAdnPE().datos.PE.parteA), [17, 18, 19, 20, 21], '(f) los ids del estado base, misión y luego visión');
+  exactoPI(esperar, app12.idsAdnPE({ adnMision: [null, { id: 'x' }, { id: NaN }, { id: 7 }, 5, { id: Infinity }], adnVision: [{ id: 8 }, { id: 7 }, { texto: 'sin id' }] }), [7, 8, 7], '(f) solo los ids finitos, en orden y sin deduplicar');
+  [['undefined', undefined], ['null', null], ['5', 5], ['"x"', 'x'], ['[]', []], ['{}', {}], ['listas que no son arreglos', { adnMision: 5, adnVision: 'x' }], ['listas objeto y null', { adnMision: {}, adnVision: null }]].forEach(([nombre, parte]) => {
+    exactoPI(esperar, app12.idsAdnPE(parte), [], '(f) idsAdnPE con una Parte A dañada: ' + nombre);
+  });
+  // (g) crucesDeAlineamientoPE.
+  const parteBase = baseAdnPE().datos.PE.parteA;
+  esperar(app12.crucesDeAlineamientoPE(parteBase, 13) === parteBase.alineamientos['13'], '(g) la lista del objetivo 13 es la propia lista guardada');
+  exactoPI(esperar, app12.crucesDeAlineamientoPE(parteBase, 13), [17, 19, 20], '(g) las marcas del objetivo 13');
+  exactoPI(esperar, app12.crucesDeAlineamientoPE(parteBase, 15), [], '(g) las marcas del objetivo 15');
+  const v1 = app12.crucesDeAlineamientoPE(parteBase, 99);
+  const v2 = app12.crucesDeAlineamientoPE(parteBase, 99);
+  esperar(Array.isArray(v1) && v1.length === 0 && v1 !== v2, '(g) sin llave da un arreglo vacío nuevo en cada llamada');
+  [{ alineamientos: { '13': 5 } }, { alineamientos: { '13': { 0: 17 } } }, { alineamientos: { '13': 'x' } }].forEach((parte, k) => exactoPI(esperar, app12.crucesDeAlineamientoPE(parte, 13), [], '(g) un valor guardado que no es un arreglo equivale a vacío: caso ' + k));
+  ['constructor', '__proto__', 'toString', 'length'].forEach((llave) => exactoPI(esperar, app12.crucesDeAlineamientoPE({ alineamientos: {} }, llave), [], '(g) una llave heredada no cuenta: ' + llave));
+  [['undefined', undefined], ['null', null], ['5', 5], ['"x"', 'x'], ['[]', []], ['{}', {}], ['alineamientos 5', { alineamientos: 5 }], ['alineamientos []', { alineamientos: [] }], ['alineamientos null', { alineamientos: null }]].forEach(([nombre, parte]) => {
+    exactoPI(esperar, app12.crucesDeAlineamientoPE(parte, 13), [], '(g) crucesDeAlineamientoPE con una Parte A dañada: ' + nombre);
+  });
+  // (h) Ninguna lanza con ningún par de valores.
+  const valores = [undefined, null, 0, -1, 1.5, NaN, Infinity, 'x', '', true, {}, [], [1], { id: 1 }, () => 1];
+  let intentos = 0;
+  let sinLanzar = 0;
+  valores.forEach((a) => valores.forEach((b) => {
+    [() => app12.reglaAdnPE(a), () => app12.textoFaltanRespuestasPE(a), () => app12.idFinitoPE(a), () => app12.idsAdnPE(a), () => app12.crucesDeAlineamientoPE(a, b)].forEach((llamada) => {
+      intentos++;
+      if (lanzaPE(llamada) === null) sinLanzar++;
+    });
+  }));
+  exactoPI(esperar, [intentos, sinLanzar], [1125, 1125], '(h) ninguna de las cinco lanza con ningún par de valores');
+});
+
+prueba('X.165', 'Los ADN, funciones puras (PA.25): agregarAdnPE, escribirAdnPE y accionAdnPE con el máximo de diez por lista, la confirmación del libro, los identificadores que no se reutilizan, las marcas que se descartan y las respuestas que siguen a su ADN (CD128)', (esperar) => {
+  const copia = (valor) => JSON.parse(JSON.stringify(valor));
+  const sinTocar = (estado, funcion, mensaje) => {
+    const antes = JSON.stringify(estado);
+    funcion();
+    exactoPI(esperar, JSON.stringify(estado) === antes, true, mensaje);
+  };
+  const CONFIRMA = '¿Está seguro que desea eliminar el ADN?';
+  // (a) agregarAdnPE.
+  const base = baseAdnPE();
+  const mas = app12.agregarAdnPE(base, 'adnMision');
+  esperar(mas !== base, '(a) agregar a la misión da un estado nuevo');
+  exactoPI(esperar, adnMisionPE(mas), copia(adnMisionPE(base)).concat([{ id: 30, texto: '', respuesta: '' }]), '(a) la misión queda con el ADN nuevo al final');
+  exactoPI(esperar, [mas.datos.PE.parteA.siguienteId, adnVisionPE(mas), alineamientosPE(mas)], [31, copia(adnVisionPE(base)), copia(alineamientosPE(base))], '(a) siguienteId sube en 1 y la visión y los alineamientos no cambian');
+  const masV = app12.agregarAdnPE(base, 'adnVision');
+  exactoPI(esperar, [adnVisionPE(masV).length, adnVisionPE(masV)[2], adnMisionPE(masV).length, masV.datos.PE.parteA.siguienteId], [3, { id: 30, texto: '', respuesta: '' }, 3, 31], '(a) agregar a la visión');
+  sinTocar(base, () => app12.agregarAdnPE(base, 'adnMision'), '(a) agregar no modifica el estado recibido');
+  // (b) El máximo de diez es por lista e independiente.
+  const nueve = conAdnMisionPE(9, 9);
+  const diez = app12.agregarAdnPE(nueve, 'adnMision');
+  exactoPI(esperar, [adnMisionPE(diez).length, adnMisionPE(diez)[9].id, diez.datos.PE.parteA.siguienteId], [10, 10, 11], '(b) el décimo ADN de la misión');
+  esperar(app12.agregarAdnPE(diez, 'adnMision') === diez, '(b) con diez no se agrega a la misión');
+  const diezMasVision = app12.agregarAdnPE(diez, 'adnVision');
+  exactoPI(esperar, [adnVisionPE(diezMasVision).length, adnMisionPE(diezMasVision).length], [1, 10], '(b) con diez en la misión sí se agrega a la visión');
+  let llena = diez;
+  for (let k = 0; k < 10; k++) llena = app12.agregarAdnPE(llena, 'adnVision');
+  exactoPI(esperar, [adnVisionPE(llena).length, adnMisionPE(llena).length, llena.datos.PE.parteA.siguienteId], [10, 10, 21], '(b) las dos listas llenas');
+  esperar(app12.agregarAdnPE(llena, 'adnMision') === llena && app12.agregarAdnPE(llena, 'adnVision') === llena, '(b) con las dos listas llenas agregar devuelve el mismo objeto');
+  // (c) Entradas que no cambian nada.
+  ['mision', 'vision', 'objetivos', '', 'constructor', '__proto__', null, undefined, 5, {}, []].forEach((hoja, k) => esperar(app12.agregarAdnPE(base, hoja) === base, '(c) agregarAdnPE con la lista inválida número ' + k + ' devuelve el mismo objeto'));
+  estadosMalosAdnPE().forEach((malo, k) => esperar(app12.agregarAdnPE(malo, 'adnMision') === malo, '(c) agregarAdnPE con el estado inválido número ' + k + ' devuelve el mismo objeto'));
+  [0, -1, 1.5, NaN, Infinity, '3', null, undefined, true].forEach((id, k) => {
+    const raro = baseAdnPE((pa) => { pa.siguienteId = id; });
+    esperar(app12.agregarAdnPE(raro, 'adnMision') === raro, '(c) con el siguienteId inválido número ' + k + ' devuelve el mismo estado');
+  });
+  // (d) Los identificadores no se reutilizan.
+  const reuso = app12.accionAdnPE(app12.agregarAdnPE(base, 'adnMision'), 'adnMision', 'quitar', {}, () => true).estado;
+  const reuso2 = app12.agregarAdnPE(reuso, 'adnMision');
+  exactoPI(esperar, [adnMisionPE(reuso).map((a) => a.id), adnMisionPE(reuso2).map((a) => a.id), reuso2.datos.PE.parteA.siguienteId], [[17, 18, 19], [17, 18, 19, 31], 32], '(d) el id 30 del ADN quitado no se reutiliza');
+  // (e) escribirAdnPE.
+  const conResp = conRespuestasAdnPE(baseAdnPE(), ['SÍ', 'NO', 'SÍ', 'NO', 'SÍ']);
+  const escrito = app12.escribirAdnPE(conResp, 'adnMision', 1, '  Compromiso\n con el entorno  ');
+  exactoPI(esperar, adnMisionPE(escrito).map((a) => [a.id, a.texto, a.respuesta]), [[17, 'Formación de calidad', 'SÍ'], [18, '  Compromiso\n con el entorno  ', 'NO'], [19, 'Innovación', 'SÍ']], '(e) el texto se guarda tal como llega y la respuesta se conserva');
+  exactoPI(esperar, copia(adnVisionPE(escrito)), copia(adnVisionPE(conResp)), '(e) la visión no cambia');
+  const vacioV = app12.escribirAdnPE(conResp, 'adnVision', '0', '');
+  exactoPI(esperar, adnVisionPE(vacioV).map((a) => [a.id, a.texto, a.respuesta]), [[20, '', 'NO'], [21, 'Excelencia académica', 'SÍ']], '(e) el texto vacío se guarda y la posición puede ser un texto de dígitos');
+  const igual = app12.escribirAdnPE(conResp, 'adnMision', 0, 'Formación de calidad');
+  esperar(igual !== conResp && JSON.stringify(igual) === JSON.stringify(conResp), '(e) escribir el mismo texto da un estado nuevo con el mismo JSON');
+  sinTocar(conResp, () => app12.escribirAdnPE(conResp, 'adnMision', 1, 'otro'), '(e) escribir no modifica el estado recibido');
+  [-1, 3, 1.5, NaN, Infinity, '-1', '01', '1.0', ' 1', '3', 'x', '', null, undefined, true, {}, [1]].forEach((posicion, k) => esperar(app12.escribirAdnPE(conResp, 'adnMision', posicion, 'x') === conResp, '(e) la posición inválida número ' + k + ' devuelve el mismo objeto'));
+  [null, undefined, 5, true, {}, [], ['a'], { toString: () => 'x' }].forEach((valor, k) => esperar(app12.escribirAdnPE(conResp, 'adnMision', 0, valor) === conResp, '(e) el valor que no es un texto número ' + k + ' devuelve el mismo objeto'));
+  ['mision', 'objetivos', '', null, 'constructor'].forEach((hoja, k) => esperar(app12.escribirAdnPE(conResp, hoja, 0, 'x') === conResp, '(e) la lista inválida número ' + k + ' devuelve el mismo objeto'));
+  estadosMalosAdnPE().forEach((malo, k) => esperar(app12.escribirAdnPE(malo, 'adnMision', 0, 'x') === malo, '(e) escribirAdnPE con el estado inválido número ' + k + ' devuelve el mismo objeto'));
+  // (f) accionAdnPE con "agregar".
+  const registro = registroPE(true);
+  const agregada = app12.accionAdnPE(base, 'adnVision', 'agregar', {}, registro.confirmar);
+  exactoPI(esperar, [agregada.resultado, adnVisionPE(agregada.estado).length, registro.mensajes.length], ['agregado', 3, 0], '(f) "agregar" da agregado y no pide confirmación');
+  const tope = app12.accionAdnPE(diez, 'adnMision', 'agregar', {}, registro.confirmar);
+  esperar(tope.resultado === 'maximo' && tope.estado === diez && registro.mensajes.length === 0, '(f) "agregar" con diez da maximo, el mismo estado y no pide confirmación');
+  exactoPI(esperar, Object.keys(tope), ['estado', 'resultado'], '(f) las claves del resultado, en orden');
+  // (g) "quitar".
+  const rQ = registroPE(true);
+  const quitada = app12.accionAdnPE(conResp, 'adnMision', 'quitar', {}, rQ.confirmar);
+  exactoPI(esperar, [quitada.resultado, rQ.mensajes], ['quitado', [CONFIRMA]], '(g) "quitar" confirma una sola vez con el texto del libro');
+  exactoPI(esperar, adnMisionPE(quitada.estado).map((a) => [a.id, a.respuesta]), [[17, 'SÍ'], [18, 'NO']], '(g) se quita el último ADN de la misión');
+  exactoPI(esperar, [copia(alineamientosPE(quitada.estado)), copia(quitada.estado.datos.PE.parteA.alineamientosGenerales)], [{ 13: [17, 20], 14: [21], 15: [], 16: [18] }, { 13: [1, 2], 14: [2], 16: [], 17: [1], 21: [3, 4] }], '(g) desaparecen las marcas del ADN 19 y su llave en los generales');
+  const quitadaV = app12.accionAdnPE(conResp, 'adnVision', 'quitar', {}, () => true);
+  exactoPI(esperar, [quitadaV.resultado, adnVisionPE(quitadaV.estado).map((a) => a.id), adnMisionPE(quitadaV.estado).length, copia(alineamientosPE(quitadaV.estado)), quitadaV.estado.datos.PE.parteA.siguienteId], ['quitado', [20], 3, { 13: [17, 19, 20], 14: [], 15: [], 16: [18] }, 30], '(g) quitar el último de la visión no cambia siguienteId');
+  sinTocar(conResp, () => app12.accionAdnPE(conResp, 'adnMision', 'quitar', {}, () => true), '(g) quitar no modifica el estado recibido');
+  // (h) "eliminar".
+  const rE = registroPE(true);
+  const eliminada = app12.accionAdnPE(conResp, 'adnMision', 'eliminar', { indice: '0' }, rE.confirmar);
+  exactoPI(esperar, [eliminada.resultado, rE.mensajes], ['quitado', [CONFIRMA]], '(h) "eliminar" confirma con el texto del libro');
+  exactoPI(esperar, [adnMisionPE(eliminada.estado).map((a) => [a.id, a.texto, a.respuesta]), copia(alineamientosPE(eliminada.estado))], [[[18, 'Compromiso social', 'NO'], [19, 'Innovación', 'SÍ']], { 13: [19, 20], 14: [21], 15: [], 16: [18] }], '(h) se quita el ADN de la posición dada y sus marcas');
+  const eliminada1 = app12.accionAdnPE(conResp, 'adnMision', 'eliminar', { indice: 1 }, () => true);
+  exactoPI(esperar, [adnMisionPE(eliminada1.estado).map((a) => a.id), copia(alineamientosPE(eliminada1.estado))], [[17, 19], { 13: [17, 19, 20], 14: [21], 15: [], 16: [] }], '(h) eliminar la posición 1');
+  // (i) La confirmación.
+  [false, 'true', 1, 'sí', null, undefined, {}, []].forEach((respuesta, k) => {
+    const r = registroPE(respuesta);
+    const cancelada = app12.accionAdnPE(conResp, 'adnMision', 'quitar', {}, r.confirmar);
+    esperar(cancelada.resultado === 'cancelado' && cancelada.estado === conResp && r.mensajes.length === 1, '(i) la respuesta de confirmación número ' + k + ' cancela con el mismo estado y una sola pregunta');
+  });
+  [undefined, null, 5, 'x', {}].forEach((confirmar, k) => {
+    const cancelada = app12.accionAdnPE(conResp, 'adnMision', 'eliminar', { indice: 0 }, confirmar);
+    esperar(cancelada.resultado === 'cancelado' && cancelada.estado === conResp, '(i) la confirmación que no es una función número ' + k + ' cancela');
+  });
+  const rS = registroPE(true);
+  const sinElementos = app12.accionAdnPE(sinAdnEstadoPE(9), 'adnVision', 'quitar', {}, rS.confirmar);
+  exactoPI(esperar, [sinElementos.resultado, adnVisionPE(sinElementos.estado).length, rS.mensajes.length], ['sinElementos', 0, 0], '(i) quitar sin ADN da sinElementos y no pregunta');
+  // (j) Resultados "desconocida".
+  const rD = registroPE(true);
+  [{ indice: 3 }, { indice: -1 }, { indice: 1.5 }, { indice: '01' }, { indice: NaN }, { indice: null }, {}, null, undefined, 5, 'x'].forEach((args, k) => {
+    const d = app12.accionAdnPE(conResp, 'adnMision', 'eliminar', args, rD.confirmar);
+    esperar(d.resultado === 'desconocida' && d.estado === conResp, '(j) eliminar con el argumento inválido número ' + k + ' da desconocida');
+  });
+  ['borrar', 'Agregar', 'QUITAR', '', null, undefined, 5, {}, 'constructor'].forEach((accion, k) => {
+    const d = app12.accionAdnPE(conResp, 'adnMision', accion, { indice: 0 }, rD.confirmar);
+    esperar(d.resultado === 'desconocida' && d.estado === conResp, '(j) la acción inválida número ' + k + ' da desconocida');
+  });
+  ['mision', 'objetivos', '', null, 'constructor'].forEach((hoja, k) => {
+    const d = app12.accionAdnPE(conResp, hoja, 'agregar', {}, rD.confirmar);
+    esperar(d.resultado === 'desconocida' && d.estado === conResp, '(j) "agregar" con la lista inválida número ' + k + ' da desconocida');
+  });
+  estadosMalosAdnPE().forEach((malo, k) => ['agregar', 'quitar', 'eliminar'].forEach((accion) => {
+    const d = app12.accionAdnPE(malo, 'adnMision', accion, { indice: 0 }, rD.confirmar);
+    esperar(d.resultado === 'desconocida' && d.estado === malo, '(j) ' + accion + ' con el estado inválido número ' + k + ' da desconocida');
+  }));
+  exactoPI(esperar, rD.mensajes.length, 0, '(j) ninguna de esas llamadas pidió confirmación');
+  // (k) Un siguienteId inválido hace que "agregar" no cambie nada.
+  const sinId = baseAdnPE((pa) => { pa.siguienteId = 0; });
+  const sinIdR = app12.accionAdnPE(sinId, 'adnMision', 'agregar', {}, () => true);
+  esperar(sinIdR.resultado === 'desconocida' && sinIdR.estado === sinId, '(k) con siguienteId 0, "agregar" da desconocida y el mismo estado');
+  // (l) Ninguna lanza con ningún par de valores.
+  const valores = [undefined, null, 0, -1, 1.5, NaN, 'x', '', true, {}, [], base, conResp];
+  let corridas = 0;
+  let sinError = 0;
+  valores.forEach((a) => valores.forEach((b) => {
+    [() => app12.agregarAdnPE(a, b), () => app12.escribirAdnPE(a, b, 0, 'x'), () => app12.escribirAdnPE(a, 'adnMision', b, b), () => app12.accionAdnPE(a, 'adnMision', 'eliminar', b, () => true)].forEach((llamada) => {
+      corridas++;
+      if (lanzaPE(llamada) === null) sinError++;
+    });
+  }));
+  exactoPI(esperar, [corridas, sinError], [676, 676], '(l) ninguna lanza con ningún par de valores');
+  // (m) Las funciones que no cambian un elemento comparten su objeto con el estado anterior.
+  const antesRef = baseAdnPE();
+  const conMasRef = app12.agregarAdnPE(antesRef, 'adnMision');
+  esperar(adnMisionPE(conMasRef).slice(0, 3).every((a, k) => a === adnMisionPE(antesRef)[k]) && adnVisionPE(conMasRef) === adnVisionPE(antesRef), '(m) agregar comparte con el estado anterior los ADN que no cambian');
+});
+
+
+prueba('X.166', 'La respuesta SÍ o NO de cada ADN, función pura (PA.27): escribirRespuestaPE acepta solo "", "SÍ" y "NO" exactos, devuelve el mismo estado con la misma respuesta y cambia las cuentas de la validación y los ADN finales (CD132)', (esperar) => {
+  const copia = (valor) => JSON.parse(JSON.stringify(valor));
+  const pa = (estado) => estado.datos.PE.parteA;
+  const ev = (estado) => app12.evaluarPE(estado);
+  // (a) Escribir una respuesta no toca el texto ni los alineamientos, y la vacía borra la guardada.
+  const base = baseAdnPE();
+  const si = app12.escribirRespuestaPE(base, 'adnMision', 1, 'SÍ');
+  esperar(si !== base, '(a) escribir SÍ da un estado nuevo');
+  exactoPI(esperar, [respuestasAdnPE(adnMisionPE(si)), textosAdnPE(adnMisionPE(si)), respuestasAdnPE(adnVisionPE(si))], [['', 'SÍ', ''], ['Formación de calidad', 'Compromiso social', 'Innovación'], ['', '']], '(a) las respuestas y los textos tras escribir SÍ en el segundo ADN de la misión');
+  const no = app12.escribirRespuestaPE(si, 'adnVision', '1', 'NO');
+  exactoPI(esperar, [respuestasAdnPE(adnMisionPE(no)), respuestasAdnPE(adnVisionPE(no)), pa(no).siguienteId, copia(alineamientosPE(no))], [['', 'SÍ', ''], ['', 'NO'], 30, copia(alineamientosPE(base))], '(a) NO en la visión con la posición como texto de dígitos');
+  const borrada = app12.escribirRespuestaPE(no, 'adnMision', 1, '');
+  esperar(borrada !== no, '(a) borrar la respuesta da un estado nuevo');
+  exactoPI(esperar, respuestasAdnPE(adnMisionPE(borrada)), ['', '', ''], '(a) la respuesta vacía borra la guardada');
+  exactoPI(esperar, JSON.stringify(base), JSON.stringify(baseAdnPE()), '(a) el estado recibido no cambió');
+  // (b) La misma respuesta devuelve el mismo estado.
+  const todas = conRespuestasAdnPE(baseAdnPE(), ['SÍ', 'NO', '', 'SÍ', 'NO']);
+  [['adnMision', 0, 'SÍ'], ['adnMision', 1, 'NO'], ['adnMision', 2, ''], ['adnVision', 0, 'SÍ'], ['adnVision', 1, 'NO']].forEach(([hoja, posicion, valor]) => {
+    esperar(app12.escribirRespuestaPE(todas, hoja, posicion, valor) === todas, '(b) la misma respuesta en ' + hoja + ' ' + posicion + ' devuelve el mismo estado');
+  });
+  // (c) Solo se aceptan los tres textos exactos.
+  ['sí', 'Sí', 'si', 'SI', 'no', 'No', 'nO', ' SÍ', 'SÍ ', 'SÍ\n', ' NO', 'NO ', ' ', 'SI\u0301', 'SÍ.', 'sin responder', 'true', 'x', 'constructor', '__proto__', 'SÍNO', 'N0'].forEach((valor, k) => {
+    esperar(app12.escribirRespuestaPE(base, 'adnMision', 0, valor) === base, '(c) el texto inválido número ' + k + ' devuelve el mismo estado');
+  });
+  esperar(app12.escribirRespuestaPE(base, 'adnMision', 0, 'S\u00cd') !== base, '(c) con la Í de un solo carácter sí se acepta');
+  [null, undefined, 0, 1, -1, NaN, true, false, {}, [], ['SÍ'], ['NO'], { toString: () => 'SÍ' }, () => 'SÍ'].forEach((valor, k) => {
+    esperar(app12.escribirRespuestaPE(base, 'adnMision', 0, valor) === base, '(c) el valor que no es un texto número ' + k + ' devuelve el mismo estado');
+  });
+  // (d) Listas y posiciones inválidas.
+  ['mision', 'vision', 'objetivos', '', 'constructor', null, undefined, 5, {}].forEach((hoja, k) => esperar(app12.escribirRespuestaPE(base, hoja, 0, 'SÍ') === base, '(d) la lista inválida número ' + k + ' devuelve el mismo estado'));
+  [-1, 3, 5, 1.5, NaN, Infinity, '-1', '01', '3', ' 1', '1 ', 'x', '', null, undefined, true, {}, [0]].forEach((posicion, k) => esperar(app12.escribirRespuestaPE(base, 'adnMision', posicion, 'SÍ') === base, '(d) la posición inválida número ' + k + ' devuelve el mismo estado'));
+  esperar(app12.escribirRespuestaPE(base, 'adnVision', 2, 'SÍ') === base, '(d) la visión no tiene posición 2');
+  esperar(app12.escribirRespuestaPE(base, 'adnVision', 1, 'SÍ') !== base, '(d) la visión sí tiene posición 1');
+  estadosMalosAdnPE().forEach((malo, k) => esperar(app12.escribirRespuestaPE(malo, 'adnMision', 0, 'SÍ') === malo, '(d) el estado inválido número ' + k + ' devuelve el mismo objeto'));
+  // (e) PA.27: las cuentas de la validación bajan de 5 a 0 y borrar las sube.
+  let e = baseAdnPE();
+  const cuentas = [ev(e).validacion.sinResponder];
+  [['adnMision', 0, 'SÍ'], ['adnMision', 1, 'NO'], ['adnMision', 2, 'SÍ'], ['adnVision', 0, 'NO'], ['adnVision', 1, 'SÍ']].forEach(([hoja, posicion, valor]) => {
+    e = app12.escribirRespuestaPE(e, hoja, posicion, valor);
+    cuentas.push(ev(e).validacion.sinResponder);
+  });
+  exactoPI(esperar, cuentas, [5, 4, 3, 2, 1, 0], '(e) sinResponder baja de 5 a 0');
+  exactoPI(esperar, respuestasAdnPE(adnMisionPE(e).concat(adnVisionPE(e))), ['SÍ', 'NO', 'SÍ', 'NO', 'SÍ'], '(e) las cinco respuestas guardadas');
+  const borrar = app12.escribirRespuestaPE(e, 'adnVision', 0, '');
+  exactoPI(esperar, [ev(borrar).validacion.sinResponder, ev(e).validacion.sinResponder], [1, 0], '(e) borrar sube la cuenta y no toca el estado anterior');
+  // (f) Un valor guardado que no es SÍ ni NO cuenta como sin responder y da un aviso.
+  const roto = conRespuestasAdnPE(baseAdnPE(), ['sí', 'NO', 'SÍ', 'SÍ ', 'NO']);
+  const proy = (estado) => ev(estado).advertencias.respuestas.map((a) => [a.campo, a.indice, a.codigo, a.nivel]);
+  exactoPI(esperar, [ev(roto).validacion.sinResponder, proy(roto)], [2, [['adnMision', 0, 'respuestaInvalida', 'advertencia'], ['adnVision', 0, 'respuestaInvalida', 'advertencia']]], '(f) dos respuestas inválidas: cuentan como sin responder y dan un aviso cada una');
+  const arreglado = app12.escribirRespuestaPE(app12.escribirRespuestaPE(roto, 'adnMision', 0, 'SÍ'), 'adnVision', 0, '');
+  exactoPI(esperar, [ev(arreglado).validacion.sinResponder, proy(arreglado)], [1, []], '(f) guardar SÍ o vacío quita el aviso; vacío sigue sin responder');
+  exactoPI(esperar, proy(baseAdnPE()), [], '(f) sin responder no es un aviso');
+  // (g) Los ADN finales son los de la respuesta SÍ.
+  const finalesAdn = (estado) => ev(estado).finales.finales.filter((f) => f.origen !== 'objetivo').map((f) => [f.origen, f.id]);
+  exactoPI(esperar, finalesAdn(baseAdnPE()), [], '(g) sin responder no hay ADN finales');
+  exactoPI(esperar, finalesAdn(conRespuestasAdnPE(baseAdnPE(), 'SÍ')), [['adnMision', 17], ['adnMision', 18], ['adnMision', 19], ['adnVision', 20], ['adnVision', 21]], '(g) con SÍ en las cinco');
+  exactoPI(esperar, finalesAdn(conRespuestasAdnPE(baseAdnPE(), 'NO')), [], '(g) con NO en las cinco');
+  exactoPI(esperar, finalesAdn(conRespuestasAdnPE(baseAdnPE(), ['SÍ', 'NO', 'SÍ', 'NO', 'SÍ'])), [['adnMision', 17], ['adnMision', 19], ['adnVision', 21]], '(g) con SÍ, NO, SÍ, NO y SÍ');
+  exactoPI(esperar, finalesAdn(app12.escribirRespuestaPE(conRespuestasAdnPE(baseAdnPE(), 'NO'), 'adnVision', 1, 'SÍ')), [['adnVision', 21]], '(g) un solo SÍ en la visión');
+  // (h) Ninguna lanza con ningún par de valores.
+  const valores = [undefined, null, 0, -1, 1.5, NaN, 'x', '', 'SÍ', true, {}, [], base, roto];
+  let corridas = 0;
+  let sinError = 0;
+  valores.forEach((a) => valores.forEach((b) => {
+    [() => app12.escribirRespuestaPE(a, b, 0, 'SÍ'), () => app12.escribirRespuestaPE(a, 'adnMision', b, 'SÍ'), () => app12.escribirRespuestaPE(a, 'adnMision', 0, b)].forEach((llamada) => {
+      corridas++;
+      if (lanzaPE(llamada) === null) sinError++;
+    });
+  }));
+  exactoPI(esperar, [corridas, sinError], [588, 588], '(h) ninguna lanza con ningún par de valores');
+});
+
+prueba('X.167', 'El alineamiento, funciones puras (PA.26): marcarAlineamientoPE y marcarTodosAlineamientoPE con las marcas ocultas, los duplicados, la llave que se queda y el "¿Alineado?" que sale del Motor (CD131)', (esperar) => {
+  const copia = (valor) => JSON.parse(JSON.stringify(valor));
+  const pa = (estado) => estado.datos.PE.parteA;
+  const marcas = (estado) => copia(pa(estado).alineamientos);
+  const base = baseAdnPE();
+  // (a) La secuencia de PA.26 sobre el objetivo 15 (OE3), que parte sin marcas.
+  exactoPI(esperar, alineadosPE(base), [true, true, false, true], '(a) el estado base: SÍ, SÍ, NO y SÍ');
+  const a1 = app12.marcarAlineamientoPE(base, 15, 18, true);
+  esperar(a1 !== base, '(a) marcar da un estado nuevo');
+  exactoPI(esperar, [marcas(a1), alineadosPE(a1)], [{ 13: [17, 19, 20], 14: [21], 15: [18], 16: [18] }, [true, true, true, true]], '(a) marcar el ADN 18 en el objetivo 15 lo alinea');
+  const a2 = app12.marcarAlineamientoPE(a1, 15, 18, false);
+  exactoPI(esperar, [marcas(a2), alineadosPE(a2), Object.keys(pa(a2).alineamientos)], [{ 13: [17, 19, 20], 14: [21], 15: [], 16: [18] }, [true, true, false, true], ['13', '14', '15', '16']], '(a) desmarcar deja la llave con una lista vacía');
+  const a3 = app12.marcarAlineamientoPE(a2, 15, 20, true);
+  exactoPI(esperar, [marcas(a3)[15], alineadosPE(a3)], [[20], [true, true, true, true]], '(a) un ADN de la visión también alinea');
+  esperar(app12.marcarAlineamientoPE(a3, 15, 20, true) === a3, '(a) marcar lo ya marcado devuelve el mismo estado');
+  esperar(app12.marcarAlineamientoPE(a2, 15, 20, false) === a2, '(a) desmarcar lo no marcado devuelve el mismo estado');
+  const a4 = app12.marcarAlineamientoPE(app12.marcarAlineamientoPE(a3, 15, 17, true), 15, 21, true);
+  exactoPI(esperar, marcas(a4)[15], [20, 17, 21], '(a) marcar agrega al final, en el orden en que se marca');
+  // (b) El alineamiento no depende de la respuesta y no toca los alineamientos con los generales.
+  const conNo = conRespuestasAdnPE(baseAdnPE(), 'NO');
+  const b1 = app12.marcarAlineamientoPE(conNo, 15, 19, true);
+  exactoPI(esperar, [alineadosPE(conNo), alineadosPE(b1), JSON.stringify(pa(b1).alineamientosGenerales) === JSON.stringify(pa(base).alineamientosGenerales)], [[true, true, false, true], [true, true, true, true], true], '(b) la respuesta NO no cambia el alineamiento y los generales quedan igual');
+  // (c) Lo que devuelve el mismo estado.
+  [99, 17, 1, 0, -1, 13.5, NaN, Infinity, '13', ' 13', '13 ', null, undefined, true, {}, [13]].forEach((objetivo, k) => {
+    esperar(app12.marcarAlineamientoPE(base, objetivo, 17, false) === base && app12.marcarAlineamientoPE(base, objetivo, 18, true) === base, '(c) el objetivo inválido número ' + k + ' devuelve el mismo estado');
+  });
+  [99, 13, 1, 0, -1, 17.5, NaN, Infinity, '17', null, undefined, true, {}, [17]].forEach((adn, k) => {
+    esperar(app12.marcarAlineamientoPE(base, 15, adn, true) === base && app12.marcarAlineamientoPE(base, 13, adn, false) === base, '(c) el ADN inválido número ' + k + ' devuelve el mismo estado');
+  });
+  ['true', 'false', 1, 0, null, undefined, {}, [], 'SÍ'].forEach((marcada, k) => esperar(app12.marcarAlineamientoPE(base, 15, 17, marcada) === base, '(c) la marca que no es un booleano número ' + k + ' devuelve el mismo estado'));
+  // (d) Marcas ocultas, duplicados y la llave que falta.
+  const oculto = baseAdnPE((p) => { p.alineamientos = { 13: [17, 99, 19, 20], 14: [21, -5, 0.5], 15: [], 16: [18, 18], 17: [17] }; });
+  exactoPI(esperar, alineadosPE(oculto), [true, true, false, true], '(d) las marcas ocultas no cambian el alineamiento');
+  const d1 = app12.marcarAlineamientoPE(oculto, 13, 17, false);
+  exactoPI(esperar, marcas(d1), { 13: [99, 19, 20], 14: [21, -5, 0.5], 15: [], 16: [18, 18], 17: [17] }, '(d) desmarcar conserva la marca oculta y las llaves ajenas');
+  const d2 = app12.marcarAlineamientoPE(oculto, 16, 18, false);
+  exactoPI(esperar, [marcas(d2)[16], alineadosPE(d2)], [[], [true, true, false, false]], '(d) desmarcar quita todas las apariciones del ADN repetido');
+  esperar(app12.marcarAlineamientoPE(oculto, 16, 18, true) === oculto, '(d) marcar un ADN que ya está (repetido) devuelve el mismo estado');
+  const sinLlave = baseAdnPE((p) => { p.alineamientos = {}; });
+  const d3 = app12.marcarAlineamientoPE(sinLlave, 14, 20, true);
+  exactoPI(esperar, [marcas(d3), alineadosPE(d3)], [{ 14: [20] }, [false, true, false, false]], '(d) marcar crea la llave que faltaba');
+  const d4 = app12.marcarAlineamientoPE(d3, 14, 20, false);
+  exactoPI(esperar, [marcas(d4), alineadosPE(d4)], [{ 14: [] }, [false, false, false, false]], '(d) desmarcar deja la llave');
+  esperar(app12.marcarAlineamientoPE(sinLlave, 14, 20, false) === sinLlave, '(d) desmarcar sin llave devuelve el mismo estado');
+  // (e) "Todos" agrega al final los ADN que faltan, primero los de misión y luego los de visión.
+  const t1 = app12.marcarTodosAlineamientoPE(base, 15, true);
+  exactoPI(esperar, [marcas(t1)[15], alineadosPE(t1)], [[17, 18, 19, 20, 21], [true, true, true, true]], '(e) "Todos" en el objetivo 15');
+  const t2 = app12.marcarTodosAlineamientoPE(base, 13, true);
+  exactoPI(esperar, [marcas(t2), alineadosPE(t2)], [{ 13: [17, 19, 20, 18, 21], 14: [21], 15: [], 16: [18] }, [true, true, false, true]], '(e) "Todos" agrega solo los que faltan');
+  exactoPI(esperar, marcas(app12.marcarTodosAlineamientoPE(oculto, 13, true))[13], [17, 99, 19, 20, 18, 21], '(e) "Todos" conserva la marca oculta');
+  exactoPI(esperar, marcas(app12.marcarTodosAlineamientoPE(oculto, 16, true))[16], [18, 18, 17, 19, 20, 21], '(e) "Todos" conserva el duplicado y agrega los que faltan');
+  esperar(app12.marcarTodosAlineamientoPE(t1, 15, true) === t1 && app12.marcarTodosAlineamientoPE(t2, 13, true) === t2, '(e) "Todos" con todo marcado devuelve el mismo estado');
+  exactoPI(esperar, marcas(app12.marcarTodosAlineamientoPE(sinLlave, 13, true)), { 13: [17, 18, 19, 20, 21] }, '(e) "Todos" crea la llave que faltaba');
+  // (f) "Ningunos" quita solo los ADN que existen y deja la llave.
+  const n1 = app12.marcarTodosAlineamientoPE(base, 13, false);
+  exactoPI(esperar, [marcas(n1), alineadosPE(n1)], [{ 13: [], 14: [21], 15: [], 16: [18] }, [false, true, false, true]], '(f) "Ningunos" en el objetivo 13');
+  const n2 = app12.marcarTodosAlineamientoPE(oculto, 13, false);
+  exactoPI(esperar, [marcas(n2)[13], alineadosPE(n2)[0]], [[99], false], '(f) "Ningunos" conserva la marca oculta');
+  exactoPI(esperar, marcas(app12.marcarTodosAlineamientoPE(oculto, 16, false))[16], [], '(f) "Ningunos" quita el ADN repetido');
+  esperar(app12.marcarTodosAlineamientoPE(base, 15, false) === base && app12.marcarTodosAlineamientoPE(sinLlave, 13, false) === sinLlave && app12.marcarTodosAlineamientoPE(n1, 13, false) === n1, '(f) "Ningunos" sin nada que quitar devuelve el mismo estado');
+  // (g) Sin ADN, con uno solo y con entradas inválidas.
+  const sinAdn = baseAdnPE((p) => { p.adnMision = []; p.adnVision = []; });
+  esperar(app12.marcarTodosAlineamientoPE(sinAdn, 13, true) === sinAdn && app12.marcarTodosAlineamientoPE(sinAdn, 13, false) === sinAdn && app12.marcarAlineamientoPE(sinAdn, 13, 17, true) === sinAdn, '(g) sin ADN no se hace nada');
+  const soloAm = baseAdnPE((p) => { p.adnMision = [p.adnMision[0]]; p.adnVision = []; p.alineamientos = { 13: [], 14: [17] }; });
+  const soloAv = baseAdnPE((p) => { p.adnMision = []; p.adnVision = [p.adnVision[0]]; p.alineamientos = { 13: [], 14: [20] }; });
+  exactoPI(esperar, [marcas(app12.marcarTodosAlineamientoPE(soloAm, 13, true)), marcas(app12.marcarTodosAlineamientoPE(soloAv, 13, true))], [{ 13: [17], 14: [17] }, { 13: [20], 14: [20] }], '(g) con un solo ADN "Todos" lo marca');
+  exactoPI(esperar, [marcas(app12.marcarTodosAlineamientoPE(soloAm, 14, false)), marcas(app12.marcarTodosAlineamientoPE(soloAv, 14, false))], [{ 13: [], 14: [] }, { 13: [], 14: [] }], '(g) con un solo ADN "Ningunos" lo quita');
+  [99, 17, 0, NaN, Infinity, '13', null, undefined, true, {}].forEach((objetivo, k) => esperar(app12.marcarTodosAlineamientoPE(base, objetivo, true) === base && app12.marcarTodosAlineamientoPE(base, objetivo, false) === base, '(g) el objetivo inválido número ' + k + ' devuelve el mismo estado'));
+  ['true', 1, 0, null, undefined, {}].forEach((valor, k) => esperar(app12.marcarTodosAlineamientoPE(base, 15, valor) === base, '(g) el valor que no es un booleano número ' + k + ' devuelve el mismo estado'));
+  estadosMalosAdnPE().forEach((malo, k) => esperar(app12.marcarAlineamientoPE(malo, 13, 17, true) === malo && app12.marcarTodosAlineamientoPE(malo, 13, true) === malo, '(g) el estado inválido número ' + k + ' devuelve el mismo objeto'));
+  exactoPI(esperar, JSON.stringify(base), JSON.stringify(baseAdnPE()), '(g) el estado base no cambió');
+  // (h) Ninguna lanza con ningún par de valores.
+  const valores = [undefined, null, 0, -1, 15, 17, NaN, 'x', true, false, {}, [], base, oculto];
+  let corridas = 0;
+  let sinError = 0;
+  valores.forEach((a) => valores.forEach((b) => {
+    [() => app12.marcarAlineamientoPE(a, b, b, true), () => app12.marcarAlineamientoPE(base, a, b, false), () => app12.marcarTodosAlineamientoPE(a, b, true), () => app12.marcarTodosAlineamientoPE(base, a, b)].forEach((llamada) => {
+      corridas++;
+      if (lanzaPE(llamada) === null) sinError++;
+    });
+  }));
+  exactoPI(esperar, [corridas, sinError], [784, 784], '(h) ninguna lanza con ningún par de valores');
+  // (i) Un ADN que no existe: desmarcar su marca oculta no cambia nada, y un estado con una marca escrita como texto no es válido.
+  esperar(app12.marcarAlineamientoPE(oculto, 13, 99, false) === oculto && app12.marcarAlineamientoPE(oculto, 14, -5, false) === oculto, '(i) desmarcar la marca oculta de un ADN que no existe devuelve el mismo estado');
+  const conTexto = baseAdnPE((p) => { p.alineamientos = { 13: ['17', 19] }; });
+  esperar(app12.marcarAlineamientoPE(conTexto, 13, 17, true) === conTexto && app12.marcarAlineamientoPE(conTexto, 13, 19, false) === conTexto, '(i) un estado con una marca escrita como texto no es válido y devuelve el mismo estado');
+});
+
+prueba('X.168', 'Los modelos de las pantallas, funciones puras: modeloAdnPE, modeloValidacionPE, modeloAlinearPE y modeloRespuestasPE con sus textos, sus cuentas, sus avisos y su tolerancia a cualquier entrada (CD127 a CD132 y CD136)', (esperar) => {
+  const copia = (valor) => JSON.parse(JSON.stringify(valor));
+  const pa = (estado) => estado.datos.PE.parteA;
+  const ev = (estado) => app12.evaluarPE(estado);
+  const base = baseAdnPE();
+  const rBase = ev(base);
+  // (a) modeloAdnPE del estado base.
+  const mA = app12.modeloAdnPE(pa(base), rBase.advertencias);
+  exactoPI(esperar, mA, {
+    listas: [
+      {
+        clave: 'adnMision', nombre: 'ADN de la misión', titulo: 'ADN de la Misión', encabezado: 'ADN de la Misión (3)', etiquetaOrigen: 'Texto de la misión',
+        textoOrigen: 'Formar profesionales competentes y comprometidos con su entorno.', faltaTexto: false, avisoFalta: '', cuenta: 3, maximo: 10, puedeQuitar: true,
+        renglones: [{ numero: 1, id: 17, texto: 'Formación de calidad', avisos: [] }, { numero: 2, id: 18, texto: 'Compromiso social', avisos: [] }, { numero: 3, id: 19, texto: 'Innovación', avisos: [] }]
+      },
+      {
+        clave: 'adnVision', nombre: 'ADN de la visión', titulo: 'ADN de la Visión', encabezado: 'ADN de la Visión (2)', etiquetaOrigen: 'Texto de la visión',
+        textoOrigen: 'Ser la institución de referencia de la región en 2030.', faltaTexto: false, avisoFalta: '', cuenta: 2, maximo: 10, puedeQuitar: true,
+        renglones: [{ numero: 1, id: 20, texto: 'Liderazgo regional', avisos: [] }, { numero: 2, id: 21, texto: 'Excelencia académica', avisos: [] }]
+      }
+    ]
+  }, '(a) modeloAdnPE del estado base');
+  // (b) El texto de la misión y de la visión: si falta y tal cual se guardó.
+  const sinTextos = baseAdnPE((p) => { p.mision.texto = ''; p.vision.texto = '   \n '; });
+  const mB = app12.modeloAdnPE(pa(sinTextos), ev(sinTextos).advertencias);
+  exactoPI(esperar, mB.listas.map((l) => [l.textoOrigen, l.faltaTexto, l.avisoFalta]), [['', true, 'Falta escribir el texto de la misión en la hoja Misión.'], ['   \n ', true, 'Falta escribir el texto de la visión en la hoja Visión.']], '(b) sin texto de la misión ni de la visión');
+  const conTexto = baseAdnPE((p) => { p.mision.texto = '  Con espacios  \nY dos líneas'; });
+  exactoPI(esperar, app12.modeloAdnPE(pa(conTexto), ev(conTexto).advertencias).listas[0].textoOrigen, '  Con espacios  \nY dos líneas', '(b) el texto se muestra tal cual se guardó');
+  // (c) Los avisos de cada renglón.
+  const conAvisos = baseAdnPE((p) => {
+    p.adnMision = [{ id: 1, texto: 'a', respuesta: '' }, { id: 2, texto: '', respuesta: '' }, { id: 3, texto: 'a', respuesta: '' }];
+    p.adnVision = [{ id: 4, texto: '  ', respuesta: '' }];
+    p.siguienteId = 5;
+  });
+  const mC = app12.modeloAdnPE(pa(conAvisos), ev(conAvisos).advertencias);
+  exactoPI(esperar, mC.listas.map((l) => l.renglones.map((r) => r.avisos)), [
+    [[{ nivel: 'advertencia', texto: 'El texto está repetido.' }], [{ nivel: 'advertencia', texto: 'Falta la descripción.' }], [{ nivel: 'advertencia', texto: 'El texto está repetido.' }]],
+    [[{ nivel: 'advertencia', texto: 'Falta la descripción.' }]]
+  ], '(c) los avisos por renglón de las dos listas');
+  const aMano = { adnMision: [{ nivel: 'advertencia', codigo: 'sinDescripcion', indice: 9 }, { nivel: 'advertencia', codigo: 'sinDescripcion', indice: '0' }, { nivel: 'advertencia', codigo: 'sinDescripcion' }], adnVision: 5 };
+  exactoPI(esperar, app12.modeloAdnPE(pa(conAvisos), aMano).listas.map((l) => l.renglones.map((r) => r.avisos.length)), [[0, 0, 0], [0]], '(c) un aviso con una posición que no es la del renglón no se muestra');
+  // (d) Sin ADN.
+  const sinAdn = baseAdnPE((p) => { p.adnMision = []; p.adnVision = []; });
+  exactoPI(esperar, app12.modeloAdnPE(pa(sinAdn), ev(sinAdn).advertencias).listas.map((l) => [l.encabezado, l.cuenta, l.puedeQuitar, l.renglones.length]), [['ADN de la Misión (0)', 0, false, 0], ['ADN de la Visión (0)', 0, false, 0]], '(d) sin ADN');
+  // (e) Una Parte A dañada.
+  const danada = { adnMision: [null, 5, 'x', { id: 'a', texto: 7 }, { id: NaN, texto: 'b' }, { id: Infinity }, { id: 2.5, texto: 'c' }], adnVision: {}, mision: { texto: 5 }, vision: null };
+  const mE = app12.modeloAdnPE(danada, null);
+  exactoPI(esperar, mE.listas[0].renglones.map((r) => [r.numero, r.id, r.texto]), [[1, null, ''], [2, null, ''], [3, null, ''], [4, null, ''], [5, null, 'b'], [6, null, ''], [7, 2.5, 'c']], '(e) los renglones de una misión dañada');
+  exactoPI(esperar, [mE.listas[0].textoOrigen, mE.listas[0].faltaTexto, mE.listas[1].cuenta, mE.listas[1].textoOrigen, mE.listas[1].faltaTexto], ['', true, 0, '', true], '(e) el texto y la cuenta de una Parte A dañada');
+  // (f) modeloValidacionPE.
+  const mV = app12.modeloValidacionPE(pa(base), rBase);
+  exactoPI(esperar, mV, {
+    titulo: 'Alineamiento de Objetivos Estratégicos con la Misión y la Visión', cuenta: 4, vacia: false, avisoVacia: '',
+    renglones: [
+      { numero: 1, id: 13, texto: 'Aumentar la participación de mercado', textoMostrado: 'Aumentar la participación de mercado', alineado: true, textoAlineado: 'SÍ', puedeAlinear: true },
+      { numero: 2, id: 14, texto: 'Mejorar la satisfacción de los clientes', textoMostrado: 'Mejorar la satisfacción de los clientes', alineado: true, textoAlineado: 'SÍ', puedeAlinear: true },
+      { numero: 3, id: 15, texto: 'Optimizar los procesos internos', textoMostrado: 'Optimizar los procesos internos', alineado: false, textoAlineado: 'NO', puedeAlinear: true },
+      { numero: 4, id: 16, texto: 'Fortalecer la liquidez de la institución', textoMostrado: 'Fortalecer la liquidez de la institución', alineado: true, textoAlineado: 'SÍ', puedeAlinear: true }
+    ]
+  }, '(f) modeloValidacionPE del estado base');
+  const sinObj = baseAdnPE((p) => { p.objetivosEstrategicos = []; });
+  exactoPI(esperar, app12.modeloValidacionPE(pa(sinObj), ev(sinObj)), { titulo: 'Alineamiento de Objetivos Estratégicos con la Misión y la Visión', cuenta: 0, vacia: true, avisoVacia: 'No hay objetivos estratégicos. Escríbalos en la etapa Objetivos Estratégicos.', renglones: [] }, '(f) sin objetivos');
+  const objVacio = baseAdnPE((p) => { p.objetivosEstrategicos[1].texto = ''; p.objetivosEstrategicos[2].texto = '   '; });
+  exactoPI(esperar, app12.modeloValidacionPE(pa(objVacio), ev(objVacio)).renglones.map((r) => [r.texto, r.textoMostrado]), [['Aumentar la participación de mercado', 'Aumentar la participación de mercado'], ['', 'sin descripción'], ['   ', 'sin descripción'], ['Fortalecer la liquidez de la institución', 'Fortalecer la liquidez de la institución']], '(f) un objetivo sin texto se muestra como "sin descripción" y conserva su texto');
+  // (g) El "¿Alineado?" se lee por posición de lo que dice el Motor.
+  const fingido = { validacion: { renglones: [{ objetivo: 13, alineado: false }, { objetivo: 14, alineado: 'true' }, { objetivo: 15, alineado: true }] } };
+  exactoPI(esperar, app12.modeloValidacionPE(pa(base), fingido).renglones.map((r) => [r.alineado, r.textoAlineado]), [[false, 'NO'], [false, 'NO'], [true, 'SÍ'], [false, 'NO']], '(g) lo que no es exactamente true es NO y lo que falta del Motor también');
+  // (h) Objetivos dañados.
+  const mH = app12.modeloValidacionPE({ objetivosEstrategicos: [null, { id: 'x', texto: 't' }, 5, { id: 7, texto: 8 }, { id: NaN, texto: 'n' }] }, { validacion: { renglones: [{ alineado: true }, { alineado: true }] } });
+  exactoPI(esperar, mH.renglones.map((r) => [r.numero, r.id, r.puedeAlinear, r.alineado, r.textoMostrado]), [[1, null, false, true, 'sin descripción'], [2, null, false, true, 't'], [3, null, false, false, 'sin descripción'], [4, 7, true, false, 'sin descripción'], [5, null, false, false, 'n']], '(h) el renglón de un objetivo sin id utilizable no se puede alinear');
+  // (i) modeloAlinearPE.
+  const mAl = app12.modeloAlinearPE(pa(base), rBase, 13);
+  exactoPI(esperar, mAl, {
+    id: 13, numero: 1, texto: 'Aumentar la participación de mercado', textoMostrado: 'Aumentar la participación de mercado', alineado: true, textoAlineado: '¿Alineado?: SÍ', sinAdn: false, avisoSinAdn: '',
+    listas: [
+      {
+        clave: 'adnMision', titulo: "ADN's de la Misión", cuenta: 3,
+        adn: [
+          { numero: 1, id: 17, texto: 'Formación de calidad', textoMostrado: 'Formación de calidad', marcada: true, puedeMarcar: true },
+          { numero: 2, id: 18, texto: 'Compromiso social', textoMostrado: 'Compromiso social', marcada: false, puedeMarcar: true },
+          { numero: 3, id: 19, texto: 'Innovación', textoMostrado: 'Innovación', marcada: true, puedeMarcar: true }
+        ]
+      },
+      {
+        clave: 'adnVision', titulo: "ADN's de la Visión", cuenta: 2,
+        adn: [
+          { numero: 1, id: 20, texto: 'Liderazgo regional', textoMostrado: 'Liderazgo regional', marcada: true, puedeMarcar: true },
+          { numero: 2, id: 21, texto: 'Excelencia académica', textoMostrado: 'Excelencia académica', marcada: false, puedeMarcar: true }
+        ]
+      }
+    ]
+  }, '(i) modeloAlinearPE del objetivo 13');
+  const mAl3 = app12.modeloAlinearPE(pa(base), rBase, 15);
+  exactoPI(esperar, [mAl3.numero, mAl3.alineado, mAl3.textoAlineado, mAl3.listas.map((l) => l.adn.map((a) => a.marcada))], [3, false, '¿Alineado?: NO', [[false, false, false], [false, false]]], '(i) el objetivo 15 no está alineado y no tiene casillas marcadas');
+  // (j) Un objetivo que no existe da null; sin ADN; textos vacíos y marcas ocultas; ids repetidos y sin id; textos que no son texto.
+  [99, 17, 0, -1, 13.5, NaN, Infinity, '13', null, undefined, true, {}, [13]].forEach((id, k) => esperar(app12.modeloAlinearPE(pa(base), rBase, id) === null, '(j) el id inválido número ' + k + ' da null'));
+  const sinAdnAl = app12.modeloAlinearPE(pa(sinAdn), ev(sinAdn), 13);
+  exactoPI(esperar, [sinAdnAl.sinAdn, sinAdnAl.avisoSinAdn, sinAdnAl.listas.map((l) => l.adn.length)], [true, 'No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.', [0, 0]], '(j) sin ADN');
+  const vacioAl = baseAdnPE((p) => { p.objetivosEstrategicos[0].texto = ''; p.adnMision[0].texto = '  '; p.alineamientos = { 13: [17, 99, -3] }; });
+  const mVa = app12.modeloAlinearPE(pa(vacioAl), ev(vacioAl), 13);
+  exactoPI(esperar, [mVa.texto, mVa.textoMostrado, mVa.listas[0].adn[0].texto, mVa.listas[0].adn[0].textoMostrado, mVa.listas.map((l) => l.adn.filter((a) => a.marcada).length)], ['', 'sin descripción', '  ', 'sin descripción', [1, 0]], '(j) textos vacíos y marcas ocultas que no cuentan');
+  const repetida = { objetivosEstrategicos: [{ id: 1, texto: 'o' }], adnMision: [{ id: 5, texto: 'm' }, { id: 'x', texto: 'z' }], adnVision: [{ id: 5, texto: 'v' }], alineamientos: { 1: [5] } };
+  exactoPI(esperar, app12.modeloAlinearPE(repetida, { validacion: { renglones: [{ alineado: true }] } }, 1).listas.map((l) => l.adn.map((a) => [a.id, a.marcada, a.puedeMarcar])), [[[5, true, true], [null, false, false]], [[5, true, true]]], '(j) un id repetido se marca en las dos listas y uno sin id no se puede marcar');
+  const sinTexto = { objetivosEstrategicos: [{ id: 1, texto: 8 }], adnMision: [{ id: 5, texto: 9 }], adnVision: [{ id: 6, texto: null }], alineamientos: {} };
+  const mSt = app12.modeloAlinearPE(sinTexto, { validacion: { renglones: [{ alineado: false }] } }, 1);
+  exactoPI(esperar, [[mSt.texto, mSt.textoMostrado], mSt.listas.map((l) => l.adn.map((a) => [a.texto, a.textoMostrado]))], [['', 'sin descripción'], [[['', 'sin descripción']], [['', 'sin descripción']]]], '(j) un texto guardado que no es texto se entrega vacío');
+  // (k) modeloRespuestasPE del estado base.
+  const mR = app12.modeloRespuestasPE(pa(base), rBase, rBase.advertencias);
+  const renglonR = (numero, id, texto) => ({ numero, id, texto, textoMostrado: texto, respuesta: '', puedeResponder: true, avisos: [] });
+  exactoPI(esperar, mR, {
+    titulo: "¿Desea incorporar estos ADN's?", sinAdn: false, avisoSinAdn: '', sinResponder: 5, avisoFaltan: 'Faltan 5 respuestas.',
+    listas: [
+      { clave: 'adnMision', nombre: 'ADN de la misión', titulo: "ADN's de Misión", cuenta: 3, renglones: [renglonR(1, 17, 'Formación de calidad'), renglonR(2, 18, 'Compromiso social'), renglonR(3, 19, 'Innovación')] },
+      { clave: 'adnVision', nombre: 'ADN de la visión', titulo: "ADN's de Visión", cuenta: 2, renglones: [renglonR(1, 20, 'Liderazgo regional'), renglonR(2, 21, 'Excelencia académica')] }
+    ]
+  }, '(k) modeloRespuestasPE del estado base');
+  // (l) La cuenta de "faltan" sale del Motor.
+  const casi = conRespuestasAdnPE(baseAdnPE(), ['SÍ', 'NO', 'SÍ', 'NO', '']);
+  const mCasi = app12.modeloRespuestasPE(pa(casi), ev(casi), ev(casi).advertencias);
+  exactoPI(esperar, [mCasi.sinResponder, mCasi.avisoFaltan, mCasi.listas.map((l) => l.renglones.map((r) => r.respuesta))], [1, 'Falta 1 respuesta.', [['SÍ', 'NO', 'SÍ'], ['NO', '']]], '(l) falta una respuesta');
+  const todasSi = conRespuestasAdnPE(baseAdnPE(), 'SÍ');
+  const mTodas = app12.modeloRespuestasPE(pa(todasSi), ev(todasSi), ev(todasSi).advertencias);
+  exactoPI(esperar, [mTodas.sinResponder, mTodas.avisoFaltan], [0, ''], '(l) no falta ninguna');
+  const mAMano = app12.modeloRespuestasPE(pa(base), { validacion: { sinResponder: 3 } }, {});
+  exactoPI(esperar, [mAMano.sinResponder, mAMano.avisoFaltan], [3, 'Faltan 3 respuestas.'], '(l) la cuenta no se recalcula');
+  [-1, 1.5, NaN, Infinity, '3', null, undefined, true, {}, []].forEach((valor, k) => {
+    const m = app12.modeloRespuestasPE(pa(base), { validacion: { sinResponder: valor } }, {});
+    exactoPI(esperar, [m.sinResponder, m.avisoFaltan], [0, ''], '(l) la cuenta inválida número ' + k + ' da cero y no avisa');
+  });
+  // (m) Respuestas inválidas y sus avisos.
+  const roto = conRespuestasAdnPE(baseAdnPE(), ['sí', 'NO', 'SÍ ', 'x', 'SÍ']);
+  const mRo = app12.modeloRespuestasPE(pa(roto), ev(roto), ev(roto).advertencias);
+  const AVISO_INVALIDA = 'La respuesta guardada no es SÍ ni NO: se muestra como sin responder.';
+  exactoPI(esperar, mRo.listas.map((l) => l.renglones.map((r) => [r.respuesta, r.avisos.map((a) => a.texto)])), [
+    [['', [AVISO_INVALIDA]], ['NO', []], ['', [AVISO_INVALIDA]]],
+    [['', [AVISO_INVALIDA]], ['SÍ', []]]
+  ], '(m) las respuestas inválidas se muestran como sin responder y avisan');
+  exactoPI(esperar, [mRo.sinResponder, mRo.avisoFaltan, mRo.listas[0].renglones[0].avisos[0].nivel], [3, 'Faltan 3 respuestas.', 'advertencia'], '(m) la cuenta y el nivel del aviso');
+  // (n) Sin ADN, textos vacíos y avisos a mano.
+  const mSin = app12.modeloRespuestasPE(pa(sinAdn), ev(sinAdn), ev(sinAdn).advertencias);
+  exactoPI(esperar, [mSin.sinAdn, mSin.avisoSinAdn, mSin.sinResponder, mSin.avisoFaltan, mSin.listas.map((l) => l.cuenta)], [true, 'No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.', 0, '', [0, 0]], '(n) sin ADN');
+  const vacioR = baseAdnPE((p) => { p.adnVision[1].texto = ''; });
+  exactoPI(esperar, app12.modeloRespuestasPE(pa(vacioR), ev(vacioR), ev(vacioR).advertencias).listas[1].renglones.map((r) => [r.texto, r.textoMostrado]), [['Liderazgo regional', 'Liderazgo regional'], ['', 'sin descripción']], '(n) un ADN sin texto se muestra como "sin descripción"');
+  const avisosMano = { respuestas: [{ nivel: 'advertencia', codigo: 'respuestaInvalida', campo: 'adnVision', indice: 7 }, { nivel: 'advertencia', codigo: 'respuestaInvalida', campo: 'otra', indice: 0 }, { nivel: 'advertencia', codigo: 'respuestaInvalida', campo: 'adnVision', indice: 1 }] };
+  exactoPI(esperar, app12.modeloRespuestasPE(pa(base), rBase, avisosMano).listas.map((l) => l.renglones.map((r) => r.avisos.length)), [[0, 0, 0], [0, 1]], '(n) solo el aviso que coincide con la lista y la posición llega al renglón');
+  const mTexto = app12.modeloRespuestasPE({ adnMision: [{ id: 5, texto: 9, respuesta: 'SÍ' }], adnVision: [{ id: 6, texto: null, respuesta: '' }] }, { validacion: { sinResponder: 1 } }, {});
+  exactoPI(esperar, mTexto.listas.map((l) => l.renglones.map((r) => [r.texto, r.textoMostrado])), [[['', 'sin descripción']], [['', 'sin descripción']]], '(n) un texto que no es texto se entrega vacío');
+  // (o) Los modelos son datos planos y los modelos no modifican lo que reciben.
+  [['mA', mA], ['mV', mV], ['mAl', mAl], ['mR', mR], ['mRo', mRo], ['mC', mC], ['mE', mE], ['mH', mH]].forEach(([nombre, modelo]) => {
+    exactoPI(esperar, JSON.stringify(JSON.parse(JSON.stringify(modelo))) === JSON.stringify(modelo), true, '(o) ' + nombre + ' es un dato plano');
+  });
+  const antesRoto = JSON.stringify([pa(roto), ev(roto)]);
+  app12.modeloAdnPE(pa(roto), ev(roto).advertencias);
+  app12.modeloValidacionPE(pa(roto), ev(roto));
+  app12.modeloAlinearPE(pa(roto), ev(roto), 13);
+  app12.modeloRespuestasPE(pa(roto), ev(roto), ev(roto).advertencias);
+  exactoPI(esperar, JSON.stringify([pa(roto), ev(roto)]) === antesRoto, true, '(o) los cuatro modelos no modifican la Parte A ni el resultado');
+  // (p) Ninguna lanza y todas dan la forma completa.
+  const valores = [undefined, null, 0, -1, 1.5, NaN, 'x', '', true, {}, [], [null], [5], { listas: 5 }, { objetivosEstrategicos: 5, adnMision: 5, adnVision: 5, alineamientos: 5 }, pa(base), rBase];
+  let corridas = 0;
+  let sinError = 0;
+  let formaOk = 0;
+  valores.forEach((a) => valores.forEach((b) => {
+    const m1 = [];
+    const m2 = [];
+    const m3 = [];
+    const m4 = [];
+    [() => { m1[0] = app12.modeloAdnPE(a, b); }, () => { m2[0] = app12.modeloValidacionPE(a, b); }, () => { m3[0] = app12.modeloAlinearPE(a, b, 13); }, () => { m4[0] = app12.modeloRespuestasPE(a, b, b); }].forEach((llamada) => {
+      corridas++;
+      if (lanzaPE(llamada) === null) sinError++;
+    });
+    if (m1[0].listas.length === 2 && Array.isArray(m2[0].renglones) && (m3[0] === null || m3[0].listas.length === 2) && m4[0].listas.length === 2) formaOk++;
+  }));
+  exactoPI(esperar, [corridas, sinError, formaOk], [1156, 1156, 289], '(p) ninguna lanza y todas dan la forma completa');
+  // (q) Lo que no es exactamente true se lee como NO, los ids que no son finitos no se pueden marcar ni responder y los avisos se buscan por posición exacta.
+  const parteQ = baseAdnPE().datos.PE.parteA;
+  [1, 'true', 'SÍ'].forEach((v, k) => {
+    const resQ = { validacion: { renglones: [{ alineado: v }, { alineado: v }, { alineado: v }, { alineado: v }], sinResponder: 0 } };
+    exactoPI(esperar, [app12.modeloValidacionPE(parteQ, resQ).renglones.map((r) => r.alineado), app12.modeloAlinearPE(parteQ, resQ, 13).alineado], [[false, false, false, false], false], '(q) un alineado que no es true se lee como NO, caso ' + k);
+  });
+  exactoPI(esperar, [app12.modeloValidacionPE(parteQ, undefined).cuenta, app12.modeloValidacionPE(parteQ, {}).vacia, app12.modeloValidacionPE(parteQ, { validacion: { renglones: [{ alineado: true }] } }).cuenta], [4, false, 4], '(q) la cuenta de objetivos es la de los guardados y no la de las filas del Motor');
+  const parteInf = { objetivosEstrategicos: [{ id: 1, texto: 'a' }], adnMision: [{ id: Infinity, texto: 'x', respuesta: 'SÍ' }], adnVision: [], alineamientos: { 1: [Infinity] } };
+  exactoPI(esperar, app12.modeloAlinearPE(parteInf, {}, 1).listas[0].adn.map((a) => [a.id, a.marcada, a.puedeMarcar]), [[null, false, false]], '(q) un ADN con id Infinity no se marca aunque la marca guardada sea Infinity');
+  exactoPI(esperar, app12.modeloRespuestasPE(parteInf, {}, {}).listas[0].renglones.map((r) => [r.id, r.puedeResponder]), [[null, false]], '(q) un ADN con id Infinity no se puede responder');
+  const avisoTexto = { respuestas: [{ campo: 'adnMision', indice: '0', nivel: 'advertencia', codigo: 'respuestaInvalida' }] };
+  exactoPI(esperar, app12.modeloRespuestasPE(parteInf, {}, avisoTexto).listas[0].renglones[0].avisos, [], '(q) un aviso con la posición escrita como texto no es del renglón');
+});
+
+
+prueba('X.169', 'La pantalla de A9 con un DOM simulado: el árbol de las dos listas de ADN, el texto de solo lectura de la misión y de la visión, los avisos, formularioAdnPE y el cuerpo de las etapas 8 a 11 de formularioPE, la sincronización en el lugar y la tolerancia a entradas dañadas (CD126, CD127, CD129 y CD133)', (esperar) => {
+  app12.contexto.document = documentoDOMPE();
+  const nPE = (etiqueta, atributos, clase, texto, hijos) => ({ etiqueta, atributos, className: clase, textContent: (hijos && hijos.length > 0 ? '' : texto), hijos: hijos || [] });
+  const botonN = (atributos, texto) => nPE('button', Object.assign({ type: 'button' }, atributos), '', texto, []);
+  const resultadoDe = (estado) => app12.evaluarPE(estado);
+  const partede = (estado) => estado.datos.PE.parteA;
+  const PENDIENTE = 'Esta etapa todavía no tiene pantalla en esta versión.';
+  const tiene = (nodo, clave) => Object.prototype.hasOwnProperty.call(nodo.atributos, clave);
+  const envolverPE = (nodo) => { const d = nodoDOMPE('div'); d.append(nodo); return d; };
+  // (a) El árbol de A9.
+  const e9 = conParteAPE(modificarPE((pa) => { pa.adnMision = [{ id: 1, texto: 'Calidad', respuesta: '' }, { id: 2, texto: '', respuesta: '' }]; pa.siguienteId = 3; pa.mision.texto = 'Formar\n  profesionales'; pa.etapaActiva = 9; }));
+  const nodos9 = app12.formularioAdnPE(partede(e9), resultadoDe(e9), 9, null);
+  esperar(Array.isArray(nodos9) && nodos9.length === 1, '(a) formularioAdnPE devuelve un arreglo de un solo nodo');
+  const renglon = (lista, nombre, i, texto, avisos) => nPE('div', { 'data-indice': String(i) }, 'pe-renglon pe-adn-renglon', '', [
+    nPE('span', {}, 'pe-numero', String(i + 1), []),
+    nPE('div', {}, 'pe-adn-cuerpo', '', [
+      nPE('textarea', { rows: '2', 'data-pe-adn': lista, 'data-indice': String(i), 'aria-label': nombre + ' ' + (i + 1) }, '', texto, []),
+      nPE('div', {}, 'pe-avisos-adn', '', avisos.map((a) => nPE('p', { 'data-nivel': 'advertencia' }, 'pe-aviso', a, [])))
+    ]),
+    botonN({ 'data-accion': 'eliminarAdnPE', 'data-lista': lista, 'data-indice': String(i), 'aria-label': 'Eliminar el ' + nombre + ' ' + (i + 1) }, 'Eliminar')
+  ]);
+  const seccionMision = nPE('section', { 'data-pe-adn-lista': 'adnMision' }, 'pe-adn-seccion', '', [
+    nPE('h3', {}, 'pe-adn-encabezado', 'ADN de la Misión (2)', []),
+    nPE('div', {}, 'pe-adn-origen', '', [nPE('span', {}, 'pe-etiqueta', 'Texto de la misión', []), nPE('p', {}, 'pe-adn-texto', 'Formar\n  profesionales', [])]),
+    nPE('div', {}, 'pe-lista', '', [renglon('adnMision', 'ADN de la misión', 0, 'Calidad', []), renglon('adnMision', 'ADN de la misión', 1, '', ['Falta la descripción.'])]),
+    nPE('div', {}, 'pe-acciones', '', [botonN({ 'data-accion': 'agregarAdnPE', 'data-lista': 'adnMision' }, '+ Agregar ADN'), botonN({ 'data-accion': 'quitarAdnPE', 'data-lista': 'adnMision' }, '− Quitar el último ADN')]),
+    nPE('p', { role: 'status' }, 'pe-mensaje', '', [])
+  ]);
+  const seccionVision = nPE('section', { 'data-pe-adn-lista': 'adnVision' }, 'pe-adn-seccion', '', [
+    nPE('h3', {}, 'pe-adn-encabezado', 'ADN de la Visión (0)', []),
+    nPE('div', {}, 'pe-adn-origen', '', [nPE('span', {}, 'pe-etiqueta', 'Texto de la visión', []), nPE('p', {}, 'pe-adn-texto', '', []), nPE('p', { 'data-nivel': 'advertencia' }, 'pe-aviso pe-adn-falta', 'Falta escribir el texto de la visión en la hoja Visión.', [])]),
+    nPE('div', {}, 'pe-lista', '', []),
+    nPE('div', {}, 'pe-acciones', '', [botonN({ 'data-accion': 'agregarAdnPE', 'data-lista': 'adnVision' }, '+ Agregar ADN'), botonN({ 'data-accion': 'quitarAdnPE', 'data-lista': 'adnVision', disabled: '' }, '− Quitar el último ADN')]),
+    nPE('p', { role: 'status' }, 'pe-mensaje', '', [])
+  ]);
+  exactoPI(esperar, arbolPE(nodos9[0]), nPE('div', { 'data-pe-pantalla': 'adn' }, 'pe-pantalla pe-adn', '', [seccionMision, seccionVision]), '(a) el árbol de A9 escrito a mano');
+  exactoPI(esperar, nodos9[0].querySelectorAll('.pe-mensaje').map((n) => n.hidden), [true, true], '(a) los dos mensajes están ocultos');
+  exactoPI(esperar, nodos9[0].querySelectorAll('.pe-adn-texto').map((n) => n.textContent), ['Formar\n  profesionales', ''], '(a) los textos de solo lectura de la misión y de la visión');
+  exactoPI(esperar, nodos9[0].querySelectorAll('[data-pe-adn]').map((n) => [n.atributos['data-pe-adn'], n.atributos['data-indice'], n.textContent]), [['adnMision', '0', 'Calidad'], ['adnMision', '1', '']], '(a) un cuadro por ADN y ninguno en la visión');
+  // (b) Con diez ADN.
+  const llena = conAdnMisionPE(10, 9);
+  llena.datos.PE.parteA.mision.texto = 'M';
+  llena.datos.PE.parteA.vision.texto = 'V';
+  const n10 = app12.formularioAdnPE(partede(llena), resultadoDe(llena), 9, null)[0];
+  exactoPI(esperar, [n10.querySelectorAll('.pe-adn-encabezado').map((n) => n.textContent), n10.querySelectorAll('.pe-adn-falta').length, n10.querySelectorAll('.pe-adn-renglon').length], [['ADN de la Misión (10)', 'ADN de la Visión (0)'], 0, 10], '(b) con diez ADN y los textos escritos');
+  exactoPI(esperar, [botonesPE(n10, 'agregarAdnPE').map((b) => tiene(b, 'disabled')), botonesPE(n10, 'quitarAdnPE').map((b) => tiene(b, 'disabled')), botonesPE(n10, 'eliminarAdnPE').length], [[false, false], [false, true], 10], '(b) "+" nunca se deshabilita y "−" solo sin ADN');
+  // (c) formularioAdnPE por etapa.
+  const e10 = baseAdnPE();
+  const r10 = resultadoDe(e10);
+  const pantallasN = (nodos) => nodos.map((n) => n.atributos['data-pe-pantalla']);
+  exactoPI(esperar, pantallasN(app12.formularioAdnPE(partede(e10), r10, 9, null)), ['adn'], '(c) la etapa 9 da la pantalla de ADN');
+  [null, undefined, 99, 17, 0, '13', NaN, {}, true].forEach((abierta, k) => {
+    exactoPI(esperar, pantallasN(app12.formularioAdnPE(partede(e10), r10, 10, abierta)), ['validacion', 'respuestas'], '(c) la etapa 10 con el objetivo abierto inválido número ' + k + ' da la validación y las respuestas');
+  });
+  [13, 14, 15, 16].forEach((id) => {
+    const nodos = app12.formularioAdnPE(partede(e10), r10, 10, id);
+    exactoPI(esperar, [nodos.length, nodos[0].atributos['data-pe-pantalla'], nodos[0].atributos['data-objetivo']], [1, 'alinear', String(id)], '(c) la etapa 10 con el objetivo ' + id + ' abierto da la pantalla de alineamiento');
+  });
+  [1, 2, 3, 4, 5, 6, 7, 8, 11, 0, 12, -1, 9.5, '9', '10', null, undefined, NaN, true, {}].forEach((etapa, k) => {
+    const nodos = app12.formularioAdnPE(partede(e10), r10, etapa, 13);
+    exactoPI(esperar, [nodos.length, arbolPE(nodos[0])], [1, nPE('p', {}, 'pendiente', PENDIENTE, [])], '(c) la etapa inválida o ajena número ' + k + ' da el texto pendiente');
+  });
+  // (d) formularioPE: el cuerpo de las etapas 8 a 11 con alineacionAbiertaPE como estado de la pantalla.
+  const enEtapa = (estado, etapa) => modificarPE((pa) => { Object.assign(pa, JSON.parse(JSON.stringify(partede(estado)))); pa.etapaActiva = etapa; });
+  const cuerpoConEtapa = (estado, etapa) => app12.formularioPE({ parteA: enEtapa(estado, etapa) })[1];
+  const pantallasDe = (nodo) => nodo.querySelectorAll('[data-pe-pantalla]').map((n) => n.atributos['data-pe-pantalla']);
+  app12.fijarAlineacionAbierta(null);
+  const cuerpos = [8, 9, 10, 11].map((etapa) => cuerpoConEtapa(e10, etapa));
+  exactoPI(esperar, cuerpos.map(pantallasDe), [['objetivosEstrategicos'], ['adn'], ['validacion', 'respuestas'], []], '(d) las pantallas de las etapas 8 a 11 con nada abierto');
+  exactoPI(esperar, [cuerpos.map((c) => c.querySelectorAll('.pendiente').length), cuerpos.map((c) => c.querySelectorAll('[data-pe-voto]').length)], [[0, 0, 0, 1], [0, 0, 0, 0]], '(d) los pendientes y los votos de las cuatro etapas');
+  app12.fijarAlineacionAbierta(14);
+  exactoPI(esperar, [8, 9, 10, 11].map((etapa) => pantallasDe(cuerpoConEtapa(e10, etapa))), [['objetivosEstrategicos'], ['adn'], ['alinear'], []], '(d) con el objetivo 14 abierto solo la etapa 10 trae la pantalla de alineamiento');
+  app12.fijarAlineacionAbierta(99);
+  exactoPI(esperar, pantallasDe(cuerpoConEtapa(e10, 10)), ['validacion', 'respuestas'], '(d) con un objetivo abierto que no existe la etapa 10 trae las dos hojas');
+  app12.fijarAlineacionAbierta(null);
+  exactoPI(esperar, [1, 2].map((etapa) => pantallasDe(cuerpoConEtapa(e10, etapa))), [['objetivosGenerales'], ['identidad']], '(d) las etapas 1 y 2 siguen igual');
+  exactoPI(esperar, cuerpoConEtapa(e10, 11).querySelectorAll('.pendiente')[0].textContent, PENDIENTE, '(d) el pendiente de la etapa 11 tiene el texto de la etapa sin pantalla');
+  // (e) Entradas dañadas.
+  const MALAS = [undefined, null, 5, 'x', [], {}, { adnMision: 5, adnVision: 'x' }, { adnMision: [null, 5, 'a', { id: 'x', texto: 7 }, {}], adnVision: [{ id: NaN }], mision: 5, vision: { texto: {} }, objetivosEstrategicos: [null, 5, { id: 'x' }], alineamientos: 5 }];
+  const RESULTADOS = [undefined, null, 5, {}, { advertencias: 5 }, { advertencias: { adnMision: [null, 5, { indice: 0 }], adnVision: 'x', respuestas: [null, { campo: 'adnMision', indice: 0 }] }, validacion: { renglones: [null, { alineado: true }], sinResponder: 'x' } }];
+  let llamadas = 0;
+  let sinError = 0;
+  let formaOk = 0;
+  MALAS.forEach((mala) => RESULTADOS.forEach((resultado) => [9, 10, 11, '9'].forEach((etapa) => [null, 13, 'x', undefined].forEach((abierta) => {
+    llamadas++;
+    let nodos = null;
+    if (lanzaPE(() => { nodos = app12.formularioAdnPE(mala, resultado, etapa, abierta); }) === null) sinError++;
+    if (Array.isArray(nodos) && nodos.length >= 1 && nodos.every((n) => typeof n.querySelectorAll === 'function')) formaOk++;
+  }))));
+  exactoPI(esperar, [llamadas, sinError, formaOk], [768, 768, 768], '(e) ninguna combinación lanza y todas devuelven nodos');
+  const sinDatos = app12.formularioAdnPE(undefined, undefined, 9, null)[0];
+  exactoPI(esperar, [sinDatos.querySelectorAll('.pe-adn-encabezado').map((n) => n.textContent), sinDatos.querySelectorAll('.pe-adn-falta').length, sinDatos.querySelectorAll('.pe-adn-renglon').length], [['ADN de la Misión (0)', 'ADN de la Visión (0)'], 2, 0], '(e) sin datos hay dos faltas de texto y ningún renglón');
+  // (f) La sincronización de A9, en el lugar.
+  const raiz = envolverPE(app12.formularioAdnPE(partede(e9), resultadoDe(e9), 9, null)[0]);
+  const antes = aplanarPE(raiz);
+  raiz.querySelectorAll('[data-pe-adn]').forEach((n, k) => { n.value = 'escrito ' + k; });
+  const repetidos = conParteAPE(modificarPE((pa) => { pa.adnMision = [{ id: 1, texto: 'A', respuesta: '' }, { id: 2, texto: 'A', respuesta: '' }]; pa.adnVision = [{ id: 3, texto: 'V', respuesta: '' }]; pa.siguienteId = 4; pa.etapaActiva = 9; }));
+  app12.sincronizarAdnPE(raiz, app12.modeloAdnPE(partede(repetidos), resultadoDe(repetidos).advertencias));
+  const sinAvisos = (nodos) => nodos.filter((n) => n.className !== 'pe-aviso');
+  const despues = sinAvisos(aplanarPE(raiz));
+  const antesSin = sinAvisos(antes);
+  esperar(despues.length === antesSin.length && despues.every((n, k) => n === antesSin[k]), '(f) no se creó ni se reemplazó ningún nodo');
+  exactoPI(esperar, raiz.querySelectorAll('[data-pe-adn]').map((n) => n.value), ['escrito 0', 'escrito 1'], '(f) los cuadros conservan lo escrito');
+  exactoPI(esperar, raiz.querySelectorAll('.pe-avisos-adn').map((n) => n.hijos.map((h) => h.textContent)), [['El texto está repetido.'], ['El texto está repetido.']], '(f) los avisos de texto repetido');
+  exactoPI(esperar, [raiz.querySelectorAll('.pe-adn-encabezado').map((n) => n.textContent), botonesPE(raiz, 'quitarAdnPE').map((b) => b.disabled)], [['ADN de la Misión (2)', 'ADN de la Visión (1)'], [false, false]], '(f) los encabezados y el "−" siguen al modelo');
+  const sinAdn9 = sinAdnEstadoPE(9);
+  app12.sincronizarAdnPE(raiz, app12.modeloAdnPE(partede(sinAdn9), resultadoDe(sinAdn9).advertencias));
+  exactoPI(esperar, [raiz.querySelectorAll('.pe-adn-encabezado').map((n) => n.textContent), botonesPE(raiz, 'quitarAdnPE').map((b) => b.disabled), raiz.querySelectorAll('.pe-adn-renglon').length, raiz.querySelectorAll('[data-pe-adn]').map((n) => n.value)], [['ADN de la Misión (0)', 'ADN de la Visión (0)'], [true, true], 2, ['escrito 0', 'escrito 1']], '(f) con un modelo vacío el encabezado y "−" siguen al modelo y no se quitan renglones');
+  exactoPI(esperar, raiz.querySelectorAll('.pe-adn-texto').map((n) => n.textContent), ['Formar\n  profesionales', ''], '(f) la sincronización no toca el texto de solo lectura');
+  const raicesMalas = [undefined, null, 5, {}, { querySelector: 5 }, { querySelectorAll: () => null }, { querySelectorAll: () => undefined }, { querySelectorAll: () => [null, 5, {}] }, { querySelectorAll: () => [{ getAttribute: () => 'otra' }] }, envolverPE(nodos9[0]).hijos[0]];
+  raicesMalas.forEach((r, k) => exactoPI(esperar, lanzaPE(() => app12.sincronizarAdnPE(r, app12.modeloAdnPE(partede(e9), []))), null, '(f) la raíz dañada número ' + k + ' no lanza'));
+  [undefined, null, 5, 'x', [], {}, { listas: 5 }, { listas: [null, 5, { clave: 'adnMision' }, { clave: 'adnMision', encabezado: 5, renglones: 'x', puedeQuitar: 1 }] }].forEach((modelo, k) => exactoPI(esperar, lanzaPE(() => app12.sincronizarAdnPE(raiz, modelo)), null, '(f) el modelo dañado número ' + k + ' no lanza'));
+  const raizOtra = envolverPE(app12.formularioAdnPE(partede(e10), r10, 10, 13)[0]);
+  const arbolAntes = JSON.stringify(arbolPE(raizOtra));
+  app12.sincronizarAdnPE(raizOtra, app12.modeloAdnPE(partede(e9), []));
+  esperar(JSON.stringify(arbolPE(raizOtra)) === arbolAntes, '(f) la sincronización de A9 no toca la pantalla de alineamiento');
+  // (g) pantallaDePE y listaConClavePE.
+  const raizG = envolverPE(app12.formularioAdnPE(partede(e9), resultadoDe(e9), 9, null)[0]);
+  exactoPI(esperar, [app12.pantallaDePE(raizG, 'adn') === raizG.hijos[0], app12.pantallaDePE(raizG, 'alinear'), app12.pantallaDePE(raizG, ''), app12.pantallaDePE(raizG, undefined), app12.pantallaDePE(null, 'adn'), app12.pantallaDePE(undefined, 'adn'), app12.pantallaDePE(5, 'adn'), app12.pantallaDePE({}, 'adn')], [true, null, null, null, null, null, null, null], '(g) pantallaDePE');
+  const lista0 = { clave: 'a' };
+  exactoPI(esperar, [app12.listaConClavePE([null, 5, { clave: 'b' }, lista0, { clave: 'a', otra: 1 }], 'a') === lista0, app12.listaConClavePE([lista0], 'z'), app12.listaConClavePE(undefined, 'a'), app12.listaConClavePE(5, 'a'), app12.listaConClavePE([lista0], undefined)], [true, null, null, null, null], '(g) listaConClavePE devuelve el primer elemento con esa clave o null');
+  const raizPan = { querySelectorAll: (s) => (s === '[data-pe-pantalla]' ? [null, undefined, 5, {}, { getAttribute: () => 'adn' }, { getAttribute: () => 'adn', querySelector: () => null }, raizG.hijos[0]] : []) };
+  exactoPI(esperar, [lanzaPE(() => { app12.pantallaDePE(raizPan, 'adn'); }), app12.pantallaDePE(raizPan, 'adn') === raizG.hijos[0], app12.pantallaDePE({ querySelectorAll: () => null }, 'adn'), app12.pantallaDePE({ querySelectorAll: () => [] }, 'adn')], [null, true, null, null], '(g) pantallaDePE salta los nodos dañados y devuelve la pantalla buena');
+  // (h) Nodos dañados dentro de una pantalla de verdad y un modelo con menos renglones que lugares de avisos.
+  const basuraPE = () => [null, undefined, 5, {}, { getAttribute: () => 'adnMision' }, { getAttribute: () => 'adnMision', querySelectorAll: () => [] }, { querySelector: () => null, querySelectorAll: () => [] }, { getAttribute: () => undefined, querySelector: () => null, querySelectorAll: () => [] }, { getAttribute: () => 'otra', querySelector: () => null, querySelectorAll: () => [] }];
+  const conBasuraPE = (nodo, selector) => {
+    const original = nodo.querySelectorAll;
+    nodo.querySelectorAll = (s) => (s === selector ? basuraPE().concat(original(s)) : original(s));
+    return nodo;
+  };
+  const raizBasura = envolverPE(app12.formularioAdnPE(partede(e9), resultadoDe(e9), 9, null)[0]);
+  conBasuraPE(raizBasura.hijos[0], '[data-pe-adn-lista]');
+  exactoPI(esperar, lanzaPE(() => app12.sincronizarAdnPE(raizBasura, app12.modeloAdnPE(partede(repetidos), resultadoDe(repetidos).advertencias))), null, '(h) los nodos dañados no hacen lanzar');
+  exactoPI(esperar, [raizBasura.querySelectorAll('.pe-adn-encabezado').map((n) => n.textContent), raizBasura.querySelectorAll('.pe-avisos-adn').map((n) => n.hijos.map((h) => h.textContent))], [['ADN de la Misión (2)', 'ADN de la Visión (1)'], [['El texto está repetido.'], ['El texto está repetido.']]], '(h) los nodos dañados se saltan y las secciones buenas se sincronizan');
+  const raizCorta = envolverPE(app12.formularioAdnPE(partede(e9), resultadoDe(e9), 9, null)[0]);
+  const lugaresCorta = raizCorta.querySelectorAll('.pe-avisos-adn');
+  lugaresCorta[1].replaceChildren(Object.assign(nodoDOMPE('p'), { textContent: 'viejo' }));
+  const unAdn = conParteAPE(modificarPE((pa) => { pa.adnMision = [{ id: 1, texto: 'A', respuesta: '' }]; pa.siguienteId = 2; pa.etapaActiva = 9; }));
+  app12.sincronizarAdnPE(raizCorta, app12.modeloAdnPE(partede(unAdn), resultadoDe(unAdn).advertencias));
+  exactoPI(esperar, lugaresCorta.map((l) => l.hijos.map((h) => h.textContent)), [[], ['viejo']], '(h) el lugar de avisos sin renglón en el modelo no se toca');
+  // (i) Comparaciones estrictas, encabezados que no son texto y los demás botones intactos.
+  esperar(app12.listaConClavePE([{}, { clave: undefined }, lista0], null) === null && app12.pantallaDePE({ querySelectorAll: () => [{ getAttribute: () => '5', querySelector: () => null, querySelectorAll: () => [] }] }, 5) === null, '(i) la comparación de la clave y del nombre de la pantalla es estricta');
+  const raizEnc = envolverPE(app12.formularioAdnPE(partede(e9), resultadoDe(e9), 9, null)[0]);
+  const mEnc = app12.modeloAdnPE(partede(e9), resultadoDe(e9).advertencias);
+  const encAntes = raizEnc.querySelectorAll('.pe-adn-encabezado').map((n) => n.textContent);
+  mEnc.listas.forEach((l) => { l.encabezado = 5; });
+  app12.sincronizarAdnPE(raizEnc, mEnc);
+  exactoPI(esperar, raizEnc.querySelectorAll('.pe-adn-encabezado').map((n) => n.textContent), encAntes, '(i) un encabezado que no es texto no se escribe');
+  const mBtn = app12.modeloAdnPE(partede(e9), resultadoDe(e9).advertencias);
+  mBtn.listas.forEach((l) => { l.puedeQuitar = false; });
+  app12.sincronizarAdnPE(raizEnc, mBtn);
+  const deshabilitados = (accion) => raizEnc.querySelectorAll('[data-accion]').filter((n) => n.atributos['data-accion'] === accion).map((n) => n.disabled === true);
+  exactoPI(esperar, [deshabilitados('quitarAdnPE'), deshabilitados('agregarAdnPE'), deshabilitados('eliminarAdnPE').some(Boolean)], [[true, true], [false, false], false], '(i) la sincronización solo deshabilita "−" y deja "+" y "Eliminar" como estaban');
+});
+
+
+prueba('X.170', 'Las pantallas de A10 con un DOM simulado: el árbol de la hoja de validación, el de la hoja del SÍ o NO y el de la pantalla de alineamiento, sus sincronizaciones en el lugar, sincronizarEtapaAdnPE y la tolerancia a entradas dañadas (CD130 a CD133)', (esperar) => {
+  app12.contexto.document = documentoDOMPE();
+  const nPE = (etiqueta, atributos, clase, texto, hijos) => ({ etiqueta, atributos, className: clase, textContent: (hijos && hijos.length > 0 ? '' : texto), hijos: hijos || [] });
+  const botonN = (atributos, texto) => nPE('button', Object.assign({ type: 'button' }, atributos), '', texto, []);
+  const resultadoDe = (estado) => app12.evaluarPE(estado);
+  const partede = (estado) => estado.datos.PE.parteA;
+  const envolverPE = (nodo) => { const d = nodoDOMPE('div'); d.append(nodo); return d; };
+  const tiene = (nodo, clave) => Object.prototype.hasOwnProperty.call(nodo.atributos, clave);
+  const textosDe = (nodo, selector) => nodo.querySelectorAll(selector).map((n) => n.textContent);
+  const checkedDe = (nodo) => nodo.querySelectorAll('.pe-alinear-casilla').map((n) => n.checked);
+  const arbolJSON = (nodo) => JSON.stringify(arbolPE(nodo));
+  const basuraPE = () => [null, undefined, 5, {}, { getAttribute: () => 'adnMision' }, { getAttribute: () => 'adnMision', querySelectorAll: () => [] }, { querySelector: () => null, querySelectorAll: () => [] }, { getAttribute: () => undefined, querySelector: () => null, querySelectorAll: () => [] }, { getAttribute: () => 'otra', querySelector: () => null, querySelectorAll: () => [] }];
+  const conBasuraPE = (nodo, selector) => {
+    const original = nodo.querySelectorAll;
+    nodo.querySelectorAll = (s) => (s === selector ? basuraPE().concat(original(s)) : original(s));
+    return nodo;
+  };
+  const chico = conParteAPE(modificarPE((pa) => { pa.objetivosEstrategicos = [{ id: 1, texto: 'Crecer' }, { id: 2, texto: '' }]; pa.adnMision = [{ id: 5, texto: 'Calidad', respuesta: 'SÍ' }]; pa.adnVision = [{ id: 6, texto: 'Liderazgo', respuesta: '' }]; pa.alineamientos = { 1: [5] }; pa.siguienteId = 7; pa.etapaActiva = 10; }));
+  const rChico = resultadoDe(chico);
+  // (a) La hoja de validación.
+  const filaN = (i, texto, alineado, id) => nPE('tr', { 'data-indice': String(i) }, 'pe-fila', '', [
+    nPE('td', {}, 'pe-celda-numero', String(i + 1), []),
+    nPE('td', {}, 'pe-celda-objetivo', texto, []),
+    nPE('td', { 'data-alineado': alineado ? 'true' : 'false' }, 'pe-celda-alineado', alineado ? 'SÍ' : 'NO', []),
+    nPE('td', {}, '', '', [botonN({ 'data-accion': 'alinearPE', 'data-objetivo': String(id), 'aria-label': 'Alinear el objetivo estratégico ' + (i + 1) }, 'Alinear')])
+  ]);
+  const tablaN = (filas) => nPE('div', {}, 'contenedor-tabla', '', [nPE('table', {}, 'pe-tabla', '', [
+    nPE('thead', {}, '', '', [nPE('tr', {}, '', '', [nPE('th', {}, '', 'N°', []), nPE('th', {}, '', 'Objetivo Estratégico', []), nPE('th', {}, '', '¿Alineado?', []), nPE('th', {}, '', 'Acciones', [])])]),
+    nPE('tbody', {}, '', '', filas)
+  ])]);
+  const TITULO_V = 'Alineamiento de Objetivos Estratégicos con la Misión y la Visión';
+  const nodosA10 = app12.formularioAdnPE(partede(chico), rChico, 10, null);
+  esperar(nodosA10.length === 2, '(a) la etapa 10 trae dos nodos');
+  exactoPI(esperar, arbolPE(nodosA10[0]), nPE('div', { 'data-pe-pantalla': 'validacion' }, 'pe-pantalla pe-validacion', '', [nPE('h3', {}, '', TITULO_V, []), tablaN([filaN(0, 'Crecer', true, 1), filaN(1, 'sin descripción', false, 2)])]), '(a) el árbol de la hoja de validación escrito a mano');
+  const sinObj = conParteAPE(modificarPE((pa) => { pa.etapaActiva = 10; }));
+  exactoPI(esperar, arbolPE(app12.formularioAdnPE(partede(sinObj), resultadoDe(sinObj), 10, null)[0]), nPE('div', { 'data-pe-pantalla': 'validacion' }, 'pe-pantalla pe-validacion', '', [nPE('h3', {}, '', TITULO_V, []), nPE('p', { 'data-nivel': 'advertencia' }, 'pe-aviso pe-validacion-vacia', 'No hay objetivos estratégicos. Escríbalos en la etapa Objetivos Estratégicos.', []), tablaN([])]), '(a) la hoja de validación sin objetivos');
+  exactoPI(esperar, nodosA10[0].querySelectorAll('.pe-celda-alineado').map((n) => [n.atributos['data-alineado'], n.textContent]), [['true', 'SÍ'], ['false', 'NO']], '(a) las celdas de "¿Alineado?"');
+  // (b) La hoja del SÍ o NO.
+  const opcionN = (valor, texto, elegida) => nPE('option', Object.assign({ value: valor }, elegida ? { selected: '' } : {}), '', texto, []);
+  const respuestaN = (lista, nombre, i, texto, respuesta, avisos) => nPE('div', { 'data-indice': String(i) }, 'pe-renglon pe-respuesta-renglon', '', [
+    nPE('span', {}, 'pe-numero', String(i + 1), []),
+    nPE('span', {}, 'pe-respuesta-texto', texto, []),
+    nPE('select', { 'data-pe-respuesta': lista, 'data-indice': String(i), 'aria-label': 'Respuesta del ' + nombre + ' ' + (i + 1) }, '', '', [opcionN('', 'sin responder', respuesta === ''), opcionN('SÍ', 'SÍ', respuesta === 'SÍ'), opcionN('NO', 'NO', respuesta === 'NO')]),
+    nPE('div', {}, 'pe-avisos-respuesta', '', avisos.map((a) => nPE('p', { 'data-nivel': 'advertencia' }, 'pe-aviso', a, [])))
+  ]);
+  exactoPI(esperar, arbolPE(nodosA10[1]), nPE('div', { 'data-pe-pantalla': 'respuestas' }, 'pe-pantalla pe-respuestas', '', [
+    nPE('h3', {}, '', "¿Desea incorporar estos ADN's?", []),
+    nPE('p', { 'data-nivel': 'advertencia', role: 'status' }, 'pe-aviso pe-faltan', 'Falta 1 respuesta.', []),
+    nPE('section', { 'data-pe-respuestas-lista': 'adnMision' }, 'pe-respuestas-lista', '', [nPE('h4', {}, 'pe-respuestas-titulo', "ADN's de Misión", []), nPE('div', {}, 'pe-lista', '', [respuestaN('adnMision', 'ADN de la misión', 0, 'Calidad', 'SÍ', [])])]),
+    nPE('section', { 'data-pe-respuestas-lista': 'adnVision' }, 'pe-respuestas-lista', '', [nPE('h4', {}, 'pe-respuestas-titulo', "ADN's de Visión", []), nPE('div', {}, 'pe-lista', '', [respuestaN('adnVision', 'ADN de la visión', 0, 'Liderazgo', '', [])])])
+  ]), '(b) el árbol de la hoja del SÍ o NO escrito a mano');
+  exactoPI(esperar, [nodosA10[1].querySelector('.pe-faltan').hidden, aplanarPE(nodosA10[1]).filter((n) => n.etiqueta === 'option').map((n) => n.atributos.value)], [false, ['', 'SÍ', 'NO', '', 'SÍ', 'NO']], '(b) el aviso de faltantes visible y los valores de las opciones');
+  const completa = conParteAPE(modificarPE((pa) => { pa.adnMision = [{ id: 5, texto: 'Calidad', respuesta: 'SÍ' }]; pa.adnVision = [{ id: 6, texto: 'Liderazgo', respuesta: 'NO' }]; pa.siguienteId = 7; pa.etapaActiva = 10; }));
+  const faltanC = app12.formularioAdnPE(partede(completa), resultadoDe(completa), 10, null)[1].querySelector('.pe-faltan');
+  exactoPI(esperar, [faltanC.hidden, faltanC.textContent], [true, ''], '(b) con todas respondidas el aviso de faltantes se oculta y queda vacío');
+  const segSin = app12.formularioAdnPE(partede(sinObj), resultadoDe(sinObj), 10, null)[1];
+  exactoPI(esperar, [textosDe(segSin, '.pe-respuestas-sin-adn'), aplanarPE(segSin).filter((n) => n.etiqueta === 'select').length, segSin.querySelector('.pe-faltan').hidden], [['No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.'], 0, true], '(b) sin ADN: el aviso, ningún select y los faltantes ocultos');
+  exactoPI(esperar, segSin.querySelectorAll('.pe-respuestas-sin-adn').map((n) => [n.etiqueta, n.className, n.atributos]), [['p', 'pe-aviso pe-respuestas-sin-adn', { 'data-nivel': 'advertencia' }]], '(b) el aviso sin ADN es un párrafo con nivel de advertencia');
+  const invalida = conParteAPE(modificarPE((pa) => { pa.adnMision = [{ id: 5, texto: 'Calidad', respuesta: 'sí' }]; pa.siguienteId = 7; pa.etapaActiva = 10; }));
+  const segInv = app12.formularioAdnPE(partede(invalida), resultadoDe(invalida), 10, null)[1];
+  exactoPI(esperar, segInv.querySelectorAll('.pe-avisos-respuesta').map((n) => n.hijos.map((h) => h.textContent)), [['La respuesta guardada no es SÍ ni NO: se muestra como sin responder.']], '(b) el aviso de la respuesta inválida');
+  exactoPI(esperar, aplanarPE(segInv).filter((n) => n.etiqueta === 'select')[0].hijos.map((o) => tiene(o, 'selected')), [true, false, false], '(b) la respuesta inválida se muestra como sin responder');
+  // (c) La pantalla de alineamiento del primer objetivo.
+  const alinearN = (idObjetivo, numero, texto, estado, listas) => nPE('div', { 'data-pe-pantalla': 'alinear', 'data-objetivo': String(idObjetivo) }, 'pe-pantalla pe-alinear', '', [
+    nPE('h3', {}, '', 'Alinear Objetivos Estratégicos con la Misión y la Visión', []),
+    nPE('p', {}, 'pe-alinear-objetivo', '', [nPE('span', {}, 'pe-alinear-etiqueta', 'Objetivo Estratégico', []), nPE('span', {}, 'pe-alinear-numero', String(numero), []), nPE('span', {}, 'pe-alinear-texto', texto, [])]),
+    nPE('p', {}, 'pe-alinear-estado', estado, []),
+    nPE('div', {}, 'pe-acciones', '', [botonN({ 'data-accion': 'todosAlinearPE', 'data-objetivo': String(idObjetivo) }, 'Todos'), botonN({ 'data-accion': 'ningunosAlinearPE', 'data-objetivo': String(idObjetivo) }, 'Ningunos'), botonN({ 'data-accion': 'volverAlinearPE' }, 'Volver')]),
+    nPE('div', {}, 'pe-alinear-listas', '', listas)
+  ]);
+  const casillaN = (idObjetivo, idAdn, numero, texto) => nPE('label', {}, 'pe-alinear-adn', '', [
+    nPE('input', { type: 'checkbox', 'data-pe-alinea': String(idObjetivo), 'data-adn': String(idAdn) }, 'pe-alinear-casilla', '', []),
+    nPE('span', {}, 'pe-alinear-numero-adn', String(numero), []),
+    nPE('span', {}, 'pe-alinear-descripcion', texto, [])
+  ]);
+  const listaAlN = (clave, titulo, casillas) => nPE('section', { 'data-columna': clave }, 'pe-alinear-lista', '', [nPE('h4', {}, 'pe-alinear-titulo', titulo, []), nPE('div', {}, 'pe-alinear-casillas', '', casillas)]);
+  const hojaAl = app12.formularioAdnPE(partede(chico), rChico, 10, 1);
+  esperar(hojaAl.length === 1, '(c) la pantalla de alineamiento es un solo nodo');
+  exactoPI(esperar, arbolPE(hojaAl[0]), alinearN(1, 1, 'Crecer', '¿Alineado?: SÍ', [listaAlN('adnMision', "ADN's de la Misión", [casillaN(1, 5, 1, 'Calidad')]), listaAlN('adnVision', "ADN's de la Visión", [casillaN(1, 6, 1, 'Liderazgo')])]), '(c) el árbol de la pantalla de alineamiento escrito a mano');
+  exactoPI(esperar, hojaAl[0].querySelectorAll('.pe-alinear-casilla').map((n) => [n.checked, tiene(n, 'checked'), tiene(n, 'disabled')]), [[true, false, false], [false, false, false]], '(c) la casilla marcada usa la propiedad checked y no el atributo');
+  const hojaAl2 = app12.formularioAdnPE(partede(chico), rChico, 10, 2)[0];
+  exactoPI(esperar, [textosDe(hojaAl2, '.pe-alinear-numero'), textosDe(hojaAl2, '.pe-alinear-texto'), textosDe(hojaAl2, '.pe-alinear-estado'), checkedDe(hojaAl2)], [['2'], ['sin descripción'], ['¿Alineado?: NO'], [false, false]], '(c) el segundo objetivo');
+  const hojaSin = app12.formularioAdnPE(partede(conParteAPE(modificarPE((pa) => { pa.objetivosEstrategicos = [{ id: 1, texto: 'x' }]; pa.siguienteId = 2; pa.etapaActiva = 10; }))), { validacion: { renglones: [{ alineado: false }] } }, 10, 1)[0];
+  exactoPI(esperar, [textosDe(hojaSin, '.pe-alinear-sin-adn'), hojaSin.querySelectorAll('.pe-alinear-casilla').length, hojaSin.querySelectorAll('.pe-alinear-lista').length], [['No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.'], 0, 2], '(c) sin ADN no hay casillas y quedan las dos columnas');
+  // (d) Sincronización de la pantalla de alineamiento.
+  const raizAl = envolverPE(app12.formularioAdnPE(partede(chico), rChico, 10, 1)[0]);
+  const antesAl = aplanarPE(raizAl);
+  const marcado = app12.marcarAlineamientoPE(app12.marcarAlineamientoPE(chico, 1, 5, false), 1, 6, true);
+  const mAl = app12.modeloAlinearPE(partede(marcado), resultadoDe(marcado), 1);
+  app12.sincronizarAlinearPE(raizAl, mAl);
+  const despuesAl = aplanarPE(raizAl);
+  esperar(despuesAl.length === antesAl.length && despuesAl.every((n, k) => n === antesAl[k]), '(d) no se creó ni se reemplazó ningún nodo');
+  exactoPI(esperar, [checkedDe(raizAl), textosDe(raizAl, '.pe-alinear-estado')], [[false, true], ['¿Alineado?: SÍ']], '(d) las casillas y el estado tras la marca');
+  const ningunoM = app12.marcarTodosAlineamientoPE(marcado, 1, false);
+  app12.sincronizarAlinearPE(raizAl, app12.modeloAlinearPE(partede(ningunoM), resultadoDe(ningunoM), 1));
+  exactoPI(esperar, [checkedDe(raizAl), textosDe(raizAl, '.pe-alinear-estado')], [[false, false], ['¿Alineado?: NO']], '(d) "Ningunos" desmarca y el estado pasa a NO');
+  const conObjetivoNuevo = JSON.parse(JSON.stringify(ningunoM));
+  conObjetivoNuevo.datos.PE.parteA.objetivosEstrategicos[0].texto = 'Crecer mucho';
+  const textoNuevo = app12.escribirAdnPE(conObjetivoNuevo, 'adnMision', 0, 'Calidad total');
+  app12.sincronizarAlinearPE(raizAl, app12.modeloAlinearPE(partede(textoNuevo), resultadoDe(textoNuevo), 1));
+  exactoPI(esperar, [textosDe(raizAl, '.pe-alinear-texto'), textosDe(raizAl, '.pe-alinear-descripcion')], [['Crecer mucho'], ['Calidad total', 'Liderazgo']], '(d) el texto del objetivo y de los ADN se actualiza');
+  const antesJSON = arbolJSON(raizAl);
+  const otroId = app12.modeloAlinearPE(partede(chico), rChico, 2);
+  app12.sincronizarAlinearPE(raizAl, otroId);
+  esperar(arbolJSON(raizAl) === antesJSON, '(d) un modelo de otro objetivo no toca la pantalla abierta');
+  const raizVal = envolverPE(app12.formularioAdnPE(partede(chico), rChico, 10, null)[0]);
+  const valAntes = arbolJSON(raizVal);
+  app12.sincronizarAlinearPE(raizVal, mAl);
+  esperar(arbolJSON(raizVal) === valAntes, '(d) la sincronización de alineamiento no toca la hoja de validación');
+  [undefined, null, 5, {}, { querySelectorAll: () => null }, { querySelectorAll: () => [null, 5, {}] }, { querySelectorAll: () => [{ getAttribute: () => 'otra', querySelector: () => null, querySelectorAll: () => [] }] }].forEach((r, k) => exactoPI(esperar, lanzaPE(() => app12.sincronizarAlinearPE(r, mAl)), null, '(d) la raíz dañada número ' + k + ' no lanza'));
+  [undefined, null, 5, 'x', [], {}, { listas: 5 }, { id: 1, listas: [null, 5, { clave: 'adnMision', adn: 'x' }, { clave: 'adnVision', adn: [null, 5, { marcada: 1, puedeMarcar: 'x', textoMostrado: 5 }] }] }].forEach((m, k) => exactoPI(esperar, lanzaPE(() => app12.sincronizarAlinearPE(raizAl, m)), null, '(d) el modelo dañado número ' + k + ' no lanza'));
+  // (d2) Lo que la sincronización de alineamiento debe y no debe tocar.
+  const mNum = JSON.parse(JSON.stringify(mAl));
+  mNum.listas[0].adn[0].numero = 7;
+  mNum.listas[1].adn[0].numero = 8;
+  mNum.numero = 9;
+  app12.sincronizarAlinearPE(raizAl, mNum);
+  exactoPI(esperar, [textosDe(raizAl, '.pe-alinear-numero-adn'), textosDe(raizAl, '.pe-alinear-numero')], [['7', '8'], ['9']], '(d2) los números se actualizan');
+  const raizAlD = envolverPE(app12.formularioAdnPE(partede(chico), rChico, 10, 1)[0]);
+  const nodoSinCasilla = raizAlD.querySelectorAll('.pe-alinear-adn')[0];
+  const buscarOriginal = nodoSinCasilla.querySelectorAll;
+  nodoSinCasilla.querySelectorAll = (s) => (s === '.pe-alinear-casilla' ? [] : buscarOriginal(s));
+  exactoPI(esperar, [lanzaPE(() => app12.sincronizarAlinearPE(raizAlD, mAl)), checkedDe(raizAlD), textosDe(raizAlD, '.pe-alinear-estado')[0]], [null, [true, true], '¿Alineado?: SÍ'], '(d2) un renglón de ADN sin casilla se salta y los demás se sincronizan');
+  const antesDeMas = [textosDe(raizAl, '.pe-alinear-numero-adn'), textosDe(raizAl, '.pe-alinear-descripcion')];
+  const sinAdnAl2 = conParteAPE(modificarPE((pa) => { pa.objetivosEstrategicos = [{ id: 1, texto: 'Crecer' }]; pa.siguienteId = 2; pa.etapaActiva = 10; }));
+  app12.sincronizarAlinearPE(raizAl, app12.modeloAlinearPE(partede(sinAdnAl2), resultadoDe(sinAdnAl2), 1));
+  exactoPI(esperar, [textosDe(raizAl, '.pe-alinear-numero-adn'), textosDe(raizAl, '.pe-alinear-descripcion')], antesDeMas, '(d2) un modelo con menos ADN que nodos no toca los nodos de más');
+  const vaciaAl = nodoDOMPE('div');
+  vaciaAl.setAttribute('data-pe-pantalla', 'alinear');
+  vaciaAl.setAttribute('data-objetivo', '1');
+  exactoPI(esperar, lanzaPE(() => app12.sincronizarAlinearPE(envolverPE(vaciaAl), mAl)), null, '(d2) una pantalla sin hijos no lanza');
+  const mRaro = JSON.parse(JSON.stringify(mAl));
+  mRaro.textoMostrado = 5;
+  delete mRaro.textoAlineado;
+  mRaro.listas[0].adn[0].textoMostrado = null;
+  app12.sincronizarAlinearPE(raizAl, mRaro);
+  exactoPI(esperar, [textosDe(raizAl, '.pe-alinear-texto')[0], textosDe(raizAl, '.pe-alinear-estado')[0], textosDe(raizAl, '.pe-alinear-descripcion')], ['', '', ['', 'Liderazgo']], '(d2) un texto del modelo que no es texto se escribe vacío');
+  const raizAlB = envolverPE(app12.formularioAdnPE(partede(chico), rChico, 10, 1)[0]);
+  conBasuraPE(raizAlB.hijos[0], '.pe-alinear-lista');
+  const lanzaB = lanzaPE(() => app12.sincronizarAlinearPE(raizAlB, mAl));
+  exactoPI(esperar, [lanzaB, checkedDe(raizAlB), textosDe(raizAlB, '.pe-alinear-estado')[0]], [null, [false, true], '¿Alineado?: SÍ'], '(d2) las columnas dañadas se saltan y las buenas se sincronizan');
+  const raizAlC = envolverPE(app12.formularioAdnPE(partede(chico), rChico, 10, 1)[0]);
+  raizAlC.hijos[0].querySelectorAll('.pe-alinear-lista').forEach((seccion) => conBasuraPE(seccion, '.pe-alinear-adn'));
+  exactoPI(esperar, lanzaPE(() => app12.sincronizarAlinearPE(raizAlC, mAl)), null, '(d2) los renglones dañados dentro de las columnas no hacen lanzar');
+  // (e) Sincronización de la hoja del SÍ o NO.
+  const raizRes = envolverPE(app12.formularioAdnPE(partede(chico), rChico, 10, null)[1]);
+  const antesRes = aplanarPE(raizRes);
+  aplanarPE(raizRes).filter((n) => n.etiqueta === 'select').forEach((s, k) => { s.value = 'elegida ' + k; });
+  const rotas = conParteAPE(modificarPE((pa) => { pa.adnMision = [{ id: 5, texto: 'Calidad', respuesta: 'x' }]; pa.adnVision = [{ id: 6, texto: 'Liderazgo', respuesta: '' }]; pa.siguienteId = 7; pa.etapaActiva = 10; }));
+  const modeloRotas = () => app12.modeloRespuestasPE(partede(rotas), resultadoDe(rotas), resultadoDe(rotas).advertencias);
+  app12.sincronizarRespuestasPE(raizRes, modeloRotas());
+  const sinAv = (nodos) => nodos.filter((n) => n.className !== 'pe-aviso');
+  esperar(sinAv(aplanarPE(raizRes)).length === sinAv(antesRes).length, '(e) la cantidad de nodos que no son avisos no cambia');
+  exactoPI(esperar, [raizRes.querySelector('.pe-faltan').textContent, raizRes.querySelector('.pe-faltan').hidden, aplanarPE(raizRes).filter((n) => n.etiqueta === 'select').map((s) => s.value)], ['Faltan 2 respuestas.', false, ['elegida 0', 'elegida 1']], '(e) el aviso de faltantes y las listas desplegables intactas');
+  exactoPI(esperar, raizRes.querySelectorAll('.pe-avisos-respuesta').map((n) => n.hijos.map((h) => h.textContent)), [['La respuesta guardada no es SÍ ni NO: se muestra como sin responder.'], []], '(e) los avisos de respuesta');
+  app12.sincronizarRespuestasPE(raizRes, app12.modeloRespuestasPE(partede(completa), resultadoDe(completa), resultadoDe(completa).advertencias));
+  exactoPI(esperar, [raizRes.querySelector('.pe-faltan').hidden, raizRes.querySelector('.pe-faltan').textContent, raizRes.querySelectorAll('.pe-avisos-respuesta').map((n) => n.hijos.length)], [true, '', [0, 0]], '(e) con todo respondido el aviso se oculta y los avisos se vacían');
+  const unoFalta = conRespuestasAdnPE(baseAdnPE(), ['SÍ', 'NO', 'SÍ', 'NO', '']);
+  app12.sincronizarRespuestasPE(raizRes, app12.modeloRespuestasPE(partede(unoFalta), resultadoDe(unoFalta), resultadoDe(unoFalta).advertencias));
+  exactoPI(esperar, [raizRes.querySelector('.pe-faltan').hidden, raizRes.querySelector('.pe-faltan').textContent], [false, 'Falta 1 respuesta.'], '(e) falta una respuesta');
+  const raizVal2 = envolverPE(app12.formularioAdnPE(partede(chico), rChico, 10, 1)[0]);
+  const val2Antes = arbolJSON(raizVal2);
+  app12.sincronizarRespuestasPE(raizVal2, modeloRotas());
+  esperar(arbolJSON(raizVal2) === val2Antes, '(e) la sincronización del SÍ o NO no toca la pantalla de alineamiento');
+  [undefined, null, 5, {}, { querySelectorAll: () => null }, { querySelectorAll: () => [null, 5, {}] }].forEach((r, k) => exactoPI(esperar, lanzaPE(() => app12.sincronizarRespuestasPE(r, app12.modeloRespuestasPE(partede(rotas), {}, {}))), null, '(e) la raíz dañada número ' + k + ' no lanza'));
+  [undefined, null, 5, 'x', [], {}, { listas: 5 }, { avisoFaltan: 5, listas: [null, 5, { clave: 'adnMision', renglones: 'x' }, { clave: 'adnVision', renglones: [null, { avisos: 5 }] }] }].forEach((m, k) => exactoPI(esperar, lanzaPE(() => app12.sincronizarRespuestasPE(raizRes, m)), null, '(e) el modelo dañado número ' + k + ' no lanza'));
+  const raizResB = envolverPE(app12.formularioAdnPE(partede(chico), rChico, 10, null)[1]);
+  conBasuraPE(raizResB.hijos[0], '[data-pe-respuestas-lista]');
+  exactoPI(esperar, [lanzaPE(() => app12.sincronizarRespuestasPE(raizResB, modeloRotas())), raizResB.querySelectorAll('.pe-avisos-respuesta').map((n) => n.hijos.map((h) => h.textContent))], [null, [['La respuesta guardada no es SÍ ni NO: se muestra como sin responder.'], []]], '(e) las secciones dañadas se saltan y las buenas se sincronizan');
+  const mAviso = modeloRotas();
+  mAviso.avisoFaltan = 5;
+  app12.sincronizarRespuestasPE(raizRes, mAviso);
+  exactoPI(esperar, [raizRes.querySelector('.pe-faltan').textContent, raizRes.querySelector('.pe-faltan').hidden], ['', true], '(e) un aviso de faltantes que no es texto se escribe vacío y se oculta');
+  // (f) sincronizarEtapaAdnPE solo hace algo en A9 y en A10.
+  const conAbierta = (id, funcion) => { app12.fijarAlineacionAbierta(id); try { funcion(); } finally { app12.fijarAlineacionAbierta(null); } };
+  const raiz9 = envolverPE(app12.formularioAdnPE(partede(conAdnMisionPE(2, 9)), resultadoDe(conAdnMisionPE(2, 9)), 9, null)[0]);
+  const e9b = conAdnMisionPE(3, 9);
+  app12.sincronizarEtapaAdnPE(raiz9, e9b, resultadoDe(e9b));
+  exactoPI(esperar, textosDe(raiz9, '.pe-adn-encabezado'), ['ADN de la Misión (3)', 'ADN de la Visión (0)'], '(f) la etapa 9 sincroniza la pantalla de ADN');
+  const e10b = conParteAPE(modificarPE((pa) => { Object.assign(pa, JSON.parse(JSON.stringify(partede(unoFalta)))); pa.etapaActiva = 10; }));
+  const raiz10 = envolverPE(app12.formularioAdnPE(partede(baseAdnPE()), resultadoDe(baseAdnPE()), 10, null)[1]);
+  app12.sincronizarEtapaAdnPE(raiz10, e10b, resultadoDe(e10b));
+  exactoPI(esperar, textosDe(raiz10, '.pe-faltan'), ['Falta 1 respuesta.'], '(f) la etapa 10 sincroniza la hoja del SÍ o NO');
+  const raizAl10 = envolverPE(app12.formularioAdnPE(partede(baseAdnPE()), resultadoDe(baseAdnPE()), 10, 13)[0]);
+  const marcado13 = app12.marcarAlineamientoPE(baseAdnPE(), 13, 17, false);
+  conAbierta(13, () => app12.sincronizarEtapaAdnPE(raizAl10, marcado13, resultadoDe(marcado13)));
+  exactoPI(esperar, checkedDe(raizAl10), [false, false, true, true, false], '(f) la etapa 10 con el objetivo 13 abierto sincroniza la pantalla de alineamiento');
+  const raizVal3 = envolverPE(app12.formularioAdnPE(partede(baseAdnPE()), resultadoDe(baseAdnPE()), 10, null)[1]);
+  const marcaV3 = arbolJSON(raizVal3);
+  conAbierta(13, () => app12.sincronizarEtapaAdnPE(raizVal3, e10b, resultadoDe(e10b)));
+  esperar(arbolJSON(raizVal3) === marcaV3, '(f) con un objetivo abierto la hoja del SÍ o NO no se sincroniza');
+  conAbierta(99, () => app12.sincronizarEtapaAdnPE(raizVal3, e10b, resultadoDe(e10b)));
+  exactoPI(esperar, textosDe(raizVal3, '.pe-faltan'), ['Falta 1 respuesta.'], '(f) con un objetivo abierto que no existe sí se sincroniza');
+  [1, 2, 3, 4, 5, 6, 7, 8, 11, 0, 12].forEach((etapa) => {
+    const e = conParteAPE(modificarPE((pa) => { Object.assign(pa, JSON.parse(JSON.stringify(partede(unoFalta)))); pa.etapaActiva = etapa; }));
+    const raizX = envolverPE(app12.formularioAdnPE(partede(baseAdnPE()), resultadoDe(baseAdnPE()), 10, null)[1]);
+    const antesX = arbolJSON(raizX);
+    exactoPI(esperar, [lanzaPE(() => app12.sincronizarEtapaAdnPE(raizX, e, resultadoDe(e))), arbolJSON(raizX) === antesX], [null, true], '(f) la etapa ' + etapa + ' no hace nada');
+  });
+  const estadosMalos = [undefined, null, 5, 'x', [], {}, { datos: null }, { datos: { PE: null } }];
+  const resultadosMalos = [undefined, null, 5, {}, { advertencias: 5 }];
+  estadosMalos.forEach((estadoMalo, i) => resultadosMalos.forEach((resultadoMalo, j) => {
+    exactoPI(esperar, [lanzaPE(() => app12.sincronizarEtapaAdnPE(raiz9, estadoMalo, resultadoMalo)), lanzaPE(() => app12.sincronizarEtapaAdnPE(undefined, e9b, resultadoMalo)), lanzaPE(() => app12.sincronizarEtapaAdnPE({}, estadoMalo, resultadoMalo))], [null, null, null], '(f) el estado malo ' + i + ' con el resultado malo ' + j + ' no lanza');
+  }));
+  const raizMezcla = nodoDOMPE('div');
+  raizMezcla.append(app12.formularioAdnPE(partede(chico), rChico, 9, null)[0], app12.formularioAdnPE(partede(chico), rChico, 10, null)[1]);
+  raizMezcla.querySelector('.pe-faltan').textContent = 'viejo';
+  raizMezcla.querySelector('.pe-faltan').hidden = false;
+  const e9c = conParteAPE(modificarPE((pa) => { Object.assign(pa, JSON.parse(JSON.stringify(partede(chico)))); pa.etapaActiva = 9; }));
+  app12.sincronizarEtapaAdnPE(raizMezcla, e9c, resultadoDe(e9c));
+  exactoPI(esperar, [raizMezcla.querySelector('.pe-faltan').textContent, raizMezcla.querySelector('.pe-faltan').hidden], ['viejo', false], '(f) en la etapa 9 solo se sincroniza la pantalla de ADN');
+  // (g) formularioAdnPE tolera lo dañado también en la etapa 10.
+  const MALAS = [undefined, null, 5, 'x', [], {}, { objetivosEstrategicos: [null, 5, 'a', { id: 'x' }, { id: 3, texto: 9 }], adnMision: [null, { id: NaN }], adnVision: 'x', alineamientos: { 3: 5 } }];
+  const RES = [undefined, null, 5, {}, { validacion: 5 }, { validacion: { renglones: [null, 5, { alineado: true }], sinResponder: -3 }, advertencias: { respuestas: [null, 5, { campo: 'adnMision', indice: 'x' }] } }];
+  let llamadas = 0;
+  let sinError = 0;
+  MALAS.forEach((mala) => RES.forEach((res) => [null, 3, 99].forEach((abierta) => {
+    llamadas++;
+    if (lanzaPE(() => app12.formularioAdnPE(mala, res, 10, abierta)) === null) sinError++;
+  })));
+  exactoPI(esperar, [llamadas, sinError], [126, 126], '(g) ninguna combinación dañada lanza en la etapa 10');
+  const objetivoDanado = app12.formularioAdnPE({ objetivosEstrategicos: [{ id: 3, texto: 9 }, null, { id: 'x' }] }, { validacion: { renglones: [{ alineado: true }, { alineado: true }, { alineado: true }] } }, 10, null)[0];
+  exactoPI(esperar, [objetivoDanado.querySelectorAll('.pe-fila').length, objetivoDanado.querySelectorAll('[data-accion]').map((b) => [b.atributos['data-objetivo'], tiene(b, 'disabled')])], [3, [['3', false], [undefined, true], [undefined, true]]], '(g) un objetivo sin id utilizable tiene su "Alinear" deshabilitado y sin data-objetivo');
+  // (h) Un ADN sin id utilizable, valores que no son booleanos en un modelo hecho a mano y el aviso sin ADN.
+  const parteSinId = { objetivosEstrategicos: [{ id: 1, texto: 'x' }], adnMision: [{ texto: 'Calidad', respuesta: '' }, { id: 7, texto: 'Otro', respuesta: '' }], adnVision: [], alineamientos: {} };
+  const rSinId = { validacion: { renglones: [{ alineado: false }], sinResponder: 2 }, advertencias: {} };
+  const hojaSinId = app12.formularioAdnPE(parteSinId, rSinId, 10, 1)[0];
+  exactoPI(esperar, hojaSinId.querySelectorAll('.pe-alinear-casilla').map((n) => [tiene(n, 'disabled'), tiene(n, 'data-adn')]), [[true, false], [false, true]], '(h) la casilla de un ADN sin id se deshabilita y no lleva data-adn');
+  exactoPI(esperar, aplanarPE(app12.formularioAdnPE(parteSinId, rSinId, 10, null)[1]).filter((n) => n.etiqueta === 'select').map((n) => tiene(n, 'disabled')), [true, false], '(h) la lista desplegable de un ADN sin id se deshabilita');
+  const parteConId = { objetivosEstrategicos: [{ id: 1, texto: 'x' }], adnMision: [{ id: 6, texto: 'Calidad', respuesta: '' }, { id: 7, texto: 'Otro', respuesta: '' }], adnVision: [], alineamientos: { 1: [6, 7] } };
+  const raizSinId = envolverPE(app12.formularioAdnPE(parteConId, rSinId, 10, 1)[0]);
+  exactoPI(esperar, raizSinId.querySelectorAll('.pe-alinear-casilla').map((n) => n.checked), [true, true], '(h) las dos casillas parten marcadas');
+  app12.sincronizarAlinearPE(raizSinId, app12.modeloAlinearPE(parteSinId, rSinId, 1));
+  exactoPI(esperar, raizSinId.querySelectorAll('.pe-alinear-casilla').map((n) => [n.checked, n.disabled === true]), [[false, true], [false, false]], '(h) la sincronización deshabilita la casilla de un ADN sin id y deja las marcas al día');
+  const mRaroH = app12.modeloAlinearPE(parteConId, rSinId, 1);
+  mRaroH.listas.forEach((l) => l.adn.forEach((a) => { a.marcada = 1; }));
+  app12.sincronizarAlinearPE(raizSinId, mRaroH);
+  exactoPI(esperar, raizSinId.querySelectorAll('.pe-alinear-casilla').map((n) => n.checked), [false, false], '(h) una marca que no es exactamente true no marca la casilla');
+  const mValH = app12.modeloValidacionPE(partede(chico), rChico);
+  mValH.renglones.forEach((r) => { r.alineado = 1; });
+  exactoPI(esperar, app12.pantallaValidacionPE(mValH).querySelectorAll('.pe-celda-alineado').map((n) => n.atributos['data-alineado']), ['false', 'false'], '(h) un alineado que no es exactamente true se dibuja como NO');
+  exactoPI(esperar, hojaSin.querySelectorAll('.pe-alinear-sin-adn').map((n) => n.atributos['data-nivel']), ['advertencia'], '(h) el aviso sin ADN lleva su nivel');
+});
+
+
+// De punta a punta (X.171 y X.172): la aplicación cargada con un almacén y una confirmación simulados, como montarObjetivosPE y recargarObjetivosPE del bloque anterior.
+const seccionTextos = (m, selector) => m.seccion.querySelectorAll(selector).map((n) => n.textContent);
+function funcionesAdnPE(m) {
+  const { app, almacen, seccion } = m;
+  m.formulario = () => seccion.querySelector('.formulario');
+  m.cuerpo = () => m.formulario().hijos[1];
+  m.pantallas = () => m.cuerpo().hijos.filter((n) => n.atributos && n.atributos['data-pe-pantalla'] !== undefined).map((n) => n.atributos['data-pe-pantalla']);
+  m.areas = (lista) => seccion.querySelectorAll('[data-pe-adn]').filter((n) => lista === undefined || n.atributos['data-pe-adn'] === lista);
+  m.textos = (lista) => m.areas(lista).map((n) => n.textContent);
+  m.filas = () => seccion.querySelectorAll('.pe-fila').map((f) => [f.querySelector('.pe-celda-numero').textContent, f.querySelector('.pe-celda-objetivo').textContent, f.querySelector('.pe-celda-alineado').textContent]);
+  m.selects = () => aplanarPE(seccion).filter((n) => n.etiqueta === 'select');
+  m.faltan = () => { const n = seccion.querySelector('.pe-faltan'); return n === null ? null : [n.textContent, n.hidden]; };
+  m.parteA = () => app.leerEstado().datos.PE.parteA;
+  if (almacen !== undefined && m.registro !== undefined) {
+    m.boton = (accion, extra) => botonesPE(m.formulario(), accion, extra)[0];
+    m.botones = (accion, extra) => botonesPE(m.formulario(), accion, extra);
+    m.clic = (accion, extra) => clicPE(app, seccion, m.boton(accion, extra));
+    m.escribir = (lista, k, valor, tipo) => escribirPE(app, m.areas(lista)[k], valor, tipo);
+    m.encabezados = () => seccion.querySelectorAll('.pe-adn-encabezado').map((n) => n.textContent);
+    m.mensajes = () => seccion.querySelectorAll('.pe-mensaje').map((n) => [n.textContent, n.hidden]);
+    m.avisosAdn = () => seccion.querySelectorAll('.pe-avisos-adn').map((n) => n.hijos.map((h) => h.textContent));
+    m.textosOrigen = () => seccion.querySelectorAll('.pe-adn-texto').map((n) => n.textContent);
+    m.faltaTexto = () => seccion.querySelectorAll('.pe-adn-falta').map((n) => n.textContent);
+    m.guardado = () => JSON.parse(almacen.datos['mtx.estado']).datos.PE.parteA;
+    m.etapa = (n) => clicPE(app, seccion, botonesPE(m.formulario(), 'etapaPE', { 'data-etapa': String(n) })[0]);
+    m.alinear = (idObjetivo) => m.clic('alinearPE', { 'data-objetivo': String(idObjetivo) });
+    m.casillas = () => seccion.querySelectorAll('.pe-alinear-casilla');
+    m.marcadas = () => m.casillas().map((n) => n.checked === true);
+    m.marcar = (k, marcada, tipo) => marcarCasillaPE(app, m.casillas()[k], marcada, tipo);
+    m.estadoAlinear = () => seccion.querySelector('.pe-alinear-estado').textContent;
+    m.elegir = (k, valor, tipo) => app.Vista.despacharEvento({ type: tipo || 'change', target: { closest: () => null, dataset: m.selects()[k].dataset, value: valor } });
+    m.avisosRespuesta = () => seccion.querySelectorAll('.pe-avisos-respuesta').map((n) => n.hijos.map((h) => h.textContent));
+  }
+  return m;
+}
+function montarAdnPE(estadoInicial, respuesta) {
+  const almacen = crearAlmacenPE();
+  const registro = registroPE(respuesta === undefined ? true : respuesta);
+  const app = cargarAppAdnPE({ localStorage: almacen, confirm: registro.confirmar });
+  const documento = documentoGraficoPE();
+  app.contexto.document = documento;
+  const seccion = documento.getElementById('matriz-pe');
+  const m = funcionesAdnPE({ app, almacen, registro, seccion });
+  app.fijarEstado(estadoInicial);
+  app.Vista.renderFormulario('PE');
+  app.actualizarMatriz('PE');
+  return m;
+}
+// Lo que ve el estudiante al recargar la página: una aplicación nueva sobre el mismo almacén.
+function recargarAdnPE(m, respuesta) {
+  const registro = registroPE(respuesta === undefined ? true : respuesta);
+  const app = cargarAppAdnPE({ localStorage: m.almacen, confirm: registro.confirmar });
+  const documento = documentoGraficoPE();
+  app.contexto.document = documento;
+  app.fijarEstado(app.Persistencia.cargar());
+  app.Vista.renderFormulario('PE');
+  app.actualizarMatriz('PE');
+  const r = { app, registro, seccion: documento.getElementById('matriz-pe'), almacen: m.almacen };
+  const parcial = funcionesAdnPE({ app, seccion: r.seccion });
+  return Object.assign(r, parcial);
+}
+
+prueba('X.171', 'PA.25 de punta a punta por la interfaz: las listas de ADN de misión y de visión con "+", "−", "Eliminar", el máximo de diez por lista con su aviso, el texto tal como se escribe, los textos de la misión y de la visión al instante, los avisos y la recarga (CD126 a CD129, CD133)', (esperar) => {
+  const CONFIRMA = '¿Está seguro que desea eliminar el ADN?';
+  const MAXIMO = 'Se llegó al número máximo de ADN';
+  const idsDe = (m, lista) => m.parteA()[lista].map((a) => a.id);
+  const textosDe = (m, lista) => m.parteA()[lista].map((a) => a.texto);
+  const tiene = (nodo, clave) => Object.prototype.hasOwnProperty.call(nodo.atributos, clave);
+  // (a) El módulo sin datos en A9.
+  const m = montarAdnPE(sinAdnEstadoPE(9));
+  exactoPI(esperar, [m.pantallas(), m.encabezados(), m.areas().length, m.botones('quitarAdnPE').map((b) => b.atributos.disabled), m.botones('agregarAdnPE').map((b) => tiene(b, 'disabled'))], [['adn'], ['ADN de la Misión (0)', 'ADN de la Visión (0)'], 0, ['', ''], [false, false]], '(a) A9 sin datos');
+  exactoPI(esperar, [m.faltaTexto(), m.textosOrigen(), m.mensajes()], [['Falta escribir el texto de la misión en la hoja Misión.', 'Falta escribir el texto de la visión en la hoja Visión.'], ['', ''], [['', true], ['', true]]], '(a) los textos de la misión y de la visión faltan');
+  const antesQuitar = JSON.stringify(m.app.leerEstado());
+  m.clic('quitarAdnPE', { 'data-lista': 'adnMision' });
+  exactoPI(esperar, [JSON.stringify(m.app.leerEstado()) === antesQuitar, m.registro.mensajes, m.almacen.datos['mtx.estado']], [true, [], undefined], '(a) "−" sin ADN no cambia nada, no pregunta y no guarda');
+  // (b) Tres de misión y dos de visión.
+  const M = ['Formación integral', 'Compromiso con el entorno', 'Innovación continua'];
+  const V = ['Liderazgo regional', 'Excelencia académica'];
+  M.forEach((texto, k) => { m.clic('agregarAdnPE', { 'data-lista': 'adnMision' }); m.escribir('adnMision', k, texto); });
+  V.forEach((texto, k) => { m.clic('agregarAdnPE', { 'data-lista': 'adnVision' }); m.escribir('adnVision', k, texto); });
+  exactoPI(esperar, [m.encabezados(), textosDe(m, 'adnMision'), textosDe(m, 'adnVision'), idsDe(m, 'adnMision'), idsDe(m, 'adnVision'), m.parteA().siguienteId], [['ADN de la Misión (3)', 'ADN de la Visión (2)'], M, V, [1, 2, 3], [4, 5], 6], '(b) los encabezados, los textos, los ids y el siguiente id');
+  exactoPI(esperar, [seccionTextos(m, '.pe-numero'), m.botones('eliminarAdnPE').map((b) => b.textContent), m.botones('quitarAdnPE').map((b) => tiene(b, 'disabled'))], [['1', '2', '3', '1', '2'], ['Eliminar', 'Eliminar', 'Eliminar', 'Eliminar', 'Eliminar'], [false, false]], '(b) los números, los botones "Eliminar" y el "−"');
+  exactoPI(esperar, JSON.stringify(m.guardado()), JSON.stringify(m.parteA()), '(b) lo guardado es igual al estado');
+  m.clic('agregarAdnPE', { 'data-lista': 'adnVision' });
+  exactoPI(esperar, [m.textos('adnMision'), m.textos('adnVision').slice(0, 2), m.areas('adnVision').length], [M, V, 3], '(b) tras redibujar los textos escritos se muestran en sus cuadros');
+  m.registro.respuesta = true;
+  m.clic('quitarAdnPE', { 'data-lista': 'adnVision' });
+  exactoPI(esperar, [m.areas('adnVision').length, m.registro.mensajes], [2, [CONFIRMA]], '(b) "−" pregunta con el texto del libro aunque el tercero esté vacío');
+  m.registro.mensajes.length = 0;
+  // (c) Escribir en un cuadro no redibuja.
+  const area0 = m.areas('adnMision')[0];
+  const escrituras = [];
+  const setItemOriginal = m.almacen.setItem;
+  m.almacen.setItem = (clave, valor) => { escrituras.push(clave); setItemOriginal(clave, valor); };
+  m.escribir('adnMision', 0, M[0] + ' superior');
+  exactoPI(esperar, [m.areas('adnMision')[0] === area0, m.guardado().adnMision[0].texto, escrituras.length], [true, M[0] + ' superior', 1], '(c) escribir no redibuja y guarda una vez');
+  m.escribir('adnMision', 0, M[0], 'change');
+  exactoPI(esperar, [escrituras.length, textosDe(m, 'adnMision')[0]], [2, M[0]], '(c) el evento change también escribe');
+  escribirPE(m.app, { dataset: { peAdn: 'adnMision', indice: '99' } }, 'x');
+  escribirPE(m.app, { dataset: { peAdn: 'mision', indice: '0' } }, 'x');
+  escribirPE(m.app, { dataset: { peAdn: 'adnMision', indice: '-1' } }, 'x');
+  escribirPE(m.app, m.areas('adnMision')[0], undefined);
+  escribirPE(m.app, m.areas('adnMision')[0], 5);
+  escribirPE(m.app, { dataset: { peAdn: 'constructor', indice: '0' } }, 'x');
+  exactoPI(esperar, [escrituras.length, textosDe(m, 'adnMision'), textosDe(m, 'adnVision')], [2, M, V], '(c) las seis escrituras que no se aceptan no cambian ni guardan nada');
+  m.almacen.setItem = setItemOriginal;
+  // (d) "−" cancelado y confirmado.
+  m.registro.respuesta = false;
+  m.clic('quitarAdnPE', { 'data-lista': 'adnMision' });
+  exactoPI(esperar, [m.areas('adnMision').length, m.registro.mensajes, textosDe(m, 'adnMision')], [3, [CONFIRMA], M], '(d) cancelado no quita');
+  m.registro.respuesta = true;
+  m.clic('quitarAdnPE', { 'data-lista': 'adnMision' });
+  exactoPI(esperar, [m.encabezados()[0], textosDe(m, 'adnMision'), idsDe(m, 'adnMision'), m.registro.mensajes.length], ['ADN de la Misión (2)', M.slice(0, 2), [1, 2], 2], '(d) confirmado quita el último');
+  exactoPI(esperar, [textosDe(m, 'adnVision'), idsDe(m, 'adnVision')], [V, [4, 5]], '(d) la visión no cambia');
+  m.clic('agregarAdnPE', { 'data-lista': 'adnMision' });
+  exactoPI(esperar, [idsDe(m, 'adnMision'), m.parteA().siguienteId], [[1, 2, 7], 8], '(d) el id 3 del ADN quitado no se reutiliza ni el 6 del vacío quitado de la visión');
+  m.escribir('adnMision', 2, M[2]);
+  // (e) "Eliminar" en el renglón 2 de la misión.
+  m.registro.mensajes.length = 0;
+  m.registro.respuesta = false;
+  m.clic('eliminarAdnPE', { 'data-lista': 'adnMision', 'data-indice': '1' });
+  exactoPI(esperar, [m.areas('adnMision').length, textosDe(m, 'adnMision'), m.registro.mensajes], [3, M, [CONFIRMA]], '(e) "Eliminar" cancelado no quita');
+  m.registro.respuesta = true;
+  m.clic('eliminarAdnPE', { 'data-lista': 'adnMision', 'data-indice': '1' });
+  exactoPI(esperar, [m.encabezados(), textosDe(m, 'adnMision'), idsDe(m, 'adnMision'), seccionTextos(m, '.pe-numero')], [['ADN de la Misión (2)', 'ADN de la Visión (2)'], [M[0], M[2]], [1, 7], ['1', '2', '1', '2']], '(e) "Eliminar" confirmado quita el renglón 2');
+  exactoPI(esperar, [textosDe(m, 'adnVision'), m.parteA().adnVision.map((a) => a.respuesta)], [V, ['', '']], '(e) la visión sigue igual con sus respuestas');
+  // (f) El máximo de diez por lista.
+  const m9 = montarAdnPE(conAdnMisionPE(9, 9));
+  m9.clic('agregarAdnPE', { 'data-lista': 'adnMision' });
+  exactoPI(esperar, [m9.encabezados()[0], m9.areas('adnMision').length, m9.mensajes()], ['ADN de la Misión (10)', 10, [['', true], ['', true]]], '(f) el décimo ADN se agrega sin aviso');
+  const guardadoAntes = m9.almacen.datos['mtx.estado'];
+  const escr9 = [];
+  const setItem9 = m9.almacen.setItem;
+  m9.almacen.setItem = (clave, valor) => { escr9.push(clave); setItem9(clave, valor); };
+  m9.clic('agregarAdnPE', { 'data-lista': 'adnMision' });
+  exactoPI(esperar, [m9.areas('adnMision').length, m9.mensajes(), escr9.length, m9.almacen.datos['mtx.estado'] === guardadoAntes, m9.registro.mensajes], [10, [[MAXIMO, false], ['', true]], 0, true, []], '(f) el undécimo avisa en la lista de la misión, no agrega, no guarda y no pregunta');
+  const area9 = m9.areas('adnMision')[0];
+  m9.escribir('adnMision', 0, 'cambiado');
+  exactoPI(esperar, [m9.mensajes()[0], m9.areas('adnMision')[0] === area9], [[MAXIMO, false], true], '(f) el aviso se queda mientras no se redibuje');
+  m9.clic('agregarAdnPE', { 'data-lista': 'adnVision' });
+  exactoPI(esperar, [m9.encabezados(), m9.mensajes(), m9.parteA().adnVision.length], [['ADN de la Misión (10)', 'ADN de la Visión (1)'], [['', true], ['', true]], 1], '(f) la visión sí acepta y el redibujo oculta el aviso');
+  m9.clic('quitarAdnPE', { 'data-lista': 'adnMision' });
+  m9.clic('agregarAdnPE', { 'data-lista': 'adnMision' });
+  exactoPI(esperar, [m9.encabezados()[0], m9.mensajes()[0]], ['ADN de la Misión (10)', ['', true]], '(f) quitar uno devuelve el "+" y el aviso no vuelve');
+  m9.almacen.setItem = setItem9;
+  const mTope = montarAdnPE(conAdnMisionPE(10, 9));
+  for (let k = 0; k < 10; k++) mTope.clic('agregarAdnPE', { 'data-lista': 'adnVision' });
+  exactoPI(esperar, [mTope.areas('adnMision').length, mTope.areas('adnVision').length], [10, 10], '(f) diez clics en "+" de la visión dejan diez en cada lista');
+  mTope.clic('agregarAdnPE', { 'data-lista': 'adnVision' });
+  exactoPI(esperar, [mTope.mensajes(), mTope.parteA().siguienteId], [[['', true], [MAXIMO, false]], 21], '(f) el aviso sale en la visión y el siguiente id no sube');
+  // (g) Los avisos de cada renglón se actualizan al escribir, sin redibujar.
+  const mA = montarAdnPE(conAdnMisionPE(3, 9));
+  const nodosAntes = aplanarPE(mA.seccion).filter((n) => n.className !== 'pe-aviso');
+  mA.escribir('adnMision', 0, 'Igual');
+  mA.escribir('adnMision', 1, 'Igual');
+  mA.escribir('adnMision', 2, '');
+  exactoPI(esperar, mA.avisosAdn(), [['El texto está repetido.'], ['El texto está repetido.'], ['Falta la descripción.']], '(g) los avisos tras escribir repetidos y vacío');
+  const nodosDespues = aplanarPE(mA.seccion).filter((n) => n.className !== 'pe-aviso');
+  esperar(nodosDespues.length === nodosAntes.length && nodosDespues.every((n, k) => n === nodosAntes[k]), '(g) no se creó ni se reemplazó ningún nodo');
+  mA.escribir('adnMision', 1, 'Distinto');
+  mA.escribir('adnMision', 2, 'Otro');
+  exactoPI(esperar, mA.avisosAdn().slice(0, 3), [[], [], []], '(g) sin avisos tras corregir');
+  mA.escribir('adnMision', 0, '   ');
+  exactoPI(esperar, mA.avisosAdn().slice(0, 3), [['Falta la descripción.'], [], []], '(g) un texto de solo espacios avisa');
+  exactoPI(esperar, [m.app.evaluarPE(m.app.leerEstado()).advertencias.adnMision.length, mA.app.evaluarPE(mA.app.leerEstado()).advertencias.adnMision.map((a) => [a.indice, a.codigo])], [0, [[0, 'sinDescripcion']]], '(g) las advertencias del Motor');
+  // (h) El texto es el que se escribió, sin recortar, con saltos de línea y caracteres especiales.
+  const mT = montarAdnPE(conAdnMisionPE(2, 9));
+  mT.escribir('adnMision', 0, '  Líder\n  en "innovación" & más <b>  ');
+  mT.escribir('adnMision', 1, 'ñandú \u2014 €');
+  const esperados = ['  Líder\n  en "innovación" & más <b>  ', 'ñandú \u2014 €'];
+  exactoPI(esperar, [textosDe(mT, 'adnMision'), mT.guardado().adnMision.map((a) => a.texto)], [esperados, esperados], '(h) el texto en el estado y en lo guardado es el que se escribió');
+  mT.clic('agregarAdnPE', { 'data-lista': 'adnVision' });
+  exactoPI(esperar, mT.textos('adnMision'), esperados, '(h) tras redibujar se muestra tal cual');
+  // (i) PA.21 (c): los textos de la misión y de la visión se ven en A9 y siguen lo que se escribe en A3 y A4 al instante.
+  const mO = montarAdnPE(conParteAPE(modificarPE((pa) => { pa.etapaActiva = 3; })));
+  const hojaTexto = (hoja) => aplanarPE(mO.seccion).filter((n) => n.etiqueta === 'textarea' && n.atributos['data-pe-hoja'] === hoja && n.atributos['data-pe-columna'] === 'texto')[0];
+  escribirPE(mO.app, hojaTexto('mision'), 'Formar líderes\ncon valores');
+  mO.etapa(4);
+  escribirPE(mO.app, hojaTexto('vision'), 'Ser referentes en 2030');
+  mO.etapa(9);
+  exactoPI(esperar, [mO.pantallas(), mO.textosOrigen(), mO.faltaTexto(), seccionTextos(mO, '.pe-etiqueta')], [['adn'], ['Formar líderes\ncon valores', 'Ser referentes en 2030'], [], ['Texto de la misión', 'Texto de la visión']], '(i) los textos de A3 y A4 se ven en A9');
+  mO.etapa(3);
+  escribirPE(mO.app, hojaTexto('mision'), '   ');
+  mO.etapa(9);
+  exactoPI(esperar, [mO.textosOrigen(), mO.faltaTexto()], [['   ', 'Ser referentes en 2030'], ['Falta escribir el texto de la misión en la hoja Misión.']], '(i) un texto de solo espacios de la misión falta');
+  exactoPI(esperar, mO.seccion.querySelectorAll('.pe-adn-texto').map((n) => [n.etiqueta, tiene(n, 'contenteditable')]), [['p', false], ['p', false]], '(i) los textos de origen son párrafos de solo lectura');
+  // (j) Recargar.
+  const mR = montarAdnPE(sinAdnEstadoPE(9));
+  mR.clic('agregarAdnPE', { 'data-lista': 'adnMision' });
+  mR.escribir('adnMision', 0, 'Uno');
+  mR.clic('agregarAdnPE', { 'data-lista': 'adnVision' });
+  mR.escribir('adnVision', 0, 'Dos');
+  const r = recargarAdnPE(mR);
+  exactoPI(esperar, [r.pantallas(), r.textos('adnMision'), r.textos('adnVision'), r.parteA().siguienteId, r.parteA().etapaActiva, idsDe(r, 'adnMision').concat(idsDe(r, 'adnVision'))], [['adn'], ['Uno'], ['Dos'], 3, 9, [1, 2]], '(j) tras recargar todo sigue igual');
+  // (k) Las demás etapas siguen igual.
+  const mE = montarAdnPE(baseAdnPE((pa) => { pa.etapaActiva = 8; }));
+  exactoPI(esperar, [mE.pantallas(), mE.areas().length], [['objetivosEstrategicos'], 0], '(k) la etapa 8 sigue con su pantalla');
+  mE.etapa(11);
+  exactoPI(esperar, [mE.pantallas(), mE.cuerpo().querySelectorAll('.pendiente').map((n) => n.textContent)], [[], ['Esta etapa todavía no tiene pantalla en esta versión.']], '(k) la etapa 11 sigue pendiente');
+  mE.etapa(9);
+  exactoPI(esperar, [mE.pantallas(), mE.areas().length, mE.registro.mensajes], [['adn'], 5, []], '(k) volver a A9 dibuja los cinco ADN sin preguntar');
+});
+
+
+prueba('X.172', 'PA.26 y PA.27 de punta a punta por la interfaz: la hoja de validación, "Alinear" con su pantalla, las casillas, "Todos", "Ningunos" y "Volver", el SÍ o NO de cada ADN, el guardado al instante, la pantalla abierta que no se guarda y la recarga (CD130 a CD133)', (esperar) => {
+  const hay = (nodo, atributo) => Object.prototype.hasOwnProperty.call(nodo.atributos, atributo);
+  const elegidas = (m) => m.selects().map((s) => aplanarPE(s).filter((n) => n.etiqueta === 'option').findIndex((o) => hay(o, 'selected')));
+  const marcasDe = (m, id) => m.parteA().alineamientos[String(id)];
+  const OE = ['Aumentar la participación de mercado', 'Mejorar la satisfacción de los clientes', 'Optimizar los procesos internos', 'Fortalecer la liquidez de la institución'];
+  const ADN = ['Formación de calidad', 'Compromiso social', 'Innovación', 'Liderazgo regional', 'Excelencia académica'];
+  const textosM = (m, selector) => m.seccion.querySelectorAll(selector).map((n) => n.textContent);
+  const terceraColumna = (m) => m.filas().map((f) => f[2]);
+  const mismosNodos = (a, b) => a.length === b.length && a.every((n, k) => n === b[k]);
+  // (a) La etapa 10 del estado base.
+  const m = montarAdnPE(baseAdnPE());
+  exactoPI(esperar, [m.pantallas(), m.filas()], [['validacion', 'respuestas'], [['1', OE[0], 'SÍ'], ['2', OE[1], 'SÍ'], ['3', OE[2], 'NO'], ['4', OE[3], 'SÍ']]], '(a) las pantallas y las filas del estado base');
+  exactoPI(esperar, [m.selects().length, elegidas(m), m.faltan(), m.botones('alinearPE').map((b) => [b.atributos['data-objetivo'], hay(b, 'disabled')])], [5, [0, 0, 0, 0, 0], ['Faltan 5 respuestas.', false], [['13', false], ['14', false], ['15', false], ['16', false]]], '(a) los select, los faltantes y los botones "Alinear"');
+  exactoPI(esperar, textosM(m, '.pe-respuesta-texto'), ADN, '(a) los textos de los cinco ADN');
+  // (b) "Alinear" el objetivo 3 (id 15).
+  m.alinear(15);
+  exactoPI(esperar, [m.pantallas(), m.app.leerAlineacionAbierta(), m.seccion.querySelector('.pe-pantalla').atributos['data-objetivo'], m.estadoAlinear(), m.marcadas(), textosM(m, '.pe-alinear-descripcion')], [['alinear'], 15, '15', '¿Alineado?: NO', [false, false, false, false, false], ADN], '(b) la pantalla de alineamiento del objetivo 15');
+  exactoPI(esperar, [textosM(m, '.pe-alinear-texto')[0], textosM(m, '.pe-alinear-numero')[0], textosM(m, '.pe-alinear-titulo'), m.botones('todosAlinearPE').length, m.botones('ningunosAlinearPE').length, m.botones('volverAlinearPE').length], [OE[2], '3', ["ADN's de la Misión", "ADN's de la Visión"], 1, 1, 1], '(b) el objetivo, los títulos y los tres botones');
+  const nodosAntes = aplanarPE(m.seccion);
+  const escrituras = [];
+  const setItemOriginal = m.almacen.setItem;
+  m.almacen.setItem = (clave, valor) => { escrituras.push(clave); setItemOriginal(clave, valor); };
+  m.marcar(1, true);
+  exactoPI(esperar, [marcasDe(m, 15), m.guardado().alineamientos['15'], m.estadoAlinear(), m.marcadas(), escrituras.length, m.registro.mensajes], [[18], [18], '¿Alineado?: SÍ', [false, true, false, false, false], 1, []], '(b) marcar el segundo ADN de misión lo guarda, alinea y no pregunta');
+  esperar(mismosNodos(aplanarPE(m.seccion), nodosAntes), '(b) marcar no redibuja');
+  m.marcar(1, true);
+  m.marcar(1, true, 'input');
+  exactoPI(esperar, escrituras.length, 1, '(b) repetir la misma marca no guarda');
+  m.marcar(4, true, 'input');
+  exactoPI(esperar, [marcasDe(m, 15), m.marcadas(), escrituras.length], [[18, 21], [false, true, false, false, true], 2], '(b) marcar el ADN de la visión');
+  m.marcar(1, false);
+  m.marcar(4, false);
+  exactoPI(esperar, [marcasDe(m, 15), m.estadoAlinear(), Object.keys(m.parteA().alineamientos)], [[], '¿Alineado?: NO', ['13', '14', '15', '16']], '(b) desmarcar deja la lista vacía y las llaves');
+  m.clic('todosAlinearPE', { 'data-objetivo': '15' });
+  exactoPI(esperar, [marcasDe(m, 15), m.marcadas(), m.estadoAlinear(), mismosNodos(aplanarPE(m.seccion), nodosAntes)], [[17, 18, 19, 20, 21], [true, true, true, true, true], '¿Alineado?: SÍ', true], '(b) "Todos" marca los cinco sin redibujar');
+  const escritasTodos = escrituras.length;
+  m.clic('todosAlinearPE', { 'data-objetivo': '15' });
+  exactoPI(esperar, escrituras.length, escritasTodos, '(b) repetir "Todos" no guarda');
+  m.clic('ningunosAlinearPE', { 'data-objetivo': '15' });
+  exactoPI(esperar, [marcasDe(m, 15), m.marcadas(), m.estadoAlinear()], [[], [false, false, false, false, false], '¿Alineado?: NO'], '(b) "Ningunos" desmarca los cinco');
+  m.almacen.setItem = setItemOriginal;
+  m.marcar(2, true);
+  m.clic('volverAlinearPE');
+  exactoPI(esperar, [m.pantallas(), m.app.leerAlineacionAbierta(), terceraColumna(m), m.registro.mensajes.length], [['validacion', 'respuestas'], null, ['SÍ', 'SÍ', 'SÍ', 'SÍ'], 0], '(b) "Volver" regresa a las dos hojas y el objetivo 3 ya está alineado');
+  // (c) Otro objetivo con marcas.
+  m.alinear(13);
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear(), marcasDe(m, 13), marcasDe(m, 14), marcasDe(m, 16)], [[true, false, true, true, false], '¿Alineado?: SÍ', [17, 19, 20], [21], [18]], '(c) el objetivo 13 con sus marcas');
+  m.marcar(0, false);
+  m.marcar(2, false);
+  m.marcar(3, false);
+  exactoPI(esperar, [marcasDe(m, 13), m.estadoAlinear()], [[], '¿Alineado?: NO'], '(c) sin marcas el objetivo no está alineado');
+  m.marcar(3, true);
+  m.clic('volverAlinearPE');
+  // (d) La pantalla abierta es estado de pantalla.
+  m.alinear(14);
+  const llavesIguales = JSON.stringify(Object.keys(m.guardado())) === JSON.stringify(Object.keys(baseAdnPE().datos.PE.parteA));
+  const guardadoTexto = m.almacen.datos['mtx.estado'];
+  exactoPI(esperar, [m.pantallas(), llavesIguales, guardadoTexto.indexOf('alinea') === -1 || guardadoTexto.indexOf('"alineacion') === -1], [['alinear'], true, true], '(d) abrir la pantalla no agrega nada a lo guardado');
+  m.etapa(9);
+  exactoPI(esperar, m.pantallas(), ['adn'], '(d) la etapa 9 muestra la pantalla de ADN');
+  m.etapa(10);
+  exactoPI(esperar, [m.pantallas(), m.seccion.querySelector('.pe-pantalla').atributos['data-objetivo'], m.app.leerAlineacionAbierta()], [['alinear'], '14', 14], '(d) cambiar de etapa y volver no cierra la pantalla');
+  const r = recargarAdnPE(m);
+  exactoPI(esperar, [r.pantallas(), terceraColumna(r), r.parteA().alineamientos], [['validacion', 'respuestas'], ['SÍ', 'SÍ', 'SÍ', 'SÍ'], { 13: [20], 14: [21], 15: [19], 16: [18] }], '(d) al recargar vuelve la hoja de validación y las marcas guardadas siguen');
+  // (e) Un objetivo que se quita en A8 con la pantalla abierta.
+  const mQ = montarAdnPE(baseAdnPE());
+  mQ.alinear(15);
+  mQ.etapa(8);
+  mQ.registro.respuesta = true;
+  mQ.clic('eliminarObjetivoPE', { 'data-indice': '2' });
+  mQ.etapa(10);
+  exactoPI(esperar, [mQ.pantallas(), mQ.filas().map((f) => f[1]), mQ.parteA().alineamientos], [['validacion', 'respuestas'], [OE[0], OE[1], OE[3]], { 13: [17, 19, 20], 14: [21], 16: [18] }], '(e) el objetivo quitado deja de mostrarse y la pantalla abierta se cierra');
+  // (f) PA.27: elegir una respuesta guarda al instante y baja el aviso, sin redibujar.
+  const mS = montarAdnPE(baseAdnPE());
+  const selectsAntes = mS.selects();
+  const escrS = [];
+  const setItemS = mS.almacen.setItem;
+  mS.almacen.setItem = (clave, valor) => { escrS.push(clave); setItemS(clave, valor); };
+  [[0, 'SÍ', 'Faltan 4 respuestas.'], [1, 'NO', 'Faltan 3 respuestas.'], [2, 'SÍ', 'Faltan 2 respuestas.'], [3, 'NO', 'Falta 1 respuesta.']].forEach(([k, valor, aviso]) => {
+    mS.elegir(k, valor);
+    exactoPI(esperar, [mS.faltan(), mS.parteA().adnMision.concat(mS.parteA().adnVision)[k].respuesta], [[aviso, false], valor], '(f) elegir ' + valor + ' en la lista ' + k);
+  });
+  exactoPI(esperar, [escrS.length, mismosNodos(mS.selects(), selectsAntes), mS.pantallas()], [4, true, ['validacion', 'respuestas']], '(f) cuatro guardados, los select son los mismos y las pantallas no cambian');
+  mS.elegir(3, 'NO');
+  mS.elegir(3, 'NO', 'input');
+  exactoPI(esperar, escrS.length, 4, '(f) repetir la misma respuesta no guarda');
+  mS.elegir(4, 'SÍ', 'input');
+  exactoPI(esperar, [mS.faltan(), escrS.length, mS.parteA().adnVision[1].respuesta, mS.app.evaluarPE(mS.app.leerEstado()).validacion.sinResponder], [['', true], 5, 'SÍ', 0], '(f) con todas respondidas el aviso se oculta');
+  mS.elegir(0, '');
+  exactoPI(esperar, [mS.faltan(), mS.parteA().adnMision[0].respuesta], [['Falta 1 respuesta.', false], ''], '(f) volver a "sin responder" sube el aviso');
+  [['sí'], ['Sí'], ['SI'], ['no'], [' NO'], ['NO '], ['x'], ['true'], [undefined], [null], [5], [{}]].forEach(([valor], k) => {
+    mS.elegir(1, valor);
+    exactoPI(esperar, [escrS.length, mS.parteA().adnMision[1].respuesta], [5 + 1, 'NO'], '(f) el valor inválido número ' + k + ' no cambia nada');
+  });
+  mS.almacen.setItem = setItemS;
+  // (g) Las respuestas siguen a su ADN y no cambian las marcas ni el SÍ o NO de los objetivos.
+  exactoPI(esperar, [terceraColumna(mS), JSON.stringify(mS.parteA().alineamientos) === JSON.stringify(baseAdnPE().datos.PE.parteA.alineamientos)], [['SÍ', 'SÍ', 'NO', 'SÍ'], true], '(g) las filas y las marcas no cambian');
+  exactoPI(esperar, mS.app.evaluarPE(mS.app.leerEstado()).finales.finales.filter((f) => f.origen !== 'objetivo').map((f) => f.id), [19, 21], '(g) los ADN finales son los de respuesta SÍ');
+  const rS = recargarAdnPE(mS);
+  exactoPI(esperar, [elegidas(rS), rS.faltan()], [[0, 2, 1, 2, 1], ['Falta 1 respuesta.', false]], '(g) tras recargar las respuestas y el aviso siguen');
+  // (h) Una respuesta guardada inválida se muestra como sin responder, avisa y se arregla en el lugar.
+  const mI = montarAdnPE(conRespuestasAdnPE(baseAdnPE(), ['sí', 'NO', 'SÍ', 'NO', 'SÍ']));
+  const selI = mI.selects();
+  exactoPI(esperar, [elegidas(mI), mI.avisosRespuesta().map((a) => a.length), mI.faltan()], [[0, 2, 1, 2, 1], [1, 0, 0, 0, 0], ['Falta 1 respuesta.', false]], '(h) la respuesta inválida se muestra como sin responder y avisa');
+  mI.elegir(0, 'SÍ');
+  exactoPI(esperar, [mI.avisosRespuesta().map((a) => a.length), mI.faltan(), mismosNodos(mI.selects(), selI)], [[0, 0, 0, 0, 0], ['', true], true], '(h) elegir una respuesta válida arregla el aviso en el lugar');
+  // (i) Sin ADN y sin objetivos.
+  const mSin = montarAdnPE(conParteAPE(modificarPE((pa) => { pa.objetivosEstrategicos = [{ id: 1, texto: 'Crecer' }]; pa.siguienteId = 2; pa.etapaActiva = 10; })));
+  exactoPI(esperar, [mSin.pantallas(), textosM(mSin, '.pe-respuestas-sin-adn'), mSin.selects().length, mSin.faltan()], [['validacion', 'respuestas'], ['No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.'], 0, ['', true]], '(i) sin ADN la hoja del SÍ o NO avisa');
+  mSin.alinear(1);
+  exactoPI(esperar, [mSin.pantallas(), textosM(mSin, '.pe-alinear-sin-adn'), mSin.casillas().length, mSin.estadoAlinear()], [['alinear'], ['No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.'], 0, '¿Alineado?: NO'], '(i) sin ADN la pantalla de alineamiento avisa');
+  const antesSin = mSin.almacen.datos['mtx.estado'];
+  mSin.clic('todosAlinearPE', { 'data-objetivo': '1' });
+  mSin.clic('ningunosAlinearPE', { 'data-objetivo': '1' });
+  esperar(mSin.almacen.datos['mtx.estado'] === antesSin, '(i) "Todos" y "Ningunos" sin ADN no guardan');
+  const mNo = montarAdnPE(conParteAPE(modificarPE((pa) => { pa.adnMision = [{ id: 1, texto: 'M', respuesta: '' }]; pa.siguienteId = 2; pa.etapaActiva = 10; })));
+  exactoPI(esperar, [textosM(mNo, '.pe-validacion-vacia'), mNo.filas(), mNo.botones('alinearPE').length, mNo.selects().length], [['No hay objetivos estratégicos. Escríbalos en la etapa Objetivos Estratégicos.'], [], 0, 1], '(i) sin objetivos la hoja de validación avisa');
+  // (j) Lo que se escribe en A8 y en A9 se ve al instante en A10.
+  const mV = montarAdnPE(baseAdnPE((pa) => { pa.etapaActiva = 9; }));
+  mV.escribir('adnMision', 1, 'Compromiso con la comunidad');
+  mV.clic('agregarAdnPE', { 'data-lista': 'adnVision' });
+  mV.escribir('adnVision', 2, 'Presencia internacional');
+  mV.etapa(10);
+  exactoPI(esperar, [textosM(mV, '.pe-respuesta-texto'), mV.faltan(), mV.selects().length], [['Formación de calidad', 'Compromiso con la comunidad', 'Innovación', 'Liderazgo regional', 'Excelencia académica', 'Presencia internacional'], ['Faltan 6 respuestas.', false], 6], '(j) lo escrito en A9 se ve en la hoja del SÍ o NO');
+  mV.alinear(13);
+  exactoPI(esperar, [mV.marcadas(), textosM(mV, '.pe-alinear-descripcion').slice(-2)], [[true, false, true, true, false, false], ['Excelencia académica', 'Presencia internacional']], '(j) lo escrito en A9 se ve en la pantalla de alineamiento');
+  mV.marcar(5, true);
+  mV.clic('volverAlinearPE');
+  mV.etapa(9);
+  mV.registro.respuesta = true;
+  mV.clic('eliminarAdnPE', { 'data-lista': 'adnMision', 'data-indice': '0' });
+  mV.etapa(10);
+  exactoPI(esperar, [mV.parteA().alineamientos, mV.selects().length, textosM(mV, '.pe-respuesta-texto')[0]], [{ 13: [19, 20, 30], 14: [21], 15: [], 16: [18] }, 5, 'Compromiso con la comunidad'], '(j) quitar un ADN en A9 descarta sus marcas y A10 deja de mostrarlo');
+  mV.etapa(8);
+  escribirPE(mV.app, mV.seccion.querySelectorAll('[data-pe-objetivo]')[0], 'Crecer sin límites');
+  mV.etapa(10);
+  exactoPI(esperar, mV.filas()[0], ['1', 'Crecer sin límites', 'SÍ'], '(j) lo escrito en A8 se ve en la hoja de validación');
+  // (k) Una marca a un ADN que no existe no alinea y se conserva al marcar "Todos".
+  const mH = montarAdnPE(baseAdnPE((pa) => { pa.alineamientos = { 13: [99], 14: [21], 15: [], 16: [18] }; }));
+  exactoPI(esperar, terceraColumna(mH), ['NO', 'SÍ', 'NO', 'SÍ'], '(k) la marca oculta no alinea');
+  mH.alinear(13);
+  exactoPI(esperar, [mH.marcadas(), mH.estadoAlinear()], [[false, false, false, false, false], '¿Alineado?: NO'], '(k) la pantalla de alineamiento no marca nada');
+  mH.clic('todosAlinearPE', { 'data-objetivo': '13' });
+  exactoPI(esperar, [mH.parteA().alineamientos['13'], mH.estadoAlinear()], [[99, 17, 18, 19, 20, 21], '¿Alineado?: SÍ'], '(k) "Todos" conserva la marca oculta');
+  mH.clic('ningunosAlinearPE', { 'data-objetivo': '13' });
+  exactoPI(esperar, [mH.parteA().alineamientos['13'], mH.estadoAlinear()], [[99], '¿Alineado?: NO'], '(k) "Ningunos" conserva la marca oculta');
+  // (l) Las acciones fuera de lugar no hacen nada.
+  const mF = montarAdnPE(baseAdnPE());
+  const antesF = mF.almacen.datos['mtx.estado'];
+  const alinearBoton = mF.boton('alinearPE', { 'data-objetivo': '13' });
+  ['99', 'x', '13.5', ''].forEach((valor) => {
+    alinearBoton.atributos['data-objetivo'] = valor;
+    clicPE(mF.app, mF.seccion, alinearBoton);
+  });
+  exactoPI(esperar, [mF.pantallas(), mF.app.leerAlineacionAbierta()], [['validacion', 'respuestas'], null], '(l) un objetivo que no existe no abre nada');
+  exactoPI(esperar, [mF.almacen.datos['mtx.estado'] === antesF, mF.registro.mensajes], [true, []], '(l) no guarda y no pregunta');
+  // (m) Una acción que no es Todos ni Ningunos no hace nada.
+  const mM = montarAdnPE(baseAdnPE());
+  const antesM = JSON.stringify(mM.app.leerEstado());
+  const almacenM = mM.almacen.datos['mtx.estado'];
+  [undefined, null, 'otra', 'alinearPE', 'volverAlinearPE', 'constructor', 5, {}].forEach((accion) => mM.app.ejecutarAccionAlinearPE(accion, { objetivo: '13' }));
+  exactoPI(esperar, [JSON.stringify(mM.app.leerEstado()) === antesM, mM.almacen.datos['mtx.estado'] === almacenM, mM.registro.mensajes], [true, true, []], '(m) no cambia el estado, no guarda y no pregunta');
+});
+
+
+prueba('X.173', 'Anclas del código y del CSS de A9 y A10, las líneas de código existentes cambiadas, el undécimo bloque idéntico, escaneos, orden de las llamadas y contraste (CD126, CD127, CD130, CD133 a CD136)', (esperar) => {
+  const cuenta = (texto) => html.split(texto).length - 1;
+  const pos = (texto) => html.indexOf(texto);
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const sinComentarios = (texto) => texto.split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  const marcaPuro9 = '    // PE: Valores, EFI y EFE, funciones puras: agregar, escribir, acción con confirmación y modelos de las pantallas y del Resumen (Construction II, noveno bloque; CD96 a CD102).';
+  const marcaPuro10 = '    // PE: la votación de Misión, Visión, Valores, EFI y EFE, funciones puras: participantes, votos, "Usar promedios" y modelo del panel (Construction II, décimo bloque; CD106 a CD113).';
+  const marcaVista10 = '    // PE: la votación de Misión, Visión, Valores, EFI y EFE, la Vista: el panel, su sincronización en el lugar y las acciones (Construction II, décimo bloque; CD108 a CD114).';
+  const marcaPuro11 = '    // PE: los objetivos estratégicos y el Análisis FLOR, funciones puras: agregar, escribir, acción con confirmación, marcar y modelos de las pantallas (Construction II, undécimo bloque; CD116 a CD123).';
+  const marcaVista11 = '    // PE: los objetivos estratégicos y el Análisis FLOR, la Vista: la lista, la hoja, su sincronización en el lugar y las acciones (Construction II, undécimo bloque; CD117, CD118 y CD120 a CD124).';
+  const marcaPuro12 = "    // PE: los ADN de misión y de visión, la validación con su alineamiento y el SÍ o NO de cada ADN, funciones puras: agregar, escribir, acción con confirmación, marcar, responder y modelos de las pantallas (Construction II, duodécimo bloque; CD126 a CD136).";
+  const marcaVista12 = "    // PE: los ADN, la validación con su alineamiento y el SÍ o NO de cada ADN, la Vista: las pantallas de A9 y de A10, su sincronización en el lugar y las acciones (Construction II, duodécimo bloque; CD127, CD130 y CD133 a CD135).";
+  const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
+  const lineaCuerpo = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
+  const lineaPI = "        if (matriz === 'PI') sincronizarPantallaPI();";
+  const lineaObjetivos = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaObjetivosPE(seccionDe('PE'), estado, evaluacion.resultado);";
+  const lineaAdn = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaAdnPE(seccionDe('PE'), estado, evaluacion.resultado);";
+  const lineaRecorrido = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));";
+  const ramasAdn = [
+    "          if (objetivo.dataset.peAdn) {",
+    "            alEscribirAdnPE(objetivo);",
+    "            return;",
+    "          }",
+    "          if (objetivo.dataset.peAlinea) {",
+    "            alMarcarAlineamientoPE(objetivo);",
+    "            return;",
+    "          }",
+    "          if (objetivo.dataset.peRespuesta) {",
+    "            alEscribirRespuestaPE(objetivo);",
+    "            return;",
+    "          }"
+  ].join('\n') + '\n          if (objetivo.dataset.peObjetivo) {';
+  const casosAdn = [
+    "          case 'agregarAdnPE':",
+    "          case 'quitarAdnPE':",
+    "          case 'eliminarAdnPE':",
+    "            ejecutarAccionAdnPE(boton.dataset.accion, boton.dataset);",
+    "            break;",
+    "          case 'alinearPE':",
+    "            abrirAlinearPE(boton.dataset.objetivo);",
+    "            break;",
+    "          case 'volverAlinearPE':",
+    "            cerrarAlinearPE();",
+    "            break;",
+    "          case 'todosAlinearPE':",
+    "          case 'ningunosAlinearPE':",
+    "            ejecutarAccionAlinearPE(boton.dataset.accion, boton.dataset);",
+    "            break;"
+  ].join('\n') + "\n          case 'agregarObjetivoPE':";
+  const comentarioCss11 = '    /* PE: la lista de objetivos estratégicos y la hoja del Análisis FLOR (CD120, CD121 y CD124) */';
+  const reglasCss12 = [
+    "    /* PE: las listas de ADN, la validación con su alineamiento y el SÍ o NO de cada ADN (CD127, CD130 y CD131) */",
+    "    .pe-adn-seccion { margin: 0 0 1.25rem; }",
+    "    .pe-adn-texto { margin: 0.2rem 0 0.5rem; padding: 0.5rem 0.75rem; background: #f3f6f9; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }",
+    "    .pe-adn-renglon, .pe-respuesta-renglon { flex-wrap: wrap; }",
+    "    .pe-adn-cuerpo { flex: 1 1 16rem; min-width: 0; }",
+    "    .pe-adn-cuerpo textarea { display: block; width: 100%; box-sizing: border-box; }",
+    "    .pe-avisos-adn, .pe-avisos-respuesta { margin: 0.2rem 0 0; }",
+    "    .pe-respuesta-texto { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; padding-top: 0.35rem; }",
+    "    .pe-celda-alineado { font-weight: 600; text-align: center; white-space: nowrap; }",
+    "    .pe-alinear-objetivo { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }",
+    "    .pe-alinear-etiqueta, .pe-alinear-numero, .pe-alinear-estado { font-weight: 600; }",
+    "    .pe-alinear-listas { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.75rem 1.5rem; }",
+    "    .pe-alinear-titulo, .pe-respuestas-titulo { margin: 0 0 0.35rem; font-size: 0.95rem; color: #1f4e79; }",
+    "    .pe-alinear-adn { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.3rem 0; }",
+    "    .pe-alinear-casilla { margin-top: 0.25rem; }",
+    "    .pe-alinear-numero-adn { min-width: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }",
+    "    .pe-alinear-descripcion { overflow-wrap: anywhere; }"
+  ];
+  // (a) Cada ancla aparece exactamente una vez.
+  [
+    ['la línea nueva de const cuerpo seguida de "return ["', lineaCuerpo + '\n      return ['],
+    ['la línea de PI, la de A8, la nueva de A9 y A10 y la del recorrido', [lineaPI, lineaObjetivos, lineaAdn, lineaRecorrido].join('\n')],
+    ['las doce líneas nuevas seguidas de la rama de peObjetivo', ramasAdn],
+    ['las quince líneas nuevas seguidas del caso de A8', casosAdn],
+    ['la apertura del bloque puro', marcaPuro12],
+    ['la apertura del bloque de la Vista', marcaVista12],
+    ['las diecisiete líneas de CSS seguidas del comentario del undécimo bloque', reglasCss12.join('\n') + '\n' + comentarioCss11]
+  ].forEach(([nombre, ancla]) => exactoPI(esperar, cuenta(ancla), 1, '(a) aparece una vez: ' + nombre));
+  exactoPI(esperar, reglasCss12.length, 17, '(a) las reglas de CSS son diecisiete líneas (el comentario y dieciséis reglas)');
+  // (b) La forma vieja ya no está.
+  exactoPI(esperar, [cuenta(': formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);\n      return ['), cuenta('cuerpo.concat('), cuenta('formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE)'), cuenta('formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE)'), cuenta(lineaObjetivos), cuenta(lineaAdn), cuenta(lineaRecorrido), cuenta("sincronizarVotacionPE(seccionDe('PE'), modeloActivoVotacionPE(estado));")], [0, 1, 1, 1, 1, 1, 1, 1], '(b) la forma vieja de const cuerpo ya no está y las demás líneas aparecen una vez');
+  // (c) El orden.
+  esperar(pos(marcaPuro10) < pos(marcaPuro11) && pos(marcaPuro11) < pos(marcaPuro12) && pos(marcaPuro12) < pos(marcaVista10) && pos(marcaVista10) < pos(marcaVista11) && pos(marcaVista11) < pos(marcaVista12) && pos(marcaVista12) < pos(marcaQuitar), '(c) el orden de los bloques: el puro del décimo, el del undécimo, el nuevo, la Vista del décimo, la del undécimo, la nueva y quitarElemento');
+  [marcaPuro12, marcaVista12].forEach((marca) => esperar(html.slice(0, pos(marca)).endsWith('    }\n\n'), '(c) antes de "' + marca.slice(0, 60) + '" hay una función cerrada y una línea en blanco'));
+  esperar(pos(lineaPI) < pos(lineaObjetivos) && pos(lineaObjetivos) < pos(lineaAdn) && pos(lineaAdn) < pos(lineaRecorrido), '(c) la línea de PI, la de A8, la nueva y la del recorrido, en ese orden');
+  esperar(['if (objetivo.dataset.peAdn) {', 'if (objetivo.dataset.peAlinea) {', 'if (objetivo.dataset.peRespuesta) {', 'if (objetivo.dataset.peObjetivo) {', 'if (objetivo.dataset.peFlor) {'].every((rama, k, ramas) => k === 0 || pos(ramas[k - 1]) < pos(rama)), '(c) las ramas de peAdn, peAlinea, peRespuesta, peObjetivo y peFlor, en ese orden');
+  esperar(["case 'agregarAdnPE':", "case 'alinearPE':", "case 'volverAlinearPE':", "case 'todosAlinearPE':", "case 'agregarObjetivoPE':"].every((caso, k, casos) => k === 0 || pos(casos[k - 1]) < pos(caso)), '(c) los casos de A9 y A10 y los de A8, en ese orden');
+  esperar(pos(reglasCss12[0]) < pos(reglasCss12[16]) && pos(reglasCss12[16]) < pos(comentarioCss11), '(c) el CSS nuevo va antes del comentario del undécimo bloque');
+  // (d) Cada función, constante y caso nuevos se declara una sola vez.
+  const funcionesNuevas = ['reglaAdnPE', 'agregarAdnPE', 'escribirAdnPE', 'accionAdnPE', 'escribirRespuestaPE', 'idsAdnPE', 'crucesDeAlineamientoPE', 'marcarAlineamientoPE', 'marcarTodosAlineamientoPE', 'textoAvisoRespuestaPE', 'textoFaltanRespuestasPE', 'idFinitoPE', 'modeloAdnPE', 'modeloValidacionPE', 'modeloAlinearPE', 'modeloRespuestasPE',
+    'pantallaAdnPE', 'pantallaValidacionPE', 'pantallaAlinearPE', 'pantallaRespuestasPE', 'formularioAdnPE', 'pantallaDePE', 'listaConClavePE', 'sincronizarAdnPE', 'sincronizarAlinearPE', 'sincronizarRespuestasPE', 'sincronizarEtapaAdnPE', 'mostrarMensajeAdnPE', 'ejecutarAccionAdnPE', 'alEscribirAdnPE', 'alEscribirRespuestaPE', 'abrirAlinearPE', 'cerrarAlinearPE', 'alMarcarAlineamientoPE', 'ejecutarAccionAlinearPE'];
+  exactoPI(esperar, funcionesNuevas.length, 35, '(d) son 35 funciones nuevas');
+  funcionesNuevas.forEach((nombre) => exactoPI(esperar, cuenta('function ' + nombre + '('), 1, '(d) function ' + nombre + ' se declara una vez'));
+  ['MAXIMO_ADN_PE', 'LISTAS_ADN_PE', 'TEXTOS_ADN_PE', 'TEXTOS_ALINEAR_PE', 'TEXTOS_RESPUESTAS_PE', 'RESPUESTAS_PE', 'ACCIONES_ADN_PE'].forEach((nombre) => exactoPI(esperar, cuenta('const ' + nombre + ' = '), 1, '(d) const ' + nombre + ' se declara una vez'));
+  exactoPI(esperar, cuenta('let alineacionAbiertaPE = null;'), 1, '(d) let alineacionAbiertaPE = null; aparece una vez');
+  ['agregarAdnPE', 'quitarAdnPE', 'eliminarAdnPE', 'alinearPE', 'volverAlinearPE', 'todosAlinearPE', 'ningunosAlinearPE'].forEach((nombre) => exactoPI(esperar, cuenta("case '" + nombre + "':"), 1, '(d) case ' + nombre + ' aparece una vez'));
+  // (e) La palabra confirm seguida de un paréntesis aparece una sola vez en todo el script.
+  const guion = scriptPorId('app');
+  exactoPI(esperar, guion.split('confirm(').length - 1, 1, '(e) confirm( aparece una sola vez en el script');
+  // (f) El código de los bloques anteriores quedó idéntico.
+  const bloque9 = html.slice(pos(marcaPuro9), pos(marcaPuro10));
+  exactoPI(esperar, [bloque9.length, sha(bloque9)], [38114, '8cd3cc67d38f5833bcc958635963c498074944f411411d9293a60e1be993a5d8'], '(f) el largo y la huella del tramo del noveno bloque');
+  const puro10 = html.slice(pos(marcaPuro10), pos(marcaPuro11));
+  exactoPI(esperar, [puro10.length, sha(puro10)], [13371, '71ef8cdda39281303c5fa001fd9944448ef4c8cf30c28d396644dbdd245c3f67'], '(f) el largo y la huella del bloque puro del décimo bloque');
+  const vista10 = html.slice(pos(marcaVista10), pos(marcaVista11));
+  exactoPI(esperar, [vista10.length, sha(vista10)], [7600, '7cff5eb42efd2b48f50cfe9fd7eb7d56821423c3c5dc8a7894cab778d5d0416a'], '(f) el largo y la huella del bloque de la Vista del décimo bloque');
+  const puro11 = html.slice(pos(marcaPuro11), pos(marcaPuro12));
+  exactoPI(esperar, [puro11.length, sha(puro11)], [15437, 'ce09b625007400e5b19c25ccd777d9d06a01748b7db246b43da39cce46cca18f'], '(f) el largo y la huella del bloque puro del undécimo bloque');
+  const vista11 = html.slice(pos(marcaVista11), pos(marcaVista12));
+  exactoPI(esperar, [vista11.length, sha(vista11)], [14081, 'bbe66787d549377a69671a520d1f2b421b9529aa58390dc82c366ba117acc6cf'], '(f) el largo y la huella del bloque de la Vista del undécimo bloque');
+  // (g) Escaneo del bloque puro nuevo, sin las líneas de comentario.
+  const puro = sinComentarios(html.slice(pos(marcaPuro12), pos(marcaVista10)));
+  ['document', 'localStorage', 'Persistencia', 'Math.', 'Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'this', 'MotorGraficos', 'Validador', 'Vista', 'confirm(', 'evaluarPE(', 'MotorCalculo',
+    '.forEach(', '.map(', '.filter(', '.some(', '.every(', '.reduce(', '.find(', '.sort(', '.reverse(', '.splice(', 'for (const', ' in ', 'guardarEstado', 'actualizarMatriz', 'renderFormulario', 'throw ', 'new Error', 'alineadoPE('].forEach((prohibido) => {
+    esperar(!puro.includes(prohibido), '(g) el bloque puro nuevo no contiene ' + prohibido);
+  });
+  ['quitarElemento(', 'Object.prototype.hasOwnProperty.call', 'TEXTOS_ADN_PE', 'TEXTOS_ALINEAR_PE', 'TEXTOS_RESPUESTAS_PE', 'parteAValidaDeEstadoPE(', 'estadoConParteAPE(', 'tablaConLlavePE(', 'posicionObjetivoPE(', 'idsExistentesPE(', 'tieneDescripcion('].forEach((debe) => esperar(puro.includes(debe), '(g) el bloque puro nuevo contiene ' + debe));
+  // (h) Escaneo del bloque de la Vista nuevo, sin las líneas de comentario.
+  const vista = sinComentarios(html.slice(pos(marcaVista12), pos(marcaQuitar)));
+  ['localStorage', 'Persistencia', 'Math.', 'Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'this', '.forEach(', '.map(', '.filter(', 'confirm(', 'MotorCalculo', 'evaluarPE(', 'innerHTML', "setAttribute('checked'", 'checked:', 'autofocus', '.focus(', 'throw ', 'new Error'].forEach((prohibido) => {
+    esperar(!vista.includes(prohibido), '(h) el bloque de la Vista nuevo no contiene ' + prohibido);
+  });
+  ["el('", '.checked =', '.disabled =', '.hidden =', 'replaceChildren(', "Vista.renderFormulario('PE')", 'guardarEstado(estado);', "actualizarMatriz('PE');", 'confirmarAccion'].forEach((debe) => esperar(vista.includes(debe), '(h) el bloque de la Vista nuevo contiene ' + debe));
+  // (i) Los cuerpos de las funciones, desde su declaración hasta la siguiente función, constante o variable de primer nivel.
+  const cuerpoDe = (nombre) => {
+    const resto = sinComentarios(guion.slice(guion.indexOf('function ' + nombre + '(') + 10));
+    return resto.slice(0, resto.search(/\n    (function |const |let )/));
+  };
+  const enOrden = (texto, partes) => partes.every((parte, k) => texto.includes(parte) && (k === 0 || texto.indexOf(parte) > texto.indexOf(partes[k - 1])));
+  const sinNinguno = (texto, prohibidos, nombre) => prohibidos.forEach((prohibido) => esperar(!texto.includes(prohibido), '(i) ' + nombre + ' no contiene ' + prohibido));
+  [['alEscribirAdnPE', 'escribirAdnPE('], ['alEscribirRespuestaPE', 'escribirRespuestaPE('], ['alMarcarAlineamientoPE', 'marcarAlineamientoPE(']].forEach(([nombre, llamada]) => {
+    const cuerpo = cuerpoDe(nombre);
+    esperar(enOrden(cuerpo, [llamada, 'guardarEstado(estado);', "actualizarMatriz('PE');"]), '(i) ' + nombre + ' escribe, guarda y recalcula, en ese orden');
+    sinNinguno(cuerpo, ['renderFormulario(', 'replaceChildren(', 'Validador', 'confirmarAccion'], nombre);
+  });
+  const ejecutarA = cuerpoDe('ejecutarAccionAdnPE');
+  esperar(enOrden(ejecutarA, ['accionAdnPE(', 'confirmarAccion', "'maximo'", 'mostrarMensajeAdnPE(', 'guardarEstado(estado);', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(i) ejecutarAccionAdnPE acciona, pregunta, avisa del máximo, guarda, redibuja y recalcula, en ese orden');
+  const ejecutarL = cuerpoDe('ejecutarAccionAlinearPE');
+  esperar(enOrden(ejecutarL, ['marcarTodosAlineamientoPE(', 'guardarEstado(estado);', "actualizarMatriz('PE');"]), '(i) ejecutarAccionAlinearPE marca todos, guarda y recalcula, en ese orden');
+  sinNinguno(ejecutarL, ['renderFormulario(', 'confirmarAccion'], 'ejecutarAccionAlinearPE');
+  const abrir = cuerpoDe('abrirAlinearPE');
+  esperar(enOrden(abrir, ['idDeTextoPE(', 'posicionObjetivoPE(', 'alineacionAbiertaPE = id;', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(i) abrirAlinearPE valida el id, abre, redibuja y recalcula, en ese orden');
+  sinNinguno(abrir, ['guardarEstado'], 'abrirAlinearPE');
+  const cerrar = cuerpoDe('cerrarAlinearPE');
+  esperar(enOrden(cerrar, ['alineacionAbiertaPE = null;', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(i) cerrarAlinearPE cierra, redibuja y recalcula, en ese orden');
+  sinNinguno(cerrar, ['guardarEstado'], 'cerrarAlinearPE');
+  const sincronizarA = cuerpoDe('sincronizarAdnPE');
+  sinNinguno(sincronizarA, ['.value =', 'renderFormulario(', 'guardarEstado', 'createElement', 'appendChild('], 'sincronizarAdnPE');
+  ['.disabled =', 'replaceChildren(', '.textContent ='].forEach((debe) => esperar(sincronizarA.includes(debe), '(i) sincronizarAdnPE contiene ' + debe));
+  const sincronizarL = cuerpoDe('sincronizarAlinearPE');
+  sinNinguno(sincronizarL, ['renderFormulario(', 'guardarEstado', 'createElement', 'replaceChildren(', "setAttribute('checked'", 'appendChild('], 'sincronizarAlinearPE');
+  ['.checked =', '.disabled ='].forEach((debe) => esperar(sincronizarL.includes(debe), '(i) sincronizarAlinearPE contiene ' + debe));
+  const sincronizarR = cuerpoDe('sincronizarRespuestasPE');
+  sinNinguno(sincronizarR, ['.value =', 'renderFormulario(', 'guardarEstado', 'createElement', 'appendChild(', 'selected'], 'sincronizarRespuestasPE');
+  ['.hidden =', 'replaceChildren('].forEach((debe) => esperar(sincronizarR.includes(debe), '(i) sincronizarRespuestasPE contiene ' + debe));
+  esperar(enOrden(cuerpoDe('sincronizarEtapaAdnPE'), ['etapa !== 9 && etapa !== 10', 'sincronizarAdnPE(', 'modeloAlinearPE(', 'sincronizarAlinearPE(', 'sincronizarRespuestasPE(']), '(i) sincronizarEtapaAdnPE comprueba la etapa y sincroniza A9, la pantalla de alineamiento y el SÍ o NO, en ese orden');
+  esperar(enOrden(cuerpoDe('formularioAdnPE'), ['etapa === 9', 'etapa === 10', 'modeloAlinearPE(', 'pantallaAlinearPE(', 'pantallaValidacionPE(', 'pantallaRespuestasPE(']), '(i) formularioAdnPE decide la etapa, intenta la pantalla de alineamiento y cae en las dos hojas, en ese orden');
+  const modelosV = cuerpoDe('modeloValidacionPE') + cuerpoDe('modeloAlinearPE');
+  esperar(modelosV.includes('validacion') && modelosV.includes('.renglones') && !modelosV.includes('calcularValidacion') && !modelosV.includes('alineadoPE('), '(i) el "¿Alineado?" sale de resultado.validacion.renglones');
+  const modeloR = cuerpoDe('modeloRespuestasPE');
+  esperar(modeloR.includes('sinResponder') && !modeloR.includes('esRespondidaPE(') && !modeloR.includes('calcularValidacion'), '(i) la cuenta de faltantes sale de resultado.validacion.sinResponder');
+  esperar(!/2\.5|>= *2|< *2/.test(cuerpoDe('marcarAlineamientoPE') + cuerpoDe('marcarTodosAlineamientoPE')), '(i) ninguna repite un corte numérico');
+  // (j) El HTML de la página no cambió.
+  exactoPI(esperar, [cuenta('data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>'), cuenta('<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>')], [1, 1], '(j) el botón y la sección de PE siguen como estaban');
+  // (k) Contraste WCAG de los dos colores de texto.
+  const luminancia = (hex) => {
+    const canal = (k) => {
+      const c = parseInt(hex.slice(1 + 2 * k, 3 + 2 * k), 16)/255;
+      return c <= 0.03928 ? c/12.92 : Math.pow((c + 0.055)/1.055, 2.4);
+    };
+    return 0.2126 * canal(0) + 0.7152 * canal(1) + 0.0722 * canal(2);
+  };
+  const razonDe = (a, b) => (Math.max(luminancia(a), luminancia(b)) + 0.05)/(Math.min(luminancia(a), luminancia(b)) + 0.05);
+  esperar(razonDe('#1f4e79', '#ffffff') >= 4.5, '(k) #1f4e79 sobre blanco tiene contraste de al menos 4.5 a 1: ' + razonDe('#1f4e79', '#ffffff').toFixed(2));
+  esperar(razonDe('#1f2933', '#f3f6f9') >= 4.5, '(k) #1f2933 sobre #f3f6f9 tiene contraste de al menos 4.5 a 1: ' + razonDe('#1f2933', '#f3f6f9').toFixed(2));
+  exactoPI(esperar, cuenta('body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933;'), 1, '(k) el color del texto de la página es #1f2933');
+  exactoPI(esperar, reglasCss12.join('\n').match(/#[0-9a-f]{3,6}/g), ['#f3f6f9', '#1f4e79'], '(k) los colores del CSS nuevo, en orden');
+});
 // ---------------------------------------------------------------------------
 let fallidas = 0;
 resultados.forEach((r) => {

@@ -128,6 +128,23 @@
     input.porcentaje-pi { width: 5rem; }
     .cifra-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .aviso-seguimiento { color: #7a1c14; font-size: 0.85rem; }
+    /* PE: las listas de ADN, la validación con su alineamiento y el SÍ o NO de cada ADN (CD127, CD130 y CD131) */
+    .pe-adn-seccion { margin: 0 0 1.25rem; }
+    .pe-adn-texto { margin: 0.2rem 0 0.5rem; padding: 0.5rem 0.75rem; background: #f3f6f9; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pe-adn-renglon, .pe-respuesta-renglon { flex-wrap: wrap; }
+    .pe-adn-cuerpo { flex: 1 1 16rem; min-width: 0; }
+    .pe-adn-cuerpo textarea { display: block; width: 100%; box-sizing: border-box; }
+    .pe-avisos-adn, .pe-avisos-respuesta { margin: 0.2rem 0 0; }
+    .pe-respuesta-texto { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; padding-top: 0.35rem; }
+    .pe-celda-alineado { font-weight: 600; text-align: center; white-space: nowrap; }
+    .pe-alinear-objetivo { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
+    .pe-alinear-etiqueta, .pe-alinear-numero, .pe-alinear-estado { font-weight: 600; }
+    .pe-alinear-listas { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.75rem 1.5rem; }
+    .pe-alinear-titulo, .pe-respuestas-titulo { margin: 0 0 0.35rem; font-size: 0.95rem; color: #1f4e79; }
+    .pe-alinear-adn { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.3rem 0; }
+    .pe-alinear-casilla { margin-top: 0.25rem; }
+    .pe-alinear-numero-adn { min-width: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .pe-alinear-descripcion { overflow-wrap: anywhere; }
     /* PE: la lista de objetivos estratégicos y la hoja del Análisis FLOR (CD120, CD121 y CD124) */
     .pe-objetivo { flex-wrap: wrap; }
     .pe-objetivo-cuerpo { flex: 1 1 16rem; min-width: 0; }
@@ -4519,6 +4536,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (matriz === 'PI') sincronizarFichasPI();
         if (matriz === 'PI') sincronizarPantallaPI();
         if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaObjetivosPE(seccionDe('PE'), estado, evaluacion.resultado);
+        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaAdnPE(seccionDe('PE'), estado, evaluacion.resultado);
         if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));
         if (matriz === 'PE' && evaluacion.resultado) sincronizarIdentidadPE(seccionDe('PE'), parteADeEstadoPE(estado), evaluacion.resultado.advertencias.informacion);
         if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));
@@ -5177,7 +5195,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const estadoLocal = { datos: { PE: datos } };
       const activa = etapaActivaPE(estadoLocal);
       const resultado = evaluarPE(estadoLocal);
-      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE);
+      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);
       return [
         recorridoPE(resultado.etapas, activa),
         el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo.concat(formularioVotacionPE(parteADeEstadoPE(estadoLocal), resultado, activa)))
@@ -7185,6 +7203,376 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       };
     }
 
+    // PE: los ADN de misión y de visión, la validación con su alineamiento y el SÍ o NO de cada ADN, funciones puras: agregar, escribir, acción con confirmación, marcar, responder y modelos de las pantallas (Construction II, duodécimo bloque; CD126 a CD136).
+    // Cada función devuelve un estado nuevo que comparte por referencia lo que no cambia, o el mismo objeto cuando no hay nada que cambiar, y ninguna lanza con ninguna entrada; ninguna toca el DOM, el almacenamiento
+    // ni la variable global estado (sus parámetros se llaman igual y la sombrean) y ninguna modifica sus argumentos. Los textos se guardan tal como se escriben (D9); la confirmación llega inyectada, como en accionPE, y solo se sigue si devuelve exactamente true. Todas recorren las listas guardadas con un for de índice.
+    // PE: el máximo de ADN de cada lista, la de misión y la de visión por separado (PA.25).
+    const MAXIMO_ADN_PE = 10;
+    // PE: las dos listas de ADN, en orden: clave es la lista guardada (y el tipo que entiende quitarElemento), origen es la hoja de la que sale el texto de solo lectura y lo demás son rótulos. "ADN's de la Misión", "ADN's de la Visión", "ADN's de Misión" y "ADN's de Visión" son del libro; lo demás es de diseño [VERIFICAR].
+    const LISTAS_ADN_PE = Object.freeze([
+      Object.freeze({
+        clave: 'adnMision', origen: 'mision', nombre: 'ADN de la misión', titulo: 'ADN de la Misión', etiquetaOrigen: 'Texto de la misión',
+        sinTexto: 'Falta escribir el texto de la misión en la hoja Misión.', tituloAlinear: "ADN's de la Misión", tituloRespuestas: "ADN's de Misión"
+      }),
+      Object.freeze({
+        clave: 'adnVision', origen: 'vision', nombre: 'ADN de la visión', titulo: 'ADN de la Visión', etiquetaOrigen: 'Texto de la visión',
+        sinTexto: 'Falta escribir el texto de la visión en la hoja Visión.', tituloAlinear: "ADN's de la Visión", tituloRespuestas: "ADN's de Visión"
+      })
+    ]);
+    // PE: los textos de las listas de ADN. La confirmación y "Eliminar" son del libro; "+ Agregar ADN", "− Quitar el último ADN" y el aviso de máximo son de diseño [VERIFICAR].
+    const TEXTOS_ADN_PE = Object.freeze({
+      confirmarEliminar: '¿Está seguro que desea eliminar el ADN?',
+      agregar: '+ Agregar ADN',
+      quitar: '− Quitar el último ADN',
+      eliminar: 'Eliminar',
+      maximo: 'Se llegó al número máximo de ADN'
+    });
+    // PE: los textos de la hoja de validación y de la pantalla de alineamiento. El título, "¿Alineado?", "Alinear" y el título de la pantalla de alineamiento son del libro; lo demás es de diseño [VERIFICAR].
+    const TEXTOS_ALINEAR_PE = Object.freeze({
+      titulo: 'Alineamiento de Objetivos Estratégicos con la Misión y la Visión',
+      columnaNumero: 'N°',
+      columnaObjetivo: 'Objetivo Estratégico',
+      columnaAlineado: '¿Alineado?',
+      columnaAcciones: 'Acciones',
+      alinear: 'Alinear',
+      si: 'SÍ',
+      no: 'NO',
+      sinObjetivos: 'No hay objetivos estratégicos. Escríbalos en la etapa Objetivos Estratégicos.',
+      tituloAlinear: 'Alinear Objetivos Estratégicos con la Misión y la Visión',
+      estado: '¿Alineado?: ',
+      sinAdn: 'No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.',
+      todos: 'Todos',
+      ningunos: 'Ningunos',
+      volver: 'Volver'
+    });
+    // PE: los textos de la hoja del SÍ o NO. El título es del libro; lo demás es de diseño [VERIFICAR].
+    const TEXTOS_RESPUESTAS_PE = Object.freeze({
+      titulo: "¿Desea incorporar estos ADN's?",
+      sinResponder: 'sin responder',
+      si: 'SÍ',
+      no: 'NO',
+      sinAdn: 'No hay ADN. Escríbalos en la etapa ADN de Misión y Visión.',
+      respuestaInvalida: 'La respuesta guardada no es SÍ ni NO: se muestra como sin responder.'
+    });
+    // PE: las tres respuestas que se aceptan al escribir, exactas y con tilde (E18): sin responder, SÍ y NO.
+    const RESPUESTAS_PE = Object.freeze(['', 'SÍ', 'NO']);
+    // PE: la acción que pide cada botón de las listas de ADN: la clave es el data-accion del botón y el valor es lo que entiende accionAdnPE.
+    const ACCIONES_ADN_PE = Object.freeze({ agregarAdnPE: 'agregar', quitarAdnPE: 'quitar', eliminarAdnPE: 'eliminar' });
+
+    // PE: la regla de la lista de ADN cuya clave es exactamente hoja ("adnMision" o "adnVision"), o null con cualquier otro valor.
+    function reglaAdnPE(hoja) {
+      if (typeof hoja !== 'string') return null;
+      for (let i = 0; i < LISTAS_ADN_PE.length; i++) {
+        if (LISTAS_ADN_PE[i].clave === hoja) return LISTAS_ADN_PE[i];
+      }
+      return null;
+    }
+
+    // PE: agrega un ADN vacío al final de la lista, con el siguiente identificador, que sube en 1 y nunca baja (CD3 y CD128). Con una lista desconocida, un estado inválido,
+    // diez ADN en esa lista o un siguienteId inválido devuelve el mismo objeto. El máximo es de cada lista por su cuenta.
+    function agregarAdnPE(estado, hoja) {
+      const regla = reglaAdnPE(hoja);
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (regla === null || parteA === null) return estado;
+      const lista = parteA[regla.clave];
+      if (lista.length >= MAXIMO_ADN_PE) return estado;
+      if (!Number.isInteger(parteA.siguienteId) || parteA.siguienteId < 1) return estado;
+      const nueva = [];
+      for (let i = 0; i < lista.length; i++) nueva.push(lista[i]);
+      nueva.push({ id: parteA.siguienteId, texto: '', respuesta: '' });
+      const cambios = { siguienteId: parteA.siguienteId + 1 };
+      cambios[regla.clave] = nueva;
+      return estadoConParteAPE(estado, Object.assign({}, parteA, cambios));
+    }
+
+    // PE: escribe un texto, tal como llega, en el ADN de la posición indice de la lista (CD128). Con una lista desconocida, un estado inválido, un valor que no es un texto
+    // o una posición que no cae en la lista devuelve el mismo objeto; con el mismo texto que ya estaba devuelve un estado nuevo, como escribirObjetivoPE.
+    function escribirAdnPE(estado, hoja, indice, valor) {
+      const regla = reglaAdnPE(hoja);
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (regla === null || parteA === null || typeof valor !== 'string') return estado;
+      const lista = parteA[regla.clave];
+      const posicion = indiceListaPE(indice, lista.length);
+      if (posicion === -1) return estado;
+      const nueva = [];
+      for (let i = 0; i < lista.length; i++) nueva.push(i === posicion ? Object.assign({}, lista[i], { texto: valor }) : lista[i]);
+      const cambios = {};
+      cambios[regla.clave] = nueva;
+      return estadoConParteAPE(estado, Object.assign({}, parteA, cambios));
+    }
+
+    // PE: aplica "agregar", "quitar" o "eliminar" y devuelve { estado, resultado } con resultado "agregado", "maximo", "quitado", "sinElementos", "cancelado" o "desconocida"
+    // (CD128). La confirmación se pide una sola vez, solo cuando la acción va a quitar algo, y solo se sigue si devuelve exactamente true. quitarElemento descarta las
+    // marcas de alineamiento del ADN quitado y su llave en los alineamientos con los generales (E15); la respuesta se va con el ADN.
+    function accionAdnPE(estado, hoja, accion, argumentos, confirmar) {
+      const regla = reglaAdnPE(hoja);
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (regla === null || parteA === null) return { estado, resultado: 'desconocida' };
+      const largo = parteA[regla.clave].length;
+      if (accion === 'agregar') {
+        if (largo >= MAXIMO_ADN_PE) return { estado, resultado: 'maximo' };
+        const nuevo = agregarAdnPE(estado, hoja);
+        return nuevo === estado ? { estado, resultado: 'desconocida' } : { estado: nuevo, resultado: 'agregado' };
+      }
+      if (accion !== 'quitar' && accion !== 'eliminar') return { estado, resultado: 'desconocida' };
+      let indice;
+      if (accion === 'quitar') {
+        if (largo === 0) return { estado, resultado: 'sinElementos' };
+        indice = largo - 1;
+      } else {
+        indice = indiceListaPE(objetoPE(argumentos).indice, largo);
+        if (indice === -1) return { estado, resultado: 'desconocida' };
+      }
+      if (typeof confirmar !== 'function' || confirmar(TEXTOS_ADN_PE.confirmarEliminar) !== true) return { estado, resultado: 'cancelado' };
+      return { estado: quitarElemento(estado, regla.clave, indice), resultado: 'quitado' };
+    }
+
+    // PE: escribe la respuesta de un ADN (CD132). Solo se aceptan los tres textos exactos de RESPUESTAS_PE; con cualquier otro valor, una lista desconocida, un estado
+    // inválido, una posición que no cae en la lista o la misma respuesta que ya tenía devuelve el mismo objeto. No toca el texto, el id ni los alineamientos.
+    function escribirRespuestaPE(estado, hoja, indice, valor) {
+      const regla = reglaAdnPE(hoja);
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (regla === null || parteA === null) return estado;
+      let aceptada = false;
+      for (let i = 0; i < RESPUESTAS_PE.length; i++) {
+        if (RESPUESTAS_PE[i] === valor) aceptada = true;
+      }
+      if (!aceptada) return estado;
+      const lista = parteA[regla.clave];
+      const posicion = indiceListaPE(indice, lista.length);
+      if (posicion === -1 || lista[posicion].respuesta === valor) return estado;
+      const nueva = [];
+      for (let i = 0; i < lista.length; i++) nueva.push(i === posicion ? Object.assign({}, lista[i], { respuesta: valor }) : lista[i]);
+      const cambios = {};
+      cambios[regla.clave] = nueva;
+      return estadoConParteAPE(estado, Object.assign({}, parteA, cambios));
+    }
+
+    // PE: los identificadores de los ADN que existen (números finitos), primero los de misión y luego los de visión, en el orden de las listas y sin deduplicar (E17).
+    function idsAdnPE(parteA) {
+      const datos = objetoPE(parteA);
+      return idsExistentesPE(datos.adnMision).concat(idsExistentesPE(datos.adnVision));
+    }
+
+    // PE: la lista de marcas guardada del objetivo (la propia lista, no una copia), o un arreglo vacío nuevo si no hay una propia que sea un arreglo.
+    function crucesDeAlineamientoPE(parteA, id) {
+      const tabla = objetoPE(objetoPE(parteA).alineamientos);
+      const llave = String(id);
+      return Object.prototype.hasOwnProperty.call(tabla, llave) && Array.isArray(tabla[llave]) ? tabla[llave] : [];
+    }
+
+    // PE: marca o desmarca un ADN en un objetivo (CD131). Solo si el objetivo existe, el ADN existe (tiene un id numérico finito, comparado con ===) y la marca no estaba
+    // ya como se pide; marcar agrega el id al final, desmarcar quita todas sus apariciones y deja la llave aunque la lista quede vacía. Si no, devuelve el mismo objeto.
+    function marcarAlineamientoPE(estado, idObjetivo, idAdn, marcada) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || typeof marcada !== 'boolean') return estado;
+      if (posicionObjetivoPE(parteA, idObjetivo) === -1) return estado;
+      if (!contieneIdPE(idsAdnPE(parteA), idAdn)) return estado;
+      const actuales = crucesDeAlineamientoPE(parteA, idObjetivo);
+      if (contieneIdPE(actuales, idAdn) === marcada) return estado;
+      const nuevas = [];
+      for (let i = 0; i < actuales.length; i++) {
+        if (actuales[i] !== idAdn) nuevas.push(actuales[i]);
+      }
+      if (marcada) nuevas.push(idAdn);
+      return estadoConParteAPE(estado, Object.assign({}, parteA, { alineamientos: tablaConLlavePE(parteA.alineamientos, String(idObjetivo), nuevas) }));
+    }
+
+    // PE: "Todos" (marcar true) y "Ningunos" (marcar false) sobre los ADN que existen, solo en ese objetivo (CD131). "Todos" agrega al final, primero los de misión y luego
+    // los de visión, los que faltan; "Ningunos" quita solo los que existen y conserva las marcas ocultas. Si no hay ADN o nada cambia devuelve el mismo objeto.
+    function marcarTodosAlineamientoPE(estado, idObjetivo, marcar) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || typeof marcar !== 'boolean') return estado;
+      if (posicionObjetivoPE(parteA, idObjetivo) === -1) return estado;
+      const existentes = idsAdnPE(parteA);
+      if (existentes.length === 0) return estado;
+      const actuales = crucesDeAlineamientoPE(parteA, idObjetivo);
+      const nuevas = [];
+      for (let i = 0; i < actuales.length; i++) {
+        if (marcar || !contieneIdPE(existentes, actuales[i])) nuevas.push(actuales[i]);
+      }
+      if (marcar) {
+        for (let i = 0; i < existentes.length; i++) {
+          if (!contieneIdPE(nuevas, existentes[i])) nuevas.push(existentes[i]);
+        }
+      }
+      if (nuevas.length === actuales.length) return estado;
+      return estadoConParteAPE(estado, Object.assign({}, parteA, { alineamientos: tablaConLlavePE(parteA.alineamientos, String(idObjetivo), nuevas) }));
+    }
+
+    // PE: el texto de un aviso de la hoja del SÍ o NO: el de respuestaInvalida es de este bloque y los demás los da textoAdvertenciaPE.
+    function textoAvisoRespuestaPE(aviso) {
+      return objetoPE(aviso).codigo === 'respuestaInvalida' ? TEXTOS_RESPUESTAS_PE.respuestaInvalida : textoAdvertenciaPE(aviso, null);
+    }
+
+    // PE: el aviso de respuestas que faltan: vacío si cuenta no es un entero mayor o igual que 1, en singular con 1 y en plural con más.
+    function textoFaltanRespuestasPE(cuenta) {
+      if (typeof cuenta !== 'number' || !Number.isInteger(cuenta) || cuenta < 1) return '';
+      return cuenta === 1 ? 'Falta 1 respuesta.' : 'Faltan ' + cuenta + ' respuestas.';
+    }
+
+    // PE: el id del elemento si es un número finito (el 0 y los negativos valen), y null en cualquier otro caso (NaN e Infinity no se confunden con un id: CD136).
+    function idFinitoPE(elemento) {
+      const id = objetoPE(elemento).id;
+      return typeof id === 'number' && Number.isFinite(id) ? id : null;
+    }
+
+    // PE: el modelo plano de la pantalla de A9 (CD127): por lista, el encabezado con la cuenta, el texto de solo lectura de la misión o de la visión y un renglón por ADN
+    // con sus avisos (por la posición del ADN en su lista). Tolera cualquier entrada.
+    function modeloAdnPE(parteA, advertencias) {
+      const datos = objetoPE(parteA);
+      const avisosPorHoja = objetoPE(advertencias);
+      const listas = [];
+      for (let l = 0; l < LISTAS_ADN_PE.length; l++) {
+        const regla = LISTAS_ADN_PE[l];
+        const guardados = listaPE(datos[regla.clave]);
+        const avisos = listaPE(avisosPorHoja[regla.clave]);
+        const origen = objetoPE(datos[regla.origen]).texto;
+        const textoOrigen = typeof origen === 'string' ? origen : '';
+        const faltaTexto = !tieneDescripcion(textoOrigen);
+        const renglones = [];
+        for (let i = 0; i < guardados.length; i++) {
+          const adn = objetoPE(guardados[i]);
+          const delRenglon = [];
+          for (let a = 0; a < avisos.length; a++) {
+            const aviso = objetoPE(avisos[a]);
+            if (aviso.indice === i) delRenglon.push({ nivel: aviso.nivel, texto: textoAvisoObjetivoPE(aviso) });
+          }
+          renglones.push({ numero: i + 1, id: idFinitoPE(adn), texto: typeof adn.texto === 'string' ? adn.texto : '', avisos: delRenglon });
+        }
+        listas.push({
+          clave: regla.clave,
+          nombre: regla.nombre,
+          titulo: regla.titulo,
+          encabezado: regla.titulo + ' (' + guardados.length + ')',
+          etiquetaOrigen: regla.etiquetaOrigen,
+          textoOrigen,
+          faltaTexto,
+          avisoFalta: faltaTexto ? regla.sinTexto : '',
+          cuenta: guardados.length,
+          maximo: MAXIMO_ADN_PE,
+          puedeQuitar: guardados.length > 0,
+          renglones
+        });
+      }
+      return { listas };
+    }
+
+    // PE: el modelo plano de la hoja de validación (CD130 y CD131): un renglón por objetivo. El "¿Alineado?" se lee por posición de resultado.validacion.renglones y no se
+    // calcula aquí. Tolera cualquier entrada.
+    function modeloValidacionPE(parteA, resultado) {
+      const objetivos = listaPE(objetoPE(parteA).objetivosEstrategicos);
+      const filas = listaPE(objetoPE(objetoPE(resultado).validacion).renglones);
+      const renglones = [];
+      for (let i = 0; i < objetivos.length; i++) {
+        const objetivo = objetoPE(objetivos[i]);
+        const texto = typeof objetivo.texto === 'string' ? objetivo.texto : '';
+        const alineado = objetoPE(filas[i]).alineado === true;
+        const id = idFinitoPE(objetivo);
+        renglones.push({
+          numero: i + 1,
+          id,
+          texto,
+          textoMostrado: tieneDescripcion(texto) ? texto : TEXTOS_LISTA_PE.sinDescripcion,
+          alineado,
+          textoAlineado: alineado ? TEXTOS_ALINEAR_PE.si : TEXTOS_ALINEAR_PE.no,
+          puedeAlinear: id !== null
+        });
+      }
+      const cuenta = objetivos.length;
+      return { titulo: TEXTOS_ALINEAR_PE.titulo, cuenta, vacia: cuenta === 0, avisoVacia: cuenta === 0 ? TEXTOS_ALINEAR_PE.sinObjetivos : '', renglones };
+    }
+
+    // PE: el modelo plano de la pantalla de alineamiento de un objetivo (CD131), o null si el objetivo no existe. El "¿Alineado?" sale del renglón de la misma posición de
+    // resultado.validacion.renglones; las casillas salen de las marcas guardadas del objetivo (las de ADN que ya no existen no aparecen). Tolera cualquier entrada.
+    function modeloAlinearPE(parteA, resultado, idObjetivo) {
+      const datos = objetoPE(parteA);
+      const posicion = posicionObjetivoPE(datos, idObjetivo);
+      if (posicion === -1) return null;
+      const guardado = objetoPE(listaPE(datos.objetivosEstrategicos)[posicion]).texto;
+      const texto = typeof guardado === 'string' ? guardado : '';
+      const alineado = objetoPE(listaPE(objetoPE(objetoPE(resultado).validacion).renglones)[posicion]).alineado === true;
+      const marcas = crucesDeAlineamientoPE(datos, idObjetivo);
+      const listas = [];
+      let total = 0;
+      for (let l = 0; l < LISTAS_ADN_PE.length; l++) {
+        const regla = LISTAS_ADN_PE[l];
+        const guardados = listaPE(datos[regla.clave]);
+        total += guardados.length;
+        const adn = [];
+        for (let i = 0; i < guardados.length; i++) {
+          const elemento = objetoPE(guardados[i]);
+          const id = idFinitoPE(elemento);
+          const textoAdn = typeof elemento.texto === 'string' ? elemento.texto : '';
+          adn.push({
+            numero: i + 1,
+            id,
+            texto: textoAdn,
+            textoMostrado: tieneDescripcion(textoAdn) ? textoAdn : TEXTOS_LISTA_PE.sinDescripcion,
+            marcada: id !== null && contieneIdPE(marcas, id),
+            puedeMarcar: id !== null
+          });
+        }
+        listas.push({ clave: regla.clave, titulo: regla.tituloAlinear, cuenta: guardados.length, adn });
+      }
+      return {
+        id: idObjetivo,
+        numero: posicion + 1,
+        texto,
+        textoMostrado: tieneDescripcion(texto) ? texto : TEXTOS_LISTA_PE.sinDescripcion,
+        alineado,
+        textoAlineado: TEXTOS_ALINEAR_PE.estado + (alineado ? TEXTOS_ALINEAR_PE.si : TEXTOS_ALINEAR_PE.no),
+        sinAdn: total === 0,
+        avisoSinAdn: total === 0 ? TEXTOS_ALINEAR_PE.sinAdn : '',
+        listas
+      };
+    }
+
+    // PE: el modelo plano de la hoja del SÍ o NO (CD132): un renglón por ADN con su respuesta (solo "SÍ" o "NO" exactos; cualquier otro valor se muestra como sin responder) y
+    // sus avisos. La cuenta de respuestas que faltan sale de resultado.validacion.sinResponder y no se recalcula. Tolera cualquier entrada.
+    function modeloRespuestasPE(parteA, resultado, advertencias) {
+      const datos = objetoPE(parteA);
+      const avisos = listaPE(objetoPE(advertencias).respuestas);
+      const sinResponder = objetoPE(objetoPE(resultado).validacion).sinResponder;
+      const faltan = typeof sinResponder === 'number' && Number.isInteger(sinResponder) && sinResponder >= 0 ? sinResponder : 0;
+      const listas = [];
+      let total = 0;
+      for (let l = 0; l < LISTAS_ADN_PE.length; l++) {
+        const regla = LISTAS_ADN_PE[l];
+        const guardados = listaPE(datos[regla.clave]);
+        total += guardados.length;
+        const renglones = [];
+        for (let i = 0; i < guardados.length; i++) {
+          const elemento = objetoPE(guardados[i]);
+          const id = idFinitoPE(elemento);
+          const textoAdn = typeof elemento.texto === 'string' ? elemento.texto : '';
+          const delRenglon = [];
+          for (let a = 0; a < avisos.length; a++) {
+            const aviso = objetoPE(avisos[a]);
+            if (aviso.campo === regla.clave && aviso.indice === i) delRenglon.push({ nivel: aviso.nivel, texto: textoAvisoRespuestaPE(aviso) });
+          }
+          renglones.push({
+            numero: i + 1,
+            id,
+            texto: textoAdn,
+            textoMostrado: tieneDescripcion(textoAdn) ? textoAdn : TEXTOS_LISTA_PE.sinDescripcion,
+            respuesta: elemento.respuesta === TEXTOS_RESPUESTAS_PE.si || elemento.respuesta === TEXTOS_RESPUESTAS_PE.no ? elemento.respuesta : '',
+            puedeResponder: id !== null,
+            avisos: delRenglon
+          });
+        }
+        listas.push({ clave: regla.clave, nombre: regla.nombre, titulo: regla.tituloRespuestas, cuenta: guardados.length, renglones });
+      }
+      return {
+        titulo: TEXTOS_RESPUESTAS_PE.titulo,
+        sinAdn: total === 0,
+        avisoSinAdn: total === 0 ? TEXTOS_RESPUESTAS_PE.sinAdn : '',
+        sinResponder: faltan,
+        avisoFaltan: textoFaltanRespuestasPE(faltan),
+        listas
+      };
+    }
+
     // PE: la votación de Misión, Visión, Valores, EFI y EFE, la Vista: el panel, su sincronización en el lugar y las acciones (Construction II, décimo bloque; CD108 a CD114).
     // El panel es un elemento hermano de la pantalla de la hoja: el último hijo del cuerpo de la etapa. Escribir un voto guarda y recalcula sin redibujar
     // el formulario, de modo que el cursor no se pierde. "Más", "Menos", "Borrar votos" y "Usar promedios" sí lo redibujan y no restituyen el foco
@@ -7521,6 +7909,393 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       actualizarMatriz('PE');
     }
 
+    // PE: los ADN, la validación con su alineamiento y el SÍ o NO de cada ADN, la Vista: las pantallas de A9 y de A10, su sincronización en el lugar y las acciones (Construction II, duodécimo bloque; CD127, CD130 y CD133 a CD135).
+    // La etapa A9 muestra las dos listas de ADN en una sola pantalla. La etapa A10 muestra la hoja de validación y, debajo, la del SÍ o NO o, si alineacionAbiertaPE tiene el id de un objetivo que existe,
+    // la pantalla de alineamiento de ese objetivo en lugar de las dos. Escribir un texto, marcar una casilla y cambiar una respuesta guardan y recalculan sin redibujar el formulario, de modo que el cursor no se pierde;
+    // "+", "−", "Eliminar", "Alinear" y "Volver" sí lo redibujan y el foco no se restituye (letra (ae) del punto 33). "Todos" y "Ningunos" guardan y dejan las casillas al día en el lugar. El aviso de máximo queda visible hasta el siguiente redibujo.
+    let alineacionAbiertaPE = null;
+
+    // PE: la pantalla de A9 (PA.21 (c) y PA.25): por lista, el encabezado con la cuenta, el texto de solo lectura de la misión o de la visión con su aviso si falta, un renglón por ADN
+    // con su cuadro de texto, sus avisos y "Eliminar", y debajo "+", "−" y el lugar del aviso de máximo. El modelo es el de modeloAdnPE.
+    function pantallaAdnPE(modelo) {
+      const secciones = [];
+      for (let l = 0; l < modelo.listas.length; l++) {
+        const lista = modelo.listas[l];
+        const renglones = [];
+        for (let i = 0; i < lista.renglones.length; i++) {
+          const renglon = lista.renglones[i];
+          renglones.push(el('div', { clase: 'pe-renglon pe-adn-renglon', 'data-indice': i }, [
+            el('span', { clase: 'pe-numero', texto: String(renglon.numero) }),
+            el('div', { clase: 'pe-adn-cuerpo' }, [
+              el('textarea', { rows: 2, 'data-pe-adn': lista.clave, 'data-indice': i, 'aria-label': lista.nombre + ' ' + renglon.numero, texto: renglon.texto }),
+              el('div', { clase: 'pe-avisos-adn' }, nodosAvisosPE(renglon.avisos))
+            ]),
+            el('button', {
+              type: 'button', 'data-accion': 'eliminarAdnPE', 'data-lista': lista.clave, 'data-indice': i,
+              'aria-label': 'Eliminar el ' + lista.nombre + ' ' + renglon.numero, texto: TEXTOS_ADN_PE.eliminar
+            })
+          ]));
+        }
+        const mensaje = el('p', { clase: 'pe-mensaje', role: 'status' });
+        mensaje.hidden = true;
+        secciones.push(el('section', { clase: 'pe-adn-seccion', 'data-pe-adn-lista': lista.clave }, [
+          el('h3', { clase: 'pe-adn-encabezado', texto: lista.encabezado }),
+          el('div', { clase: 'pe-adn-origen' }, [
+            el('span', { clase: 'pe-etiqueta', texto: lista.etiquetaOrigen }),
+            el('p', { clase: 'pe-adn-texto', texto: lista.textoOrigen }),
+            lista.faltaTexto === true ? el('p', { clase: 'pe-aviso pe-adn-falta', 'data-nivel': 'advertencia', texto: lista.avisoFalta }) : null
+          ]),
+          el('div', { clase: 'pe-lista' }, renglones),
+          el('div', { clase: 'pe-acciones' }, [
+            el('button', { type: 'button', 'data-accion': 'agregarAdnPE', 'data-lista': lista.clave, texto: TEXTOS_ADN_PE.agregar }),
+            el('button', { type: 'button', 'data-accion': 'quitarAdnPE', 'data-lista': lista.clave, disabled: lista.puedeQuitar !== true, texto: TEXTOS_ADN_PE.quitar })
+          ]),
+          mensaje
+        ]));
+      }
+      return el('div', { clase: 'pe-pantalla pe-adn', 'data-pe-pantalla': 'adn' }, secciones);
+    }
+
+    // PE: la hoja de validación de A10 (PA.26): el título, un aviso si no hay objetivos y una tabla con una fila por objetivo (número, texto, "¿Alineado?" y "Alinear"). El
+    // modelo es el de modeloValidacionPE.
+    function pantallaValidacionPE(modelo) {
+      const filas = [];
+      for (let i = 0; i < modelo.renglones.length; i++) {
+        const renglon = modelo.renglones[i];
+        filas.push(el('tr', { clase: 'pe-fila', 'data-indice': i }, [
+          el('td', { clase: 'pe-celda-numero', texto: String(renglon.numero) }),
+          el('td', { clase: 'pe-celda-objetivo', texto: renglon.textoMostrado }),
+          el('td', { clase: 'pe-celda-alineado', 'data-alineado': renglon.alineado === true ? 'true' : 'false', texto: renglon.textoAlineado }),
+          el('td', {}, [
+            el('button', {
+              type: 'button', 'data-accion': 'alinearPE', 'data-objetivo': renglon.id, disabled: !renglon.puedeAlinear,
+              'aria-label': 'Alinear el objetivo estratégico ' + renglon.numero, texto: TEXTOS_ALINEAR_PE.alinear
+            })
+          ])
+        ]));
+      }
+      return el('div', { clase: 'pe-pantalla pe-validacion', 'data-pe-pantalla': 'validacion' }, [
+        el('h3', { texto: modelo.titulo }),
+        modelo.vacia === true ? el('p', { clase: 'pe-aviso pe-validacion-vacia', 'data-nivel': 'advertencia', texto: modelo.avisoVacia }) : null,
+        el('div', { clase: 'contenedor-tabla' }, [
+          el('table', { clase: 'pe-tabla' }, [
+            el('thead', {}, [
+              el('tr', {}, [
+                el('th', { texto: TEXTOS_ALINEAR_PE.columnaNumero }),
+                el('th', { texto: TEXTOS_ALINEAR_PE.columnaObjetivo }),
+                el('th', { texto: TEXTOS_ALINEAR_PE.columnaAlineado }),
+                el('th', { texto: TEXTOS_ALINEAR_PE.columnaAcciones })
+              ])
+            ]),
+            el('tbody', {}, filas)
+          ])
+        ])
+      ]);
+    }
+
+    // PE: la pantalla de alineamiento de un objetivo (PA.26): el título, el número y el texto del objetivo, la línea "¿Alineado?: SÍ" o "NO", "Todos", "Ningunos" y "Volver",
+    // y las dos listas de ADN con una casilla por ADN. La casilla se marca con la propiedad checked, no con el atributo. El modelo es el de modeloAlinearPE.
+    function pantallaAlinearPE(modelo) {
+      const columnas = [];
+      for (let l = 0; l < modelo.listas.length; l++) {
+        const lista = modelo.listas[l];
+        const casillas = [];
+        for (let i = 0; i < lista.adn.length; i++) {
+          const elemento = lista.adn[i];
+          const casilla = el('input', { clase: 'pe-alinear-casilla', type: 'checkbox', 'data-pe-alinea': modelo.id, 'data-adn': elemento.id, disabled: !elemento.puedeMarcar });
+          casilla.checked = elemento.marcada;
+          casillas.push(el('label', { clase: 'pe-alinear-adn' }, [
+            casilla,
+            el('span', { clase: 'pe-alinear-numero-adn', texto: String(elemento.numero) }),
+            el('span', { clase: 'pe-alinear-descripcion', texto: elemento.textoMostrado })
+          ]));
+        }
+        columnas.push(el('section', { clase: 'pe-alinear-lista', 'data-columna': lista.clave }, [
+          el('h4', { clase: 'pe-alinear-titulo', texto: lista.titulo }),
+          el('div', { clase: 'pe-alinear-casillas' }, casillas)
+        ]));
+      }
+      return el('div', { clase: 'pe-pantalla pe-alinear', 'data-pe-pantalla': 'alinear', 'data-objetivo': modelo.id }, [
+        el('h3', { texto: TEXTOS_ALINEAR_PE.tituloAlinear }),
+        el('p', { clase: 'pe-alinear-objetivo' }, [
+          el('span', { clase: 'pe-alinear-etiqueta', texto: TEXTOS_OBJETIVOS_PE.titulo }),
+          el('span', { clase: 'pe-alinear-numero', texto: String(modelo.numero) }),
+          el('span', { clase: 'pe-alinear-texto', texto: modelo.textoMostrado })
+        ]),
+        el('p', { clase: 'pe-alinear-estado', texto: modelo.textoAlineado }),
+        el('div', { clase: 'pe-acciones' }, [
+          el('button', { type: 'button', 'data-accion': 'todosAlinearPE', 'data-objetivo': modelo.id, texto: TEXTOS_ALINEAR_PE.todos }),
+          el('button', { type: 'button', 'data-accion': 'ningunosAlinearPE', 'data-objetivo': modelo.id, texto: TEXTOS_ALINEAR_PE.ningunos }),
+          el('button', { type: 'button', 'data-accion': 'volverAlinearPE', texto: TEXTOS_ALINEAR_PE.volver })
+        ]),
+        modelo.sinAdn === true ? el('p', { clase: 'pe-aviso pe-alinear-sin-adn', 'data-nivel': 'advertencia', texto: modelo.avisoSinAdn }) : null,
+        el('div', { clase: 'pe-alinear-listas' }, columnas)
+      ]);
+    }
+
+    // PE: la hoja del SÍ o NO de A10 (PA.27): el título, el aviso de las respuestas que faltan (siempre presente, oculto si no falta ninguna) y, por lista, una lista
+    // desplegable por ADN con "sin responder", "SÍ" y "NO". La opción elegida se marca con el atributo selected. El modelo es el de modeloRespuestasPE.
+    function pantallaRespuestasPE(modelo) {
+      const faltan = el('p', { clase: 'pe-aviso pe-faltan', 'data-nivel': 'advertencia', role: 'status', texto: modelo.avisoFaltan });
+      faltan.hidden = modelo.avisoFaltan === '';
+      const hijos = [
+        el('h3', { texto: modelo.titulo }),
+        faltan,
+        modelo.sinAdn === true ? el('p', { clase: 'pe-aviso pe-respuestas-sin-adn', 'data-nivel': 'advertencia', texto: modelo.avisoSinAdn }) : null
+      ];
+      for (let l = 0; l < modelo.listas.length; l++) {
+        const lista = modelo.listas[l];
+        const renglones = [];
+        for (let i = 0; i < lista.renglones.length; i++) {
+          const renglon = lista.renglones[i];
+          renglones.push(el('div', { clase: 'pe-renglon pe-respuesta-renglon', 'data-indice': i }, [
+            el('span', { clase: 'pe-numero', texto: String(renglon.numero) }),
+            el('span', { clase: 'pe-respuesta-texto', texto: renglon.textoMostrado }),
+            el('select', {
+              'data-pe-respuesta': lista.clave, 'data-indice': i, disabled: !renglon.puedeResponder, 'aria-label': 'Respuesta del ' + lista.nombre + ' ' + renglon.numero
+            }, [
+              el('option', { value: '', selected: renglon.respuesta === '', texto: TEXTOS_RESPUESTAS_PE.sinResponder }),
+              el('option', { value: 'SÍ', selected: renglon.respuesta === 'SÍ', texto: TEXTOS_RESPUESTAS_PE.si }),
+              el('option', { value: 'NO', selected: renglon.respuesta === 'NO', texto: TEXTOS_RESPUESTAS_PE.no })
+            ]),
+            el('div', { clase: 'pe-avisos-respuesta' }, nodosAvisosPE(renglon.avisos))
+          ]));
+        }
+        hijos.push(el('section', { clase: 'pe-respuestas-lista', 'data-pe-respuestas-lista': lista.clave }, [
+          el('h4', { clase: 'pe-respuestas-titulo', texto: lista.titulo }),
+          el('div', { clase: 'pe-lista' }, renglones)
+        ]));
+      }
+      return el('div', { clase: 'pe-pantalla pe-respuestas', 'data-pe-pantalla': 'respuestas' }, hijos);
+    }
+
+    // PE: el cuerpo de las etapas A9 y A10 (CD126 y CD130). Con la etapa 9, la pantalla de ADN; con la 10, la pantalla de alineamiento si alineacionAbierta es el id de un
+    // objetivo que existe y, si no, la hoja de validación y debajo la del SÍ o NO; con cualquier otra etapa, el párrafo de las etapas sin pantalla (la 11 lo conserva).
+    // Devuelve siempre un arreglo y no lanza con ninguna entrada.
+    function formularioAdnPE(parteA, resultado, etapa, alineacionAbierta) {
+      const advertencias = objetoPE(objetoPE(resultado).advertencias);
+      if (etapa === 9) return [pantallaAdnPE(modeloAdnPE(parteA, advertencias))];
+      if (etapa === 10) {
+        const hoja = modeloAlinearPE(parteA, resultado, alineacionAbierta);
+        if (hoja !== null) return [pantallaAlinearPE(hoja)];
+        return [pantallaValidacionPE(modeloValidacionPE(parteA, resultado)), pantallaRespuestasPE(modeloRespuestasPE(parteA, resultado, advertencias))];
+      }
+      return [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];
+    }
+
+    // PE: la primera pantalla de la raíz cuyo data-pe-pantalla es exactamente nombre, o null. No lanza con una raíz dañada y se salta los nodos que no son elementos.
+    function pantallaDePE(raiz, nombre) {
+      if (raiz === null || raiz === undefined || typeof raiz.querySelectorAll !== 'function') return null;
+      const nodos = raiz.querySelectorAll('[data-pe-pantalla]');
+      if (nodos === null || nodos === undefined) return null;
+      for (let i = 0; i < nodos.length; i++) {
+        const nodo = nodos[i];
+        if (nodo === null || nodo === undefined || typeof nodo.getAttribute !== 'function' || typeof nodo.querySelector !== 'function' || typeof nodo.querySelectorAll !== 'function') continue;
+        if (nodo.getAttribute('data-pe-pantalla') === nombre) return nodo;
+      }
+      return null;
+    }
+
+    // PE: el primer elemento de la lista cuya clave es exactamente clave, o null.
+    function listaConClavePE(listas, clave) {
+      const lista = listaPE(listas);
+      for (let i = 0; i < lista.length; i++) {
+        if (objetoPE(lista[i]).clave === clave) return lista[i];
+      }
+      return null;
+    }
+
+    // PE: deja al día, sin crear, quitar ni reemplazar ningún nodo (salvo los hijos de los lugares de avisos) y sin tocar el valor de ningún cuadro, el encabezado, los avisos
+    // de cada renglón y la propiedad disabled de "−" de cada lista de la pantalla de A9 (CD133). No hace nada con un modelo dañado o con una raíz sin esa pantalla.
+    function sincronizarAdnPE(raiz, modelo) {
+      if (modelo === null || typeof modelo !== 'object' || !Array.isArray(modelo.listas)) return;
+      const pantalla = pantallaDePE(raiz, 'adn');
+      if (pantalla === null) return;
+      const secciones = pantalla.querySelectorAll('[data-pe-adn-lista]');
+      for (let s = 0; s < secciones.length; s++) {
+        const seccion = secciones[s];
+        if (seccion === null || seccion === undefined || typeof seccion.getAttribute !== 'function' || typeof seccion.querySelector !== 'function' || typeof seccion.querySelectorAll !== 'function') continue;
+        const lista = listaConClavePE(modelo.listas, seccion.getAttribute('data-pe-adn-lista'));
+        if (lista === null) continue;
+        const encabezado = seccion.querySelector('.pe-adn-encabezado');
+        if (encabezado !== null && encabezado !== undefined && typeof lista.encabezado === 'string') encabezado.textContent = lista.encabezado;
+        const lugares = seccion.querySelectorAll('.pe-avisos-adn');
+        const renglones = listaPE(lista.renglones);
+        for (let k = 0; k < lugares.length && k < renglones.length; k++) {
+          if (lugares[k] !== null && lugares[k] !== undefined) lugares[k].replaceChildren(...nodosAvisosPE(objetoPE(renglones[k]).avisos));
+        }
+        const botones = seccion.querySelectorAll('[data-accion]');
+        for (let b = 0; b < botones.length; b++) {
+          const boton = botones[b];
+          if (boton === null || boton === undefined || typeof boton.getAttribute !== 'function') continue;
+          if (boton.getAttribute('data-accion') === 'quitarAdnPE') boton.disabled = lista.puedeQuitar !== true;
+        }
+      }
+    }
+
+    // PE: deja al día, sin crear, quitar ni reemplazar ningún nodo, la pantalla de alineamiento de la raíz si es la del objetivo del modelo: el número, el texto, el
+    // "¿Alineado?" y, por ADN, su número, su descripción y las propiedades checked y disabled de su casilla (CD133). No usa el atributo checked.
+    function sincronizarAlinearPE(raiz, modelo) {
+      if (modelo === null || typeof modelo !== 'object' || !Array.isArray(modelo.listas)) return;
+      const pantalla = pantallaDePE(raiz, 'alinear');
+      if (pantalla === null || pantalla.getAttribute('data-objetivo') !== String(modelo.id)) return;
+      const poner = (nodo, texto) => {
+        if (nodo !== null && nodo !== undefined) nodo.textContent = typeof texto === 'string' ? texto : '';
+      };
+      poner(pantalla.querySelector('.pe-alinear-numero'), String(modelo.numero));
+      poner(pantalla.querySelector('.pe-alinear-texto'), modelo.textoMostrado);
+      poner(pantalla.querySelector('.pe-alinear-estado'), modelo.textoAlineado);
+      const columnas = pantalla.querySelectorAll('.pe-alinear-lista');
+      for (let c = 0; c < columnas.length; c++) {
+        const columna = columnas[c];
+        if (columna === null || columna === undefined || typeof columna.getAttribute !== 'function' || typeof columna.querySelectorAll !== 'function') continue;
+        const lista = listaConClavePE(modelo.listas, columna.getAttribute('data-columna'));
+        if (lista === null) continue;
+        const nodos = columna.querySelectorAll('.pe-alinear-adn');
+        const adn = listaPE(lista.adn);
+        for (let k = 0; k < nodos.length && k < adn.length; k++) {
+          const nodo = nodos[k];
+          if (nodo === null || nodo === undefined || typeof nodo.querySelector !== 'function') continue;
+          const elemento = objetoPE(adn[k]);
+          poner(nodo.querySelector('.pe-alinear-numero-adn'), String(elemento.numero));
+          poner(nodo.querySelector('.pe-alinear-descripcion'), elemento.textoMostrado);
+          const casilla = nodo.querySelector('.pe-alinear-casilla');
+          if (casilla !== null && casilla !== undefined) {
+            casilla.checked = elemento.marcada === true;
+            casilla.disabled = elemento.puedeMarcar !== true;
+          }
+        }
+      }
+    }
+
+    // PE: deja al día, sin crear, quitar ni reemplazar ningún nodo (salvo los hijos de los lugares de avisos) y sin tocar ninguna lista desplegable, la hoja del SÍ o NO de
+    // la raíz: el aviso de respuestas que faltan con su propiedad hidden y los avisos de cada renglón (CD133).
+    function sincronizarRespuestasPE(raiz, modelo) {
+      if (modelo === null || typeof modelo !== 'object' || !Array.isArray(modelo.listas)) return;
+      const pantalla = pantallaDePE(raiz, 'respuestas');
+      if (pantalla === null) return;
+      const faltan = pantalla.querySelector('.pe-faltan');
+      if (faltan !== null && faltan !== undefined) {
+        const texto = typeof modelo.avisoFaltan === 'string' ? modelo.avisoFaltan : '';
+        faltan.textContent = texto;
+        faltan.hidden = texto === '';
+      }
+      const secciones = pantalla.querySelectorAll('[data-pe-respuestas-lista]');
+      for (let s = 0; s < secciones.length; s++) {
+        const seccion = secciones[s];
+        if (seccion === null || seccion === undefined || typeof seccion.getAttribute !== 'function' || typeof seccion.querySelectorAll !== 'function') continue;
+        const lista = listaConClavePE(modelo.listas, seccion.getAttribute('data-pe-respuestas-lista'));
+        if (lista === null) continue;
+        const lugares = seccion.querySelectorAll('.pe-avisos-respuesta');
+        const renglones = listaPE(lista.renglones);
+        for (let k = 0; k < lugares.length && k < renglones.length; k++) {
+          if (lugares[k] !== null && lugares[k] !== undefined) lugares[k].replaceChildren(...nodosAvisosPE(objetoPE(renglones[k]).avisos));
+        }
+      }
+    }
+
+    // PE: la sincronización de las etapas A9 y A10: no hace nada fuera de ellas. Cada sincronización ignora la pantalla que no es la suya, de modo que con la pantalla de
+    // alineamiento a la vista no se toca la hoja del SÍ o NO y al revés. No lanza con ninguna entrada.
+    function sincronizarEtapaAdnPE(raiz, estado, resultado) {
+      const etapa = etapaActivaPE(estado);
+      if (etapa !== 9 && etapa !== 10) return;
+      const parteA = parteADeEstadoPE(estado);
+      const advertencias = objetoPE(objetoPE(resultado).advertencias);
+      if (etapa === 9) {
+        sincronizarAdnPE(raiz, modeloAdnPE(parteA, advertencias));
+        return;
+      }
+      const alinear = modeloAlinearPE(parteA, resultado, alineacionAbiertaPE);
+      if (alinear !== null) sincronizarAlinearPE(raiz, alinear);
+      else sincronizarRespuestasPE(raiz, modeloRespuestasPE(parteA, resultado, advertencias));
+    }
+
+    // PE: escribe el aviso de máximo en el lugar de la lista de ADN indicada (cada lista tiene el suyo).
+    function mostrarMensajeAdnPE(hoja, texto) {
+      const secciones = seccionDe('PE').querySelectorAll('[data-pe-adn-lista]');
+      for (let s = 0; s < secciones.length; s++) {
+        if (secciones[s].getAttribute('data-pe-adn-lista') !== hoja) continue;
+        const mensaje = secciones[s].querySelector('.pe-mensaje');
+        if (mensaje) {
+          mensaje.textContent = texto;
+          mensaje.hidden = false;
+        }
+        return;
+      }
+    }
+
+    // PE: ejecuta un botón de una lista de ADN ("+", "−" o "Eliminar"). Con "maximo" solo avisa en esa lista; con "agregado" o "quitado" asigna el estado nuevo, guarda,
+    // redibuja y recalcula; en cualquier otro caso no hace nada (CD133). La confirmación es confirmarAccion.
+    function ejecutarAccionAdnPE(accion, datos) {
+      if (!Object.prototype.hasOwnProperty.call(ACCIONES_ADN_PE, accion)) return;
+      const lista = objetoPE(datos).lista;
+      const salida = accionAdnPE(estado, lista, ACCIONES_ADN_PE[accion], { indice: objetoPE(datos).indice }, confirmarAccion);
+      if (salida.resultado === 'maximo') {
+        mostrarMensajeAdnPE(lista, TEXTOS_ADN_PE.maximo);
+        return;
+      }
+      if (salida.resultado !== 'agregado' && salida.resultado !== 'quitado') return;
+      estado = salida.estado;
+      guardarEstado(estado);
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: escribe lo que se tecleó en el cuadro de un ADN, en cada input y en change (CD133). Si cambia el estado guarda y recalcula, sin redibujar el formulario.
+    function alEscribirAdnPE(objetivo) {
+      const nuevo = escribirAdnPE(estado, objetivo.dataset.peAdn, objetivo.dataset.indice, objetivo.value);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
+    // PE: guarda la respuesta elegida en la lista desplegable de un ADN, en change y en input (CD133). Si cambia el estado guarda y recalcula, sin redibujar ni pedir
+    // confirmación; un segundo evento idéntico ya no cambia nada.
+    function alEscribirRespuestaPE(objetivo) {
+      const nuevo = escribirRespuestaPE(estado, objetivo.dataset.peRespuesta, objetivo.dataset.indice, objetivo.value);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
+    // PE: abre la pantalla de alineamiento de un objetivo (CD130). Solo si el texto es el id de un objetivo que existe; la pantalla abierta es estado de pantalla y no se guarda.
+    function abrirAlinearPE(texto) {
+      const id = idDeTextoPE(texto);
+      if (id === null || posicionObjetivoPE(parteADeEstadoPE(estado), id) === -1) return;
+      alineacionAbiertaPE = id;
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: cierra la pantalla de alineamiento y vuelve a las dos hojas. Las marcas ya estaban guardadas, así que no guarda.
+    function cerrarAlinearPE() {
+      alineacionAbiertaPE = null;
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: marca o desmarca una casilla de alineamiento, en change y en input (CD133). Si cambia el estado guarda y recalcula, sin redibujar ni pedir confirmación; un segundo
+    // evento idéntico ya no cambia nada.
+    function alMarcarAlineamientoPE(objetivo) {
+      const nuevo = marcarAlineamientoPE(estado, idDeTextoPE(objetivo.dataset.peAlinea), idDeTextoPE(objetivo.dataset.adn), objetivo.checked === true);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
+    // PE: "Todos" y "Ningunos" en la pantalla de alineamiento abierta (CD131 y CD133). Si cambia el estado guarda y recalcula; las casillas quedan al día en el lugar.
+    function ejecutarAccionAlinearPE(accion, datos) {
+      if (accion !== 'todosAlinearPE' && accion !== 'ningunosAlinearPE') return;
+      const nuevo = marcarTodosAlineamientoPE(estado, idDeTextoPE(objetoPE(datos).objetivo), accion === 'todosAlinearPE');
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
     // PE: quitarElemento (Construction II, quinto bloque; CD7, CD60 y CD61). Función suelta y pura, que no es método de ningún objeto: devuelve un estado
     // nuevo sin el elemento y sin sus marcas, sin modificar el recibido, sin guardar, sin tocar el DOM y sin leer la variable global estado (su parámetro
     // se llama igual y la sombrea). Copia solo lo que cambia y comparte el resto por referencia. Un tipo desconocido lanza un Error, antes de mirar el
@@ -7691,6 +8466,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             elegirIniciativaCronogramaPI(objetivo.value);
             return;
           }
+          if (objetivo.dataset.peAdn) {
+            alEscribirAdnPE(objetivo);
+            return;
+          }
+          if (objetivo.dataset.peAlinea) {
+            alMarcarAlineamientoPE(objetivo);
+            return;
+          }
+          if (objetivo.dataset.peRespuesta) {
+            alEscribirRespuestaPE(objetivo);
+            return;
+          }
           if (objetivo.dataset.peObjetivo) {
             alEscribirObjetivoPE(objetivo);
             return;
@@ -7816,6 +8603,21 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'agregarAvance':
           case 'quitarAvance':
             ejecutarAccionSeguimientoPI(boton.dataset.accion);
+            break;
+          case 'agregarAdnPE':
+          case 'quitarAdnPE':
+          case 'eliminarAdnPE':
+            ejecutarAccionAdnPE(boton.dataset.accion, boton.dataset);
+            break;
+          case 'alinearPE':
+            abrirAlinearPE(boton.dataset.objetivo);
+            break;
+          case 'volverAlinearPE':
+            cerrarAlinearPE();
+            break;
+          case 'todosAlinearPE':
+          case 'ningunosAlinearPE':
+            ejecutarAccionAlinearPE(boton.dataset.accion, boton.dataset);
             break;
           case 'agregarObjetivoPE':
           case 'quitarObjetivoPE':
