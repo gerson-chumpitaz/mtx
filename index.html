@@ -128,6 +128,8 @@
     input.porcentaje-pi { width: 5rem; }
     .cifra-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .aviso-seguimiento { color: #7a1c14; font-size: 0.85rem; }
+    /* PE: el aviso del archivo de la Parte A (CD154 y CD159) */
+    .pe-aviso-archivo { margin: 0.5rem 0; color: #7c5e10; }
     /* PE: los objetivos finales, su hoja de alineamiento y la hoja final (CD141, CD143 y CD144) */
     .pe-celda-origen { white-space: nowrap; }
     .pe-avisos-final { margin: 0.2rem 0 0; }
@@ -2889,6 +2891,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           salida = hojas.salida;
           break;
         }
+        case 'PE': {
+          // Decimocuarto bloque de la Construction II del Módulo 5: ver hojasExportacionPE.
+          const hojas = hojasExportacionPE(datos, resultado);
+          entrada = hojas.entrada;
+          salida = hojas.salida;
+          break;
+        }
         default:
           throw new Error('No se puede exportar la matriz ' + matriz + '.');
       }
@@ -3164,6 +3173,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // título; sin descripción de bloques, mapa vacío.
     function mapaDeEstilos(matriz, hojas) {
       if (!hojas.bloques) return {};
+      if (matriz === 'PE') return { Datos: mapaHojaPE('Datos', hojas.entrada, hojas.bloques.entrada), Resultados: mapaHojaPE('Resultados', hojas.salida, hojas.bloques.salida) };
       const hoja = matriz === 'PI' ? mapaHojaPI : (nombre, filas, bloques) => mapaHojaTablas(filas, bloques);
       return { Datos: hoja('Datos', hojas.entrada, hojas.bloques.entrada), Resultados: hoja('Resultados', hojas.salida, hojas.bloques.salida) };
     }
@@ -3234,6 +3244,534 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         return nombreArchivo;
       }
     };
+
+    // PE: la exportación de la Parte A a Excel, funciones puras y mapa de estilos (Construction II, decimocuarto bloque; CD152 a CD161).
+    // Ninguna toca el DOM, el almacenamiento, el reloj ni la variable global estado, ninguna modifica sus argumentos y ninguna lanza con una entrada de datos. Lo que se
+    // exporta sale de lo guardado y del resultado de evaluarPE: el Exportador no repite ninguna regla del Motor ni del Validador. Recorren las listas guardadas con un for de índice.
+    const MENSAJES_EXPORTAR_PE = Object.freeze({
+      vacio: 'Escriba algún dato de la Parte A antes de exportar.',
+      fallo: 'No se pudo exportar la Parte A: ',
+      conAvisos: 'El archivo se exportó, pero hay avisos en: ',
+      cierre: '. La hoja Resultados los reúne.'
+    });
+    const ROTULOS_INFORMACION_PE = Object.freeze([
+      Object.freeze({ clave: 'institucion', rotulo: 'Institución', etiqueta: true }),
+      Object.freeze({ clave: 'siglas', rotulo: 'Siglas', etiqueta: false }),
+      Object.freeze({ clave: 'fechaFundacion', rotulo: 'Fecha de fundación', etiqueta: false }),
+      Object.freeze({ clave: 'cargo1', rotulo: 'Cargo 1', etiqueta: true }),
+      Object.freeze({ clave: 'cargo2', rotulo: 'Cargo 2', etiqueta: true }),
+      Object.freeze({ clave: 'cargo3', rotulo: 'Cargo 3', etiqueta: true }),
+      Object.freeze({ clave: 'direccion', rotulo: 'Dirección', etiqueta: false }),
+      Object.freeze({ clave: 'telefono', rotulo: 'Teléfono', etiqueta: false }),
+      Object.freeze({ clave: 'web', rotulo: 'Web', etiqueta: false }),
+      Object.freeze({ clave: 'email', rotulo: 'Correo electrónico', etiqueta: false }),
+      Object.freeze({ clave: 'lema', rotulo: 'Lema', etiqueta: false })
+    ]);
+    // PE: las hojas con un bloque de criterios o de factores, con el título de sus bloques y la lista que las alimenta.
+    const HOJAS_EXPORTAR_PE = Object.freeze([
+      Object.freeze({ hoja: 'mision', titulo: 'Misión', lista: 'criterios', campo: 'descripcion', encabezado: 'Criterio' }),
+      Object.freeze({ hoja: 'vision', titulo: 'Visión', lista: 'criterios', campo: 'descripcion', encabezado: 'Criterio' }),
+      Object.freeze({ hoja: 'valores', titulo: 'Valores', lista: 'lista', campo: 'nombre', encabezado: 'Valor' }),
+      Object.freeze({ hoja: 'efi', titulo: 'EFI', lista: 'factores', campo: 'descripcion', encabezado: 'Factor' }),
+      Object.freeze({ hoja: 'efe', titulo: 'EFE', lista: 'factores', campo: 'descripcion', encabezado: 'Factor' })
+    ]);
+    // PE: el número de etapa de cada hoja de avisos, para rotular la etapa en el bloque de avisos.
+    const ETAPA_DE_HOJA_AVISOS_PE = Object.freeze({
+      informacion: 2, mision: 3, vision: 4, valores: 5, efi: 6, efe: 7, objetivosEstrategicos: 8, adnMision: 9, adnVision: 9, respuestas: 10, finales: 11
+    });
+    const ESTADOS_ETIQUETA_FINAL_PE = Object.freeze({ sinFinales: 'Sin objetivos finales', conAvisos: 'Con avisos', listo: 'Listo' });
+    const COLORES_SEMAFORO_PE = Object.freeze({ rojo: 'Rojo', amarillo: 'Amarillo', verde: 'Verde', azul: 'Azul' });
+    const LISTAS_VARIABLES_EXPORTAR_PE = Object.freeze([
+      Object.freeze({ clave: 'fortalezas', titulo: 'Fortalezas', letra: 'F' }),
+      Object.freeze({ clave: 'limitaciones', titulo: 'Limitaciones', letra: 'L' }),
+      Object.freeze({ clave: 'oportunidades', titulo: 'Oportunidades', letra: 'O' }),
+      Object.freeze({ clave: 'riesgos', titulo: 'Riesgos', letra: 'R' })
+    ]);
+    // PE: la paleta y las partes de la exportación de PE (D1 a D4 de VUP.md, provisionales). Una parte por grupo de etapas (Identidad, Misión, Visión y Valores, Diagnóstico y Objetivos)
+    // y una para los avisos; el rojo de "Errores" no se usa porque la Parte A no produce errores. "bloques" da la parte de cada bloque por hoja y título.
+    const ESTILOS_EXPORTACION_PE = {
+      partes: {
+        identidad: { oscuro: '1F4E79', claro: 'DDEBF7' },
+        fundamentos: { oscuro: '548235', claro: 'E2EFDA' },
+        diagnostico: { oscuro: 'C55A11', claro: 'FCE4D6' },
+        objetivos: { oscuro: '7030A0', claro: 'E4DFEC' },
+        avisos: { oscuro: 'BF8F00', claro: 'FFF2CC' }
+      },
+      bloques: {
+        Datos: {
+          'Objetivos generales': 'identidad', 'Información general': 'identidad', 'Texto de Misión y Visión': 'fundamentos', Misión: 'fundamentos', Visión: 'fundamentos', Valores: 'fundamentos',
+          EFI: 'diagnostico', EFE: 'diagnostico', Umbrales: 'diagnostico', 'Votos de Misión': 'fundamentos', 'Votos de Visión': 'fundamentos', 'Votos de Valores': 'fundamentos',
+          'Votos de EFI': 'diagnostico', 'Votos de EFE': 'diagnostico', 'Objetivos estratégicos': 'objetivos', 'Marcas del FLOR': 'objetivos', 'ADN de misión': 'objetivos', 'ADN de visión': 'objetivos',
+          'Alineamientos con el ADN': 'objetivos', 'Alineamientos con los objetivos generales': 'objetivos'
+        },
+        Resultados: {
+          Misión: 'fundamentos', Visión: 'fundamentos', Valores: 'fundamentos', EFI: 'diagnostico', EFE: 'diagnostico', 'Resumen de variables': 'diagnostico', 'Análisis FLOR': 'objetivos',
+          'Validación de los ADN': 'objetivos', 'Objetivos finales': 'objetivos', 'Hoja final': 'objetivos', Avisos: 'avisos'
+        }
+      },
+      totales: ['Suma de pesos', 'Total ponderado', 'Promedio ponderado', 'ADN sin responder'],
+      estados: {
+        'Color del semáforo': { Rojo: 'rojo', Amarillo: 'amarillo', Verde: 'verde', Azul: 'azul' },
+        'Estado de la hoja final': { Listo: 'verde', 'Con avisos': 'amarillo', 'Sin objetivos finales': 'amarillo' }
+      },
+      colores: {
+        rojo: { relleno: 'FFC7CE', texto: '9C0006' },
+        amarillo: { relleno: 'FFEB9C', texto: '9C5700' },
+        verde: { relleno: 'C6EFCE', texto: '006100' },
+        azul: { relleno: 'BDD7EE', texto: '1F4E79' }
+      }
+    };
+
+    // PE: un texto de celda: el texto recibido si tiene algún carácter que no sea espacio, y null en cualquier otro caso (un valor que no es texto también).
+    function textoCeldaPE(valor) {
+      return typeof valor === 'string' && tieneDescripcion(valor) ? valor : null;
+    }
+
+    // PE: un número de celda: null si el valor está en blanco o no es texto ni número, el número si es finito y el texto escrito en cualquier otro caso (nunca NaN ni Infinity).
+    function numeroCeldaPE(valor) {
+      if (typeof valor !== 'number' && typeof valor !== 'string') return null;
+      if (esVacio(valor)) return null;
+      const convertido = aNumero(valor);
+      return Number.isFinite(convertido) ? convertido : String(valor);
+    }
+
+    // PE: una cifra calculada: null si no es un número finito y, si lo es, redondeada a 6 decimales (sin el ruido de la coma flotante).
+    function cifraCeldaPE(valor) {
+      return typeof valor === 'number' && Number.isFinite(valor) ? redondear(valor, 6) : null;
+    }
+
+    // PE: una fecha de celda: dd/mm/aaaa si es una fecha del calendario, el texto escrito si no, y null si está en blanco o no es texto.
+    function fechaCeldaPE(valor) {
+      if (typeof valor !== 'string' || esVacio(valor)) return null;
+      return aDiaNumero(valor) !== null ? aFechaPantallaPI(valor) : valor;
+    }
+
+    // PE: true si la Parte A tiene algún dato: un elemento en alguna lista, una declaración, un criterio, un factor, un valor o un campo de identidad con texto. Los votos, los umbrales y las
+    // marcas solos no cuentan. Es lo que decide si se puede exportar (CD154).
+    function hayDatosParteAPE(parteA) {
+      const datos = objetoPE(parteA);
+      const listas = [datos.objetivosGenerales, datos.objetivosEstrategicos, datos.adnMision, datos.adnVision, objetoPE(datos.mision).criterios, objetoPE(datos.vision).criterios,
+        objetoPE(datos.valores).lista, objetoPE(datos.efi).factores, objetoPE(datos.efe).factores];
+      for (let i = 0; i < listas.length; i++) {
+        if (listaPE(listas[i]).length > 0) return true;
+      }
+      if (textoCeldaPE(objetoPE(datos.mision).texto) !== null || textoCeldaPE(objetoPE(datos.vision).texto) !== null) return true;
+      const identidad = objetoPE(datos.identidad);
+      for (let c = 0; c < ROTULOS_INFORMACION_PE.length; c++) {
+        if (textoCeldaPE(identidad[ROTULOS_INFORMACION_PE[c].clave]) !== null) return true;
+      }
+      return false;
+    }
+
+    // PE: el rótulo de una etapa para el archivo ("A3 Misión"), o "" si el número no es el de una etapa.
+    function rotuloEtapaExportarPE(numero) {
+      for (let e = 0; e < ETAPAS_PE.length; e++) {
+        if (ETAPAS_PE[e].numero === numero) return ETAPAS_PE[e].sigla + ' ' + ETAPAS_PE[e].nombre;
+      }
+      return '';
+    }
+
+    // PE: el texto de un aviso de una hoja de evaluarPE, con los mismos textos que muestra la Vista; ninguna hoja ni código desconocido lanza.
+    function textoAvisoExportarPE(hoja, aviso, sumaPesos) {
+      const datos = objetoPE(aviso);
+      if (hoja === 'informacion' && datos.codigo === 'fechaNoExiste') return TEXTOS_PE.errorFechaFundacion;
+      if (hoja === 'respuestas') return textoAvisoRespuestaPE(datos);
+      if (hoja === 'objetivosEstrategicos' || hoja === 'adnMision' || hoja === 'adnVision' || hoja === 'finales') return textoAvisoObjetivoPE(datos);
+      return textoAvisoListaPE(hoja, datos, sumaPesos);
+    }
+
+    // PE: las filas del bloque de avisos: una por aviso, con la etapa, el renglón (desde 1, o null si el aviso no es de un renglón) y el texto. El orden es el de las once hojas de avisos.
+    function filasAvisosExportarPE(resultado) {
+      const datos = objetoPE(resultado);
+      const avisos = objetoPE(datos.advertencias);
+      const filas = [];
+      for (let h = 0; h < HOJAS_AVISOS_PE.length; h++) {
+        const hoja = HOJAS_AVISOS_PE[h];
+        const sumaPesos = objetoPE(objetoPE(datos.hojas)[hoja]).sumaPesos;
+        const lista = listaPE(avisos[hoja]);
+        for (let a = 0; a < lista.length; a++) {
+          const indice = objetoPE(lista[a]).indice;
+          filas.push([rotuloEtapaExportarPE(ETAPA_DE_HOJA_AVISOS_PE[hoja]), typeof indice === 'number' && Number.isInteger(indice) && indice >= 0 ? indice + 1 : null, textoAvisoExportarPE(hoja, lista[a], sumaPesos)]);
+        }
+      }
+      return filas;
+    }
+
+    // PE: lo que se exporta con una sola evaluación: si la Parte A está vacía, el resultado de evaluarPE y los rótulos de las etapas con avisos (en el orden de las etapas).
+    function evaluarExportacionPE(parteA, resultado) {
+      const datos = objetoPE(resultado);
+      const etapas = listaPE(datos.etapas);
+      const etapasConAvisos = [];
+      for (let e = 0; e < etapas.length; e++) {
+        const etapa = objetoPE(etapas[e]);
+        if (etapa.estado === 'conAvisos') etapasConAvisos.push(rotuloEtapaExportarPE(etapa.numero));
+      }
+      return { vacio: !hayDatosParteAPE(parteA), resultado: datos, etapasConAvisos };
+    }
+
+    // PE: el aviso de una exportación con avisos: nombra las etapas recibidas, unidas con comas y una "y" antes de la última.
+    function mensajeExportarConAvisosPE(etapas) {
+      const nombres = listaPE(etapas);
+      let unidos = '';
+      for (let n = 0; n < nombres.length; n++) {
+        if (n > 0) unidos += n === nombres.length - 1 ? ' y ' : ', ';
+        unidos += String(nombres[n]);
+      }
+      return MENSAJES_EXPORTAR_PE.conAvisos + unidos + MENSAJES_EXPORTAR_PE.cierre;
+    }
+
+    // PE: los números de las variables marcadas de una columna del FLOR con la letra de su lista ("F1; F4"), o null si no hay ninguna marcada.
+    function textoVariablesPE(letra, variables) {
+      const lista = listaPE(variables);
+      let texto = '';
+      for (let v = 0; v < lista.length; v++) {
+        const variable = objetoPE(lista[v]);
+        if (variable.marcada !== true) continue;
+        texto += (texto === '' ? '' : '; ') + letra + variable.numero;
+      }
+      return texto === '' ? null : texto;
+    }
+
+    // PE: los rótulos de los ADN alineados con un objetivo ("AM1; AV2"), en el orden de las listas de ADN (misión y luego visión), o null si no hay ninguno. Un id que no es un número finito no alinea.
+    function textoAdnAlineadosPE(parteA, idObjetivo) {
+      const datos = objetoPE(parteA);
+      if (typeof idObjetivo !== 'number' || !Number.isFinite(idObjetivo)) return null;
+      const tabla = objetoPE(datos.alineamientos);
+      const marcas = Object.prototype.hasOwnProperty.call(tabla, String(idObjetivo)) ? listaPE(tabla[String(idObjetivo)]) : [];
+      const listas = [['AM', datos.adnMision], ['AV', datos.adnVision]];
+      let texto = '';
+      for (let l = 0; l < listas.length; l++) {
+        const adn = listaPE(listas[l][1]);
+        for (let a = 0; a < adn.length; a++) {
+          const id = objetoPE(adn[a]).id;
+          if (typeof id !== 'number' || !Number.isFinite(id)) continue;
+          if (marcas.indexOf(id) !== -1) texto += (texto === '' ? '' : '; ') + listas[l][0] + (a + 1);
+        }
+      }
+      return texto === '' ? null : texto;
+    }
+
+    // PE: los rótulos de los objetivos generales marcados para un final ("G1; G3"), en el orden de la lista de objetivos generales, o null si no hay ninguno.
+    function textoGeneralesAlineadosPE(parteA, idFinal) {
+      const datos = objetoPE(parteA);
+      if (typeof idFinal !== 'number' || !Number.isFinite(idFinal)) return null;
+      const tabla = objetoPE(datos.alineamientosGenerales);
+      const marcas = Object.prototype.hasOwnProperty.call(tabla, String(idFinal)) ? listaPE(tabla[String(idFinal)]) : [];
+      const generales = listaPE(datos.objetivosGenerales);
+      let texto = '';
+      for (let g = 0; g < generales.length; g++) {
+        const id = objetoPE(generales[g]).id;
+        if (typeof id !== 'number' || !Number.isFinite(id)) continue;
+        if (marcas.indexOf(id) !== -1) texto += (texto === '' ? '' : '; ') + 'G' + (g + 1);
+      }
+      return texto === '' ? null : texto;
+    }
+
+    // PE: el bloque de una hoja con criterios, factores o valores de la hoja Datos: [título, encabezado, filas]. Las filas llevan lo escrito, sin recortar.
+    function bloqueDatosHojaPE(parteA, regla) {
+      const lista = listaPE(objetoPE(objetoPE(parteA)[regla.hoja])[regla.lista]);
+      const filas = [];
+      for (let i = 0; i < lista.length; i++) {
+        const renglon = objetoPE(lista[i]);
+        if (regla.hoja === 'valores') filas.push([i + 1, textoCeldaPE(renglon.nombre), textoCeldaPE(renglon.descripcion), numeroCeldaPE(renglon.calificacion)]);
+        else filas.push([i + 1, textoCeldaPE(renglon[regla.campo]), numeroCeldaPE(renglon.peso), numeroCeldaPE(renglon.clasificacion)]);
+      }
+      const encabezado = regla.hoja === 'valores' ? ['N.º', 'Valor', 'Descripción', 'Calificación'] : ['N.º', regla.encabezado, 'Peso', 'Clasificación'];
+      return [regla.titulo, encabezado, filas];
+    }
+
+    // PE: el bloque de votos de una hoja: un renglón por criterio, factor o valor y una columna por participante (P1, P2...). Sin renglones o sin participantes no hay bloque (filas vacías).
+    function bloqueVotosPE(parteA, regla) {
+      const hoja = objetoPE(objetoPE(parteA)[regla.hoja]);
+      const lista = listaPE(hoja[regla.lista]);
+      const participantes = listaPE(hoja.votos);
+      const encabezado = ['N.º', regla.encabezado];
+      for (let p = 0; p < participantes.length; p++) encabezado.push('P' + (p + 1));
+      const filas = [];
+      if (lista.length > 0 && participantes.length > 0) {
+        for (let i = 0; i < lista.length; i++) {
+          const fila = [i + 1, textoCeldaPE(objetoPE(lista[i])[regla.campo])];
+          for (let p = 0; p < participantes.length; p++) fila.push(numeroCeldaPE(listaPE(participantes[p])[i]));
+          filas.push(fila);
+        }
+      }
+      return ['Votos de ' + regla.titulo, encabezado, filas];
+    }
+
+    // PE: las filas de la información general: una por campo con texto, con el rótulo propio de la hoja si lo cambió la persona (institución y los tres cargos).
+    function filasInformacionPE(parteA) {
+      const identidad = objetoPE(objetoPE(parteA).identidad);
+      const etiquetas = objetoPE(identidad.etiquetas);
+      const filas = [];
+      for (let c = 0; c < ROTULOS_INFORMACION_PE.length; c++) {
+        const campo = ROTULOS_INFORMACION_PE[c];
+        const valor = campo.clave === 'fechaFundacion' ? fechaCeldaPE(identidad.fechaFundacion) : textoCeldaPE(identidad[campo.clave]);
+        if (valor === null) continue;
+        const propio = campo.etiqueta ? textoCeldaPE(etiquetas[campo.clave]) : null;
+        filas.push([propio === null ? campo.rotulo : propio, valor]);
+      }
+      return filas;
+    }
+
+    // PE: las filas de los umbrales de los semáforos de Misión, Visión, EFI y EFE, tal como están guardados.
+    function filasUmbralesPE(parteA) {
+      const datos = objetoPE(parteA);
+      const hojas = [['Misión', datos.mision], ['Visión', datos.vision], ['EFI', datos.efi], ['EFE', datos.efe]];
+      const filas = [];
+      for (let h = 0; h < hojas.length; h++) {
+        const umbrales = objetoPE(objetoPE(hojas[h][1]).umbrales);
+        filas.push([hojas[h][0], numeroCeldaPE(umbrales.rojo), numeroCeldaPE(umbrales.amarillo), numeroCeldaPE(umbrales.verde)]);
+      }
+      return filas;
+    }
+
+    // PE: las filas de las marcas del FLOR: una por objetivo estratégico, con las variables marcadas de cada columna.
+    function filasMarcasFlorPE(parteA, resultado) {
+      const objetivos = listaPE(objetoPE(parteA).objetivosEstrategicos);
+      const flor = listaPE(objetoPE(resultado).flor);
+      const filas = [];
+      for (let i = 0; i < objetivos.length; i++) {
+        const columnas = objetoPE(objetoPE(flor[i]).columnas);
+        const fila = [i + 1, textoCeldaPE(objetoPE(objetivos[i]).texto)];
+        for (let l = 0; l < LISTAS_VARIABLES_EXPORTAR_PE.length; l++) {
+          const lista = LISTAS_VARIABLES_EXPORTAR_PE[l];
+          fila.push(textoVariablesPE(lista.letra, objetoPE(columnas[lista.clave]).variables));
+        }
+        filas.push(fila);
+      }
+      return filas;
+    }
+
+    // PE: las filas de un ADN: número, texto y respuesta (la escrita si es SÍ o NO, y vacía si no).
+    function filasAdnPE(lista) {
+      const adn = listaPE(lista);
+      const filas = [];
+      for (let a = 0; a < adn.length; a++) {
+        const elemento = objetoPE(adn[a]);
+        filas.push([a + 1, textoCeldaPE(elemento.texto), elemento.respuesta === 'SÍ' || elemento.respuesta === 'NO' ? elemento.respuesta : null]);
+      }
+      return filas;
+    }
+
+    // PE: el contenido de la hoja Datos, apilado en bloques con título (lo que la persona escribió).
+    function hojaDatosExportarPE(parteA, resultado) {
+      const datos = objetoPE(parteA);
+      const objetivosGenerales = listaPE(datos.objetivosGenerales);
+      const objetivos = listaPE(datos.objetivosEstrategicos);
+      const finales = listaFinalesPE(resultado);
+      const bloques = [];
+      const filasGenerales = [];
+      for (let g = 0; g < objetivosGenerales.length; g++) filasGenerales.push([g + 1, textoCeldaPE(objetoPE(objetivosGenerales[g]).texto)]);
+      bloques.push(['Objetivos generales', ['N.º', 'Objetivo general'], filasGenerales]);
+      bloques.push(['Información general', ['Campo', 'Valor'], filasInformacionPE(datos)]);
+      const declaraciones = [];
+      if (textoCeldaPE(objetoPE(datos.mision).texto) !== null) declaraciones.push(['Misión', datos.mision.texto]);
+      if (textoCeldaPE(objetoPE(datos.vision).texto) !== null) declaraciones.push(['Visión', datos.vision.texto]);
+      bloques.push(['Texto de Misión y Visión', ['Hoja', 'Texto'], declaraciones]);
+      for (let h = 0; h < 2; h++) bloques.push(bloqueDatosHojaPE(datos, HOJAS_EXPORTAR_PE[h]));
+      bloques.push(bloqueDatosHojaPE(datos, HOJAS_EXPORTAR_PE[2]));
+      for (let h = 3; h < 5; h++) bloques.push(bloqueDatosHojaPE(datos, HOJAS_EXPORTAR_PE[h]));
+      bloques.push(['Umbrales', ['Hoja', 'Rojo', 'Amarillo', 'Verde'], filasUmbralesPE(datos)]);
+      for (let h = 0; h < HOJAS_EXPORTAR_PE.length; h++) bloques.push(bloqueVotosPE(datos, HOJAS_EXPORTAR_PE[h]));
+      const filasObjetivos = [];
+      const filasAlineados = [];
+      for (let i = 0; i < objetivos.length; i++) {
+        const objetivo = objetoPE(objetivos[i]);
+        filasObjetivos.push([i + 1, textoCeldaPE(objetivo.texto)]);
+        filasAlineados.push([i + 1, textoCeldaPE(objetivo.texto), textoAdnAlineadosPE(datos, objetivo.id)]);
+      }
+      bloques.push(['Objetivos estratégicos', ['N.º', 'Objetivo estratégico'], filasObjetivos]);
+      bloques.push(['Marcas del FLOR', ['N.º', 'Objetivo estratégico', 'Fortalezas', 'Limitaciones', 'Oportunidades', 'Riesgos'], filasMarcasFlorPE(datos, resultado)]);
+      bloques.push(['ADN de misión', ['N.º', 'ADN', 'Respuesta'], filasAdnPE(datos.adnMision)]);
+      bloques.push(['ADN de visión', ['N.º', 'ADN', 'Respuesta'], filasAdnPE(datos.adnVision)]);
+      bloques.push(['Alineamientos con el ADN', ['N.º', 'Objetivo estratégico', 'ADN alineados'], filasAlineados]);
+      const filasGeneralesFinal = [];
+      for (let k = 0; k < finales.length; k++) {
+        const fila = filaFinalPE(finales[k], k);
+        filasGeneralesFinal.push([fila.numero, fila.textoMostrado, fila.textoOrigen, textoGeneralesAlineadosPE(datos, fila.id)]);
+      }
+      bloques.push(['Alineamientos con los objetivos generales', ['N.º', 'Objetivo final', 'Origen', 'Objetivos generales'], filasGeneralesFinal]);
+      return apilarBloquesPI(bloques);
+    }
+
+    // PE: las filas del bloque de resultados de una hoja de evaluación: un renglón por criterio, factor o valor y, debajo, las líneas de resumen (con el semáforo si la hoja lo tiene).
+    function bloqueResultadoHojaPE(parteA, resultado, regla) {
+      const lista = listaPE(objetoPE(objetoPE(parteA)[regla.hoja])[regla.lista]);
+      const calculo = objetoPE(objetoPE(objetoPE(resultado).hojas)[regla.hoja]);
+      const calculadas = listaPE(calculo.filas);
+      const esValores = regla.hoja === 'valores';
+      const esDiagnostico = regla.hoja === 'efi' || regla.hoja === 'efe';
+      const filas = [];
+      for (let i = 0; i < lista.length; i++) {
+        const renglon = objetoPE(lista[i]);
+        const fila = objetoPE(calculadas[i]);
+        if (esValores) {
+          const simbolo = Object.prototype.hasOwnProperty.call(SIMBOLOS_VALOR_PE, fila.simbolo) ? SIMBOLOS_VALOR_PE[fila.simbolo].texto : null;
+          filas.push([i + 1, textoCeldaPE(renglon.nombre), numeroCeldaPE(renglon.calificacion), simbolo, cifraCeldaPE(fila.promedio)]);
+        } else {
+          let marca = null;
+          if (esDiagnostico) marca = Object.prototype.hasOwnProperty.call(TIPOS_FACTOR_PE, fila.tipo) ? TIPOS_FACTOR_PE[fila.tipo] : null;
+          else marca = Object.prototype.hasOwnProperty.call(TEXTOS_MARCA_PE, fila.marca) ? TEXTOS_MARCA_PE[fila.marca] : null;
+          filas.push([i + 1, textoCeldaPE(renglon[regla.campo]), numeroCeldaPE(renglon.peso), numeroCeldaPE(renglon.clasificacion), cifraCeldaPE(fila.ponderado), marca, cifraCeldaPE(fila.promedio)]);
+        }
+      }
+      if (!esValores && lista.length > 0) {
+        const semaforo = objetoPE(calculo.semaforo);
+        const etiquetas = regla.hoja === 'efe' ? ETIQUETAS_SEMAFORO_EFE_PE : ETIQUETAS_SEMAFORO_PE;
+        const evaluado = semaforo.estado === 'evaluado';
+        filas.push(['Suma de pesos', cifraCeldaPE(calculo.sumaPesos)]);
+        filas.push(['Total ponderado', cifraCeldaPE(calculo.total)]);
+        filas.push(['Promedio ponderado', cifraCeldaPE(calculo.promedioPonderado)]);
+        filas.push(['Semáforo', evaluado && Object.prototype.hasOwnProperty.call(etiquetas, semaforo.etiqueta) ? etiquetas[semaforo.etiqueta] : 'Sin evaluar']);
+        filas.push(['Color del semáforo', evaluado && Object.prototype.hasOwnProperty.call(COLORES_SEMAFORO_PE, semaforo.color) ? COLORES_SEMAFORO_PE[semaforo.color] : 'Sin evaluar']);
+      }
+      let encabezado = ['N.º', regla.encabezado, 'Peso', 'Clasificación', 'Ponderado', esDiagnostico ? 'Tipo' : 'Marca', 'Promedio de votos'];
+      if (esValores) encabezado = ['N.º', 'Valor', 'Calificación', 'Valoración', 'Promedio de votos'];
+      return [regla.titulo, encabezado, filas];
+    }
+
+    // PE: el contenido de la hoja Resultados, apilado en bloques con título (lo que la Parte A calcula, tal como lo entrega evaluarPE).
+    function hojaResultadosExportarPE(parteA, resultado) {
+      const datos = objetoPE(parteA);
+      const calculo = objetoPE(resultado);
+      const objetivos = listaPE(datos.objetivosEstrategicos);
+      const bloques = [];
+      for (let h = 0; h < HOJAS_EXPORTAR_PE.length; h++) bloques.push(bloqueResultadoHojaPE(datos, calculo, HOJAS_EXPORTAR_PE[h]));
+      const variables = objetoPE(calculo.variables);
+      const filasVariables = [];
+      let total = 0;
+      for (let l = 0; l < LISTAS_VARIABLES_EXPORTAR_PE.length; l++) {
+        const lista = LISTAS_VARIABLES_EXPORTAR_PE[l];
+        const numeros = listaPE(objetoPE(variables[lista.clave]).factores);
+        let texto = '';
+        for (let n = 0; n < numeros.length; n++) texto += (n === 0 ? '' : '; ') + lista.letra + numeros[n];
+        total += numeros.length;
+        filasVariables.push([lista.titulo, numeros.length, texto === '' ? null : texto]);
+      }
+      bloques.push(['Resumen de variables', ['Lista', 'Cantidad', 'Variables'], total === 0 ? [] : filasVariables]);
+      const flor = listaPE(calculo.flor);
+      const filasFlor = [];
+      for (let i = 0; i < objetivos.length; i++) filasFlor.push([i + 1, textoCeldaPE(objetoPE(objetivos[i]).texto), enteroNoNegativoPE(objetoPE(flor[i]).cuentaMarcas)]);
+      bloques.push(['Análisis FLOR', ['N.º', 'Objetivo estratégico', 'Variables marcadas'], filasFlor]);
+      const validacion = objetoPE(calculo.validacion);
+      const renglones = listaPE(validacion.renglones);
+      const filasValidacion = [];
+      for (let i = 0; i < objetivos.length; i++) filasValidacion.push([i + 1, textoCeldaPE(objetoPE(objetivos[i]).texto), objetoPE(renglones[i]).alineado === true ? 'SÍ' : 'NO']);
+      if (objetivos.length > 0) filasValidacion.push(['ADN sin responder', enteroNoNegativoPE(validacion.sinResponder)]);
+      bloques.push(['Validación de los ADN', ['N.º', 'Objetivo estratégico', '¿Alineado con algún ADN?'], filasValidacion]);
+      const finales = listaFinalesPE(calculo);
+      const filasFinales = [];
+      for (let k = 0; k < finales.length; k++) {
+        const fila = filaFinalPE(finales[k], k);
+        filasFinales.push([fila.numero, fila.textoMostrado, fila.textoOrigen, fila.textoAlineado]);
+      }
+      bloques.push(['Objetivos finales', ['N.º', 'Objetivo final', 'Origen', '¿ALINEADO?'], filasFinales]);
+      const hoja = modeloHojaFinalPE(calculo);
+      const estadoFinal = objetoPE(calculo.estadoFinal);
+      bloques.push(['Hoja final', ['Dato', 'Valor'], [
+        ['Estado de la hoja final', ESTADOS_ETIQUETA_FINAL_PE[hoja.estado]],
+        ['Objetivos finales', enteroNoNegativoPE(estadoFinal.finales)],
+        ['Finales sueltos', enteroNoNegativoPE(estadoFinal.sueltos)],
+        ['Texto', hoja.texto]
+      ]]);
+      bloques.push(['Avisos', ['Etapa', 'Renglón', 'Aviso'], filasAvisosExportarPE(calculo)]);
+      return apilarBloquesPI(bloques);
+    }
+
+    // PE: las dos hojas del libro de la Parte A, "Datos" (lo escrito) y "Resultados" (lo calculado), con la descripción de sus bloques en la propiedad "bloques" de cada arreglo de filas.
+    function hojasExportacionPE(parteA, exportacion) {
+      const resultado = objetoPE(objetoPE(exportacion).resultado);
+      return { entrada: hojaDatosExportarPE(parteA, resultado), salida: hojaResultadosExportarPE(parteA, resultado) };
+    }
+
+    // PE: el color de estado de un texto de estado ("Rojo", "Con avisos"...) según el rótulo de la fila, o undefined si el rótulo o el texto no son de los de ESTILOS_EXPORTACION_PE.estados.
+    function colorEstadoExportarPE(rotulo, texto) {
+      const K = ESTILOS_EXPORTACION_PE;
+      if (typeof rotulo !== 'string' || typeof texto !== 'string' || !Object.prototype.hasOwnProperty.call(K.estados, rotulo)) return undefined;
+      const tabla = K.estados[rotulo];
+      return Object.prototype.hasOwnProperty.call(tabla, texto) ? K.colores[tabla[texto]] : undefined;
+    }
+
+    // PE: el mapa de estilos de una hoja de la Parte A, igual que el de PI pero con las partes, los totales y los estados de PE. "filas" son las filas de la hoja y "bloques" su descripción
+    // (ver apilarBloquesPI); las filas se numeran desde 1. Todo sale de la posición y de la descripción: el único texto que se mira es el rótulo de una línea de resumen o de estado.
+    function mapaHojaPE(hoja, filas, bloques) {
+      const K = ESTILOS_EXPORTACION_PE;
+      const celdas = {};
+      const alturas = {};
+      const combinadas = [];
+      const hayDato = (fila, columna) => filas[fila - 1] !== undefined && filas[fila - 1][columna] !== null && filas[fila - 1][columna] !== undefined;
+      const direccion = (fila, columna) => letraDeColumnaExcel(columna) + fila;
+      const columnasDeLaHoja = filas.reduce((mayor, fila) => Math.max(mayor, fila.length), 0);
+      const mayorLargo = Array.from({ length: columnasDeLaHoja }, () => 0);
+      const conFormato = celdasConFormatoDecimal(filas, bloques);
+      bloques.forEach((bloque) => {
+        const parte = (K.bloques[hoja] || {})[bloque.titulo];
+        const colores = parte === undefined ? undefined : K.partes[parte];
+        if (colores !== undefined) {
+          celdas[direccion(bloque.filaTitulo, 0)] = { relleno: colores.oscuro, texto: ESTILOS_EXPORTACION.textoBanda, negrita: true, vertical: 'center' };
+          alturas[bloque.filaTitulo] = ESTILOS_EXPORTACION.altoBanda;
+          if (bloque.columnas > 1) combinadas.push(direccion(bloque.filaTitulo, 0) + ':' + direccion(bloque.filaTitulo, bloque.columnas - 1));
+        }
+        for (let fila = bloque.filaEncabezado; fila <= bloque.ultimaFila; fila++) {
+          const esEncabezado = fila === bloque.filaEncabezado;
+          const rotulo = filas[fila - 1][0];
+          const esTotal = !esEncabezado && K.totales.includes(rotulo);
+          for (let columna = 0; columna < bloque.columnas; columna++) {
+            if (!hayDato(fila, columna)) continue;
+            const valor = filas[fila - 1][columna];
+            mayorLargo[columna] = Math.max(mayorLargo[columna], largoVisibleExportacion(valor, conFormato[direccion(fila, columna)] === true));
+            if (colores === undefined) continue;
+            let estilo;
+            if (esEncabezado) {
+              estilo = { relleno: colores.claro, negrita: true, ajustar: true, bordes: { abajo: { estilo: 'thick', color: colores.oscuro } } };
+            } else {
+              estilo = { ajustar: true, vertical: 'top', bordes: bordesFinosExportacion() };
+              if (esTotal) {
+                estilo.negrita = true;
+                estilo.relleno = colores.claro;
+                estilo.bordes.arriba = { estilo: 'thick', color: colores.oscuro };
+              }
+              const colorDeEstado = columna === 1 ? colorEstadoExportarPE(rotulo, valor) : undefined;
+              if (colorDeEstado !== undefined) {
+                estilo.relleno = colorDeEstado.relleno;
+                estilo.texto = colorDeEstado.texto;
+              }
+              if (conFormato[direccion(fila, columna)]) estilo.formato = ESTILOS_EXPORTACION.formatoDecimal;
+            }
+            if (ESTILOS_EXPORTACION.columnasCentradas.includes(bloque.encabezado[columna])) estilo.horizontal = 'center';
+            celdas[direccion(fila, columna)] = estilo;
+          }
+        }
+      });
+      return { celdas, columnas: mayorLargo.map(anchoDeColumnaExportacion), filas: alturas, combinadas };
+    }
+
+    // PE: la exportación de la Parte A, la Vista (Construction II, decimocuarto bloque; CD154, CD159 y CD161). El aviso va en la caja que ya tiene la sección, visible en las once etapas:
+    // se borra al exportar y, como cualquier edición recalcula y vacía esa caja, desaparece sola al seguir trabajando. Exportar no guarda ni cambia los datos.
+    function mostrarAvisoExportarPE(texto) {
+      const caja = seccionDe('PE').querySelector('.errores');
+      if (caja === null || caja === undefined) return;
+      caja.replaceChildren(el('p', { clase: 'pe-aviso-archivo', role: 'status', texto }));
+    }
+
+    // PE: exporta la Parte A en cualquier situación menos vacía (CD154). Con avisos exporta igual y los nombra; un fallo al escribir el archivo se dice en el mismo lugar.
+    function exportarPE() {
+      const caja = seccionDe('PE').querySelector('.errores');
+      if (caja !== null && caja !== undefined) caja.replaceChildren();
+      try {
+        const parteA = parteADeEstadoPE(estado);
+        const exportacion = evaluarExportacionPE(parteA, evaluarPE(estado));
+        if (exportacion.vacio) {
+          mostrarAvisoExportarPE(MENSAJES_EXPORTAR_PE.vacio);
+          return;
+        }
+        Exportador.exportarXLSX('PE', parteA, exportacion);
+        if (exportacion.etapasConAvisos.length > 0) mostrarAvisoExportarPE(mensajeExportarConAvisosPE(exportacion.etapasConAvisos));
+      } catch (error) {
+        mostrarAvisoExportarPE(MENSAJES_EXPORTAR_PE.fallo + (error !== null && typeof error === 'object' && typeof error.message === 'string' ? error.message : ''));
+      }
+    }
+
 
     // ---------------------------------------------------------------------------
     // Vista: único orquestador de los otros cinco componentes
@@ -4567,7 +5105,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       document.querySelectorAll('#navegacion [data-matriz]').forEach((boton) => {
         boton.setAttribute('aria-current', boton.dataset.matriz === matriz ? 'true' : 'false');
       });
-      document.getElementById('btn-exportar').disabled = matriz === 'GE' || matriz === 'PE';
+      document.getElementById('btn-exportar').disabled = matriz === 'GE';
       guardarEstado(estado);
       actualizarMatriz(matriz);
     }
@@ -4609,6 +5147,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const matriz = estado.matrizActiva;
       if (matriz === 'PI') {
         exportarPI();
+        return;
+      }
+      if (matriz === 'PE') {
+        exportarPE();
         return;
       }
       contextoMatriz = matriz;

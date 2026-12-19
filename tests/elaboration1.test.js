@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -2583,7 +2583,7 @@ prueba('X.21', 'La Vista de la Casa en el código: una sola llamada a confirm, e
     "case 'PI': nodos = resultadosCasa(resultado); break;",
     "if (matriz === 'PI') sincronizarCasaPI(evaluacion);",
     "if (matriz === 'PI') return evaluarPI(estado).casa;",
-    "document.getElementById('btn-exportar').disabled = matriz === 'GE' || matriz === 'PE';",
+    "document.getElementById('btn-exportar').disabled = matriz === 'GE';",
     'escribirCampoPI(estado.datos.PI, campo, objetivo.value)'
   ].forEach((linea) => exactoPI(esperar, cuenta(linea), 1, 'aparece una vez: ' + linea));
   exactoPI(esperar, cuenta('Provisional: PI todavía no tiene pantallas'), 0, 'la evaluación provisional ya no existe');
@@ -4610,7 +4610,7 @@ prueba('X.41', 'El exportador de PI en el código: botón habilitado, rama de ex
     return resto.slice(0, resto.search(/\n    (function |const )/));
   };
   // 1. El botón y la rama.
-  exactoPI(esperar, [cuenta("document.getElementById('btn-exportar').disabled = matriz === 'GE' || matriz === 'PE';"), cuenta('PI todavía no se exporta')], [1, 0], 'el botón solo se deshabilita en GE y en PE');
+  exactoPI(esperar, [cuenta("document.getElementById('btn-exportar').disabled = matriz === 'GE';"), cuenta('PI todavía no se exporta')], [1, 0], 'el botón solo se deshabilita en GE');
   const activa = cuerpoDe('exportarActiva');
   esperar(activa.includes("if (matriz === 'PI') {\n        exportarPI();\n        return;\n      }"), 'exportarActiva debía tener la rama de PI');
   esperar(activa.indexOf("if (matriz === 'PI') {") >= 0 && activa.indexOf("if (matriz === 'PI') {") < activa.indexOf('contextoMatriz = matriz;'), 'la rama de PI va antes de fijar contextoMatriz');
@@ -10175,7 +10175,7 @@ prueba('X.103', 'La puerta mínima de PE: botón, sección, evaluación con eval
     "'PI', 'PE'];",
     '\n          PE: peVacio()\n',
     "      if (matriz === 'PE') return { estado: 'ok', errores: [], resultado: evaluarPE(estado) };",
-    "matriz === 'GE' || matriz === 'PE';",
+    "matriz === 'GE';",
     'data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>',
     '<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>'
   ].forEach((ancla) => exactoPI(esperar, cuenta(ancla), 1, '(b) aparece una vez: ' + JSON.stringify(ancla)));
@@ -10220,7 +10220,7 @@ prueba('X.103', 'La puerta mínima de PE: botón, sección, evaluación con eval
     let error = null;
     try { simulada.mostrarMatriz('PE'); simulada.actualizarMatriz('PE'); } catch (e) { error = e; }
     exactoPI(esperar, error === null ? null : error.message, null, '(c) mostrarMatriz y actualizarMatriz con PE no lanzan');
-    exactoPI(esperar, nodos['btn-exportar'].disabled, true, '(c) el botón de exportar queda deshabilitado en PE');
+    exactoPI(esperar, nodos['btn-exportar'].disabled, false, '(c) el botón de exportar queda habilitado en PE');
     simulada.mostrarMatriz('BCG');
     exactoPI(esperar, nodos['btn-exportar'].disabled, false, '(c) mostrarMatriz("BCG") lo habilita');
     exactoPI(esperar, [nodos['matriz-pe'].hidden, nodos['matriz-bcg'].hidden], [true, false], '(c) la sección de PE se oculta al pasar a BCG');
@@ -11238,7 +11238,7 @@ prueba('X.112', 'formularioPE, evaluarMatriz y actualizarMatriz con PE y el clic
   try { aplicacion.mostrarMatriz('PE'); } catch (e) { errorMostrar = e; }
   exactoPI(esperar, errorMostrar === null ? null : errorMostrar.message, null, '(d) mostrarMatriz("PE") no lanza');
   exactoPI(esperar, aplicacion.MATRICES.map((sigla) => documento.getElementById('matriz-' + sigla.toLowerCase()).hidden), aplicacion.MATRICES.map((sigla) => sigla !== 'PE'), '(d) solo la sección de PE queda visible');
-  exactoPI(esperar, documento.getElementById('btn-exportar').disabled, true, '(d) el botón de exportar queda deshabilitado en PE');
+  exactoPI(esperar, documento.getElementById('btn-exportar').disabled, false, '(d) el botón de exportar queda habilitado en PE');
   aplicacion.mostrarMatriz('BCG');
   exactoPI(esperar, documento.getElementById('btn-exportar').disabled, false, '(d) mostrarMatriz("BCG") lo habilita');
 });
@@ -19364,7 +19364,7 @@ prueba('X.183', 'Anclas del código y del CSS de A11, solo las inserciones del d
   [marcaPuro13, marcaVista13, marcaOrquestador].forEach((marca) => esperar(html.slice(0, pos(marca)).endsWith('    }\n\n'), '(b) antes de "' + marca.slice(0, 60) + '" hay una función cerrada y una línea en blanco'));
   esperar(pos(lineaSinc) < pos("if (matriz === 'PI') sincronizarPantallaPI();") && pos(lineaSinc) > pos('function actualizarMatriz'), '(b) la línea nueva de actualizarMatriz va dentro de actualizarMatriz y antes de las de PI');
   // (c) Solo esas inserciones: quitándolas el código es el del bloque anterior, byte por byte (el hash es el de index.html del duodécimo bloque).
-  let viejo = html;
+  let viejo = sinBloque14PE(html);
   const quitar = (texto, nombre) => { esperar(viejo.split(texto).length - 1 === 1, '(c) se puede quitar ' + nombre); viejo = viejo.replace(texto, () => ''); };
   esperar(viejo.split(cuerpoNuevo).length - 1 === 1, '(c) se puede revertir la línea del cuerpo');
   viejo = viejo.replace(cuerpoNuevo, () => cuerpoViejo);
@@ -19443,6 +19443,720 @@ prueba('X.183', 'Anclas del código y del CSS de A11, solo las inserciones del d
   const razonDe = (a, b) => (Math.max(luminancia(a), luminancia(b)) + 0.05)/(Math.min(luminancia(a), luminancia(b)) + 0.05);
   esperar(razonDe('#1f2933', '#f3f6f9') >= 4.5, '(j) #1f2933 sobre #f3f6f9 tiene contraste de al menos 4.5 a 1: ' + razonDe('#1f2933', '#f3f6f9').toFixed(2));
   exactoPI(esperar, cuenta('body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933;'), 1, '(j) el color del texto de la página es #1f2933');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, decimocuarto bloque: el Exportador de la Parte A (pruebas X.184 a X.192). Cierra los puntos 13 y 18 y el escenario PA-8. Cargador propio: los anteriores no cambian.
+// La suite arma las hojas en memoria con la copia de SheetJS embebida y reemplaza la escritura del archivo; que el archivo se descargue lo verifica el juez en un navegador.
+// ---------------------------------------------------------------------------
+// Quita de index.html lo que insertó el decimocuarto bloque, para comparar con el código del bloque anterior. Es una declaración de función: X.183 la usa antes de que se evalúe el resto del bloque.
+function sinBloque14PE(texto) {
+  let t = texto;
+  const ini = t.indexOf('    // PE: la exportación de la Parte A a Excel, funciones puras y mapa de estilos (Construction II, decimocuarto bloque; CD152 a CD161).');
+  const fin = t.indexOf('\n\n    // ---------------------------------------------------------------------------\n    // Vista: único orquestador de los otros cinco componentes', ini);
+  if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + 2);
+  [
+    "        case 'PE': {\n          // Decimocuarto bloque de la Construction II del Módulo 5: ver hojasExportacionPE.\n          const hojas = hojasExportacionPE(datos, resultado);\n          entrada = hojas.entrada;\n          salida = hojas.salida;\n          break;\n        }\n",
+    "      if (matriz === 'PE') return { Datos: mapaHojaPE('Datos', hojas.entrada, hojas.bloques.entrada), Resultados: mapaHojaPE('Resultados', hojas.salida, hojas.bloques.salida) };\n",
+    "      if (matriz === 'PE') {\n        exportarPE();\n        return;\n      }\n",
+    '    /* PE: el aviso del archivo de la Parte A (CD154 y CD159) */\n    .pe-aviso-archivo { margin: 0.5rem 0; color: #7c5e10; }\n'
+  ].forEach((trozo) => { t = t.split(trozo).join(''); });
+  return t.split("document.getElementById('btn-exportar').disabled = matriz === 'GE';").join("document.getElementById('btn-exportar').disabled = matriz === 'GE' || matriz === 'PE';");
+}
+const enOrdenE14 = (texto, partes) => partes.every((parte, k) => texto.includes(parte) && (k === 0 || texto.indexOf(parte) > texto.indexOf(partes[k - 1])));
+const estrictoE14 = (esperar, real, esperado, detalle) => esperar(Object.is(real, esperado), detalle + ': se esperaba ' + String(esperado) + ' y salió ' + String(real));
+function cargarAppExportarPE(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  vm.runInContext(scriptPorId('sheetjs'), contexto);
+  const capturas = [];
+  contexto.XLSX.writeFile = (libro, nombre) => { capturas.push({ libro, nombre }); };
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ Exportador, Vista, estadoVacio, peVacio, evaluarPE, evaluarMatriz, parteADeEstadoPE, mostrarMatriz, exportarActiva, exportarPE, mostrarAvisoExportarPE, evaluarExportacionPE, hojasExportacionPE, hojasExportacion, mapaDeEstilos, mapaHojaPE, apilarBloquesPI, MENSAJES_EXPORTAR_PE, ROTULOS_INFORMACION_PE, HOJAS_EXPORTAR_PE, ETAPA_DE_HOJA_AVISOS_PE, ESTADOS_ETIQUETA_FINAL_PE, COLORES_SEMAFORO_PE, ETIQUETAS_SEMAFORO_PE, ETIQUETAS_SEMAFORO_EFE_PE, LISTAS_VARIABLES_EXPORTAR_PE, ESTILOS_EXPORTACION_PE, ESTILOS_EXPORTACION, textoCeldaPE, numeroCeldaPE, cifraCeldaPE, fechaCeldaPE, hayDatosParteAPE, rotuloEtapaExportarPE, textoAvisoExportarPE, filasAvisosExportarPE, mensajeExportarConAvisosPE, textoVariablesPE, textoAdnAlineadosPE, textoGeneralesAlineadosPE, colorEstadoExportarPE, fijarEstado: (nuevo) => { estado = nuevo; }, leerEstado: () => estado })',
+    contexto
+  );
+  return Object.assign({ contexto, XLSX: contexto.XLSX, capturas }, interfaz);
+}
+const appE14 = cargarAppExportarPE();
+// El caso de las pruebas: tres objetivos generales, una institución con su etiqueta propia, votos en cinco hojas, un objetivo estratégico sin texto (un aviso en A8), cuatro finales y dos sueltos (A11 con avisos).
+const llenarParteAE14 = (pa) => {
+  pa.objetivosGenerales = [{ id: 1, texto: 'Crecer en ventas' }, { id: 2, texto: 'Mejorar la calidad' }, { id: 3, texto: 'Reducir costos' }];
+  Object.assign(pa.identidad, { institucion: 'Instituto Andino', siglas: 'IA', fechaFundacion: '1998-02-17', cargo1: 'Director General', web: 'www.ejemplo.test' });
+  pa.identidad.etiquetas.institucion = 'Razón social';
+  pa.mision.texto = 'Formar profesionales competentes.';
+  pa.mision.criterios = [{ id: 4, descripcion: 'Calidad académica', peso: '0.6', clasificacion: '4' }, { id: 5, descripcion: 'Servicio al estudiante', peso: '0.4', clasificacion: '2' }];
+  pa.mision.votos = [['3', '4'], ['4', '2']];
+  pa.vision.texto = 'Ser referentes en 2030.';
+  pa.vision.criterios = [{ id: 6, descripcion: 'Inspiradora', peso: '1', clasificacion: '3' }];
+  pa.valores.lista = [{ id: 7, nombre: 'Integridad', descripcion: 'Actuar con ética', calificacion: '5' }, { id: 8, nombre: 'Respeto', descripcion: 'Trato digno', calificacion: '3' }];
+  pa.valores.votos = [['4', '5']];
+  pa.efi.factores = [{ id: 9, descripcion: 'Personal capacitado', peso: '0.5', clasificacion: '4' }, { id: 10, descripcion: 'Poca liquidez', peso: '0.5', clasificacion: '1' }];
+  pa.efi.votos = [['3', '2']];
+  pa.efe.factores = [{ id: 11, descripcion: 'Demanda creciente', peso: '0.7', clasificacion: '4' }, { id: 12, descripcion: 'Competencia agresiva', peso: '0.3', clasificacion: '2' }];
+  pa.objetivosEstrategicos = [{ id: 13, texto: 'Aumentar la participación' }, { id: 14, texto: 'Mejorar la liquidez' }, { id: 15, texto: '' }];
+  pa.flor = { '13': [9, 11], '14': [10] };
+  pa.adnMision = [{ id: 16, texto: 'Formación de calidad', respuesta: 'SÍ' }, { id: 17, texto: 'Compromiso social', respuesta: 'NO' }];
+  pa.adnVision = [{ id: 18, texto: 'Liderazgo regional', respuesta: 'SÍ' }, { id: 19, texto: 'Innovación', respuesta: '' }];
+  pa.alineamientos = { '13': [16, 18], '14': [17] };
+  pa.alineamientosGenerales = { '13': [1, 2], '16': [3], '18': [] };
+  pa.siguienteId = 20;
+  pa.etapaActiva = 11;
+};
+const estadoExportarPE = (extra) => conParteAPE(modificarPE((pa) => { llenarParteAE14(pa); if (extra) extra(pa); }));
+// El mismo caso sin avisos: el objetivo tiene texto y todos los finales están alineados con algún objetivo general.
+const estadoSinAvisosE14 = () => estadoExportarPE((pa) => { pa.objetivosEstrategicos[2].texto = 'Reducir la rotación'; pa.alineamientosGenerales = { '13': [1, 2], '14': [2], '16': [3], '18': [1] }; });
+const parteDeE14 = (estado) => estado.datos.PE.parteA;
+const exportacionDeE14 = (app, estado) => { const pa = parteDeE14(estado); const resultado = app.evaluarPE(estado); return { pa, resultado, exportacion: app.evaluarExportacionPE(pa, resultado) }; };
+const hojasDeE14 = (app, estado) => { const x = exportacionDeE14(app, estado); const hojas = app.hojasExportacion('PE', x.pa, x.exportacion); return Object.assign({ x }, hojas); };
+const iguales14 = (esperar, real, esperado, detalle) => exactoPI(esperar, sinNulosAlFinal(real), sinNulosAlFinal(esperado), detalle);
+const celdasNoFinitasE14 = (E, libro) => libro.SheetNames.flatMap((nombre) => Object.keys(libro.Sheets[nombre]).filter((c) => c[0] !== '!').filter((c) => { const k = libro.Sheets[nombre][c]; return (k.t === 'n' && !Number.isFinite(k.v)) || (k.t !== 's' && k.t !== 'n'); }));
+const ENCABEZADO_CRITERIOS_E14 = ['N.º', 'Criterio', 'Peso', 'Clasificación'];
+const DATOS_E14 = [
+  ["Objetivos generales"],
+  ["N.º","Objetivo general"],
+  [1,"Crecer en ventas"],
+  [2,"Mejorar la calidad"],
+  [3,"Reducir costos"],
+  [],
+  ["Información general"],
+  ["Campo","Valor"],
+  ["Razón social","Instituto Andino"],
+  ["Siglas","IA"],
+  ["Fecha de fundación","17/02/1998"],
+  ["Cargo 1","Director General"],
+  ["Web","www.ejemplo.test"],
+  [],
+  ["Texto de Misión y Visión"],
+  ["Hoja","Texto"],
+  ["Misión","Formar profesionales competentes."],
+  ["Visión","Ser referentes en 2030."],
+  [],
+  ["Misión"],
+  ["N.º","Criterio","Peso","Clasificación"],
+  [1,"Calidad académica",0.6,4],
+  [2,"Servicio al estudiante",0.4,2],
+  [],
+  ["Visión"],
+  ["N.º","Criterio","Peso","Clasificación"],
+  [1,"Inspiradora",1,3],
+  [],
+  ["Valores"],
+  ["N.º","Valor","Descripción","Calificación"],
+  [1,"Integridad","Actuar con ética",5],
+  [2,"Respeto","Trato digno",3],
+  [],
+  ["EFI"],
+  ["N.º","Factor","Peso","Clasificación"],
+  [1,"Personal capacitado",0.5,4],
+  [2,"Poca liquidez",0.5,1],
+  [],
+  ["EFE"],
+  ["N.º","Factor","Peso","Clasificación"],
+  [1,"Demanda creciente",0.7,4],
+  [2,"Competencia agresiva",0.3,2],
+  [],
+  ["Umbrales"],
+  ["Hoja","Rojo","Amarillo","Verde"],
+  ["Misión",2.5,3,3.5],
+  ["Visión",2.5,3,3.5],
+  ["EFI",2.5,3,3.5],
+  ["EFE",2.5,3,3.5],
+  [],
+  ["Votos de Misión"],
+  ["N.º","Criterio","P1","P2"],
+  [1,"Calidad académica",3,4],
+  [2,"Servicio al estudiante",4,2],
+  [],
+  ["Votos de Valores"],
+  ["N.º","Valor","P1"],
+  [1,"Integridad",4],
+  [2,"Respeto",5],
+  [],
+  ["Votos de EFI"],
+  ["N.º","Factor","P1"],
+  [1,"Personal capacitado",3],
+  [2,"Poca liquidez",2],
+  [],
+  ["Objetivos estratégicos"],
+  ["N.º","Objetivo estratégico"],
+  [1,"Aumentar la participación"],
+  [2,"Mejorar la liquidez"],
+  [3,null],
+  [],
+  ["Marcas del FLOR"],
+  ["N.º","Objetivo estratégico","Fortalezas","Limitaciones","Oportunidades","Riesgos"],
+  [1,"Aumentar la participación","F1",null,"O1",null],
+  [2,"Mejorar la liquidez",null,"L2",null,null],
+  [3,null,null,null,null,null],
+  [],
+  ["ADN de misión"],
+  ["N.º","ADN","Respuesta"],
+  [1,"Formación de calidad","SÍ"],
+  [2,"Compromiso social","NO"],
+  [],
+  ["ADN de visión"],
+  ["N.º","ADN","Respuesta"],
+  [1,"Liderazgo regional","SÍ"],
+  [2,"Innovación",null],
+  [],
+  ["Alineamientos con el ADN"],
+  ["N.º","Objetivo estratégico","ADN alineados"],
+  [1,"Aumentar la participación","AM1; AV1"],
+  [2,"Mejorar la liquidez","AM2"],
+  [3,null,null],
+  [],
+  ["Alineamientos con los objetivos generales"],
+  ["N.º","Objetivo final","Origen","Objetivos generales"],
+  [1,"Aumentar la participación","Objetivo estratégico 1","G1; G2"],
+  [2,"Mejorar la liquidez","Objetivo estratégico 2",null],
+  [3,"Formación de calidad","ADN de misión 1","G3"],
+  [4,"Liderazgo regional","ADN de visión 1",null],
+];
+const RESULTADOS_E14 = [
+  ["Misión"],
+  ["N.º","Criterio","Peso","Clasificación","Ponderado","Marca","Promedio de votos"],
+  [1,"Calidad académica",0.6,4,2.4,"Fortaleza",3.5],
+  [2,"Servicio al estudiante",0.4,2,0.8,"Limitación",3],
+  ["Suma de pesos",1],
+  ["Total ponderado",3.2],
+  ["Promedio ponderado",3.3],
+  ["Semáforo","FORTALEZAS MAYORES"],
+  ["Color del semáforo","Verde"],
+  [],
+  ["Visión"],
+  ["N.º","Criterio","Peso","Clasificación","Ponderado","Marca","Promedio de votos"],
+  [1,"Inspiradora",1,3,3,"Fortaleza",null],
+  ["Suma de pesos",1],
+  ["Total ponderado",3],
+  ["Promedio ponderado",0],
+  ["Semáforo","FORTALEZAS MENORES"],
+  ["Color del semáforo","Amarillo"],
+  [],
+  ["Valores"],
+  ["N.º","Valor","Calificación","Valoración","Promedio de votos"],
+  [1,"Integridad",5,"Muy alto",4],
+  [2,"Respeto",3,"Medio",5],
+  [],
+  ["EFI"],
+  ["N.º","Factor","Peso","Clasificación","Ponderado","Tipo","Promedio de votos"],
+  [1,"Personal capacitado",0.5,4,2,"Fortaleza",3],
+  [2,"Poca liquidez",0.5,1,0.5,"Limitación",2],
+  ["Suma de pesos",1],
+  ["Total ponderado",2.5],
+  ["Promedio ponderado",2.5],
+  ["Semáforo","LIMITACIONES MENORES"],
+  ["Color del semáforo","Rojo"],
+  [],
+  ["EFE"],
+  ["N.º","Factor","Peso","Clasificación","Ponderado","Tipo","Promedio de votos"],
+  [1,"Demanda creciente",0.7,4,2.8,"Oportunidad",null],
+  [2,"Competencia agresiva",0.3,2,0.6,"Riesgo",null],
+  ["Suma de pesos",1],
+  ["Total ponderado",3.4],
+  ["Promedio ponderado",0],
+  ["Semáforo","OPORTUNIDADES MAYORES"],
+  ["Color del semáforo","Verde"],
+  [],
+  ["Resumen de variables"],
+  ["Lista","Cantidad","Variables"],
+  ["Fortalezas",1,"F1"],
+  ["Limitaciones",1,"L2"],
+  ["Oportunidades",1,"O1"],
+  ["Riesgos",1,"R2"],
+  [],
+  ["Análisis FLOR"],
+  ["N.º","Objetivo estratégico","Variables marcadas"],
+  [1,"Aumentar la participación",2],
+  [2,"Mejorar la liquidez",1],
+  [3,null,0],
+  [],
+  ["Validación de los ADN"],
+  ["N.º","Objetivo estratégico","¿Alineado con algún ADN?"],
+  [1,"Aumentar la participación","SÍ"],
+  [2,"Mejorar la liquidez","SÍ"],
+  [3,null,"NO"],
+  ["ADN sin responder",1],
+  [],
+  ["Objetivos finales"],
+  ["N.º","Objetivo final","Origen","¿ALINEADO?"],
+  [1,"Aumentar la participación","Objetivo estratégico 1","SÍ"],
+  [2,"Mejorar la liquidez","Objetivo estratégico 2","NO"],
+  [3,"Formación de calidad","ADN de misión 1","SÍ"],
+  [4,"Liderazgo regional","ADN de visión 1","NO"],
+  [],
+  ["Hoja final"],
+  ["Dato","Valor"],
+  ["Estado de la hoja final","Con avisos"],
+  ["Objetivos finales",4],
+  ["Finales sueltos",2],
+  ["Texto","Hay 4 finales y 2 están sueltos: 2. Mejorar la liquidez; 4. Liderazgo regional."],
+  [],
+  ["Avisos"],
+  ["Etapa","Renglón","Aviso"],
+  ["A8 Objetivos Estratégicos",3,"Falta la descripción."],
+];
+const AVISO_AVISOS_E14 = 'El archivo se exportó, pero hay avisos en: A8 Objetivos Estratégicos y A11 Objetivos Finales. La hoja Resultados los reúne.';
+
+prueba('X.184', 'Exportador de la Parte A, constantes y funciones de celda: mensajes, rótulos, hojas, estados, colores, texto, número, cifra y fecha de celda, rótulos de etapa y de aviso (CD153, CD155, CD158 y CD159)', (esperar) => {
+  const A = appE14;
+  // (a) Los mensajes, los rótulos y las listas fijas, congelados.
+  exactoPI(esperar, A.MENSAJES_EXPORTAR_PE, { vacio: 'Escriba algún dato de la Parte A antes de exportar.', fallo: 'No se pudo exportar la Parte A: ', conAvisos: 'El archivo se exportó, pero hay avisos en: ', cierre: '. La hoja Resultados los reúne.' }, '(a) los cuatro mensajes');
+  exactoPI(esperar, A.ROTULOS_INFORMACION_PE.map((r) => [r.clave, r.rotulo, r.etiqueta]), [['institucion', 'Institución', true], ['siglas', 'Siglas', false], ['fechaFundacion', 'Fecha de fundación', false], ['cargo1', 'Cargo 1', true], ['cargo2', 'Cargo 2', true], ['cargo3', 'Cargo 3', true], ['direccion', 'Dirección', false], ['telefono', 'Teléfono', false], ['web', 'Web', false], ['email', 'Correo electrónico', false], ['lema', 'Lema', false]], '(a) los once campos de la información general');
+  exactoPI(esperar, A.HOJAS_EXPORTAR_PE.map((r) => [r.hoja, r.titulo, r.lista, r.campo, r.encabezado]), [['mision', 'Misión', 'criterios', 'descripcion', 'Criterio'], ['vision', 'Visión', 'criterios', 'descripcion', 'Criterio'], ['valores', 'Valores', 'lista', 'nombre', 'Valor'], ['efi', 'EFI', 'factores', 'descripcion', 'Factor'], ['efe', 'EFE', 'factores', 'descripcion', 'Factor']], '(a) las cinco hojas con lista');
+  exactoPI(esperar, A.ETAPA_DE_HOJA_AVISOS_PE, { informacion: 2, mision: 3, vision: 4, valores: 5, efi: 6, efe: 7, objetivosEstrategicos: 8, adnMision: 9, adnVision: 9, respuestas: 10, finales: 11 }, '(a) la etapa de cada hoja de avisos');
+  exactoPI(esperar, A.ESTADOS_ETIQUETA_FINAL_PE, { sinFinales: 'Sin objetivos finales', conAvisos: 'Con avisos', listo: 'Listo' }, '(a) las etiquetas de los tres estados de la hoja final');
+  exactoPI(esperar, A.COLORES_SEMAFORO_PE, { rojo: 'Rojo', amarillo: 'Amarillo', verde: 'Verde', azul: 'Azul' }, '(a) los cuatro colores del semáforo');
+  exactoPI(esperar, A.LISTAS_VARIABLES_EXPORTAR_PE.map((r) => [r.clave, r.titulo, r.letra]), [['fortalezas', 'Fortalezas', 'F'], ['limitaciones', 'Limitaciones', 'L'], ['oportunidades', 'Oportunidades', 'O'], ['riesgos', 'Riesgos', 'R']], '(a) las cuatro listas de variables');
+  exactoPI(esperar, [A.MENSAJES_EXPORTAR_PE, A.ROTULOS_INFORMACION_PE, A.HOJAS_EXPORTAR_PE, A.ETAPA_DE_HOJA_AVISOS_PE, A.ESTADOS_ETIQUETA_FINAL_PE, A.COLORES_SEMAFORO_PE, A.LISTAS_VARIABLES_EXPORTAR_PE].map(Object.isFrozen), [true, true, true, true, true, true, true], '(a) todos están congelados');
+  // (b) Lo que el bloque nuevo no cambió de PI: las partes, los estados y los textos.
+  exactoPI(esperar, [Object.keys(A.ESTILOS_EXPORTACION.partes), Object.keys(A.ESTILOS_EXPORTACION.estados), A.ESTILOS_EXPORTACION.textoBanda, A.ESTILOS_EXPORTACION.altoBanda, A.ESTILOS_EXPORTACION.formatoDecimal, A.ESTILOS_EXPORTACION.columnasCentradas], [['casa', 'cronograma', 'seguimiento', 'errores'], ['verde', 'rojo', 'amarillo'], 'FFFFFF', 22, '0.00', ['N.º', 'Posición']], '(b) ESTILOS_EXPORTACION sigue igual');
+  exactoPI(esperar, Object.keys(A.ESTILOS_EXPORTACION_PE.partes).map((k) => [k, A.ESTILOS_EXPORTACION_PE.partes[k].oscuro, A.ESTILOS_EXPORTACION_PE.partes[k].claro]), [['identidad', '1F4E79', 'DDEBF7'], ['fundamentos', '548235', 'E2EFDA'], ['diagnostico', 'C55A11', 'FCE4D6'], ['objetivos', '7030A0', 'E4DFEC'], ['avisos', 'BF8F00', 'FFF2CC']], '(b) las cinco partes de PE (de diseño [VERIFICAR])');
+  exactoPI(esperar, A.ESTILOS_EXPORTACION_PE.colores, { rojo: { relleno: 'FFC7CE', texto: '9C0006' }, amarillo: { relleno: 'FFEB9C', texto: '9C5700' }, verde: { relleno: 'C6EFCE', texto: '006100' }, azul: { relleno: 'BDD7EE', texto: '1F4E79' } }, '(b) los colores de estado');
+  exactoPI(esperar, [A.ESTILOS_EXPORTACION_PE.totales, Object.keys(A.ESTILOS_EXPORTACION_PE.estados)], [['Suma de pesos', 'Total ponderado', 'Promedio ponderado', 'ADN sin responder'], ['Color del semáforo', 'Estado de la hoja final']], '(b) los rótulos de total y de estado');
+  // (c) textoCeldaPE, numeroCeldaPE, cifraCeldaPE y fechaCeldaPE.
+  [['Hola', 'Hola'], ['  ', null], ['', null], [' a ', ' a '], ['\t\n', null], [5, null], [null, null], [undefined, null], [true, null], [[], null], [{}, null]].forEach(([entrada, salida], k) => estrictoE14(esperar, A.textoCeldaPE(entrada), salida, '(c) textoCeldaPE, caso ' + k));
+  [['0.6', 0.6], [0.6, 0.6], [' 0.5 ', 0.5], ['1,5', 1.5], ['-5', -5], [0, 0], ['0', 0], ['  ', null], ['', null], [null, null], [undefined, null], [true, null], [{}, null], [[], null], ['abc', 'abc'], ['1e400', '1e400'], [Infinity, 'Infinity'], [NaN, 'NaN']].forEach(([entrada, salida], k) => estrictoE14(esperar, A.numeroCeldaPE(entrada), salida, '(c) numeroCeldaPE, caso ' + k + ': un valor no finito sale como texto, nunca como número'));
+  [[3.3000000000000003, 3.3], [2, 2], [0, 0], [1/3, 0.333333], [NaN, null], [Infinity, null], [-Infinity, null], ['3', null], [null, null], [undefined, null]].forEach(([entrada, salida], k) => estrictoE14(esperar, A.cifraCeldaPE(entrada), salida, '(c) cifraCeldaPE, caso ' + k));
+  [['1998-02-17', '17/02/1998'], ['2026-02-30', '2026-02-30'], ['texto', 'texto'], ['', null], ['  ', null], [5, null], [null, null]].forEach(([entrada, salida], k) => estrictoE14(esperar, A.fechaCeldaPE(entrada), salida, '(c) fechaCeldaPE, caso ' + k));
+  // (d) Los rótulos de las etapas y los textos de los avisos.
+  exactoPI(esperar, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => A.rotuloEtapaExportarPE(n)), ['A1 Objetivos Generales', 'A2 Información General', 'A3 Misión', 'A4 Visión', 'A5 Valores', 'A6 EFI', 'A7 EFE', 'A8 Objetivos Estratégicos', 'A9 ADN de Misión y Visión', 'A10 Validación y Alineamiento', 'A11 Objetivos Finales'], '(d) los once rótulos de etapa');
+  [0, 12, -1, 3.5, '3', null, undefined, NaN, {}, []].forEach((n, k) => exactoPI(esperar, A.rotuloEtapaExportarPE(n), '', '(d) un número que no es de una etapa da texto vacío, caso ' + k));
+  exactoPI(esperar, [A.textoAvisoExportarPE('informacion', { codigo: 'fechaNoExiste' }), A.textoAvisoExportarPE('objetivosEstrategicos', { codigo: 'sinDescripcion', indice: 2 }), A.textoAvisoExportarPE('respuestas', { codigo: 'respuestaInvalida' }), A.textoAvisoExportarPE('zzz', {}), A.textoAvisoExportarPE(null, null)], ['La fecha de fundación no existe en el calendario.', 'Falta la descripción.', 'La respuesta guardada no es SÍ ni NO: se muestra como sin responder.', '', ''], '(d) textos de aviso: los de la pantalla y vacío si la hoja no se conoce');
+  ['objetivosEstrategicos', 'adnMision', 'adnVision', 'finales'].forEach((hoja) => exactoPI(esperar, [A.textoAvisoExportarPE(hoja, { codigo: 'textoRepetido', indice: 0 }, 0), A.textoAvisoExportarPE(hoja, { codigo: 'sinDescripcion', indice: 0 }, 0)], ['El texto está repetido.', 'Falta la descripción.'], '(d) la hoja ' + hoja + ' usa los textos de los objetivos'));
+  ['mision', 'vision', 'efi', 'efe'].forEach((hoja) => exactoPI(esperar, [A.textoAvisoExportarPE(hoja, { codigo: 'sumaPesosDistintaDe1', indice: 0 }, 0.5), A.textoAvisoExportarPE(hoja, { codigo: 'pesoNegativo', indice: 0 }, 0.5), A.textoAvisoExportarPE(hoja, { codigo: 'textoRepetido', indice: 0 }, 0.5)], ['Los pesos suman 0.50 y no 1.', 'El peso es negativo.', 'textoRepetido'], '(d) la hoja ' + hoja + ' usa los textos de las listas con la suma de pesos'));
+  exactoPI(esperar, A.textoAvisoExportarPE('valores', { codigo: 'sinDescripcion', indice: 0 }, 0), 'Falta el nombre o la descripción.', '(d) la hoja valores pide nombre o descripción');
+  // (e) El mensaje con avisos, las variables, los rótulos alineados y los colores de estado.
+  exactoPI(esperar, [['A'], ['A', 'B'], ['A', 'B', 'C']].map((n) => A.mensajeExportarConAvisosPE(n)), ['El archivo se exportó, pero hay avisos en: A. La hoja Resultados los reúne.', 'El archivo se exportó, pero hay avisos en: A y B. La hoja Resultados los reúne.', 'El archivo se exportó, pero hay avisos en: A, B y C. La hoja Resultados los reúne.'], '(e) el mensaje nombra una, dos y tres etapas');
+  [null, undefined, 'x', 5, {}].forEach((entrada, k) => exactoPI(esperar, typeof A.mensajeExportarConAvisosPE(entrada), 'string', '(e) el mensaje con una entrada que no es lista no lanza, caso ' + k));
+  exactoPI(esperar, [A.textoVariablesPE('F', [{ marcada: true, numero: 1 }, { marcada: false, numero: 2 }, { marcada: true, numero: 4 }]), A.textoVariablesPE('R', [{ marcada: false, numero: 1 }]), A.textoVariablesPE('L', []), A.textoVariablesPE('O', null), A.textoVariablesPE('F', [null, 5, 'x'])], ['F1; F4', null, null, null, null], '(e) textoVariablesPE: solo las marcadas, con la letra de la lista');
+  // (f) Los rótulos de los ADN y de los objetivos generales alineados: un id que no es un número finito no alinea, aunque la llave o la marca coincidan.
+  const parteAdn = { alineamientos: { '1': [1, 3], '2': [2], NaN: [1], Infinity: [Infinity], null: [1], undefined: [1] }, adnMision: [{ id: 1 }, { id: Infinity }, { id: 'x' }], adnVision: [{ id: 2 }, { id: 3 }] };
+  exactoPI(esperar, [A.textoAdnAlineadosPE(parteAdn, 1), A.textoAdnAlineadosPE(parteAdn, 2), A.textoAdnAlineadosPE(parteAdn, 9)], ['AM1; AV2', 'AV1', null], '(f) textoAdnAlineadosPE: los ADN alineados con un objetivo, misión antes que visión, con la posición de cada ADN');
+  [NaN, Infinity, -Infinity, null, undefined, '1', {}, []].forEach((id, k) => estrictoE14(esperar, A.textoAdnAlineadosPE(parteAdn, id), null, '(f) textoAdnAlineadosPE con un id que no es un número finito da null, caso ' + k));
+  exactoPI(esperar, A.textoAdnAlineadosPE({ alineamientos: { '5': [Infinity] }, adnMision: [{ id: Infinity }] }, 5), null, '(f) un ADN con id Infinity no se alinea aunque la marca sea Infinity');
+  const parteGen = { alineamientosGenerales: { '1': [10, 30], '2': [20], NaN: [10], Infinity: [Infinity], null: [10] }, objetivosGenerales: [{ id: 10 }, { id: 20 }, { id: 30 }, { id: Infinity }, { id: 'x' }] };
+  exactoPI(esperar, [A.textoGeneralesAlineadosPE(parteGen, 1), A.textoGeneralesAlineadosPE(parteGen, 2), A.textoGeneralesAlineadosPE(parteGen, 9)], ['G1; G3', 'G2', null], '(f) textoGeneralesAlineadosPE: los objetivos generales alineados con un final, con la posición de cada uno');
+  [NaN, Infinity, -Infinity, null, undefined, '1', {}, []].forEach((id, k) => estrictoE14(esperar, A.textoGeneralesAlineadosPE(parteGen, id), null, '(f) textoGeneralesAlineadosPE con un id que no es un número finito da null, caso ' + k));
+  exactoPI(esperar, A.textoGeneralesAlineadosPE({ alineamientosGenerales: { '5': [Infinity] }, objetivosGenerales: [{ id: Infinity }] }, 5), null, '(f) un objetivo general con id Infinity no se alinea aunque la marca sea Infinity');
+  exactoPI(esperar, [A.colorEstadoExportarPE('Color del semáforo', 'Verde'), A.colorEstadoExportarPE('Estado de la hoja final', 'Listo'), A.colorEstadoExportarPE('Estado de la hoja final', 'Sin objetivos finales')], [{ relleno: 'C6EFCE', texto: '006100' }, { relleno: 'C6EFCE', texto: '006100' }, { relleno: 'FFEB9C', texto: '9C5700' }], '(e) colorEstadoExportarPE da el color de la tabla');
+  [['Color del semáforo', 'Violeta'], ['Otro', 'Verde'], ['constructor', 'x'], ['__proto__', 'Verde'], ['Color del semáforo', 'constructor'], [5, 'x'], [null, null]].forEach(([r, t], k) => exactoPI(esperar, A.colorEstadoExportarPE(r, t), undefined, '(e) colorEstadoExportarPE de un rótulo o texto que no es de la tabla da undefined, caso ' + k));
+});
+
+prueba('X.185', 'Exportador de la Parte A, qué se exporta: hayDatosParteAPE, evaluarExportacionPE con la Parte A vacía, con datos y con avisos, sin cambiar el estado (CD154, CD156 y CD159)', (esperar) => {
+  const A = appE14;
+  const vacia = A.peVacio().parteA;
+  // (a) La Parte A vacía no se exporta; cada dato suelto sí cuenta, los votos, los umbrales y las marcas solos no.
+  exactoPI(esperar, A.hayDatosParteAPE(vacia), false, '(a) la Parte A vacía no tiene datos');
+  const conUno = (mutar) => { const pa = A.peVacio().parteA; mutar(pa); return A.hayDatosParteAPE(pa); };
+  exactoPI(esperar, [
+    conUno((pa) => { pa.objetivosGenerales = [{ id: 1, texto: 'x' }]; }), conUno((pa) => { pa.identidad.lema = 'Lema'; }), conUno((pa) => { pa.mision.texto = 'Texto'; }), conUno((pa) => { pa.vision.texto = 'Texto'; }),
+    conUno((pa) => { pa.mision.criterios = [{ id: 1, descripcion: '', peso: '', clasificacion: '' }]; }), conUno((pa) => { pa.valores.lista = [{ id: 1, nombre: '', descripcion: '', calificacion: '' }]; }),
+    conUno((pa) => { pa.efi.factores = [{ id: 1, descripcion: '', peso: '', clasificacion: '' }]; }), conUno((pa) => { pa.efe.factores = [{ id: 1, descripcion: '', peso: '', clasificacion: '' }]; }),
+    conUno((pa) => { pa.objetivosEstrategicos = [{ id: 1, texto: '' }]; }), conUno((pa) => { pa.adnMision = [{ id: 1, texto: '', respuesta: '' }]; }), conUno((pa) => { pa.adnVision = [{ id: 1, texto: '', respuesta: '' }]; })
+  ], [true, true, true, true, true, true, true, true, true, true, true], '(a) cada clase de dato cuenta');
+  exactoPI(esperar, A.ROTULOS_INFORMACION_PE.map((r) => conUno((pa) => { pa.identidad[r.clave] = 'x'; })), A.ROTULOS_INFORMACION_PE.map(() => true), '(a) cada uno de los once campos de la información general cuenta por sí solo');
+  exactoPI(esperar, [conUno((pa) => { pa.mision.votos = [['3']]; }), conUno((pa) => { pa.mision.umbrales = { rojo: '1', amarillo: '2', verde: '3' }; }), conUno((pa) => { pa.flor = { '1': [2] }; }), conUno((pa) => { pa.identidad.texto = 'x'; pa.identidad.siglas = '   '; })], [false, false, false, false], '(a) los votos, los umbrales, las marcas y un campo en blanco solos no cuentan');
+  [null, undefined, 5, 'x', [], true, { identidad: 5, mision: null, objetivosGenerales: 'x' }].forEach((entrada, k) => exactoPI(esperar, A.hayDatosParteAPE(entrada), false, '(a) hayDatosParteAPE de una entrada dañada da false sin lanzar, caso ' + k));
+  // (b) evaluarExportacionPE.
+  const sinDatos = exportacionDeE14(A, conParteAPE(modificarPE(() => {})));
+  exactoPI(esperar, [sinDatos.exportacion.vacio, sinDatos.exportacion.etapasConAvisos, sinDatos.exportacion.resultado === sinDatos.resultado || JSON.stringify(sinDatos.exportacion.resultado) === JSON.stringify(sinDatos.resultado)], [true, [], true], '(b) vacía: vacio true, sin etapas con avisos y con el resultado de evaluarPE');
+  const guia = estadoExportarPE();
+  const antes = JSON.stringify(guia);
+  const g = exportacionDeE14(A, guia);
+  exactoPI(esperar, [g.exportacion.vacio, g.exportacion.etapasConAvisos], [false, ['A8 Objetivos Estratégicos', 'A11 Objetivos Finales']], '(b) el caso con datos: no vacío y avisos en A8 y A11, en el orden de las etapas');
+  exactoPI(esperar, JSON.stringify(g.exportacion.resultado), JSON.stringify(g.resultado), '(b) el resultado es el de evaluarPE, sin recalcular');
+  exactoPI(esperar, JSON.stringify(guia), antes, '(b) evaluar lo que se exporta no cambia el estado');
+  const congelado = congelarFPE(JSON.parse(antes));
+  let error = null;
+  try { exportacionDeE14(A, congelado); A.hojasExportacionPE(parteDeE14(congelado), A.evaluarExportacionPE(parteDeE14(congelado), A.evaluarPE(congelado))); } catch (e) { error = e; }
+  exactoPI(esperar, error === null ? null : error.message, null, '(b) con el estado congelado a fondo no lanza: nada se modifica');
+  const limpio = exportacionDeE14(A, estadoSinAvisosE14());
+  exactoPI(esperar, [limpio.exportacion.vacio, limpio.exportacion.etapasConAvisos], [false, []], '(b) el mismo caso sin avisos: ninguna etapa con avisos');
+  [null, undefined, 5, 'x', [], {}].forEach((entrada, k) => {
+    let r = null;
+    try { r = A.evaluarExportacionPE(entrada, entrada); } catch (e) { r = e.message; }
+    exactoPI(esperar, r, { vacio: true, resultado: {}, etapasConAvisos: [] }, '(b) evaluarExportacionPE con una entrada dañada da vacío sin lanzar, caso ' + k);
+  });
+});
+
+prueba('X.186', 'Exportador de la Parte A, hoja Datos: los dieciocho bloques del caso, su posición, la etiqueta propia, el bloque omitido y los valores que no son número (CD153, CD155 y CD158)', (esperar) => {
+  const A = appE14;
+  const guia = estadoExportarPE();
+  const h = hojasDeE14(A, guia);
+  iguales14(esperar, h.entrada, DATOS_E14, '(a) la hoja Datos del caso, fila por fila');
+  exactoPI(esperar, h.bloques.entrada.map((b) => [b.titulo, b.filaTitulo, b.filaEncabezado, b.primeraFila, b.ultimaFila, b.columnas]), [['Objetivos generales', 1, 2, 3, 5, 2], ['Información general', 7, 8, 9, 13, 2], ['Texto de Misión y Visión', 15, 16, 17, 18, 2], ['Misión', 20, 21, 22, 23, 4], ['Visión', 25, 26, 27, 27, 4], ['Valores', 29, 30, 31, 32, 4], ['EFI', 34, 35, 36, 37, 4], ['EFE', 39, 40, 41, 42, 4], ['Umbrales', 44, 45, 46, 49, 4], ['Votos de Misión', 51, 52, 53, 54, 4], ['Votos de Valores', 56, 57, 58, 59, 3], ['Votos de EFI', 61, 62, 63, 64, 3], ['Objetivos estratégicos', 66, 67, 68, 70, 2], ['Marcas del FLOR', 72, 73, 74, 76, 6], ['ADN de misión', 78, 79, 80, 81, 3], ['ADN de visión', 83, 84, 85, 86, 3], ['Alineamientos con el ADN', 88, 89, 90, 92, 3], ['Alineamientos con los objetivos generales', 94, 95, 96, 99, 4]], '(a) los bloques: título, encabezado, primera y última fila y columnas');
+  // (b) La hoja Datos copia lo escrito: el orden de los renglones, la etiqueta propia del campo, los textos sin recortar y el número 1 en vez de "1".
+  exactoPI(esperar, [h.entrada[8], h.entrada[11]], [['Razón social', 'Instituto Andino'], ['Cargo 1', 'Director General']], '(b) la etiqueta propia reemplaza al rótulo del campo y los demás campos conservan el suyo');
+  exactoPI(esperar, h.entrada[10], ['Fecha de fundación', '17/02/1998'], '(b) la fecha va como dd/mm/aaaa');
+  // (c) Con pocos datos solo salen los bloques con filas, en el mismo orden; los umbrales siempre salen (traen sus valores por defecto).
+  const poco = hojasDeE14(A, conParteAPE(modificarPE((pa) => { pa.objetivosGenerales = [{ id: 1, texto: 'Solo uno' }]; })));
+  exactoPI(esperar, poco.bloques.entrada.map((b) => b.titulo), ['Objetivos generales', 'Umbrales'], '(c) con un objetivo general solo salen ese bloque y los umbrales');
+  iguales14(esperar, poco.entrada, [['Objetivos generales'], ['N.º', 'Objetivo general'], [1, 'Solo uno'], [], ['Umbrales'], ['Hoja', 'Rojo', 'Amarillo', 'Verde'], ['Misión', 2.5, 3, 3.5], ['Visión', 2.5, 3, 3.5], ['EFI', 2.5, 3, 3.5], ['EFE', 2.5, 3, 3.5]], '(c) la hoja Datos con un solo objetivo general');
+  // (d) Valores escritos que no son número: salen como texto, sin NaN ni Infinity; un umbral cambiado sale como se guardó.
+  const raros = hojasDeE14(A, conParteAPE(modificarPE((pa) => {
+    pa.mision.criterios = [{ id: 1, descripcion: 'Uno', peso: 'abc', clasificacion: '9' }, { id: 2, descripcion: 'Dos', peso: '1e400', clasificacion: '' }];
+    pa.mision.umbrales = { rojo: '1.5', amarillo: 'x', verde: '' };
+    pa.mision.votos = [['5', 'q']];
+    pa.identidad.fechaFundacion = '2026-02-30';
+  })));
+  const bm = raros.bloques.entrada.filter((b) => b.titulo === 'Misión')[0];
+  iguales14(esperar, raros.entrada.slice(bm.filaTitulo - 1, bm.ultimaFila), [['Misión'], ENCABEZADO_CRITERIOS_E14, [1, 'Uno', 'abc', 9], [2, 'Dos', '1e400', null]], '(d) un peso que no es número sale como texto y una clasificación vacía no se escribe');
+  exactoPI(esperar, raros.entrada.filter((f) => f[0] === 'Misión' && f.length === 4), [['Misión', 1.5, 'x', null]], '(d) el umbral: el número como número, el texto como texto y el vacío sin escribir');
+  exactoPI(esperar, raros.entrada.filter((f) => f[0] === 'Fecha de fundación'), [['Fecha de fundación', '2026-02-30']], '(d) una fecha que no existe sale como se escribió');
+  const bvm = raros.bloques.entrada.filter((b) => b.titulo === 'Votos de Misión')[0];
+  iguales14(esperar, raros.entrada.slice(bvm.filaEncabezado - 1, bvm.ultimaFila), [['N.º', 'Criterio', 'P1'], [1, 'Uno', 5], [2, 'Dos', 'q']], '(d) los votos de una hoja salen con un participante y un voto que no es número sale como texto');
+  // (e) Hasta 50 participantes: una columna por participante.
+  const muchos = hojasDeE14(A, conParteAPE(modificarPE((pa) => {
+    pa.mision.criterios = [{ id: 1, descripcion: 'Uno', peso: '1', clasificacion: '3' }];
+    pa.mision.votos = Array.from({ length: 50 }, (_, p) => [String(1 + (p % 5))]);
+  })));
+  const bv = muchos.bloques.entrada.filter((b) => b.titulo === 'Votos de Misión')[0];
+  exactoPI(esperar, [bv.columnas, bv.encabezado.length, bv.encabezado[2], bv.encabezado[51]], [52, 52, 'P1', 'P50'], '(e) 50 participantes dan 52 columnas: N.º, criterio y P1 a P50');
+  // (f) No se tocó nada de lo guardado.
+  const antes = JSON.stringify(guia);
+  hojasDeE14(A, guia);
+  exactoPI(esperar, JSON.stringify(guia), antes, '(f) armar la hoja no cambia el estado');
+});
+
+prueba('X.187', 'Exportador de la Parte A, hoja Resultados: los once bloques del caso salen del cálculo de evaluarPE sin repetir ninguna regla, con el semáforo, el FLOR, la validación, los finales, la hoja final y los avisos (CD153, CD156 y CD158)', (esperar) => {
+  const A = appE14;
+  const guia = estadoExportarPE();
+  const h = hojasDeE14(A, guia);
+  iguales14(esperar, h.salida, RESULTADOS_E14, '(a) la hoja Resultados del caso, fila por fila');
+  exactoPI(esperar, h.bloques.salida.map((b) => [b.titulo, b.filaTitulo, b.filaEncabezado, b.primeraFila, b.ultimaFila, b.columnas]), [['Misión', 1, 2, 3, 9, 7], ['Visión', 11, 12, 13, 18, 7], ['Valores', 20, 21, 22, 23, 5], ['EFI', 25, 26, 27, 33, 7], ['EFE', 35, 36, 37, 43, 7], ['Resumen de variables', 45, 46, 47, 50, 3], ['Análisis FLOR', 52, 53, 54, 56, 3], ['Validación de los ADN', 58, 59, 60, 63, 3], ['Objetivos finales', 65, 66, 67, 70, 4], ['Hoja final', 72, 73, 74, 77, 2], ['Avisos', 79, 80, 81, 81, 3]], '(a) los bloques: posición y columnas');
+  // (b) Cada cifra sale de evaluarPE: la hoja de la Misión, de la EFI y de la EFE se leen del resultado y se comparan con lo escrito.
+  const r = h.x.resultado;
+  ['mision', 'vision', 'efi', 'efe'].forEach((hoja) => {
+    const bloque = h.bloques.salida.filter((b) => b.titulo === { mision: 'Misión', vision: 'Visión', efi: 'EFI', efe: 'EFE' }[hoja])[0];
+    const filas = h.salida.slice(bloque.ultimaFila - 5, bloque.ultimaFila);
+    exactoPI(esperar, filas.map((f) => f[0]), ['Suma de pesos', 'Total ponderado', 'Promedio ponderado', 'Semáforo', 'Color del semáforo'], '(b) ' + hoja + ': los cinco rótulos del resumen');
+    const etiquetas = hoja === 'efe' ? A.ETIQUETAS_SEMAFORO_EFE_PE : A.ETIQUETAS_SEMAFORO_PE;
+    exactoPI(esperar, filas.map((f) => f[1]), [r.hojas[hoja].sumaPesos, r.hojas[hoja].total, Math.round(r.hojas[hoja].promedioPonderado * 1e6)/1e6, etiquetas[r.hojas[hoja].semaforo.etiqueta], A.COLORES_SEMAFORO_PE[r.hojas[hoja].semaforo.color]], '(b) ' + hoja + ': el resumen es el de evaluarPE');
+  });
+  exactoPI(esperar, [A.ESTADOS_ETIQUETA_FINAL_PE[r.estadoFinal.estado], r.estadoFinal.finales, r.estadoFinal.sueltos], [h.salida[73][1], h.salida[74][1], h.salida[75][1]], '(b) la hoja final es el estado, la cuenta de finales y la de sueltos de evaluarPE');
+  // (c) Estados de la hoja final: sin finales, con avisos y lista.
+  const vacioFinales = hojasDeE14(A, conParteAPE(modificarPE((pa) => { pa.objetivosGenerales = [{ id: 1, texto: 'Uno' }]; })));
+  exactoPI(esperar, vacioFinales.salida.filter((f) => f[0] === 'Estado de la hoja final' || f[0] === 'Objetivos finales' || f[0] === 'Finales sueltos').filter((f) => f.length === 2), [['Estado de la hoja final', 'Sin objetivos finales'], ['Objetivos finales', 0], ['Finales sueltos', 0]], '(c) sin finales: el estado, y cero finales y cero sueltos');
+  exactoPI(esperar, vacioFinales.bloques.salida.map((b) => b.titulo).filter((t) => t === 'Objetivos finales' || t === 'Resumen de variables' || t === 'Avisos'), [], '(c) sin finales no hay bloque de objetivos finales, de resumen de variables ni de avisos');
+  const listo = hojasDeE14(A, estadoSinAvisosE14());
+  exactoPI(esperar, listo.salida.filter((f) => f[0] === 'Estado de la hoja final' || f[0] === 'Finales sueltos' || f[0] === 'Texto'), [['Estado de la hoja final', 'Listo'], ['Finales sueltos', 0], ['Texto', 'Listo para Operativizar el Plan Estratégico']], '(c) todos alineados: estado Listo, sin sueltos y el texto de evaluarPE');
+  exactoPI(esperar, listo.bloques.salida.map((b) => b.titulo).includes('Avisos'), false, '(c) sin avisos no hay bloque de avisos');
+  exactoPI(esperar, listo.salida.filter((f) => f.length === 4 && (f[3] === 'SÍ' || f[3] === 'NO')).map((f) => f[3]), ['SÍ', 'SÍ', 'SÍ', 'SÍ'], '(c) los cuatro finales salen alineados');
+  // (d) Sin votos no hay columna de promedio de votos escrita, y el resumen de variables omite las listas vacías pero no el bloque si alguna tiene variables.
+  const sinVotos = hojasDeE14(A, conParteAPE(modificarPE((pa) => { pa.efi.factores = [{ id: 1, descripcion: 'Uno', peso: '1', clasificacion: '4' }]; })));
+  exactoPI(esperar, sinVotos.salida[sinVotos.bloques.salida.filter((b) => b.titulo === 'EFI')[0].primeraFila - 1], [1, 'Uno', 1, 4, 4, 'Fortaleza', null], '(d) sin votos el promedio de votos queda sin escribir');
+  // (e) Los avisos con renglón desde 1 y sin renglón, el semáforo sin evaluar y la hoja sin criterios (el bloque no sale si la lista está vacía).
+  const mal = conParteAPE(modificarPE((pa) => {
+    pa.identidad.fechaFundacion = '2026-02-30';
+    pa.objetivosEstrategicos = [{ id: 1, texto: '' }, { id: 2, texto: 'Dup' }, { id: 3, texto: 'Dup' }];
+    pa.mision.criterios = [{ id: 4, descripcion: 'A', peso: '', clasificacion: '' }, { id: 5, descripcion: 'B', peso: '', clasificacion: '' }];
+    pa.valores.lista = [{ id: 6, nombre: '', descripcion: '', calificacion: '' }];
+    pa.adnMision = [{ id: 7, texto: 'Z', respuesta: 'TAL' }];
+  }));
+  const hm = hojasDeE14(A, mal);
+  exactoPI(esperar, hm.x.exportacion.etapasConAvisos, ['A2 Información General', 'A5 Valores', 'A8 Objetivos Estratégicos', 'A10 Validación y Alineamiento'], '(e) las etapas con avisos, en el orden de las etapas');
+  iguales14(esperar, hm.salida.slice(hm.bloques.salida.filter((b) => b.titulo === 'Avisos')[0].filaTitulo - 1), [['Avisos'], ['Etapa', 'Renglón', 'Aviso'], ['A2 Información General', null, 'La fecha de fundación no existe en el calendario.'], ['A5 Valores', 1, 'Falta el nombre o la descripción.'], ['A8 Objetivos Estratégicos', 1, 'Falta la descripción.'], ['A8 Objetivos Estratégicos', 2, 'El texto está repetido.'], ['A8 Objetivos Estratégicos', 3, 'El texto está repetido.'], ['A10 Validación y Alineamiento', 1, 'La respuesta guardada no es SÍ ni NO: se muestra como sin responder.']], '(e) el bloque de avisos: etapa, renglón desde 1 (o sin renglón) y el texto de la pantalla');
+  iguales14(esperar, hm.salida.slice(0, 9), [['Misión'], ['N.º', 'Criterio', 'Peso', 'Clasificación', 'Ponderado', 'Marca', 'Promedio de votos'], [1, 'A', null, null, 0, null, null], [2, 'B', null, null, 0, null, null], ['Suma de pesos', 0], ['Total ponderado', 0], ['Promedio ponderado', 0], ['Semáforo', 'Sin evaluar'], ['Color del semáforo', 'Sin evaluar']], '(e) una hoja sin pesos ni clasificaciones: el semáforo dice "Sin evaluar" y las cifras sin dato salen en cero como las da evaluarPE ([VERIFICAR])');
+  exactoPI(esperar, hm.bloques.salida.map((b) => b.titulo), ['Misión', 'Valores', 'Análisis FLOR', 'Validación de los ADN', 'Hoja final', 'Avisos'], '(e) solo salen los bloques con filas: sin Visión, EFI, EFE, resumen ni objetivos finales');
+  exactoPI(esperar, vacioFinales.bloques.salida.map((b) => b.titulo), ['Hoja final'], '(e) con solo un objetivo general la hoja Resultados trae únicamente la hoja final');
+  // (f) El mismo estado da el mismo resultado: armar dos veces no cambia nada.
+  exactoPI(esperar, hojasDeE14(A, guia).salida, h.salida, '(e) armar la hoja dos veces da lo mismo');
+});
+
+prueba('X.188', 'Exportador de la Parte A, formato: el color de cada parte, los encabezados, los totales, los colores de estado, el formato de decimales, los anchos y las celdas combinadas (CD157 y CD160)', (esperar) => {
+  const A = appE14;
+  const h = hojasDeE14(A, estadoExportarPE());
+  const m = A.mapaDeEstilos('PE', h);
+  exactoPI(esperar, Object.keys(m), ['Datos', 'Resultados'], '(a) el mapa tiene una entrada por hoja');
+  const banda = (oscuro) => ({ relleno: oscuro, texto: 'FFFFFF', negrita: true, vertical: 'center' });
+  // (b) El título de cada bloque lleva el color oscuro de su parte, y los grupos de etapas llevan colores distintos.
+  exactoPI(esperar, [m.Datos.celdas.A1, m.Datos.celdas.A15, m.Datos.celdas.A20, m.Datos.celdas.A44, m.Datos.celdas.A66, m.Datos.celdas.A94], [banda('1F4E79'), banda('548235'), banda('548235'), banda('C55A11'), banda('7030A0'), banda('7030A0')], '(b) Datos: identidad en azul, misión y valores en verde, diagnóstico en naranja y objetivos en morado');
+  exactoPI(esperar, [m.Resultados.celdas.A1, m.Resultados.celdas.A25, m.Resultados.celdas.A45, m.Resultados.celdas.A52, m.Resultados.celdas.A79], [banda('548235'), banda('C55A11'), banda('C55A11'), banda('7030A0'), banda('BF8F00')], '(b) Resultados: verde, naranja, naranja, morado y ámbar para los avisos');
+  exactoPI(esperar, [m.Datos.filas[1], m.Datos.filas[94], m.Resultados.filas[79], Object.keys(m.Datos.filas).length, Object.keys(m.Resultados.filas).length], [22, 22, 22, 18, 11], '(b) cada título tiene la altura de banda y ninguna otra fila tiene altura');
+  // (c) El encabezado de cada bloque lleva el color claro, negrita, ajuste de texto y un borde grueso oscuro abajo.
+  exactoPI(esperar, [m.Datos.celdas.A2, m.Datos.celdas.B21].map((c) => [c.relleno, c.negrita, c.ajustar, c.bordes.abajo]), [['DDEBF7', true, true, { estilo: 'thick', color: '1F4E79' }], ['E2EFDA', true, true, { estilo: 'thick', color: '548235' }]], '(c) los encabezados de Datos');
+  // (d) Los totales y los estados.
+  const total = m.Resultados.celdas.A6;
+  exactoPI(esperar, [total.negrita, total.relleno, total.bordes.arriba], [true, 'E2EFDA', { estilo: 'thick', color: '548235' }], '(d) la fila "Total ponderado" va en negrita, con relleno claro y borde grueso arriba');
+  exactoPI(esperar, [m.Resultados.celdas.A5.negrita, m.Resultados.celdas.A7.negrita, m.Resultados.celdas.A8.negrita, m.Resultados.celdas.A63.negrita], [true, true, undefined, true], '(d) negrita en suma de pesos, promedio ponderado y ADN sin responder, no en el semáforo');
+  const colorDe = (hoja, dir) => [m[hoja].celdas[dir].relleno, m[hoja].celdas[dir].texto];
+  exactoPI(esperar, [colorDe('Resultados', 'B9'), colorDe('Resultados', 'B18'), colorDe('Resultados', 'B33'), colorDe('Resultados', 'B43'), colorDe('Resultados', 'B74')], [['C6EFCE', '006100'], ['FFEB9C', '9C5700'], ['FFC7CE', '9C0006'], ['C6EFCE', '006100'], ['FFEB9C', '9C5700']], '(d) el color del semáforo: verde, amarillo, rojo, verde y, en la hoja final, "Con avisos" en amarillo');
+  exactoPI(esperar, [m.Resultados.celdas.B8.relleno, m.Resultados.celdas.B8.texto, m.Resultados.celdas.B77.relleno], [undefined, undefined, undefined], '(d) el nombre del semáforo y el texto de la hoja final no llevan color de estado');
+  // (e) El formato de decimales: dos decimales en la columna que tiene algún no entero; el valor no se redondea; las demás no llevan formato.
+  exactoPI(esperar, [m.Datos.celdas.C22.formato, m.Datos.celdas.D22.formato, m.Datos.celdas.A22.formato, m.Resultados.celdas.E3.formato, m.Resultados.celdas.G3.formato, m.Resultados.celdas.C3.formato, m.Resultados.celdas.D3.formato], ['0.00', undefined, undefined, '0.00', '0.00', '0.00', undefined], '(e) formato 0.00 solo en las columnas con algún no entero (peso, ponderado y promedio de votos)');
+  exactoPI(esperar, [m.Resultados.celdas.B6.formato, m.Resultados.celdas.B7.formato, m.Resultados.celdas.B63.formato], ['0.00', '0.00', undefined], '(e) los totales con decimales llevan formato y el conteo de ADN sin responder no');
+  // (f) Los anchos y las celdas combinadas.
+  exactoPI(esperar, m.Datos.columnas, [21, 36, 25, 22, 16, 10], '(f) anchos de Datos');
+  exactoPI(esperar, m.Resultados.columnas, [28, 46, 27, 16, 20, 14, 20], '(f) anchos de Resultados');
+  [m.Datos.columnas, m.Resultados.columnas].forEach((cols, k) => esperar(cols.every((w) => w >= A.ESTILOS_EXPORTACION.anchoMinimo && w <= A.ESTILOS_EXPORTACION.anchoMaximo), '(f) cada ancho está entre el mínimo y el máximo, hoja ' + k));
+  exactoPI(esperar, m.Datos.combinadas, ['A1:B1', 'A7:B7', 'A15:B15', 'A20:D20', 'A25:D25', 'A29:D29', 'A34:D34', 'A39:D39', 'A44:D44', 'A51:D51', 'A56:C56', 'A61:C61', 'A66:B66', 'A72:F72', 'A78:C78', 'A83:C83', 'A88:C88', 'A94:D94'], '(f) el título de cada bloque se combina a lo ancho del bloque');
+  exactoPI(esperar, m.Resultados.combinadas, ['A1:G1', 'A11:G11', 'A20:E20', 'A25:G25', 'A35:G35', 'A45:C45', 'A52:C52', 'A58:C58', 'A65:D65', 'A72:B72', 'A79:C79'], '(f) las combinadas de Resultados');
+  // (g) Toda celda con dato de un bloque lleva estilo, y ninguna celda sin dato lo lleva.
+  const conDato = (filas) => filas.reduce((n, fila) => n + fila.filter((v) => v !== null && v !== undefined).length, 0);
+  exactoPI(esperar, [Object.keys(m.Datos.celdas).length, Object.keys(m.Resultados.celdas).length], [conDato(h.entrada), conDato(h.salida)], '(g) tantas celdas con estilo como celdas con dato');
+  Object.keys(m.Datos.celdas).forEach((dir) => {
+    const fila = Number(dir.replace(/[A-Z]+/, '')) - 1;
+    const columna = dir.replace(/[0-9]+/, '').charCodeAt(0) - 65;
+    if (h.entrada[fila][columna] === null || h.entrada[fila][columna] === undefined) esperar(false, '(g) la celda ' + dir + ' de Datos lleva estilo y no tiene dato');
+  });
+  // (h) Un bloque con un título que no es de una parte no lleva color pero sí ancho; no se lanza.
+  const suelto = A.apilarBloquesPI([['Sin parte', ['Uno', 'Dos'], [['a', 1.5]]]]);
+  const ms = A.mapaHojaPE('Datos', suelto, suelto.bloques);
+  exactoPI(esperar, [Object.keys(ms.celdas).length, ms.columnas.length, ms.combinadas], [0, 2, []], '(h) un bloque sin parte: sin estilos, con anchos y sin combinadas');
+});
+
+prueba('X.189', 'Exportador de la Parte A, el libro escrito: Mtx-PE.xlsx con las hojas Datos y Resultados leídas de vuelta con la copia de SheetJS, solo valores, estilos, anchos, combinadas y tipos de celda (CD153, CD158 y CD160)', (esperar) => {
+  const A = cargarAppExportarPE();
+  const guia = estadoExportarPE();
+  const x = exportacionDeE14(A, guia);
+  const antes = JSON.stringify(guia);
+  const nombre = A.Exportador.exportarXLSX('PE', x.pa, x.exportacion);
+  exactoPI(esperar, [nombre, A.capturas.length, A.capturas[0].nombre, A.capturas[0].libro.SheetNames], ['Mtx-PE.xlsx', 1, 'Mtx-PE.xlsx', ['Datos', 'Resultados']], '(a) un solo archivo, Mtx-PE.xlsx, con las hojas Datos y Resultados');
+  const libro = A.capturas[0].libro;
+  iguales14(esperar, filasDeHoja(A, libro, 'Datos'), DATOS_E14, '(b) la hoja Datos leída del libro es la del cálculo');
+  iguales14(esperar, filasDeHoja(A, libro, 'Resultados'), RESULTADOS_E14, '(b) la hoja Resultados leída del libro es la del cálculo');
+  exactoPI(esperar, JSON.stringify(guia), antes, '(b) exportar no cambia el estado');
+  // (c) Solo valores: texto y número, sin fórmulas, sin imágenes, sin paneles inmovilizados.
+  exactoPI(esperar, celdasNoFinitasE14(A, libro), [], '(c) todas las celdas son texto o número finito');
+  exactoPI(esperar, libro.SheetNames.every((n) => Object.keys(libro.Sheets[n]).filter((c) => c[0] !== '!').every((c) => libro.Sheets[n][c].f === undefined)), true, '(c) ninguna celda lleva fórmula');
+  exactoPI(esperar, libro.SheetNames.map((n) => Object.keys(libro.Sheets[n]).filter((c) => c[0] === '!').sort()), [['!cols', '!merges', '!ref', '!rows'], ['!cols', '!merges', '!ref', '!rows']], '(c) la hoja solo trae anchos, combinadas, alturas y rango: sin imágenes ni paneles inmovilizados');
+  // (d) Los estilos del libro son los del mapa, celda por celda, y las demás celdas no llevan estilo.
+  const mapa = A.mapaDeEstilos('PE', A.hojasExportacion('PE', x.pa, x.exportacion));
+  let comprobadas = 0;
+  ['Datos', 'Resultados'].forEach((hoja) => {
+    const celdas = libro.Sheets[hoja];
+    Object.keys(mapa[hoja].celdas).forEach((dir) => {
+      const e = mapa[hoja].celdas[dir];
+      comprobadas++;
+      if (celdas[dir] === undefined) { esperar(false, '(d) falta la celda ' + hoja + '!' + dir); return; }
+      if (canonicoEstilo(celdas[dir].s) !== canonicoEstilo(estiloDeLibreria(e))) esperar(false, '(d) ' + hoja + '!' + dir + ': estilo distinto del mapa');
+      if (celdas[dir].z !== e.formato) esperar(false, '(d) ' + hoja + '!' + dir + ': formato distinto del mapa');
+    });
+    Object.keys(celdas).filter((c) => c[0] !== '!' && mapa[hoja].celdas[c] === undefined).forEach((c) => esperar(false, '(d) ' + hoja + '!' + c + ' lleva dato y no tiene estilo en el mapa'));
+    exactoPI(esperar, celdas['!cols'].map((k) => k.wch), mapa[hoja].columnas, '(d) los anchos de ' + hoja);
+    exactoPI(esperar, (celdas['!merges'] || []).map((r) => A.XLSX.utils.encode_range(r)), mapa[hoja].combinadas, '(d) las combinadas de ' + hoja);
+  });
+  esperar(comprobadas >= 400, '(d) debían comprobarse al menos 400 celdas con estilo y se comprobaron ' + comprobadas);
+  // (e) Valores puntuales: el número sigue siendo número y con su valor, el texto texto, la fecha dd/mm/aaaa.
+  const d = libro.Sheets.Datos;
+  const r = libro.Sheets.Resultados;
+  exactoPI(esperar, [d.C22.t, d.C22.v, d.C22.z, d.B9.t, d.B9.v, d.B11.v, r.B6.v, r.B6.z, r.B9.v], ['n', 0.6, '0.00', 's', 'Instituto Andino', '17/02/1998', 3.2, '0.00', 'Verde'], '(e) valores puntuales de las dos hojas');
+  // (f) Textos que parecen fórmula salen como texto.
+  const trampa = conParteAPE(modificarPE((pa) => { pa.objetivosGenerales = [{ id: 1, texto: '=SUM(1,2)' }, { id: 2, texto: '+cmd|x' }, { id: 3, texto: '@A1' }, { id: 4, texto: '-1+2' }]; }));
+  const tx = exportacionDeE14(A, trampa);
+  A.capturas.length = 0;
+  A.Exportador.exportarXLSX('PE', tx.pa, tx.exportacion);
+  const dt = A.capturas[0].libro.Sheets.Datos;
+  exactoPI(esperar, [dt.B3.t, dt.B3.v, dt.B3.f, dt.B4.t, dt.B5.t, dt.B6.t, dt.B6.v], ['s', '=SUM(1,2)', undefined, 's', 's', 's', '-1+2'], '(f) un texto que empieza con =, + , @ o - sigue siendo texto sin fórmula');
+});
+
+// Un módulo montado con un DOM simulado y un almacén que cuenta las escrituras, con la hoja de Excel capturada en vez de descargada.
+function montarExportarPE(estadoInicial) {
+  const almacen = crearAlmacenPE();
+  const escrituras = [];
+  const setItem = almacen.setItem;
+  almacen.setItem = (clave, valor) => { escrituras.push(clave); setItem(clave, valor); };
+  const app = cargarAppExportarPE({ localStorage: almacen });
+  const documento = documentoGraficoPE();
+  app.contexto.document = documento;
+  app.fijarEstado(JSON.parse(JSON.stringify(estadoInicial)));
+  const seccion = documento.getElementById('matriz-pe');
+  const m = { app, almacen, escrituras, documento, seccion };
+  m.caja = () => seccion.querySelector('.errores');
+  m.boton = () => documento.getElementById('btn-exportar');
+  m.exportar = () => { const e = app.leerEstado ? null : null; return e; };
+  return m;
+}
+const textoCajaE14 = (m) => m.caja().hijos.map((n) => [n.etiqueta, n.className, n.atributos.role, n.textContent]);
+
+prueba('X.190', 'Exportador de la Parte A en la interfaz: el botón habilitado, exportarActiva envía a PE, el aviso de la caja de la sección en las once etapas, sin guardar ni cambiar datos, un fallo de escritura y los despachos de hojasExportacion y mapaDeEstilos (CD154, CD159 y CD161)', (esperar) => {
+  const AVISO_VACIO = 'Escriba algún dato de la Parte A antes de exportar.';
+  // (a) El botón de exportar está habilitado en PE y deshabilitado solo en GE.
+  const base = montarExportarPE(estadoExportarPE());
+  [['PE', false], ['GE', true], ['BCG', false], ['PE', false]].forEach(([matriz, esperado]) => {
+    let error = null;
+    try { base.app.mostrarMatriz(matriz); } catch (e) { error = e; }
+    exactoPI(esperar, [error === null ? null : error.message, base.boton().disabled], [null, esperado], '(a) mostrarMatriz("' + matriz + '") deja el botón con disabled ' + esperado);
+  });
+  // (b) Con la Parte A vacía no se escribe nada y la caja de la sección dice por qué.
+  const vacio = montarExportarPE(conParteAPE(modificarPE(() => {})));
+  vacio.app.exportarActiva();
+  exactoPI(esperar, [vacio.app.capturas.length, textoCajaE14(vacio)], [0, [['p', 'pe-aviso-archivo', 'status', AVISO_VACIO]]], '(b) vacía: no se escribe el archivo y la caja dice que escriba algún dato');
+  exactoPI(esperar, vacio.escrituras, [], '(b) vacía: nada se guarda');
+  // (c) Con datos y con avisos: se escribe el archivo y la caja nombra las etapas; los datos no cambian y nada se guarda.
+  const estado = estadoExportarPE();
+  const conAvisos = montarExportarPE(estado);
+  const antes = JSON.stringify(conAvisos.app.leerEstado());
+  conAvisos.app.exportarActiva();
+  exactoPI(esperar, [conAvisos.app.capturas.length, conAvisos.app.capturas[0].nombre, textoCajaE14(conAvisos)], [1, 'Mtx-PE.xlsx', [['p', 'pe-aviso-archivo', 'status', AVISO_AVISOS_E14]]], '(c) con avisos: se escribe Mtx-PE.xlsx y la caja nombra A8 y A11');
+  exactoPI(esperar, [JSON.stringify(conAvisos.app.leerEstado()), conAvisos.escrituras], [antes, []], '(c) exportar no cambia el estado ni lo guarda');
+  // (d) Sin avisos: se escribe el archivo y la caja queda vacía.
+  const limpio = montarExportarPE(estadoSinAvisosE14());
+  limpio.app.exportarActiva();
+  exactoPI(esperar, [limpio.app.capturas.length, limpio.caja().hijos.length], [1, 0], '(d) sin avisos: se escribe el archivo y no hay mensaje');
+  // (e) Un aviso anterior se borra al exportar de nuevo, y el aviso aparece igual en las once etapas (la caja es de la sección, no de la etapa).
+  const dos = montarExportarPE(conParteAPE(modificarPE(() => {})));
+  dos.app.exportarActiva();
+  exactoPI(esperar, textoCajaE14(dos).length, 1, '(e) el primer intento deja el aviso de vacío');
+  const lleno = estadoExportarPE();
+  dos.app.fijarEstado(JSON.parse(JSON.stringify(lleno)));
+  dos.app.exportarActiva();
+  exactoPI(esperar, textoCajaE14(dos), [['p', 'pe-aviso-archivo', 'status', AVISO_AVISOS_E14]], '(e) el segundo intento reemplaza el aviso, no lo suma');
+  for (let etapa = 1; etapa <= 11; etapa++) {
+    const e = estadoExportarPE((pa) => { pa.etapaActiva = etapa; });
+    const una = montarExportarPE(e);
+    una.app.exportarActiva();
+    exactoPI(esperar, [una.app.capturas.length, textoCajaE14(una), una.seccion.querySelector('.formulario').hijos.length], [1, [['p', 'pe-aviso-archivo', 'status', AVISO_AVISOS_E14]], 0], '(e) en la etapa ' + etapa + ' el aviso va en la caja de la sección y no en el formulario');
+  }
+  // (f) Un fallo al escribir el archivo se dice en la caja y no lanza, con un Error y con cualquier otra cosa lanzada.
+  const falla = montarExportarPE(estadoExportarPE());
+  falla.app.XLSX.writeFile = () => { throw new Error('disco lleno'); };
+  let lanzo = null;
+  try { falla.app.exportarActiva(); } catch (e) { lanzo = e; }
+  exactoPI(esperar, [lanzo === null ? null : lanzo.message, textoCajaE14(falla)], [null, [['p', 'pe-aviso-archivo', 'status', 'No se pudo exportar la Parte A: disco lleno']]], '(f) un Error al escribir: el aviso lleva su mensaje');
+  falla.app.XLSX.writeFile = () => { throw 'texto suelto'; };
+  lanzo = null;
+  try { falla.app.exportarActiva(); } catch (e) { lanzo = e; }
+  exactoPI(esperar, [lanzo === null ? null : String(lanzo), textoCajaE14(falla)], [null, [['p', 'pe-aviso-archivo', 'status', 'No se pudo exportar la Parte A: ']]], '(f) algo lanzado que no es un Error: el aviso sin detalle');
+  // (g0) Una sección sin caja de errores no hace fallar la exportación.
+  const sinCaja = montarExportarPE(estadoExportarPE());
+  sinCaja.seccion.hijos = sinCaja.seccion.hijos.filter((n) => n.className !== 'errores');
+  let errorSinCaja = null;
+  try { sinCaja.app.exportarActiva(); sinCaja.app.fijarEstado(JSON.parse(JSON.stringify(conParteAPE(modificarPE(() => {}))))); sinCaja.app.exportarActiva(); } catch (e) { errorSinCaja = e; }
+  exactoPI(esperar, [errorSinCaja === null ? null : errorSinCaja.message, sinCaja.app.capturas.length], [null, 1], '(g) sin caja de errores en la sección: no lanza, escribe el archivo con datos y no con la Parte A vacía');
+  // (g) Los despachos: hojasExportacion y mapaDeEstilos conocen PE y no cambian las demás matrices.
+  const A = appE14;
+  const x = exportacionDeE14(A, estado);
+  const directas = A.hojasExportacionPE(x.pa, x.exportacion);
+  const despachadas = A.hojasExportacion('PE', x.pa, x.exportacion);
+  exactoPI(esperar, [despachadas.entrada, despachadas.salida, Object.keys(despachadas).sort()], [directas.entrada, directas.salida, ['bloques', 'entrada', 'salida']], '(g) hojasExportacion("PE") es hojasExportacionPE más la descripción de los bloques');
+  exactoPI(esperar, Object.keys(A.mapaDeEstilos('PE', despachadas)), ['Datos', 'Resultados'], '(g) mapaDeEstilos("PE") da las dos hojas');
+  let errorMatriz = null;
+  try { A.hojasExportacion('XX', x.pa, x.exportacion); } catch (e) { errorMatriz = e.message; }
+  exactoPI(esperar, errorMatriz, 'No se puede exportar la matriz XX.', '(g) una matriz desconocida sigue lanzando');
+});
+
+prueba('X.191', 'Exportador de la Parte A con datos dañados o inválidos: ninguna combinación lanza, ninguna celda es NaN ni Infinity, los textos que parecen fórmula siguen siendo texto y no se cambia la entrada (CD158 y CD162)', (esperar) => {
+  const dañar = {
+    'identidad no es objeto': (pa) => { pa.identidad = 5; },
+    'etiquetas no es objeto': (pa) => { pa.identidad.etiquetas = 'x'; },
+    'misión nula': (pa) => { pa.mision = null; },
+    'criterios no es lista': (pa) => { pa.mision.criterios = 'x'; },
+    'criterios dañados': (pa) => { pa.mision.criterios = [null, 5, { descripcion: 5, peso: {}, clasificacion: [] }, { id: 'x', descripcion: '=1+1', peso: '1e400', clasificacion: 'NaN' }]; },
+    'valores dañados': (pa) => { pa.valores.lista = [{ nombre: null }, 'x', { nombre: 'A', descripcion: 7, calificacion: Infinity }]; },
+    'votos no es lista': (pa) => { pa.mision.votos = 'x'; },
+    'votos dañados': (pa) => { pa.mision.votos = [null, 'x', [null, {}, 'abc', '9999']]; pa.efi.votos = [['3', '1e400'], 5]; },
+    'objetivos dañados': (pa) => { pa.objetivosEstrategicos = [null, 5, { texto: 5 }, { id: 1, texto: '@x' }]; },
+    'flor dañada': (pa) => { pa.flor = { '13': 'x', 'zz': [null], '14': [9, 9, 'x'] }; },
+    'flor no es objeto': (pa) => { pa.flor = 'x'; },
+    'adn dañado': (pa) => { pa.adnMision = [null, { id: 1, respuesta: 'TAL VEZ' }, { id: 2, texto: 5, respuesta: 'SÍ' }]; pa.adnVision = 'x'; },
+    'alineamientos dañados': (pa) => { pa.alineamientos = 5; pa.alineamientosGenerales = { '13': [1, 1, 'x', null], '16': 'x' }; },
+    'umbrales dañados': (pa) => { pa.mision.umbrales = { rojo: {}, amarillo: [], verde: null }; pa.efe.umbrales = 'x'; },
+    'generales dañados': (pa) => { pa.objetivosGenerales = [null, { texto: 5 }, { texto: '+cmd' }]; },
+    'fecha imposible y números enormes': (pa) => { pa.identidad.fechaFundacion = '2026-02-30'; pa.efi.factores[0].peso = '9'.repeat(400); },
+    'listas nulas': (pa) => { pa.objetivosEstrategicos = null; pa.adnMision = null; pa.adnVision = null; pa.valores = null; pa.efi = 5; }
+  };
+  Object.keys(dañar).forEach((nombre) => {
+    const e = estadoExportarPE(dañar[nombre]);
+    const antes = JSON.stringify(e);
+    const A = cargarAppExportarPE();
+    let error = null;
+    let libro = null;
+    try {
+      const x = exportacionDeE14(A, e);
+      const hojas = A.hojasExportacion('PE', x.pa, x.exportacion);
+      A.mapaDeEstilos('PE', hojas);
+      A.Exportador.exportarXLSX('PE', x.pa, x.exportacion);
+      libro = A.capturas[0].libro;
+    } catch (excepcion) { error = excepcion; }
+    exactoPI(esperar, error === null ? null : error.message, null, '(a) ' + nombre + ': el cálculo y el libro no lanzan');
+    if (libro !== null) exactoPI(esperar, celdasNoFinitasE14(A, libro), [], '(a) ' + nombre + ': ninguna celda es NaN, Infinity ni de otro tipo que texto o número');
+    exactoPI(esperar, JSON.stringify(e), antes, '(a) ' + nombre + ': la entrada no cambió');
+    // La Vista nunca lanza: o escribe el archivo o dice por qué no.
+    const m = montarExportarPE(e);
+    let errorVista = null;
+    try { m.app.exportarActiva(); } catch (excepcion) { errorVista = excepcion; }
+    exactoPI(esperar, [errorVista === null ? null : errorVista.message, m.app.capturas.length + m.caja().hijos.length >= 1], [null, true], '(b) ' + nombre + ': exportarActiva no lanza y o escribe el archivo o muestra un aviso');
+  });
+  // (c) Un valor tecleado enorme sale como texto y uno normal como número.
+  const enorme = exportacionDeE14(appE14, estadoExportarPE((pa) => { pa.mision.criterios[0].peso = '9'.repeat(400); }));
+  const hoja = appE14.hojasExportacion('PE', enorme.pa, enorme.exportacion);
+  const criterios = hoja.entrada.slice(hoja.bloques.entrada.filter((b) => b.titulo === 'Misión')[0].primeraFila - 1).slice(0, 2);
+  exactoPI(esperar, [typeof criterios[0][2], criterios[0][2].length, criterios[1][2]], ['string', 400, 0.4], '(c) un peso de 400 dígitos sale como texto, completo, y uno normal como número');
+});
+
+prueba('X.192', 'Anclas del código y del CSS del Exportador de la Parte A, solo las inserciones del decimocuarto bloque sobre el código del bloque anterior, escaneos, orden de las llamadas y contraste (CD152, CD154, CD159 y CD161 a CD165)', (esperar) => {
+  const cuenta = (texto) => html.split(texto).length - 1;
+  const pos = (texto) => html.indexOf(texto);
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const sinComentarios = (texto) => texto.split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  const marcaPuro14 = '    // PE: la exportación de la Parte A a Excel, funciones puras y mapa de estilos (Construction II, decimocuarto bloque; CD152 a CD161).';
+  const marcaVista14 = '    // PE: la exportación de la Parte A, la Vista (Construction II, decimocuarto bloque; CD154, CD159 y CD161).';
+  const marcaCierre = '\n\n    // ---------------------------------------------------------------------------\n    // Vista: único orquestador de los otros cinco componentes';
+  const cuerpoDe = (nombre) => {
+    const inicio = html.indexOf('    function ' + nombre + '(');
+    return inicio < 0 ? '' : html.slice(inicio, html.indexOf('\n    }\n', inicio) + 7);
+  };
+  const funcionesPuras = ['textoCeldaPE', 'numeroCeldaPE', 'cifraCeldaPE', 'fechaCeldaPE', 'hayDatosParteAPE', 'rotuloEtapaExportarPE', 'textoAvisoExportarPE', 'filasAvisosExportarPE', 'evaluarExportacionPE', 'mensajeExportarConAvisosPE', 'textoVariablesPE', 'textoAdnAlineadosPE', 'textoGeneralesAlineadosPE', 'bloqueDatosHojaPE', 'bloqueVotosPE', 'filasInformacionPE', 'filasUmbralesPE', 'filasMarcasFlorPE', 'filasAdnPE', 'hojaDatosExportarPE', 'bloqueResultadoHojaPE', 'hojaResultadosExportarPE', 'hojasExportacionPE', 'colorEstadoExportarPE', 'mapaHojaPE'];
+  const constantes = ['MENSAJES_EXPORTAR_PE', 'ROTULOS_INFORMACION_PE', 'HOJAS_EXPORTAR_PE', 'ETAPA_DE_HOJA_AVISOS_PE', 'ESTADOS_ETIQUETA_FINAL_PE', 'COLORES_SEMAFORO_PE', 'LISTAS_VARIABLES_EXPORTAR_PE', 'ESTILOS_EXPORTACION_PE'];
+  // (a) Cada nombre nuevo se declara una vez y el bloque está una vez, antes del orquestador y después del Exportador.
+  funcionesPuras.concat(['mostrarAvisoExportarPE', 'exportarPE']).forEach((nombre) => exactoPI(esperar, cuenta('\n    function ' + nombre + '('), 1, '(a) función declarada una vez: ' + nombre));
+  constantes.forEach((nombre) => exactoPI(esperar, cuenta('\n    const ' + nombre + ' = '), 1, '(a) const declarada una vez: ' + nombre));
+  exactoPI(esperar, [cuenta(marcaPuro14), cuenta(marcaVista14), cuenta(marcaCierre)], [1, 1, 1], '(a) los dos comentarios del bloque y el del orquestador, una vez cada uno');
+  esperar(pos('    const Exportador = {') < pos(marcaPuro14) && pos(marcaPuro14) < pos(marcaVista14) && pos(marcaVista14) < pos(marcaCierre), '(a) el bloque va después del Exportador y antes del orquestador');
+  // (b) El Exportador y sus funciones de estilo no cambiaron.
+  const exportador = html.slice(pos('    const Exportador = {'), pos(marcaPuro14));
+  exactoPI(esperar, [exportador.split('\n').length, sha(exportador)], [23, '45dd498c6399b04e578692ad9cd557ae1db762ecbf8b75d93bb6e6c42a1adb3e'], '(b) el objeto Exportador es el del bloque anterior, byte por byte');
+  // (c) Solo esas inserciones: quitándolas el código es el del bloque anterior, byte por byte.
+  const viejo = sinBloque14PE(html);
+  exactoPI(esperar, [sha(viejo), viejo.split('\n').length], ['5af0fc809c8b27eb8acf6237e2dd282372b2980b09587fec36fd99f03571327a', 9196], '(c) sin lo nuevo el código es el del decimotercer bloque');
+  exactoPI(esperar, html.split('\n').length - viejo.split('\n').length, 542, '(c) las líneas nuevas de index.html');
+  // (d) Lo agregado no trae caracteres prohibidos, tabuladores ni espacios al final.
+  const agregado = html.slice(pos(marcaPuro14), pos(marcaCierre)) + '\n' + cuerpoDe('exportarActiva') + '\n' + html.slice(pos('    .pe-aviso-archivo'), pos('    .pe-aviso-archivo') + 80);
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), '(d) lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), '(d) sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  exactoPI(esperar, [cuenta('\u2212'), cuenta('\u2014')], [30, 4], '(d) el total de U+2212 y de U+2014 de index.html no cambió');
+  // (e) Escaneo del bloque puro, sin las líneas de comentario: no toca el DOM, el almacenamiento, el reloj, la variable estado, ni el Motor, ni el Validador; no repite reglas del cálculo.
+  const puro = sinComentarios(html.slice(pos(marcaPuro14), pos(marcaVista14)));
+  ['document', 'window', 'localStorage', 'sessionStorage', 'Persistencia', 'Vista', 'Validador', 'MotorCalculo', 'MotorGraficos', 'Exportador', 'XLSX', 'Date', 'Intl', 'toLocale', 'this', '.sort(', '.reverse(', '.splice(', 'confirm(', 'guardarEstado', 'innerHTML', 'throw ', 'new Error', 'eval(', 'setTimeout', 'console', 'evaluarPE(', 'parteADeEstadoPE(', 'calcularFinales', 'calcularEstadoFinal', 'calcularSemaforo', 'promedio('].forEach((prohibido) => esperar(!puro.includes(prohibido), '(e) el bloque puro no contiene ' + prohibido));
+  esperar(!/(?<![.\w'"])estado(?![\w:'"])/.test(puro), '(e) el bloque puro no lee la variable global estado');
+  ['tieneDescripcion(', 'esVacio(', 'aNumero(', 'redondear(', 'aDiaNumero(', 'aFechaPantallaPI(', 'apilarBloquesPI(', 'textoAvisoListaPE(', 'textoAvisoObjetivoPE(', 'textoAvisoRespuestaPE(', 'listaFinalesPE(', 'celdasConFormatoDecimal(', 'anchoDeColumnaExportacion', 'Object.freeze('].forEach((debe) => esperar(puro.includes(debe), '(e) el bloque puro contiene ' + debe));
+  // (f) La Vista del bloque: lee de lo guardado y de evaluarPE, escribe solo en la caja de errores, no guarda ni cambia el estado.
+  const vista = sinComentarios(html.slice(pos(marcaVista14), pos(marcaCierre)));
+  ['localStorage', 'Persistencia', 'guardarEstado', 'Math.', 'Date', 'innerHTML', 'MotorCalculo', 'estado =', 'fijarEstado', 'actualizarMatriz(', 'confirm(', 'this', 'document'].forEach((prohibido) => esperar(!vista.includes(prohibido), '(f) la Vista del bloque no contiene ' + prohibido));
+  exactoPI(esperar, [cuenta("Exportador.exportarXLSX('PE', parteA, exportacion);"), cuenta('evaluarExportacionPE(parteADeEstadoPE(estado), evaluarPE(estado))') + cuenta('evaluarExportacionPE(parteA, evaluarPE(estado))')], [1, 1], '(f) una sola llamada al Exportador y una sola evaluación');
+  const exportar = cuerpoDe('exportarPE');
+  esperar(enOrdenE14(exportar, ["seccionDe('PE')", 'replaceChildren()', 'parteADeEstadoPE(estado)', 'evaluarExportacionPE(', 'evaluarPE(estado)', 'exportacion.vacio', 'MENSAJES_EXPORTAR_PE.vacio', "Exportador.exportarXLSX('PE', parteA, exportacion)", 'etapasConAvisos.length > 0', 'catch (error)', 'MENSAJES_EXPORTAR_PE.fallo']), '(f) exportarPE: limpia la caja, evalúa una vez, avisa si está vacía, exporta, avisa los avisos y atrapa el fallo, en ese orden');
+  esperar(cuerpoDe('mostrarAvisoExportarPE').includes("el('p', { clase: 'pe-aviso-archivo', role: 'status', texto })") && cuerpoDe('mostrarAvisoExportarPE').includes('replaceChildren('), '(f) el aviso es un párrafo con role status puesto con replaceChildren');
+  // (g) El enlace con el resto: el despacho, el botón y el HTML de la página.
+  const despacho = [
+    "        case 'PE': {\n          // Decimocuarto bloque de la Construction II del Módulo 5: ver hojasExportacionPE.\n          const hojas = hojasExportacionPE(datos, resultado);\n          entrada = hojas.entrada;\n          salida = hojas.salida;\n          break;\n        }\n        default:",
+    "      if (matriz === 'PE') return { Datos: mapaHojaPE('Datos', hojas.entrada, hojas.bloques.entrada), Resultados: mapaHojaPE('Resultados', hojas.salida, hojas.bloques.salida) };",
+    "      if (matriz === 'PE') {\n        exportarPE();\n        return;\n      }",
+    "document.getElementById('btn-exportar').disabled = matriz === 'GE';"
+  ];
+  exactoPI(esperar, despacho.map(cuenta), [1, 1, 1, 1], '(g) las cuatro líneas de enlace aparecen una vez');
+  exactoPI(esperar, [cuenta("matriz === 'GE' || matriz === 'PE';"), cuenta('<button id="btn-exportar" type="button" data-accion="exportar">Exportar a Excel</button>')], [0, 1], '(g) el botón ya no se deshabilita en PE y su HTML no cambió');
+  esperar(enOrdenE14(cuerpoDe('exportarActiva'), ["if (matriz === 'PI')", 'exportarPI();', "if (matriz === 'PE')", 'exportarPE();', 'contextoMatriz = matriz']), '(g) exportarActiva despacha PI, luego PE y luego las demás matrices');
+  exactoPI(esperar, [cuenta('data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>'), cuenta('<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>')], [1, 1], '(g) el botón y la sección de PE siguen igual');
+  // (h) El CSS: una sola regla nueva, con un solo color de contraste suficiente, y sin la palabra exportar.
+  const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+  const reglasCss14 = '    /* PE: el aviso del archivo de la Parte A (CD154 y CD159) */\n    .pe-aviso-archivo { margin: 0.5rem 0; color: #7c5e10; }\n';
+  exactoPI(esperar, [css.split(reglasCss14).length - 1, css.includes('exportar'), reglasCss14.match(/#[0-9a-f]{3,6}/g)], [1, false, ['#7c5e10']], '(h) la regla nueva aparece una vez, el CSS no menciona exportar y el único color es #7c5e10');
+  esperar(css.indexOf(reglasCss14) < css.indexOf('/* PE: los objetivos finales, su hoja de alineamiento y la hoja final (CD141, CD143 y CD144) */'), '(h) la regla nueva va antes del bloque de CSS del decimotercer bloque');
+  const luminancia = (hex) => {
+    const canal = (k) => {
+      const c = parseInt(hex.slice(1 + 2 * k, 3 + 2 * k), 16)/255;
+      return c <= 0.03928 ? c/12.92 : Math.pow((c + 0.055)/1.055, 2.4);
+    };
+    return 0.2126 * canal(0) + 0.7152 * canal(1) + 0.0722 * canal(2);
+  };
+  const razonDe = (a, b) => (Math.max(luminancia(a), luminancia(b)) + 0.05)/(Math.min(luminancia(a), luminancia(b)) + 0.05);
+  esperar(razonDe('#7c5e10', '#f3f6f9') >= 4.5 && razonDe('#7c5e10', '#ffffff') >= 4.5, '(h) #7c5e10 sobre el fondo de la página y sobre blanco tiene contraste de al menos 4.5 a 1: ' + razonDe('#7c5e10', '#f3f6f9').toFixed(2));
+  // (i) El estilo de los colores de estado del Excel: rojo, amarillo y verde con texto oscuro sobre relleno claro, contraste suficiente.
+  ['rojo', 'amarillo', 'verde', 'azul'].forEach((c) => {
+    const k = appE14.ESTILOS_EXPORTACION_PE.colores[c];
+    esperar(razonDe('#' + k.texto, '#' + k.relleno) >= 4.5, '(i) el texto ' + k.texto + ' sobre el relleno ' + k.relleno + ' del estado ' + c + ' tiene contraste de al menos 4.5 a 1');
+  });
 });
 
 // ---------------------------------------------------------------------------
