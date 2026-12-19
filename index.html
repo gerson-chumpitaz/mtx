@@ -128,6 +128,18 @@
     input.porcentaje-pi { width: 5rem; }
     .cifra-pi { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .aviso-seguimiento { color: #7a1c14; font-size: 0.85rem; }
+    /* PE: los objetivos finales, su hoja de alineamiento y la hoja final (CD141, CD143 y CD144) */
+    .pe-celda-origen { white-space: nowrap; }
+    .pe-avisos-final { margin: 0.2rem 0 0; }
+    .pe-final-identificacion { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
+    .pe-final-etiqueta, .pe-final-numero, .pe-final-estado { font-weight: 600; }
+    .pe-final-generales { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.3rem 1.5rem; }
+    .pe-final-general { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.3rem 0; }
+    .pe-final-casilla { margin-top: 0.25rem; }
+    .pe-final-numero-general { min-width: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .pe-final-descripcion { overflow-wrap: anywhere; }
+    .pe-hoja-final { margin: 1rem 0 0; padding: 0.5rem 0.75rem; background: #f3f6f9; border-radius: 3px; }
+    .pe-hoja-final-texto { font-weight: 600; overflow-wrap: anywhere; }
     /* PE: las listas de ADN, la validación con su alineamiento y el SÍ o NO de cada ADN (CD127, CD130 y CD131) */
     .pe-adn-seccion { margin: 0 0 1.25rem; }
     .pe-adn-texto { margin: 0.2rem 0 0.5rem; padding: 0.5rem 0.75rem; background: #f3f6f9; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -4532,6 +4544,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           Vista.renderResultados(matriz, null);
           if (matriz !== 'PI') seccionDe(matriz).querySelector('.grafico').replaceChildren();
         }
+        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaFinalesPE(seccionDe('PE'), estado, evaluacion.resultado);
         if (matriz === 'PI') sincronizarCasaPI(evaluacion);
         if (matriz === 'PI') sincronizarFichasPI();
         if (matriz === 'PI') sincronizarPantallaPI();
@@ -5195,7 +5208,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const estadoLocal = { datos: { PE: datos } };
       const activa = etapaActivaPE(estadoLocal);
       const resultado = evaluarPE(estadoLocal);
-      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);
+      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : activa === 11 ? formularioFinalesPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionFinalAbiertaPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);
       return [
         recorridoPE(resultado.etapas, activa),
         el('div', { clase: 'etapa-pe-cuerpo', 'data-etapa-activa': activa }, cuerpo.concat(formularioVotacionPE(parteADeEstadoPE(estadoLocal), resultado, activa)))
@@ -8391,6 +8404,483 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return Object.assign({}, estado, { datos: Object.assign({}, estado.datos, { PE: Object.assign({}, estado.datos.PE, { parteA: Object.assign({}, parteA, cambios) }) }) });
     }
 
+    // PE: los objetivos finales, su alineamiento con los objetivos generales y la hoja final, funciones puras y modelos de las pantallas (Construction II, decimotercer bloque; CD140 a CD148).
+    // Cada función devuelve un estado nuevo que comparte por referencia lo que no cambia, o el mismo objeto cuando no hay nada que cambiar, y ninguna lanza con ninguna entrada; ninguna toca el DOM, el almacenamiento
+    // ni la variable global estado (sus parámetros se llaman igual y la sombrean) y ninguna modifica sus argumentos. Los modelos no recalculan el "¿ALINEADO?" ni el estado de la hoja final: los leen de resultado.finales y de resultado.estadoFinal.
+    // Todas recorren las listas guardadas con un for de índice; solo finalesDeParteAPE llama al Motor.
+    // PE: los textos de A11. Son del libro los tres títulos, "¿ALINEADO?", "Alinear", "Todos", "Ningunos" y "Listo para Operativizar el Plan Estratégico"; todo lo demás es de diseño [VERIFICAR].
+    const TEXTOS_FINALES_PE = Object.freeze({
+      tituloLista: 'Objetivos Estratégicos alineados a la Misión y Visión',
+      tituloAlineamiento: 'Objetivos Estratégicos Finales y su alineamiento con los Objetivos Generales',
+      tituloAlinear: 'Alinear Objetivos Estratégicos con los Objetivos Generales',
+      tituloHoja: 'Hoja final',
+      columnaNumero: 'N°',
+      columnaFinal: 'Objetivo Estratégico Final',
+      columnaOrigen: 'Origen',
+      columnaAlineado: '¿ALINEADO?',
+      columnaAcciones: 'Acciones',
+      cuenta: 'Objetivos finales: ',
+      sinFinales: 'No hay objetivos finales. Alinee objetivos estratégicos con la misión y la visión, o responda SÍ a algún ADN.',
+      alinear: 'Alinear',
+      si: 'SÍ',
+      no: 'NO',
+      estado: '¿ALINEADO?: ',
+      todos: 'Todos',
+      ningunos: 'Ningunos',
+      volver: 'Volver',
+      sinGenerales: 'No hay objetivos generales. Escríbalos en la etapa Objetivos Generales.',
+      hojaSinFinales: 'Todavía no hay objetivos finales.',
+      listo: 'Listo para Operativizar el Plan Estratégico'
+    });
+    // PE: el nombre de cada origen de un final, con la clave que entrega calcularFinales (de diseño [VERIFICAR]).
+    const ORIGENES_FINALES_PE = Object.freeze({ objetivo: 'Objetivo estratégico', adnMision: 'ADN de misión', adnVision: 'ADN de visión' });
+    // PE: los tres estados de la hoja final, los de calcularEstadoFinal.
+    const ESTADOS_HOJA_FINAL_PE = Object.freeze(['sinFinales', 'conAvisos', 'listo']);
+
+    // PE: lo que entrega el Motor para esta Parte A: la misma llamada que hace evaluarPE. Es la única función de este bloque que nombra al Motor.
+    function finalesDeParteAPE(parteA) {
+      const datos = objetoPE(parteA);
+      return MotorCalculo.calcularFinales(datos.objetivosEstrategicos, { mision: datos.adnMision, vision: datos.adnVision }, datos.alineamientos, datos.objetivosGenerales, datos.alineamientosGenerales);
+    }
+
+    // PE: la posición, desde 0, del primer final cuyo id es exactamente id, y -1 si id no es un número finito o no está. El 0 y los negativos valen como ids.
+    function posicionFinalPE(finales, id) {
+      if (typeof id !== 'number' || !Number.isFinite(id)) return -1;
+      const lista = listaPE(finales);
+      for (let i = 0; i < lista.length; i++) {
+        if (objetoPE(lista[i]).id === id) return i;
+      }
+      return -1;
+    }
+
+    // PE: la propia lista de marcas de objetivos generales de un final (no una copia) si la tabla la tiene como llave propia y es un arreglo; si no, un arreglo vacío nuevo.
+    function crucesGeneralesPE(parteA, id) {
+      const tabla = objetoPE(objetoPE(parteA).alineamientosGenerales);
+      const llave = String(id);
+      if (Object.prototype.hasOwnProperty.call(tabla, llave) && Array.isArray(tabla[llave])) return tabla[llave];
+      return [];
+    }
+
+    // PE: marca o desmarca un objetivo general en un final (CD142). Solo si el final existe ahora, el objetivo general existe y la marca no estaba ya como se pide;
+    // marcar agrega el id al final, desmarcar quita todas sus apariciones y deja la llave aunque la lista quede vacía. Si no, devuelve el mismo objeto.
+    function marcarGeneralPE(estado, idFinal, idGeneral, marcada) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || typeof marcada !== 'boolean') return estado;
+      if (posicionFinalPE(finalesDeParteAPE(parteA).finales, idFinal) === -1) return estado;
+      if (!contieneIdPE(idsExistentesPE(parteA.objetivosGenerales), idGeneral)) return estado;
+      const actuales = crucesGeneralesPE(parteA, idFinal);
+      if (contieneIdPE(actuales, idGeneral) === marcada) return estado;
+      const nuevas = [];
+      for (let i = 0; i < actuales.length; i++) {
+        if (actuales[i] !== idGeneral) nuevas.push(actuales[i]);
+      }
+      if (marcada) nuevas.push(idGeneral);
+      return estadoConParteAPE(estado, Object.assign({}, parteA, { alineamientosGenerales: tablaConLlavePE(parteA.alineamientosGenerales, String(idFinal), nuevas) }));
+    }
+
+    // PE: "Todos" y "Ningunos" en un final (CD142). "Todos" deja primero lo que ya estaba y agrega al final, en el orden de la lista, los objetivos generales que existen y faltan;
+    // "Ningunos" quita solo los que existen y conserva las marcas ocultas. Si no cambia nada, devuelve el mismo objeto.
+    function marcarTodosGeneralPE(estado, idFinal, marcar) {
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (parteA === null || typeof marcar !== 'boolean') return estado;
+      if (posicionFinalPE(finalesDeParteAPE(parteA).finales, idFinal) === -1) return estado;
+      const existentes = idsExistentesPE(parteA.objetivosGenerales);
+      const actuales = crucesGeneralesPE(parteA, idFinal);
+      const nuevas = [];
+      for (let i = 0; i < actuales.length; i++) {
+        if (marcar || !contieneIdPE(existentes, actuales[i])) nuevas.push(actuales[i]);
+      }
+      if (marcar) {
+        for (let j = 0; j < existentes.length; j++) {
+          if (!contieneIdPE(nuevas, existentes[j])) nuevas.push(existentes[j]);
+        }
+      }
+      if (nuevas.length === actuales.length) return estado;
+      return estadoConParteAPE(estado, Object.assign({}, parteA, { alineamientosGenerales: tablaConLlavePE(parteA.alineamientosGenerales, String(idFinal), nuevas) }));
+    }
+
+    // PE: la lista de finales de resultado.finales, o un arreglo vacío si no hay un arreglo.
+    function listaFinalesPE(resultado) {
+      return listaPE(objetoPE(objetoPE(resultado).finales).finales);
+    }
+
+    // PE: valor si es un número entero mayor o igual que 0, y 0 en cualquier otro caso.
+    function enteroNoNegativoPE(valor) {
+      return typeof valor === 'number' && Number.isInteger(valor) && valor >= 0 ? valor : 0;
+    }
+
+    // PE: el origen de un final como se muestra, por ejemplo "ADN de misión 3": vacío si el origen no es uno de los tres o el número no es un entero mayor o igual que 1.
+    function textoOrigenFinalPE(origen, numero) {
+      if (typeof origen !== 'string' || !Object.prototype.hasOwnProperty.call(ORIGENES_FINALES_PE, origen)) return '';
+      if (typeof numero !== 'number' || !Number.isInteger(numero) || numero < 1) return '';
+      return ORIGENES_FINALES_PE[origen] + ' ' + numero;
+    }
+
+    // PE: el renglón plano de un final en la posición k de la lista de finales. El "¿ALINEADO?" es solo true; el botón "Alinear" exige un id numérico finito. Tolera cualquier entrada.
+    function filaFinalPE(final, k) {
+      const dato = objetoPE(final);
+      const texto = typeof dato.texto === 'string' ? dato.texto : '';
+      const id = idFinitoPE(dato);
+      const alineado = dato.alineado === true;
+      return {
+        numero: k + 1,
+        id,
+        texto,
+        textoMostrado: tieneDescripcion(texto) ? texto : TEXTOS_LISTA_PE.sinDescripcion,
+        textoOrigen: textoOrigenFinalPE(dato.origen, dato.numero),
+        alineado,
+        textoAlineado: alineado ? TEXTOS_FINALES_PE.si : TEXTOS_FINALES_PE.no,
+        puedeAlinear: id !== null
+      };
+    }
+
+    // PE: de los renglones, el número y el texto mostrado de los que no están alineados, en su orden.
+    function sueltosDeRenglonesPE(renglones) {
+      const lista = listaPE(renglones);
+      const sueltos = [];
+      for (let i = 0; i < lista.length; i++) {
+        const renglon = objetoPE(lista[i]);
+        if (renglon.alineado !== true) sueltos.push({ numero: renglon.numero, texto: renglon.textoMostrado });
+      }
+      return sueltos;
+    }
+
+    // PE: las partes "3. texto" de los sueltos, unidas por "; ". Sin sueltos devuelve un texto vacío.
+    function partesSueltosPE(sueltos) {
+      const lista = listaPE(sueltos);
+      const partes = [];
+      for (let i = 0; i < lista.length; i++) {
+        const suelto = objetoPE(lista[i]);
+        partes.push(String(suelto.numero) + '. ' + (typeof suelto.texto === 'string' ? suelto.texto : ''));
+      }
+      return partes.join('; ');
+    }
+
+    // PE: el aviso de los finales sueltos de la hoja de alineamiento, en singular o en plural; vacío si no hay ninguno.
+    function textoSueltosPE(sueltos) {
+      const lista = listaPE(sueltos);
+      if (lista.length === 0) return '';
+      if (lista.length === 1) return 'Hay 1 final suelto: ' + partesSueltosPE(lista) + '.';
+      return 'Hay ' + lista.length + ' finales sueltos: ' + partesSueltosPE(lista) + '.';
+    }
+
+    // PE: el texto de la hoja final con avisos: cuántos finales y cuántos sueltos, en singular o en plural, y los sueltos nombrados.
+    function textoHojaConAvisosPE(finales, sueltos, nombres) {
+      const f = enteroNoNegativoPE(finales);
+      const s = enteroNoNegativoPE(sueltos);
+      return 'Hay ' + f + (f === 1 ? ' final' : ' finales') + ' y ' + s + (s === 1 ? ' está suelto' : ' están sueltos') + ': ' + partesSueltosPE(nombres) + '.';
+    }
+
+    // PE: el modelo plano de la lista de finales de A11 (CD143): el título, la cuenta, el aviso si no hay finales y un renglón por final con los avisos de su posición. No recorta (CD146).
+    function modeloFinalesPE(resultado) {
+      const lista = listaFinalesPE(resultado);
+      const avisos = listaPE(objetoPE(objetoPE(resultado).advertencias).finales);
+      const renglones = [];
+      for (let k = 0; k < lista.length; k++) {
+        const renglon = filaFinalPE(lista[k], k);
+        const delRenglon = [];
+        for (let a = 0; a < avisos.length; a++) {
+          const aviso = objetoPE(avisos[a]);
+          if (aviso.indice === k) delRenglon.push({ nivel: aviso.nivel, texto: textoAvisoObjetivoPE(aviso) });
+        }
+        renglon.avisos = delRenglon;
+        renglones.push(renglon);
+      }
+      return {
+        titulo: TEXTOS_FINALES_PE.tituloLista,
+        cuenta: lista.length,
+        textoCuenta: TEXTOS_FINALES_PE.cuenta + lista.length,
+        vacia: lista.length === 0,
+        avisoVacia: lista.length === 0 ? TEXTOS_FINALES_PE.sinFinales : '',
+        renglones
+      };
+    }
+
+    // PE: el modelo plano de la hoja de alineamiento de A11 (CD141 y CD143): un renglón por final con su "¿ALINEADO?", el aviso de los sueltos y el de sin objetivos generales.
+    function modeloAlineamientoFinalesPE(parteA, resultado) {
+      const lista = listaFinalesPE(resultado);
+      const renglones = [];
+      for (let k = 0; k < lista.length; k++) renglones.push(filaFinalPE(lista[k], k));
+      const sueltos = sueltosDeRenglonesPE(renglones);
+      const sinGenerales = idsExistentesPE(objetoPE(parteA).objetivosGenerales).length === 0;
+      return {
+        titulo: TEXTOS_FINALES_PE.tituloAlineamiento,
+        cuenta: lista.length,
+        vacia: lista.length === 0,
+        avisoVacia: lista.length === 0 ? TEXTOS_FINALES_PE.sinFinales : '',
+        sinGenerales,
+        avisoSinGenerales: sinGenerales ? TEXTOS_FINALES_PE.sinGenerales : '',
+        sueltos: sueltos.length,
+        avisoSueltos: textoSueltosPE(sueltos),
+        renglones
+      };
+    }
+
+    // PE: el modelo plano de la pantalla de alineamiento de un final (CD141 y CD143): null si idFinal no es el id de un final que existe ahora; si no, el final con su "¿ALINEADO?" y
+    // una casilla por objetivo general con su marca. El número es la posición del final en la lista de finales.
+    function modeloAlinearFinalPE(parteA, resultado, idFinal) {
+      const datos = objetoPE(parteA);
+      const lista = listaFinalesPE(resultado);
+      const posicion = posicionFinalPE(lista, idFinal);
+      if (posicion === -1) return null;
+      const fila = filaFinalPE(lista[posicion], posicion);
+      const marcas = crucesGeneralesPE(datos, idFinal);
+      const objetivosGenerales = listaPE(datos.objetivosGenerales);
+      const generales = [];
+      for (let g = 0; g < objetivosGenerales.length; g++) {
+        const general = objetoPE(objetivosGenerales[g]);
+        const id = idFinitoPE(general);
+        const texto = typeof general.texto === 'string' ? general.texto : '';
+        generales.push({
+          numero: g + 1,
+          id,
+          texto,
+          textoMostrado: tieneDescripcion(texto) ? texto : TEXTOS_LISTA_PE.sinDescripcion,
+          marcada: id !== null && contieneIdPE(marcas, id),
+          puedeMarcar: id !== null
+        });
+      }
+      const sinGenerales = idsExistentesPE(objetivosGenerales).length === 0;
+      return {
+        id: idFinal,
+        numero: fila.numero,
+        texto: fila.texto,
+        textoMostrado: fila.textoMostrado,
+        textoOrigen: fila.textoOrigen,
+        alineado: fila.alineado,
+        textoAlineado: TEXTOS_FINALES_PE.estado + fila.textoAlineado,
+        sinGenerales,
+        avisoSinGenerales: sinGenerales ? TEXTOS_FINALES_PE.sinGenerales : '',
+        generales
+      };
+    }
+
+    // PE: el modelo plano de la hoja final (CD144): el estado lo entrega calcularEstadoFinal en resultado.estadoFinal; la hoja no recalcula ni bloquea nada. "Listo" solo con el estado listo.
+    function modeloHojaFinalPE(resultado) {
+      const dato = objetoPE(objetoPE(resultado).estadoFinal);
+      let estado = 'sinFinales';
+      for (let i = 0; i < ESTADOS_HOJA_FINAL_PE.length; i++) {
+        if (ESTADOS_HOJA_FINAL_PE[i] === dato.estado) estado = ESTADOS_HOJA_FINAL_PE[i];
+      }
+      const finales = enteroNoNegativoPE(dato.finales);
+      const sueltos = enteroNoNegativoPE(dato.sueltos);
+      const lista = listaFinalesPE(resultado);
+      const renglones = [];
+      for (let k = 0; k < lista.length; k++) renglones.push(filaFinalPE(lista[k], k));
+      let texto = TEXTOS_FINALES_PE.hojaSinFinales;
+      if (estado === 'conAvisos') texto = textoHojaConAvisosPE(finales, sueltos, sueltosDeRenglonesPE(renglones));
+      else if (estado === 'listo') texto = TEXTOS_FINALES_PE.listo;
+      return {
+        titulo: TEXTOS_FINALES_PE.tituloHoja,
+        estado,
+        texto,
+        listo: estado === 'listo',
+        textoCuenta: TEXTOS_FINALES_PE.cuenta + finales
+      };
+    }
+
+    // PE: los objetivos finales de A11, la Vista: las tres hojas de la etapa, la pantalla de alineamiento de un final, su sincronización en el lugar y las acciones (Construction II, decimotercer bloque; CD141, CD143 a CD145).
+    // La etapa A11 muestra la lista de finales, la hoja de alineamiento y la hoja final, una debajo de la otra o, si alineacionFinalAbiertaPE tiene el id de un final que existe ahora, la pantalla de alineamiento de ese final
+    // en lugar de las tres. Marcar una casilla guarda y recalcula sin redibujar, de modo que el foco no se pierde; "Alinear" y "Volver" sí redibujan y el foco no se restituye (letra (as) del punto 33).
+    // "Todos" y "Ningunos" guardan y dejan las casillas al día en el lugar. La Vista no recorta la lista de finales (CD146).
+    let alineacionFinalAbiertaPE = null;
+
+    // PE: la lista de finales de A11 (PA.28): el título, la cuenta, el aviso si no hay finales y una tabla de solo lectura con el número, el texto con sus avisos y el origen de cada final.
+    // El modelo es el de modeloFinalesPE.
+    function pantallaFinalesPE(modelo) {
+      const filas = [];
+      for (let i = 0; i < modelo.renglones.length; i++) {
+        const renglon = modelo.renglones[i];
+        filas.push(el('tr', { clase: 'pe-fila', 'data-indice': i }, [
+          el('td', { clase: 'pe-celda-numero', texto: String(renglon.numero) }),
+          el('td', { clase: 'pe-celda-objetivo' }, [
+            el('span', { clase: 'pe-final-texto', texto: renglon.textoMostrado }),
+            el('div', { clase: 'pe-avisos-final' }, nodosAvisosPE(renglon.avisos))
+          ]),
+          el('td', { clase: 'pe-celda-origen', texto: renglon.textoOrigen })
+        ]));
+      }
+      return el('div', { clase: 'pe-pantalla pe-finales', 'data-pe-pantalla': 'finales' }, [
+        el('h3', { texto: modelo.titulo }),
+        el('p', { clase: 'pe-finales-cuenta', texto: modelo.textoCuenta }),
+        modelo.vacia === true ? el('p', { clase: 'pe-aviso pe-finales-vacia', 'data-nivel': 'advertencia', texto: modelo.avisoVacia }) : null,
+        el('div', { clase: 'contenedor-tabla' }, [
+          el('table', { clase: 'pe-tabla' }, [
+            el('thead', {}, [
+              el('tr', {}, [
+                el('th', { texto: TEXTOS_FINALES_PE.columnaNumero }),
+                el('th', { texto: TEXTOS_FINALES_PE.columnaFinal }),
+                el('th', { texto: TEXTOS_FINALES_PE.columnaOrigen })
+              ])
+            ]),
+            el('tbody', {}, filas)
+          ])
+        ])
+      ]);
+    }
+
+    // PE: la hoja de alineamiento de A11 (PA.29): el título, los avisos de sin finales, de sin objetivos generales y de finales sueltos, y una tabla con una fila por final (número, texto,
+    // "¿ALINEADO?" y "Alinear"). El modelo es el de modeloAlineamientoFinalesPE.
+    function pantallaAlineamientoFinalesPE(modelo) {
+      const filas = [];
+      for (let i = 0; i < modelo.renglones.length; i++) {
+        const renglon = modelo.renglones[i];
+        filas.push(el('tr', { clase: 'pe-fila', 'data-indice': i }, [
+          el('td', { clase: 'pe-celda-numero', texto: String(renglon.numero) }),
+          el('td', { clase: 'pe-celda-objetivo', texto: renglon.textoMostrado }),
+          el('td', { clase: 'pe-celda-alineado', 'data-alineado': renglon.alineado === true ? 'true' : 'false', texto: renglon.textoAlineado }),
+          el('td', {}, [
+            el('button', {
+              type: 'button', 'data-accion': 'alinearFinalPE', 'data-final': renglon.id, disabled: !renglon.puedeAlinear,
+              'aria-label': 'Alinear el objetivo estratégico final ' + renglon.numero, texto: TEXTOS_FINALES_PE.alinear
+            })
+          ])
+        ]));
+      }
+      return el('div', { clase: 'pe-pantalla pe-alineamiento-finales', 'data-pe-pantalla': 'alineamiento-finales' }, [
+        el('h3', { texto: modelo.titulo }),
+        modelo.vacia === true ? el('p', { clase: 'pe-aviso pe-alineamiento-vacia', 'data-nivel': 'advertencia', texto: modelo.avisoVacia }) : null,
+        modelo.sinGenerales === true ? el('p', { clase: 'pe-aviso pe-alineamiento-sin-generales', 'data-nivel': 'advertencia', texto: modelo.avisoSinGenerales }) : null,
+        modelo.sueltos > 0 ? el('p', { clase: 'pe-aviso pe-alineamiento-sueltos', 'data-nivel': 'advertencia', texto: modelo.avisoSueltos }) : null,
+        el('div', { clase: 'contenedor-tabla' }, [
+          el('table', { clase: 'pe-tabla' }, [
+            el('thead', {}, [
+              el('tr', {}, [
+                el('th', { texto: TEXTOS_FINALES_PE.columnaNumero }),
+                el('th', { texto: TEXTOS_FINALES_PE.columnaFinal }),
+                el('th', { texto: TEXTOS_FINALES_PE.columnaAlineado }),
+                el('th', { texto: TEXTOS_FINALES_PE.columnaAcciones })
+              ])
+            ]),
+            el('tbody', {}, filas)
+          ])
+        ])
+      ]);
+    }
+
+    // PE: la hoja final de A11 (PA.33): el título, la cuenta y el texto del estado. No tiene campos ni botones y no bloquea nada. El modelo es el de modeloHojaFinalPE.
+    function pantallaHojaFinalPE(modelo) {
+      return el('div', { clase: 'pe-pantalla pe-hoja-final', 'data-pe-pantalla': 'hoja-final', 'data-estado': modelo.estado }, [
+        el('h3', { texto: modelo.titulo }),
+        el('p', { clase: 'pe-hoja-final-cuenta', texto: modelo.textoCuenta }),
+        el('p', { clase: 'pe-hoja-final-texto', 'data-nivel': modelo.listo === true ? 'ok' : 'advertencia', texto: modelo.texto })
+      ]);
+    }
+
+    // PE: la pantalla de alineamiento de un final (PA.29 y PA.30): el título, el origen, el número y el texto del final, la línea "¿ALINEADO?: SÍ" o "NO", "Todos", "Ningunos" y "Volver",
+    // y una casilla por objetivo general. La casilla se marca con la propiedad checked, no con el atributo. El modelo es el de modeloAlinearFinalPE.
+    function pantallaAlinearFinalPE(modelo) {
+      const casillas = [];
+      for (let g = 0; g < modelo.generales.length; g++) {
+        const general = modelo.generales[g];
+        const casilla = el('input', { clase: 'pe-final-casilla', type: 'checkbox', 'data-pe-final': modelo.id, 'data-general': general.id, disabled: !general.puedeMarcar });
+        casilla.checked = general.marcada;
+        casillas.push(el('label', { clase: 'pe-final-general' }, [
+          casilla,
+          el('span', { clase: 'pe-final-numero-general', texto: String(general.numero) }),
+          el('span', { clase: 'pe-final-descripcion', texto: general.textoMostrado })
+        ]));
+      }
+      return el('div', { clase: 'pe-pantalla pe-alinear-final', 'data-pe-pantalla': 'alinear-final', 'data-final': modelo.id }, [
+        el('h3', { texto: TEXTOS_FINALES_PE.tituloAlinear }),
+        el('p', { clase: 'pe-final-identificacion' }, [
+          el('span', { clase: 'pe-final-etiqueta', texto: modelo.textoOrigen }),
+          el('span', { clase: 'pe-final-numero', texto: String(modelo.numero) }),
+          el('span', { clase: 'pe-final-texto', texto: modelo.textoMostrado })
+        ]),
+        el('p', { clase: 'pe-final-estado', texto: modelo.textoAlineado }),
+        el('div', { clase: 'pe-acciones' }, [
+          el('button', { type: 'button', 'data-accion': 'todosFinalPE', 'data-final': modelo.id, texto: TEXTOS_FINALES_PE.todos }),
+          el('button', { type: 'button', 'data-accion': 'ningunosFinalPE', 'data-final': modelo.id, texto: TEXTOS_FINALES_PE.ningunos }),
+          el('button', { type: 'button', 'data-accion': 'volverFinalPE', texto: TEXTOS_FINALES_PE.volver })
+        ]),
+        modelo.sinGenerales === true ? el('p', { clase: 'pe-aviso pe-final-sin-generales', 'data-nivel': 'advertencia', texto: modelo.avisoSinGenerales }) : null,
+        el('div', { clase: 'pe-final-generales', 'data-columna': 'generales' }, casillas)
+      ]);
+    }
+
+    // PE: el cuerpo de la etapa A11 (CD141). Con otra etapa devuelve un arreglo vacío; con la 11, la pantalla de alineamiento si alineacionAbierta es el id de un final que existe ahora y,
+    // si no, las tres hojas. Devuelve siempre un arreglo y no lanza con ninguna entrada.
+    function formularioFinalesPE(parteA, resultado, etapa, alineacionAbierta) {
+      if (etapa !== 11) return [];
+      const hoja = modeloAlinearFinalPE(parteA, resultado, alineacionAbierta);
+      if (hoja !== null) return [pantallaAlinearFinalPE(hoja)];
+      return [pantallaFinalesPE(modeloFinalesPE(resultado)), pantallaAlineamientoFinalesPE(modeloAlineamientoFinalesPE(parteA, resultado)), pantallaHojaFinalPE(modeloHojaFinalPE(resultado))];
+    }
+
+    // PE: deja al día, sin crear, quitar ni reemplazar ningún nodo, la pantalla de alineamiento de un final de la raíz si es la del final del modelo: el origen, el número, el texto, el
+    // "¿ALINEADO?" y, por objetivo general, su número, su descripción y las propiedades checked y disabled de su casilla (CD145). No usa el atributo checked y no lanza con una raíz ni un modelo dañados.
+    function sincronizarAlinearFinalPE(raiz, modelo) {
+      if (modelo === null || typeof modelo !== 'object' || !Array.isArray(modelo.generales)) return;
+      const pantalla = pantallaDePE(raiz, 'alinear-final');
+      if (pantalla === null || pantalla.getAttribute('data-final') !== String(modelo.id)) return;
+      const poner = (nodo, texto) => {
+        if (nodo !== null && nodo !== undefined) nodo.textContent = typeof texto === 'string' ? texto : '';
+      };
+      poner(pantalla.querySelector('.pe-final-etiqueta'), modelo.textoOrigen);
+      poner(pantalla.querySelector('.pe-final-numero'), String(modelo.numero));
+      poner(pantalla.querySelector('.pe-final-texto'), modelo.textoMostrado);
+      poner(pantalla.querySelector('.pe-final-estado'), modelo.textoAlineado);
+      const nodos = pantalla.querySelectorAll('.pe-final-general');
+      if (nodos === null || nodos === undefined) return;
+      for (let g = 0; g < nodos.length && g < modelo.generales.length; g++) {
+        const nodo = nodos[g];
+        if (nodo === null || nodo === undefined || typeof nodo.querySelector !== 'function') continue;
+        const general = objetoPE(modelo.generales[g]);
+        poner(nodo.querySelector('.pe-final-numero-general'), String(general.numero));
+        poner(nodo.querySelector('.pe-final-descripcion'), general.textoMostrado);
+        const casilla = nodo.querySelector('.pe-final-casilla');
+        if (casilla !== null && casilla !== undefined) {
+          casilla.checked = general.marcada === true;
+          casilla.disabled = general.puedeMarcar !== true;
+        }
+      }
+    }
+
+    // PE: la sincronización de la etapa A11: no hace nada fuera de ella ni sin un final abierto que exista ahora. Las tres hojas no cambian mientras la pantalla de alineamiento está a la vista.
+    function sincronizarEtapaFinalesPE(raiz, estado, resultado) {
+      if (etapaActivaPE(estado) !== 11) return;
+      const alinear = modeloAlinearFinalPE(parteADeEstadoPE(estado), resultado, alineacionFinalAbiertaPE);
+      if (alinear !== null) sincronizarAlinearFinalPE(raiz, alinear);
+    }
+
+    // PE: abre la pantalla de alineamiento de un final (CD141). Solo si el texto es el id de un final que existe ahora; la pantalla abierta es estado de pantalla y no se guarda.
+    function abrirAlinearFinalPE(texto) {
+      const id = idDeTextoPE(texto);
+      const parteA = parteAValidaDeEstadoPE(estado);
+      if (id === null || parteA === null || posicionFinalPE(finalesDeParteAPE(parteA).finales, id) === -1) return;
+      alineacionFinalAbiertaPE = id;
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: cierra la pantalla de alineamiento y vuelve a las tres hojas. Las marcas ya estaban guardadas, así que no guarda.
+    function cerrarAlinearFinalPE() {
+      alineacionFinalAbiertaPE = null;
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // PE: marca o desmarca una casilla de un objetivo general, en change y en input (CD145). Si cambia el estado guarda y recalcula, sin redibujar ni pedir confirmación; un segundo
+    // evento idéntico ya no cambia nada.
+    function alMarcarFinalPE(objetivo) {
+      const nuevo = marcarGeneralPE(estado, idDeTextoPE(objetivo.dataset.peFinal), idDeTextoPE(objetivo.dataset.general), objetivo.checked === true);
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
+    // PE: "Todos" y "Ningunos" en la pantalla de alineamiento abierta (CD142 y CD145). Si cambia el estado guarda y recalcula; las casillas quedan al día en el lugar.
+    function ejecutarAccionFinalPE(accion, datos) {
+      if (accion !== 'todosFinalPE' && accion !== 'ningunosFinalPE') return;
+      const nuevo = marcarTodosGeneralPE(estado, idDeTextoPE(objetoPE(datos).final), accion === 'todosFinalPE');
+      if (nuevo === estado) return;
+      estado = nuevo;
+      guardarEstado(estado);
+      actualizarMatriz('PE');
+    }
+
     // La Vista es el único orquestador: llama a los otros cinco objetos.
     const Vista = {
       renderFormulario(matriz) {
@@ -8464,6 +8954,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           }
           if (evento.type === 'change' && objetivo.dataset.cronograma === 'iniciativa') {
             elegirIniciativaCronogramaPI(objetivo.value);
+            return;
+          }
+          if (objetivo.dataset.peFinal) {
+            alMarcarFinalPE(objetivo);
             return;
           }
           if (objetivo.dataset.peAdn) {
@@ -8603,6 +9097,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'agregarAvance':
           case 'quitarAvance':
             ejecutarAccionSeguimientoPI(boton.dataset.accion);
+            break;
+          case 'alinearFinalPE':
+            abrirAlinearFinalPE(boton.dataset.final);
+            break;
+          case 'volverFinalPE':
+            cerrarAlinearFinalPE();
+            break;
+          case 'todosFinalPE':
+          case 'ningunosFinalPE':
+            ejecutarAccionFinalPE(boton.dataset.accion, boton.dataset);
             break;
           case 'agregarAdnPE':
           case 'quitarAdnPE':

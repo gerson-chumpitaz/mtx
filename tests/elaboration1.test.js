@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -10153,7 +10153,7 @@ prueba('X.102', 'quitarElemento, pureza y bordes: entrada congelada, objetos nue
   exactoPI(esperar, TIPOS.every((tipo) => cuentaPorTipo[tipo] >= 300), true, '(h) al menos 300 casos por tipo');
   // (i) Escaneo del código nuevo de quitarElemento y sus ayudantes (sin las líneas de comentario).
   const inicio = html.indexOf('    // PE: quitarElemento (Construction II, quinto bloque');
-  const fin = html.indexOf('    // La Vista es el único orquestador');
+  const fin = html.indexOf('    // PE: los objetivos finales, su alineamiento con los objetivos generales y la hoja final, funciones puras');
   exactoPI(esperar, [inicio > 0, fin > inicio], [true, true], '(i) se encontraron los marcadores');
   const codigo = html.slice(inicio, fin).split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
   ['document', 'localStorage', 'Persistencia', 'MotorCalculo', 'Validador', 'Vista', 'Math.random', 'Date', 'this', '.sort(', '.reverse(', '.splice(', 'toLocale'].forEach((prohibido) => {
@@ -11145,8 +11145,8 @@ prueba('X.112', 'formularioPE, evaluarMatriz y actualizarMatriz con PE y el clic
   exactoPI(esperar, [rico[0].className, botonesDe(rico[0]).length], ['recorrido-pe', 11], '(a) el primero es el recorrido con once botones');
   exactoPI(esperar, botonesDe(rico[0]).map((b) => b.atributos['data-estado']), ['conDatos', 'conDatos', 'conDatos', 'conDatos', 'conDatos', 'conDatos', 'conDatos', 'conDatos', 'conDatos', 'conDatos', 'conAvisos'], '(a) con la rica A1 a A10 con datos y A11 con avisos');
   exactoPI(esperar, botonesDe(rico[0]).map((b) => b.atributos['aria-current']), ['false', 'false', 'false', 'false', 'false', 'false', 'false', 'false', 'false', 'false', 'true'], '(a) con la rica solo la A11 es la actual');
-  exactoPI(esperar, [rico[1].etiqueta, rico[1].className, JSON.stringify(rico[1].atributos), rico[1].hijos.length], ['div', 'etapa-pe-cuerpo', '{"data-etapa-activa":"11"}', 1], '(a) el cuerpo con la etapa activa 11');
-  exactoPI(esperar, [rico[1].hijos[0].etiqueta, rico[1].hijos[0].className, rico[1].hijos[0].textContent], ['p', 'pendiente', app.TEXTO_ETAPA_SIN_PANTALLA_PE], '(a) el único hijo es el párrafo pendiente con el texto de CD71');
+  exactoPI(esperar, [rico[1].etiqueta, rico[1].className, JSON.stringify(rico[1].atributos), rico[1].hijos.length], ['div', 'etapa-pe-cuerpo', '{"data-etapa-activa":"11"}', 3], '(a) el cuerpo con la etapa activa 11');
+  exactoPI(esperar, rico[1].hijos.map((h) => h.atributos['data-pe-pantalla']), ['finales', 'alineamiento-finales', 'hoja-final'], '(a) los tres hijos son las tres hojas de A11 (CD141)');
   const vacio = app.formularioPE(app.peVacio());
   exactoPI(esperar, [botonesDe(vacio[0]).map((b) => b.atributos['data-estado']).join(), vacio[1].atributos['data-etapa-activa']], ['vacia,vacia,vacia,vacia,vacia,vacia,vacia,vacia,vacia,vacia,vacia', '1'], '(a) con peVacio los once botones están vacíos y la activa es 1');
   [0, 12, 2.5, '3', null].forEach((valor) => {
@@ -11890,10 +11890,10 @@ prueba('X.120', 'El árbol de A1 y de A2 con un DOM simulado (CD77 a CD79)', (es
   exactoPI(esperar, [c2.hijos.length, c2.hijos[0].atributos['data-pe-pantalla']], [1, 'identidad'], '(f) con etapaActiva 2 el cuerpo tiene la pantalla de A2');
   [11].forEach((n) => {
     const c = cuerpoDe(conParteA((pa) => { pa.etapaActiva = n; }));
-    exactoPI(esperar, [c.hijos.length, c.hijos[0].etiqueta, c.hijos[0].className, c.hijos[0].textContent], [1, 'p', 'pendiente', app.TEXTO_ETAPA_SIN_PANTALLA_PE], '(f) con etapaActiva ' + n + ' el único hijo es el párrafo pendiente');
+    exactoPI(esperar, [c.hijos.length, c.hijos.map((h) => h.atributos['data-pe-pantalla'])], [3, ['finales', 'alineamiento-finales', 'hoja-final']], '(f) con etapaActiva ' + n + ' los tres hijos son las tres hojas de A11');
   });
   const cRica = cuerpoDe(parteARicaPE());
-  exactoPI(esperar, [cRica.hijos.length, cRica.hijos[0].className, cRica.hijos[0].textContent], [1, 'pendiente', app.TEXTO_ETAPA_SIN_PANTALLA_PE], '(f) con la rica (etapa 11) el único hijo es el párrafo pendiente');
+  exactoPI(esperar, [cRica.hijos.length, cRica.hijos.map((h) => h.atributos['data-pe-pantalla'])], [3, ['finales', 'alineamiento-finales', 'hoja-final']], '(f) con la rica (etapa 11) los tres hijos son las tres hojas de A11');
   const formularioLimpio = app.formularioPE({ parteA: estadoLimpioPE().datos.PE.parteA });
   exactoPI(esperar, [formularioLimpio[0].className, formularioLimpio[0].querySelectorAll('[data-etapa]').length], ['recorrido-pe', 11], '(f) el primer nodo sigue siendo el recorrido con once botones');
   // (g) sincronizarIdentidadPE.
@@ -12219,7 +12219,7 @@ prueba('X.123', 'Anclas del código y del CSS de A1 y A2 y líneas existentes ca
   const comentarioNuevo = '    // ni reemplazar ningún nodo. Ningún botón se deshabilita (D8). formularioPE devuelve el recorrido y, debajo, la pantalla de A1 o de A2, o el texto de las etapas sin pantalla.';
   const lineasFormulario = [
     '      const resultado = evaluarPE(estadoLocal);',
-    "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);",
+    "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : activa === 11 ? formularioFinalesPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionFinalAbiertaPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);",
     '      return ['
   ].join('\n');
   const lineasCambiadas = [
@@ -13085,7 +13085,7 @@ prueba('X.132', 'El árbol de A3 y A4 con un DOM simulado (CD88)', (esperar) => 
   });
   [11].forEach((etapa) => {
     const f = cuerpoDe(etapa);
-    exactoPI(esperar, [f[1].hijos.length, f[1].hijos[0].etiqueta, f[1].hijos[0].className, f[1].hijos[0].textContent], [1, 'p', 'pendiente', app8.TEXTO_ETAPA_SIN_PANTALLA_PE], '(e) con la etapa ' + etapa + ' el único hijo es el párrafo pendiente');
+    exactoPI(esperar, [f[1].hijos.length, f[1].hijos.map((h) => h.atributos['data-pe-pantalla'])], [3, ['finales', 'alineamiento-finales', 'hoja-final']], '(e) con la etapa ' + etapa + ' los tres hijos son las tres hojas de A11');
   });
   // (f) formularioEvaluacion nunca lanza.
   const eF = estadoHojaPE('mision', P4PE());
@@ -13413,7 +13413,7 @@ prueba('X.134', 'Anclas del código y del CSS de A3 y A4, líneas existentes cam
   const marcaVista7 = '    // PE: A1 y A2, la Vista: las pantallas, la fecha en el lugar y las acciones (Construction II, séptimo bloque; CD79, CD80 y CD82).';
   const marcaPuro7 = '    // PE: A1 y A2, funciones puras: agregar, escribir, borrar, acción con confirmación y modelo de las pantallas (Construction II, séptimo bloque; CD77 a CD81).';
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
+  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : activa === 11 ? formularioFinalesPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionFinalAbiertaPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
   const lineaFormularioVieja = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
   const lineaIdentidad = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarIdentidadPE(seccionDe('PE'), parteADeEstadoPE(estado), evaluacion.resultado.advertencias.informacion);";
   const lineaEvaluacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));";
@@ -14465,7 +14465,7 @@ prueba('X.145', 'Anclas del código y del CSS de A5, A6 y A7, líneas existentes
   const marcaPuro9 = '    // PE: Valores, EFI y EFE, funciones puras: agregar, escribir, acción con confirmación y modelos de las pantallas y del Resumen (Construction II, noveno bloque; CD96 a CD102).';
   const marcaVista9 = '    // PE: Valores, EFI y EFE, la Vista: las pantallas, el Resumen de variables, su sincronización en el lugar y las acciones (Construction II, noveno bloque; CD98 a CD102).';
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
+  const lineaFormulario = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : activa === 11 ? formularioFinalesPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionFinalAbiertaPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
   const lineaFormularioVieja = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : [el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE })];";
   const lineaEvaluacion = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEvaluacionPE(seccionDe('PE'), modeloActivoPE(estado, evaluacion.resultado));";
   const lineaLista = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarListaPE(seccionDe('PE'), modeloActivoListaPE(estado, evaluacion.resultado));";
@@ -16196,7 +16196,7 @@ prueba('X.159', 'Los árboles de la lista de objetivos y de la hoja del FLOR con
   app11.fijarFlorAbierto(3);
   [11].forEach((etapa) => {
     const f = formularioConEtapa(pequeno, etapa);
-    exactoPI(esperar, [f.querySelectorAll('.pendiente').length, f.querySelectorAll('.pendiente')[0].textContent, pantallasDe(f).length], [1, 'Esta etapa todavía no tiene pantalla en esta versión.', 0], '(e) la etapa ' + etapa + ' conserva el texto pendiente aun con la hoja abierta');
+    exactoPI(esperar, [f.querySelectorAll('.pendiente').length, pantallasDe(f)], [0, ['finales', 'alineamiento-finales', 'hoja-final']], '(e) la etapa ' + etapa + ' muestra las tres hojas de A11 aun con la hoja abierta');
   });
   exactoPI(esperar, [pantallasDe(formularioConEtapa(pequeno, 1)), pantallasDe(formularioConEtapa(pequeno, 2))], [['objetivosGenerales'], ['identidad']], '(e) las etapas 1 y 2 conservan sus pantallas');
   app11.fijarFlorAbierto(null);
@@ -16558,7 +16558,7 @@ prueba('X.161', 'PA.23 de punta a punta por la interfaz: la hoja del Análisis F
   mE.etapa(8);
   exactoPI(esperar, [mE.nombrePantalla(), mE.pantalla().atributos['data-objetivo']], ['flor', '9'], '(e) al volver a la etapa 8 sigue la hoja');
   mE.etapa(11);
-  exactoPI(esperar, [mE.cuerpo().hijos[0].className, mE.cuerpo().hijos[0].textContent], ['pendiente', 'Esta etapa todavía no tiene pantalla en esta versión.'], '(e) la etapa 11 conserva el texto pendiente');
+  exactoPI(esperar, [mE.cuerpo().hijos.length, mE.cuerpo().hijos[0].atributos['data-pe-pantalla']], [3, 'finales'], '(e) la etapa 11 muestra la lista de finales');
   mE.etapa(8);
   mE.clic('volverFlorPE');
   exactoPI(esperar, [mE.app.leerFlorAbierto(), mE.nombrePantalla()], [null, 'objetivosEstrategicos'], '(e) "Volver" cierra la hoja');
@@ -16676,7 +16676,7 @@ prueba('X.163', 'Anclas del código y del CSS de A8 y del Análisis FLOR, la ún
   const marcaPuro11 = '    // PE: los objetivos estratégicos y el Análisis FLOR, funciones puras: agregar, escribir, acción con confirmación, marcar y modelos de las pantallas (Construction II, undécimo bloque; CD116 a CD123).';
   const marcaVista11 = '    // PE: los objetivos estratégicos y el Análisis FLOR, la Vista: la lista, la hoja, su sincronización en el lugar y las acciones (Construction II, undécimo bloque; CD117, CD118 y CD120 a CD124).';
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaCuerpo = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
+  const lineaCuerpo = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : activa === 11 ? formularioFinalesPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionFinalAbiertaPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
   const lineaPI = "        if (matriz === 'PI') sincronizarPantallaPI();";
   const lineaA8 = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaObjetivosPE(seccionDe('PE'), estado, evaluacion.resultado);";
   const lineaRecorrido = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarRecorridoPE(seccionDe('PE'), evaluacion.resultado.etapas, etapaActivaPE(estado));";
@@ -17520,15 +17520,15 @@ prueba('X.169', 'La pantalla de A9 con un DOM simulado: el árbol de las dos lis
   const pantallasDe = (nodo) => nodo.querySelectorAll('[data-pe-pantalla]').map((n) => n.atributos['data-pe-pantalla']);
   app12.fijarAlineacionAbierta(null);
   const cuerpos = [8, 9, 10, 11].map((etapa) => cuerpoConEtapa(e10, etapa));
-  exactoPI(esperar, cuerpos.map(pantallasDe), [['objetivosEstrategicos'], ['adn'], ['validacion', 'respuestas'], []], '(d) las pantallas de las etapas 8 a 11 con nada abierto');
-  exactoPI(esperar, [cuerpos.map((c) => c.querySelectorAll('.pendiente').length), cuerpos.map((c) => c.querySelectorAll('[data-pe-voto]').length)], [[0, 0, 0, 1], [0, 0, 0, 0]], '(d) los pendientes y los votos de las cuatro etapas');
+  exactoPI(esperar, cuerpos.map(pantallasDe), [['objetivosEstrategicos'], ['adn'], ['validacion', 'respuestas'], ['finales', 'alineamiento-finales', 'hoja-final']], '(d) las pantallas de las etapas 8 a 11 con nada abierto');
+  exactoPI(esperar, [cuerpos.map((c) => c.querySelectorAll('.pendiente').length), cuerpos.map((c) => c.querySelectorAll('[data-pe-voto]').length)], [[0, 0, 0, 0], [0, 0, 0, 0]], '(d) los pendientes y los votos de las cuatro etapas');
   app12.fijarAlineacionAbierta(14);
-  exactoPI(esperar, [8, 9, 10, 11].map((etapa) => pantallasDe(cuerpoConEtapa(e10, etapa))), [['objetivosEstrategicos'], ['adn'], ['alinear'], []], '(d) con el objetivo 14 abierto solo la etapa 10 trae la pantalla de alineamiento');
+  exactoPI(esperar, [8, 9, 10, 11].map((etapa) => pantallasDe(cuerpoConEtapa(e10, etapa))), [['objetivosEstrategicos'], ['adn'], ['alinear'], ['finales', 'alineamiento-finales', 'hoja-final']], '(d) con el objetivo 14 abierto solo la etapa 10 trae la pantalla de alineamiento');
   app12.fijarAlineacionAbierta(99);
   exactoPI(esperar, pantallasDe(cuerpoConEtapa(e10, 10)), ['validacion', 'respuestas'], '(d) con un objetivo abierto que no existe la etapa 10 trae las dos hojas');
   app12.fijarAlineacionAbierta(null);
   exactoPI(esperar, [1, 2].map((etapa) => pantallasDe(cuerpoConEtapa(e10, etapa))), [['objetivosGenerales'], ['identidad']], '(d) las etapas 1 y 2 siguen igual');
-  exactoPI(esperar, cuerpoConEtapa(e10, 11).querySelectorAll('.pendiente')[0].textContent, PENDIENTE, '(d) el pendiente de la etapa 11 tiene el texto de la etapa sin pantalla');
+  exactoPI(esperar, cuerpoConEtapa(e10, 11).querySelectorAll('.pendiente').length, 0, '(d) la etapa 11 ya no trae el texto de la etapa sin pantalla');
   // (e) Entradas dañadas.
   const MALAS = [undefined, null, 5, 'x', [], {}, { adnMision: 5, adnVision: 'x' }, { adnMision: [null, 5, 'a', { id: 'x', texto: 7 }, {}], adnVision: [{ id: NaN }], mision: 5, vision: { texto: {} }, objetivosEstrategicos: [null, 5, { id: 'x' }], alineamientos: 5 }];
   const RESULTADOS = [undefined, null, 5, {}, { advertencias: 5 }, { advertencias: { adnMision: [null, 5, { indice: 0 }], adnVision: 'x', respuestas: [null, { campo: 'adnMision', indice: 0 }] }, validacion: { renglones: [null, { alineado: true }], sinResponder: 'x' } }];
@@ -18051,7 +18051,7 @@ prueba('X.171', 'PA.25 de punta a punta por la interfaz: las listas de ADN de mi
   const mE = montarAdnPE(baseAdnPE((pa) => { pa.etapaActiva = 8; }));
   exactoPI(esperar, [mE.pantallas(), mE.areas().length], [['objetivosEstrategicos'], 0], '(k) la etapa 8 sigue con su pantalla');
   mE.etapa(11);
-  exactoPI(esperar, [mE.pantallas(), mE.cuerpo().querySelectorAll('.pendiente').map((n) => n.textContent)], [[], ['Esta etapa todavía no tiene pantalla en esta versión.']], '(k) la etapa 11 sigue pendiente');
+  exactoPI(esperar, [mE.pantallas(), mE.cuerpo().querySelectorAll('.pendiente').length], [['finales', 'alineamiento-finales', 'hoja-final'], 0], '(k) la etapa 11 ya tiene sus tres hojas');
   mE.etapa(9);
   exactoPI(esperar, [mE.pantallas(), mE.areas().length, mE.registro.mensajes], [['adn'], 5, []], '(k) volver a A9 dibuja los cinco ADN sin preguntar');
 });
@@ -18235,7 +18235,7 @@ prueba('X.173', 'Anclas del código y del CSS de A9 y A10, las líneas de códig
   const marcaPuro12 = "    // PE: los ADN de misión y de visión, la validación con su alineamiento y el SÍ o NO de cada ADN, funciones puras: agregar, escribir, acción con confirmación, marcar, responder y modelos de las pantallas (Construction II, duodécimo bloque; CD126 a CD136).";
   const marcaVista12 = "    // PE: los ADN, la validación con su alineamiento y el SÍ o NO de cada ADN, la Vista: las pantallas de A9 y de A10, su sincronización en el lugar y las acciones (Construction II, duodécimo bloque; CD127, CD130 y CD133 a CD135).";
   const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
-  const lineaCuerpo = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
+  const lineaCuerpo = "      const cuerpo = activa <= 2 ? formularioIdentidad(parteADeEstadoPE(estadoLocal), resultado.advertencias.informacion, activa) : activa <= 4 ? formularioEvaluacion(parteADeEstadoPE(estadoLocal), resultado, activa) : activa <= 7 ? formularioDiagnosticoPE(parteADeEstadoPE(estadoLocal), resultado, activa) : activa === 8 ? formularioObjetivosPE(parteADeEstadoPE(estadoLocal), resultado, activa, florAbiertoPE) : activa === 11 ? formularioFinalesPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionFinalAbiertaPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);";
   const lineaPI = "        if (matriz === 'PI') sincronizarPantallaPI();";
   const lineaObjetivos = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaObjetivosPE(seccionDe('PE'), estado, evaluacion.resultado);";
   const lineaAdn = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaAdnPE(seccionDe('PE'), estado, evaluacion.resultado);";
@@ -18401,6 +18401,1050 @@ prueba('X.173', 'Anclas del código y del CSS de A9 y A10, las líneas de códig
   exactoPI(esperar, cuenta('body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933;'), 1, '(k) el color del texto de la página es #1f2933');
   exactoPI(esperar, reglasCss12.join('\n').match(/#[0-9a-f]{3,6}/g), ['#f3f6f9', '#1f4e79'], '(k) los colores del CSS nuevo, en orden');
 });
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte A, decimotercer bloque: los objetivos finales de A11, su alineamiento con los objetivos generales y la hoja final (pruebas X.174 a X.183). Cargador propio: los anteriores no cambian.
+// ---------------------------------------------------------------------------
+function cargarAppFinalesPE(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, Persistencia, Vista, estadoVacio, quitarElemento, evaluarPE, formularioPE, actualizarMatriz, parteADeEstadoPE, parteAValidaDeEstadoPE, peValido, TEXTOS_LISTA_PE, TEXTO_ETAPA_SIN_PANTALLA_PE, idDeTextoPE, contieneIdPE, idsExistentesPE, idFinitoPE, textoAvisoObjetivoPE, pantallaDePE, etapaActivaPE, formularioAdnPE, TEXTOS_FINALES_PE, ORIGENES_FINALES_PE, ESTADOS_HOJA_FINAL_PE, finalesDeParteAPE, posicionFinalPE, crucesGeneralesPE, marcarGeneralPE, marcarTodosGeneralPE, listaFinalesPE, textoOrigenFinalPE, filaFinalPE, sueltosDeRenglonesPE, partesSueltosPE, textoSueltosPE, textoHojaConAvisosPE, modeloFinalesPE, modeloAlineamientoFinalesPE, modeloAlinearFinalPE, modeloHojaFinalPE, pantallaFinalesPE, pantallaAlineamientoFinalesPE, pantallaHojaFinalPE, pantallaAlinearFinalPE, formularioFinalesPE, sincronizarAlinearFinalPE, sincronizarEtapaFinalesPE, abrirAlinearFinalPE, cerrarAlinearFinalPE, alMarcarFinalPE, ejecutarAccionFinalPE, fijarEstado: (nuevo) => { estado = nuevo; }, leerEstado: () => estado, fijarAlineacionAbierta: (id) => { alineacionAbiertaPE = id; }, leerAlineacionAbierta: () => alineacionAbiertaPE, fijarAlineacionFinalAbierta: (id) => { alineacionFinalAbiertaPE = id; }, leerAlineacionFinalAbierta: () => alineacionFinalAbiertaPE, peVacio })',
+    contexto
+  );
+  return Object.assign({ contexto }, interfaz);
+}
+const app13 = cargarAppFinalesPE();
+const TRES_HOJAS_PE = ['finales', 'alineamiento-finales', 'hoja-final'];
+// El estado base de PA.28 a PA.35: el de la Historia 3 con los textos de la misión y de la visión, parado en la etapa 11.
+const baseFinalesPE = (extra) => conParteAPE(modificarPE((pa) => {
+  const base = baseH3PE();
+  pa.objetivosEstrategicos = base.objetivos;
+  pa.adnMision = base.adn.mision;
+  pa.adnVision = base.adn.vision;
+  pa.alineamientos = base.alineamientos;
+  pa.objetivosGenerales = base.generales;
+  pa.alineamientosGenerales = base.alineamientosGenerales;
+  pa.mision.texto = 'Formar profesionales competentes y comprometidos con su entorno.';
+  pa.vision.texto = 'Ser la institución de referencia de la región en 2030.';
+  pa.siguienteId = 30;
+  pa.etapaActiva = 11;
+  if (extra) extra(pa);
+}));
+const lectoraFinalesPE = (estado) => app13.evaluarPE(estado);
+const finalesDeEstadoPE = (estado) => lectoraFinalesPE(estado).finales;
+const idsFinalesPE = (estado) => finalesDeEstadoPE(estado).finales.map((f) => f.id);
+const alineadosFinalesPE = (estado) => finalesDeEstadoPE(estado).finales.map((f) => f.alineado);
+const marcasGeneralesPE = (estado, id) => estado.datos.PE.parteA.alineamientosGenerales[String(id)];
+const copiaFPE = (valor) => JSON.parse(JSON.stringify(valor));
+const congelarFPE = (valor) => {
+  if (valor !== null && typeof valor === 'object') { Object.keys(valor).forEach((k) => congelarFPE(valor[k])); Object.freeze(valor); }
+  return valor;
+};
+const hojasDeFinalesPE = (estado) => {
+  const pa = estado.datos.PE.parteA;
+  const resultado = lectoraFinalesPE(estado);
+  return { pa, resultado };
+};
+// El módulo montado en la interfaz de verdad, con un DOM simulado, un almacén y una confirmación que se contesta a mano (como montarAdnPE del bloque anterior).
+function montarFinalesPE(estadoInicial, respuesta) {
+  const almacen = crearAlmacenPE();
+  const registro = registroPE(respuesta === undefined ? true : respuesta);
+  const app = cargarAppFinalesPE({ localStorage: almacen, confirm: registro.confirmar });
+  const documento = documentoGraficoPE();
+  app.contexto.document = documento;
+  const seccion = documento.getElementById('matriz-pe');
+  const m = { app, almacen, registro, seccion };
+  m.formulario = () => seccion.querySelector('.formulario');
+  m.cuerpo = () => m.formulario().hijos[1];
+  m.pantallas = () => m.cuerpo().querySelectorAll('[data-pe-pantalla]').map((n) => n.atributos['data-pe-pantalla']);
+  m.pantalla = (nombre) => m.cuerpo().querySelectorAll('[data-pe-pantalla]').filter((n) => n.atributos['data-pe-pantalla'] === nombre)[0] || null;
+  m.boton = (accion, extra) => botonesPE(m.formulario(), accion, extra)[0];
+  m.botones = (accion, extra) => botonesPE(m.formulario(), accion, extra);
+  m.clic = (accion, extra) => clicPE(app, seccion, m.boton(accion, extra));
+  m.etapa = (n) => clicPE(app, seccion, botonesPE(m.formulario(), 'etapaPE', { 'data-etapa': String(n) })[0]);
+  m.parteA = () => app.leerEstado().datos.PE.parteA;
+  m.guardado = () => JSON.parse(almacen.datos['mtx.estado']).datos.PE.parteA;
+  m.filasLista = () => m.pantalla('finales').querySelectorAll('.pe-fila').map((f) => [f.querySelector('.pe-celda-numero').textContent, f.querySelector('.pe-final-texto').textContent, f.querySelector('.pe-celda-origen').textContent]);
+  m.filasAlineamiento = () => m.pantalla('alineamiento-finales').querySelectorAll('.pe-fila').map((f) => [f.querySelector('.pe-celda-numero').textContent, f.querySelector('.pe-celda-objetivo').textContent, f.querySelector('.pe-celda-alineado').textContent]);
+  m.sueltos = () => { const n = m.pantalla('alineamiento-finales').querySelector('.pe-alineamiento-sueltos'); return n === null ? null : n.textContent; };
+  m.hoja = () => { const p = m.pantalla('hoja-final'); return [p.atributos['data-estado'], p.querySelector('.pe-hoja-final-texto').textContent, p.querySelector('.pe-hoja-final-cuenta').textContent]; };
+  m.alinear = (id) => m.clic('alinearFinalPE', { 'data-final': String(id) });
+  m.casillas = () => seccion.querySelectorAll('.pe-final-casilla');
+  m.marcadas = () => m.casillas().map((n) => n.checked === true);
+  m.marcar = (k, marcada, tipo) => marcarCasillaPE(app, m.casillas()[k], marcada, tipo);
+  m.estadoAlinear = () => seccion.querySelector('.pe-final-estado').textContent;
+  app.fijarEstado(estadoInicial);
+  app.Vista.renderFormulario('PE');
+  app.actualizarMatriz('PE');
+  return m;
+}
+// La aplicación nueva sobre el mismo almacén: lo que ve el estudiante al recargar la página.
+const recargarFinalesPE = (m, respuesta) => {
+  const registro = registroPE(respuesta === undefined ? true : respuesta);
+  const app = cargarAppFinalesPE({ localStorage: m.almacen, confirm: registro.confirmar });
+  const documento = documentoGraficoPE();
+  app.contexto.document = documento;
+  app.fijarEstado(app.Persistencia.cargar());
+  app.Vista.renderFormulario('PE');
+  app.actualizarMatriz('PE');
+  const seccion = documento.getElementById('matriz-pe');
+  const nueva = { app, registro, seccion, almacen: m.almacen };
+  nueva.formulario = () => seccion.querySelector('.formulario');
+  nueva.cuerpo = () => nueva.formulario().hijos[1];
+  nueva.pantallas = () => nueva.cuerpo().querySelectorAll('[data-pe-pantalla]').map((n) => n.atributos['data-pe-pantalla']);
+  nueva.parteA = () => app.leerEstado().datos.PE.parteA;
+  nueva.filasLista = () => nueva.cuerpo().querySelectorAll('[data-pe-pantalla]')[0].querySelectorAll('.pe-fila').map((f) => [f.querySelector('.pe-celda-numero').textContent, f.querySelector('.pe-final-texto').textContent, f.querySelector('.pe-celda-origen').textContent]);
+  nueva.filasAlineamiento = () => nueva.cuerpo().querySelectorAll('[data-pe-pantalla]')[1].querySelectorAll('.pe-fila').map((f) => [f.querySelector('.pe-celda-numero').textContent, f.querySelector('.pe-celda-objetivo').textContent, f.querySelector('.pe-celda-alineado').textContent]);
+  return nueva;
+};
+
+prueba('X.174', 'Constantes y ayudantes de A11: los textos del libro y los de diseño, los orígenes, los estados, la posición de un final, sus marcas, el texto de origen, el de los sueltos y el de la hoja final (CD141 a CD144 y CD147)', (esperar) => {
+  const T = app13.TEXTOS_FINALES_PE;
+  // (a) Los textos del libro, literales (PA.28, PA.29 y PA.33).
+  exactoPI(esperar, [T.tituloLista, T.tituloAlineamiento, T.tituloAlinear, T.columnaAlineado, T.alinear, T.todos, T.ningunos, T.listo], ['Objetivos Estratégicos alineados a la Misión y Visión', 'Objetivos Estratégicos Finales y su alineamiento con los Objetivos Generales', 'Alinear Objetivos Estratégicos con los Objetivos Generales', '¿ALINEADO?', 'Alinear', 'Todos', 'Ningunos', 'Listo para Operativizar el Plan Estratégico'], '(a) los textos del libro');
+  // (b) Los textos de diseño [VERIFICAR] y la forma de las constantes.
+  exactoPI(esperar, Object.keys(T), ['tituloLista', 'tituloAlineamiento', 'tituloAlinear', 'tituloHoja', 'columnaNumero', 'columnaFinal', 'columnaOrigen', 'columnaAlineado', 'columnaAcciones', 'cuenta', 'sinFinales', 'alinear', 'si', 'no', 'estado', 'todos', 'ningunos', 'volver', 'sinGenerales', 'hojaSinFinales', 'listo'], '(b) las claves, en orden');
+  exactoPI(esperar, [T.tituloHoja, T.columnaNumero, T.columnaFinal, T.columnaOrigen, T.columnaAcciones, T.cuenta, T.si, T.no, T.estado, T.volver], ['Hoja final', 'N°', 'Objetivo Estratégico Final', 'Origen', 'Acciones', 'Objetivos finales: ', 'SÍ', 'NO', '¿ALINEADO?: ', 'Volver'], '(b) los textos cortos de diseño');
+  exactoPI(esperar, [T.sinFinales, T.sinGenerales, T.hojaSinFinales], ['No hay objetivos finales. Alinee objetivos estratégicos con la misión y la visión, o responda SÍ a algún ADN.', 'No hay objetivos generales. Escríbalos en la etapa Objetivos Generales.', 'Todavía no hay objetivos finales.'], '(b) los tres avisos de diseño');
+  exactoPI(esperar, [Object.isFrozen(T), Object.isFrozen(app13.ORIGENES_FINALES_PE), Object.isFrozen(app13.ESTADOS_HOJA_FINAL_PE)], [true, true, true], '(b) las tres constantes están congeladas');
+  exactoPI(esperar, [app13.ORIGENES_FINALES_PE, app13.ESTADOS_HOJA_FINAL_PE], [{ objetivo: 'Objetivo estratégico', adnMision: 'ADN de misión', adnVision: 'ADN de visión' }, ['sinFinales', 'conAvisos', 'listo']], '(b) los orígenes y los estados');
+  // (c) Los ayudantes existen y son funciones; las constantes son las que dicen.
+  ['finalesDeParteAPE', 'posicionFinalPE', 'crucesGeneralesPE', 'marcarGeneralPE', 'marcarTodosGeneralPE', 'listaFinalesPE', 'textoOrigenFinalPE', 'filaFinalPE', 'sueltosDeRenglonesPE', 'partesSueltosPE', 'textoSueltosPE', 'textoHojaConAvisosPE', 'modeloFinalesPE', 'modeloAlineamientoFinalesPE', 'modeloAlinearFinalPE', 'modeloHojaFinalPE', 'pantallaFinalesPE', 'pantallaAlineamientoFinalesPE', 'pantallaHojaFinalPE', 'pantallaAlinearFinalPE', 'formularioFinalesPE', 'sincronizarAlinearFinalPE', 'sincronizarEtapaFinalesPE', 'abrirAlinearFinalPE', 'cerrarAlinearFinalPE', 'alMarcarFinalPE', 'ejecutarAccionFinalPE'].forEach((nombre) => {
+    exactoPI(esperar, typeof app13[nombre], 'function', '(c) ' + nombre + ' es una función');
+  });
+  // (d) posicionFinalPE: la posición exacta del primer final con ese id, y -1 con cualquier otro valor.
+  const lista = [{ id: 13 }, { id: 0 }, { id: -4 }, { id: 13 }, null, 7, { id: NaN }, { id: Infinity }, { id: '5' }, {}];
+  exactoPI(esperar, [13, 0, -4, 7, 5, '13', NaN, Infinity, -Infinity, null, undefined, true, {}].map((id) => app13.posicionFinalPE(lista, id)), [0, 1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], '(d) la posición de cada id');
+  exactoPI(esperar, [undefined, null, 0, 'x', {}, true].map((x) => app13.posicionFinalPE(x, 13)), [-1, -1, -1, -1, -1, -1], '(d) una lista que no es arreglo da -1');
+  // (e) crucesGeneralesPE: la lista propia de marcas, o un arreglo vacío nuevo.
+  const parte = { alineamientosGenerales: { 13: [1, 2], 14: 'x', 15: null } };
+  exactoPI(esperar, [app13.crucesGeneralesPE(parte, 13), app13.crucesGeneralesPE(parte, 14), app13.crucesGeneralesPE(parte, 15), app13.crucesGeneralesPE(parte, 99), app13.crucesGeneralesPE(null, 13), app13.crucesGeneralesPE({}, 13), app13.crucesGeneralesPE({ alineamientosGenerales: { toString: [1] } }, 'toString')], [[1, 2], [], [], [], [], [], [1]], '(e) las marcas de un final');
+  esperar(app13.crucesGeneralesPE(parte, 13) === parte.alineamientosGenerales[13], '(e) devuelve la propia lista y no una copia');
+  esperar(app13.crucesGeneralesPE(parte, 99) !== app13.crucesGeneralesPE(parte, 99), '(e) cada arreglo vacío es nuevo');
+  exactoPI(esperar, app13.crucesGeneralesPE({ alineamientosGenerales: Object.create({ 13: [9] }) }, 13), [], '(e) una llave heredada no cuenta');
+  // (f) textoOrigenFinalPE.
+  exactoPI(esperar, [['objetivo', 4], ['adnMision', 1], ['adnVision', 12], ['objetivo', 0], ['objetivo', -1], ['objetivo', 1.5], ['objetivo', '1'], ['objetivo', NaN], ['objetivo', Infinity], ['otro', 1], ['toString', 1], ['constructor', 1], [null, 1], [undefined, undefined]].map(([o, n]) => app13.textoOrigenFinalPE(o, n)), ['Objetivo estratégico 4', 'ADN de misión 1', 'ADN de visión 12', '', '', '', '', '', '', '', '', '', '', ''], '(f) el texto de origen');
+  // (g) textoSueltosPE y partesSueltosPE.
+  const s1 = [{ numero: 3, texto: 'Fortalecer la liquidez' }];
+  const s2 = s1.concat([{ numero: 5, texto: 'Innovación' }]);
+  exactoPI(esperar, [app13.textoSueltosPE([]), app13.textoSueltosPE(s1), app13.textoSueltosPE(s2), app13.textoSueltosPE(undefined), app13.textoSueltosPE('x')], ['', 'Hay 1 final suelto: 3. Fortalecer la liquidez.', 'Hay 2 finales sueltos: 3. Fortalecer la liquidez; 5. Innovación.', '', ''], '(g) el aviso de los sueltos');
+  exactoPI(esperar, [app13.partesSueltosPE(s2), app13.partesSueltosPE([]), app13.partesSueltosPE([null, { numero: 2 }, { texto: 'x' }])], ['3. Fortalecer la liquidez; 5. Innovación', '', 'undefined. ; 2. ; undefined. x'], '(g) las partes de los sueltos, tolerante');
+  // (h) textoHojaConAvisosPE.
+  exactoPI(esperar, [app13.textoHojaConAvisosPE(6, 2, s2), app13.textoHojaConAvisosPE(1, 1, s1), app13.textoHojaConAvisosPE(6, 1, s1), app13.textoHojaConAvisosPE(1, 2, s2), app13.textoHojaConAvisosPE(-1, 1.5, []), app13.textoHojaConAvisosPE('6', NaN, null), app13.textoHojaConAvisosPE(0, 0, [])], ['Hay 6 finales y 2 están sueltos: 3. Fortalecer la liquidez; 5. Innovación.', 'Hay 1 final y 1 está suelto: 3. Fortalecer la liquidez.', 'Hay 6 finales y 1 está suelto: 3. Fortalecer la liquidez.', 'Hay 1 final y 2 están sueltos: 3. Fortalecer la liquidez; 5. Innovación.', 'Hay 0 finales y 0 están sueltos: .', 'Hay 0 finales y 0 están sueltos: .', 'Hay 0 finales y 0 están sueltos: .'], '(h) el texto de la hoja con avisos');
+  // (i) filaFinalPE: el renglón de un final.
+  const fila = app13.filaFinalPE({ origen: 'adnMision', numero: 3, id: 19, texto: 'Innovación', alineado: false }, 4);
+  exactoPI(esperar, fila, { numero: 5, id: 19, texto: 'Innovación', textoMostrado: 'Innovación', textoOrigen: 'ADN de misión 3', alineado: false, textoAlineado: 'NO', puedeAlinear: true }, '(i) un renglón completo');
+  exactoPI(esperar, Object.keys(fila), ['numero', 'id', 'texto', 'textoMostrado', 'textoOrigen', 'alineado', 'textoAlineado', 'puedeAlinear'], '(i) las claves, en orden');
+  exactoPI(esperar, app13.filaFinalPE({ origen: 'objetivo', numero: 1, id: 0, texto: '  ', alineado: true }, 0), { numero: 1, id: 0, texto: '  ', textoMostrado: 'sin descripción', textoOrigen: 'Objetivo estratégico 1', alineado: true, textoAlineado: 'SÍ', puedeAlinear: true }, '(i) el id 0 sirve y el texto en blanco es "sin descripción"');
+  [[NaN], [Infinity], [undefined], ['7'], [null]].forEach(([id]) => {
+    const f = app13.filaFinalPE({ origen: 'objetivo', numero: 1, id, texto: 'x', alineado: 'true' }, 2);
+    exactoPI(esperar, [f.id, f.puedeAlinear, f.alineado, f.textoAlineado, f.numero], [null, false, false, 'NO', 3], '(i) un id que no es un número finito no se puede alinear, y solo true alinea');
+  });
+  [undefined, null, 0, 'x', [], true].forEach((x) => {
+    exactoPI(esperar, app13.filaFinalPE(x, 0), { numero: 1, id: null, texto: '', textoMostrado: 'sin descripción', textoOrigen: '', alineado: false, textoAlineado: 'NO', puedeAlinear: false }, '(i) un final que no es objeto');
+  });
+});
+
+// La referencia independiente de X.175: lo que debe valer alineamientosGenerales después de marcar, o null si no debe cambiar nada.
+const refMarcarFinalPE = (estado, idFinal, idGeneral, marcada) => {
+  const pa = estado.datos.PE.parteA;
+  if (typeof marcada !== 'boolean') return null;
+  const finales = app13.evaluarPE(estado).finales.finales.map((f) => f.id);
+  if (!(typeof idFinal === 'number' && Number.isFinite(idFinal) && finales.indexOf(idFinal) >= 0)) return null;
+  const generales = pa.objetivosGenerales.map((g) => g.id).filter((i) => typeof i === 'number' && Number.isFinite(i));
+  if (!(typeof idGeneral === 'number' && generales.indexOf(idGeneral) >= 0)) return null;
+  const llave = String(idFinal);
+  const propia = Object.prototype.hasOwnProperty.call(pa.alineamientosGenerales, llave) && Array.isArray(pa.alineamientosGenerales[llave]);
+  const actual = propia ? pa.alineamientosGenerales[llave] : [];
+  if ((actual.indexOf(idGeneral) >= 0) === marcada) return null;
+  const nuevo = marcada ? actual.concat([idGeneral]) : actual.filter((i) => i !== idGeneral);
+  const salida = {};
+  Object.keys(pa.alineamientosGenerales).forEach((k) => { salida[k] = k === llave ? nuevo : pa.alineamientosGenerales[k]; });
+  if (!propia && !Object.prototype.hasOwnProperty.call(salida, llave)) salida[llave] = nuevo;
+  return salida;
+};
+const refTodosFinalPE = (estado, idFinal, marcar) => {
+  const pa = estado.datos.PE.parteA;
+  if (typeof marcar !== 'boolean') return null;
+  const finales = app13.evaluarPE(estado).finales.finales.map((f) => f.id);
+  if (!(typeof idFinal === 'number' && Number.isFinite(idFinal) && finales.indexOf(idFinal) >= 0)) return null;
+  const generales = pa.objetivosGenerales.map((g) => g.id).filter((i) => typeof i === 'number' && Number.isFinite(i));
+  const llave = String(idFinal);
+  const propia = Object.prototype.hasOwnProperty.call(pa.alineamientosGenerales, llave) && Array.isArray(pa.alineamientosGenerales[llave]);
+  const actual = propia ? pa.alineamientosGenerales[llave] : [];
+  let nuevo;
+  if (marcar) nuevo = actual.concat(generales.filter((i) => actual.indexOf(i) < 0));
+  else nuevo = actual.filter((i) => generales.indexOf(i) < 0);
+  if (nuevo.length === actual.length) return null;
+  const salida = {};
+  Object.keys(pa.alineamientosGenerales).forEach((k) => { salida[k] = k === llave ? nuevo : pa.alineamientosGenerales[k]; });
+  if (!Object.prototype.hasOwnProperty.call(salida, llave)) salida[llave] = nuevo;
+  return salida;
+};
+const aplicarRefFinalPE = (estado, ag) => {
+  const nuevo = copiaFPE(estado);
+  nuevo.datos.PE.parteA.alineamientosGenerales = ag;
+  return nuevo;
+};
+const alAzarFinalesPE = (azar) => conParteAPE(modificarPE((pa) => {
+  const n = (max) => Math.floor(azar() * (max + 1));
+  let sig = 1;
+  const nuevo = () => sig++;
+  pa.objetivosGenerales = Array.from({ length: n(4) }, () => { const id = nuevo(); return { id, texto: azar() < 0.2 ? '' : 'G' + id }; });
+  pa.objetivosEstrategicos = Array.from({ length: n(4) }, () => { const id = nuevo(); return { id, texto: azar() < 0.2 ? '' : 'O' + id }; });
+  pa.adnMision = Array.from({ length: n(3) }, () => { const id = nuevo(); return { id, texto: 'M' + id, respuesta: ['', 'SÍ', 'NO'][n(2)] }; });
+  pa.adnVision = Array.from({ length: n(3) }, () => { const id = nuevo(); return { id, texto: 'V' + id, respuesta: ['', 'SÍ', 'NO'][n(2)] }; });
+  const adnIds = pa.adnMision.concat(pa.adnVision).map((a) => a.id).concat([90]);
+  const generalIds = pa.objetivosGenerales.map((g) => g.id).concat([90]);
+  pa.alineamientos = {};
+  pa.objetivosEstrategicos.forEach((o) => { pa.alineamientos[o.id] = adnIds.filter(() => azar() < 0.4); });
+  pa.alineamientosGenerales = {};
+  const claves = pa.objetivosEstrategicos.map((o) => o.id).concat(pa.adnMision.map((a) => a.id), pa.adnVision.map((a) => a.id), [90]);
+  claves.forEach((id) => { if (azar() < 0.7) pa.alineamientosGenerales[id] = generalIds.filter(() => azar() < 0.4); });
+  pa.siguienteId = sig;
+  pa.etapaActiva = 11;
+}));
+
+prueba('X.175', 'marcarGeneralPE y marcarTodosGeneralPE: marcar, desmarcar, "Todos" y "Ningunos" en un final, las marcas ocultas, el mismo estado cuando nada cambia, la pureza, los estados dañados y 1500 casos al azar contra una referencia independiente (CD142 y CD147)', (esperar) => {
+  const base = baseFinalesPE();
+  const agDe = (e) => e.datos.PE.parteA.alineamientosGenerales;
+  // (a) Marcar y desmarcar en el estado base: solo cambia la lista de ese final, al final de la lista; las demás llaves y el resto del estado se comparten.
+  const m1 = app13.marcarGeneralPE(base, 16, 3, true);
+  exactoPI(esperar, [agDe(m1)[16], agDe(m1)[13], agDe(m1)[19], Object.keys(agDe(m1))], [[3], [1, 2], [], ['13', '14', '16', '17', '19', '21']], '(a) marcar G3 en el final 16');
+  esperar(m1 !== base && agDe(m1)[13] === agDe(base)[13] && agDe(m1)[21] === agDe(base)[21] && m1.datos.PE.parteA.objetivosGenerales === base.datos.PE.parteA.objetivosGenerales && m1.datos.PE.parteA.adnMision === base.datos.PE.parteA.adnMision && m1.datos.PE.parteA.alineamientos === base.datos.PE.parteA.alineamientos, '(a) se comparte todo lo que no cambia');
+  exactoPI(esperar, [agDe(base)[16], Object.keys(agDe(base))], [[], ['13', '14', '16', '17', '19', '21']], '(a) el estado de entrada no cambió');
+  const m2 = app13.marcarGeneralPE(base, 13, 1, false);
+  exactoPI(esperar, [agDe(m2)[13], Object.keys(agDe(m2)).length], [[2], 6], '(a) desmarcar G1 en el final 13');
+  const m3 = app13.marcarGeneralPE(app13.marcarGeneralPE(base, 13, 2, false), 13, 1, false);
+  exactoPI(esperar, [agDe(m3)[13], Object.keys(agDe(m3))], [[], ['13', '14', '16', '17', '19', '21']], '(a) desmarcar todo deja la llave con la lista vacía');
+  exactoPI(esperar, agDe(app13.marcarGeneralPE(base, 13, 3, true))[13], [1, 2, 3], '(a) marcar agrega al final de la lista');
+  exactoPI(esperar, agDe(app13.marcarGeneralPE(base, 21, 1, true))[21], [3, 4, 1], '(a) marcar agrega al final aunque el id sea menor');
+  // (b) Un final sin llave: marcar la crea al final; desmarcar no hace nada.
+  const sinLlave = copiaFPE(base);
+  delete sinLlave.datos.PE.parteA.alineamientosGenerales[16];
+  exactoPI(esperar, [Object.keys(agDe(app13.marcarGeneralPE(sinLlave, 16, 2, true))), agDe(app13.marcarGeneralPE(sinLlave, 16, 2, true))[16]], [['13', '14', '16', '17', '19', '21'], [2]], '(b) marcar crea la llave');
+  esperar(app13.marcarGeneralPE(sinLlave, 16, 2, false) === sinLlave, '(b) desmarcar sin llave no cambia nada');
+  // (c) Lo que no cambia da el mismo objeto: marca ya marcada, desmarca ya desmarcada, final que no existe, objetivo general que no existe, tipos equivocados.
+  const iguales = [[13, 1, true], [13, 3, false], [15, 1, true], [18, 1, true], [20, 1, true], [99, 1, true], [13, 9, true], [13, 9, false], ['13', 1, true], [13, '1', true], [13, 1, 1], [13, 1, 'true'], [13, 1, undefined], [13, 1, null], [NaN, 1, true], [13, NaN, true], [Infinity, 1, true], [13, Infinity, true], [-0.5, 1, true], [null, 1, true], [13, null, true], [undefined, undefined, true], [{}, [], true]];
+  iguales.forEach(([f, g, marcada], k) => esperar(app13.marcarGeneralPE(base, f, g, marcada) === base, '(c) el caso ' + k + ' no cambia el estado'));
+  // (d) Las marcas ocultas se conservan: de un elemento que no es final, de un id que no existe y de un objetivo general que no existe.
+  const ocultas = copiaFPE(base);
+  ocultas.datos.PE.parteA.alineamientosGenerales[15] = [1];
+  ocultas.datos.PE.parteA.alineamientosGenerales[99] = [4, 7];
+  ocultas.datos.PE.parteA.alineamientosGenerales[13] = [1, 7, 2];
+  const m4 = app13.marcarGeneralPE(ocultas, 13, 1, false);
+  exactoPI(esperar, [agDe(m4)[13], agDe(m4)[15], agDe(m4)[99]], [[7, 2], [1], [4, 7]], '(d) desmarcar conserva la marca oculta de un id que no existe y las de otros elementos');
+  exactoPI(esperar, agDe(app13.marcarGeneralPE(ocultas, 13, 3, true))[13], [1, 7, 2, 3], '(d) marcar conserva el orden y las ocultas');
+  // (e) Las apariciones repetidas: desmarcar quita todas; marcar un id ya presente no cambia.
+  const repetida = copiaFPE(base);
+  repetida.datos.PE.parteA.alineamientosGenerales[13] = [2, 1, 2];
+  exactoPI(esperar, agDe(app13.marcarGeneralPE(repetida, 13, 2, false))[13], [1], '(e) desmarcar quita todas las apariciones');
+  esperar(app13.marcarGeneralPE(repetida, 13, 2, true) === repetida, '(e) marcar un id ya presente no cambia nada');
+  // (f) "Todos" y "Ningunos".
+  const t1 = app13.marcarTodosGeneralPE(base, 13, true);
+  exactoPI(esperar, [agDe(t1)[13], agDe(app13.marcarTodosGeneralPE(base, 21, true))[21], agDe(app13.marcarTodosGeneralPE(base, 16, true))[16], agDe(app13.marcarTodosGeneralPE(base, 17, true))[17]], [[1, 2, 3, 4], [3, 4, 1, 2], [1, 2, 3, 4], [1, 2, 3, 4]], '(f) "Todos" deja primero las que ya estaban y luego las que faltan, en el orden de la lista');
+  esperar(app13.marcarTodosGeneralPE(t1, 13, true) === t1, '(f) "Todos" ya marcado no cambia nada');
+  const n1 = app13.marcarTodosGeneralPE(base, 13, false);
+  exactoPI(esperar, [agDe(n1)[13], Object.keys(agDe(n1)), agDe(n1)[14]], [[], ['13', '14', '16', '17', '19', '21'], [2]], '(f) "Ningunos" vacía solo ese final');
+  esperar(app13.marcarTodosGeneralPE(base, 16, false) === base && app13.marcarTodosGeneralPE(base, 19, false) === base, '(f) "Ningunos" sin marcas no cambia nada');
+  exactoPI(esperar, [agDe(app13.marcarTodosGeneralPE(ocultas, 13, false))[13], agDe(app13.marcarTodosGeneralPE(ocultas, 13, true))[13]], [[7], [1, 7, 2, 3, 4]], '(f) "Ningunos" conserva las ocultas y "Todos" las respeta');
+  const sinGen = copiaFPE(base);
+  sinGen.datos.PE.parteA.objetivosGenerales = [];
+  esperar(app13.marcarTodosGeneralPE(sinGen, 13, true) === sinGen && app13.marcarGeneralPE(sinGen, 13, 1, true) === sinGen, '(f) sin objetivos generales no hay nada que marcar');
+  esperar(app13.marcarTodosGeneralPE(sinGen, 13, false) === sinGen, '(f) sin objetivos generales "Ningunos" no quita las marcas que había, que quedan ocultas');
+  const sinIdGen = copiaFPE(base);
+  sinIdGen.datos.PE.parteA.objetivosGenerales = [{ id: 1, texto: 'a' }, { id: 2, texto: 'b' }];
+  exactoPI(esperar, agDe(app13.marcarTodosGeneralPE(sinIdGen, 21, true))[21], [3, 4, 1, 2], '(f) con menos objetivos generales "Todos" agrega solo los que existen');
+  exactoPI(esperar, agDe(app13.marcarTodosGeneralPE(sinIdGen, 21, false))[21], [3, 4], '(f) y "Ningunos" quita solo los que existen');
+  [[15, true], [18, false], [99, true], ['13', true], [NaN, false], [13, 1], [13, 'true'], [13, undefined], [null, true]].forEach(([f, marcar], k) => esperar(app13.marcarTodosGeneralPE(base, f, marcar) === base, '(f) el caso ' + k + ' de "Todos" y "Ningunos" no cambia el estado'));
+  // (g) Pureza: una entrada congelada no se modifica ni lanza.
+  const congelado = congelarFPE(copiaFPE(base));
+  esperar(lanzaPE(() => { app13.marcarGeneralPE(congelado, 16, 3, true); app13.marcarTodosGeneralPE(congelado, 13, true); app13.marcarTodosGeneralPE(congelado, 13, false); }) === null, '(g) una entrada congelada no lanza');
+  exactoPI(esperar, congelado, base, '(g) y no cambia');
+  // (h) Estados dañados: el mismo objeto, sin lanzar.
+  estadosInvalidosPE().forEach((e, k) => {
+    exactoPI(esperar, [lanzaPE(() => app13.marcarGeneralPE(e, 13, 1, true)), lanzaPE(() => app13.marcarTodosGeneralPE(e, 13, true))], [null, null], '(h) el estado dañado ' + k + ' no lanza');
+    esperar(app13.marcarGeneralPE(e, 13, 1, true) === e && app13.marcarTodosGeneralPE(e, 13, true) === e, '(h) el estado dañado ' + k + ' vuelve igual');
+  });
+  // (i) Ids que no son números finitos: NaN e Infinity no se confunden con un id ni se escriben (Object.is).
+  const raros = conParteAPE(modificarPE((pa) => {
+    pa.objetivosGenerales = [{ id: NaN, texto: 'a' }, { id: 1, texto: 'b' }];
+    pa.objetivosEstrategicos = [{ id: 2, texto: 'c' }];
+    pa.adnMision = [{ id: 3, texto: 'd', respuesta: 'SÍ' }];
+    pa.alineamientos = { 2: [3] };
+    pa.siguienteId = 10;
+    pa.etapaActiva = 11;
+  }));
+  const rr = app13.marcarGeneralPE(raros, 2, NaN, true);
+  esperar(rr === raros, '(i) NaN no es un id de objetivo general');
+  const rt = app13.marcarTodosGeneralPE(raros, 2, true);
+  if (rt !== raros) esperar(rt.datos.PE.parteA.alineamientosGenerales[2].every((i) => !Object.is(i, NaN)), '(i) "Todos" no escribe NaN');
+  else esperar(true, '(i) "Todos" no cambió un estado que peValido no acepta');
+  // (j) 1500 casos al azar contra la referencia independiente.
+  const azar = mulberry32PE(1313);
+  let distintos = 0;
+  let cambiaron = 0;
+  let sinCambio = 0;
+  let deMas = 0;
+  for (let caso = 0; caso < 1500; caso++) {
+    const estado = alAzarFinalesPE(azar);
+    if (app13.peValido(estado.datos.PE.parteA) !== true) { deMas++; continue; }
+    const finales = idsFinalesPE(estado);
+    const pa = estado.datos.PE.parteA;
+    const candidatosF = finales.concat([0, -1, NaN, 90, 91]);
+    const candidatosG = pa.objetivosGenerales.map((g) => g.id).concat([0, NaN, 90, 91]);
+    const propiosF = finales;
+    const propiosG = pa.objetivosGenerales.map((x) => x.id);
+    const f = propiosF.length > 0 && azar() < 0.85 ? propiosF[Math.floor(azar() * propiosF.length)] : candidatosF[Math.floor(azar() * candidatosF.length)];
+    const g = propiosG.length > 0 && azar() < 0.85 ? propiosG[Math.floor(azar() * propiosG.length)] : candidatosG[Math.floor(azar() * candidatosG.length)];
+    const marcada = azar() < 0.5;
+    const antes = JSON.stringify(estado);
+    const real = app13.marcarGeneralPE(estado, f, g, marcada);
+    const esperado = refMarcarFinalPE(estado, f, g, marcada);
+    if (esperado === null) { if (real !== estado) distintos++; sinCambio++; } else {
+      cambiaron++;
+      if (real === estado || JSON.stringify(real.datos.PE.parteA.alineamientosGenerales) !== JSON.stringify(esperado) || JSON.stringify(real) !== JSON.stringify(aplicarRefFinalPE(estado, esperado))) distintos++;
+    }
+    const todos = azar() < 0.5;
+    const real2 = app13.marcarTodosGeneralPE(estado, f, todos);
+    const esperado2 = refTodosFinalPE(estado, f, todos);
+    if (esperado2 === null) { if (real2 !== estado) distintos++; } else if (real2 === estado || JSON.stringify(real2) !== JSON.stringify(aplicarRefFinalPE(estado, esperado2))) distintos++;
+    if (JSON.stringify(estado) !== antes) distintos++;
+  }
+  exactoPI(esperar, [distintos, cambiaron > 200, sinCambio > 200, deMas < 100], [0, true, true, true], '(j) 1500 casos al azar: diferencias con la referencia, casos que cambian y casos que no (' + cambiaron + ', ' + sinCambio + ', ' + deMas + ')');
+});
+
+// Los estados de PA.28 a PA.33 que se repiten.
+const sinFinalesEstadoPE = () => baseFinalesPE((pa) => { pa.alineamientos = {}; pa.adnMision.forEach((a) => { a.respuesta = ''; }); pa.adnVision.forEach((a) => { a.respuesta = ''; }); });
+const todosSiEstadoPE = () => baseFinalesPE((pa) => { pa.adnMision.forEach((a) => { a.respuesta = 'SÍ'; }); pa.adnVision.forEach((a) => { a.respuesta = 'SÍ'; }); });
+const listoEstadoPE = () => app13.marcarGeneralPE(app13.marcarGeneralPE(baseFinalesPE(), 16, 3, true), 19, 4, true);
+const modelosDeEstadoPE = (estado) => {
+  const pa = estado.datos.PE.parteA;
+  const r = app13.evaluarPE(estado);
+  return { pa, r, lista: app13.modeloFinalesPE(r), alineamiento: app13.modeloAlineamientoFinalesPE(pa, r), hoja: app13.modeloHojaFinalPE(r) };
+};
+const TEXTOS_BASE_FINALES_PE = ['Aumentar la participación de mercado', 'Mejorar la satisfacción de los clientes', 'Fortalecer la liquidez de la institución', 'Formación de calidad', 'Innovación', 'Excelencia académica'];
+const ORIGENES_BASE_FINALES_PE = ['Objetivo estratégico 1', 'Objetivo estratégico 2', 'Objetivo estratégico 4', 'ADN de misión 1', 'ADN de misión 3', 'ADN de visión 2'];
+const DAÑADOS_FINALES_PE = [undefined, null, 0, 'x', [], true, {}, { finales: 5 }, { finales: null }, { finales: { finales: 'x' } }, { finales: { finales: [null, 1, 'a', {}] } }, { finales: { finales: [] }, estadoFinal: 7 }, { estadoFinal: { estado: 'raro', finales: -1, sueltos: 'x' } }, { advertencias: { finales: 'x' }, finales: { finales: [{}] } }];
+
+prueba('X.176', 'modeloFinalesPE (PA.28): el título, la cuenta, el aviso sin finales y un renglón por final con su texto, su origen y sus avisos; el orden, el máximo de 70 sin recortar y los resultados dañados (CD143, CD146 y CD147)', (esperar) => {
+  // (a) El estado base: 6 finales, en el orden de PA.28.
+  const b = modelosDeEstadoPE(baseFinalesPE());
+  exactoPI(esperar, [b.lista.titulo, b.lista.cuenta, b.lista.textoCuenta, b.lista.vacia, b.lista.avisoVacia, Object.keys(b.lista)], ['Objetivos Estratégicos alineados a la Misión y Visión', 6, 'Objetivos finales: 6', false, '', ['titulo', 'cuenta', 'textoCuenta', 'vacia', 'avisoVacia', 'renglones']], '(a) el encabezado y las claves');
+  exactoPI(esperar, b.lista.renglones.map((r) => [r.numero, r.textoMostrado, r.textoOrigen]), TEXTOS_BASE_FINALES_PE.map((t, k) => [k + 1, t, ORIGENES_BASE_FINALES_PE[k]]), '(a) los seis renglones, en orden');
+  exactoPI(esperar, b.lista.renglones.map((r) => [r.avisos.length, r.puedeAlinear, r.alineado]), [[0, true, true], [0, true, true], [0, true, false], [0, true, true], [0, true, false], [0, true, true]], '(a) sin avisos, con id y con su "¿ALINEADO?"');
+  exactoPI(esperar, Object.keys(b.lista.renglones[0]), ['numero', 'id', 'texto', 'textoMostrado', 'textoOrigen', 'alineado', 'textoAlineado', 'puedeAlinear', 'avisos'], '(a) las claves de un renglón');
+  // (b) Reglas de PA.28.
+  const sinResponder = modelosDeEstadoPE(baseFinalesPE((pa) => { pa.adnMision.forEach((a) => { a.respuesta = ''; }); pa.adnVision.forEach((a) => { a.respuesta = ''; }); }));
+  exactoPI(esperar, [sinResponder.lista.cuenta, sinResponder.lista.renglones.map((r) => r.textoMostrado)], [3, [TEXTOS_BASE_FINALES_PE[0], TEXTOS_BASE_FINALES_PE[1], TEXTOS_BASE_FINALES_PE[2]]], '(b) (v) con todas las respuestas sin responder quedan 3 finales');
+  const todosSi = modelosDeEstadoPE(todosSiEstadoPE());
+  exactoPI(esperar, [todosSi.lista.cuenta, todosSi.lista.renglones.map((r) => r.textoOrigen)], [8, ['Objetivo estratégico 1', 'Objetivo estratégico 2', 'Objetivo estratégico 4', 'ADN de misión 1', 'ADN de misión 2', 'ADN de misión 3', 'ADN de visión 1', 'ADN de visión 2']], '(b) (vi) con todas las respuestas SÍ quedan 8 finales');
+  const sin = modelosDeEstadoPE(sinFinalesEstadoPE());
+  exactoPI(esperar, [sin.lista.cuenta, sin.lista.textoCuenta, sin.lista.vacia, sin.lista.avisoVacia, sin.lista.renglones], [0, 'Objetivos finales: 0', true, 'No hay objetivos finales. Alinee objetivos estratégicos con la misión y la visión, o responda SÍ a algún ADN.', []], '(b) (vii) sin finales hay aviso y ningún renglón');
+  const desmarcaAM3 = modelosDeEstadoPE(baseFinalesPE((pa) => { pa.alineamientos[13] = [17, 20]; }));
+  exactoPI(esperar, [desmarcaAM3.lista.cuenta, desmarcaAM3.lista.renglones.map((r) => r.textoOrigen)], [6, ORIGENES_BASE_FINALES_PE], '(b) (iv) un ADN con SÍ aparece aunque ningún objetivo esté alineado con él');
+  const ordenado = modelosDeEstadoPE(baseFinalesPE((pa) => { pa.adnMision.forEach((a) => { a.respuesta = 'SÍ'; }); pa.adnVision.forEach((a) => { a.respuesta = 'SÍ'; }); pa.adnVision.reverse(); pa.adnMision.reverse(); }));
+  exactoPI(esperar, ordenado.lista.renglones.map((r) => [r.textoOrigen, r.textoMostrado]), [['Objetivo estratégico 1', TEXTOS_BASE_FINALES_PE[0]], ['Objetivo estratégico 2', TEXTOS_BASE_FINALES_PE[1]], ['Objetivo estratégico 4', TEXTOS_BASE_FINALES_PE[2]], ['ADN de misión 1', 'Innovación'], ['ADN de misión 2', 'Compromiso social'], ['ADN de misión 3', 'Formación de calidad'], ['ADN de visión 1', 'Excelencia académica'], ['ADN de visión 2', 'Liderazgo regional']], '(b) (x) el orden es objetivos, luego ADN de misión y luego ADN de visión, cada uno por su posición');
+  // (c) El texto vacío: el renglón dice "sin descripción" y trae su advertencia, con el texto del aviso de la lista de objetivos.
+  const vacio = modelosDeEstadoPE(baseFinalesPE((pa) => { pa.objetivosEstrategicos[0].texto = ''; }));
+  exactoPI(esperar, [vacio.lista.cuenta, vacio.lista.renglones[0].textoMostrado, vacio.lista.renglones[0].texto, vacio.lista.renglones[0].avisos.length, vacio.lista.renglones.slice(1).map((r) => r.avisos.length)], [6, 'sin descripción', '', 1, [0, 0, 0, 0, 0]], '(c) (viii) OE1 sin texto sigue siendo final, con su advertencia');
+  const avisoVacio = vacio.r.advertencias.finales[0];
+  exactoPI(esperar, vacio.lista.renglones[0].avisos, [{ nivel: avisoVacio.nivel, texto: app13.textoAvisoObjetivoPE(avisoVacio) }], '(c) el aviso trae el nivel y el texto de la advertencia');
+  esperar(typeof avisoVacio.nivel === 'string' && app13.textoAvisoObjetivoPE(avisoVacio).length > 0, '(c) la advertencia tiene nivel y texto');
+  // (d) Los avisos se reparten por la posición del final en la lista.
+  const sintetico = { finales: { cuenta: 3, finales: [0, 1, 2].map((k) => ({ origen: 'objetivo', numero: k + 1, id: k + 10, texto: 'T' + k, alineado: true })) }, advertencias: { finales: [Object.assign({}, avisoVacio, { indice: 2 }), Object.assign({}, avisoVacio, { indice: 2 }), Object.assign({}, avisoVacio, { indice: 7 })] } };
+  exactoPI(esperar, app13.modeloFinalesPE(sintetico).renglones.map((r) => r.avisos.length), [0, 0, 2], '(d) los avisos van al renglón de su posición y los de una posición que no existe se ignoran');
+  // (e) El máximo: 70 finales, sin recortar (CD146): con el estado real y con un resultado sintético mayor.
+  const grande = modelosDeEstadoPE(conParteAPE(modificarPE((pa) => {
+    pa.objetivosEstrategicos = Array.from({ length: 50 }, (x, k) => ({ id: 100 + k, texto: 'OE' + (k + 1) }));
+    pa.adnMision = Array.from({ length: 10 }, (x, k) => ({ id: 200 + k, texto: 'AM' + (k + 1), respuesta: 'SÍ' }));
+    pa.adnVision = Array.from({ length: 10 }, (x, k) => ({ id: 300 + k, texto: 'AV' + (k + 1), respuesta: 'SÍ' }));
+    pa.alineamientos = {};
+    pa.objetivosEstrategicos.forEach((o) => { pa.alineamientos[o.id] = [200]; });
+    pa.siguienteId = 400;
+    pa.etapaActiva = 11;
+  })));
+  exactoPI(esperar, [grande.lista.cuenta, grande.lista.renglones.length, grande.lista.renglones[0].textoOrigen, grande.lista.renglones[49].textoOrigen, grande.lista.renglones[50].textoOrigen, grande.lista.renglones[69].textoOrigen], [70, 70, 'Objetivo estratégico 1', 'Objetivo estratégico 50', 'ADN de misión 1', 'ADN de visión 10'], '(e) (ix) con 50 objetivos y 20 ADN con SÍ la lista tiene 70 renglones');
+  const mas = { finales: { cuenta: 75, finales: Array.from({ length: 75 }, (x, k) => ({ origen: 'objetivo', numero: k + 1, id: k + 1, texto: 'T', alineado: false })) } };
+  exactoPI(esperar, [app13.modeloFinalesPE(mas).cuenta, app13.modeloFinalesPE(mas).renglones.length], [75, 75], '(e) el modelo no recorta a 70: eso lo hacen los límites de las listas');
+  // (f) Pureza y resultados dañados.
+  const resultado = congelarFPE(copiaFPE(b.r));
+  exactoPI(esperar, [lanzaPE(() => app13.modeloFinalesPE(resultado)), app13.modeloFinalesPE(resultado)], [null, b.lista], '(f) un resultado congelado no lanza y da lo mismo');
+  DAÑADOS_FINALES_PE.forEach((x, k) => exactoPI(esperar, lanzaPE(() => app13.modeloFinalesPE(x)), null, '(f) el resultado dañado ' + k + ' no lanza'));
+  exactoPI(esperar, app13.modeloFinalesPE({ finales: { finales: [null, 1, 'a', {}] } }).renglones.map((r) => [r.numero, r.id, r.textoMostrado, r.textoOrigen, r.alineado, r.puedeAlinear, r.avisos]), [1, 2, 3, 4].map((n) => [n, null, 'sin descripción', '', false, false, []]), '(f) los finales que no son objetos son renglones vacíos');
+  exactoPI(esperar, [app13.modeloFinalesPE(undefined).cuenta, app13.modeloFinalesPE(undefined).vacia, app13.modeloFinalesPE({ finales: { finales: 'x' } }).renglones], [0, true, []], '(f) sin lista es una lista vacía');
+});
+
+prueba('X.177', 'modeloAlineamientoFinalesPE y modeloAlinearFinalPE (PA.29): la hoja con sus avisos de sueltos y de sin objetivos generales, y la pantalla de alineamiento de un final con sus casillas, su "¿ALINEADO?" y sus entradas dañadas (CD141, CD143 y CD147)', (esperar) => {
+  // (a) La hoja del estado base.
+  const b = modelosDeEstadoPE(baseFinalesPE());
+  const h = b.alineamiento;
+  exactoPI(esperar, [h.titulo, h.cuenta, h.vacia, h.avisoVacia, h.sinGenerales, h.avisoSinGenerales, h.sueltos, h.avisoSueltos, Object.keys(h)], ['Objetivos Estratégicos Finales y su alineamiento con los Objetivos Generales', 6, false, '', false, '', 2, 'Hay 2 finales sueltos: 3. Fortalecer la liquidez de la institución; 5. Innovación.', ['titulo', 'cuenta', 'vacia', 'avisoVacia', 'sinGenerales', 'avisoSinGenerales', 'sueltos', 'avisoSueltos', 'renglones']], '(a) el encabezado, los avisos y las claves');
+  exactoPI(esperar, h.renglones.map((r) => [r.numero, r.id, r.textoMostrado, r.textoAlineado, r.alineado, r.puedeAlinear]), [[1, 13, TEXTOS_BASE_FINALES_PE[0], 'SÍ', true, true], [2, 14, TEXTOS_BASE_FINALES_PE[1], 'SÍ', true, true], [3, 16, TEXTOS_BASE_FINALES_PE[2], 'NO', false, true], [4, 17, TEXTOS_BASE_FINALES_PE[3], 'SÍ', true, true], [5, 19, TEXTOS_BASE_FINALES_PE[4], 'NO', false, true], [6, 21, TEXTOS_BASE_FINALES_PE[5], 'SÍ', true, true]], '(a) los seis renglones con SÍ, SÍ, NO, SÍ, NO y SÍ');
+  // (b) Sin sueltos, con uno y sin finales.
+  const listo = modelosDeEstadoPE(listoEstadoPE());
+  exactoPI(esperar, [listo.alineamiento.sueltos, listo.alineamiento.avisoSueltos, listo.alineamiento.renglones.map((r) => r.textoAlineado)], [0, '', ['SÍ', 'SÍ', 'SÍ', 'SÍ', 'SÍ', 'SÍ']], '(b) sin sueltos no hay aviso');
+  const uno = modelosDeEstadoPE(app13.marcarGeneralPE(listoEstadoPE(), 19, 4, false));
+  exactoPI(esperar, [uno.alineamiento.sueltos, uno.alineamiento.avisoSueltos], [1, 'Hay 1 final suelto: 5. Innovación.'], '(b) con un suelto el aviso va en singular');
+  const sin = modelosDeEstadoPE(sinFinalesEstadoPE());
+  exactoPI(esperar, [sin.alineamiento.cuenta, sin.alineamiento.vacia, sin.alineamiento.avisoVacia, sin.alineamiento.sueltos, sin.alineamiento.avisoSueltos, sin.alineamiento.renglones], [0, true, 'No hay objetivos finales. Alinee objetivos estratégicos con la misión y la visión, o responda SÍ a algún ADN.', 0, '', []], '(b) sin finales avisa y no hay sueltos');
+  // (c) Sin objetivos generales: los seis en NO y los seis sueltos, con el aviso.
+  const sg = modelosDeEstadoPE(baseFinalesPE((pa) => { pa.objetivosGenerales = []; }));
+  exactoPI(esperar, [sg.alineamiento.sinGenerales, sg.alineamiento.avisoSinGenerales, sg.alineamiento.sueltos, sg.alineamiento.renglones.map((r) => r.textoAlineado)], [true, 'No hay objetivos generales. Escríbalos en la etapa Objetivos Generales.', 6, ['NO', 'NO', 'NO', 'NO', 'NO', 'NO']], '(c) sin objetivos generales los seis finales están en NO y sueltos');
+  // (d) El texto vacío se nombra como "sin descripción" en el aviso de los sueltos.
+  const sinTexto = modelosDeEstadoPE(baseFinalesPE((pa) => { pa.objetivosEstrategicos[3].texto = ''; }));
+  exactoPI(esperar, sinTexto.alineamiento.avisoSueltos, 'Hay 2 finales sueltos: 3. sin descripción; 5. Innovación.', '(d) el suelto sin texto se nombra "sin descripción"');
+  // (e) Un final con id que no es un número finito no se puede alinear, pero cuenta como renglón.
+  const raro = app13.modeloAlineamientoFinalesPE({ objetivosGenerales: [{ id: 1, texto: 'a' }] }, { finales: { finales: [{ origen: 'objetivo', numero: 1, id: NaN, texto: 'x', alineado: true }, { origen: 'adnVision', numero: 2, id: 8, texto: 'y', alineado: 'si' }] } });
+  exactoPI(esperar, [raro.renglones.map((r) => [r.id, r.puedeAlinear, r.alineado]), raro.sueltos, raro.avisoSueltos], [[[null, false, true], [8, true, false]], 1, 'Hay 1 final suelto: 2. y.'], '(e) NaN no se puede alinear y solo true alinea');
+  // (f) La pantalla de alineamiento de un final.
+  const a17 = app13.modeloAlinearFinalPE(b.pa, b.r, 17);
+  exactoPI(esperar, [a17.id, a17.numero, a17.texto, a17.textoMostrado, a17.textoOrigen, a17.alineado, a17.textoAlineado, a17.sinGenerales, a17.avisoSinGenerales, Object.keys(a17)], [17, 4, 'Formación de calidad', 'Formación de calidad', 'ADN de misión 1', true, '¿ALINEADO?: SÍ', false, '', ['id', 'numero', 'texto', 'textoMostrado', 'textoOrigen', 'alineado', 'textoAlineado', 'sinGenerales', 'avisoSinGenerales', 'generales']], '(f) el final 17 (ADN de misión 1, el cuarto)');
+  exactoPI(esperar, a17.generales.map((g) => [g.numero, g.id, g.textoMostrado, g.marcada, g.puedeMarcar]), [[1, 1, 'Crecer en ventas', true, true], [2, 2, 'Mejorar la calidad', false, true], [3, 3, 'Reducir costos', false, true], [4, 4, 'Fortalecer la marca', false, true]], '(f) las cuatro casillas, con G1 marcada');
+  exactoPI(esperar, Object.keys(a17.generales[0]), ['numero', 'id', 'texto', 'textoMostrado', 'marcada', 'puedeMarcar'], '(f) las claves de una casilla');
+  const a13 = app13.modeloAlinearFinalPE(b.pa, b.r, 13);
+  exactoPI(esperar, [a13.numero, a13.textoOrigen, a13.generales.map((g) => g.marcada)], [1, 'Objetivo estratégico 1', [true, true, false, false]], '(f) el final 13 tiene G1 y G2');
+  const a16 = app13.modeloAlinearFinalPE(b.pa, b.r, 16);
+  exactoPI(esperar, [a16.numero, a16.textoOrigen, a16.alineado, a16.textoAlineado, a16.generales.map((g) => g.marcada)], [3, 'Objetivo estratégico 4', false, '¿ALINEADO?: NO', [false, false, false, false]], '(f) el final 16 está en NO y sin marcas');
+  const a21 = app13.modeloAlinearFinalPE(b.pa, b.r, 21);
+  exactoPI(esperar, [a21.numero, a21.textoOrigen, a21.generales.map((g) => g.marcada)], [6, 'ADN de visión 2', [false, false, true, true]], '(f) el final 21 tiene G3 y G4');
+  // (g) Lo que no es un final da null: un objetivo que no es final, un id que no existe, tipos equivocados.
+  [15, 18, 20, 99, 0, -1, NaN, Infinity, '17', 17.5, null, undefined, true, {}, []].forEach((id, k) => exactoPI(esperar, app13.modeloAlinearFinalPE(b.pa, b.r, id), null, '(g) el id ' + k + ' no es un final'));
+  // (h) Las marcas ocultas no aparecen y un objetivo general sin texto se puede marcar.
+  const oculta = modelosDeEstadoPE(baseFinalesPE((pa) => { pa.alineamientosGenerales[13] = [1, 7, 2]; pa.objetivosGenerales[2].texto = ''; }));
+  const ao = app13.modeloAlinearFinalPE(oculta.pa, oculta.r, 13);
+  exactoPI(esperar, [ao.generales.length, ao.generales.map((g) => g.marcada), ao.generales[2].textoMostrado, ao.generales[2].texto, ao.generales[2].puedeMarcar], [4, [true, true, false, false], 'sin descripción', '', true], '(h) una marca de un objetivo general que no existe no aparece y el objetivo sin texto es marcable');
+  // (i) Sin objetivos generales: ninguna casilla y el aviso, con el final en NO.
+  const sgA = app13.modeloAlinearFinalPE(sg.pa, sg.r, 13);
+  exactoPI(esperar, [sgA.generales, sgA.sinGenerales, sgA.avisoSinGenerales, sgA.alineado, sgA.textoAlineado], [[], true, 'No hay objetivos generales. Escríbalos en la etapa Objetivos Generales.', false, '¿ALINEADO?: NO'], '(i) sin objetivos generales no hay casillas y el final está en NO');
+  // (j) Un objetivo general con id que no es un número finito no se puede marcar y no cuenta como marcado.
+  const rara = app13.modeloAlinearFinalPE({ objetivosGenerales: [{ id: NaN, texto: 'a' }, { id: 5, texto: 'b' }], alineamientosGenerales: { 8: [5] } }, { finales: { finales: [{ origen: 'adnMision', numero: 1, id: 8, texto: 'z', alineado: true }] } }, 8);
+  exactoPI(esperar, [rara.generales.map((g) => [g.id, g.marcada, g.puedeMarcar]), rara.sinGenerales], [[[null, false, false], [5, true, true]], false], '(j) NaN no se marca ni cuenta como general existente');
+  // (k) Pureza y entradas dañadas.
+  const pa = congelarFPE(copiaFPE(b.pa));
+  const r = congelarFPE(copiaFPE(b.r));
+  exactoPI(esperar, [lanzaPE(() => app13.modeloAlineamientoFinalesPE(pa, r)), lanzaPE(() => app13.modeloAlinearFinalPE(pa, r, 17))], [null, null], '(k) las entradas congeladas no lanzan');
+  exactoPI(esperar, [app13.modeloAlineamientoFinalesPE(pa, r), app13.modeloAlinearFinalPE(pa, r, 17)], [b.alineamiento, a17], '(k) y dan lo mismo');
+  DAÑADOS_FINALES_PE.forEach((x, k) => {
+    exactoPI(esperar, [lanzaPE(() => app13.modeloAlineamientoFinalesPE(x, x)), lanzaPE(() => app13.modeloAlinearFinalPE(x, x, 17)), lanzaPE(() => app13.modeloAlinearFinalPE(b.pa, x, 17)), lanzaPE(() => app13.modeloAlineamientoFinalesPE(x, b.r))], [null, null, null, null], '(k) la entrada dañada ' + k + ' no lanza');
+  });
+  exactoPI(esperar, [app13.modeloAlineamientoFinalesPE(undefined, undefined).vacia, app13.modeloAlineamientoFinalesPE(undefined, undefined).sinGenerales, app13.modeloAlinearFinalPE(b.pa, undefined, 17)], [true, true, null], '(k) sin datos la hoja está vacía y no hay objetivos generales');
+});
+
+prueba('X.178', 'modeloHojaFinalPE (PA.33): sin finales, con avisos y listo, el cambio de estado automático al marcar, sin objetivos generales, el singular y los resultados dañados (CD144 y CD147)', (esperar) => {
+  const claves = ['titulo', 'estado', 'texto', 'listo', 'textoCuenta'];
+  // (a) Sin objetivos finales.
+  const sin = modelosDeEstadoPE(sinFinalesEstadoPE()).hoja;
+  exactoPI(esperar, [sin, Object.keys(sin)], [{ titulo: 'Hoja final', estado: 'sinFinales', texto: 'Todavía no hay objetivos finales.', listo: false, textoCuenta: 'Objetivos finales: 0' }, claves], '(a) sin finales la hoja lo dice y no muestra el texto de listo');
+  // (b) Con avisos: 6 finales y 2 sueltos, nombrados.
+  const b = modelosDeEstadoPE(baseFinalesPE()).hoja;
+  exactoPI(esperar, b, { titulo: 'Hoja final', estado: 'conAvisos', texto: 'Hay 6 finales y 2 están sueltos: 3. Fortalecer la liquidez de la institución; 5. Innovación.', listo: false, textoCuenta: 'Objetivos finales: 6' }, '(b) con avisos dice cuántos finales y cuántos sueltos y los nombra');
+  // (c) Listo.
+  const l = modelosDeEstadoPE(listoEstadoPE()).hoja;
+  exactoPI(esperar, l, { titulo: 'Hoja final', estado: 'listo', texto: 'Listo para Operativizar el Plan Estratégico', listo: true, textoCuenta: 'Objetivos finales: 6' }, '(c) con 0 sueltos muestra el texto de listo y la cuenta 6');
+  // (d) Cambia solo al marcar y desmarcar.
+  const d1 = modelosDeEstadoPE(app13.marcarGeneralPE(listoEstadoPE(), 19, 4, false)).hoja;
+  exactoPI(esperar, [d1.estado, d1.texto, d1.listo], ['conAvisos', 'Hay 6 finales y 1 está suelto: 5. Innovación.', false], '(d) desmarcar G4 en el final 5 vuelve a "con avisos" con 1 suelto');
+  const d2 = modelosDeEstadoPE(app13.marcarGeneralPE(app13.marcarGeneralPE(listoEstadoPE(), 19, 4, false), 19, 4, true)).hoja;
+  exactoPI(esperar, d2, l, '(d) volver a marcarlo vuelve a "listo"');
+  // (e) Sin objetivos generales y con finales: con avisos y todos sueltos.
+  const e = modelosDeEstadoPE(baseFinalesPE((pa) => { pa.objetivosGenerales = []; })).hoja;
+  exactoPI(esperar, [e.estado, e.texto, e.listo], ['conAvisos', 'Hay 6 finales y 6 están sueltos: 1. Aumentar la participación de mercado; 2. Mejorar la satisfacción de los clientes; 3. Fortalecer la liquidez de la institución; 4. Formación de calidad; 5. Innovación; 6. Excelencia académica.', false], '(e) sin objetivos generales los seis son sueltos');
+  // (f) El singular: un final y un suelto.
+  const uno = modelosDeEstadoPE(baseFinalesPE((pa) => { pa.adnMision.forEach((a) => { a.respuesta = ''; }); pa.adnVision.forEach((a) => { a.respuesta = ''; }); pa.alineamientos = { 13: [17], 14: [], 15: [], 16: [] }; pa.alineamientosGenerales = {}; })).hoja;
+  exactoPI(esperar, [uno.estado, uno.texto, uno.textoCuenta], ['conAvisos', 'Hay 1 final y 1 está suelto: 1. Aumentar la participación de mercado.', 'Objetivos finales: 1'], '(f) un final y un suelto van en singular');
+  // (g) El estado sale de resultado.estadoFinal: solo "listo" muestra el texto de listo; un estado desconocido es "sin finales"; las cuentas que no son enteros valen 0.
+  const sint = (estadoFinal, extra) => Object.assign({ estadoFinal }, extra || {});
+  exactoPI(esperar, [app13.modeloHojaFinalPE(sint({ estado: 'listo', finales: 3, sueltos: 0 })), app13.modeloHojaFinalPE(sint({ estado: 'listo', finales: 3, sueltos: 2 })).listo], [{ titulo: 'Hoja final', estado: 'listo', texto: 'Listo para Operativizar el Plan Estratégico', listo: true, textoCuenta: 'Objetivos finales: 3' }, true], '(g) "listo" lo decide el estado y no las cuentas');
+  ['raro', '', null, 7, 'LISTO', 'conavisos', undefined].forEach((estado, k) => {
+    const m = app13.modeloHojaFinalPE(sint({ estado, finales: 4, sueltos: 1 }));
+    exactoPI(esperar, [m.estado, m.texto, m.listo, m.textoCuenta], ['sinFinales', 'Todavía no hay objetivos finales.', false, 'Objetivos finales: 4'], '(g) el estado desconocido ' + k + ' es "sin finales"');
+  });
+  ['x', -1, 1.5, NaN, Infinity, null, undefined, true].forEach((n, k) => exactoPI(esperar, app13.modeloHojaFinalPE(sint({ estado: 'sinFinales', finales: n, sueltos: n })).textoCuenta, 'Objetivos finales: 0', '(g) la cuenta ' + k + ' que no es un entero vale 0'));
+  ['x', -1, 1.5, NaN, Infinity, null, undefined, true].forEach((n, k) => {
+    exactoPI(esperar, app13.modeloHojaFinalPE(sint({ estado: 'conAvisos', finales: 2, sueltos: n })).texto, 'Hay 2 finales y 0 están sueltos: .', '(g) la cuenta de sueltos ' + k + ' que no es un entero vale 0');
+    exactoPI(esperar, app13.modeloHojaFinalPE(sint({ estado: 'conAvisos', finales: n, sueltos: 1 })).texto, 'Hay 0 finales y 1 está suelto: .', '(g) la cuenta de finales ' + k + ' que no es un entero vale 0 en el texto de avisos');
+  });
+  const nombres = app13.modeloHojaFinalPE({ estadoFinal: { estado: 'conAvisos', finales: 2, sueltos: 1 }, finales: { finales: [{ origen: 'objetivo', numero: 1, id: 1, texto: 'A', alineado: true }, { origen: 'objetivo', numero: 2, id: 2, texto: 'B', alineado: false }] } });
+  exactoPI(esperar, nombres.texto, 'Hay 2 finales y 1 está suelto: 2. B.', '(g) los nombres de los sueltos salen de los renglones no alineados');
+  // (h) Pureza y resultados dañados.
+  const r = congelarFPE(copiaFPE(modelosDeEstadoPE(baseFinalesPE()).r));
+  exactoPI(esperar, [lanzaPE(() => app13.modeloHojaFinalPE(r)), app13.modeloHojaFinalPE(r)], [null, b], '(h) un resultado congelado no lanza y da lo mismo');
+  DAÑADOS_FINALES_PE.forEach((x, k) => exactoPI(esperar, lanzaPE(() => app13.modeloHojaFinalPE(x)), null, '(h) el resultado dañado ' + k + ' no lanza'));
+});
+
+// Las pantallas de A11 con un DOM simulado: se arman con formularioFinalesPE y el documento gráfico de las pruebas anteriores.
+const montarCuerpoFinalesPE = function (estado, abierta, etapa) {
+  const app = cargarAppFinalesPE();
+  app.contexto.document = documentoGraficoPE();
+  const r = app.evaluarPE(estado);
+  const nodos = app.formularioFinalesPE(estado.datos.PE.parteA, r, arguments.length < 3 ? 11 : etapa, abierta === undefined ? null : abierta);
+  return { app, r, nodos, pantalla: (nombre) => nodos.filter((n) => n.atributos['data-pe-pantalla'] === nombre)[0] || null };
+};
+const textosDePE = (nodo, clase) => nodo.querySelectorAll('.' + clase).map((n) => n.textContent);
+
+prueba('X.179', 'Los árboles de A11 con un DOM simulado: la lista de finales de solo lectura, la hoja de alineamiento con sus botones "Alinear", la hoja final, la pantalla de alineamiento de un final y el cuerpo de la etapa 11 en formularioPE (CD141, CD143 y CD144)', (esperar) => {
+  app13.contexto.document = documentoGraficoPE();
+  const base = baseFinalesPE();
+  const c = montarCuerpoFinalesPE(base);
+  exactoPI(esperar, [c.nodos.length, c.nodos.map((n) => n.atributos['data-pe-pantalla']), c.nodos.map((n) => [n.etiqueta, n.className])], [3, TRES_HOJAS_PE, [['div', 'pe-pantalla pe-finales'], ['div', 'pe-pantalla pe-alineamiento-finales'], ['div', 'pe-pantalla pe-hoja-final']]], '(a) las tres hojas de la etapa 11, en orden');
+  // (b) La lista de finales: título, cuenta, tabla de solo lectura.
+  const l = c.pantalla('finales');
+  exactoPI(esperar, [l.hijos.map((h) => h.etiqueta), l.hijos[0].textContent, l.hijos[1].className, l.hijos[1].textContent, l.hijos[2].className], [['h3', 'p', 'div'], 'Objetivos Estratégicos alineados a la Misión y Visión', 'pe-finales-cuenta', 'Objetivos finales: 6', 'contenedor-tabla'], '(b) el título, la cuenta y la tabla');
+  exactoPI(esperar, [l.querySelectorAll('.pe-tabla').length, l.querySelectorAll('.contenedor-tabla').length], [1, 1], '(b) la tabla con su clase y su contenedor');
+  const tabla = l.querySelector('.pe-tabla');
+  exactoPI(esperar, [tabla.etiqueta, tabla.hijos.map((h) => h.etiqueta), tabla.hijos[0].hijos[0].hijos.map((th) => [th.etiqueta, th.textContent]), tabla.hijos[1].hijos.length], ['table', ['thead', 'tbody'], [['th', 'N°'], ['th', 'Objetivo Estratégico Final'], ['th', 'Origen']], 6], '(b) los tres encabezados y seis renglones');
+  const filas = l.querySelectorAll('.pe-fila');
+  exactoPI(esperar, [filas.map((f) => f.atributos['data-indice']), filas[0].etiqueta, filas[0].hijos.map((h) => [h.etiqueta, h.className])], [['0', '1', '2', '3', '4', '5'], 'tr', [['td', 'pe-celda-numero'], ['td', 'pe-celda-objetivo'], ['td', 'pe-celda-origen']]], '(b) cada renglón tiene tres celdas');
+  exactoPI(esperar, [textosDePE(l, 'pe-celda-numero'), textosDePE(l, 'pe-final-texto'), textosDePE(l, 'pe-celda-origen')], [['1', '2', '3', '4', '5', '6'], TEXTOS_BASE_FINALES_PE, ORIGENES_BASE_FINALES_PE], '(b) los números, los textos y los orígenes');
+  exactoPI(esperar, [l.querySelectorAll('.pe-avisos-final').length, l.querySelectorAll('[data-accion]').length, aplanarPE(l).filter((n) => ['input', 'textarea', 'select', 'button'].indexOf(n.etiqueta) >= 0).length, l.querySelectorAll('.pe-finales-vacia').length], [6, 0, 0, 0], '(b) (xi) la hoja es de solo lectura: sin campos ni botones, y sin aviso de vacía');
+  exactoPI(esperar, [l.querySelectorAll('.pe-final-texto').every((n) => n.etiqueta === 'span'), l.querySelectorAll('.pe-celda-objetivo')[0].hijos.map((h) => h.etiqueta)], [true, ['span', 'div']], '(b) el texto del final va en un span y sus avisos en un div');
+  // (c) Un final sin texto muestra "sin descripción" y su aviso, sin quitar el texto vacío del dato.
+  const cv = montarCuerpoFinalesPE(baseFinalesPE((pa) => { pa.objetivosEstrategicos[0].texto = ''; }));
+  const lv = cv.pantalla('finales');
+  exactoPI(esperar, [textosDePE(lv, 'pe-final-texto')[0], lv.querySelectorAll('.pe-avisos-final')[0].hijos.length, lv.querySelectorAll('.pe-avisos-final')[1].hijos.length, lv.querySelectorAll('.pe-avisos-final')[0].hijos[0].textContent], ['sin descripción', 1, 0, app13.textoAvisoObjetivoPE(cv.r.advertencias.finales[0])], '(c) (viii) el renglón sin texto lleva su aviso');
+  // (d) Sin finales: el aviso y ninguna fila.
+  const cs = montarCuerpoFinalesPE(sinFinalesEstadoPE());
+  const ls = cs.pantalla('finales');
+  exactoPI(esperar, [textosDePE(ls, 'pe-finales-cuenta'), textosDePE(ls, 'pe-finales-vacia'), ls.querySelectorAll('.pe-fila').length, ls.querySelector('.pe-finales-vacia').atributos['data-nivel'], ls.querySelector('.pe-finales-vacia').className], [['Objetivos finales: 0'], ['No hay objetivos finales. Alinee objetivos estratégicos con la misión y la visión, o responda SÍ a algún ADN.'], 0, 'advertencia', 'pe-aviso pe-finales-vacia'], '(d) sin finales hay aviso y ninguna fila');
+  // (e) La hoja de alineamiento.
+  const a = c.pantalla('alineamiento-finales');
+  exactoPI(esperar, [a.hijos.map((h) => h.etiqueta + '.' + h.className), a.hijos[0].textContent], [['h3.', 'p.pe-aviso pe-alineamiento-sueltos', 'div.contenedor-tabla'], 'Objetivos Estratégicos Finales y su alineamiento con los Objetivos Generales'], '(e) el título, el aviso de sueltos y la tabla');
+  exactoPI(esperar, [a.querySelector('.pe-alineamiento-sueltos').textContent, a.querySelector('.pe-alineamiento-sueltos').atributos['data-nivel']], ['Hay 2 finales sueltos: 3. Fortalecer la liquidez de la institución; 5. Innovación.', 'advertencia'], '(e) el aviso de los dos sueltos');
+  const ta = a.querySelector('.pe-tabla');
+  exactoPI(esperar, ta.hijos[0].hijos[0].hijos.map((th) => th.textContent), ['N°', 'Objetivo Estratégico Final', '¿ALINEADO?', 'Acciones'], '(e) los cuatro encabezados');
+  const fa = a.querySelectorAll('.pe-fila');
+  exactoPI(esperar, [fa.length, textosDePE(a, 'pe-celda-numero'), textosDePE(a, 'pe-celda-objetivo'), textosDePE(a, 'pe-celda-alineado'), a.querySelectorAll('.pe-celda-alineado').map((n) => n.atributos['data-alineado'])], [6, ['1', '2', '3', '4', '5', '6'], TEXTOS_BASE_FINALES_PE, ['SÍ', 'SÍ', 'NO', 'SÍ', 'NO', 'SÍ'], ['true', 'true', 'false', 'true', 'false', 'true']], '(e) los seis renglones con SÍ, SÍ, NO, SÍ, NO y SÍ');
+  const botones = a.querySelectorAll('[data-accion]');
+  exactoPI(esperar, [botones.map((b) => [b.etiqueta, b.atributos.type, b.atributos['data-accion'], b.atributos['data-final'], b.getAttribute('disabled'), b.atributos['aria-label'], b.textContent])], [[['button', 'button', 'alinearFinalPE', '13', null, 'Alinear el objetivo estratégico final 1', 'Alinear'], ['button', 'button', 'alinearFinalPE', '14', null, 'Alinear el objetivo estratégico final 2', 'Alinear'], ['button', 'button', 'alinearFinalPE', '16', null, 'Alinear el objetivo estratégico final 3', 'Alinear'], ['button', 'button', 'alinearFinalPE', '17', null, 'Alinear el objetivo estratégico final 4', 'Alinear'], ['button', 'button', 'alinearFinalPE', '19', null, 'Alinear el objetivo estratégico final 5', 'Alinear'], ['button', 'button', 'alinearFinalPE', '21', null, 'Alinear el objetivo estratégico final 6', 'Alinear']]], '(e) un botón "Alinear" por final, con el id del final');
+  const cl = montarCuerpoFinalesPE(listoEstadoPE());
+  exactoPI(esperar, [cl.pantalla('alineamiento-finales').querySelectorAll('.pe-alineamiento-sueltos').length, cl.pantalla('alineamiento-finales').querySelectorAll('.pe-aviso').length], [0, 0], '(e) sin sueltos no hay aviso');
+  const csg = montarCuerpoFinalesPE(baseFinalesPE((pa) => { pa.objetivosGenerales = []; }));
+  exactoPI(esperar, [textosDePE(csg.pantalla('alineamiento-finales'), 'pe-alineamiento-sin-generales'), csg.pantalla('alineamiento-finales').querySelectorAll('.pe-alineamiento-sueltos').length, textosDePE(csg.pantalla('alineamiento-finales'), 'pe-celda-alineado')], [['No hay objetivos generales. Escríbalos en la etapa Objetivos Generales.'], 1, ['NO', 'NO', 'NO', 'NO', 'NO', 'NO']], '(e) sin objetivos generales avisa y los seis están en NO');
+  exactoPI(esperar, [textosDePE(cs.pantalla('alineamiento-finales'), 'pe-alineamiento-vacia'), cs.pantalla('alineamiento-finales').querySelectorAll('.pe-fila').length], [['No hay objetivos finales. Alinee objetivos estratégicos con la misión y la visión, o responda SÍ a algún ADN.'], 0], '(e) sin finales avisa en la hoja de alineamiento');
+  const avisoSG = csg.pantalla('alineamiento-finales').querySelectorAll('.pe-alineamiento-sin-generales')[0];
+  const avisoVacia = cs.pantalla('alineamiento-finales').querySelectorAll('.pe-alineamiento-vacia')[0];
+  exactoPI(esperar, [avisoSG.etiqueta, avisoSG.className, avisoSG.getAttribute('data-nivel'), avisoVacia.etiqueta, avisoVacia.className, avisoVacia.getAttribute('data-nivel')], ['p', 'pe-aviso pe-alineamiento-sin-generales', 'advertencia', 'p', 'pe-aviso pe-alineamiento-vacia', 'advertencia'], '(e) los dos avisos de la hoja de alineamiento son párrafos con su clase y su nivel');
+  const contenedoresAvisos = lv.querySelectorAll('.pe-avisos-final');
+  exactoPI(esperar, [contenedoresAvisos.length > 0, contenedoresAvisos.every((c) => c.etiqueta === 'div')], [true, true], '(e) los avisos de cada final van en un contenedor div');
+  exactoPI(esperar, [ta.etiqueta, ta.hijos.map((h) => h.etiqueta), a.querySelector('.contenedor-tabla').etiqueta], ['table', ['thead', 'tbody'], 'div'], '(e) la tabla de la hoja de alineamiento');
+  const rarisimo = { finales: { cuenta: 2, finales: [{ origen: 'objetivo', numero: 1, id: NaN, texto: 'x', alineado: false }, { origen: 'adnMision', numero: 1, id: 8, texto: 'y', alineado: true }] } };
+  const botonesRaros = app13.pantallaAlineamientoFinalesPE(app13.modeloAlineamientoFinalesPE({ objetivosGenerales: [{ id: 1, texto: 'a' }] }, rarisimo)).querySelectorAll('[data-accion]');
+  exactoPI(esperar, botonesRaros.map((b) => [b.getAttribute('disabled'), b.getAttribute('data-final')]), [['', null], [null, '8']], '(e) "Alinear" se deshabilita solo sin un id numérico finito');
+  // (f) La hoja final: tres estados.
+  const hf = c.pantalla('hoja-final');
+  exactoPI(esperar, [hf.etiqueta, hf.atributos['data-estado'], hf.hijos.map((h) => [h.etiqueta, h.className, h.textContent])], ['div', 'conAvisos', [['h3', '', 'Hoja final'], ['p', 'pe-hoja-final-cuenta', 'Objetivos finales: 6'], ['p', 'pe-hoja-final-texto', 'Hay 6 finales y 2 están sueltos: 3. Fortalecer la liquidez de la institución; 5. Innovación.']]], '(f) con avisos');
+  exactoPI(esperar, hf.querySelector('.pe-hoja-final-texto').atributos['data-nivel'], 'advertencia', '(f) con avisos el texto es una advertencia');
+  const hl = cl.pantalla('hoja-final');
+  exactoPI(esperar, [hl.atributos['data-estado'], textosDePE(hl, 'pe-hoja-final-texto'), textosDePE(hl, 'pe-hoja-final-cuenta'), hl.querySelector('.pe-hoja-final-texto').atributos['data-nivel']], ['listo', ['Listo para Operativizar el Plan Estratégico'], ['Objetivos finales: 6'], 'ok'], '(f) listo');
+  const hs = cs.pantalla('hoja-final');
+  exactoPI(esperar, [hs.atributos['data-estado'], textosDePE(hs, 'pe-hoja-final-texto'), textosDePE(hs, 'pe-hoja-final-cuenta'), hs.querySelector('.pe-hoja-final-texto').atributos['data-nivel']], ['sinFinales', ['Todavía no hay objetivos finales.'], ['Objetivos finales: 0'], 'advertencia'], '(f) sin finales');
+  [c, cl, cs].forEach((x, k) => exactoPI(esperar, textosDePE(x.pantalla('hoja-final'), 'pe-hoja-final-texto').filter((t) => t === 'Listo para Operativizar el Plan Estratégico').length, k === 1 ? 1 : 0, '(f) el texto de listo solo aparece en el estado listo (' + k + ')'));
+  [c, cl, cs].forEach((x, k) => exactoPI(esperar, aplanarPE(x.pantalla('hoja-final')).filter((n) => ['input', 'textarea', 'select', 'button'].indexOf(n.etiqueta) >= 0).length, 0, '(f) la hoja final no ofrece campos ni botones y no bloquea nada (' + k + ')'));
+  // (g) La pantalla de alineamiento de un final.
+  const ab = montarCuerpoFinalesPE(base, 17);
+  exactoPI(esperar, [ab.nodos.length, ab.nodos[0].atributos['data-pe-pantalla'], ab.nodos[0].atributos['data-final'], ab.nodos[0].className], [1, 'alinear-final', '17', 'pe-pantalla pe-alinear-final'], '(g) con el final 17 abierto solo está su pantalla');
+  const p = ab.nodos[0];
+  exactoPI(esperar, [p.hijos.map((h) => h.etiqueta + '.' + h.className), p.hijos[0].textContent], [['h3.', 'p.pe-final-identificacion', 'p.pe-final-estado', 'div.pe-acciones', 'div.pe-final-generales'], 'Alinear Objetivos Estratégicos con los Objetivos Generales'], '(g) el título, la identificación, el estado, las acciones y las casillas');
+  exactoPI(esperar, [textosDePE(p, 'pe-final-etiqueta'), textosDePE(p, 'pe-final-numero'), textosDePE(p, 'pe-final-texto'), textosDePE(p, 'pe-final-estado')], [['ADN de misión 1'], ['4'], ['Formación de calidad'], ['¿ALINEADO?: SÍ']], '(g) el origen, el número, el texto y el "¿ALINEADO?" del final');
+  const acciones = p.querySelectorAll('[data-accion]').filter((b) => b.etiqueta === 'button');
+  exactoPI(esperar, acciones.map((b) => [b.atributos.type, b.atributos['data-accion'], b.atributos['data-final'] === undefined ? null : b.atributos['data-final'], b.textContent]), [['button', 'todosFinalPE', '17', 'Todos'], ['button', 'ningunosFinalPE', '17', 'Ningunos'], ['button', 'volverFinalPE', null, 'Volver']], '(g) "Todos", "Ningunos" y "Volver"');
+  const casillas = p.querySelectorAll('.pe-final-casilla');
+  exactoPI(esperar, [casillas.map((n) => [n.etiqueta, n.atributos.type, n.atributos['data-pe-final'], n.atributos['data-general'], n.checked, n.getAttribute('disabled'), n.atributos.checked === undefined]), textosDePE(p, 'pe-final-numero-general'), textosDePE(p, 'pe-final-descripcion')], [[['input', 'checkbox', '17', '1', true, null, true], ['input', 'checkbox', '17', '2', false, null, true], ['input', 'checkbox', '17', '3', false, null, true], ['input', 'checkbox', '17', '4', false, null, true]], ['1', '2', '3', '4'], ['Crecer en ventas', 'Mejorar la calidad', 'Reducir costos', 'Fortalecer la marca']], '(g) una casilla por objetivo general, con G1 marcada por la propiedad checked');
+  exactoPI(esperar, p.querySelectorAll('.pe-final-general').map((n) => [n.etiqueta, n.hijos.map((h) => h.etiqueta)]), [0, 1, 2, 3].map(() => ['label', ['input', 'span', 'span']]), '(g) cada casilla va en una etiqueta con su número y su texto');
+  exactoPI(esperar, p.querySelectorAll('.pe-aviso').length, 0, '(g) sin avisos con objetivos generales');
+  const aSin = montarCuerpoFinalesPE(baseFinalesPE((pa) => { pa.objetivosGenerales = []; }), 13);
+  exactoPI(esperar, [aSin.nodos[0].querySelectorAll('.pe-final-casilla').length, textosDePE(aSin.nodos[0], 'pe-final-sin-generales'), textosDePE(aSin.nodos[0], 'pe-final-estado')], [0, ['No hay objetivos generales. Escríbalos en la etapa Objetivos Generales.'], ['¿ALINEADO?: NO']], '(g) sin objetivos generales no hay casillas y avisa');
+  const avisoAS = aSin.nodos[0].querySelectorAll('.pe-final-sin-generales')[0];
+  const contAS = aSin.nodos[0].querySelectorAll('.pe-final-generales')[0];
+  exactoPI(esperar, [avisoAS.etiqueta, avisoAS.className, avisoAS.getAttribute('data-nivel'), contAS.etiqueta, contAS.getAttribute('data-columna'), contAS.hijos.length], ['p', 'pe-aviso pe-final-sin-generales', 'advertencia', 'div', 'generales', 0], '(g) el aviso sin objetivos generales y el contenedor vacío de las casillas');
+  exactoPI(esperar, [p.querySelector('.pe-final-etiqueta').etiqueta, p.querySelector('.pe-final-numero').etiqueta, p.querySelector('.pe-final-texto').etiqueta, p.querySelector('.pe-final-identificacion').etiqueta, p.querySelector('.pe-final-estado').etiqueta, p.querySelector('.pe-final-generales').getAttribute('data-columna')], ['span', 'span', 'span', 'p', 'p', 'generales'], '(g) las etiquetas de la identificación del final');
+  const casRara = app13.pantallaAlinearFinalPE(app13.modeloAlinearFinalPE({ objetivosGenerales: [{ id: NaN, texto: 'a' }, { id: 5, texto: 'b' }], alineamientosGenerales: { 8: [5] } }, { finales: { finales: [{ origen: 'adnMision', numero: 1, id: 8, texto: 'z', alineado: true }] } }, 8)).querySelectorAll('.pe-final-casilla');
+  exactoPI(esperar, casRara.map((n) => [n.getAttribute('disabled'), n.getAttribute('data-general'), n.checked]), [['', null, false], [null, '5', true]], '(g) una casilla sin id numérico finito se deshabilita');
+  const aTxt = montarCuerpoFinalesPE(baseFinalesPE((pa) => { pa.objetivosGenerales[1].texto = ''; }), 13);
+  exactoPI(esperar, [textosDePE(aTxt.nodos[0], 'pe-final-descripcion'), aTxt.nodos[0].querySelectorAll('.pe-final-casilla')[1].getAttribute('disabled')], [['Crecer en ventas', 'sin descripción', 'Reducir costos', 'Fortalecer la marca'], null], '(g) un objetivo general sin texto se muestra como "sin descripción" y se puede marcar');
+  // (h) La pantalla abierta solo vale con un final que existe ahora; las demás etapas no traen nada.
+  [15, 18, 99, 13.5, '13', NaN, null, undefined].forEach((id, k) => exactoPI(esperar, montarCuerpoFinalesPE(base, id).nodos.map((n) => n.atributos['data-pe-pantalla']), TRES_HOJAS_PE, '(h) con ' + k + ' abierta que no es un final se muestran las tres hojas'));
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 0, -1, 11.5, '11', null, undefined, NaN, true, {}].forEach((etapa, k) => exactoPI(esperar, montarCuerpoFinalesPE(base, 13, etapa).nodos, [], '(h) la etapa ' + k + ' que no es la 11 no trae nada'));
+  exactoPI(esperar, montarCuerpoFinalesPE(base, 13, 11.0).nodos.map((n) => n.atributos['data-pe-pantalla']), ['alinear-final'], '(h) la etapa 11 con el final 13 abierto');
+  // (i) formularioPE: el cuerpo de las etapas 8 a 11.
+  const cuerpoConEtapa = (estado, etapa, abiertaFinal) => {
+    const app = cargarAppFinalesPE();
+    app.contexto.document = documentoGraficoPE();
+    app.fijarAlineacionFinalAbierta(abiertaFinal === undefined ? null : abiertaFinal);
+    const e = copiaFPE(estado);
+    e.datos.PE.parteA.etapaActiva = etapa;
+    return app.formularioPE({ parteA: e.datos.PE.parteA })[1];
+  };
+  const pantallasDe = (nodo) => nodo.querySelectorAll('[data-pe-pantalla]').map((n) => n.atributos['data-pe-pantalla']);
+  exactoPI(esperar, [8, 9, 10, 11].map((e) => pantallasDe(cuerpoConEtapa(base, e))), [['objetivosEstrategicos'], ['adn'], ['validacion', 'respuestas'], TRES_HOJAS_PE], '(i) las pantallas de las etapas 8 a 11 con nada abierto');
+  exactoPI(esperar, [8, 9, 10, 11].map((e) => pantallasDe(cuerpoConEtapa(base, e, 17))), [['objetivosEstrategicos'], ['adn'], ['validacion', 'respuestas'], ['alinear-final']], '(i) con el final 17 abierto solo la etapa 11 trae su pantalla de alineamiento');
+  exactoPI(esperar, [8, 9, 10].map((e) => cuerpoConEtapa(base, e, 17).querySelectorAll('.pendiente').length).concat(cuerpoConEtapa(base, 11).querySelectorAll('.pendiente').length), [0, 0, 0, 0], '(i) ninguna etapa de A8 a A11 trae el texto de las etapas sin pantalla');
+  exactoPI(esperar, [1, 2].map((e) => pantallasDe(cuerpoConEtapa(base, e))), [['objetivosGenerales'], ['identidad']], '(i) las etapas 1 y 2 siguen igual');
+  exactoPI(esperar, [cuerpoConEtapa(base, 11).atributos['data-etapa-activa'], cuerpoConEtapa(base, 11).className, cuerpoConEtapa(base, 11).hijos.length], ['11', 'etapa-pe-cuerpo', 3], '(i) el cuerpo de la etapa 11');
+  // (j) Pureza y entradas dañadas.
+  const parte = congelarFPE(copiaFPE(base.datos.PE.parteA));
+  const r = congelarFPE(copiaFPE(c.r));
+  exactoPI(esperar, lanzaPE(() => { app13.formularioFinalesPE(parte, r, 11, 17); app13.formularioFinalesPE(parte, r, 11, null); }), null, '(j) las entradas congeladas no lanzan');
+  DAÑADOS_FINALES_PE.concat(estadosInvalidosPE()).forEach((x, k) => {
+    exactoPI(esperar, [lanzaPE(() => app13.formularioFinalesPE(x, x, 11, 17)), lanzaPE(() => app13.formularioFinalesPE(x, x, 11, null)), lanzaPE(() => app13.formularioFinalesPE(x, x, x, x))], [null, null, null], '(j) la entrada dañada ' + k + ' no lanza');
+    exactoPI(esperar, Array.isArray(app13.formularioFinalesPE(x, x, 11, null)), true, '(j) la entrada dañada ' + k + ' devuelve un arreglo');
+  });
+  exactoPI(esperar, app13.formularioFinalesPE(undefined, undefined, 11, null).map((n) => n.atributos['data-pe-pantalla']), TRES_HOJAS_PE, '(j) sin datos se muestran las tres hojas vacías');
+});
+
+prueba('X.180', 'La sincronización en el lugar de la pantalla de alineamiento de un final: marcar guarda y deja el número, el texto, el "¿ALINEADO?" y las casillas al día sin crear ni quitar ningún nodo, y los modelos dañados no hacen nada (CD133 y CD145)', (esperar) => {
+  const m = montarFinalesPE(baseFinalesPE());
+  m.alinear(17);
+  const antes = aplanarPE(m.pantalla('alinear-final'));
+  const casillasAntes = m.casillas();
+  const estadoNodo = m.seccion.querySelector('.pe-final-estado');
+  exactoPI(esperar, [m.pantallas(), m.marcadas(), m.estadoAlinear()], [['alinear-final'], [true, false, false, false], '¿ALINEADO?: SÍ'], '(a) la pantalla abierta, con G1 marcada');
+  m.marcar(1, true);
+  const despues = aplanarPE(m.pantalla('alinear-final'));
+  esperar(antes.length === despues.length && antes.every((n, k) => n === despues[k]), '(a) marcar no crea, quita ni reemplaza ningún nodo');
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear(), m.seccion.querySelector('.pe-final-estado') === estadoNodo, m.parteA().alineamientosGenerales[17], m.guardado().alineamientosGenerales[17]], [[true, true, false, false], '¿ALINEADO?: SÍ', true, [1, 2], [1, 2]], '(a) marcar G2 guarda al instante y deja la casilla marcada');
+  m.marcar(0, false);
+  m.marcar(1, false);
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear(), m.guardado().alineamientosGenerales[17]], [[false, false, false, false], '¿ALINEADO?: NO', []], '(a) desmarcar las dos deja el final en NO');
+  casillasAntes.forEach((n, k) => esperar(m.casillas()[k] === n, '(a) la casilla ' + k + ' sigue siendo el mismo nodo'));
+  // (b) Los tres eventos de una casilla (change, input y un segundo evento idéntico) no cambian dos veces ni piden confirmación.
+  const guardados = [];
+  const original = m.almacen.setItem;
+  m.almacen.setItem = (clave, valor) => { guardados.push(valor); original(clave, valor); };
+  m.marcar(2, true, 'input');
+  m.marcar(2, true, 'change');
+  exactoPI(esperar, [guardados.length, m.guardado().alineamientosGenerales[17], m.registro.mensajes.length], [1, [3], 0], '(b) un segundo evento idéntico no guarda otra vez y marcar no pide confirmación');
+  m.almacen.setItem = original;
+  // (c) "Todos" y "Ningunos" dejan las casillas al día en el lugar.
+  const nodosC = m.casillas();
+  m.clic('todosFinalPE', { 'data-final': '17' });
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear(), m.guardado().alineamientosGenerales[17], m.casillas().every((n, k) => n === nodosC[k])], [[true, true, true, true], '¿ALINEADO?: SÍ', [3, 1, 2, 4], true], '(c) "Todos" marca las cuatro sin redibujar');
+  m.clic('ningunosFinalPE', { 'data-final': '17' });
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear(), m.guardado().alineamientosGenerales[17], m.casillas().every((n, k) => n === nodosC[k])], [[false, false, false, false], '¿ALINEADO?: NO', [], true], '(c) "Ningunos" desmarca las cuatro sin redibujar');
+  const guardadosC = [];
+  const originalC = m.almacen.setItem;
+  m.almacen.setItem = (clave, valor) => { guardadosC.push(valor); originalC(clave, valor); };
+  m.clic('todosFinalPE', { 'data-final': '17' });
+  m.clic('todosFinalPE', { 'data-final': '17' });
+  m.clic('ningunosFinalPE', { 'data-final': '17' });
+  m.clic('ningunosFinalPE', { 'data-final': '17' });
+  exactoPI(esperar, [guardadosC.length, m.marcadas()], [2, [false, false, false, false]], '(c) "Todos" y "Ningunos" repetidos no guardan otra vez');
+  m.almacen.setItem = originalC;
+  // (d) Un cambio hecho por fuera del formulario deja al día el texto y las casillas del lugar.
+  const e2 = copiaFPE(m.app.leerEstado());
+  e2.datos.PE.parteA.objetivosGenerales[0].texto = 'Crecer mucho';
+  e2.datos.PE.parteA.adnMision[0].texto = 'Formación integral';
+  e2.datos.PE.parteA.alineamientosGenerales[17] = [4];
+  m.app.fijarEstado(e2);
+  m.app.actualizarMatriz('PE');
+  exactoPI(esperar, [textosDePE(m.seccion, 'pe-final-descripcion')[0], textosDePE(m.seccion, 'pe-final-texto'), m.marcadas(), m.estadoAlinear(), textosDePE(m.seccion, 'pe-final-numero'), textosDePE(m.seccion, 'pe-final-etiqueta')], ['Crecer mucho', ['Formación integral'], [false, false, false, true], '¿ALINEADO?: SÍ', ['4'], ['ADN de misión 1']], '(d) el texto, las casillas y el "¿ALINEADO?" quedan al día');
+  const e3 = copiaFPE(m.app.leerEstado());
+  e3.datos.PE.parteA.objetivosGenerales[1].id = 2;
+  e3.datos.PE.parteA.objetivosGenerales[2].texto = '';
+  m.app.fijarEstado(e3);
+  m.app.actualizarMatriz('PE');
+  exactoPI(esperar, [textosDePE(m.seccion, 'pe-final-descripcion')[2], m.casillas().map((n) => n.disabled)], ['sin descripción', [false, false, false, false]], '(d) un objetivo general sin texto se muestra como "sin descripción"');
+  // (e) Un final que deja de serlo: la pantalla vuelve a las tres hojas al redibujar; la sincronización de la pantalla vieja no lanza.
+  const e4 = copiaFPE(m.app.leerEstado());
+  e4.datos.PE.parteA.adnMision[0].respuesta = 'NO';
+  m.app.fijarEstado(e4);
+  exactoPI(esperar, lanzaPE(() => m.app.actualizarMatriz('PE')), null, '(e) con el final abierto ya no final, la sincronización no lanza');
+  m.clic('volverFinalPE');
+  exactoPI(esperar, m.pantallas(), TRES_HOJAS_PE, '(e) "Volver" vuelve a las tres hojas');
+  // (f) La función de sincronización con la raíz, el modelo y la etapa que no corresponden no hace nada.
+  const m2 = montarFinalesPE(baseFinalesPE());
+  m2.alinear(13);
+  const raiz = m2.seccion;
+  const modelo17 = m2.app.modeloAlinearFinalPE(m2.parteA(), m2.app.evaluarPE(m2.app.leerEstado()), 17);
+  const antesTxt = JSON.stringify(arbolPE(raiz));
+  m2.app.sincronizarAlinearFinalPE(raiz, modelo17);
+  exactoPI(esperar, JSON.stringify(arbolPE(raiz)) === antesTxt, true, '(f) un modelo de otro final no cambia la pantalla abierta');
+  [undefined, null, 0, 'x', [], {}, { generales: 'x' }, { id: 13 }].forEach((modelo, k) => exactoPI(esperar, lanzaPE(() => m2.app.sincronizarAlinearFinalPE(raiz, modelo)), null, '(f) el modelo dañado ' + k + ' no lanza'));
+  [undefined, null, 0, 'x', {}, { querySelectorAll: 5 }, { querySelectorAll: () => null }, { querySelectorAll: () => [null, 1, {}] }].forEach((r2, k) => exactoPI(esperar, lanzaPE(() => m2.app.sincronizarAlinearFinalPE(r2, modelo17)), null, '(f) la raíz dañada ' + k + ' no lanza'));
+  const ev = m2.app.evaluarPE(m2.app.leerEstado());
+  const est10 = copiaFPE(m2.app.leerEstado());
+  est10.datos.PE.parteA.etapaActiva = 10;
+  est10.datos.PE.parteA.alineamientosGenerales[13] = [4];
+  m2.app.fijarAlineacionFinalAbierta(13);
+  m2.app.sincronizarEtapaFinalesPE(raiz, est10, ev);
+  exactoPI(esperar, m2.marcadas(), [true, true, false, false], '(f) fuera de la etapa 11 la sincronización no toca la pantalla');
+  const est11 = copiaFPE(est10);
+  est11.datos.PE.parteA.etapaActiva = 11;
+  m2.app.sincronizarEtapaFinalesPE(raiz, est11, m2.app.evaluarPE(est11));
+  exactoPI(esperar, m2.marcadas(), [false, false, false, true], '(f) con la etapa 11 la sincronización deja las casillas al día');
+  m2.app.fijarAlineacionFinalAbierta(null);
+  const antesNulo = JSON.stringify(arbolPE(raiz));
+  m2.app.sincronizarEtapaFinalesPE(raiz, est11, m2.app.evaluarPE(est11));
+  exactoPI(esperar, JSON.stringify(arbolPE(raiz)) === antesNulo, true, '(f) sin un final abierto la sincronización no hace nada');
+  estadosInvalidosPE().forEach((e, k) => exactoPI(esperar, lanzaPE(() => m2.app.sincronizarEtapaFinalesPE(raiz, e, undefined)), null, '(f) el estado dañado ' + k + ' no lanza'));
+  [undefined, null, 0, 'x', {}].forEach((r2, k) => exactoPI(esperar, lanzaPE(() => m2.app.sincronizarEtapaFinalesPE(raiz, est11, r2)), null, '(f) el resultado dañado ' + k + ' no lanza'));
+  exactoPI(esperar, lanzaPE(() => m2.app.sincronizarAlinearFinalPE(raiz, { id: 13, generales: [null, 1, 'a', {}] })), null, '(f) un modelo del mismo final con casillas dañadas no lanza');
+  // (g) La sincronización deja al día el origen, el número y el número de cada objetivo general, y no toca los nodos que el modelo no trae.
+  const modelo13 = copiaFPE(m2.app.modeloAlinearFinalPE(m2.parteA(), m2.app.evaluarPE(m2.app.leerEstado()), 13));
+  modelo13.textoOrigen = 'ADN de visión 9';
+  modelo13.numero = 7;
+  modelo13.generales[0].numero = 9;
+  m2.app.sincronizarAlinearFinalPE(raiz, modelo13);
+  exactoPI(esperar, [textosDePE(raiz, 'pe-final-etiqueta'), textosDePE(raiz, 'pe-final-numero'), textosDePE(raiz, 'pe-final-numero-general')], [['ADN de visión 9'], ['7'], ['9', '2', '3', '4']], '(g) el origen, el número y el número de un objetivo general quedan al día');
+  modelo13.textoOrigen = 5;
+  modelo13.textoMostrado = null;
+  m2.app.sincronizarAlinearFinalPE(raiz, modelo13);
+  exactoPI(esperar, [textosDePE(raiz, 'pe-final-etiqueta'), textosDePE(raiz, 'pe-final-texto')], [[''], ['']], '(g) un texto que no es un texto se pone vacío');
+  const modeloCorto = copiaFPE(m2.app.modeloAlinearFinalPE(m2.parteA(), m2.app.evaluarPE(m2.app.leerEstado()), 13));
+  modeloCorto.generales = modeloCorto.generales.slice(0, 2);
+  const antesCorto = JSON.stringify(arbolPE(raiz));
+  m2.app.sincronizarAlinearFinalPE(raiz, modeloCorto);
+  exactoPI(esperar, [textosDePE(raiz, 'pe-final-numero-general'), m2.marcadas().length], [['1', '2', '3', '4'], 4], '(g) con menos objetivos generales que casillas las demás casillas no se tocan');
+});
+
+// Ayudantes de las pruebas de punta a punta de A11: cambiar un texto, una respuesta o un alineamiento por las pantallas de las otras etapas.
+const escribirObjetivoFinalesPE = (m, k, valor) => { m.etapa(8); escribirPE(m.app, m.seccion.querySelectorAll('[data-pe-objetivo]')[k], valor, 'input'); };
+const escribirAdnFinalesPE = (m, lista, k, valor) => { m.etapa(9); escribirPE(m.app, m.seccion.querySelectorAll('[data-pe-adn]').filter((n) => n.atributos['data-pe-adn'] === lista)[k], valor, 'input'); };
+const responderFinalesPE = (m, k, valor) => { m.etapa(10); m.app.Vista.despacharEvento({ type: 'change', target: { closest: () => null, dataset: m.seccion.querySelectorAll('[data-pe-respuesta]')[k].dataset, value: valor } }); };
+const alinearAdnFinalesPE = (m, idObjetivo, k, marcada) => { m.etapa(10); clicPE(m.app, m.seccion, botonesPE(m.formulario(), 'alinearPE', { 'data-objetivo': String(idObjetivo) })[0]); marcarCasillaPE(m.app, m.seccion.querySelectorAll('.pe-alinear-casilla')[k], marcada); clicPE(m.app, m.seccion, botonesPE(m.formulario(), 'volverAlinearPE')[0]); };
+const textosFinalesPE = (m) => { m.etapa(11); return m.filasLista().map((f) => f[1]); };
+const origenesFinalesPE = (m) => { m.etapa(11); return m.filasLista().map((f) => f[2]); };
+
+prueba('X.181', 'PA.29, PA.30 y PA.31 de punta a punta por la interfaz: "Alinear", las casillas, "Todos", "Ningunos" y "Volver", el guardado al instante, los cambios que se propagan a la lista final y quitar elementos (CD141, CD145 y CD149)', (esperar) => {
+  // (a) PA.29: la hoja y el recorrido de "Alinear".
+  const m = montarFinalesPE(baseFinalesPE());
+  exactoPI(esperar, [m.pantallas(), m.filasLista(), m.filasAlineamiento().map((f) => f[2]), m.sueltos()], [TRES_HOJAS_PE, TEXTOS_BASE_FINALES_PE.map((t, k) => [String(k + 1), t, ORIGENES_BASE_FINALES_PE[k]]), ['SÍ', 'SÍ', 'NO', 'SÍ', 'NO', 'SÍ'], 'Hay 2 finales sueltos: 3. Fortalecer la liquidez de la institución; 5. Innovación.'], '(a) las tres hojas del estado base');
+  exactoPI(esperar, m.hoja(), ['conAvisos', 'Hay 6 finales y 2 están sueltos: 3. Fortalecer la liquidez de la institución; 5. Innovación.', 'Objetivos finales: 6'], '(a) la hoja final con avisos');
+  m.alinear(13);
+  exactoPI(esperar, [m.pantallas(), m.marcadas(), m.estadoAlinear(), textosDePE(m.seccion, 'pe-final-numero'), textosDePE(m.seccion, 'pe-final-texto')], [['alinear-final'], [true, true, false, false], '¿ALINEADO?: SÍ', ['1'], ['Aumentar la participación de mercado']], '(a) "Alinear" en el final 1 abre la pantalla con G1 y G2 marcados');
+  m.clic('todosFinalPE', { 'data-final': '13' });
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear(), m.guardado().alineamientosGenerales[13]], [[true, true, true, true], '¿ALINEADO?: SÍ', [1, 2, 3, 4]], '(a) "Todos" marca los cuatro y el final sigue en SÍ, guardado al instante');
+  m.clic('ningunosFinalPE', { 'data-final': '13' });
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear(), m.guardado().alineamientosGenerales[13]], [[false, false, false, false], '¿ALINEADO?: NO', []], '(a) "Ningunos" deja el final en NO');
+  m.clic('volverFinalPE');
+  exactoPI(esperar, [m.pantallas(), m.filasAlineamiento().map((f) => f[2]), m.sueltos(), m.hoja()[1]], [TRES_HOJAS_PE, ['NO', 'SÍ', 'NO', 'SÍ', 'NO', 'SÍ'], 'Hay 3 finales sueltos: 1. Aumentar la participación de mercado; 3. Fortalecer la liquidez de la institución; 5. Innovación.', 'Hay 6 finales y 3 están sueltos: 1. Aumentar la participación de mercado; 3. Fortalecer la liquidez de la institución; 5. Innovación.'], '(a) "Volver" muestra los sueltos 1, 3 y 5');
+  // (b) El final 6 (AV2, id 21) tiene G3 y G4.
+  m.alinear(21);
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear()], [[false, false, true, true], '¿ALINEADO?: SÍ'], '(b) el final 6 tiene G3 y G4');
+  m.marcar(2, false);
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear()], [[false, false, false, true], '¿ALINEADO?: SÍ'], '(b) al desmarcar G3 sigue en SÍ');
+  m.marcar(3, false);
+  exactoPI(esperar, [m.marcadas(), m.estadoAlinear()], [[false, false, false, false], '¿ALINEADO?: NO'], '(b) al desmarcar también G4 queda en NO');
+  // (c) Completar: G3 en el final 3 (OE4) y G4 en el final 5 (AM3).
+  m.clic('volverFinalPE');
+  m.alinear(21);
+  m.marcar(2, true);
+  m.marcar(3, true);
+  m.clic('volverFinalPE');
+  m.alinear(16);
+  m.marcar(2, true);
+  exactoPI(esperar, [m.guardado().alineamientosGenerales[13], m.guardado().alineamientosGenerales[21], m.guardado().alineamientosGenerales[16]], [[], [3, 4], [3]], '(c) marcar en un final no cambia a los otros');
+  m.clic('volverFinalPE');
+  m.alinear(19);
+  m.marcar(3, true);
+  m.clic('volverFinalPE');
+  exactoPI(esperar, [m.filasAlineamiento().map((f) => f[2]), m.sueltos()], [['NO', 'SÍ', 'SÍ', 'SÍ', 'SÍ', 'SÍ'], 'Hay 1 final suelto: 1. Aumentar la participación de mercado.'], '(c) completar deja solo el final 1 suelto');
+  m.alinear(13);
+  m.clic('todosFinalPE', { 'data-final': '13' });
+  m.clic('volverFinalPE');
+  exactoPI(esperar, [m.filasAlineamiento().map((f) => f[2]), m.sueltos(), m.hoja()], [['SÍ', 'SÍ', 'SÍ', 'SÍ', 'SÍ', 'SÍ'], null, ['listo', 'Listo para Operativizar el Plan Estratégico', 'Objetivos finales: 6']], '(c) los 6 finales quedan en SÍ, sin sueltos, y la hoja final está lista');
+  // (d) PA.33 (d): desmarcar G4 en el final 5 vuelve a "con avisos" y volver a marcar a "listo".
+  m.alinear(19);
+  m.marcar(3, false);
+  m.clic('volverFinalPE');
+  exactoPI(esperar, [m.hoja()[0], m.sueltos()], ['conAvisos', 'Hay 1 final suelto: 5. Innovación.'], '(d) desmarcar G4 en el final 5 pasa a "con avisos" con 1 suelto');
+  m.alinear(19);
+  m.marcar(3, true);
+  m.clic('volverFinalPE');
+  exactoPI(esperar, m.hoja()[0], 'listo', '(d) volver a marcarlo pasa a "listo"');
+  // (e) Sin objetivos generales: las casillas vacías con su aviso, los seis en NO y sueltos.
+  const sg = montarFinalesPE(baseFinalesPE((pa) => { pa.objetivosGenerales = []; }));
+  exactoPI(esperar, [sg.filasAlineamiento().map((f) => f[2]), sg.hoja()[0]], [['NO', 'NO', 'NO', 'NO', 'NO', 'NO'], 'conAvisos'], '(e) sin objetivos generales los seis finales están en NO y la hoja final tiene avisos');
+  sg.alinear(13);
+  exactoPI(esperar, [sg.casillas().length, textosDePE(sg.seccion, 'pe-final-sin-generales')], [0, ['No hay objetivos generales. Escríbalos en la etapa Objetivos Generales.']], '(e) la lista de casillas queda vacía y avisa');
+  sg.clic('todosFinalPE', { 'data-final': '13' });
+  exactoPI(esperar, sg.parteA().alineamientosGenerales[13], [1, 2], '(e) "Todos" sin objetivos generales no cambia nada');
+  // (f) Un objetivo general sin texto se puede marcar.
+  const st = montarFinalesPE(baseFinalesPE((pa) => { pa.objetivosGenerales[2].texto = ''; }));
+  st.alinear(16);
+  exactoPI(esperar, textosDePE(st.seccion, 'pe-final-descripcion')[2], 'sin descripción', '(f) el objetivo general sin texto se muestra como "sin descripción"');
+  st.marcar(2, true);
+  exactoPI(esperar, st.guardado().alineamientosGenerales[16], [3], '(f) y se puede marcar');
+  // (g) Un "Alinear" de un id que no es un final no abre nada ni lanza; el botón de un final sin id está deshabilitado.
+  const mg = montarFinalesPE(baseFinalesPE());
+  [15, 99, 18, 'x', 13.5].forEach((id) => {
+    exactoPI(esperar, lanzaPE(() => mg.app.abrirAlinearFinalPE(String(id))), null, '(g) abrir el id ' + id + ' no lanza');
+  });
+  exactoPI(esperar, [mg.app.leerAlineacionFinalAbierta(), mg.pantallas()], [null, TRES_HOJAS_PE], '(g) abrir un id que no es un final no abre nada');
+  [undefined, null, NaN, '', ' 13', '13 ', '+13', '013', '1e1', '13.0', {}, [], true].forEach((valor, k) => { mg.app.abrirAlinearFinalPE(valor); exactoPI(esperar, mg.app.leerAlineacionFinalAbierta(), null, '(g) el texto ' + k + ' no abre nada'); });
+  mg.app.abrirAlinearFinalPE('13');
+  exactoPI(esperar, [mg.app.leerAlineacionFinalAbierta(), mg.pantallas()], [13, ['alinear-final']], '(g) el texto "13" abre el final 13');
+  mg.clic('volverFinalPE');
+  exactoPI(esperar, [mg.app.leerAlineacionFinalAbierta(), mg.pantallas()], [null, TRES_HOJAS_PE], '(g) "Volver" cierra');
+  // (h) Las acciones ajenas a su pantalla no hacen nada y no lanzan.
+  [['todosFinalPE', {}], ['todosFinalPE', { final: '15' }], ['todosFinalPE', { final: 'x' }], ['otraPE', { final: '13' }], [undefined, undefined]].forEach(([accion, datos], k) => {
+    const antes = JSON.stringify(mg.app.leerEstado());
+    exactoPI(esperar, lanzaPE(() => mg.app.ejecutarAccionFinalPE(accion, datos)), null, '(h) la acción ajena ' + k + ' no lanza');
+    exactoPI(esperar, JSON.stringify(mg.app.leerEstado()) === antes, true, '(h) la acción ajena ' + k + ' no cambia el estado');
+  });
+  exactoPI(esperar, lanzaPE(() => mg.app.alMarcarFinalPE({ dataset: {}, checked: true })), null, '(h) una casilla sin datos no lanza');
+  // (i) PA.30 de punta a punta: lo que se cambia en otra etapa se ve en la lista final sin pasos manuales.
+  const a = montarFinalesPE(baseFinalesPE());
+  escribirObjetivoFinalesPE(a, 1, 'Elevar la satisfacción de los clientes');
+  exactoPI(esperar, [textosFinalesPE(a)[1], a.filasLista().length, origenesFinalesPE(a)[1], a.filasAlineamiento()[1][2], a.hoja()[0]], ['Elevar la satisfacción de los clientes', 6, 'Objetivo estratégico 2', 'SÍ', 'conAvisos'], '(i) (a) renombrar OE2 cambia solo el texto de la fila 2');
+  escribirAdnFinalesPE(a, 'adnMision', 0, 'Formación integral');
+  exactoPI(esperar, [textosFinalesPE(a)[3], a.filasAlineamiento()[3][1]], ['Formación integral', 'Formación integral'], '(i) (b) renombrar AM1 cambia la fila 4 de las dos hojas');
+  a.alinear(17);
+  exactoPI(esperar, textosDePE(a.seccion, 'pe-final-texto'), ['Formación integral'], '(i) (b) y la pantalla de alineamiento');
+  a.clic('volverFinalPE');
+  responderFinalesPE(a, 4, 'NO');
+  exactoPI(esperar, [textosFinalesPE(a).length, origenesFinalesPE(a), a.sueltos()], [5, ['Objetivo estratégico 1', 'Objetivo estratégico 2', 'Objetivo estratégico 4', 'ADN de misión 1', 'ADN de misión 3'], 'Hay 2 finales sueltos: 3. Fortalecer la liquidez de la institución; 5. Innovación.'], '(i) (c) AV2 en NO sale de la lista y los sueltos siguen siendo OE4 y AM3');
+  responderFinalesPE(a, 4, 'SÍ');
+  exactoPI(esperar, [origenesFinalesPE(a)[5], a.filasAlineamiento()[5][2]], ['ADN de visión 2', 'SÍ'], '(i) (c) al volver a SÍ reaparece como la fila 6 con "¿ALINEADO?" SÍ');
+  a.alinear(21);
+  exactoPI(esperar, a.marcadas(), [false, false, true, true], '(i) (c) sus marcas ocultas reaparecen: G3 y G4 siguen marcados');
+  a.clic('volverFinalPE');
+  alinearAdnFinalesPE(a, 16, 1, false);
+  exactoPI(esperar, [origenesFinalesPE(a).length, a.sueltos()], [5, 'Hay 1 final suelto: 4. Innovación.'], '(i) (d) OE4 pierde su último alineamiento, sale de la lista y queda un suelto');
+  alinearAdnFinalesPE(a, 16, 1, true);
+  exactoPI(esperar, [origenesFinalesPE(a)[2], origenesFinalesPE(a).length], ['Objetivo estratégico 4', 6], '(i) (d) al volver a marcarlo regresa como la fila 3');
+  responderFinalesPE(a, 2, 'NO');
+  exactoPI(esperar, [origenesFinalesPE(a).length, a.sueltos()], [5, 'Hay 1 final suelto: 3. Fortalecer la liquidez de la institución.'], '(i) (e) AM3 en NO sale de la lista y el único suelto es OE4');
+  const f = montarFinalesPE(baseFinalesPE());
+  [0, 1, 2, 3, 4].forEach((k) => responderFinalesPE(f, k, 'NO'));
+  exactoPI(esperar, [origenesFinalesPE(f), f.sueltos()], [['Objetivo estratégico 1', 'Objetivo estratégico 2', 'Objetivo estratégico 4'], 'Hay 1 final suelto: 3. Fortalecer la liquidez de la institución.'], '(i) (f) con todas las respuestas en NO quedan tres finales y un suelto');
+  const g = montarFinalesPE(baseFinalesPE());
+  escribirObjetivoFinalesPE(g, 0, '');
+  exactoPI(esperar, [textosFinalesPE(g)[0], g.filasLista().length, g.seccion.querySelectorAll('.pe-avisos-final')[0].hijos.length], ['sin descripción', 6, 1], '(i) (g) OE1 vacío sigue siendo final, con "sin descripción" y su advertencia');
+  // (j) PA.31 de punta a punta: quitar un elemento.
+  const q1 = montarFinalesPE(baseFinalesPE());
+  q1.etapa(8);
+  q1.clic('eliminarObjetivoPE', { 'data-indice': '1' });
+  exactoPI(esperar, [textosFinalesPE(q1).length, origenesFinalesPE(q1), q1.filasAlineamiento().map((f2) => f2[2]), q1.sueltos()], [5, ['Objetivo estratégico 1', 'Objetivo estratégico 3', 'ADN de misión 1', 'ADN de misión 3', 'ADN de visión 2'], ['SÍ', 'NO', 'SÍ', 'NO', 'SÍ'], 'Hay 2 finales sueltos: 2. Fortalecer la liquidez de la institución; 4. Innovación.'], '(j) (a) quitar OE2: el tercer final pasa a ser "Objetivo estratégico 3" y los sueltos son el 2 y el 4');
+  const q2 = montarFinalesPE(baseFinalesPE());
+  q2.etapa(9);
+  q2.clic('eliminarAdnPE', { 'data-lista': 'adnMision', 'data-indice': '1' });
+  exactoPI(esperar, [origenesFinalesPE(q2), q2.sueltos()], [['Objetivo estratégico 1', 'Objetivo estratégico 2', 'ADN de misión 1', 'ADN de misión 2', 'ADN de visión 2'], 'Hay 1 final suelto: 4. Innovación.'], '(j) (b) quitar AM2: OE4 sale de la lista, AM3 pasa a ser el ADN de misión 2 y es el único suelto');
+  const q3 = montarFinalesPE(baseFinalesPE());
+  q3.etapa(1);
+  q3.clic('eliminarPE', { 'data-tipo': 'objetivoGeneral', 'data-indice': '1' });
+  q3.etapa(11);
+  exactoPI(esperar, [q3.filasAlineamiento().map((f2) => f2[2]), q3.sueltos(), q3.filasLista().length], [['SÍ', 'NO', 'NO', 'SÍ', 'NO', 'SÍ'], 'Hay 3 finales sueltos: 2. Mejorar la satisfacción de los clientes; 3. Fortalecer la liquidez de la institución; 5. Innovación.', 6], '(j) (c) quitar G2: OE2 pasa a NO y los sueltos son tres');
+  const q4 = montarFinalesPE(baseFinalesPE());
+  q4.etapa(9);
+  q4.clic('quitarAdnPE', { 'data-lista': 'adnVision' });
+  exactoPI(esperar, [origenesFinalesPE(q4), q4.sueltos()], [['Objetivo estratégico 1', 'Objetivo estratégico 4', 'ADN de misión 1', 'ADN de misión 3'], 'Hay 2 finales sueltos: 2. Fortalecer la liquidez de la institución; 4. Innovación.'], '(j) (d) quitar AV2: quedan cuatro finales y los sueltos son OE4 y AM3');
+  exactoPI(esperar, [q4.filasAlineamiento().length, q4.parteA().alineamientosGenerales[21]], [4, undefined], '(j) (d) y se descartan sus marcas');
+  // (k) La pantalla abierta no se guarda, no cierra al cambiar de etapa y no sobrevive a la recarga.
+  const k1 = montarFinalesPE(baseFinalesPE());
+  k1.alinear(17);
+  k1.marcar(1, true);
+  exactoPI(esperar, [k1.app.leerAlineacionFinalAbierta(), JSON.stringify(k1.app.leerEstado()).indexOf('inalAbierta') === -1, typeof k1.almacen.datos['mtx.estado'] === 'string' && k1.almacen.datos['mtx.estado'].indexOf('inalAbierta') === -1], [17, true, true], '(k) la pantalla abierta no entra al Estado ni al almacén');
+  k1.etapa(10);
+  exactoPI(esperar, [k1.pantallas(), k1.app.leerAlineacionFinalAbierta()], [['validacion', 'respuestas'], 17], '(k) cambiar a la etapa 10 no cierra la pantalla');
+  k1.etapa(11);
+  exactoPI(esperar, [k1.pantallas(), k1.pantalla('alinear-final').atributos['data-final']], [['alinear-final'], '17'], '(k) al volver a la etapa 11 sigue abierta');
+  const k2 = recargarFinalesPE(k1);
+  exactoPI(esperar, [k2.app.leerAlineacionFinalAbierta(), k2.pantallas()], [null, TRES_HOJAS_PE], '(k) al recargar vuelven las tres hojas');
+  // (l) La etapa 10 y la 8 conservan sus pantallas y los eventos de sus casillas no se mezclan con los de A11.
+  const l1 = montarFinalesPE(baseFinalesPE());
+  l1.etapa(10);
+  clicPE(l1.app, l1.seccion, botonesPE(l1.formulario(), 'alinearPE', { 'data-objetivo': '14' })[0]);
+  exactoPI(esperar, [l1.pantallas(), l1.app.leerAlineacionAbierta(), l1.app.leerAlineacionFinalAbierta()], [['alinear'], 14, null], '(l) el "Alinear" de A10 sigue abriendo la suya y no la de A11');
+  const sinCambios = JSON.stringify(l1.app.leerEstado());
+  marcarCasillaPE(l1.app, l1.seccion.querySelectorAll('.pe-alinear-casilla')[0], true);
+  exactoPI(esperar, [JSON.stringify(l1.app.leerEstado()) !== sinCambios, l1.parteA().alineamientosGenerales[14]], [true, [2]], '(l) la casilla de A10 cambia el alineamiento con los ADN y no las marcas de los objetivos generales');
+});
+
+prueba('X.182', 'PA.32 (contrato con la Parte B), PA.34 (recarga) y PA.35 (datos guardados inválidos) por las pantallas y por el cálculo: la lista siempre vigente, la identificación por origen y número, las marcas ocultas que sobreviven a la recarga y los datos inválidos de la Historia 3 (CD147)', (esperar) => {
+  // (a) PA.32: lo que la Parte A entrega, el texto, el origen y el alineamiento, es lo que muestran las hojas.
+  const base = baseFinalesPE();
+  const r = app13.evaluarPE(base);
+  exactoPI(esperar, r.finales.finales.map((f) => [f.texto, f.origen, f.numero, f.alineado]), [['Aumentar la participación de mercado', 'objetivo', 1, true], ['Mejorar la satisfacción de los clientes', 'objetivo', 2, true], ['Fortalecer la liquidez de la institución', 'objetivo', 4, false], ['Formación de calidad', 'adnMision', 1, true], ['Innovación', 'adnMision', 3, false], ['Excelencia académica', 'adnVision', 2, true]], '(a) el contrato con la Parte B: texto, origen y alineamiento de cada final');
+  const modelos = modelosDeEstadoPE(base);
+  exactoPI(esperar, [modelos.lista.renglones.map((x) => x.textoOrigen), modelos.alineamiento.renglones.map((x) => x.alineado)], [ORIGENES_BASE_FINALES_PE, r.finales.finales.map((f) => f.alineado)], '(a) las hojas muestran lo que entrega la Parte A');
+  // (b) La lista es derivada y vigente: sale de evaluarPE y no se guarda en el estado.
+  esperar(JSON.stringify(base).indexOf('"finales"') === -1 && JSON.stringify(base).indexOf('estadoFinal') === -1, '(b) el estado guardado no trae la lista final');
+  const m = montarFinalesPE(base);
+  esperar(m.almacen.datos['mtx.estado'] === undefined || m.almacen.datos['mtx.estado'].indexOf('"finales"') === -1, '(b) el almacén no trae la lista final');
+  // (c) PA.34: recargar deja todo igual, también las marcas ocultas.
+  const oculta = baseFinalesPE((pa) => { pa.alineamientosGenerales[15] = [1, 3]; pa.alineamientosGenerales[99] = [4]; pa.alineamientosGenerales[13] = [1, 2, 9]; pa.adnVision[1].respuesta = 'NO'; });
+  const m2 = montarFinalesPE(oculta);
+  m2.alinear(13);
+  m2.marcar(2, true);
+  m2.clic('volverFinalPE');
+  const antes = { lista: m2.filasLista(), ali: m2.filasAlineamiento(), hoja: m2.hoja(), parte: copiaFPE(m2.parteA()) };
+  const rec = recargarFinalesPE(m2);
+  exactoPI(esperar, [Object.assign({}, rec.parteA(), { siguienteId: 0 }), rec.filasLista(), rec.filasAlineamiento(), rec.pantallas()], [Object.assign({}, antes.parte, { siguienteId: 0 }), antes.lista, antes.ali, TRES_HOJAS_PE], '(c) tras recargar la lista, el alineamiento y las marcas siguen igual');
+  exactoPI(esperar, [rec.parteA().alineamientosGenerales[15], rec.parteA().alineamientosGenerales[99], rec.parteA().alineamientosGenerales[13]], [[1, 3], [4], [1, 2, 9, 3]], '(c) las marcas ocultas se conservan');
+  // (d) Las marcas ocultas reaparecen cuando su elemento vuelve a ser final.
+  const vuelve = copiaFPE(oculta);
+  vuelve.datos.PE.parteA.adnVision[1].respuesta = 'SÍ';
+  const rv = app13.evaluarPE(vuelve).finales.finales.map((f) => f.alineado);
+  exactoPI(esperar, [rv.length, rv[5]], [6, true], '(d) al volver a SÍ el final reaparece con sus marcas (G3 y G4)');
+  // (e) PA.35: datos guardados inválidos de la Historia 3 por las pantallas.
+  const malos = [
+    ['(v) una marca de un final con el objetivo general 9', (pa) => { pa.alineamientosGenerales[16] = [9]; }],
+    ['(v) un final con un solo objetivo general que no existe', (pa) => { pa.alineamientosGenerales[13] = [9]; }],
+    ['(iii) un alineamiento guardado para un objetivo que no existe', (pa) => { pa.alineamientos[99] = [17]; }],
+    ['(ii) un alineamiento con un ADN que no existe', (pa) => { pa.alineamientos[16] = [77]; }],
+    ['una marca de un final que no existe', (pa) => { pa.alineamientosGenerales[88] = [1, 2]; }]
+  ];
+  malos.forEach(([nombre, mutar]) => {
+    const estado = baseFinalesPE(mutar);
+    const mm = montarFinalesPE(estado);
+    exactoPI(esperar, mm.pantallas(), TRES_HOJAS_PE, '(e) ' + nombre + ': las tres hojas se muestran');
+    exactoPI(esperar, lanzaPE(() => { mm.alinear(13); mm.clic('volverFinalPE'); }), null, '(e) ' + nombre + ': no lanza');
+  });
+  const e1 = montarFinalesPE(baseFinalesPE((pa) => { pa.alineamientosGenerales[13] = [9]; }));
+  exactoPI(esperar, [e1.filasAlineamiento()[0][2], e1.sueltos().indexOf('1. Aumentar la participación de mercado') >= 0], ['NO', true], '(e) (v) si era el único, el final queda en NO');
+  const e2 = montarFinalesPE(baseFinalesPE((pa) => { pa.alineamientos[99] = [17]; }));
+  exactoPI(esperar, [e2.filasLista().length, e2.filasLista().map((f) => f[1])], [6, TEXTOS_BASE_FINALES_PE], '(e) (iii) no aparece nada nuevo en la lista final');
+  const e3 = montarFinalesPE(baseFinalesPE((pa) => { pa.alineamientos[16] = [77]; }));
+  exactoPI(esperar, e3.filasLista().length, 5, '(e) (ii) el objetivo cuyo único alineamiento es con un ADN que no existe sale de la lista');
+  const e4 = montarFinalesPE(baseFinalesPE((pa) => { pa.adnMision[0].respuesta = 'TAL VEZ'; }));
+  exactoPI(esperar, [e4.filasLista().length, e4.pantallas()], [5, TRES_HOJAS_PE], '(e) (iv) una respuesta que no es SÍ ni NO es sin responder y el resto sigue calculando');
+  const e5 = montarFinalesPE(baseFinalesPE((pa) => { pa.alineamientosGenerales[88] = [1, 2]; }));
+  e5.alinear(13);
+  e5.marcar(2, true);
+  exactoPI(esperar, [e5.guardado().alineamientosGenerales[88], e5.guardado().alineamientosGenerales[13]], [[1, 2], [1, 2, 3]], '(e) (vi) el dato inválido se conserva y el resto sigue calculando');
+  // (f) PA.35 (vi) y la persistencia dañada: un almacén roto no impide montar la etapa 11.
+  const roto = montarFinalesPE(baseFinalesPE());
+  roto.almacen.datos['mtx.estado'] = '{no es json';
+  exactoPI(esperar, lanzaPE(() => recargarFinalesPE(roto)), null, '(f) un almacén dañado no lanza al recargar');
+});
+
+prueba('X.183', 'Anclas del código y del CSS de A11, solo las inserciones del decimotercer bloque sobre el código del bloque anterior, escaneos, orden de las llamadas y contraste (CD140, CD141, CD145, CD147 a CD150)', (esperar) => {
+  const cuenta = (texto) => html.split(texto).length - 1;
+  const pos = (texto) => html.indexOf(texto);
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const sinComentarios = (texto) => texto.split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  const marcaPuro13 = '    // PE: los objetivos finales, su alineamiento con los objetivos generales y la hoja final, funciones puras y modelos de las pantallas (Construction II, decimotercer bloque; CD140 a CD148).';
+  const marcaVista13 = '    // PE: los objetivos finales de A11, la Vista: las tres hojas de la etapa, la pantalla de alineamiento de un final, su sincronización en el lugar y las acciones (Construction II, decimotercer bloque; CD141, CD143 a CD145).';
+  const marcaVista12 = '    // PE: los ADN, la validación con su alineamiento y el SÍ o NO de cada ADN, la Vista: las pantallas de A9 y de A10, su sincronización en el lugar y las acciones (Construction II, duodécimo bloque; CD127, CD130 y CD133 a CD135).';
+  const marcaQuitar = '    // PE: quitarElemento (Construction II, quinto bloque';
+  const marcaOrquestador = '    // La Vista es el único orquestador: llama a los otros cinco objetos.';
+  const cuerpoViejo = ': formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);';
+  const cuerpoNuevo = ': activa === 11 ? formularioFinalesPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionFinalAbiertaPE) : formularioAdnPE(parteADeEstadoPE(estadoLocal), resultado, activa, alineacionAbiertaPE);';
+  const lineaCasa = "        if (matriz === 'PI') sincronizarCasaPI(evaluacion);";
+  const lineaSinc = "        if (matriz === 'PE' && evaluacion.resultado) sincronizarEtapaFinalesPE(seccionDe('PE'), estado, evaluacion.resultado);";
+  const rama = "          if (objetivo.dataset.peFinal) {\n            alMarcarFinalPE(objetivo);\n            return;\n          }";
+  const ramaAdn = '          if (objetivo.dataset.peAdn) {';
+  const casos = [
+    "          case 'alinearFinalPE':", '            abrirAlinearFinalPE(boton.dataset.final);', '            break;',
+    "          case 'volverFinalPE':", '            cerrarAlinearFinalPE();', '            break;',
+    "          case 'todosFinalPE':", "          case 'ningunosFinalPE':", '            ejecutarAccionFinalPE(boton.dataset.accion, boton.dataset);', '            break;'
+  ].join('\n');
+  const casoAdn = "          case 'agregarAdnPE':";
+  const comentarioCss12 = '    /* PE: las listas de ADN, la validación con su alineamiento y el SÍ o NO de cada ADN (CD127, CD130 y CD131) */';
+  const reglasCss13 = [
+    '    /* PE: los objetivos finales, su hoja de alineamiento y la hoja final (CD141, CD143 y CD144) */',
+    '    .pe-celda-origen { white-space: nowrap; }',
+    '    .pe-avisos-final { margin: 0.2rem 0 0; }',
+    '    .pe-final-identificacion { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }',
+    '    .pe-final-etiqueta, .pe-final-numero, .pe-final-estado { font-weight: 600; }',
+    '    .pe-final-generales { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.3rem 1.5rem; }',
+    '    .pe-final-general { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.3rem 0; }',
+    '    .pe-final-casilla { margin-top: 0.25rem; }',
+    '    .pe-final-numero-general { min-width: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }',
+    '    .pe-final-descripcion { overflow-wrap: anywhere; }',
+    '    .pe-hoja-final { margin: 1rem 0 0; padding: 0.5rem 0.75rem; background: #f3f6f9; border-radius: 3px; }',
+    '    .pe-hoja-final-texto { font-weight: 600; overflow-wrap: anywhere; }'
+  ].join('\n');
+  // (a) Cada ancla aparece exactamente una vez.
+  [
+    ['la línea nueva del cuerpo seguida de "return ["', cuerpoNuevo + '\n      return ['],
+    ['la línea nueva de actualizarMatriz pegada a la de la casa de PI', lineaSinc + '\n' + lineaCasa],
+    ['la rama nueva de peFinal seguida de la de peAdn', rama + '\n' + ramaAdn],
+    ['los cuatro casos nuevos seguidos del de ADN', casos + '\n' + casoAdn],
+    ['las doce líneas de CSS nuevas seguidas del comentario del bloque anterior', reglasCss13 + '\n' + comentarioCss12],
+    ['la apertura del bloque puro', marcaPuro13],
+    ['la apertura del bloque de la Vista', marcaVista13],
+    ['la apertura de la Vista de A9 y A10', marcaVista12],
+    ['quitarElemento', marcaQuitar],
+    ['el comentario del orquestador', marcaOrquestador]
+  ].forEach(([nombre, texto]) => exactoPI(esperar, cuenta(texto), 1, '(a) aparece una vez: ' + nombre));
+  // (b) El orden: la Vista de A9 y A10, quitarElemento, el bloque puro, el bloque de la Vista y el orquestador; cada apertura va después de una función cerrada y una línea en blanco.
+  esperar(pos(marcaVista12) < pos(marcaQuitar) && pos(marcaQuitar) < pos(marcaPuro13) && pos(marcaPuro13) < pos(marcaVista13) && pos(marcaVista13) < pos(marcaOrquestador) && pos(marcaOrquestador) < pos('    const Vista = {'), '(b) el orden de los bloques');
+  [marcaPuro13, marcaVista13, marcaOrquestador].forEach((marca) => esperar(html.slice(0, pos(marca)).endsWith('    }\n\n'), '(b) antes de "' + marca.slice(0, 60) + '" hay una función cerrada y una línea en blanco'));
+  esperar(pos(lineaSinc) < pos("if (matriz === 'PI') sincronizarPantallaPI();") && pos(lineaSinc) > pos('function actualizarMatriz'), '(b) la línea nueva de actualizarMatriz va dentro de actualizarMatriz y antes de las de PI');
+  // (c) Solo esas inserciones: quitándolas el código es el del bloque anterior, byte por byte (el hash es el de index.html del duodécimo bloque).
+  let viejo = html;
+  const quitar = (texto, nombre) => { esperar(viejo.split(texto).length - 1 === 1, '(c) se puede quitar ' + nombre); viejo = viejo.replace(texto, () => ''); };
+  esperar(viejo.split(cuerpoNuevo).length - 1 === 1, '(c) se puede revertir la línea del cuerpo');
+  viejo = viejo.replace(cuerpoNuevo, () => cuerpoViejo);
+  quitar(lineaSinc + '\n', 'la línea de actualizarMatriz');
+  quitar(rama + '\n', 'la rama de peFinal');
+  quitar(casos + '\n', 'los casos nuevos');
+  quitar(reglasCss13 + '\n', 'el CSS nuevo');
+  const ini = viejo.indexOf(marcaPuro13);
+  const fin = viejo.indexOf(marcaOrquestador);
+  exactoPI(esperar, [ini > 0, fin > ini], [true, true], '(c) se encontraron los dos extremos del bloque nuevo');
+  viejo = viejo.slice(0, ini) + viejo.slice(fin);
+  exactoPI(esperar, [sha(viejo), viejo.split('\n').length], ['6b01d0974eca5bc000fb5dc4cbc68e6afd08a8837a671d500078d4580ef32d46', 8692], '(c) sin lo nuevo el código es el del duodécimo bloque');
+  // (d) Lo que se agregó no trae caracteres prohibidos, tabuladores ni espacios al final.
+  const agregado = html.slice(pos(marcaPuro13), pos(marcaOrquestador)) + '\n' + reglasCss13 + '\n' + cuerpoNuevo + '\n' + casos + '\n' + rama + '\n' + lineaSinc;
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), '(d) lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), '(d) sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  exactoPI(esperar, [cuenta('\u2212'), cuenta('\u2014')], [30, 4], '(d) el total de U+2212 y de U+2014 de index.html no cambió');
+  // (e) Escaneo del bloque puro, sin las líneas de comentario.
+  const puro = sinComentarios(html.slice(pos(marcaPuro13), pos(marcaVista13)));
+  ['document', 'localStorage', 'Persistencia', 'Vista', 'Validador', 'Math.', 'Date', 'Intl', 'toLocale', 'this', '.sort(', '.reverse(', '.splice(', '.forEach(', '.map(', '.filter(', 'confirm(', 'guardarEstado', 'innerHTML', 'throw ', 'new Error', 'evaluarPE(', 'quitarElemento('].forEach((prohibido) => esperar(!puro.includes(prohibido), '(e) el bloque puro nuevo no contiene ' + prohibido));
+  ['MotorCalculo.calcularFinales(', 'parteAValidaDeEstadoPE(', 'estadoConParteAPE(', 'tablaConLlavePE(', 'idsExistentesPE(', 'contieneIdPE(', 'idFinitoPE(', 'tieneDescripcion(', 'textoAvisoObjetivoPE(', 'Object.freeze(', 'Number.isFinite('].forEach((debe) => esperar(puro.includes(debe), '(e) el bloque puro nuevo contiene ' + debe));
+  esperar(!/\b(70|50)\b/.test(puro), '(e) el bloque puro no repite un máximo de 70 ni de 50 (CD146)');
+  // (f) Escaneo del bloque de la Vista nuevo, sin las líneas de comentario.
+  const vista = sinComentarios(html.slice(pos(marcaVista13), pos(marcaOrquestador)));
+  ['localStorage', 'Persistencia', 'Math.', 'Date', 'Intl', 'toLocale', 'getTimezoneOffset', 'this', '.forEach(', '.map(', '.filter(', 'confirm(', 'MotorCalculo', 'evaluarPE(', 'innerHTML', "setAttribute('checked'", 'checked:', 'autofocus', '.focus(', 'throw ', 'new Error', 'replaceChildren('].forEach((prohibido) => esperar(!vista.includes(prohibido), '(f) el bloque de la Vista nuevo no contiene ' + prohibido));
+  ["el('", '.checked =', '.disabled =', '.textContent =', "Vista.renderFormulario('PE')", 'guardarEstado(estado);', "actualizarMatriz('PE');", 'let alineacionFinalAbiertaPE = null;'].forEach((debe) => esperar(vista.includes(debe), '(f) el bloque de la Vista nuevo contiene ' + debe));
+  exactoPI(esperar, [vista.split('guardarEstado(estado);').length - 1, vista.split("Vista.renderFormulario('PE')").length - 1, cuenta('confirm(')], [2, 2, 1], '(f) se guarda en dos lugares, se redibuja en dos y confirm( sigue una sola vez en el script');
+  // (g) Los cuerpos de las funciones y su orden.
+  const guion = scriptPorId('app');
+  const cuerpoDe = (nombre) => {
+    const resto = sinComentarios(guion.slice(guion.indexOf('function ' + nombre + '(') + 10));
+    return resto.slice(0, resto.search(/\n    (function |const |let )/));
+  };
+  const enOrden = (texto, partes) => partes.every((parte, k) => texto.includes(parte) && (k === 0 || texto.indexOf(parte) > texto.indexOf(partes[k - 1])));
+  const sinNinguno = (texto, prohibidos, nombre) => prohibidos.forEach((prohibido) => esperar(!texto.includes(prohibido), '(g) ' + nombre + ' no contiene ' + prohibido));
+  const marcar = cuerpoDe('alMarcarFinalPE');
+  esperar(enOrden(marcar, ['marcarGeneralPE(', 'guardarEstado(estado);', "actualizarMatriz('PE');"]), '(g) alMarcarFinalPE escribe, guarda y recalcula, en ese orden');
+  sinNinguno(marcar, ['renderFormulario(', 'replaceChildren(', 'Validador', 'confirmarAccion'], 'alMarcarFinalPE');
+  const todos = cuerpoDe('ejecutarAccionFinalPE');
+  esperar(enOrden(todos, ['marcarTodosGeneralPE(', 'guardarEstado(estado);', "actualizarMatriz('PE');"]), '(g) ejecutarAccionFinalPE marca todos, guarda y recalcula, en ese orden');
+  sinNinguno(todos, ['renderFormulario(', 'confirmarAccion'], 'ejecutarAccionFinalPE');
+  const abrir = cuerpoDe('abrirAlinearFinalPE');
+  esperar(enOrden(abrir, ['idDeTextoPE(', 'parteAValidaDeEstadoPE(', 'posicionFinalPE(', 'alineacionFinalAbiertaPE = id;', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(g) abrirAlinearFinalPE valida el id, abre, redibuja y recalcula, en ese orden');
+  sinNinguno(abrir, ['guardarEstado'], 'abrirAlinearFinalPE');
+  const cerrar = cuerpoDe('cerrarAlinearFinalPE');
+  esperar(enOrden(cerrar, ['alineacionFinalAbiertaPE = null;', "Vista.renderFormulario('PE');", "actualizarMatriz('PE');"]), '(g) cerrarAlinearFinalPE cierra, redibuja y recalcula, en ese orden');
+  sinNinguno(cerrar, ['guardarEstado'], 'cerrarAlinearFinalPE');
+  const sincronizar = cuerpoDe('sincronizarAlinearFinalPE');
+  sinNinguno(sincronizar, ['renderFormulario(', 'guardarEstado', 'createElement', 'replaceChildren(', "setAttribute('checked'", 'appendChild('], 'sincronizarAlinearFinalPE');
+  ['.checked =', '.disabled ='].forEach((debe) => esperar(sincronizar.includes(debe), '(g) sincronizarAlinearFinalPE contiene ' + debe));
+  esperar(enOrden(cuerpoDe('sincronizarEtapaFinalesPE'), ['etapaActivaPE(', '!== 11', 'modeloAlinearFinalPE(', 'sincronizarAlinearFinalPE(']), '(g) sincronizarEtapaFinalesPE comprueba la etapa y sincroniza la pantalla de alineamiento abierta');
+  esperar(enOrden(cuerpoDe('formularioFinalesPE'), ['etapa !== 11', 'modeloAlinearFinalPE(', 'pantallaAlinearFinalPE(', 'pantallaFinalesPE(', 'pantallaAlineamientoFinalesPE(', 'pantallaHojaFinalPE(']), '(g) formularioFinalesPE decide la etapa, intenta la pantalla de alineamiento y cae en las tres hojas, en ese orden');
+  const modelos = cuerpoDe('modeloFinalesPE') + cuerpoDe('modeloAlineamientoFinalesPE') + cuerpoDe('modeloAlinearFinalPE') + cuerpoDe('modeloHojaFinalPE');
+  esperar(!modelos.includes('calcularFinales') && !modelos.includes('calcularEstadoFinal') && !modelos.includes('finalesDeParteAPE('), '(g) los modelos no recalculan: leen resultado.finales y resultado.estadoFinal');
+  esperar(cuerpoDe('modeloHojaFinalPE').includes('estadoFinal') && cuerpoDe('modeloFinalesPE').includes('finales'), '(g) la hoja final lee estadoFinal y la lista lee finales');
+  esperar(cuerpoDe('finalesDeParteAPE').includes('MotorCalculo.calcularFinales(') && !cuerpoDe('marcarGeneralPE').includes('calcularFinales'), '(g) solo finalesDeParteAPE llama al Motor');
+  const marcarGeneral = cuerpoDe('marcarGeneralPE');
+  esperar(enOrden(marcarGeneral, ['parteAValidaDeEstadoPE(', 'estadoConParteAPE(']) && ['finalesDeParteAPE(', 'posicionFinalPE(', 'idsExistentesPE(', 'contieneIdPE(', 'tablaConLlavePE('].every((debe) => marcarGeneral.includes(debe)), '(g) marcarGeneralPE valida el estado, el final, el objetivo general y la marca, y arma el estado nuevo al final');
+  const marcarTodos = cuerpoDe('marcarTodosGeneralPE');
+  esperar(enOrden(marcarTodos, ['parteAValidaDeEstadoPE(', 'estadoConParteAPE(']) && ['finalesDeParteAPE(', 'posicionFinalPE(', 'idsExistentesPE(', 'tablaConLlavePE('].every((debe) => marcarTodos.includes(debe)), '(g) marcarTodosGeneralPE valida el estado y el final y arma el estado nuevo al final');
+  // (h) Lo que no cambió: el HTML de la página, los dos controladores de A9 y A10 y el bloque de la Vista del duodécimo bloque.
+  exactoPI(esperar, [cuenta('data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>'), cuenta('<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>')], [1, 1], '(h) el botón y la sección de PE siguen como estaban');
+  exactoPI(esperar, [cuenta('let alineacionAbiertaPE = null;'), cuenta('let alineacionFinalAbiertaPE = null;')], [1, 1], '(h) cada pantalla abierta es una variable propia');
+  // (i) El CSS: cada línea nueva está una vez y los colores son solo el que ya estaba probado.
+  reglasCss13.split('\n').forEach((linea) => exactoPI(esperar, cuenta(linea), 1, '(i) aparece una vez: ' + linea.slice(0, 50)));
+  exactoPI(esperar, reglasCss13.match(/#[0-9a-f]{3,6}/g), ['#f3f6f9'], '(i) el único color del CSS nuevo');
+  exactoPI(esperar, reglasCss13.split('\n').length, 12, '(i) el CSS nuevo tiene doce líneas');
+  // (j) Contraste WCAG del color de texto de la página sobre el fondo nuevo.
+  const luminancia = (hex) => {
+    const canal = (k) => {
+      const c = parseInt(hex.slice(1 + 2 * k, 3 + 2 * k), 16)/255;
+      return c <= 0.03928 ? c/12.92 : Math.pow((c + 0.055)/1.055, 2.4);
+    };
+    return 0.2126 * canal(0) + 0.7152 * canal(1) + 0.0722 * canal(2);
+  };
+  const razonDe = (a, b) => (Math.max(luminancia(a), luminancia(b)) + 0.05)/(Math.min(luminancia(a), luminancia(b)) + 0.05);
+  esperar(razonDe('#1f2933', '#f3f6f9') >= 4.5, '(j) #1f2933 sobre #f3f6f9 tiene contraste de al menos 4.5 a 1: ' + razonDe('#1f2933', '#f3f6f9').toFixed(2));
+  exactoPI(esperar, cuenta('body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933;'), 1, '(j) el color del texto de la página es #1f2933');
+});
+
 // ---------------------------------------------------------------------------
 let fallidas = 0;
 resultados.forEach((r) => {
