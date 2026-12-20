@@ -16251,3 +16251,400 @@ Este Inception se escribió a partir de esos hallazgos, medidos el 2026-12-19. E
 - **Transition de la Parte B:** verificación con casos manuales y publicación.
 - **Decisión transversal pendiente:** el aviso al descartar un estado guardado dañado (punto 17 de la Parte A) se decide una sola vez después de la Parte B.
 - **Reflexión de la Parte A:** pendiente de la revisión del estudiante (CD212).
+
+## Elaboration I del Módulo 5, Parte B: Balanced Scorecard (PE-BSC), primera corrida
+
+Objetivo de la fase: definir, para las Historias 1 y 2 de la Inception de la Parte B, pruebas de aceptación concretas en formato Given-When-Then (Dado, Cuando, Entonces), con valores exactos y resultado esperado exacto, y fijar las decisiones de comportamiento que esas pruebas necesitan. No hay código en esta fase: las pruebas no nombran funciones, componentes ni estructuras de datos, y dicen qué ve y qué obtiene el estudiante. Se escribe en dos corridas, con el mismo corte que en la Parte A. Esta primera cubre las Historias 1 y 2 y la propagación de lo que cambia en la Parte A (pruebas BS.1 a BS.28). La segunda cubrirá las Historias 3 y 4, las pruebas transversales que falten, el resumen de la fase y los puntos pendientes (pruebas desde BS.29). Esta corrida no contiene aritmética: describe comportamiento, y los valores de las pruebas son ejemplos que el juez eligió para ilustrarlo. Los textos literales de avisos y confirmaciones salen del código del libro, que el juez volvió a leer el 2026-12-20 y no ejecutó. El plan de la fase y sus decisiones CD214 a CD223 los aprobó el estudiante, dueño del proyecto, el 2026-12-20; aquí se registran con su razón y no se discuten.
+
+### Decisiones del plan (CD214 a CD223)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Cómo se organiza la fase? | **CD214.** Dos corridas, con un commit por corrida y sin push. Corrida 1: Historias 1 y 2 y la propagación desde la Parte A. Corrida 2: Historias 3 y 4, pruebas transversales, resumen y puntos. La Historia 4 va al final para que, si se separa, no renumere ninguna prueba. |
+| ¿Qué entra en la Elaboration I? | **CD215.** Decisiones de comportamiento y pruebas Given-When-Then. El modelo de datos, los componentes y los escenarios pasan a la Elaboration II, como en la Parte A (ED2). Corrige la frase de "Fases siguientes" de la Inception de la Parte B, que los había puesto aquí. |
+| ¿Cómo se numera? | **CD216.** Pruebas "BS.n" y decisiones "EB1" en adelante. Las pruebas no nombran funciones ni estructuras de datos, llevan valores exactos y declaran el estado que dejan. |
+| ¿Qué es "incorporar" un objetivo al mapa? | **CD217.** Un objetivo aparece en el mapa cuando tiene perspectiva y sale cuando se la quitan. No se replica "Agregar objetivo" como paso aparte. Es una diferencia con el libro y con la guía (PB3, PB6). |
+| ¿Qué pasa cuando la Parte A cambia? | **CD218.** La Parte B sí necesita un identificador estable del final, y la lista derivada de la Parte A lo entrega junto al texto, el origen y el alineamiento. Lo que pertenece a un final que deja de serlo queda oculto y no borrado, y reaparece si vuelve a serlo. Hay un aviso con la cuenta y un botón con confirmación para quitar esos datos. |
+| ¿Cuántos objetivos admite la lista? | **CD219.** Todos los finales de la Parte A, hasta 70, sin el tope de 50 filas del libro. El orden dentro de cada banda del mapa es el de la lista de la Parte A, sin reordenar a mano en v1. |
+| ¿Qué se bloquea y qué se avisa? | **CD220.** El cálculo sigue al libro y las advertencias no bloquean, como en E2 y E8 de la Parte A. Se bloquea solo donde el libro bloquea (grupo repetido, combinación repetida, meta contra línea base al escribirla). |
+| ¿Qué se hace con la capacidad? | **CD221.** Se mantienen los máximos de CD208 como máximos de diseño; la Elaboration II debe guardar los períodos de forma compacta; la Construction I mide con el estado real al máximo y, si no cabe, decide un tope menor con ese dato. En v1 no hay aviso previo al límite, porque tocaría la Persistencia compartida con los otros módulos. |
+| ¿Se vuelve a leer el código del libro? | **CD222.** Sí, antes de cada corrida, para los puntos que las pruebas necesitan. Esta corrida se apoya en esa relectura (ver "Correcciones y precisiones"). Para la corrida 2 quedan cinco puntos: umbrales vacíos o con texto, qué guarda "Guardar" y con qué fecha, el período actual, quitar un período en Metas y los límites del mapa. |
+| ¿Qué entra de gráficos y exportación? | **CD223.** La Elaboration I fija solo el comportamiento de los gráficos (corrida 2). El dibujo y la exportación a Excel pasan a la Elaboration II. La hoja final de la Parte B no tiene estado "completo": solo el estado de cada etapa, como en la Parte A (ED5). Si la Historia 4 entra a la Construction se decide al empezar la Elaboration II. |
+
+### Correcciones y precisiones a la Inception de esta parte
+
+El texto de la Inception no se modifica: lo que sigue lo complementa y, donde hay diferencia, rige esta sección. Todo lo de esta lista sale de la relectura del código del libro del 2026-12-20 ("leído en el código VBA, no ejecutado").
+
+1. **Fases siguientes.** La frase de la Inception que pone el modelo de datos y los componentes en la Elaboration I se corrige con CD215.
+2. **Las relaciones de causa y efecto viven solo en el dibujo.** El código que las crea dibuja un conector entre dos figuras y no ejecuta ninguna instrucción de guardado en la base; "Reconstruir el mapa" las borra todas; y "Borrar grupos" y "Borrar" un grupo no tocan los conectores. Esto refuerza PB8, que pasa de "inferido" a "leído en el código, no ejecutado". Mtx guarda las relaciones (son parte de lo que el estudiante construye) y las quita cuando se quita un elemento que tocan (PB17).
+3. **"Eliminar" una perspectiva no menciona los grupos.** El código quita las cajas de los objetivos de esa perspectiva, les borra la perspectiva, renumera las perspectivas siguientes y los objetivos que las tenían, pero no menciona los grupos del mapa ni mueve las cajas de las perspectivas siguientes. Lo que le pasa a un grupo de la perspectiva eliminada o de una posterior no se pudo determinar (PB16). Mtx quita los grupos de la perspectiva eliminada con sus relaciones.
+4. **"Reconstruir el mapa" no marca objetivos como incorporados.** Dibuja una caja para todo objetivo con perspectiva, incorporado o no, y la instrucción que debía marcarlos compara con NULL con "distinto de", como ya registró PB6. Con CD217 esta diferencia deja de importar en Mtx, y "Reconstruir" no se replica (DB8).
+5. **La columna "Eliminar" de la hoja de objetivos (PB5).** Su código existe en el libro como comentario, sin ninguna instrucción activa. PB5 queda como "sin código activo".
+6. **Los textos que el libro cambia al guardar.** Antes de guardar un texto, el libro cambia el apóstrofo por un acento agudo, las comillas dobles por apóstrofos simples y el salto de línea por comillas dobles. Mtx guarda el texto como se escribió y lo muestra igual (PB18).
+7. **Dónde viven las fichas.** La ficha del objetivo se guarda con el objetivo en el tablero (se crea al primer uso y se borra cuando ninguna línea lo usa); la del indicador y la de la iniciativa, con el indicador y la iniciativa, y se borran con ellos cuando dejan de usarse. El inductor no tiene ficha. El botón "Eliminar" de cada ficha solo vacía sus campos.
+8. **Cómo cambia una línea.** El doble clic sobre indicador, inductor o iniciativa distingue tres casos: si el texto escrito es de un elemento existente, la línea pasa a ese elemento; si es nuevo y el elemento actual lo usan otras líneas, se crea un elemento nuevo solo para esta línea; si es nuevo y el elemento actual solo lo usa esta línea, se renombra. Si el elemento actual queda sin uso, se descarta. Cambiar el objetivo de una línea solo ofrece objetivos incorporados al mapa.
+9. **"Borrar todo" el tablero no menciona las líneas.** El código borra los objetivos del tablero, los indicadores, los inductores y las iniciativas, y luego redibuja el tablero; no hay ninguna instrucción que borre las líneas en sí. Que las líneas desaparezcan se infiere de una eliminación en cascada que no se pudo comprobar (PB19).
+10. **La línea 3 de este documento.** No se actualiza en esta corrida. Se actualiza al cerrar la Elaboration I de la Parte B.
+
+### Convenciones de esta sección
+
+- La numeración es "Prueba BS.n" (BS por Balanced Scorecard). El prefijo no existía en este documento (comprobado con una búsqueda: ninguna coincidencia con "BS." seguido de un número antes de esta sección) y no choca con PI.n, AE.n, RE.n ni PA.n. "PB" no sirve porque ya numera los puntos [VERIFICAR] de esta parte.
+- Las decisiones de comportamiento llevan el prefijo "EB". Los puntos [VERIFICAR] para el profesor siguen la numeración de la Inception (PB1 a PB15) y continúan desde PB16.
+- Las hojas se llaman por su nombre en la interfaz: Perspectivas, Objetivos del BSC, Mapa, Tablero y las tres fichas (del objetivo, del indicador y de la iniciativa).
+- Los textos literales del libro se comparan tal cual. Son los de las precisiones de arriba y estos: "Se llegó al número máximo de Perspectiva"; "¿Está seguro que desea eliminar la Perspectiva?" (por defecto No); "Primero defina sus Perspectivas"; "Seleccion una Perspectiva" (con "Seleccion" sin tilde, como en el libro); "Ingrese el Grupo"; el aviso del grupo repetido, que lleva el nombre en mayúsculas y entre comillas (EL GRUPO "ALIANZAS" YA EXISTE) con el título "GRUPO EXISTENTE"; "Seleccione un Grupo para poder modificarlo"; "Seleccione un Grupo para poder borrarlo"; "El Grupo será borrado del Mapa" y, en otra línea, "¿Está seguro de continuar?" (por defecto No); "Seleccion una Causa"; "Seleccion un Efecto"; las confirmaciones de borrado del mapa (se citan en BS.9); los cuatro avisos "Ud no completo ... " del tablero (se citan en BS.15, con el espacio antes de la coma); "No se pueden repetir los elementos del tablero"; "¿Está seguro que desea eliminar?" con el título "Eliminar"; "¿Está seguro que desea borrar todos los datos?" con el título "Borrar"; "Ingrese el Objetivo", "Ingrese el Indicador", "Ingrese el Inductor" e "Ingrese la Iniciativa"; y "Está seguro que desea eliminar todos los datos" con el título "Borrar" (sin signo de apertura, como en el libro). Los demás avisos son redacción de Mtx y las pruebas no los comparan palabra por palabra; se marcan "[redacción de Mtx]".
+- Los finales de la Parte A, en el orden en que los entrega (estado base de la Historia 3 de la Parte A, PA.28 y PA.32): 1 "Aumentar la participación de mercado" (objetivo estratégico 1), 2 "Mejorar la satisfacción de los clientes" (objetivo estratégico 2), 3 "Fortalecer la liquidez de la institución" (objetivo estratégico 4), 4 "Formación de calidad" (ADN de misión 1), 5 "Innovación" (ADN de misión 3) y 6 "Excelencia académica" (ADN de visión 2). En las pruebas se citan como Final 1 a Final 6.
+- Perspectivas de los casos base: 1 "Financiera", 2 "Clientes", 3 "Procesos internos" y 4 "Aprendizaje y crecimiento". Son ejemplos: el libro no impone nombres (PB1).
+- **Estado base B1**: las cuatro perspectivas y estas asignaciones: Final 1 y Final 3 en "Financiera", Final 2 en "Clientes", Final 4 y Final 6 en "Aprendizaje y crecimiento", y Final 5 sin perspectiva. Sin grupos y sin relaciones. Lo deja BS.5.
+- **Estado base B2**: el estado base B1 más dos grupos: "Alianzas" en "Clientes" y "Posicionamiento" en "Financiera". Lo deja BS.6.
+- **Estado base H2**: el estado base B2 más cuatro líneas de tablero, en este orden. Línea A: Final 2, indicador "Satisfacción de clientes", inductor "Atención postventa", iniciativa "Programa de fidelización". Línea B: Final 2, "Reclamos por mes", "Atención postventa", "Programa de fidelización". Línea C: Final 1, "Participación de mercado", "Campañas de captación", "Plan comercial 2027". Línea D: Final 3, "Índice de liquidez", "Gestión de caja", "Política de tesorería". Lo deja BS.14. Tiene 4 indicadores, 3 inductores y 3 iniciativas.
+- "Estado de BS.n" es el estado que deja esa prueba al terminar. Cuando una prueba no lo declara, no deja un estado que otra use.
+- Las marcas [VERIFICAR] señalan lo que no midió el constructor o lo que depende de lo que diga el profesor; se consolidan en "Puntos de esta corrida".
+
+### Decisiones de esta corrida
+
+Son decisiones del juez, ya tomadas y aprobadas por Gerson, dueño del proyecto, con el plan de la fase. Se registran aquí con su razón y no se discuten en este documento.
+
+- **EB1. Perspectivas (BS.1 y BS.2).** "+" agrega un renglón vacío al final, con máximo 10 (CD208) y el aviso literal al intentar el undécimo. El texto de cada renglón se edita y se guarda al instante. Un texto vacío se muestra en las demás hojas como "<Perspectiva n>" con una advertencia, y dos perspectivas con el mismo texto se aceptan con una advertencia y se distinguen por su número. Razón: no bloquear (CD220) y elegir siempre por número (DB8): el libro elige por texto y dejaría inutilizable a la segunda perspectiva repetida.
+- **EB2. Eliminar una perspectiva (BS.3).** Con la confirmación literal. Si se confirma: se renumeran las siguientes, los objetivos que la tenían quedan sin perspectiva y salen del mapa, los grupos de esa perspectiva se quitan con las relaciones que los tocan, y los objetivos de las perspectivas siguientes conservan la suya. Lo que dependa de un objetivo que sale del mapa queda oculto, no borrado (EB4). Razón: el libro no dice qué pasa con los grupos (PB16) y un grupo no puede existir sin su perspectiva.
+- **EB3. Hoja de objetivos del BSC (BS.4).** Lista todos los finales de la Parte A, hasta 70 (CD219), con su texto y su origen de solo lectura, y una lista de perspectivas por fila, elegida por número. La perspectiva vacía significa "sin perspectiva". Sin perspectivas definidas, la columna no se ofrece y se muestra el aviso "Primero defina sus Perspectivas". Razón: el libro lo hace así (las celdas quedan bloqueadas) sin el tope de 50 filas (PB4).
+- **EB4. El mapa es derivado y la visibilidad es una sola regla (BS.5).** Un objetivo se ve en la Parte B si es final y tiene perspectiva. El mapa tiene una banda por perspectiva, en el orden de las perspectivas; dentro de cada banda van primero los grupos, por orden de creación, y luego los objetivos, en el orden de la lista de la Parte A. La caja de un objetivo dice su texto, o "sin descripción" si está vacío (como PA.28 (viii)). No hay arrastre (DB2). Si un objetivo deja de verse, no se borra nada de lo que depende de él (su perspectiva, sus relaciones, sus líneas de tablero, sus fichas): queda oculto y reaparece cuando el objetivo vuelve a verse. Razón: CD217 y CD218; es la forma de que ninguna acción accidental destruya trabajo, como en PA.30 (c). Qué hace el libro con las líneas y las fichas de un objetivo que sale del mapa no se pudo determinar (PB20).
+- **EB5. Grupos (BS.6 y BS.7).** Un grupo es un elemento con nombre dentro de la banda de una perspectiva. No guarda qué objetivos agrupa: el libro tampoco lo guarda (PB22). "Agrupar" exige perspectiva ("Seleccion una Perspectiva") y nombre ("Ingrese el Grupo"), y no admite un nombre ya usado en ninguna perspectiva, sin distinguir mayúsculas de minúsculas ni espacios en los bordes (PB21), con el aviso literal. "Modificar" y "Borrar" exigen elegir un grupo y usan los textos literales; "Modificar" no admite un nombre que ya existe, incluido el actual. Razón: es lo que hace el libro.
+- **EB6. Relaciones de causa y efecto (BS.8 y BS.9).** Se crean desde un formulario con una causa y un efecto, cada uno un objetivo visible en el mapa o un grupo, con su punto de conexión (1 a 8 en un objetivo, 1 a 4 en un grupo; por defecto 1). Sin causa o sin efecto avisa con los textos literales. El libro no valida que causa y efecto sean distintos ni que la relación no se repita: Mtx las acepta con una advertencia (PB17). Mtx agrega la posibilidad de quitar una relación sola desde su lista, porque el libro solo permite borrarlas todas desde el menú o a mano sobre el dibujo (diferencia de interfaz que no cambia ningún resultado, DB8). "Borrar relaciones", "Borrar grupos" y "Borrar todo" usan las confirmaciones literales; borrar grupos quita también las relaciones que los tocan; "Borrar todo" borra relaciones y grupos y deja los objetivos.
+- **EB7. El mapa como texto (BS.10).** Además del dibujo, el mapa tiene siempre una lectura en texto: por banda, sus grupos y objetivos en el orden de EB4, y la lista numerada de relaciones con el nombre y el punto de cada extremo. Razón: es el requisito no funcional de la Inception (el mapa se entiende sin ver su dibujo) y es lo que las pruebas comparan, sin depender de cómo se dibuje.
+- **EB8. Propagación desde la Parte A (BS.11 y BS.12).** La lista de finales de la Parte A entrega, además del texto, el origen y el alineamiento (E22, PA.32), el identificador del elemento de origen (ED3), que no cambia aunque cambie el número del final (PA.31 (a)). La Parte B sigue al objetivo por ese identificador. Si cambia su texto, se ve el texto nuevo en todas partes sin tocar nada. Si deja de ser final, todo lo que le pertenece queda oculto y se muestra un aviso con la cuenta de objetivos afectados y su último texto conocido, con un botón "Quitar datos huérfanos" que pide confirmación (por defecto No) y borra de verdad. Si vuelve a ser final, reaparece todo. Si su elemento de origen se elimina en la Parte A, sus datos quedan huérfanos para siempre (los identificadores no se reutilizan). Razón: es el patrón de ED11 y de PA.30 (c) de la Parte A, y es lo que cierra el punto 11 de la Elaboration II de la Parte A (la Parte B sí necesita el identificador). El libro borra la caja del mapa y la perspectiva (Contrato con la Parte A, Inception) y de lo demás no se pudo determinar nada (PB20). El texto de los avisos y de la confirmación de "Quitar datos huérfanos" es redacción de Mtx.
+- **EB9. Agregar una línea al tablero (BS.13 a BS.17 y BS.27).** Se elige un objetivo de los que se ven en la Parte B y se eligen o se escriben indicador, inductor e iniciativa. Un texto escrito igual a un elemento existente, sin distinguir mayúsculas ni espacios en los bordes, es ese elemento (PB21); si no, se crea uno nuevo. Faltar cualquiera de las cuatro piezas avisa con el texto literal de esa pieza (en el orden objetivo, indicador, inductor, iniciativa, y solo el primero que falte) y no crea nada. Una combinación repetida avisa con el texto literal y no agrega. El tablero admite 100 líneas, contando las ocultas; con 100, Mtx avisa que se llegó al máximo [redacción de Mtx] (el libro no avisa, PB11). Cada línea muestra la perspectiva del objetivo. Las líneas se muestran en el orden en que se crearon [VERIFICAR, PB15].
+- **EB10. Cambiar y quitar líneas (BS.18 a BS.22).** Cambiar indicador, inductor, iniciativa u objetivo de una línea sigue las tres reglas de la precisión 8, con los avisos de campo vacío y de combinación repetida literales. Un elemento que queda sin uso se descarta con su ficha. "Eliminar" una línea y "Borrar todo" piden confirmación literal (por defecto No). "Borrar todo" borra líneas, elementos y fichas, y no toca perspectivas, mapa ni la Parte A.
+- **EB11. Fichas (BS.23 a BS.26).** Cada ficha se elige de una lista de los elementos que tienen al menos una línea, y lo escrito se guarda al instante. Ficha del objetivo: tres textos libres. Ficha del indicador: nueve campos. El tipo es "Creciente" o "Decreciente" o está vacío, y vacío significa Creciente (el campo lo dice en una nota; PB12). La frecuencia es una de nueve opciones exactas. La línea base es un número decimal mayor o igual que -9999 y la fecha, una fecha real del calendario desde el 01/01/1900, guardada como texto AAAA-MM-DD y mostrada dd/mm/aaaa, sin hora ni zona horaria (D9 de la Inception de la Parte A); un valor que no cumple se rechaza con una advertencia [redacción de Mtx] y se conserva el anterior. Ficha de la iniciativa: seis textos libres, sin formato de fecha ni de moneda. "Eliminar" vacía solo los campos de esa ficha, con la confirmación literal.
+- **EB12. Guardado.** Todo lo de esta corrida se guarda al instante y reaparece al recargar. La pantalla abierta, el elemento elegido en cada ficha y los cuatro campos del tablero en construcción no se guardan (como en la Parte A). Si el almacenamiento falla, rige el aviso que ya existe en la aplicación ("No se pudo guardar; exporte sus datos antes de cerrar"), sin cambios (CD221).
+
+### Historia 1: Perspectivas, objetivos con su perspectiva y mapa estratégico
+
+**Prueba BS.1: Perspectivas, agregar y escribir**
+
+- Dado el estado base de la Historia 3 de la Parte A (los seis finales de las convenciones) y la Parte B sin datos
+- Cuando el estudiante abre la hoja de perspectivas
+- Entonces no hay renglones, la cuenta es 0 y se ofrece "+".
+- Cuando pulsa "+" cuatro veces y escribe, en orden, "Financiera", "Clientes", "Procesos internos" y "Aprendizaje y crecimiento"
+- Entonces la hoja tiene 4 renglones numerados de 1 a 4 con esos textos, cada "+" agregó un renglón vacío al final, lo escrito se guardó al instante y cada renglón ofrece "Eliminar".
+- Reglas:
+  - (i) Un renglón vacío se muestra en las demás hojas como "<Perspectiva 3>" y lleva una advertencia.
+  - (ii) Dos perspectivas con el mismo texto se aceptan con una advertencia y se distinguen por su número: si la 2 y la 5 dicen "Clientes", el estudiante puede asignar cualquiera de las dos a un objetivo.
+  - (iii) Cambiar el texto de una perspectiva, por ejemplo de "Financiera" a "Finanzas", cambia su nombre en todas las hojas y no cambia lo asignado a ella.
+- Estado de BS.1: las cuatro perspectivas, sin asignaciones.
+
+**Prueba BS.2: Máximo de perspectivas**
+
+- Dado el estado de BS.1
+- Cuando el estudiante pulsa "+" seis veces
+- Entonces la hoja tiene 10 renglones, los seis nuevos vacíos.
+- Cuando pulsa "+" una vez más
+- Entonces no agrega nada, la cuenta sigue en 10 y aparece el aviso "Se llegó al número máximo de Perspectiva".
+- Con 9 perspectivas, "+" sí agrega la décima.
+
+**Prueba BS.3: Eliminar una perspectiva**
+
+- Dado el estado base B1
+- Cuando el estudiante elige "Eliminar" en la perspectiva 2 "Clientes" y cancela la confirmación "¿Está seguro que desea eliminar la Perspectiva?" (por defecto "No")
+- Entonces no cambia nada.
+- Cuando vuelve a elegir "Eliminar" en "Clientes" y confirma
+- Entonces quedan 3 perspectivas: 1 "Financiera", 2 "Procesos internos" y 3 "Aprendizaje y crecimiento". El Final 2 queda sin perspectiva y sale del mapa. El Final 1 y el Final 3 siguen en "Financiera". El Final 4 y el Final 6 siguen en "Aprendizaje y crecimiento", que ahora es la perspectiva 3.
+- Reglas:
+  - (i) "+" vuelve a ofrecerse si se había llegado a 10.
+  - (ii) Si "Clientes" tenía un grupo (el estado base B2 tiene "Alianzas"), el grupo se quita con las relaciones que lo tocan, y el grupo "Posicionamiento" de "Financiera" sigue donde estaba [VERIFICAR, PB16].
+  - (iii) Las líneas de tablero y las fichas del Final 2, si las tenía, dejan de mostrarse sin borrarse y reaparecen si el Final 2 recibe de nuevo una perspectiva [VERIFICAR, PB20].
+
+**Prueba BS.4: Hoja de objetivos del BSC**
+
+- Dado el estado base de la Historia 3 de la Parte A y las cuatro perspectivas de BS.1, sin asignaciones
+- Cuando el estudiante abre la hoja de objetivos del BSC
+- Entonces la hoja tiene la cuenta 6 y estas filas, en este orden: 1 "Aumentar la participación de mercado" (objetivo estratégico 1), 2 "Mejorar la satisfacción de los clientes" (objetivo estratégico 2), 3 "Fortalecer la liquidez de la institución" (objetivo estratégico 4), 4 "Formación de calidad" (ADN de misión 1), 5 "Innovación" (ADN de misión 3) y 6 "Excelencia académica" (ADN de visión 2). Cada fila tiene la perspectiva vacía y una lista con las cuatro perspectivas.
+- Reglas:
+  - (i) El texto y el origen de cada fila no se pueden editar aquí.
+  - (ii) Sin perspectivas definidas, la columna de perspectiva no se ofrece y se muestra "Primero defina sus Perspectivas".
+  - (iii) Un final con el texto vacío en la Parte A aparece como "sin descripción".
+  - (iv) Con 70 finales la hoja tiene 70 filas y su cuenta es 70 (el libro llega a 50, PB4).
+  - (v) Sin finales la cuenta es 0, no hay filas y se muestra un aviso [redacción de Mtx].
+  - (vi) La hoja es derivada: refleja lo que entrega la Parte A sin pasos manuales (PA.32).
+
+**Prueba BS.5: La perspectiva de cada objetivo y el mapa**
+
+- Dado el estado de BS.4
+- Cuando el estudiante asigna "Financiera" al Final 1 y al Final 3, "Clientes" al Final 2, "Aprendizaje y crecimiento" al Final 4 y al Final 6, y deja el Final 5 sin perspectiva
+- Entonces el mapa tiene cuatro bandas, en este orden: "Financiera", con el Final 1 y el Final 3 (en ese orden); "Clientes", con el Final 2; "Procesos internos", sin elementos; y "Aprendizaje y crecimiento", con el Final 4 y el Final 6 (en ese orden). El Final 5 no aparece. No hubo ningún paso "Agregar objetivo".
+- Reglas:
+  - (i) Cambiar el Final 3 de "Financiera" a "Procesos internos" pasa su caja a esa banda.
+  - (ii) Vaciar la perspectiva del Final 4 lo saca del mapa. Sus relaciones, si las tiene, quedan guardadas y ocultas, y vuelven si el Final 4 recibe de nuevo una perspectiva.
+  - (iii) Dar "Clientes" al Final 5 lo agrega a esa banda, después del Final 2, porque el orden es el de la lista de la Parte A.
+  - (iv) La caja de cada objetivo dice el texto del final.
+  - (v) Si dos perspectivas tienen el mismo texto, la lista de la fila las muestra a ambas y lo elegido se guarda por su número, no por el texto (EB1).
+- Estado de BS.5: el estado base B1.
+
+**Prueba BS.6: Crear grupos**
+
+- Dado el estado base B1
+- Cuando el estudiante pulsa "Agrupar", elige la perspectiva "Clientes" y escribe "Alianzas"
+- Entonces el mapa tiene un grupo "Alianzas" en la banda "Clientes", antes del Final 2.
+- Cuando vuelve a agrupar, con la perspectiva "Financiera" y el nombre "Posicionamiento"
+- Entonces el mapa tiene los dos grupos, "Posicionamiento" en "Financiera", antes del Final 1.
+- Reglas:
+  - (i) Sin perspectiva elegida avisa "Seleccion una Perspectiva" y no crea nada. Sin nombre avisa "Ingrese el Grupo".
+  - (ii) Un nombre ya usado, en cualquier perspectiva, no se admite: "alianzas" y " Alianzas " (con espacios) en "Financiera" avisan EL GRUPO "ALIANZAS" YA EXISTE con el título "GRUPO EXISTENTE" y no crean nada [VERIFICAR, PB21].
+  - (iii) Sin perspectivas definidas avisa "Primero defina sus Perspectivas".
+  - (iv) Un grupo no guarda qué objetivos agrupa: es un elemento con nombre dentro de la banda [VERIFICAR, PB22].
+- Estado de BS.6: el estado base B2.
+
+**Prueba BS.7: Modificar y borrar un grupo**
+
+- Dado el estado base B2
+- Cuando el estudiante elige el grupo "Alianzas", pulsa "Modificar" y escribe "Alianzas estratégicas"
+- Entonces el grupo se llama "Alianzas estratégicas", sigue en la banda "Clientes" y las relaciones que lo tocan siguen.
+- Cuando elige el grupo "Posicionamiento", pulsa "Borrar" y cancela la confirmación "El Grupo será borrado del Mapa" con, en otra línea, "¿Está seguro de continuar?" (por defecto "No")
+- Entonces no cambia nada.
+- Cuando vuelve a pulsar "Borrar" y confirma
+- Entonces el grupo "Posicionamiento" desaparece, junto con las relaciones que lo tocaban, y el resto del mapa no cambia.
+- Reglas:
+  - (i) "Modificar" sin grupo elegido avisa "Seleccione un Grupo para poder modificarlo". Con el nombre vacío avisa "Ingrese el Grupo".
+  - (ii) Un nombre que ya existe, incluido el nombre actual del mismo grupo, avisa EL GRUPO ... YA EXISTE y no cambia nada.
+  - (iii) "Borrar" sin grupo elegido avisa "Seleccione un Grupo para poder borrarlo".
+
+**Prueba BS.8: Relaciones de causa y efecto**
+
+- Dado el estado base B2
+- Cuando el estudiante pulsa "Causa y efecto", elige como causa "Objetivo: Formación de calidad" con el punto 3 y como efecto "Objetivo: Mejorar la satisfacción de los clientes" con el punto 1, y aplica
+- Entonces hay 1 relación: causa Final 4 (punto 3), efecto Final 2 (punto 1).
+- Cuando agrega otra con causa "Objetivo: Mejorar la satisfacción de los clientes" (punto 1) y efecto "Objetivo: Aumentar la participación de mercado" (punto 5), y una tercera con causa "Grupo: Alianzas" (punto 2) y efecto "Objetivo: Mejorar la satisfacción de los clientes" (punto 4)
+- Entonces hay 3 relaciones, en el orden en que se crearon.
+- Reglas:
+  - (i) Las listas de causa y efecto ofrecen los objetivos que se ven en el mapa (cinco en este estado, con el prefijo "Objetivo:") y los grupos (con el prefijo "Grupo:"). El Final 5, sin perspectiva, no se ofrece.
+  - (ii) Un objetivo ofrece los puntos 1 a 8 y un grupo los puntos 1 a 4. Por defecto el punto es 1.
+  - (iii) Sin causa avisa "Seleccion una Causa"; sin efecto, "Seleccion un Efecto". En ambos casos no crea nada.
+  - (iv) Se acepta una relación con el mismo elemento como causa y efecto, y una relación repetida, con una advertencia en cada caso [VERIFICAR, PB17].
+  - (v) Cada relación de la lista tiene "Quitar", que quita solo esa relación (EB6).
+  - (vi) Un objetivo oculto (sin perspectiva o que ya no es final) no se ofrece, y sus relaciones no se muestran mientras esté oculto (EB4).
+- Estado de BS.8: el estado base B2 con estas tres relaciones.
+
+**Prueba BS.9: Borrar relaciones, grupos y todo el mapa**
+
+- Dado el estado de BS.8
+- Cuando el estudiante elige "Borrar relaciones" y cancela la confirmación "LAS RELACIONES CAUSALES SERÁN BORRADOS Y NO PODRAN SER RECUPERADAS, ¿DESEA CONTINUAR?" (título "BORRAR RELACIONES", por defecto "No")
+- Entonces no cambia nada.
+- Cuando vuelve a elegirla y confirma
+- Entonces hay 0 relaciones, siguen los 2 grupos y los 5 objetivos.
+- Dado de nuevo el estado de BS.8, cuando elige "Borrar grupos" y confirma "LOS GRUPOS SERÁN BORRADOS Y NO PODRAN SER RECUPERADOS, ¿DESEA CONTINUAR?" (título "BORRAR GRUPOS")
+- Entonces hay 0 grupos, la tercera relación (la del grupo "Alianzas") desaparece y las otras dos siguen.
+- Dado de nuevo el estado de BS.8, cuando elige "Borrar todo" y confirma "TODOS LOS ELEMENTOS DEL MAPA SERÁN BORRADOS Y NO PODRAN SER RECUPERADOS, ¿DESEA CONTINUAR?" (título "BORRAR TODO")
+- Entonces hay 0 relaciones y 0 grupos, y los 5 objetivos siguen en sus bandas.
+- Reglas: ninguna de las tres opciones cambia las perspectivas, las asignaciones ni el tablero.
+
+**Prueba BS.10: El mapa como texto**
+
+- Dado el estado de BS.8
+- Cuando el estudiante abre la lectura del mapa en texto
+- Entonces ve, por banda y en este orden: "Financiera": grupo "Posicionamiento", objetivos "Aumentar la participación de mercado" y "Fortalecer la liquidez de la institución"; "Clientes": grupo "Alianzas", objetivo "Mejorar la satisfacción de los clientes"; "Procesos internos": sin elementos; "Aprendizaje y crecimiento": objetivos "Formación de calidad" y "Excelencia académica".
+- Entonces ve además la lista de relaciones: 1 "Formación de calidad (punto 3) es causa de Mejorar la satisfacción de los clientes (punto 1)"; 2 "Mejorar la satisfacción de los clientes (punto 1) es causa de Aumentar la participación de mercado (punto 5)"; 3 "Alianzas (punto 2) es causa de Mejorar la satisfacción de los clientes (punto 4)" [redacción de Mtx; lo que se compara es el contenido y el orden].
+- Reglas: la lectura en texto existe siempre, aunque el dibujo esté disponible (requisito no funcional de la Inception); sin elementos dice que el mapa está vacío [redacción de Mtx].
+
+**Prueba BS.11: Lo que cambia en la Parte A llega a la Parte B**
+
+- Dado el estado de BS.8, y que el Final 4 "Formación de calidad" (ADN de misión 1, AM1) tiene la perspectiva "Aprendizaje y crecimiento" y la relación 1
+- Cuando en la Parte A el estudiante cambia el texto de AM1 a "Formación de excelencia"
+- Entonces el Final 4 aparece como "Formación de excelencia" en la hoja de objetivos del BSC, en su caja del mapa, en la lectura en texto y en las listas de causa y efecto, con la misma perspectiva y la misma relación.
+- Cuando en la Parte A AM1 deja de ser final (por ejemplo, el estudiante cambia su respuesta a NO)
+- Entonces el Final 4 desaparece de la hoja de objetivos del BSC, del mapa y de las listas. Su perspectiva y su relación 1 quedan guardadas y ocultas. Aparece un aviso con la cuenta 1 y el último texto conocido, "Formación de excelencia", y el botón "Quitar datos huérfanos" [redacción de Mtx].
+- Cuando AM1 vuelve a ser final
+- Entonces el Final 4 reaparece con su perspectiva y su relación 1, y el aviso desaparece.
+- Cuando AM1 deja de ser final otra vez y el estudiante pulsa "Quitar datos huérfanos" y cancela la confirmación (por defecto "No")
+- Entonces no cambia nada.
+- Cuando vuelve a pulsarlo y confirma
+- Entonces se borran la perspectiva, las relaciones, las líneas de tablero y las fichas de ese objetivo, y el aviso desaparece. Si AM1 vuelve a ser final, vuelve sin perspectiva y sin datos.
+- Reglas:
+  - (i) El aviso cuenta objetivos, no líneas ni fichas.
+  - (ii) Si en la Parte A se elimina el elemento de origen mientras sus datos están huérfanos, los datos siguen huérfanos con su último texto y no vuelven aunque se cree un elemento nuevo con el mismo texto, porque el identificador no se reutiliza (ED3).
+  - (iii) Un objetivo que sale del mapa por perder su perspectiva (BS.5 (ii)) no cuenta como huérfano ni produce aviso: lo hizo el estudiante en esta parte.
+
+**Prueba BS.12: Un final cambia de número y la Parte B lo sigue**
+
+- Dado el estado de BS.8, y que el Final 3 "Fortalecer la liquidez de la institución" (objetivo estratégico 4) tiene la perspectiva "Financiera"
+- Cuando en la Parte A el estudiante elimina el objetivo estratégico OE2, que es el Final 2 (como en PA.31 (a))
+- Entonces el Final 3 pasa a decir "Objetivo estratégico 3" como origen, conserva su perspectiva "Financiera", su caja en el mapa y cualquier relación o línea de tablero que tuviera, y no aparece como huérfano.
+- El Final 2 desaparece de la hoja de objetivos del BSC, del mapa y de las listas. Como su elemento de origen ya no existe, su perspectiva y sus relaciones 1, 2 y 3 quedan guardadas y ocultas para siempre, y el aviso de datos huérfanos dice 1 objetivo con su último texto, "Mejorar la satisfacción de los clientes". Un objetivo estratégico nuevo en la Parte A no recupera esos datos (ED3).
+- La Parte B sigue al objetivo por su identificador, no por su número.
+
+### Historia 2: Tablero y fichas
+
+**Prueba BS.13: Los objetivos que se pueden usar en el tablero**
+
+- Dado el estado base B1
+- Cuando el estudiante abre el tablero y despliega la lista de objetivos
+- Entonces ve 5 objetivos, en el orden de la lista de la Parte A: "Aumentar la participación de mercado", "Mejorar la satisfacción de los clientes", "Fortalecer la liquidez de la institución", "Formación de calidad" y "Excelencia académica". "Innovación" (Final 5, sin perspectiva) no aparece.
+- Reglas:
+  - (i) Cada línea muestra, además, la perspectiva de su objetivo.
+  - (ii) Un objetivo con líneas que pierde su perspectiva deja de ofrecerse y sus líneas dejan de mostrarse sin borrarse; reaparecen cuando recupera una perspectiva [VERIFICAR, PB20].
+  - (iii) Sin ningún objetivo con perspectiva, la lista está vacía y se muestra un aviso [redacción de Mtx].
+
+**Prueba BS.14: Agregar líneas**
+
+- Dado el estado base B1, sin líneas
+- Cuando el estudiante elige el objetivo "Mejorar la satisfacción de los clientes", escribe el indicador "Satisfacción de clientes", el inductor "Atención postventa" y la iniciativa "Programa de fidelización", y pulsa "Agregar"
+- Entonces el tablero tiene 1 línea: perspectiva "Clientes", objetivo "Mejorar la satisfacción de los clientes", indicador "Satisfacción de clientes", inductor "Atención postventa", iniciativa "Programa de fidelización". Los tres textos nuevos quedan disponibles para otras líneas y los cuatro campos de entrada quedan vacíos.
+- Cuando agrega la línea B (el mismo objetivo, indicador nuevo "Reclamos por mes", y el inductor y la iniciativa elegidos de las listas), la línea C (Final 1, "Participación de mercado", "Campañas de captación", "Plan comercial 2027") y la línea D (Final 3, "Índice de liquidez", "Gestión de caja", "Política de tesorería")
+- Entonces el tablero tiene 4 líneas, A, B, C y D, en ese orden [VERIFICAR, PB15]. Las listas ofrecen 4 indicadores, 3 inductores y 3 iniciativas.
+- Estado de BS.14: el estado base H2.
+
+**Prueba BS.15: Piezas que faltan**
+
+- Dado el estado base B1, sin líneas
+- Cuando el estudiante pulsa "Agregar" con el objetivo vacío
+- Entonces avisa "Ud no completo el Objetivo respectivo , complete por favor" con el título "Falta dato..." y no agrega nada.
+- Cuando corrige el objetivo y pulsa "Agregar" con el indicador vacío, avisa "Ud no completo el Indicador respectivo , complete por favor"; con el inductor vacío, "Ud no completo el Inductor respectivo , complete por favor"; con la iniciativa vacía, "Ud no completo la Iniciativa respectiva , complete por favor". Todos con el título "Falta dato...".
+- Reglas:
+  - (i) Se revisan en ese orden y solo avisa la primera pieza que falta: con objetivo e indicador vacíos avisa solo el objetivo.
+  - (ii) Mientras falte una pieza no se crea ningún elemento nuevo.
+
+**Prueba BS.16: Combinación repetida**
+
+- Dado el estado base H2
+- Cuando el estudiante intenta agregar el Final 2 con "Satisfacción de clientes", "Atención postventa" y "Programa de fidelización"
+- Entonces avisa "No se pueden repetir los elementos del tablero" y no agrega nada; el tablero sigue con 4 líneas.
+- Reglas: cambiar una sola pieza sí se agrega. Con la iniciativa nueva "Encuesta de salida", la línea se agrega y el tablero queda con 5 líneas.
+
+**Prueba BS.17: Reutilizar un elemento escribiéndolo**
+
+- Dado el estado base H2
+- Cuando el estudiante agrega una línea con el Final 1, el indicador escrito " satisfacción de clientes " (en minúsculas y con espacios en los bordes), el inductor "Atención postventa" y la iniciativa "Plan comercial 2027"
+- Entonces la línea usa el indicador existente "Satisfacción de clientes": no se crea un indicador nuevo, las listas siguen con 4 indicadores y la ficha del indicador es la misma [VERIFICAR, PB21].
+- Cuando agrega otra línea con el indicador "Satisfacción de clientes (anual)"
+- Entonces se crea un indicador nuevo y las listas pasan a 5 indicadores.
+
+**Prueba BS.18: Cambiar el indicador, el inductor o la iniciativa de una línea**
+
+- Dado el estado base H2
+- Cuando el estudiante hace doble clic en el inductor "Atención postventa" de la línea A, escribe "Servicio al cliente" y acepta
+- Entonces, como "Atención postventa" lo usan dos líneas (A y B), se crea "Servicio al cliente" solo para la línea A; la línea B conserva "Atención postventa"; las listas ofrecen 4 inductores. El elemento nuevo empieza con la ficha vacía.
+- Dado de nuevo el estado base H2, cuando hace doble clic en el inductor "Gestión de caja" de la línea D, escribe "Control de caja" y acepta
+- Entonces, como solo la línea D lo usa, se renombra: la línea D dice "Control de caja", "Gestión de caja" deja de existir y las listas siguen con 3 inductores.
+- Reglas:
+  - (i) Con el texto vacío avisa "Ingrese el Inductor" (para el indicador, "Ingrese el Indicador"; para la iniciativa, "Ingrese la Iniciativa") y no cambia nada.
+  - (ii) Con el mismo texto actual, o si cancela, no cambia nada.
+  - (iii) Si el cambio deja una combinación que ya existe, avisa "No se pueden repetir los elementos del tablero" y no cambia nada.
+  - (iv) El renombrado mantiene la ficha del elemento.
+
+**Prueba BS.19: Cambiar a un elemento que ya existe**
+
+- Dado el estado base H2, con la ficha de la iniciativa "Plan comercial 2027" con "Por qué" igual a "Aumentar las ventas"
+- Cuando el estudiante hace doble clic en la iniciativa de la línea C, elige de la lista "Programa de fidelización" y acepta
+- Entonces la línea C pasa a "Programa de fidelización". "Plan comercial 2027" solo la usaba la línea C, así que se descarta con su ficha, y las listas ofrecen 2 iniciativas.
+- Reglas: si otra línea usara "Plan comercial 2027", no se descartaría y conservaría su ficha.
+
+**Prueba BS.20: Cambiar el objetivo de una línea**
+
+- Dado el estado base H2, con la ficha del Final 1 con "Definición del objetivo" igual a "Crecer en ventas"
+- Cuando el estudiante hace doble clic en el objetivo de la línea C ("Aumentar la participación de mercado"), elige "Excelencia académica" y acepta
+- Entonces la línea C pasa al Final 6, con su perspectiva "Aprendizaje y crecimiento" en la columna de perspectiva. El Final 1 ya no tiene líneas en el tablero y su ficha se descarta. El Final 1 sigue en el mapa con su perspectiva.
+- Reglas:
+  - (i) La ventana ofrece solo los objetivos que se ven en la Parte B (EB4).
+  - (ii) Con el objetivo vacío avisa "Ingrese el Objetivo" y no cambia nada.
+  - (iii) Si el cambio deja una combinación que ya existe, avisa "No se pueden repetir los elementos del tablero".
+  - (iv) El libro descarta la ficha del objetivo cuando ninguna línea lo usa (precisión 7).
+
+**Prueba BS.21: Eliminar una línea**
+
+- Dado el estado base H2, con fichas de objetivo del Final 1 ("Definición del objetivo" igual a "Crecer en ventas") y de indicador de "Participación de mercado" ("Definición" igual a "Cuota sobre el total del mercado")
+- Cuando el estudiante selecciona la línea C y pulsa "Eliminar" y cancela la confirmación "¿Está seguro que desea eliminar?" (título "Eliminar", por defecto "No")
+- Entonces no cambia nada.
+- Cuando vuelve a pulsar "Eliminar" y confirma
+- Entonces el tablero tiene 3 líneas (A, B y D). El Final 1, "Participación de mercado", "Campañas de captación" y "Plan comercial 2027" solo estaban en la línea C: dejan de estar disponibles en las listas del tablero y sus fichas se descartan. El Final 1 sigue en el mapa.
+- Reglas: si en cambio se elimina la línea B, "Atención postventa" y "Programa de fidelización" siguen (las usa la línea A) y "Reclamos por mes" se descarta con su ficha.
+
+**Prueba BS.22: Borrar todo el tablero**
+
+- Dado el estado base H2, con fichas escritas
+- Cuando el estudiante pulsa "Borrar todo" y cancela la confirmación "¿Está seguro que desea borrar todos los datos?" (título "Borrar", por defecto "No")
+- Entonces no cambia nada.
+- Cuando vuelve a pulsarlo y confirma
+- Entonces el tablero tiene 0 líneas, no quedan objetivos, indicadores, inductores ni iniciativas disponibles, y todas las fichas se borraron. Las perspectivas, las asignaciones, el mapa y la Parte A no cambian [VERIFICAR, PB19].
+
+**Prueba BS.23: Ficha del objetivo**
+
+- Dado el estado base H2
+- Cuando el estudiante abre la ficha del objetivo
+- Entonces la lista ofrece 3 objetivos: "Aumentar la participación de mercado", "Mejorar la satisfacción de los clientes" y "Fortalecer la liquidez de la institución" (los que tienen al menos una línea). "Formación de calidad" y "Excelencia académica" no se ofrecen.
+- Cuando elige "Mejorar la satisfacción de los clientes" y escribe "Definición del objetivo" ("¿qué quiero realmente conseguir?") igual a "Lograr que los clientes recomienden la institución", "Conceptualizar la medición" ("¿qué necesito asegurar?") igual a "Medir la satisfacción cada trimestre" y "Responsables" igual a "Gerencia comercial"
+- Entonces los tres textos se guardan al instante y reaparecen al volver a elegir ese objetivo. Al elegir otro objetivo sus tres campos están vacíos.
+- Reglas: los tres campos son texto libre y no tienen límite fijado [VERIFICAR]. Elegir la opción vacía deja los campos vacíos.
+
+**Prueba BS.24: Ficha del indicador**
+
+- Dado el estado base H2
+- Cuando el estudiante elige "Satisfacción de clientes" y completa: "Definición" igual a "Porcentaje de clientes que califican el servicio con 4 o 5", "Tipo" igual a "Creciente", "Responsable" igual a "Gerente comercial", "Fórmula de cálculo" igual a "Clientes satisfechos entre clientes encuestados, por 100", "Fuente de verificación" igual a "Encuesta trimestral", "Frecuencia de medición" igual a "TRIMESTRAL", "Unidad de medición" igual a "%", "Línea base" igual a 70 y "Fecha de la línea base" igual a 31/12/2026
+- Entonces los nueve campos se guardan al instante, la fecha se muestra "31/12/2026" y todo reaparece al volver a elegir el indicador.
+- Cuando elige "Reclamos por mes" y completa "Tipo" igual a "Decreciente", "Frecuencia de medición" igual a "MENSUAL", "Unidad de medición" igual a "reclamos", "Línea base" igual a 20 y "Fecha de la línea base" igual a 31/12/2026
+- Entonces quedan guardados y los demás campos de ese indicador, vacíos.
+- Reglas:
+  - (i) El tipo es "Creciente", "Decreciente" o vacío. Vacío significa Creciente, y el campo lo dice en una nota [VERIFICAR, PB12].
+  - (ii) La frecuencia es una de estas nueve: DIARIO, SEMANAL, QUINCENAL, MENSUAL, BIMESTRAL, TRIMESTRAL, SEMESTRAL, ANUAL u OTROS.
+  - (iii) La línea base acepta 70, 70.5, 0 y -9999, y rechaza "abc" y -9999.01 con una advertencia, conservando el valor anterior.
+  - (iv) La fecha acepta una fecha real desde 01/01/1900 y rechaza "31/02/2027" con una advertencia, conservando el valor anterior. Se guarda como AAAA-MM-DD, sin hora ni zona horaria.
+  - (v) La unidad de medición es texto libre.
+
+**Prueba BS.25: Ficha de la iniciativa**
+
+- Dado el estado base H2
+- Cuando el estudiante abre la ficha de la iniciativa
+- Entonces la lista ofrece las 3 iniciativas: "Programa de fidelización", "Plan comercial 2027" y "Política de tesorería".
+- Cuando elige "Programa de fidelización" y escribe "Por qué" igual a "Retener a los clientes actuales", "Dónde" igual a "En todas las sedes", "Cuándo" igual a "Primer semestre de 2027", "Quién" igual a "Jefatura de marketing", "Cómo" igual a "Con un programa de puntos" y "Cuánto va a costar" igual a "15 000 soles"
+- Entonces los seis textos se guardan al instante y reaparecen al volver a elegirla.
+- Reglas: "Cuándo" y "Cuánto va a costar" aceptan cualquier texto, sin formato de fecha ni de moneda.
+
+**Prueba BS.26: Eliminar el contenido de una ficha**
+
+- Dado el estado base H2, con las fichas de BS.24 completas
+- Cuando el estudiante elige "Reclamos por mes", pulsa "Eliminar" en la ficha del indicador y cancela la confirmación "Está seguro que desea eliminar todos los datos" (título "Borrar", por defecto "No")
+- Entonces no cambia nada.
+- Cuando vuelve a pulsarlo y confirma
+- Entonces los nueve campos de "Reclamos por mes" quedan vacíos. La ficha de "Satisfacción de clientes" no cambia y el indicador sigue en el tablero.
+- Reglas: con ningún elemento elegido el botón no hace nada, igual en las tres fichas.
+
+**Prueba BS.27: Máximo de líneas del tablero**
+
+- Dado un tablero con 100 líneas distintas (por ejemplo, el Final 1 con 100 indicadores distintos)
+- Cuando el estudiante intenta agregar una línea más
+- Entonces no se agrega y se muestra el aviso "Se llegó al número máximo de líneas del tablero" [redacción de Mtx; el libro no avisa, PB11].
+- Reglas: las líneas ocultas (de un objetivo sin perspectiva o que ya no es final) cuentan para el máximo.
+
+### Pruebas transversales
+
+**Prueba BS.28: Recarga**
+
+- Dado el estado base H2, con las tres relaciones de BS.8, el cambio de texto de BS.11 (a) y las fichas de BS.23 a BS.25
+- Cuando el estudiante recarga la página
+- Entonces todo sigue igual: las perspectivas y las asignaciones, los grupos, las relaciones, las líneas con su orden, los elementos con sus fichas, los datos ocultos y los avisos de datos huérfanos.
+- La pantalla abierta, el elemento elegido en cada ficha y los cuatro campos del tablero en construcción no se conservan.
+- Si el almacenamiento no está disponible, aparece el aviso que ya existe en la aplicación, "No se pudo guardar; exporte sus datos antes de cerrar".
+
+### Resumen de esta corrida
+
+| Bloque | Pruebas | Cantidad |
+|---|---|---|
+| Historia 1: perspectivas, objetivos y mapa | BS.1 a BS.10 | 10 |
+| Historia 1: propagación desde la Parte A | BS.11 y BS.12 | 2 |
+| Historia 2: tablero | BS.13 a BS.22 y BS.27 | 11 |
+| Historia 2: fichas | BS.23 a BS.26 | 4 |
+| Transversal | BS.28 | 1 |
+| Total de la corrida | BS.1 a BS.28 | 28 |
+
+La corrida 2 empieza en BS.29 con la Historia 3 (metas, control y semáforo) y cierra con la Historia 4 (gráficos y comparación), que es la separable (CD206 y CD214).
+
+Puntos de desarrollo de la Inception resueltos o encaminados en esta corrida: pB1 (EB3 y CD219), pB2 (EB4 y CD217), pB3 (EB4, EB7 y CD219; el dibujo de las flechas queda para la Elaboration II), pB4 (EB8), pB11 en lo que toca a perspectivas, grupos, indicadores, inductores e iniciativas (EB1, EB5 y EB9) y pB6 como política (CD221; la medición queda para la Construction I). Quedan para la corrida 2 o para la Elaboration II: pB5, pB7, pB8, pB9, pB10 y pB12.
+
+### Puntos de esta corrida
+
+Todos son [VERIFICAR] para el profesor o para la Construction. La base de cada uno es "leído en el código VBA, no ejecutado" salvo que se diga otra.
+
+- **PB16. Qué pasa con los grupos al eliminar una perspectiva.** El código del libro no los menciona (precisión 3). Mtx quita los grupos de la perspectiva eliminada con sus relaciones; qué hace el libro no se pudo determinar.
+- **PB17. Las relaciones de causa y efecto solo existen en el dibujo, y el libro no valida nada sobre ellas.** No guarda las relaciones en la base, "Reconstruir" las borra y borrar un grupo no toca sus conectores. Tampoco impide que causa y efecto sean el mismo elemento ni que una relación se repita. Mtx las guarda y las acepta con una advertencia.
+- **PB18. El libro cambia ciertos caracteres al guardar.** Apóstrofo por acento agudo, comillas dobles por apóstrofo simple y salto de línea por comillas dobles. Mtx guarda y muestra lo que se escribió.
+- **PB19. "Borrar todo" el tablero no menciona las líneas.** Que las líneas desaparezcan se infiere de una eliminación en cascada que no se pudo comprobar (inferido, no comprobado).
+- **PB20. Qué pasa con las líneas de tablero, las fichas y las relaciones de un objetivo que sale del mapa.** Sea porque pierde su perspectiva o porque deja de ser final en la Parte A, el código solo muestra que la caja y la perspectiva se borran. Mtx deja todo oculto y reaparece al volver a verse el objetivo (EB4 y EB8).
+- **PB21. Cómo se comparan los textos.** Si el libro distingue mayúsculas de minúsculas y espacios en los bordes al reconocer un elemento existente o un grupo repetido no se pudo comprobar; Mtx no los distingue (inferido, no comprobado).
+- **PB22. Qué agrupa un grupo.** El libro guarda el nombre del grupo y su perspectiva y no guarda qué objetivos contiene; la agrupación solo sería visual, por la posición de las figuras en el dibujo (inferido, no comprobado).
