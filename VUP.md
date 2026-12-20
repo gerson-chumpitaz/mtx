@@ -17271,3 +17271,412 @@ Todos son [VERIFICAR] para el profesor o para la Construction. La base de cada u
 - **PB34. Límites de los valores.** El libro no pone límites a la precaución, el ideal y el resultado, ni al tamaño de un número; Mtx acepta cualquier número decimal sin límites fijados.
 - **PB35. Filas sin frecuencia con el filtro.** El filtro compara la frecuencia del indicador con la elegida, de modo que los indicadores sin frecuencia solo salen sin filtro (inferido del código; el texto de la consulta no se recuperó).
 - **PB36. El rango por defecto del gráfico.** El mínimo y el máximo salen de una consulta guardada cuyo texto no se recuperó; sus nombres hacen pensar que son el menor y el mayor número de período (inferido, no comprobado).
+
+## Elaboration II del Módulo 5, Parte B: Balanced Scorecard (PE-BSC), primera corrida
+
+Objetivo de la fase: definir qué suma la Parte B de PE-BSC a la arquitectura de seis componentes ya fijada en la Elaboration II del Módulo 1 (Vista, Validador, Motor de Cálculo, Motor de Gráficos, Persistencia y Exportador), con un modelo lógico de datos, escenarios y diagramas, sin escribir código. Las 63 pruebas BS.1 a BS.63 y las decisiones EB1 a EB25 de la Elaboration I de esta parte no se reinterpretan aquí; los componentes solo las aplican. Esta fase no modifica `index.html` ni la carpeta `tests`. Se escribe en dos corridas, con el mismo corte que en la Parte A. Esta primera cubre el plan de la fase (CD235 a CD246), las decisiones EDB1 a EDB9, las correcciones y precisiones a la Elaboration I, los principios de la arquitectura con las precisiones propias de la Parte B, el modelo lógico de datos de toda la Parte B (el estado guardado es uno solo y cubre las cuatro historias), lo que suma cada componente, la relación con las pruebas BS.1 a BS.28 y los escenarios BS-1 a BS-5 de las Historias 1 y 2, con tres diagramas de secuencia. La segunda cubrirá la cadena del semáforo y del período actual, el dibujo de los gráficos y de Comparar, el contrato con la Parte A, la exportación, el protocolo de medición de la capacidad, los escenarios BS-6 a BS-11, la edición del diagrama de clases del Módulo 1, la tabla de cobertura completa con las pruebas BS.1 a BS.63 y los puntos nuevos. Esta corrida no contiene aritmética de cálculo del libro; contiene una estimación de capacidad que es del juez y no una medida, y se marca como tal. El plan de la fase y sus decisiones CD235 a CD246 los aprobó el estudiante, dueño del proyecto, el 2026-12-20; aquí se registran con su razón y no se discuten. Lo que esta fase no resuelve se marca [VERIFICAR] y se consolida en "Puntos de esta corrida".
+
+### Decisiones del plan (CD235 a CD246)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Cómo se organiza la fase? | **CD235.** Dos corridas, con un commit por corrida y sin push. Corrida 1: decisiones, correcciones a la Elaboration I, principios, modelo lógico de datos de toda la Parte B, lo que suma cada uno de los seis componentes y los escenarios de las Historias 1 y 2 con sus diagramas de secuencia. Corrida 2: la cadena del semáforo y del período actual, el dibujo de los gráficos y de Comparar, el contrato con la Parte A, la exportación, el protocolo de capacidad, los escenarios restantes, la edición del diagrama de clases del Módulo 1, la tabla de cobertura de BS.1 a BS.63 y los puntos nuevos. Cada prueba BS.1 a BS.63 queda cubierta por al menos un escenario. |
+| ¿A qué nivel se diseña? | **CD236.** Solo el nivel lógico, como en la Parte A (ED2): entidades, qué se guarda y qué se deriva, sin formas de JavaScript ni nombres de claves. Las decisiones llevan el prefijo EDB y los escenarios la forma BS-1 en adelante. Las correcciones a la Elaboration I se registran sin reescribirla. |
+| ¿Qué se guarda y qué se deriva? | **CD237.** Se guardan las perspectivas y sus asignaciones, los grupos, las relaciones, las líneas del tablero, los elementos con sus fichas, las fichas de objetivo, los períodos de cada par y el período actual de cada par. Se derivan el mapa, las filas del Control, los pares, el color, el texto de Peligro, lo visible y lo huérfano. El color nunca se guarda (DB4). |
+| ¿Cómo se guardan los períodos? | **CD238.** De forma compacta: por cada par, una sola lista ordenada en la que la posición es el número de período, sin saltos y sin nombres de campo por registro. El tope y la codificación física los decide la Construction I midiendo con el estado real al máximo (CD221). Esta fase escribe el protocolo de esa medición (corrida 2): qué estado construir, qué contar y qué topes probar. |
+| ¿Cómo se guarda la Parte B? | **CD239.** Con la misma clave y la versión 1, dentro del módulo PE y junto a la Parte A. La Persistencia completa con vacío lo que falte. El aviso al descartar un estado guardado dañado (punto 17) sigue pendiente hasta después de la Parte B. |
+| ¿Cómo se dibuja el mapa? | **CD240.** El Motor de Gráficos dibuja un SVG a partir de la lectura en texto (EB7), que es la fuente de verdad del dibujo. Una banda por perspectiva; dentro de cada banda, primero los grupos y luego los objetivos. Las flechas unen puntos de conexión (1 a 8 en un objetivo, 1 a 4 en un grupo). No hay arrastre y en v1 no se minimizan los cruces. Cierra pB3. |
+| ¿Cómo se dibujan los gráficos? | **CD241.** SVG propio, sin librerías, con barras y líneas con marcadores. La meta va en verde y el resultado con el color derivado y su nombre. Con muchos períodos el eje rotula solo algunos puntos. La tabla de datos acompaña siempre (EB23). Cierra pB12. Se detalla en la corrida 2. |
+| ¿Cómo es la forma visual? | **CD242.** Un recorrido ordenado por las etapas B1 a B6, con el estado de cada etapa visible y sin bloquear ninguna (como ED5 de la Parte A). Metas se muestra como una lista vertical de períodos con encabezado fijo, no como 365 columnas. El Control tiene las primeras columnas fijas y hasta 100 filas. El color va siempre con su nombre. |
+| ¿Cómo se exporta? | **CD243.** Recomendación: agregar las hojas de la Parte B al mismo archivo `Mtx-PE.xlsx` (perspectivas, mapa en texto con sus relaciones, tablero, fichas y una tabla larga de períodos con el nombre del color), sin gráficos nativos, y siguiendo el requisito de formato ya publicado. La disposición de las celdas la decide la Construction II. Cierra pB10. Se detalla en la corrida 2. |
+| ¿Qué pide la Parte B a la Parte A? | **CD244.** La lista de finales con identificador estable (EB8). La Vista orquesta: ningún componente llama a otro. El Motor de Cálculo calcula lo oculto y lo huérfano. Se detalla en la corrida 2. |
+| ¿Entra la Historia 4 a la Construction? | **CD245.** Sí, como el último bloque y separable (CD206). Cierra la pregunta que dejó abierta CD223. |
+| ¿Qué escenarios hay? | **CD246.** Once: BS-1 Perspectivas y asignación; BS-2 Mapa, grupos y relaciones; BS-3 Propagación desde la Parte A; BS-4 Tablero y elementos; BS-5 Fichas; BS-6 Metas y períodos; BS-7 Control, Guardar y semáforo; BS-8 Pares que dejan de usarse y objetivos ocultos; BS-9 Gráfico y Comparar; BS-10 Exportación; BS-11 Recarga y capacidad. Esta corrida escribe BS-1 a BS-5; la segunda, BS-6 a BS-11. |
+
+### Decisiones de esta corrida
+
+Son decisiones del juez, ya tomadas y aprobadas por Gerson, dueño del proyecto, con el plan de la fase. Se registran aquí con su razón y no se discuten en este documento. Llevan el prefijo EDB (Elaboration, Diseño, Balanced Scorecard) para no chocar con ED, EB ni las demás.
+
+- **EDB1. Dos corridas, nivel lógico y numeración.** Esta es la primera; la segunda continúa desde EDB10. Los escenarios se llaman BS-1 en adelante (con guion) para no confundirse con las pruebas BS.1 en adelante (con punto). Razón: CD235 y CD236; es el mismo corte de la Parte A (ED1 y ED2) y mantiene revisable cada corrida.
+- **EDB2. Identidad estable.** Cada perspectiva, cada grupo, cada indicador, cada inductor y cada iniciativa recibe al crearse un identificador interno que se guarda y no se reutiliza, ni siquiera tras quitarlo (como ED3 de la Parte A). Los finales se siguen por el identificador de su elemento de origen en la Parte A (EB8). El número que ve el estudiante (el de una perspectiva, la posición de una línea) se deriva del orden y no se guarda. Las relaciones y las líneas son listas ordenadas sin identificador propio: una relación se quita por su lugar en la lista. Un par se identifica por el identificador del final y el del indicador (EB13). Razón: EB1 elige por número en pantalla, pero guardar la referencia por identificador permite que "Eliminar" una perspectiva (EB2) deje sin perspectiva a los objetivos que la tenían sin renumerar nada a mano, y que renombrar un elemento no cambie el par.
+- **EDB3. Qué se guarda y qué se deriva (CD237).** Va en "Principios de la arquitectura" y en el "Modelo lógico de datos". Razón: es el principio de fuente de verdad del Módulo 1, y es lo que permite que ocultar sea el resultado de una regla y no un dato (EB4).
+- **EDB4. Períodos compactos y capacidad (CD238).** Por cada par, una lista ordenada de períodos cuya posición es su número, sin saltos (EB14). Cada período guarda cinco valores, en este orden: meta, precaución, ideal, resultado y fecha, cada uno posiblemente vacío. No guarda el color (DB4). No guarda el número ni el nombre de cada campo. La codificación física, el tope efectivo de períodos y si ese tope es por par o global los decide la Construction I midiendo con el estado real al máximo (CD221); esta fase no afirma ningún tamaño medido. La estimación del juez, que no es una medida, está en "Modelo lógico de datos". Razón: sin compactar, un solo período con nombres de campo ocupa del orden de 80 caracteres, y el margen medido en la Transition de la Parte A (509 442 caracteres) no alcanza para el máximo de diseño de 36 500 períodos ni siquiera compactando.
+- **EDB5. El último texto conocido se guarda.** Por cada final que tiene datos en la Parte B, la Parte B guarda una copia de su texto, que se renueva cada vez que la lista de la Parte A entrega ese final con un texto distinto. Es la única copia de un dato derivado de la Parte A que guarda la Parte B, y existe solo para mostrar el aviso de datos huérfanos (EB8) cuando el final ya no está en la lista. Razón: la Parte A no guarda copia de la lista de finales (ED12 de la Parte A), de modo que cuando un final sale de ella no queda de dónde leer su texto. Esto no contradice el principio de fuente de verdad: mientras el final está en la lista, su texto sale siempre de la lista y no de la copia.
+- **EDB6. Persistencia (CD239).** Misma clave y misma versión 1 del formato guardado. La Parte B es una parte más del módulo PE, y la Persistencia completa con vacío lo que falte, como ya hace con la Parte A y con los módulos nuevos (D6 del Módulo 4). Razón: subir la versión descartaría los datos de los demás módulos. La Construction I lo confirma con el estado de esta parte [VERIFICAR].
+- **EDB7. Dibujo del mapa (CD240).** Lo dibuja el Motor de Gráficos a partir de la lectura en texto del mapa (EB7): la lectura entra al dibujo y el dibujo no calcula nada que la lectura no diga. Una banda por perspectiva, en el orden de las perspectivas, con su nombre. Dentro de la banda, primero los grupos por orden de creación y luego los objetivos en el orden de la lista de la Parte A (EB4); los elementos se acomodan de izquierda a derecha y pasan a otra fila cuando la banda no tiene más ancho. Cada relación es una flecha de la causa al efecto que une el punto de conexión elegido de cada extremo. Los puntos van numerados en el sentido de las agujas del reloj desde el centro del lado superior: en un grupo hay cuatro (arriba, derecha, abajo, izquierda) y en un objetivo ocho (arriba, esquina superior derecha, derecha, esquina inferior derecha, abajo, esquina inferior izquierda, izquierda y esquina superior izquierda). No hay arrastre (DB2) y no se minimizan los cruces de flechas en v1. Los elementos ocultos no se dibujan. Cómo numera el libro los puntos de cada figura no se determinó [VERIFICAR], y la numeración de Mtx es propia y se muestra en el formulario de la relación. Razón: la posición de las cajas y de las flechas no es un dato que el modelo calcule (DB2), y dibujar desde la lectura garantiza que el texto y el dibujo digan lo mismo.
+- **EDB8. Forma visual (CD242).** (a) Navegación: un recorrido ordenado por las seis etapas de la guía, B1 Perspectivas, B2 Objetivos BSC, B3 Mapa Estratégico, B4 Tablero con sus tres fichas, B5 Metas y B6 Control y Gráficos, con el estado de cada etapa visible (vacía, con datos o con avisos) y sin bloquear ninguna, como D8 de la Inception de la Parte A y ED5 de la Parte A. (b) Metas: una lista vertical de períodos, con el encabezado fijo y los datos del indicador arriba, y no 365 columnas. (c) Control: las columnas Perspectiva, Objetivo e Indicador fijas al desplazar, y hasta 100 filas. (d) Color: siempre con su nombre escrito (Rojo, Amarillo, Verde o Azul), en el Control, en el gráfico y en Comparar, porque el color no puede ser lo único que distinga un estado (requisito no funcional de la Inception). Qué hace que una etapa esté vacía, con datos o con avisos se decide en la Construction I [VERIFICAR]. Razón: la Parte B tiene seis etapas y varias pantallas largas, y el recorrido evita que el estudiante se pierda sin obligarlo a un orden.
+- **EDB9. Escenarios y asignación de las pruebas (CD246).** Los once escenarios son los de CD246. Asignación de las 63 pruebas, que se fija aquí para que la corrida 2 la use: BS-1 cubre BS.1 a BS.5; BS-2 cubre BS.6 a BS.10; BS-3 cubre BS.11 y BS.12, y en parte BS.63; BS-4 cubre BS.13 a BS.22 y BS.27, y en parte BS.63; BS-5 cubre BS.23 a BS.26; BS-6 cubre BS.29 a BS.35; BS-7 cubre BS.36 a BS.51; BS-8 cubre BS.52 y BS.53; BS-9 cubre BS.54 a BS.61 y, en parte, BS.63; BS-10 no cubre ninguna prueba de la Elaboration I, porque la Elaboration I dejó la exportación para esta fase (CD223); y BS-11 cubre BS.28 y BS.62, y en parte BS.27, BS.32 y BS.59 por la capacidad. Se permiten asignaciones secundarias si el texto de la prueba las justifica, y cada prueba queda en al menos un escenario. La Historia 4 (BS.54 a BS.61) es el único bloque separable. Esta corrida escribe BS-1 a BS-5, con tres diagramas de secuencia (BS-1, BS-3 y BS-4); la segunda escribe los otros seis escenarios y sus tres diagramas (BS-7, BS-9 y BS-11).
+
+### Correcciones y precisiones a la Elaboration I
+
+El texto de la Elaboration I no se modifica: lo que sigue lo complementa y, donde hay diferencia, rige esta sección (CD236).
+
+1. **La Historia 4 entra a la Construction (CD245).** La CD223 dejó abierto si la Historia 4 entraba a la Construction y la Elaboration I repitió que se decidiría al empezar esta fase. Se decide: entra, como el último bloque y separable. Si más adelante se separa, desaparecen BS.54 a BS.61 sin renumerar ninguna otra prueba (CD206 y CD214).
+2. **Dónde vive el último texto conocido.** EB8 dice que el aviso de datos huérfanos muestra "su último texto conocido" y no dice dónde se guarda. Se precisa con EDB5: es una copia guardada por la Parte B.
+3. **Las líneas conservan su lugar al cambiarse.** EB9 dice que las líneas se muestran en el orden en que se crearon, y BS.18 a BS.20 cambian el indicador, el inductor, la iniciativa o el objetivo de una línea. Se precisa que la línea conserva su lugar en la lista cuando se cambia. El orden de las filas del Control sigue siendo el de la primera línea de cada par (EB16): si se quita la primera línea de un par que tiene otra, el par pasa al lugar de esa otra [VERIFICAR, PB15].
+4. **Las líneas ocultas siguen usando sus elementos.** EB10 descarta un elemento que queda sin uso. Se precisa que una línea oculta (de un objetivo sin perspectiva o que ya no es final) sigue contando como uso de sus elementos, de modo que un indicador que solo usa una línea oculta no se descarta; se descarta, con su ficha, cuando "Quitar datos huérfanos" quita esa línea. Las listas de indicadores, inductores e iniciativas del tablero y de las fichas ofrecen todo elemento que existe, también el que solo usa una línea oculta, porque ocultar es una propiedad del objetivo y no del elemento; las listas de objetivos, en cambio, solo ofrecen los que se ven (EB4, BS.13 y BS.23). Ninguna de las pruebas BS.1 a BS.63 contradice esto, y tampoco lo fija: queda [VERIFICAR] para la Construction I, que lo confirma con una prueba.
+5. **"Quitar datos huérfanos" borra todo lo que cuelga del final.** EB8 enumera la perspectiva, las relaciones, las líneas y las fichas, y BS.53 agrega los períodos, las metas, los resultados y las fechas. Se precisa el conjunto completo: el registro del final en la Parte B (perspectiva y último texto conocido), sus relaciones, sus líneas, su ficha de objetivo, los pares de esas líneas con sus períodos, metas, resultados, fechas y períodos actuales, y los elementos del tablero que queden sin uso con sus fichas (precisión 4). La confirmación de BS.11 no cambia: la cuenta del aviso sigue siendo de objetivos.
+6. **El tope efectivo de períodos puede ser menor que 365.** EB14 y BS.32 fijan 365 períodos como máximo de diseño, y CD221 ya dijo que la Construction I puede fijar un tope menor con la medición. Si lo fija, BS.32 y BS.59 se adaptan en la Construction I y esa adaptación se registra como corrección, junto con el aviso nuevo que el tope pida [redacción de Mtx].
+
+### Principios de la arquitectura
+
+Se mantienen los del Módulo 1, citados de su Elaboration II. La Vista es el único orquestador: recibe los eventos del usuario y llama a los otros cinco componentes, y ningún otro componente llama a otro. El Validador y el Motor de Cálculo no dependen del navegador ni de la interfaz: entran datos y salen resultados. La fuente de verdad es lo que el usuario ingresó, y lo que se puede calcular se recalcula cuando hace falta y no se guarda como dato independiente. El cuarto principio del Módulo 1, guardar cada cambio sea válido o no y calcular solo cuando la validación pasa, se matiza en la tercera precisión, igual que en la Parte A. Que una función del Motor de Cálculo llame a otra es una llamada dentro del mismo componente y no contradice el primer principio.
+
+Con seis precisiones propias de la Parte B. Primera, lo ingresado y por tanto guardado: el texto de cada perspectiva; la perspectiva asignada a cada final y la copia de su último texto; los grupos con su nombre y su perspectiva; las relaciones con el tipo, el elemento y el punto de conexión de cada extremo; las líneas del tablero y los elementos que usan (indicador, inductor, iniciativa) con su texto; las fichas del objetivo, del indicador y de la iniciativa; los períodos de cada par, con su meta, precaución, ideal, resultado y fecha; el período actual de cada par; y los identificadores internos (EDB2). Todo se guarda tal como se escribió (D9 de la Inception de la Parte A, PB18), y las fechas como texto AAAA-MM-DD, sin hora ni zona horaria.
+
+Segunda, lo derivado y por tanto no guardado: qué finales se ven y cuáles están ocultos o huérfanos, y la cuenta del aviso; el mapa, con sus bandas, su orden y su lectura en texto, y el dibujo; el texto "<Perspectiva n>" de una perspectiva vacía y el número de cada perspectiva; las listas que ofrecen los formularios; las filas del Control y los pares; el color de cada período y el texto de Peligro; las series de los gráficos y de Comparar; las advertencias; y el estado de cada etapa del recorrido (EDB8). Nada de esto queda desactualizado respecto de los datos, porque se recalcula. Oculto no es un dato guardado: es lo que resulta de aplicar la regla de visibilidad de EB4 a lo que hay guardado, y por eso ninguna acción accidental destruye trabajo.
+
+Tercera, el cálculo que no se bloquea. Como en la Parte A, no hay un estado inválido que impida calcular: el color sigue la regla de EB19 en todos los casos, y la falta de un valor deja al período sin color en lugar de cortar nada. Los problemas llegan como advertencias que no bloquean ni cambian ningún resultado (CD220). Lo que sí se rechaza al escribir, y entonces no se guarda y se conserva el valor anterior, es lo que el libro bloquea: un grupo repetido, una combinación repetida del tablero, una meta que no cumple la línea base al escribirla, un número que no es número y una fecha que no existe.
+
+Cuarta, dos clases de salida del Validador. La primera es el rechazo al escribir: el valor se rechaza antes de guardar, se conserva el valor anterior y no se guarda nada (por ejemplo, el grupo repetido de BS.6 o la meta 20.01 de BS.30). La segunda es la advertencia: el dato se guarda y nada cambia (por ejemplo, la perspectiva vacía o repetida de EB1, o la meta que deja de cumplir la línea base tras cambiar el tipo, EB15). La tercera clase de la Parte A, el error visible de un dato guardado, no aparece en la Parte B: todo lo que se guarda pasó su validación al escribirse, y lo que después deja de cumplir llega como advertencia.
+
+Quinta, identidad estable (EDB2): los datos pertenecen a los elementos por su identificador y no por su texto ni por su número en pantalla. Así, renombrar un elemento no cambia su par, quitar una perspectiva no renumera a mano las asignaciones, y un elemento nuevo no hereda nada de uno quitado aunque tenga el mismo texto.
+
+Sexta, la Parte B depende de la Parte A y la Parte A no depende de la Parte B. La Parte B lee la lista de finales (EB8) y nunca escribe en la Parte A. Que la Parte A cambie algo no obliga a la Parte B a hacer ningún paso manual (PA.32 y BS.4 (vi)).
+
+### Modelo lógico de datos
+
+El estado guardado de la Parte B es uno solo y cubre las cuatro historias. Este es su modelo lógico (CD236): dice qué entidades hay, qué guarda cada una y a qué se refiere, sin formas de JavaScript ni nombres de claves; los atributos del diagrama son palabras descriptivas y no claves. Los máximos son los de CD208 y CD219. "Identificador" es el identificador interno de EDB2. El final de la Parte A no es una entidad de la Parte B: es lo que la Parte A entrega (ED12 de la Parte A) y la Parte B lo sigue por el identificador de su elemento de origen.
+
+| Entidad | Qué es | Máximo | Qué guarda | A qué se refiere (marcas) |
+|---|---|---|---|---|
+| Perspectiva | Un renglón de la hoja de perspectivas | 10 | Su identificador y su texto, tal como se escribió (vacío si se vació). Su número es su lugar en la lista | A ella apuntan las asignaciones y los grupos |
+| Seguimiento de un final | Lo que la Parte B sabe de un final de la Parte A | 70 (todos los finales) | El identificador del elemento de origen del final en la Parte A, su perspectiva (o ninguna) y la copia de su último texto (EDB5). Se crea la primera vez que el final recibe algo de la Parte B y se descarta cuando ya no tiene perspectiva ni nada que dependa de él, o con "Quitar datos huérfanos" | A él apuntan las relaciones, las líneas, la ficha del objetivo y los pares |
+| Grupo | Un elemento con nombre dentro de la banda de una perspectiva | Sin máximo propio [VERIFICAR] | Su identificador, su nombre y su perspectiva. Su lugar en la lista es el orden de creación. No guarda qué objetivos agrupa (PB22) | A él apuntan las relaciones |
+| Relación de causa y efecto | Un renglón de la lista de relaciones | Sin máximo propio [VERIFICAR] | Por cada extremo (causa y efecto): si es un objetivo o un grupo, su identificador y su punto de conexión (1 a 8 en un objetivo, 1 a 4 en un grupo). Su lugar en la lista es el orden de creación | Un seguimiento de final o un grupo, por su identificador, en cada extremo |
+| Indicador, inductor e iniciativa | Un elemento reutilizable del tablero, de cada una de las tres clases | 100 de cada clase (hay a lo más 100 líneas) | Su identificador y su texto | A él apuntan las líneas, y el indicador y la iniciativa tienen ficha |
+| Línea del tablero | Una combinación de objetivo, indicador, inductor e iniciativa | 100 | Los identificadores de sus cuatro componentes. Su lugar en la lista es el orden de creación y se conserva al cambiarla (precisión 3) | Un seguimiento de final y tres elementos |
+| Ficha del objetivo | Los tres textos de la ficha de un objetivo | Una por objetivo con al menos una línea (hasta 70) | Los tres textos. Se crea al primer uso y se descarta cuando ninguna línea usa el objetivo (precisión 7 de la primera corrida) | Un seguimiento de final |
+| Ficha del indicador | Los nueve campos de la ficha de un indicador | Una por indicador (hasta 100) | Definición, tipo (Creciente, Decreciente o vacío), responsable, fórmula de cálculo, fuente de verificación, frecuencia de medición, unidad, línea base (número) y fecha de la línea base (texto AAAA-MM-DD), tal como se escribieron | Un indicador. El inductor no tiene ficha |
+| Ficha de la iniciativa | Los seis textos de la ficha de una iniciativa | Una por iniciativa (hasta 100) | Por qué, dónde, cuándo, quién, cómo y cuánto va a costar, como texto libre | Una iniciativa |
+| Par (objetivo, indicador) | Lo que tiene metas y resultados y ocupa una fila del Control (EB13) | 100 (a lo más uno por línea) | Su lista de períodos y su período actual. Existe mientras alguna línea use la combinación; cuando deja de usarse se descarta con su lista | El identificador del final y el del indicador |
+| Período | Un renglón de la lista de períodos de un par | 365 por par (máximo de diseño, EDB4) | Cinco valores en este orden: meta, precaución, ideal, resultado y fecha, cada uno posiblemente vacío. Su número es su posición en la lista y no hay saltos | Un par. No guarda el color |
+| Período actual | El período elegido de la fila de un par | 1 por par | El número elegido, o vacío al principio (PB27) | Un par |
+
+Lo derivado que no se guarda, con la regla que lo fija:
+
+| Derivado | Se calcula a partir de | Regla fijada en |
+|---|---|---|
+| Finales visibles, ocultos y huérfanos, y la cuenta y el último texto del aviso | La lista de finales de la Parte A, los seguimientos y las perspectivas | EB4 y EB8, BS.5, BS.11 y BS.12 |
+| Mapa: bandas, orden, texto de cada caja y lectura en texto con la lista de relaciones | Perspectivas, finales visibles, grupos y relaciones | EB4 y EB7, BS.5 y BS.10 |
+| Dibujo del mapa (SVG) | La lectura en texto del mapa | EDB7 |
+| Texto "<Perspectiva n>" y advertencias de perspectivas repetidas o vacías | Los textos de las perspectivas | EB1, BS.1 |
+| Listas que ofrecen los formularios (objetivos, causas y efectos, elementos del tablero y de las fichas) | Finales visibles, grupos, líneas y elementos | EB6, EB9, EB11, BS.8, BS.13 y BS.23 |
+| Filas del Control, pares y cuenta de períodos | Las líneas visibles y las listas de períodos | EB13 y EB16, BS.36 |
+| Color de cada período, texto de Peligro y advertencias de umbrales | El tipo, los tres umbrales, el resultado y la precaución | EB15, EB19 y EB20, BS.40 a BS.45 |
+| Series de los gráficos y de Comparar, con su tabla de datos y el nombre del color | Los períodos del par y el rango elegido | EB23 y EB24, BS.54 a BS.61 |
+| Estado de cada etapa del recorrido (vacía, con datos o con avisos) | Todo lo guardado | EDB8 |
+
+```mermaid
+classDiagram
+    class Perspectiva {
+        identificador interno
+        texto libre
+    }
+    class SeguimientoFinal {
+        identificador del origen en la Parte A
+        perspectiva asignada
+        ultimo texto conocido
+    }
+    class Grupo {
+        identificador interno
+        nombre
+        perspectiva
+    }
+    class Relacion {
+        tipo de la causa
+        identificador de la causa
+        punto de la causa
+        tipo del efecto
+        identificador del efecto
+        punto del efecto
+    }
+    class Indicador {
+        identificador interno
+        texto libre
+    }
+    class Inductor {
+        identificador interno
+        texto libre
+    }
+    class Iniciativa {
+        identificador interno
+        texto libre
+    }
+    class Linea {
+        lugar en la lista
+    }
+    class FichaObjetivo {
+        tres textos libres
+    }
+    class FichaIndicador {
+        nueve campos
+    }
+    class FichaIniciativa {
+        seis textos libres
+    }
+    class Par {
+        periodo actual
+    }
+    class Periodo {
+        meta
+        precaucion
+        ideal
+        resultado
+        fecha
+    }
+    SeguimientoFinal --> Perspectiva : asignada a
+    Grupo --> Perspectiva : dentro de
+    Relacion --> SeguimientoFinal : extremo objetivo
+    Relacion --> Grupo : extremo grupo
+    Linea --> SeguimientoFinal : objetivo
+    Linea --> Indicador : indicador
+    Linea --> Inductor : inductor
+    Linea --> Iniciativa : iniciativa
+    FichaObjetivo --> SeguimientoFinal : de un objetivo
+    FichaIndicador --> Indicador : de un indicador
+    FichaIniciativa --> Iniciativa : de una iniciativa
+    Par --> SeguimientoFinal : objetivo del par
+    Par --> Indicador : indicador del par
+    Periodo --> Par : lista ordenada del par
+```
+
+Capacidad. Los períodos son lo que más crece, y los textos libres de las fichas no tienen un límite fijado (BS.23, reglas). En el máximo de diseño hay 100 pares y 365 períodos por par, es decir 36 500 períodos y 182 500 valores, además de 100 líneas, hasta 100 elementos de cada clase, hasta 70 fichas de objetivo con tres textos, 100 fichas de indicador con nueve campos y 100 fichas de iniciativa con seis textos. Estimación del juez, que no es una medida y que supone una estructura que todavía no existe [VERIFICAR]: sobre el margen de 509 442 caracteres que se midió en la Transition de la Parte A sobre el límite de 5 242 870, con PI, la Parte A y las otras nueve matrices en su máximo, un período con nombres de campo ocupa entre 77 y 83 caracteres y caben unos 6 100 a 6 600 períodos; un período en forma de lista compacta ocupa entre 26 y 39 caracteres y caben unos 13 000 a 19 600 (todas las cifras incluyen la coma que separa un período del siguiente). El máximo de diseño de 36 500 no cabe, ni siquiera en forma compacta, y esas cuentas tampoco descuentan las fichas, las líneas, el mapa ni los textos. Por eso la Construction I debe medir con el estado real al máximo y fijar un tope menor (CD221). El protocolo de esa medición lo escribe la segunda corrida (CD238). Los números de este párrafo no son una medida y no se usan para fijar ningún tope.
+
+Estado guardado y versión. Por EDB6, la Parte B usa la misma clave y la misma versión 1 del formato guardado, dentro del módulo PE y junto a la Parte A. La Persistencia completa con vacío lo que falte de la Parte B en un estado guardado antes de que existiera. Si guardar falla, rige la ruta única de guardado de la Vista que ya avisa "No se pudo guardar; exporte sus datos antes de cerrar" (EB12 y EB25, CD221). Que la Parte B use esa misma ruta queda [VERIFICAR] para la Construction I.
+
+### 1. Componentes del framework
+
+No se repite la tabla de los seis componentes del Módulo 1 ni lo que ya sumó la Parte A. Solo se agrega lo que la Parte B suma a cada uno. Los nombres de métodos son provisionales; los nombres y las firmas definitivos se fijan en la Construction I, como en la Parte A. Los métodos que dependen de la cadena del semáforo, de los gráficos y de la exportación se nombran en la segunda corrida.
+
+| Componente | Qué suma la Parte B |
+|---|---|
+| Vista | Sin firmas decididas en esta fase. Orquesta y pide a la Parte A la lista vigente de finales cada vez que muestra una pantalla de la Parte B. Traduce el número que el estudiante elige en un formulario al identificador del elemento (EDB2). Pide las confirmaciones (de "Eliminar" una perspectiva, "Borrar" un grupo, "Borrar relaciones", "Borrar grupos", "Borrar todo" del mapa, "Eliminar" una línea, "Borrar todo" del tablero, "Eliminar" una ficha y "Quitar datos huérfanos"; las de Metas y Control las nombra la segunda corrida), muestra los avisos de máximo (10 perspectivas, 100 líneas y 365 períodos) y decide guardar lo que devuelven los demás componentes. Suma el recorrido ordenado de las seis etapas B1 a B6 con el estado de cada etapa visible y sin bloquear ninguna (EDB8). Pregunta abierta para la Construction I: el discriminador de pantalla (ver la consecuencia debajo) [VERIFICAR]. |
+| Validador | Las dos salidas que ya tiene (rechazos al escribir y advertencias). Amplía `validarEntrada(campo, valor, contexto)` con lo que la Parte B bloquea: el grupo (perspectiva elegida, nombre no vacío y no repetido en ninguna perspectiva, comparado sin distinguir mayúsculas ni espacios en los bordes), la relación (causa y efecto elegidos), la línea del tablero (las cuatro piezas, en el orden objetivo, indicador, inductor e iniciativa, y combinación no repetida), el cambio de un elemento de una línea (texto no vacío y combinación no repetida), la línea base de la ficha (número mayor o igual que -9999) y las fechas (fecha real desde 01/01/1900). Amplía `listarAdvertencias(hoja, datos)` con las advertencias que no bloquean (CD220): perspectiva vacía o repetida (EB1), relación entre un mismo elemento o repetida (EB6) y las que nombra la segunda corrida para metas y semáforo. |
+| Motor de Cálculo | Funciones puras sobre lo guardado y sobre la lista de finales, sin dependencia del navegador, con nombres provisionales. `resolverFinales(finales, perspectivas, seguimientos)`: qué finales se ven, cuáles están ocultos y cuáles huérfanos, las filas de la hoja de objetivos del BSC, la cuenta y el último texto del aviso y los textos nuevos que hay que renovar en la copia (EB4, EB8 y EDB5). `armarMapa(finales visibles, perspectivas, grupos, relaciones)`: la lectura del mapa, con sus bandas, su orden, sus cajas, la lista numerada de relaciones y las listas que ofrecen los formularios de grupos y relaciones (EB4, EB6 y EB7). `resolverLinea(piezas, tablero)`: para cada pieza, si el texto es un elemento existente o uno nuevo, y si la combinación ya existe (EB9). `resolverCambioDeElemento(linea, campo, texto, tablero)`: cuál de las tres reglas aplica (pasar a un elemento existente, crear uno nuevo solo para esta línea o renombrar) y qué elementos y pares quedan sin uso, con la cuenta de períodos que se descartarían (EB10 y EB13). `consolidarTablero(líneas, elementos, finales visibles)`: las líneas con la perspectiva de su objetivo, las listas de elementos, las listas de las fichas y los pares (EB9, EB11 y EB16). La cadena del semáforo, del período actual y de las series de los gráficos la define la segunda corrida; aquí solo se dice que existirá. A diferencia de los módulos con estado inválido, la Parte B no tiene un estado que impida calcular (tercera precisión). |
+| Motor de Gráficos | Un método en esta corrida: `dibujarMapa(lectura)`, que dibuja el SVG del mapa a partir de la lectura en texto (EDB7). No dibuja nada si no hay perspectivas. Los métodos de los gráficos de un indicador y de Comparar los define la segunda corrida. |
+| Persistencia | Sin métodos nuevos. Guarda el estado descrito en el modelo lógico, con la misma clave y la misma versión 1 (EDB6), dentro del módulo PE y junto a la Parte A, y completa con vacío lo que falte. Guarda los períodos de forma compacta (EDB4). Usa la ruta única de guardado de la Vista para avisar si guardar falla [VERIFICAR]. La capacidad en el máximo se mide en la Construction I. |
+| Exportador | Sin métodos nuevos en esta corrida y sin cambios en su firma. La recomendación es agregar las hojas de la Parte B al mismo archivo `Mtx-PE.xlsx` (CD243), cumpliendo el requisito de formato de las exportaciones a Excel ya publicado; el contenido y la disposición de las celdas los detalla la segunda corrida y los cierra la Construction II. |
+
+Consecuencia que debe recogerse en la Construction I de esta parte: el discriminador `matriz`, que con la Parte A suma uno o más valores nuevos, suma con la Parte B los que haga falta. La pregunta de si seguir llamando `matriz` a ese campo, y de si las seis etapas de la Parte B necesitan funciones de renderizado y un evaluador propios, es la misma que arrastran los Módulos 3 y 4 y la Parte A (punto 1 de la primera corrida de la Elaboration II de la Parte A); esta fase no la decide [VERIFICAR].
+
+Relación con las pruebas de la Elaboration I de esta parte. Se usa una tabla aparte de la del Módulo 1, porque aquí las pruebas se cruzan contra los métodos nuevos y no contra componentes completos. La columna "Escenario" pone primero los que asigna EDB9 y, con "en parte", las asignaciones secundarias que el texto de la prueba justifica. Esta corrida cubre BS.1 a BS.28; la segunda agrega BS.29 a BS.63 y completa la tabla.
+
+| Prueba | Escenario | Métodos nuevos que la ejercitan | Otros componentes que la ejercitan |
+|---|---|---|---|
+| BS.1 | BS-1 | `listarAdvertencias` (perspectiva vacía o repetida) | Vista ("+", "Eliminar" y texto al instante) y Persistencia |
+| BS.2 | BS-1 | No interviene | Vista (aviso del máximo de 10) y Persistencia |
+| BS.3 | BS-1; en parte BS-2 | `resolverFinales` y `armarMapa` | Vista (confirmación) y Persistencia (quita asignaciones, grupos y relaciones) |
+| BS.4 | BS-1; en parte BS-3 | `resolverFinales` | Vista (hoja de objetivos, aviso "Primero defina sus Perspectivas") y Persistencia |
+| BS.5 | BS-1; en parte BS-2 | `resolverFinales`, `armarMapa` y `dibujarMapa` | Vista y Persistencia (asignación por identificador) |
+| BS.6 | BS-2 | `validarEntrada` (grupo), `armarMapa` y `dibujarMapa` | Vista y Persistencia |
+| BS.7 | BS-2 | `validarEntrada` (grupo), `armarMapa` y `dibujarMapa` | Vista (confirmación) y Persistencia |
+| BS.8 | BS-2 | `validarEntrada` (causa y efecto), `listarAdvertencias`, `armarMapa` y `dibujarMapa` | Vista y Persistencia |
+| BS.9 | BS-2 | `armarMapa` y `dibujarMapa` | Vista (tres confirmaciones) y Persistencia |
+| BS.10 | BS-2 | `armarMapa` (lectura en texto) | Vista |
+| BS.11 | BS-3 | `resolverFinales` (visible, oculto, huérfano y último texto) y `dibujarMapa` | Vista (aviso y confirmación) y Persistencia (copia del texto y borrado) |
+| BS.12 | BS-3 | `resolverFinales` (seguimiento por identificador) | Vista y Persistencia |
+| BS.13 | BS-4 | `consolidarTablero` (objetivos que se ofrecen) | Vista |
+| BS.14 | BS-4 | `resolverLinea`, `validarEntrada` y `consolidarTablero` | Vista y Persistencia |
+| BS.15 | BS-4 | `validarEntrada` (piezas que faltan) y `resolverLinea` | Vista |
+| BS.16 | BS-4 | `resolverLinea` (combinación existente) y `validarEntrada` | Vista |
+| BS.17 | BS-4 | `resolverLinea` (elemento existente por su texto) | Vista y Persistencia |
+| BS.18 | BS-4 | `resolverCambioDeElemento` y `validarEntrada` | Vista y Persistencia |
+| BS.19 | BS-4 | `resolverCambioDeElemento` (pasar a un elemento existente y descarte con su ficha) | Vista y Persistencia |
+| BS.20 | BS-4; en parte BS-8 | `resolverCambioDeElemento` (cambio de objetivo) y `validarEntrada` | Vista y Persistencia |
+| BS.21 | BS-4; en parte BS-8 | `consolidarTablero` (elementos sin uso) | Vista (confirmación) y Persistencia |
+| BS.22 | BS-4; en parte BS-8 | `consolidarTablero` | Vista (confirmación) y Persistencia |
+| BS.23 | BS-5 | `consolidarTablero` (listas de las fichas) | Vista y Persistencia |
+| BS.24 | BS-5 | `validarEntrada` (línea base y fecha) | Vista y Persistencia (fecha como texto) |
+| BS.25 | BS-5 | `consolidarTablero` (lista de iniciativas) | Vista y Persistencia |
+| BS.26 | BS-5 | No interviene | Vista (confirmación) y Persistencia |
+| BS.27 | BS-4; en parte BS-11 | `consolidarTablero` (la cuenta incluye las líneas ocultas) | Vista (aviso del máximo) y Persistencia |
+| BS.28 | BS-11 (segunda corrida) | Los de la Parte B que recalculan lo derivado tras recargar | Persistencia (recarga y completar con vacío) y Vista |
+
+### 2. Escenarios (plays)
+
+**Escenario BS-1: Perspectivas y asignación a los objetivos**
+
+El estudiante abre la etapa B1 con los seis finales de las convenciones y la Parte B sin datos. La hoja no tiene renglones y ofrece "+". Cada "+" agrega un renglón vacío al final, con su identificador (EDB2), y cada texto escrito se guarda al instante: la Vista pide a la Persistencia que guarde y pide al Validador la lista de advertencias, que no bloquea. Un renglón vacío se muestra en las demás hojas como "<Perspectiva 3>" con una advertencia, y dos perspectivas con el mismo texto se aceptan con una advertencia y se distinguen por su número (EB1). Con "Financiera", "Clientes", "Procesos internos" y "Aprendizaje y crecimiento" el estado guardado tiene cuatro perspectivas y ninguna asignación (BS.1). Con 10 renglones, el undécimo "+" no agrega nada: la Vista muestra "Se llegó al número máximo de Perspectiva" sin tocar la Persistencia, y con nueve, "+" sí agrega la décima (BS.2).
+
+En B2, la Vista pide a la Parte A la lista vigente de finales (`calcularFinales`, con el identificador del elemento de origen de cada final, EB8) y la entrega al Motor de Cálculo junto con las perspectivas y los seguimientos guardados. `resolverFinales` devuelve las seis filas en el orden de la Parte A, con su texto, su origen y su perspectiva vacía, y la Vista ofrece en cada fila la lista de las cuatro perspectivas; sin perspectivas definidas no ofrece la columna y muestra "Primero defina sus Perspectivas". El texto y el origen no se editan aquí (BS.4). Cuando el estudiante asigna "Financiera" al Final 1 y al Final 3, "Clientes" al Final 2, "Aprendizaje y crecimiento" al Final 4 y al Final 6, y deja el Final 5 sin perspectiva (BS.5), por cada elección la Vista traduce el número elegido al identificador de la perspectiva y pide a la Persistencia que guarde el seguimiento del final, que crea la primera vez con la copia de su texto (EDB5). Después llama a `resolverFinales` y a `armarMapa`, que devuelve la lectura del mapa: cuatro bandas en el orden de las perspectivas, "Financiera" con el Final 1 y el Final 3, "Clientes" con el Final 2, "Procesos internos" sin elementos y "Aprendizaje y crecimiento" con el Final 4 y el Final 6. El Final 5 no aparece, y no hubo ningún paso "Agregar objetivo" (CD217). La Vista entrega la lectura al Motor de Gráficos, que dibuja el mapa, y muestra además la lectura en texto. Pasar el Final 3 a "Procesos internos" mueve su caja a esa banda. Vaciar la perspectiva del Final 4 lo oculta sin borrar nada de lo que depende de él, y vuelve a verse con su relación si recupera una perspectiva. Dar "Clientes" al Final 5 lo agrega a esa banda después del Final 2, porque el orden es el de la lista de la Parte A. Si dos perspectivas tienen el mismo texto, la lista de la fila las muestra a ambas y lo elegido se guarda por su identificador.
+
+"Eliminar" una perspectiva (BS.3) pide la confirmación a la Vista ("¿Está seguro que desea eliminar la Perspectiva?", por defecto "No"). Con el estado base B1, al cancelar no cambia nada. Al confirmar la eliminación de "Clientes", la Vista quita la perspectiva, quita las asignaciones que apuntaban a ella (el Final 2 queda sin perspectiva y sale del mapa) y los grupos de esa perspectiva con las relaciones que los tocan, y guarda. Las perspectivas siguientes pasan a numerarse 2 y 3 por su lugar en la lista y los objetivos de "Aprendizaje y crecimiento" la conservan, porque su asignación apunta al identificador y no al número. Lo que dependía del Final 2 (sus líneas, sus fichas y sus relaciones) queda oculto y no borrado, y reaparece si el Final 2 recibe de nuevo una perspectiva [VERIFICAR, PB20]. Qué pasa con los grupos de la perspectiva eliminada en el libro no se pudo determinar [VERIFICAR, PB16]. Si había 10 perspectivas, "+" vuelve a ofrecerse.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas BS.1, BS.2, BS.3, BS.4 y BS.5.
+
+**Escenario BS-2: Mapa, grupos y relaciones**
+
+En B3 el estudiante trabaja sobre el estado base B1. Con "Agrupar" elige la perspectiva "Clientes" y escribe "Alianzas" (BS.6). La Vista pide al Validador la validación de la entrada: debe haber una perspectiva elegida ("Seleccion una Perspectiva"), un nombre ("Ingrese el Grupo") y un nombre que no exista en ninguna perspectiva, comparado sin distinguir mayúsculas ni espacios en los bordes, de modo que "alianzas" y " Alianzas " se rechazan con el aviso EL GRUPO "ALIANZAS" YA EXISTE y el título "GRUPO EXISTENTE" [VERIFICAR, PB21]. Un rechazo no guarda nada. Si pasa, la Vista crea el grupo con su identificador, pide a la Persistencia que guarde y llama a `armarMapa`, y el Motor de Gráficos redibuja: el grupo queda en la banda "Clientes", antes del Final 2, y un segundo grupo "Posicionamiento" queda en "Financiera", antes del Final 1. Un grupo no guarda qué objetivos agrupa (PB22). "Modificar" y "Borrar" (BS.7) exigen elegir un grupo ("Seleccione un Grupo para poder modificarlo" y "Seleccione un Grupo para poder borrarlo"). "Modificar" acepta un nombre que no exista, y no acepta el nombre actual del mismo grupo; conserva su banda y sus relaciones. "Borrar" pide la confirmación "El Grupo será borrado del Mapa" con, en otra línea, "¿Está seguro de continuar?", por defecto "No"; al confirmar quita el grupo con las relaciones que lo tocan y el resto del mapa no cambia.
+
+Con "Causa y efecto" (BS.8), la Vista ofrece las listas que arma `armarMapa`: los objetivos que se ven (cinco en este estado, con el prefijo "Objetivo:") y los grupos (con el prefijo "Grupo:"). El Final 5, sin perspectiva, no se ofrece. El estudiante elige como causa "Objetivo: Formación de calidad" con el punto 3 y como efecto "Objetivo: Mejorar la satisfacción de los clientes" con el punto 1. El Validador rechaza la relación sin causa ("Seleccion una Causa") o sin efecto ("Seleccion un Efecto") y no se crea nada; acepta con una advertencia la relación entre un mismo elemento y la relación repetida [VERIFICAR, PB17]. Si pasa, la Vista agrega la relación al final de la lista y guarda. Con la segunda (causa "Objetivo: Mejorar la satisfacción de los clientes" punto 1, efecto "Objetivo: Aumentar la participación de mercado" punto 5) y la tercera (causa "Grupo: Alianzas" punto 2, efecto "Objetivo: Mejorar la satisfacción de los clientes" punto 4) hay tres relaciones, en el orden en que se crearon, y cada una ofrece "Quitar", que quita solo esa. Un objetivo ofrece los puntos 1 a 8 y un grupo los puntos 1 a 4 (EDB7). "Borrar relaciones", "Borrar grupos" y "Borrar todo" (BS.9) piden cada una su confirmación literal, con "No" por defecto. Borrar relaciones deja los 2 grupos y los 5 objetivos; borrar grupos quita también las relaciones que los tocan, de modo que desaparece la tercera y siguen las otras dos; "Borrar todo" borra relaciones y grupos y deja los 5 objetivos en sus bandas. Ninguna de las tres cambia las perspectivas, las asignaciones ni el tablero.
+
+La lectura en texto (BS.10) la produce `armarMapa` siempre, junto al dibujo y aunque el dibujo esté disponible: por banda, sus grupos y sus objetivos en el orden de EB4 ("Financiera": grupo "Posicionamiento", objetivos "Aumentar la participación de mercado" y "Fortalecer la liquidez de la institución"; "Clientes": grupo "Alianzas", objetivo "Mejorar la satisfacción de los clientes"; "Procesos internos": sin elementos; "Aprendizaje y crecimiento": objetivos "Formación de calidad" y "Excelencia académica"), y la lista numerada de relaciones con el nombre y el punto de cada extremo. El Motor de Gráficos dibuja a partir de esa lectura (EDB7), así que dibujo y texto dicen siempre lo mismo. Sin elementos, la lectura dice que el mapa está vacío.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas BS.6, BS.7, BS.8, BS.9 y BS.10, y en parte las pruebas BS.3 y BS.5.
+
+**Escenario BS-3: Propagación desde la Parte A**
+
+La Parte B nunca guarda la lista de finales: cada vez que la Vista muestra una pantalla de la Parte B pide a la Parte A la lista vigente (`calcularFinales`, con el identificador del elemento de origen de cada final) y la pasa a `resolverFinales` junto con las perspectivas y los seguimientos guardados. Con el estado de BS.8, el Final 4 "Formación de calidad" (ADN de misión 1) tiene la perspectiva "Aprendizaje y crecimiento" y participa en la relación 1 (BS.11). Si en la Parte A el estudiante cambia el texto de ese ADN a "Formación de excelencia", la lista lo entrega con el mismo identificador y el texto nuevo; `resolverFinales` lo devuelve con su perspectiva y su relación, y como el texto difiere de la copia guardada devuelve además el texto nuevo para renovarla (EDB5), y la Vista lo guarda. El texto nuevo aparece en la hoja de objetivos del BSC, en la caja del mapa, en la lectura en texto y en las listas de causa y efecto, con la misma perspectiva y la misma relación, sin que el estudiante toque nada.
+
+Si el ADN deja de ser final (su respuesta pasa a NO), la lista de la Parte A ya no lo trae. `resolverFinales` encuentra un seguimiento cuyo final no está en la lista y lo devuelve como huérfano, con su último texto conocido, "Formación de excelencia". El Final 4 desaparece de la hoja de objetivos del BSC, del mapa y de las listas; su perspectiva y su relación 1 quedan guardadas y ocultas; y la Vista muestra el aviso con la cuenta 1 y ese texto, con el botón "Quitar datos huérfanos" [redacción de Mtx]. El aviso cuenta objetivos, no líneas ni fichas. Si el ADN vuelve a ser final, la lista lo trae de nuevo con el mismo identificador: el seguimiento deja de ser huérfano, el Final 4 reaparece con su perspectiva y su relación y el aviso desaparece. Si en cambio el estudiante pulsa "Quitar datos huérfanos", la Vista pide la confirmación, por defecto "No"; al cancelar no cambia nada, y al confirmar quita todo lo que cuelga del final (precisión 5) y guarda; si el ADN vuelve a ser final, reaparece sin perspectiva y sin datos. Que un objetivo salga del mapa porque el estudiante le quitó la perspectiva no lo vuelve huérfano: sigue estando en la lista y no produce aviso (BS.11 (iii)). Mientras sus datos están huérfanos, si en la Parte A se elimina el elemento de origen, los datos siguen huérfanos con su último texto y no vuelven aunque se cree un elemento nuevo con el mismo texto, porque el identificador no se reutiliza.
+
+En el caso de BS.12, el estudiante elimina en la Parte A el objetivo estratégico OE2, que es el Final 2 (como en PA.31 (a) de la Parte A). El Final 3 pasa a decir "Objetivo estratégico 3" como origen, pero su identificador no cambia: conserva su perspectiva "Financiera", su caja, sus relaciones y sus líneas, y no aparece como huérfano. El Final 2 sale de la lista porque su elemento de origen ya no existe: su seguimiento queda huérfano para siempre, con su último texto "Mejorar la satisfacción de los clientes", y su perspectiva y sus relaciones 1, 2 y 3 quedan ocultas. Un objetivo estratégico nuevo en la Parte A recibe un identificador nuevo y no recupera esos datos. Los cambios de texto de la Parte A llegan también al Control, a Comparar y a los gráficos (BS.63); lo que interviene es lo mismo, la lista y `resolverFinales`, y la segunda corrida detalla esas pantallas.
+Componentes: Vista, Persistencia, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas BS.11 y BS.12, y en parte las pruebas BS.4 y BS.63.
+
+**Escenario BS-4: Tablero y elementos**
+
+En B4 el estudiante arma el tablero sobre el estado base B1. La Vista pide al Motor de Cálculo los objetivos que se pueden usar y `consolidarTablero` devuelve cinco, en el orden de la Parte A: "Aumentar la participación de mercado", "Mejorar la satisfacción de los clientes", "Fortalecer la liquidez de la institución", "Formación de calidad" y "Excelencia académica". "Innovación", el Final 5 sin perspectiva, no se ofrece (BS.13). Cada línea muestra además la perspectiva de su objetivo, y un objetivo que pierde su perspectiva deja de ofrecerse y sus líneas dejan de mostrarse sin borrarse [VERIFICAR, PB20].
+
+Para agregar una línea (BS.14), el estudiante elige el objetivo "Mejorar la satisfacción de los clientes" y escribe el indicador "Satisfacción de clientes", el inductor "Atención postventa" y la iniciativa "Programa de fidelización". La Vista pide a `resolverLinea` que resuelva cada pieza: si el texto es el de un elemento existente, sin distinguir mayúsculas ni espacios en los bordes, es ese elemento (BS.17: " satisfacción de clientes " es "Satisfacción de clientes", y "Satisfacción de clientes (anual)" es uno nuevo); si no, será un elemento nuevo con su identificador. `resolverLinea` dice además si la combinación ya existe. La Vista pasa ese resultado al Validador, que revisa las piezas en el orden objetivo, indicador, inductor e iniciativa y rechaza solo la primera que falte, con el texto literal de esa pieza y el título "Falta dato..." (BS.15: "Ud no completo el Objetivo respectivo , complete por favor"); y rechaza la combinación repetida con "No se pueden repetir los elementos del tablero" (BS.16), sin crear nada. Si pasa, la Vista agrega la línea al final con los identificadores de sus cuatro piezas, crea los elementos nuevos, guarda y llama a `consolidarTablero`, que devuelve las líneas con la perspectiva de su objetivo, las listas de elementos y los pares. Los cuatro campos de entrada quedan vacíos. Con las líneas B, C y D de BS.14 el tablero tiene cuatro líneas, en el orden en que se crearon, y las listas ofrecen cuatro indicadores, tres inductores y tres iniciativas [VERIFICAR, PB15]. Con 100 líneas, contando las ocultas, la Vista avisa "Se llegó al número máximo de líneas del tablero" y no agrega (BS.27).
+
+Con el doble clic sobre el indicador, el inductor, la iniciativa o el objetivo de una línea (BS.18 a BS.20), la Vista pide a `resolverCambioDeElemento` el resultado, que aplica las tres reglas. Si el texto es el de un elemento existente, la línea pasa a ese elemento: la línea C pasa a "Programa de fidelización" y "Plan comercial 2027", que solo ella usaba, se descarta con su ficha (BS.19). Si el texto es nuevo y el elemento actual lo usan otras líneas, se crea un elemento nuevo solo para esta línea: la línea A pasa a "Servicio al cliente" y la B conserva "Atención postventa", y el elemento nuevo empieza con la ficha vacía (BS.18). Si el texto es nuevo y solo esta línea usa el elemento, se renombra y conserva su ficha: la línea D pasa a "Control de caja" y "Gestión de caja" deja de existir (BS.18). El resultado dice también qué elementos y qué pares quedan sin uso. Un texto vacío avisa "Ingrese el Inductor" (o "Ingrese el Indicador", "Ingrese la Iniciativa" o "Ingrese el Objetivo") y una combinación que ya existe avisa "No se pueden repetir los elementos del tablero"; ninguno cambia nada. Cambiar el objetivo de la línea C a "Excelencia académica" (BS.20) solo ofrece los objetivos que se ven, la pasa al Final 6 con su perspectiva "Aprendizaje y crecimiento" y descarta la ficha del Final 1, que ya no tiene líneas, aunque el Final 1 sigue en el mapa.
+
+"Eliminar" una línea y "Borrar todo" (BS.21 y BS.22) piden cada una su confirmación literal, con "No" por defecto ("¿Está seguro que desea eliminar?" con el título "Eliminar"; "¿Está seguro que desea borrar todos los datos?" con el título "Borrar"). Si el par de la línea queda sin líneas y tenía períodos, la confirmación agrega una línea con la cuenta de períodos que se descartan, que calcula el Motor de Cálculo (EB13 y BS.52); si no tenía períodos no hay pregunta nueva. Al confirmar, la Vista quita las líneas, descarta los elementos que queden sin uso con sus fichas y los pares sin líneas con sus períodos, y guarda. Eliminar la línea C deja tres líneas (A, B y D) y descarta, con sus fichas, lo que solo usaba esa línea: el Final 1 para el tablero, "Participación de mercado", "Campañas de captación" y "Plan comercial 2027" (el Final 1 sigue en el mapa); eliminar en cambio la línea B conserva "Atención postventa" y "Programa de fidelización" y descarta "Reclamos por mes". "Borrar todo" borra líneas, elementos y fichas, y no toca las perspectivas, el mapa ni la Parte A [VERIFICAR, PB19].
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo.
+Este escenario cubre las pruebas BS.13, BS.14, BS.15, BS.16, BS.17, BS.18, BS.19, BS.20, BS.21, BS.22 y BS.27, y en parte la prueba BS.63.
+
+**Escenario BS-5: Fichas**
+
+En B4, sobre el estado base H2, el estudiante llena las tres fichas. Cada una se elige de una lista que arma `consolidarTablero`: la ficha del objetivo ofrece los objetivos que se ven y tienen al menos una línea (tres en este estado: "Aumentar la participación de mercado", "Mejorar la satisfacción de los clientes" y "Fortalecer la liquidez de la institución"), la del indicador ofrece los indicadores y la de la iniciativa las iniciativas (BS.23 y BS.25). Lo escrito en cada campo se guarda al instante: la Vista pide la validación, que en los campos de texto libre no rechaza nada, y a la Persistencia que guarde. Al elegir otro elemento aparecen sus campos, vacíos si no se llenaron, y la opción vacía deja los campos vacíos. La ficha del objetivo tiene tres textos libres y la de la iniciativa seis, y "Cuándo" y "Cuánto va a costar" aceptan cualquier texto, sin formato de fecha ni de moneda. El inductor no tiene ficha.
+
+La ficha del indicador (BS.24) tiene nueve campos. El tipo es "Creciente", "Decreciente" o vacío, y vacío significa Creciente, cosa que el campo dice en una nota [VERIFICAR, PB12]. La frecuencia es una de nueve opciones (DIARIO, SEMANAL, QUINCENAL, MENSUAL, BIMESTRAL, TRIMESTRAL, SEMESTRAL, ANUAL u OTROS). La línea base y la fecha pasan por el Validador antes de guardarse, y un valor rechazado conserva el anterior y avisa: la línea base es un número decimal mayor o igual que -9999 (70, 70.5, 0 y -9999 se aceptan; "abc" y -9999.01 se rechazan), y la fecha es una fecha real desde 01/01/1900 (31/02/2027 se rechaza), que la Persistencia guarda como texto AAAA-MM-DD y la Vista muestra dd/mm/aaaa, sin hora ni zona horaria. Con la ficha de "Satisfacción de clientes" completa (tipo "Creciente", frecuencia "TRIMESTRAL", unidad "%", línea base 70 y fecha 31/12/2026) y la de "Reclamos por mes" (tipo "Decreciente", frecuencia "MENSUAL", unidad "reclamos", línea base 20 y fecha 31/12/2026), todo reaparece al volver a elegir el indicador. "Eliminar" en cada ficha (BS.26) pide la confirmación literal "Está seguro que desea eliminar todos los datos" con el título "Borrar" y "No" por defecto, y vacía solo los campos de esa ficha: la ficha de "Satisfacción de clientes" no cambia y el indicador sigue en el tablero. Con ningún elemento elegido el botón no hace nada, en las tres fichas.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo.
+Este escenario cubre las pruebas BS.23, BS.24, BS.25 y BS.26.
+
+### 3. Diagramas
+
+**Diagrama de clases**
+
+No se crea un diagrama nuevo. El `classDiagram` de la Elaboration II del Módulo 1 se edita en la segunda corrida, con los métodos de la Parte B. Las clases del diagrama de la subsección "Modelo lógico de datos" no son clases del framework y por eso van en su propio diagrama. Los nombres de métodos de los tres diagramas de secuencia son los provisionales de la tabla de componentes.
+
+**Diagrama de secuencia del escenario BS-1: asignar una perspectiva a un objetivo**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    participant MG as Motor de Gráficos
+    U->>V: asigna una perspectiva a un final en la hoja de objetivos del BSC
+    V->>V: traduce el número elegido al identificador de la perspectiva
+    V->>MC: calcularFinales(datos de la Parte A)
+    MC-->>V: lista vigente de finales con su identificador de origen
+    V->>P: guardar(estado con el seguimiento del final)
+    V->>VA: listarAdvertencias(hoja, datos)
+    VA-->>V: advertencias, si las hay
+    V->>MC: resolverFinales(finales, perspectivas, seguimientos)
+    MC-->>V: filas, finales ocultos y huérfanos
+    V->>MC: armarMapa(finales visibles, perspectivas, grupos, relaciones)
+    MC-->>V: lectura del mapa
+    alt hay al menos una perspectiva
+        V->>MG: dibujarMapa(lectura)
+        MG-->>V: mapa con una banda por perspectiva
+        V-->>U: muestra la hoja, el mapa y su lectura en texto
+    else sin perspectivas
+        V-->>U: muestra "Primero defina sus Perspectivas" y no dibuja el mapa
+    end
+```
+
+El Exportador no interviene. En la rama sin perspectivas tampoco interviene el Motor de Gráficos. La eliminación de una perspectiva (BS.3) agrega la confirmación de la Vista antes de guardar y quita, en el mismo guardado, las asignaciones, los grupos y las relaciones que dependían de ella.
+
+**Diagrama de secuencia del escenario BS-3: propagación desde la Parte A**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant MC as Motor de Cálculo
+    participant MG as Motor de Gráficos
+    U->>V: cambia en la Parte A un texto o hace que un final deje de serlo
+    U->>V: abre una pantalla de la Parte B
+    V->>MC: calcularFinales(datos de la Parte A)
+    MC-->>V: lista vigente de finales con su identificador de origen
+    V->>MC: resolverFinales(finales, perspectivas, seguimientos)
+    MC-->>V: filas visibles, ocultos, huérfanos con su último texto y textos a renovar
+    opt algún texto de la lista difiere de la copia guardada
+        V->>P: guardar(estado con la copia renovada)
+    end
+    alt hay datos huérfanos
+        V-->>U: muestra el aviso con la cuenta, el último texto y "Quitar datos huérfanos"
+        U->>V: pulsa "Quitar datos huérfanos"
+        V-->>U: pide la confirmación, por defecto "No"
+        alt el estudiante confirma
+            U->>V: confirma
+            V->>P: guardar(estado sin lo que colgaba del final)
+            V->>MC: resolverFinales(finales, perspectivas, seguimientos)
+            MC-->>V: filas con el estado nuevo
+        else el estudiante cancela
+            U->>V: cancela
+            V-->>U: no cambia nada
+        end
+    end
+    V->>MC: armarMapa(finales visibles, perspectivas, grupos, relaciones)
+    MC-->>V: lectura del mapa
+    V->>MG: dibujarMapa(lectura)
+    MG-->>V: mapa actualizado
+    V-->>U: muestra la hoja, el mapa y las listas con lo vigente
+```
+
+El Validador y el Exportador no intervienen. La Parte A no conoce a la Parte B: la llamada a `calcularFinales` es la misma que haría cualquier pantalla que lea la lista de finales, y no cambia nada en la Parte A.
+
+**Diagrama de secuencia del escenario BS-4: agregar una línea al tablero**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    U->>V: elige un objetivo, elige o escribe indicador, inductor e iniciativa y pulsa "Agregar"
+    V->>MC: resolverLinea(piezas, tablero)
+    MC-->>V: cada pieza como elemento existente o nuevo, y si la combinación ya existe
+    V->>VA: validarEntrada(línea, resolución)
+    alt falta una pieza o la combinación ya existe
+        VA-->>V: rechazo con el aviso de la primera pieza que falta o de la combinación repetida
+        V-->>U: avisa y no cambia nada
+    else la línea es válida
+        VA-->>V: línea válida
+        V->>P: guardar(estado con la línea al final y sus elementos nuevos)
+        V->>MC: consolidarTablero(líneas, elementos, finales visibles)
+        MC-->>V: líneas con su perspectiva, listas de elementos y pares
+        V-->>U: muestra el tablero con la línea nueva y los cuatro campos vacíos
+    end
+```
+
+El Motor de Gráficos y el Exportador no intervienen. Cambiar un elemento de una línea (BS.18 a BS.20) usa `resolverCambioDeElemento` en lugar de `resolverLinea` y pide la confirmación a la Vista cuando un par con períodos queda sin líneas; el diagrama de secuencia no cambia de forma. El máximo de 100 líneas (BS.27) lo avisa la Vista antes de llamar a `resolverLinea`.
+
+### Puntos de esta corrida
+
+Puntos de diseño [VERIFICAR] que quedan para la Construction I, cada uno con su razón:
+
+1. **Discriminador y pantallas.** Cuántos valores nuevos suma la Parte B al discriminador `matriz`, si se sigue llamando así y si las seis etapas necesitan funciones de renderizado y un evaluador propios. Razón: es la pregunta que arrastran los Módulos 3 y 4 y la Parte A, y la D1 del Módulo 4 solo la resolvió para PI.
+2. **Nombres y firmas definitivos.** De `resolverFinales`, `armarMapa`, `resolverLinea`, `resolverCambioDeElemento`, `consolidarTablero`, `dibujarMapa` y de la ampliación de `validarEntrada` y `listarAdvertencias`, con la forma de sus resultados. Razón: son provisionales, como en la Parte A.
+3. **Granularidad del Motor de Cálculo.** Cuáles de esas funciones quedan como funciones aparte y cuáles dentro de otra (por ejemplo, si `armarMapa` llama a `resolverFinales` o la Vista las llama por separado, siempre dentro del primer principio). Razón: esta fase las separa por rol y no por implementación.
+4. **Dónde vive la comparación de textos (PB21).** La comparación sin distinguir mayúsculas ni espacios en los bordes la usan el Validador (grupo repetido) y el Motor de Cálculo (elemento existente), y ningún componente puede llamar a otro. Razón: hace falta una función pura compartida o dos funciones que digan lo mismo, y esa decisión es de la Construction I.
+5. **Máximos de grupos y relaciones.** No tienen máximo propio: el libro no los limita (CD234) pero el almacenamiento sí. Razón: la Construction I debe fijar un tope o, por lo menos, medir con un valor de referencia y registrarlo.
+6. **Numeración de los puntos de conexión y su presentación.** Cómo numera el libro los puntos de cada figura no se determinó, y Mtx numera los suyos (EDB7). Cómo se los muestra al estudiante en el formulario de la relación (un esquema de la caja, una lista con nombres o solo el número) se decide en la Construction I. Razón: EDB7 fija la numeración pero no la presentación.
+7. **Maquetación del dibujo del mapa.** Ancho de las bandas, tamaño de las cajas, qué ocurre con 70 objetivos en una misma banda, desplazamiento del dibujo y cómo se hace accesible el SVG (cada caja con su texto y la lectura en texto como alternativa). Razón: EDB7 fija las reglas y deja la geometría.
+8. **Estado de cada etapa del recorrido.** Qué hace que una etapa esté vacía, con datos o con avisos. Razón: EDB8 pide el estado visible y ninguna prueba lo define.
+9. **Líneas ocultas y listas de elementos.** Confirmar con una prueba que las listas ofrecen todo elemento que existe y que una línea oculta sigue usando sus elementos (precisión 4). Razón: ninguna prueba de la Elaboration I lo fija.
+10. **Orden de las filas del Control al quitar la primera línea de un par.** Precisión 3 y PB15. Razón: depende de cómo ordene el libro, que no se pudo determinar.
+11. **Cuándo se crea y cuándo se descarta el seguimiento de un final, y cuándo se renueva su copia (EDB5).** Razón: el modelo dice que se crea la primera vez que el final recibe algo y se descarta cuando ya no tiene perspectiva ni dependientes, y la Construction I debe fijar el momento exacto.
+12. **Versión del formato guardado.** Confirmar que la misma clave y la versión 1 bastan para la Parte B. Razón: EDB6 lo propone con la D6 del Módulo 4, pero no se ha probado con el estado de esta parte.
+13. **Ruta única de guardado.** Que la Parte B use la ruta única de guardado de la Vista, que es el único lugar que avisa si guardar falla. Razón: el Módulo 4 la fijó y la Parte B no puede tener otra.
+14. **Tope efectivo de períodos y capacidad.** La medición con el estado real al máximo y el tope menor que resulte (precisión 6). Razón: la estimación de este documento no es una medida y el máximo de diseño no cabe; el protocolo lo escribe la segunda corrida.
+
+Siguen abiertos para el profesor los puntos PB1 a PB36 de la Inception y de la Elaboration I. Esta corrida no agrega ninguno; los nuevos, si los hubiera, se numeran desde PB37 en la segunda corrida. Puntos de desarrollo de la Inception: pB3 queda cerrado con CD240 y EDB7. pB6 queda encaminado con CD238 y EDB4, y la medición queda para la Construction I. pB10 y pB12 se encaminan con CD243 y CD241 y se cierran en la segunda corrida.
+
+### Estado de la fase
+
+Esta corrida deja listas las decisiones del plan CD235 a CD246 y las decisiones EDB1 a EDB9, las correcciones y precisiones a la Elaboration I, los principios de la arquitectura, el modelo lógico de datos de toda la Parte B, la tabla de lo que suma cada componente, la relación con las pruebas BS.1 a BS.28 y los escenarios BS-1 a BS-5 con tres diagramas de secuencia. Falta la segunda corrida: la cadena del semáforo y del período actual, el dibujo de los gráficos y de Comparar, el contrato con la Parte A, la exportación, el protocolo de medición de la capacidad, los escenarios BS-6 a BS-11, la edición del diagrama de clases del Módulo 1, la tabla de cobertura completa con las pruebas BS.1 a BS.63 y los puntos nuevos. No se modificó `index.html` ni `tests`. Los cuatro bloques mermaid de esta sección (un diagrama de clases y tres de secuencia) no se renderizaron por el constructor; los renderiza el juez.
+
+Estado de la publicación, según el juez: los dos commits de la Elaboration I de la Parte B (e1091db y 805ae66) están locales y sin publicar, y `origin/master` apuntaba a c785f1d en la última comprobación del juez de esta sesión.
