@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. Con esa Transition hay 19 commits locales sin publicar respecto de la referencia local de origin/master (6116608), que son los 14 de la Construction II, los 4 de la Construction III y el de la Transition; el push está pendiente de la autorización del juez, y el sitio se verificó por última vez con el contenido de c9edbe6. La Parte B no ha empezado.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación es un commit local sin publicar. La Parte B no ha empezado.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -15972,3 +15972,40 @@ Respuesta:
 7. Que empiece la Inception de la Parte B.
 
 Ninguno de estos pasos se ha hecho.
+
+### 7. Publicación y verificación del sitio
+
+Los hechos del push, de la compilación de Pages y de la verificación del sitio que se registran aquí son relato del estudiante y del juez, y cada uno dice de quién es. Claude Code comprobó con git, el 2026-12-19 y antes de editar, solo lo que se dice en la última fila de la tabla. Esta parte actualiza lo que las partes 1, 4 y 6 decían como pendiente; el texto de esas partes no se edita (convención del juez para este registro).
+
+**Autorización.** Según el juez, el estudiante pegó la salida de `git rev-parse HEAD` (`d7b8a230a77266ef054417a4c4f443a7f53f6544`) y de `git ls-remote origin refs/heads/master`, que devolvió `61166080cd0fba6794187baf2c8217c8f345ad19` (6116608), igual que la referencia local. El juez comprobó que 6116608 es ancestro de d7b8a23 (avance rápido), que entre ambos hay 19 commits y que el árbol estaba limpio, repitió el escaneo de palabras reservadas sobre las líneas agregadas del rango sin coincidencias (CD202) y autorizó el push con una referencia explícita.
+
+**Ejecución del push.** El estudiante ejecutó en PowerShell `git push origin d7b8a230a77266ef054417a4c4f443a7f53f6544:refs/heads/master`. Según la salida que pegó en el chat, el push enumeró 106 objetos, escribió 101 (1.04 MiB) y terminó con `6116608..d7b8a23`. Después, `git ls-remote origin refs/heads/master` devolvió `d7b8a230a77266ef054417a4c4f443a7f53f6544`.
+
+**Los 19 commits publicados.** Son los 18 de la tabla de la parte 1 y el de la Transition, d7b8a23, cuyo asunto es "Transition (Modulo 5, Parte A): estado de la publicacion, verificacion y lista consolidada de puntos pendientes (CD197 a CD204)".
+
+**Compilación de Pages.** El estudiante ejecutó en PowerShell `gh api repos/gerson-chumpitaz/mtx/pages/builds/latest`, de solo lectura, y pegó la respuesta. Según esa respuesta: `status` "built", `error` sin mensaje, `commit` d7b8a230a77266ef054417a4c4f443a7f53f6544, `duration` 52134 (unos 52 segundos), `created_at` "2026-12-20T04:07:19Z" y `updated_at` "2026-12-20T04:08:11Z".
+
+**Verificación del sitio.** Según el juez, desde el navegador integrado de la aplicación de escritorio (Chromium) y sin caché, descargó https://gerson-chumpitaz.github.io/mtx/index.html y https://gerson-chumpitaz.github.io/mtx/VUP.md después de que el estudiante pegó el resultado del push; el contenido servido ya coincidía con el commit. Todos los valores de la tabla son relato del juez, salvo la última fila, que comprobó Claude Code.
+
+| Dato | Valor |
+|---|---|
+| `index.html` servido | HTTP 200, 1025087 bytes, SHA-256 e458798e8567c56c51e630ca5a59e7402c7e66184eaceef1cd1fbc044054d7f6. Según el juez. |
+| `VUP.md` servido | HTTP 200, 2580128 bytes, SHA-256 14a278ba66b29c76cafe17d194f311cea8ecd95640520ae579986112414cdefb. Según el juez. |
+| Last-Modified | "Sun, 20 Dec 2026 04:08:10 GMT" en los dos archivos. Según el juez. |
+| Comprobaciones de la página | Título "Mtx", elemento #app, los once botones de navegación (BCG, EFI, EFE, MPC, PEYEA, MIE, GE, AE, RADAR, PI y PE) y botón de exportar; están definidos Exportador, Persistencia y XLSX; la consola no mostró errores. Según el juez. |
+| Exportación real de la Parte A | Con el caso D-PE1 cargado con SC-1, el juez pulsó "Exportar a Excel" en la página publicada e interceptó la creación del archivo sin descargarlo: nombre `Mtx-PE.xlsx`, 61256 bytes, SHA-256 18cd0e3e948e7f8c2d62ea60aa9cf6fa25b130a07d3b289bf63b53395f326136, hojas "Datos" (A1 a F132) y "Resultados" (A1 a G91), con G3 3.666667, G4 2.666667, C3 0.5 y B7 3.3, y el aviso "exportó, pero hay avisos en: A8 Objetivos Estratégicos y A11 Objetivos Finales". Es idéntico byte a byte al archivo que el juez generó en su Chromium y abrió en Excel de escritorio para CP-250, CP-251, CP-253 y CP-254. Según el juez. |
+| Estado del navegador | El juez respaldó el estado guardado antes de la prueba (2530 caracteres), lo restauró al terminar y cerró la pestaña. Según el juez. |
+| Coincidencia con el commit | Claude Code comprobó con `git show d7b8a23:index.html` y `git show d7b8a23:VUP.md` que los tamaños y los SHA-256 son los de las dos primeras filas, y que `git rev-parse origin/master` es d7b8a230a77266ef054417a4c4f443a7f53f6544. |
+
+**Qué actualiza esta parte.** De la parte 1: la referencia local de `origin/master` se contrastó con el remoto antes del push y era 6116608, así que los seis commits que la línea 3 daba por sin publicar ya estaban publicados, y el push está hecho. Del límite T6 de la parte 4: contrastado, y el sitio sirve el contenido de d7b8a23. De la parte 6: los pasos 1 a 5 están hechos (el paso 5 es el commit que agrega esta parte); siguen pendientes el 6 y el 7.
+
+**Lo que no se comprobó.**
+
+1. [VERIFICAR] Ningún archivo se descargó de la dirección publicada ni se abrió en Excel desde ella: la exportación se interceptó en el navegador integrado y se comparó por hash con la que sí se abrió en Excel.
+2. [VERIFICAR] La verificación del sitio se hizo en Chromium. No se probó en Edge, Firefox, Chrome de Windows ni en un teléfono (CD204).
+3. [VERIFICAR] No se midió la espera entre el push y el contenido servido: el juez descargó los archivos cuando el estudiante pegó el resultado del push y ya coincidían; la compilación de Pages tardó unos 52 segundos según la respuesta de la API.
+4. [VERIFICAR] La verificación recorrió la página con el caso D-PE1 y una exportación; no ejecutó el plan de pruebas manual completo en la dirección publicada.
+
+**Estado al cerrar este registro.** El `VUP.md` publicado es el de d7b8a23 y no contiene esta parte 7. Este registro es un commit local sin publicar y saldrá en el próximo push, que autorizará el juez y ejecutará el estudiante.
+
+**Siguiente paso.** Que el estudiante responda la Reflexión de la parte 5 y decida si corrige alguno de los puntos de la lista consolidada. Después, la Inception de la Parte B de PE-BSC.
