@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -4248,7 +4248,8 @@ prueba('X.38', 'Seguimiento: los avances siguen tras recargar y se recalculan id
   const { recargado, almacen } = ciclo(pi);
   exactoPI(esperar, JSON.stringify(recargado.datos.PI), JSON.stringify(pi), 'datos.PI recargado idéntico al guardado');
   exactoPI(esperar, Object.keys(recargado.datos.PI), ['objetivos', 'iniciativas', 'valoraciones', 'escala', 'iniciativaElegida'], 'claves de datos.PI');
-  const texto = Object.values(almacen).join('');
+  // La Parte B guarda una lista llamada seguimientos dentro de datos.PE (CD260), de modo que el escaneo se acota a lo que guarda PI: antes de unir se quita datos.PE del estado guardado (CD293).
+  const texto = Object.values(almacen).map((valor) => { const guardado = JSON.parse(valor); delete guardado.datos.PE; return JSON.stringify(guardado); }).join('');
   exactoPI(esperar, ['"pantalla"', '"actividad"', 'seguimiento'].map((parte) => texto.includes(parte)), [false, false, false], 'el almacén no menciona la pantalla ni una actividad abierta');
   // 2. El seguimiento se recalcula idéntico.
   const seg = (datos, l) => JSON.stringify(V.evaluarPI({ datos: { PI: datos } }, l).seguimiento);
@@ -9194,16 +9195,20 @@ const viajePE = (estadoObj) => {
   return { guardado, cargado: cargarAppPE({ localStorage: almacen }).Persistencia.cargar() };
 };
 
-prueba('X.94', 'Estado, peVacio y estadoVacio: la Parte A limpia, objetos nuevos en cada llamada y PE como undécima matriz (PA.18, estado limpio)', (esperar) => {
+prueba('X.94', 'Estado, peVacio y estadoVacio: la Parte A limpia y la Parte B ya viene en el estado vacío, objetos nuevos en cada llamada y PE como undécima matriz (PA.18, estado limpio; CD268)', (esperar) => {
   const { peVacio, estadoVacio, esEstadoValido, peValido, MATRICES } = appPE;
   // (a) La forma exacta de CD55, con el orden de las claves.
-  exactoPI(esperar, peVacio(), { parteA: parteAVaciaLiteralPE() }, '(a) peVacio()');
-  exactoPI(esperar, Object.keys(peVacio()), ['parteA'], '(a) peVacio solo trae parteA');
+  exactoPI(esperar, peVacio(), { parteA: parteAVaciaLiteralPE(), parteB: parteBVaciaLiteralPB() }, '(a) peVacio()');
+  exactoPI(esperar, Object.keys(peVacio()), ['parteA', 'parteB'], '(a) peVacio trae parteA y parteB');
   exactoPI(esperar, Object.keys(peVacio().parteA), Object.keys(parteAVaciaLiteralPE()), '(a) el orden de las claves de la Parte A');
   // (b) Independencia: cada llamada da objetos nuevos y no congelados.
   const a = peVacio();
   const b = peVacio();
-  exactoPI(esperar, [a !== b, a.parteA !== b.parteA], [true, true], '(b) objetos distintos');
+  exactoPI(esperar, [a !== b, a.parteA !== b.parteA, a.parteB !== b.parteB], [true, true, true], '(b) objetos distintos');
+  Object.keys(a.parteB).forEach((clave) => {
+    const valor = a.parteB[clave];
+    if (valor !== null && typeof valor === 'object') esperar(valor !== b.parteB[clave], '(b) parteB.' + clave + ' se comparte entre llamadas');
+  });
   Object.keys(a.parteA).forEach((clave) => {
     const valor = a.parteA[clave];
     if (valor !== null && typeof valor === 'object') esperar(valor !== b.parteA[clave], '(b) ' + clave + ' se comparte entre llamadas');
@@ -9219,10 +9224,13 @@ prueba('X.94', 'Estado, peVacio y estadoVacio: la Parte A limpia, objetos nuevos
   a.parteA.efi.umbrales.rojo = 9;
   a.parteA.identidad.etiquetas.cargo1 = 'x';
   a.parteA.flor[1] = [2];
-  exactoPI(esperar, peVacio(), { parteA: parteAVaciaLiteralPE() }, '(b) una peVacio nueva tras mutar otra');
-  exactoPI(esperar, b, { parteA: parteAVaciaLiteralPE() }, '(b) la peVacio anterior tras mutar otra');
+  a.parteB.pares.push({ objetivo: 1 });
+  a.parteB.perspectivas.push({ id: 1, texto: 'x' });
+  a.parteB.siguienteId = 9;
+  exactoPI(esperar, peVacio(), { parteA: parteAVaciaLiteralPE(), parteB: parteBVaciaLiteralPB() }, '(b) una peVacio nueva tras mutar otra');
+  exactoPI(esperar, b, { parteA: parteAVaciaLiteralPE(), parteB: parteBVaciaLiteralPB() }, '(b) la peVacio anterior tras mutar otra');
   const c = peVacio();
-  exactoPI(esperar, [Object.isFrozen(c), Object.isFrozen(c.parteA), Object.isFrozen(c.parteA.mision.umbrales), Object.isFrozen(c.parteA.efi.umbrales)], [false, false, false, false], '(b) no congelados');
+  exactoPI(esperar, [Object.isFrozen(c), Object.isFrozen(c.parteA), Object.isFrozen(c.parteA.mision.umbrales), Object.isFrozen(c.parteA.efi.umbrales), Object.isFrozen(c.parteB), Object.isFrozen(c.parteB.pares)], [false, false, false, false, false, false], '(b) no congelados');
   // (c) estadoVacio gana PE como última clave de datos.
   exactoPI(esperar, Object.keys(estadoVacio().datos), ['BCG', 'EFI', 'EFE', 'MPC', 'PEYEA', 'MIE', 'GE', 'AE', 'RADAR', 'PI', 'PE'], '(c) claves de datos');
   exactoPI(esperar, estadoVacio().datos.PE, peVacio(), '(c) datos.PE');
@@ -9410,7 +9418,7 @@ prueba('X.95', 'peValido: acepta la forma, rechaza la forma dañada y nunca revi
   exactoPI(esperar, [peValido(danada), JSON.stringify(danada)], [false, fotoDanada], 'peValido no modifica una entrada dañada');
 });
 
-prueba('X.96', 'Persistencia.cargar con PE: sin datos.PE, forma dañada que conserva parteB y los otros módulos, etapaActiva y siguienteId (PA.18, CD57 a CD59)', (esperar) => {
+prueba('X.96', 'Persistencia.cargar con PE: sin datos.PE, forma dañada de la parteA que se reemplaza sola y conserva una parteB válida, una parteB dañada que también se reemplaza sola, los otros módulos, etapaActiva y siguienteId (PA.18, CD57 a CD59, CD268 y CD270)', (esperar) => {
   const base = () => {
     const e = appPE.estadoVacio();
     e.matrizActiva = 'PEYEA';
@@ -9433,7 +9441,7 @@ prueba('X.96', 'Persistencia.cargar con PE: sin datos.PE, forma dañada que cons
     exactoPI(esperar, c.datos.PE, appPE.peVacio(), '(2) datos.PE = ' + JSON.stringify(v));
     comun(c, '(2) datos.PE = ' + JSON.stringify(v));
   });
-  // (3) parteA dañada: se reemplaza sola, parteB y las demás claves se conservan.
+  // (3) parteA dañada: se reemplaza sola, la parteB válida (la rica de X.196) y las demás claves se conservan.
   const danos = [
     ['null', () => null], ['{}', () => ({})], ['[]', () => []], ['"x"', () => 'x'],
     ['la rica con un peso true', () => { const p = parteARicaPE(); p.mision.criterios[0].peso = true; return p; }],
@@ -9442,17 +9450,21 @@ prueba('X.96', 'Persistencia.cargar con PE: sin datos.PE, forma dañada que cons
     ['la rica con siguienteId "5"', () => { const p = parteARicaPE(); p.siguienteId = '5'; return p; }]
   ];
   danos.forEach(([nombre, fabrica]) => {
-    const c = cargarDePE(conPE({ parteA: fabrica(), parteB: { nota: 'b' }, otra: 7 }));
+    const c = cargarDePE(conPE({ parteA: fabrica(), parteB: parteBRicaPB(), otra: 7 }));
     exactoPI(esperar, c.datos.PE.parteA, parteAVaciaLiteralPE(), '(3) ' + nombre + ': parteA limpia');
-    exactoPI(esperar, [c.datos.PE.parteB, c.datos.PE.otra], [{ nota: 'b' }, 7], '(3) ' + nombre + ': parteB y otra se conservan');
+    exactoPI(esperar, [c.datos.PE.parteB, c.datos.PE.otra], [parteBRicaPB(), 7], '(3) ' + nombre + ': parteB y otra se conservan');
     comun(c, '(3) ' + nombre);
   });
   // (4) datos.PE sin parteA.
-  const sinParteA = cargarDePE(conPE({ parteB: { nota: 'b' } }));
-  exactoPI(esperar, [sinParteA.datos.PE.parteA, sinParteA.datos.PE.parteB], [parteAVaciaLiteralPE(), { nota: 'b' }], '(4) sin parteA');
+  const sinParteA = cargarDePE(conPE({ parteB: parteBRicaPB() }));
+  exactoPI(esperar, [sinParteA.datos.PE.parteA, sinParteA.datos.PE.parteB], [parteAVaciaLiteralPE(), parteBRicaPB()], '(4) sin parteA');
   comun(sinParteA, '(4)');
+  // (4) Una parteB de la forma anterior, { nota: 'b' }, ya es una forma dañada: se reemplaza sola por la parteB limpia (CD268 y CD270).
+  const parteBAnterior = cargarDePE(conPE({ parteA: parteARicaPE(), parteB: { nota: 'b' } }));
+  exactoPI(esperar, [parteBAnterior.datos.PE.parteA, parteBAnterior.datos.PE.parteB], [parteARicaPE(), parteBVaciaLiteralPB()], '(4) una parteB { nota: "b" } se reemplaza sola por la parteB limpia');
+  comun(parteBAnterior, '(4) parteB anterior');
   // (5) Una parteA válida con parteB se carga idéntica.
-  const guardadoRico = conPE({ parteA: parteARicaPE(), parteB: { nota: 'b' } });
+  const guardadoRico = conPE({ parteA: parteARicaPE(), parteB: parteBRicaPB() });
   const cargadoRico = cargarDePE(guardadoRico);
   exactoPI(esperar, cargadoRico, guardadoRico, '(5) la carga es idéntica a lo guardado');
   comun(cargadoRico, '(5)');
@@ -19449,9 +19461,59 @@ prueba('X.183', 'Anclas del código y del CSS de A11, solo las inserciones del d
 // Módulo 5, Parte A, decimocuarto bloque: el Exportador de la Parte A (pruebas X.184 a X.192). Cierra los puntos 13 y 18 y el escenario PA-8. Cargador propio: los anteriores no cambian.
 // La suite arma las hojas en memoria con la copia de SheetJS embebida y reemplaza la escritura del archivo; que el archivo se descargue lo verifica el juez en un navegador.
 // ---------------------------------------------------------------------------
+// Quita de index.html lo que insertó el primer bloque de la Construction II de la Parte B, para comparar con el código de la Parte A: las dos regiones delimitadas por sus
+// comentarios (con los dos saltos de línea que siguen a cada cierre) y los cuatro fragmentos cambiados, que restaura a su texto de antes (CD293). Es una declaración de
+// función y todas sus cadenas están dentro de su cuerpo: X.183 y X.192 la usan, por sinParteBPE, antes de que se evalúe el resto del bloque de pruebas de la Parte B.
+function sinBloque1PB(texto) {
+  let t = texto;
+  [
+    ['    // PE, Parte B, primer bloque: inicio de los ayudantes compartidos (Construction II, primer bloque; CD266 y CD291).', '    // PE, Parte B, primer bloque: fin de los ayudantes compartidos.'],
+    ['    // PE, Parte B, primer bloque: inicio del estado de la Parte B (Construction II, primer bloque; CD260 a CD268 y CD292).', '    // PE, Parte B, primer bloque: fin del estado de la Parte B.']
+  ].forEach(([apertura, cierre]) => {
+    const ini = t.indexOf(apertura);
+    const fin = t.indexOf(cierre, ini);
+    if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + 2);
+  });
+  [
+    ['(desde el primer bloque de la Construction II de la Parte B también trae parteB)', '(la Parte B agregará parteB después)'],
+    ['      return { parteA: parteAVaciaPE(), parteB: parteBVaciaPE() };', '      return { parteA: parteAVaciaPE() };'],
+    [
+      [
+        '          // Igual para PE: sin datos.PE (o algo que no es un objeto) se completa con peVacio(); la Parte A y la Parte B se tratan por separado. Con parteA ausente o',
+        '          // dañada solo se reemplaza parteA por la Parte A vacía; si es válida, solo se normalizan etapaActiva y siguienteId (CD57 a CD59). Con parteB ausente o',
+        '          // dañada solo se reemplaza parteB por la Parte B vacía; si es válida, solo se normalizan etapaActiva, siguienteId y los períodos actuales (CD268).',
+        '          // Las demás claves de datos.PE se conservan.'
+      ].join('\n'),
+      [
+        '          // Igual para PE (Parte A): sin datos.PE (o algo que no es un objeto) se completa con peVacio(); con parteA ausente o dañada solo se reemplaza parteA',
+        '          // por la Parte A vacía, y las demás claves (parteB) se conservan; si parteA es válida, solo se normalizan etapaActiva y siguienteId (CD57 a CD59).'
+      ].join('\n')
+    ],
+    [
+      [
+        '          else {',
+        '            if (!peValido(pe.parteA)) pe.parteA = parteAVaciaPE();',
+        '            else normalizarParteAPE(pe.parteA);',
+        '            if (!parteBValidaPE(pe.parteB)) pe.parteB = parteBVaciaPE();',
+        '            else normalizarParteBPE(pe.parteB);',
+        '          }'
+      ].join('\n'),
+      [
+        '          else if (!peValido(pe.parteA)) pe.parteA = parteAVaciaPE();',
+        '          else normalizarParteAPE(pe.parteA);'
+      ].join('\n')
+    ]
+  ].forEach(([nuevo, viejo]) => { t = t.split(nuevo).join(viejo); });
+  return t;
+}
+// El primer paso de la cadena de anclas de la Parte B: quita lo que insertó cada bloque de la Parte B, del último al primero. Hoy solo existe el primer bloque, así que es igual a
+// sinBloque1PB; los bloques siguientes la extienden con sus propias inserciones (CD293). También es una declaración de función, por la misma razón.
+function sinParteBPE(texto) {
+  return sinBloque1PB(texto);
+}
 // Quita de index.html lo que insertó el decimocuarto bloque, para comparar con el código del bloque anterior. Es una declaración de función: X.183 la usa antes de que se evalúe el resto del bloque.
 function sinBloque14PE(texto) {
-  let t = texto;
+  let t = sinParteBPE(texto);
   const ini = t.indexOf('    // PE: la exportación de la Parte A a Excel, funciones puras y mapa de estilos (Construction II, decimocuarto bloque; CD152 a CD161).');
   const fin = t.indexOf('\n\n    // ---------------------------------------------------------------------------\n    // Vista: único orquestador de los otros cinco componentes', ini);
   if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + 2);
@@ -20109,7 +20171,7 @@ prueba('X.192', 'Anclas del código y del CSS del Exportador de la Parte A, solo
   // (c) Solo esas inserciones: quitándolas el código es el del bloque anterior, byte por byte.
   const viejo = sinBloque14PE(html);
   exactoPI(esperar, [sha(viejo), viejo.split('\n').length], ['5af0fc809c8b27eb8acf6237e2dd282372b2980b09587fec36fd99f03571327a', 9196], '(c) sin lo nuevo el código es el del decimotercer bloque');
-  exactoPI(esperar, html.split('\n').length - viejo.split('\n').length, 542, '(c) las líneas nuevas de index.html');
+  exactoPI(esperar, html.split('\n').length - viejo.split('\n').length, 819, '(c) las líneas nuevas de index.html');
   // (d) Lo agregado no trae caracteres prohibidos, tabuladores ni espacios al final.
   const agregado = html.slice(pos(marcaPuro14), pos(marcaCierre)) + '\n' + cuerpoDe('exportarActiva') + '\n' + html.slice(pos('    .pe-aviso-archivo'), pos('    .pe-aviso-archivo') + 80);
   ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), '(d) lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
@@ -20244,6 +20306,717 @@ prueba('X.194', 'Las pantallas de A11, etiquetas HTML que X.179 no fija: los enc
   const ab = montarCuerpoFinalesPE(base, 17);
   exactoPI(esperar, [ab.nodos.length, ab.nodos[0].etiqueta, ab.nodos[0].className], [1, 'div', 'pe-pantalla pe-alinear-final'], '(d) la raíz de la pantalla de alineamiento de un final');
   exactoPI(esperar, c.nodos.map((n) => n.etiqueta), ['div', 'div', 'div'], '(d) la raíz de cada una de las tres hojas');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, primer bloque: el estado y los ayudantes compartidos (pruebas X.195 a X.206). Cargador propio: los anteriores no cambian.
+// X.195 a X.199 fijan la Parte B guardada (su forma limpia, su comprobación de forma, su normalización y su carga); X.200 a X.204, los cinco ayudantes
+// compartidos; X.205 y X.206, el código nuevo (escaneos y anclas). Los valores esperados se transcriben de VUP.md y del prompt del bloque, no se derivan de index.html.
+// ---------------------------------------------------------------------------
+const NOMBRES_NUEVOS_PB = ['parteBVaciaPE', 'parteBValidaPE', 'normalizarParteBPE', 'normalizarTexto', 'decimalDosCifras', 'fechaDeHoy', 'tomarId', 'descartarSinUso'];
+function cargarAppPB(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const nuevos = NOMBRES_NUEVOS_PB.map((nombre) => nombre + ': typeof ' + nombre + " === 'function' ? " + nombre + ' : undefined').join(', ');
+  return vm.runInContext(
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, MotorGraficos, Persistencia, Vista, estadoVacio, esEstadoValido, peVacio, peValido, MATRICES, guardarEstado: typeof guardarEstado === \'function\' ? guardarEstado : undefined, ' + nuevos + ', fijarEstado: (nuevo) => { estado = nuevo; } });',
+    contexto
+  );
+}
+const appPB = cargarAppPB();
+
+// La Parte B limpia de CD268 y E1, escrita a mano (una copia nueva en cada llamada). Es una declaración de función: X.94 y X.96 la usan antes de que se ejecute este bloque.
+function parteBVaciaLiteralPB() {
+  return {
+    siguienteId: 1,
+    etapaActiva: 1,
+    perspectivas: [],
+    seguimientos: [],
+    grupos: [],
+    relaciones: [],
+    lineas: [],
+    indicadores: [],
+    inductores: [],
+    iniciativas: [],
+    fichasObjetivo: [],
+    pares: []
+  };
+}
+
+// La Parte B rica: siguienteId 12, etapaActiva 4 y el mayor identificador de las cinco listas con id en 11. Trae datos ocultos (un seguimiento sin perspectiva, un
+// seguimiento huérfano con la relación que lo nombra, períodos con null y una ficha con su línea base). Una copia nueva en cada llamada; también es una declaración de función.
+function parteBRicaPB() {
+  return {
+    siguienteId: 12,
+    etapaActiva: 4,
+    perspectivas: [{ id: 1, texto: 'Financiera' }, { id: 2, texto: 'Clientes' }, { id: 3, texto: '' }],
+    seguimientos: [
+      { origen: 'objetivo', id: 5, perspectiva: 1, texto: 'Aumentar la participación de mercado' },
+      { origen: 'adnMision', id: 9, perspectiva: 2, texto: 'Formación de calidad' },
+      { origen: 'objetivo', id: 6, perspectiva: null, texto: 'Innovación' },
+      { origen: 'adnVision', id: 33, perspectiva: 1, texto: 'Formación de excelencia' }
+    ],
+    grupos: [{ id: 4, texto: 'Alianzas', perspectiva: 2 }],
+    relaciones: [
+      { causa: { tipo: 'objetivo', id: 9, punto: 3 }, efecto: { tipo: 'grupo', id: 4, punto: 1 } },
+      { causa: { tipo: 'grupo', id: 4, punto: 2 }, efecto: { tipo: 'objetivo', id: 5, punto: 8 } },
+      { causa: { tipo: 'objetivo', id: 33, punto: 2 }, efecto: { tipo: 'objetivo', id: 5, punto: 6 } }
+    ],
+    lineas: [{ objetivo: 5, indicador: 7, inductor: 8, iniciativa: 10 }, { objetivo: 9, indicador: 7, inductor: 11, iniciativa: 10 }],
+    indicadores: [{
+      id: 7,
+      texto: 'Satisfacción de clientes',
+      ficha: {
+        definicion: 'Mide la satisfacción', tipo: 'creciente', responsable: 'Gerencia comercial', formula: 'promedio de la encuesta', fuente: 'encuesta trimestral',
+        frecuencia: 'TRIMESTRAL', unidad: 'puntos', lineaBase: 70.5, fechaLineaBase: '2026-01-15'
+      }
+    }],
+    inductores: [{ id: 8, texto: 'Atención postventa' }, { id: 11, texto: 'Capacitación' }],
+    iniciativas: [{ id: 10, texto: 'Programa de fidelización', ficha: { porQue: 'a', donde: 'b', cuando: 'c', quien: 'd', como: 'e', costo: '1500.50' } }],
+    fichasObjetivo: [{ objetivo: 5, definicion: 'd', conceptualizacion: 'c', responsables: 'r' }],
+    pares: [
+      { objetivo: 5, indicador: 7, actual: 2, periodos: [[75, 70, 90, null, null], [80, 75, 95, 88, '2026-04-15'], [85, 80, 100, null, null]] },
+      { objetivo: 9, indicador: 7, actual: null, periodos: [] }
+    ]
+  };
+}
+
+const LISTAS_PARTE_B_PB = ['perspectivas', 'seguimientos', 'grupos', 'relaciones', 'lineas', 'indicadores', 'inductores', 'iniciativas', 'fichasObjetivo', 'pares'];
+const LITERAL_PARTE_B_VACIA_PB = '{"siguienteId":1,"etapaActiva":1,"perspectivas":[],"seguimientos":[],"grupos":[],"relaciones":[],"lineas":[],"indicadores":[],"inductores":[],"iniciativas":[],"fichasObjetivo":[],"pares":[]}';
+
+prueba('X.195', 'parteBVaciaPE, peVacio y estadoVacio: la Parte B limpia de 190 caracteres, objetos nuevos en cada llamada y PE con parteA y parteB (E1, E2, CD268)', (esperar) => {
+  const { parteBVaciaPE, parteBValidaPE, peVacio, estadoVacio, peValido } = appPB;
+  // (a) El literal exacto, el orden de las claves y la longitud.
+  exactoPI(esperar, parteBVaciaPE(), parteBVaciaLiteralPB(), '(a) parteBVaciaPE()');
+  exactoPI(esperar, JSON.stringify(parteBVaciaPE()), LITERAL_PARTE_B_VACIA_PB, '(a) el texto exacto de la Parte B limpia');
+  exactoPI(esperar, Object.keys(parteBVaciaPE()), ['siguienteId', 'etapaActiva'].concat(LISTAS_PARTE_B_PB), '(a) el orden de las claves');
+  exactoPI(esperar, [JSON.stringify(parteBVaciaPE()).length, JSON.stringify(estadoVacio().datos.PE.parteB).length], [190, 190], '(a) la longitud de la Parte B limpia guardada');
+  // (b) Independencia: cada llamada da objetos nuevos, sin listas compartidas y sin congelar.
+  const a = parteBVaciaPE();
+  const b = parteBVaciaPE();
+  esperar(a !== b, '(b) objetos distintos');
+  LISTAS_PARTE_B_PB.forEach((lista) => esperar(a[lista] !== b[lista], '(b) la lista ' + lista + ' se comparte entre llamadas'));
+  const sinCongelar = parteBVaciaPE();
+  exactoPI(esperar, [Object.isFrozen(sinCongelar)].concat(LISTAS_PARTE_B_PB.map((lista) => Object.isFrozen(sinCongelar[lista]))), [false].concat(LISTAS_PARTE_B_PB.map(() => false)), '(b) no congelados');
+  a.siguienteId = 9;
+  a.etapaActiva = 6;
+  LISTAS_PARTE_B_PB.forEach((lista) => a[lista].push({ id: 1 }));
+  exactoPI(esperar, parteBVaciaPE(), parteBVaciaLiteralPB(), '(b) una llamada nueva tras mutar otra');
+  exactoPI(esperar, b, parteBVaciaLiteralPB(), '(b) la llamada anterior tras mutar otra');
+  // (c) peVacio trae las dos partes, en ese orden, y cada llamada da la suya.
+  exactoPI(esperar, peVacio(), { parteA: parteAVaciaLiteralPE(), parteB: parteBVaciaLiteralPB() }, '(c) peVacio()');
+  exactoPI(esperar, Object.keys(peVacio()), ['parteA', 'parteB'], '(c) las claves de peVacio');
+  const p1 = peVacio();
+  const p2 = peVacio();
+  esperar(p1.parteB !== p2.parteB && p1.parteA !== p2.parteA, '(c) cada peVacio tiene su propia parteA y su propia parteB');
+  p1.parteB.pares.push({ objetivo: 1 });
+  exactoPI(esperar, [p2.parteB, peVacio().parteB], [parteBVaciaLiteralPB(), parteBVaciaLiteralPB()], '(c) mutar una parteB no cambia las otras');
+  // (d) estadoVacio: datos.PE es peVacio(), las once claves de datos no cambian y cada estado tiene el suyo.
+  exactoPI(esperar, estadoVacio().datos.PE, peVacio(), '(d) datos.PE');
+  exactoPI(esperar, Object.keys(estadoVacio().datos), ['BCG', 'EFI', 'EFE', 'MPC', 'PEYEA', 'MIE', 'GE', 'AE', 'RADAR', 'PI', 'PE'], '(d) las once claves de datos');
+  const e1 = estadoVacio();
+  const e2 = estadoVacio();
+  esperar(e1.datos.PE !== e2.datos.PE && e1.datos.PE.parteB !== e2.datos.PE.parteB, '(d) cada estadoVacio tiene su propio datos.PE y su propia parteB');
+  // (e) Las dos partes limpias son válidas.
+  exactoPI(esperar, [parteBValidaPE(parteBVaciaPE()), peValido(peVacio().parteA)], [true, true], '(e) la Parte B y la Parte A limpias son válidas');
+});
+
+prueba('X.196', 'parteBValidaPE: acepta la forma y no revisa rangos, referencias ni unicidad; rechaza la forma dañada sin lanzar ni modificar (E3, CD292, CD268)', (esperar) => {
+  const { parteBValidaPE } = appPB;
+  const BORRAR = Symbol('borrar');
+  const aceptan = [['la vacía', () => parteBVaciaLiteralPB()], ['la rica', () => parteBRicaPB()]];
+  const rechazan = [];
+  const caso = (mutar) => () => { const p = parteBRicaPB(); mutar(p); return p; };
+  const acepta = (nombre, mutar) => aceptan.push([nombre, caso(mutar)]);
+  const rechaza = (nombre, mutar) => rechazan.push([nombre, caso(mutar)]);
+  const poner = (p, ruta, valor) => {
+    let objeto = p;
+    for (let k = 0; k < ruta.length - 1; k++) objeto = objeto[ruta[k]];
+    const ultimo = ruta[ruta.length - 1];
+    if (valor === BORRAR) delete objeto[ultimo]; else objeto[ultimo] = valor;
+  };
+  const nombreDe = (valor) => (valor === BORRAR ? 'ausente' : typeof valor === 'undefined' ? 'undefined' : JSON.stringify(valor));
+  // Lo que se acepta.
+  acepta('sin etapaActiva', (p) => { delete p.etapaActiva; });
+  [99, 'x', null, 2.5, 0, -1].forEach((v) => acepta('etapaActiva ' + nombreDe(v), (p) => { p.etapaActiva = v; }));
+  [0, -5, 2.5, 1e15].forEach((v) => acepta('siguienteId ' + v, (p) => { p.siguienteId = v; }));
+  acepta('clave extra en la raíz', (p) => { p.extra = 1; });
+  LISTAS_PARTE_B_PB.forEach((lista) => acepta('clave extra en un elemento de ' + lista, (p) => { p[lista][0].extra = 1; }));
+  acepta('clave extra en la ficha del indicador', (p) => { p.indicadores[0].ficha.extra = 1; });
+  acepta('clave extra en la ficha de la iniciativa', (p) => { p.iniciativas[0].ficha.extra = 1; });
+  acepta('clave extra en causa y en efecto', (p) => { p.relaciones[0].causa.extra = 1; p.relaciones[0].efecto.extra = 1; });
+  acepta('ids repetidos en una lista', (p) => { p.perspectivas[1].id = 1; p.inductores[1].id = 8; });
+  acepta('el mismo id en cinco listas', (p) => { p.grupos[0].id = 1; p.indicadores[0].id = 1; p.inductores[0].id = 1; p.iniciativas[0].id = 1; });
+  ['perspectivas', 'seguimientos', 'grupos', 'indicadores', 'inductores', 'iniciativas'].forEach((lista) => [0, -1, 2.5].forEach((v) => acepta('id ' + v + ' en ' + lista, (p) => { p[lista][0].id = v; })));
+  acepta('una línea con un objetivo que no existe', (p) => { p.lineas[0].objetivo = 999; });
+  acepta('una línea con indicador, inductor e iniciativa que no existen', (p) => { p.lineas[1].indicador = 999; p.lineas[1].inductor = 998; p.lineas[1].iniciativa = 997; });
+  acepta('un par con un indicador que no existe', (p) => { p.pares[0].indicador = 999; });
+  acepta('un seguimiento con una perspectiva que no existe', (p) => { p.seguimientos[0].perspectiva = 999; });
+  acepta('un grupo con una perspectiva que no existe', (p) => { p.grupos[0].perspectiva = 999; });
+  [99, 0, -1, 2.5].forEach((v) => acepta('actual ' + v, (p) => { p.pares[0].actual = v; }));
+  ['xyz', null, ''].forEach((v) => acepta('tipo ' + nombreDe(v), (p) => { p.indicadores[0].ficha.tipo = v; }));
+  [-5, 1e300, null].forEach((v) => acepta('lineaBase ' + v, (p) => { p.indicadores[0].ficha.lineaBase = v; }));
+  ['no-es-fecha', null, ''].forEach((v) => acepta('fechaLineaBase ' + nombreDe(v), (p) => { p.indicadores[0].ficha.fechaLineaBase = v; }));
+  [0, 99, -1, 2.5].forEach((v) => acepta('punto ' + v, (p) => { p.relaciones[0].causa.punto = v; p.relaciones[0].efecto.punto = v; }));
+  acepta('origen raro', (p) => { p.seguimientos[0].origen = 'raro'; });
+  acepta('tipo de extremo raro', (p) => { p.relaciones[0].causa.tipo = 'xyz'; p.relaciones[0].efecto.tipo = ''; });
+  acepta('períodos con negativos', (p) => { p.pares[0].periodos[0] = [-1, -2, -3, -4, '2026-01-01']; });
+  acepta('períodos con fecha cualquiera y con todo null', (p) => { p.pares[0].periodos[1] = [null, null, null, null, 'no-es-fecha']; p.pares[0].periodos[2] = [null, null, null, null, null]; });
+  // Lo que se rechaza: la raíz.
+  [null, undefined, [], 'x', 5, true].forEach((v) => rechazan.push(['parteB ' + nombreDe(v), () => v]));
+  [['5', 'texto'], [null, 'null'], [undefined, 'undefined'], [true, 'true'], [BORRAR, 'ausente'], [[], 'un arreglo']].forEach(([v, nombre]) => rechaza('siguienteId ' + nombre, (p) => { poner(p, ['siguienteId'], v); }));
+  // Cada lista ausente, null, {} o un texto, y con un elemento que no es un objeto o un hueco.
+  LISTAS_PARTE_B_PB.forEach((lista) => {
+    [BORRAR, null, {}, 'x', 5].forEach((v) => rechaza('la lista ' + lista + ' = ' + nombreDe(v), (p) => { poner(p, [lista], v); }));
+    [null, [], 5, 'x', true].forEach((v) => rechaza('un elemento de ' + lista + ' = ' + nombreDe(v), (p) => { p[lista].push(v); }));
+    rechaza('un hueco al principio de ' + lista, (p) => { delete p[lista][0]; });
+    rechaza('un hueco al final de ' + lista, (p) => { p[lista].length = p[lista].length + 1; });
+    rechaza('la lista ' + lista + ' es un arreglo disperso de un solo hueco', (p) => { p[lista] = new Array(1); });
+  });
+  // Cada campo de CD292 con un valor del tipo equivocado.
+  const MALOS = [
+    [['perspectivas', 0, 'id'], ['1', null, BORRAR]], [['perspectivas', 0, 'texto'], [5, null, BORRAR]],
+    [['seguimientos', 0, 'origen'], [5, null, BORRAR]], [['seguimientos', 0, 'texto'], [5, null, BORRAR]], [['seguimientos', 0, 'id'], ['5', null, BORRAR]],
+    [['seguimientos', 0, 'perspectiva'], ['1', BORRAR, true]],
+    [['grupos', 0, 'id'], ['4', null, BORRAR]], [['grupos', 0, 'texto'], [5, null, BORRAR]], [['grupos', 0, 'perspectiva'], ['2', null, BORRAR]],
+    [['relaciones', 0, 'causa'], [null, [], 5, 'x', BORRAR]], [['relaciones', 0, 'efecto'], [null, [], 5, 'x', BORRAR]],
+    [['relaciones', 0, 'causa', 'tipo'], [5, null, BORRAR]], [['relaciones', 0, 'causa', 'id'], ['9', null, BORRAR]], [['relaciones', 0, 'causa', 'punto'], ['3', null, BORRAR]],
+    [['relaciones', 0, 'efecto', 'tipo'], [5, null, BORRAR]], [['relaciones', 0, 'efecto', 'id'], ['4', null, BORRAR]], [['relaciones', 0, 'efecto', 'punto'], ['1', null, BORRAR]],
+    [['lineas', 0, 'objetivo'], ['5', null, BORRAR]], [['lineas', 0, 'indicador'], ['7', null, BORRAR]], [['lineas', 0, 'inductor'], ['8', null, BORRAR]], [['lineas', 0, 'iniciativa'], ['10', null, BORRAR]],
+    [['indicadores', 0, 'id'], ['7', null, BORRAR]], [['indicadores', 0, 'texto'], [5, null, BORRAR]], [['indicadores', 0, 'ficha'], [null, [], 5, 'x', BORRAR]],
+    [['indicadores', 0, 'ficha', 'definicion'], [5, null, BORRAR]], [['indicadores', 0, 'ficha', 'responsable'], [5, null, BORRAR]], [['indicadores', 0, 'ficha', 'formula'], [5, null, BORRAR]],
+    [['indicadores', 0, 'ficha', 'fuente'], [5, null, BORRAR]], [['indicadores', 0, 'ficha', 'frecuencia'], [5, null, BORRAR]], [['indicadores', 0, 'ficha', 'unidad'], [5, null, BORRAR]],
+    [['indicadores', 0, 'ficha', 'tipo'], [5, BORRAR, true]], [['indicadores', 0, 'ficha', 'fechaLineaBase'], [5, BORRAR, true]], [['indicadores', 0, 'ficha', 'lineaBase'], ['70', BORRAR, true]],
+    [['inductores', 0, 'id'], ['8', null, BORRAR]], [['inductores', 0, 'texto'], [5, null, BORRAR]],
+    [['iniciativas', 0, 'id'], ['10', null, BORRAR]], [['iniciativas', 0, 'texto'], [5, null, BORRAR]], [['iniciativas', 0, 'ficha'], [null, [], 5, 'x', BORRAR]],
+    [['iniciativas', 0, 'ficha', 'porQue'], [5, null, BORRAR]], [['iniciativas', 0, 'ficha', 'donde'], [5, null, BORRAR]], [['iniciativas', 0, 'ficha', 'cuando'], [5, null, BORRAR]],
+    [['iniciativas', 0, 'ficha', 'quien'], [5, null, BORRAR]], [['iniciativas', 0, 'ficha', 'como'], [5, null, BORRAR]], [['iniciativas', 0, 'ficha', 'costo'], [1500.5, null, BORRAR]],
+    [['fichasObjetivo', 0, 'objetivo'], ['5', null, BORRAR]], [['fichasObjetivo', 0, 'definicion'], [5, null, BORRAR]], [['fichasObjetivo', 0, 'conceptualizacion'], [5, null, BORRAR]],
+    [['fichasObjetivo', 0, 'responsables'], [5, null, BORRAR]],
+    [['pares', 0, 'objetivo'], ['5', null, BORRAR]], [['pares', 0, 'indicador'], ['7', null, BORRAR]], [['pares', 0, 'actual'], ['2', BORRAR, true]],
+    [['pares', 0, 'periodos'], [null, 'x', {}, 5, BORRAR]], [['pares', 0, 'periodos', 0], [null, 'x', {}, 5, BORRAR]],
+    [['pares', 0, 'periodos', 0, 0], ['75', undefined, true, []]], [['pares', 0, 'periodos', 0, 1], ['70', undefined, true, {}]],
+    [['pares', 0, 'periodos', 0, 2], ['90', undefined, true]], [['pares', 0, 'periodos', 1, 3], ['88', undefined, true]],
+    [['pares', 0, 'periodos', 1, 4], [5, undefined, true, []]]
+  ];
+  MALOS.forEach(([ruta, valores]) => valores.forEach((v) => rechaza(ruta.join('.') + ' = ' + nombreDe(v), (p) => { poner(p, ruta, v); })));
+  [3, 4, 6, 0].forEach((largo) => rechaza('un período de largo ' + largo, (p) => { p.pares[0].periodos[0] = [75, 70, 90, null, null, 1, 2].slice(0, largo); }));
+  rechaza('un hueco dentro de un período', (p) => { delete p.pares[0].periodos[1][2]; });
+  rechaza('un hueco entre los períodos', (p) => { delete p.pares[0].periodos[0]; });
+  // Cada caso: devuelve un booleano, no lanza, no modifica la entrada y da lo mismo con la entrada congelada.
+  const correr = (valor) => { try { return parteBValidaPE(valor); } catch (error) { return 'lanzó ' + error.message; } };
+  const comprobar = (lista, esperado) => lista.forEach(([nombre, fabrica]) => {
+    const valor = fabrica();
+    const foto = JSON.stringify(valor);
+    const real = correr(valor);
+    exactoPI(esperar, [real, typeof real, JSON.stringify(valor)], [esperado, 'boolean', foto], (esperado ? 'acepta: ' : 'rechaza: ') + nombre);
+    exactoPI(esperar, correr(congelarPE(fabrica())), esperado, (esperado ? 'acepta' : 'rechaza') + ' con la entrada congelada: ' + nombre);
+  });
+  comprobar(aceptan, true);
+  comprobar(rechazan, false);
+  exactoPI(esperar, [aceptan.length > 60, rechazan.length > 250], [true, true], 'la cantidad de casos');
+});
+
+prueba('X.197', 'normalizarParteBPE: etapaActiva de 1 a 6, siguienteId mayor que todo identificador y actual dentro de la lista de períodos, sin descartar nada (E4, CD268)', (esperar) => {
+  const { normalizarParteBPE } = appPB;
+  const normalizada = (parteB) => { const retorno = normalizarParteBPE(parteB); esperar(retorno === undefined, 'normalizarParteBPE no devuelve nada'); return parteB; };
+  const ricaCon = (cambios) => Object.assign(parteBRicaPB(), cambios);
+  const vaciaCon = (cambios) => Object.assign(parteBVaciaLiteralPB(), cambios);
+  // etapaActiva.
+  [[1, 1], [2, 2], [3, 3], [6, 6], [0, 1], [7, 1], [-1, 1], [2.5, 1], ['3', 1], [null, 1], [true, 1], [1000000000, 1]].forEach(([guardada, esperada]) => {
+    exactoPI(esperar, normalizada(ricaCon({ etapaActiva: guardada })), ricaCon({ etapaActiva: esperada }), 'etapaActiva ' + JSON.stringify(guardada));
+  });
+  const sinEtapa = parteBRicaPB();
+  delete sinEtapa.etapaActiva;
+  normalizada(sinEtapa);
+  exactoPI(esperar, [Object.prototype.hasOwnProperty.call(sinEtapa, 'etapaActiva'), sinEtapa.etapaActiva], [true, 1], 'etapaActiva ausente se crea con 1');
+  delete sinEtapa.etapaActiva;
+  const esperadaSinEtapa = parteBRicaPB();
+  delete esperadaSinEtapa.etapaActiva;
+  exactoPI(esperar, sinEtapa, esperadaSinEtapa, 'etapaActiva ausente: lo demás igual');
+  // siguienteId sobre la rica (el mayor identificador es 11) y sobre la vacía.
+  [[12, 12], [40, 40], [11, 12], [5, 12], [0, 12], [-3, 12], [12.5, 12], [2.5, 12], [1e15, 1e15]].forEach(([guardado, esperado]) => {
+    exactoPI(esperar, normalizada(ricaCon({ siguienteId: guardado })), ricaCon({ siguienteId: esperado }), 'rica con siguienteId ' + guardado);
+  });
+  [[1, 1], [7, 7], [0, 1], [-1, 1], [0.5, 1]].forEach(([guardado, esperado]) => {
+    exactoPI(esperar, normalizada(vaciaCon({ siguienteId: guardado })), vaciaCon({ siguienteId: esperado }), 'vacía con siguienteId ' + guardado);
+  });
+  // Solo cuentan los identificadores de las cinco listas con id: un elemento con id 20 en cada una deja siguienteId en 21.
+  const rica = parteBRicaPB();
+  const elementoCon = (lista, id) => {
+    if (lista === 'perspectivas' || lista === 'inductores') return { id, texto: '' };
+    if (lista === 'grupos') return { id, texto: '', perspectiva: 1 };
+    if (lista === 'indicadores') return Object.assign(JSON.parse(JSON.stringify(rica.indicadores[0])), { id });
+    return Object.assign(JSON.parse(JSON.stringify(rica.iniciativas[0])), { id });
+  };
+  const CINCO = ['perspectivas', 'grupos', 'indicadores', 'inductores', 'iniciativas'];
+  CINCO.forEach((lista) => {
+    const p = parteBVaciaLiteralPB();
+    p[lista] = [elementoCon(lista, 20)];
+    exactoPI(esperar, normalizada(p).siguienteId, 21, 'un elemento con id 20 en ' + lista + ' cuenta');
+    [[0, 1], [-1, 1], [1.5, 1], [9007199254740991, 1], [9007199254740990, 9007199254740991]].forEach(([id, esperado]) => {
+      const q = parteBVaciaLiteralPB();
+      q[lista] = [elementoCon(lista, id)];
+      exactoPI(esperar, normalizada(q).siguienteId, esperado, 'id ' + id + ' en ' + lista);
+    });
+  });
+  // Lo que no cuenta: seguimientos, relaciones, líneas, fichas de objetivo y pares.
+  const NO_CUENTAN = [
+    ['seguimientos', { origen: 'objetivo', id: 500, perspectiva: null, texto: '' }],
+    ['relaciones', { causa: { tipo: 'objetivo', id: 600, punto: 1 }, efecto: { tipo: 'grupo', id: 600, punto: 1 } }],
+    ['lineas', { objetivo: 700, indicador: 700, inductor: 700, iniciativa: 700 }],
+    ['fichasObjetivo', { objetivo: 800, definicion: '', conceptualizacion: '', responsables: '' }],
+    ['pares', { objetivo: 900, indicador: 900, actual: null, periodos: [] }]
+  ];
+  NO_CUENTAN.forEach(([lista, elemento]) => {
+    const p = parteBVaciaLiteralPB();
+    p[lista] = [elemento];
+    exactoPI(esperar, normalizada(p).siguienteId, 1, 'un elemento con id alto en ' + lista + ' no cuenta');
+  });
+  // actual de cada par: un entero entre 1 y la cantidad de períodos, o null.
+  const parCon = (actual, periodos) => ({ objetivo: 5, indicador: 7, actual, periodos });
+  const tres = () => [[75, 70, 90, null, null], [80, 75, 95, 88, '2026-04-15'], [85, 80, 100, null, null]];
+  [[1, 1], [2, 2], [3, 3], [0, null], [4, null], [-1, null], [2.5, null], [null, null], [1000, null], ['2', null], [true, null]].forEach(([guardado, esperado]) => {
+    const p = parteBVaciaLiteralPB();
+    p.pares = [parCon(guardado, tres())];
+    exactoPI(esperar, normalizada(p).pares, [parCon(esperado, tres())], 'actual ' + JSON.stringify(guardado) + ' con 3 períodos');
+  });
+  const sinPeriodos = parteBVaciaLiteralPB();
+  sinPeriodos.pares = [parCon(1, [])];
+  exactoPI(esperar, normalizada(sinPeriodos).pares, [parCon(null, [])], 'actual 1 con periodos vacía pasa a null');
+  const dosPares = ricaCon({ pares: [parCon(9, tres()), parCon(2, tres()), parCon(1, [])] });
+  exactoPI(esperar, normalizada(dosPares).pares.map((par) => par.actual), [null, 2, null], 'cada par se normaliza por separado');
+  // Nada se descarta y las claves extra se conservan.
+  const conExtras = parteBRicaPB();
+  conExtras.extra = { x: 1 };
+  conExtras.pares[0].extra = 'z';
+  conExtras.perspectivas[0].otra = 3;
+  conExtras.etapaActiva = 99;
+  conExtras.siguienteId = 1;
+  const esperadaExtras = JSON.parse(JSON.stringify(conExtras));
+  esperadaExtras.etapaActiva = 1;
+  esperadaExtras.siguienteId = 12;
+  exactoPI(esperar, normalizada(conExtras), esperadaExtras, 'nada se descarta y las claves extra se conservan');
+  // Solo modifica el objeto que recibe: un objeto aparte no cambia.
+  const aparte = parteBRicaPB();
+  const recibido = parteBRicaPB();
+  recibido.etapaActiva = 0;
+  normalizada(recibido);
+  exactoPI(esperar, aparte, parteBRicaPB(), 'un objeto que no se recibió no cambia');
+});
+
+prueba('X.198', 'Persistencia.cargar con la Parte B: la Parte A y la Parte B se tratan por separado y una forma dañada se reemplaza sola (E5, CD268, CD270)', (esperar) => {
+  const base = () => {
+    const e = appPE.estadoVacio();
+    e.matrizActiva = 'PEYEA';
+    e.datos.PEYEA.FF[0].valor = '4';
+    e.datos.PI.escala = { fuerte: 8, moderada: 4, debil: 2 };
+    return e;
+  };
+  const comun = (cargado, nombre) => {
+    exactoPI(esperar, [cargado.matrizActiva, cargado.datos.PEYEA.FF[0].valor], ['PEYEA', '4'], nombre + ': matrizActiva y los otros módulos');
+    exactoPI(esperar, cargado.datos.PI, Object.assign(appPE.estadoVacio().datos.PI, { escala: { fuerte: 8, moderada: 4, debil: 2 } }), nombre + ': datos.PI');
+  };
+  const conPE = (pe) => { const e = base(); if (pe === undefined) delete e.datos.PE; else e.datos.PE = pe; return e; };
+  const vacioPE = () => ({ parteA: parteAVaciaLiteralPE(), parteB: parteBVaciaLiteralPB() });
+  // (1) Sin datos.PE.
+  const sin = cargarDePE(conPE(undefined));
+  exactoPI(esperar, sin.datos.PE, vacioPE(), '(1) sin datos.PE');
+  comun(sin, '(1)');
+  // (2) datos.PE que no es un objeto.
+  [null, 5, 'x', [], true].forEach((v) => {
+    const c = cargarDePE(conPE(v));
+    exactoPI(esperar, c.datos.PE, vacioPE(), '(2) datos.PE = ' + JSON.stringify(v));
+    comun(c, '(2) datos.PE = ' + JSON.stringify(v));
+  });
+  // (3) Una parteA rica sin parteB: la parteA queda igual y la parteB sale limpia.
+  const sinB = cargarDePE(conPE({ parteA: parteARicaPE() }));
+  exactoPI(esperar, sinB.datos.PE.parteA, parteARicaPE(), '(3) la parteA rica queda igual');
+  exactoPI(esperar, sinB.datos.PE.parteB, parteBVaciaLiteralPB(), '(3) la parteB que falta sale limpia');
+  exactoPI(esperar, Object.keys(sinB.datos.PE), ['parteA', 'parteB'], '(3) las claves de datos.PE');
+  comun(sinB, '(3)');
+  // (4) Una parteB dañada se reemplaza sola: la parteA y las otras claves se conservan.
+  const danadas = [
+    ['null', () => null], ['{}', () => ({})], ['[]', () => []], ['"x"', () => 'x'], ['5', () => 5],
+    ['la rica con siguienteId "5"', () => { const b = parteBRicaPB(); b.siguienteId = '5'; return b; }],
+    ['la rica sin la lista pares', () => { const b = parteBRicaPB(); delete b.pares; return b; }],
+    ['la rica con un período de largo 4', () => { const b = parteBRicaPB(); b.pares[0].periodos[1] = [80, 75, 95, 88]; return b; }],
+    ['la rica con un inductor sin texto', () => { const b = parteBRicaPB(); delete b.inductores[0].texto; return b; }]
+  ];
+  danadas.forEach(([nombre, fabrica]) => {
+    const c = cargarDePE(conPE({ parteA: parteARicaPE(), parteB: fabrica(), otra: 7 }));
+    exactoPI(esperar, c.datos.PE.parteB, parteBVaciaLiteralPB(), '(4) ' + nombre + ': parteB limpia');
+    exactoPI(esperar, [c.datos.PE.parteA, c.datos.PE.otra], [parteARicaPE(), 7], '(4) ' + nombre + ': la parteA y otra se conservan');
+    comun(c, '(4) ' + nombre);
+  });
+  // (5) Una parteA dañada se reemplaza sola: la parteB válida se conserva.
+  const rotaA = parteARicaPE();
+  rotaA.mision.criterios[0].peso = true;
+  const c5 = cargarDePE(conPE({ parteA: rotaA, parteB: parteBRicaPB() }));
+  exactoPI(esperar, [c5.datos.PE.parteA, c5.datos.PE.parteB], [parteAVaciaLiteralPE(), parteBRicaPB()], '(5) parteA limpia y parteB igual a la guardada');
+  comun(c5, '(5)');
+  // (6) Las dos válidas: el estado cargado es idéntico al guardado.
+  const guardado6 = conPE({ parteA: parteARicaPE(), parteB: parteBRicaPB() });
+  exactoPI(esperar, JSON.stringify(cargarDePE(guardado6)), JSON.stringify(guardado6), '(6) la carga es idéntica a lo guardado');
+  // (7) La normalización de la Parte B desde cargar, junto con la de la Parte A.
+  [[1, 1], [6, 6], [0, 1], [7, 1], [2.5, 1], ['3', 1], [null, 1]].forEach(([guardada, esperada]) => {
+    const b = parteBRicaPB();
+    b.etapaActiva = guardada;
+    const esperadaB = parteBRicaPB();
+    esperadaB.etapaActiva = esperada;
+    exactoPI(esperar, cargarDePE(conPE({ parteA: parteARicaPE(), parteB: b })).datos.PE.parteB, esperadaB, '(7) etapaActiva ' + JSON.stringify(guardada));
+  });
+  const b7 = parteBRicaPB();
+  b7.siguienteId = 5;
+  b7.pares[0].actual = 9;
+  const esperada7 = parteBRicaPB();
+  esperada7.pares[0].actual = null;
+  const a7 = parteARicaPE();
+  a7.etapaActiva = 12;
+  const esperadaA7 = parteARicaPE();
+  esperadaA7.etapaActiva = 1;
+  const c7 = cargarDePE(conPE({ parteA: a7, parteB: b7 }));
+  exactoPI(esperar, [c7.datos.PE.parteA, c7.datos.PE.parteB], [esperadaA7, esperada7], '(7) siguienteId 5 pasa a 12, un actual 9 pasa a null y la parteA normaliza como antes');
+  // (8) Las claves extra de datos.PE y de parteB se conservan.
+  const b8 = parteBRicaPB();
+  b8.extra = 'z';
+  const c8 = cargarDePE(conPE({ parteA: parteARicaPE(), parteB: b8, otra: 7 }));
+  exactoPI(esperar, [c8.datos.PE.parteB.extra, c8.datos.PE.otra], ['z', 7], '(8) las claves extra se conservan');
+  // (9) Una parteB de la forma anterior pasa a parteB limpia.
+  const c9 = cargarDePE(conPE({ parteA: parteARicaPE(), parteB: { nota: 'b' } }));
+  exactoPI(esperar, [c9.datos.PE.parteA, c9.datos.PE.parteB], [parteARicaPE(), parteBVaciaLiteralPB()], '(9) la forma anterior { nota: "b" } pasa a parteB limpia');
+  // (10) El resto de los módulos y la clave de almacenamiento no cambian.
+  const almacen = crearAlmacenPE();
+  cargarAppPE({ localStorage: almacen }).Persistencia.guardar(guardado6);
+  exactoPI(esperar, [Object.keys(almacen.datos), JSON.parse(almacen.datos['mtx.estado']).version], [['mtx.estado'], 1], '(10) la misma clave y la versión 1');
+});
+
+prueba('X.199', 'Recarga de la Parte B: guardar y cargar devuelven un estado idéntico, con los datos ocultos, y los fallos del almacén no lanzan (la parte de Persistencia de BS.28 y BS.62)', (esperar) => {
+  const estadoRico = () => {
+    const e = appPB.estadoVacio();
+    e.matrizActiva = 'PE';
+    e.datos.PE = { parteA: parteARicaPE(), parteB: parteBRicaPB() };
+    return e;
+  };
+  // (a) Guardar y cargar con instancias nuevas de la aplicación.
+  const original = estadoRico();
+  const viaje = viajePE(original);
+  exactoPI(esperar, viaje.guardado, true, '(a) guardar devuelve true');
+  exactoPI(esperar, JSON.stringify(viaje.cargado), JSON.stringify(original), '(a) el estado recargado es idéntico, con el orden de las claves');
+  const b = viaje.cargado.datos.PE.parteB;
+  exactoPI(esperar, [b.seguimientos[2].perspectiva, b.seguimientos[3].id, b.seguimientos[3].origen], [null, 33, 'adnVision'], '(a) el seguimiento sin perspectiva y el huérfano siguen ahí');
+  exactoPI(esperar, [b.relaciones[2].causa.id, b.pares[0].periodos[0][3], b.pares[0].periodos[0][4], b.pares[1].periodos], [33, null, null, []], '(a) la relación que nombra al huérfano y los períodos con null siguen ahí');
+  exactoPI(esperar, [b.indicadores[0].ficha.lineaBase, b.indicadores[0].ficha.fechaLineaBase, b.pares[0].actual, b.siguienteId, b.etapaActiva], [70.5, '2026-01-15', 2, 12, 4], '(a) la ficha con su línea base, el actual y los contadores');
+  // (b) Lo que se guarda tiene las doce claves en su orden, y recargar dos veces da lo mismo que una.
+  const almacen = crearAlmacenPE();
+  cargarAppPE({ localStorage: almacen }).Persistencia.guardar(estadoRico());
+  const guardado = JSON.parse(almacen.datos['mtx.estado']);
+  exactoPI(esperar, Object.keys(guardado.datos.PE.parteB), ['siguienteId', 'etapaActiva'].concat(LISTAS_PARTE_B_PB), '(b) las doce claves de parteB guardada');
+  exactoPI(esperar, Object.keys(guardado.datos.PE), ['parteA', 'parteB'], '(b) datos.PE guarda las dos partes');
+  const una = cargarAppPE({ localStorage: almacen }).Persistencia.cargar();
+  const dos = cargarAppPE({ localStorage: almacen }).Persistencia.cargar();
+  exactoPI(esperar, JSON.stringify(dos), JSON.stringify(una), '(b) recargar dos veces da lo mismo que una');
+  exactoPI(esperar, JSON.stringify(viajePE(una).cargado), JSON.stringify(una), '(b) guardar lo recargado y volver a cargar no cambia nada');
+  // (c) Un almacén que falla: guardar devuelve false y cargar devuelve el estado limpio, sin lanzar.
+  const fallando = (donde) => ({
+    getItem: () => { if (donde === 'getItem') throw new Error('sin acceso'); return null; },
+    setItem: () => { if (donde === 'setItem') throw new Error('almacenamiento lleno'); },
+    removeItem: () => {}
+  });
+  let guardarFalla;
+  try { guardarFalla = cargarAppPE({ localStorage: fallando('setItem') }).Persistencia.guardar(estadoRico()); } catch (error) { guardarFalla = 'lanzó ' + error.message; }
+  exactoPI(esperar, guardarFalla, false, '(c) con setItem que lanza, guardar devuelve false');
+  let cargarFalla;
+  try { cargarFalla = cargarAppPE({ localStorage: fallando('getItem') }).Persistencia.cargar(); } catch (error) { cargarFalla = 'lanzó ' + error.message; }
+  exactoPI(esperar, cargarFalla, appPB.estadoVacio(), '(c) con getItem que lanza, cargar devuelve estadoVacio()');
+  exactoPI(esperar, cargarFalla.datos && cargarFalla.datos.PE.parteB, parteBVaciaLiteralPB(), '(c) con su parteB limpia');
+});
+
+prueba('X.200', 'normalizarTexto: sin espacios en los bordes y en minúsculas, sin quitar tildes ni tocar los espacios interiores; la cadena vacía si no es un texto (E6, CD266, CD291)', (esperar) => {
+  const { normalizarTexto } = appPB;
+  [
+    [' Alianzas ', 'alianzas'], ['ALIANZAS', 'alianzas'], ['\t x\n', 'x'], ['', ''], ['   ', ''], ['Ñandú', 'ñandú'], ['Á', 'á'], ['a  b', 'a  b'],
+    ['\u00a0x\u00a0', 'x'], ['Mixto Con Tildes: ÁÉÍÓÚ', 'mixto con tildes: áéíóú'], ['  Dos  Espacios  ', 'dos  espacios']
+  ].forEach(([entrada, esperado]) => exactoPI(esperar, normalizarTexto(entrada), esperado, 'normalizarTexto(' + JSON.stringify(entrada) + ')'));
+  [null, undefined, 5, [], {}, true, ['a'], NaN, 0, () => 'x'].forEach((valor) => exactoPI(esperar, normalizarTexto(valor), '', 'normalizarTexto de lo que no es un texto'));
+  exactoPI(esperar, [normalizarTexto(' Á '), normalizarTexto(' Á ')], ['á', 'á'], 'dos llamadas dan lo mismo');
+  exactoPI(esperar, normalizarTexto('\u00a0x\u00a0').length, 1, 'el espacio de no separación de los bordes se quita');
+});
+
+prueba('X.201', 'decimalDosCifras: dos decimales con punto, la mitad alejándose del cero sobre la representación decimal más corta, sin signo menos en el cero y la cadena vacía si no es un número finito (E7, CD266, CD291)', (esperar) => {
+  const { decimalDosCifras } = appPB;
+  [
+    [1.005, '1.01'], [2.675, '2.68'], [59.995, '60.00'], [-1.005, '-1.01'], [0, '0.00'], [-0, '0.00'], [80.5, '80.50'], [88, '88.00'], [0.004, '0.00'], [0.005, '0.01'],
+    [-0.005, '-0.01'], [-0.004, '0.00'], [1e-7, '0.00'], [5e-7, '0.00'], [1e21, '1000000000000000000000.00'], [123456789.125, '123456789.13'], [1234567.891, '1234567.89'],
+    [0.1 + 0.2, '0.30'], [9.995, '10.00'], [99.995, '100.00'], [-99.995, '-100.00'], [1.4999, '1.50'], [1.5, '1.50']
+  ].forEach(([entrada, esperado]) => exactoPI(esperar, decimalDosCifras(entrada), esperado, 'decimalDosCifras(' + String(entrada) + ')'));
+  [NaN, Infinity, -Infinity, '5', null, undefined, true, [], {}, [5]].forEach((valor) => exactoPI(esperar, decimalDosCifras(valor), '', 'decimalDosCifras de lo que no es un número finito'));
+  esperar(Object.is(decimalDosCifras(-0), '0.00') && !decimalDosCifras(-0.004).includes('-') && !decimalDosCifras(-1e-9).includes('-'), 'el cero no lleva signo menos');
+  esperar(!/e/.test(decimalDosCifras(1e21)) && !/,/.test(decimalDosCifras(1234567.891)), 'sin exponente ni separador de miles');
+});
+
+prueba('X.202', 'fechaDeHoy: AAAA-MM-DD con los campos de calendario locales, la cadena vacía si no es una fecha válida y la única lectura del reloj sin argumento (E8, CD266, CD291)', (esperar) => {
+  const { fechaDeHoy } = appPB;
+  const antiguo = new Date(2000, 0, 1);
+  antiguo.setFullYear(999, 0, 5);
+  [
+    [new Date(2026, 0, 15, 23, 59, 59), '2026-01-15'], [new Date(2026, 11, 31, 0, 0, 0), '2026-12-31'], [new Date(2026, 1, 9), '2026-02-09'],
+    [new Date(2024, 1, 29, 12), '2024-02-29'], [antiguo, '0999-01-05']
+  ].forEach(([fecha, esperado]) => exactoPI(esperar, fechaDeHoy(fecha), esperado, 'fechaDeHoy con ' + esperado));
+  [new Date(NaN), null, 5, 'x', {}, [], true, '2026-01-15', { getTime: () => 0 }, 1768435200000].forEach((valor) => exactoPI(esperar, fechaDeHoy(valor), '', 'fechaDeHoy de lo que no es una fecha válida'));
+  // Sin argumento: lee el reloj, y el resultado es la fecha local de justo antes o de justo después de la llamada.
+  const local = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const antes = local(new Date());
+  const hoy = fechaDeHoy();
+  const despues = local(new Date());
+  esperar(/^\d{4}-\d{2}-\d{2}$/.test(hoy) && (hoy === antes || hoy === despues), 'sin argumento: ' + hoy + ' (antes ' + antes + ', después ' + despues + ')');
+  esperar(/^\d{4}-\d{2}-\d{2}$/.test(fechaDeHoy(undefined)), 'undefined equivale a no pasar argumento');
+  // Una fecha creada en este contexto funciona dentro del contexto de la aplicación (el caso de instanceof).
+  const deVm = vm.runInNewContext('new Date(2026, 5, 7, 8)');
+  exactoPI(esperar, [fechaDeHoy(new Date(2026, 5, 7, 8)), fechaDeHoy(deVm)], ['2026-06-07', '2026-06-07'], 'fechas de este contexto y de un tercer contexto');
+  // Bloque dependiente de la zona: solo se comprueba en las cuatro zonas de CD284.
+  const zona = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const POR_ZONA = {
+    'America/New_York': ['2026-01-14', '2026-07-15'], 'Europe/Madrid': ['2026-01-15', '2026-07-16'],
+    'Pacific/Auckland': ['2026-01-15', '2026-07-16'], 'America/Lima': ['2026-01-14', '2026-07-15']
+  };
+  if (Object.prototype.hasOwnProperty.call(POR_ZONA, zona)) {
+    exactoPI(esperar, [fechaDeHoy(new Date(Date.UTC(2026, 0, 15, 3, 30, 0))), fechaDeHoy(new Date(Date.UTC(2026, 6, 15, 23, 30, 0)))], POR_ZONA[zona], 'la zona ' + zona);
+  }
+});
+
+prueba('X.203', 'tomarId: devuelve { id, siguienteId } con un contador entero mayor o igual que 1 cuyo sucesor es un entero seguro, o null (E9, CD266, CD291)', (esperar) => {
+  const { tomarId } = appPB;
+  [[1, { id: 1, siguienteId: 2 }], [7, { id: 7, siguienteId: 8 }], [9007199254740990, { id: 9007199254740990, siguienteId: 9007199254740991 }]].forEach(([entrada, esperado]) => {
+    exactoPI(esperar, tomarId(entrada), esperado, 'tomarId(' + entrada + ')');
+    exactoPI(esperar, Object.keys(tomarId(entrada)), ['id', 'siguienteId'], 'las claves de tomarId(' + entrada + ')');
+  });
+  [9007199254740991, 0, -1, 1.5, '3', null, undefined, NaN, Infinity, true, [], {}, [1], -Infinity, 1e300].forEach((valor) => exactoPI(esperar, tomarId(valor), null, 'tomarId de ' + String(valor)));
+  esperar(tomarId(1) !== tomarId(1), 'cada llamada da un objeto nuevo');
+  let contador = 1;
+  const ids = [];
+  for (let k = 0; k < 3; k++) {
+    const t = tomarId(contador);
+    ids.push(t.id);
+    contador = t.siguienteId;
+  }
+  exactoPI(esperar, [ids, contador], [[1, 2, 3], 4], 'tres llamadas encadenadas desde 1');
+  const recibido = { id: 5, siguienteId: 6 };
+  const foto = JSON.stringify(recibido);
+  tomarId(recibido);
+  exactoPI(esperar, JSON.stringify(recibido), foto, 'no modifica nada');
+});
+
+prueba('X.204', 'descartarSinUso: quita lo que ninguna línea usa, con las cuentas de lo quitado, sin modificar lo recibido (E10, CD266, CD291)', (esperar) => {
+  const { descartarSinUso } = appPB;
+  const CEROS = { indicadores: 0, inductores: 0, iniciativas: 0, fichasObjetivo: 0, pares: 0, periodos: 0 };
+  const ind = (id) => ({ id, texto: 'indicador ' + id, ficha: { definicion: 'definición ' + id, tipo: 'creciente', lineaBase: id } });
+  const indu = (id) => ({ id, texto: 'inductor ' + id });
+  const ini = (id) => ({ id, texto: 'iniciativa ' + id, ficha: { porQue: 'a' + id, costo: '10' } });
+  const tablero = () => ({
+    siguienteId: 20,
+    perspectivas: [{ id: 1, texto: 'Financiera' }],
+    lineas: [{ objetivo: 5, indicador: 7, inductor: 8, iniciativa: 10 }],
+    indicadores: [ind(7), ind(12), ind(13)],
+    inductores: [indu(8), indu(11), indu(14)],
+    iniciativas: [ini(10), ini(15)],
+    fichasObjetivo: [{ objetivo: 5, definicion: 'd', conceptualizacion: 'c', responsables: 'r' }, { objetivo: 9, definicion: 'd', conceptualizacion: 'c', responsables: 'r' }],
+    pares: [
+      { objetivo: 5, indicador: 7, actual: 2, periodos: [[1, 2, 3, null, null], [1, 2, 3, null, null], [1, 2, 3, null, null]] },
+      { objetivo: 9, indicador: 12, actual: null, periodos: [[1, 2, 3, null, null], [1, 2, 3, null, null]] }
+    ]
+  });
+  // El caso principal.
+  const t = tablero();
+  const r = descartarSinUso(t);
+  exactoPI(esperar, Object.keys(r), ['tablero', 'cuentas'], 'el resultado tiene tablero y cuentas');
+  exactoPI(esperar, r.cuentas, { indicadores: 2, inductores: 2, iniciativas: 1, fichasObjetivo: 1, pares: 1, periodos: 2 }, 'las cuentas');
+  exactoPI(esperar, Object.keys(r.cuentas), ['indicadores', 'inductores', 'iniciativas', 'fichasObjetivo', 'pares', 'periodos'], 'el orden de las claves de las cuentas');
+  const esperado = tablero();
+  esperado.indicadores = [ind(7)];
+  esperado.inductores = [indu(8)];
+  esperado.iniciativas = [ini(10)];
+  esperado.fichasObjetivo = [esperado.fichasObjetivo[0]];
+  esperado.pares = [esperado.pares[0]];
+  exactoPI(esperar, r.tablero, esperado, 'el tablero sin lo descartado');
+  exactoPI(esperar, Object.keys(r.tablero), Object.keys(t), 'las claves del tablero conservan su orden');
+  esperar(r.tablero !== t, 'el tablero es un objeto nuevo');
+  esperar(r.tablero.siguienteId === t.siguienteId && r.tablero.perspectivas === t.perspectivas && r.tablero.lineas === t.lineas, 'las otras claves y lineas se conservan por referencia');
+  esperar(r.tablero.indicadores !== t.indicadores && r.tablero.inductores !== t.inductores && r.tablero.iniciativas !== t.iniciativas && r.tablero.fichasObjetivo !== t.fichasObjetivo && r.tablero.pares !== t.pares, 'una lista a la que se quitó algo es un arreglo nuevo');
+  esperar(r.tablero.indicadores[0] === t.indicadores[0] && r.tablero.pares[0] === t.pares[0] && r.tablero.fichasObjetivo[0] === t.fichasObjetivo[0], 'los elementos que quedan son los mismos por referencia');
+  exactoPI(esperar, t, tablero(), 'lo recibido no cambió');
+  // Si todo se usa, no se quita nada y cada lista es la misma referencia.
+  const todo = tablero();
+  todo.indicadores = [todo.indicadores[0]];
+  todo.inductores = [todo.inductores[0]];
+  todo.iniciativas = [todo.iniciativas[0]];
+  todo.fichasObjetivo = [todo.fichasObjetivo[0]];
+  todo.pares = [todo.pares[0]];
+  const rt = descartarSinUso(todo);
+  exactoPI(esperar, rt.cuentas, CEROS, 'si todo se usa las cuentas son cero');
+  ['lineas', 'indicadores', 'inductores', 'iniciativas', 'fichasObjetivo', 'pares'].forEach((lista) => esperar(rt.tablero[lista] === todo[lista], 'sin cambios la lista ' + lista + ' es la misma referencia'));
+  // Un par usa la combinación de su objetivo y su indicador en una misma línea.
+  const separado = tablero();
+  separado.lineas = [{ objetivo: 5, indicador: 7, inductor: 8, iniciativa: 10 }, { objetivo: 9, indicador: 12, inductor: 8, iniciativa: 10 }];
+  separado.pares = [{ objetivo: 5, indicador: 12, actual: null, periodos: [[1, 2, 3, null, null]] }, { objetivo: 5, indicador: 7, actual: null, periodos: [] }, { objetivo: 9, indicador: 12, actual: null, periodos: [] }];
+  const rs = descartarSinUso(separado);
+  exactoPI(esperar, rs.tablero.pares.map((par) => [par.objetivo, par.indicador]), [[5, 7], [9, 12]], 'el par (5, 12) se quita aunque 5 y 12 se usen por separado');
+  exactoPI(esperar, [rs.cuentas.pares, rs.cuentas.periodos], [1, 1], 'las cuentas del par que se quita');
+  exactoPI(esperar, rs.tablero.indicadores.map((i) => i.id), [7, 12], 'los indicadores 7 y 12 se usan');
+  // Dos líneas con el mismo indicador lo conservan una sola vez.
+  const repetido = { lineas: [{ objetivo: 5, indicador: 7, inductor: 8, iniciativa: 10 }, { objetivo: 6, indicador: 7, inductor: 8, iniciativa: 10 }], indicadores: [ind(7), ind(9)] };
+  exactoPI(esperar, descartarSinUso(repetido).tablero.indicadores.map((i) => i.id), [7], 'dos líneas con el mismo indicador lo conservan una sola vez');
+  // Un indicador con la ficha llena y sin línea se quita.
+  const conFicha = { lineas: [], indicadores: [ind(7)] };
+  const rf = descartarSinUso(conFicha);
+  exactoPI(esperar, [rf.tablero.indicadores, rf.cuentas], [[], Object.assign({}, CEROS, { indicadores: 1 })], 'un indicador con ficha llena y sin línea se quita');
+  // Una línea cuyo objetivo está oculto sigue usando todo: la función no sabe de visibilidad.
+  const oculta = { lineas: [{ objetivo: 99, indicador: 7, inductor: 8, iniciativa: 10 }], indicadores: [ind(7)], inductores: [indu(8)], iniciativas: [ini(10)], pares: [{ objetivo: 99, indicador: 7, actual: null, periodos: [] }], fichasObjetivo: [{ objetivo: 99, definicion: '', conceptualizacion: '', responsables: '' }] };
+  exactoPI(esperar, descartarSinUso(oculta).cuentas, CEROS, 'una línea con un objetivo que ya no se ve sigue usando todo');
+  // Sin tablero o con algo que no es un objeto.
+  exactoPI(esperar, descartarSinUso({}), { tablero: {}, cuentas: CEROS }, 'descartarSinUso({})');
+  [null, undefined, 5, 'x', true, []].forEach((valor) => exactoPI(esperar, descartarSinUso(valor), { tablero: {}, cuentas: CEROS }, 'descartarSinUso de ' + String(valor)));
+  // Una lista ausente no se agrega y una que no es un arreglo se trata como vacía y no se agrega.
+  const parcial = { lineas: [{ objetivo: 1, indicador: 2, inductor: 3, iniciativa: 4 }], indicadores: [ind(2), ind(9)], extra: 'x' };
+  const rp = descartarSinUso(parcial);
+  exactoPI(esperar, Object.keys(rp.tablero), ['lineas', 'indicadores', 'extra'], 'una lista ausente no se agrega');
+  exactoPI(esperar, rp.cuentas, Object.assign({}, CEROS, { indicadores: 1 }), 'las cuentas con listas ausentes');
+  const noArreglo = descartarSinUso({ lineas: [], indicadores: 'x', pares: { objetivo: 1 }, inductores: [indu(1)] });
+  exactoPI(esperar, [Object.keys(noArreglo.tablero), noArreglo.cuentas], [['lineas', 'inductores'], Object.assign({}, CEROS, { inductores: 1 })], 'una lista que no es un arreglo se trata como vacía y no se agrega');
+  const sinPeriodos = descartarSinUso({ lineas: [], pares: [{ objetivo: 1, indicador: 2, actual: null, periodos: 'x' }, { objetivo: 3, indicador: 4, actual: null }] });
+  exactoPI(esperar, sinPeriodos.cuentas, Object.assign({}, CEROS, { pares: 2 }), 'periodos que no es un arreglo suma 0');
+  // Sin lanzar con elementos que no son objetos ni con huecos.
+  const raro = { lineas: [null, 5, { objetivo: 1, indicador: 2, inductor: 3, iniciativa: 4 }], indicadores: [null, ind(2), 'x'], inductores: [indu(3), indu(9)], iniciativas: [ini(4)], pares: [null, { objetivo: 1, indicador: 2, actual: null, periodos: [] }] };
+  delete raro.inductores[1];
+  const rr = descartarSinUso(raro);
+  exactoPI(esperar, [rr.tablero.indicadores.map((i) => i.id), rr.tablero.pares.length, rr.cuentas.indicadores, rr.cuentas.pares, rr.tablero.inductores.length, rr.cuentas.inductores], [[2], 1, 2, 1, 1, 1], 'los elementos que no son objetos y los huecos no se usan');
+  // Entrada completamente congelada: no lanza ni cambia; dos llamadas dan lo mismo.
+  const congelado = congelarPE(tablero());
+  let rc;
+  try { rc = descartarSinUso(congelado); } catch (error) { rc = 'lanzó ' + error.message; }
+  exactoPI(esperar, [rc.cuentas, congelado], [r.cuentas, tablero()], 'con la entrada congelada no lanza ni cambia');
+  exactoPI(esperar, [descartarSinUso(tablero()), descartarSinUso(tablero())], [r, r], 'dos llamadas dan lo mismo');
+});
+
+prueba('X.205', 'Escaneo del código nuevo: las dos regiones no tocan el DOM, el almacenamiento, el reloj ni otro componente, cada nombre se declara una vez y nada nuevo queda fuera de ellas (E11, CD266, CD291)', (esperar) => {
+  const guion = scriptPorId('app');
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sinComentarios = (texto) => texto.split('\n').filter((linea) => !/^\s*\/\//.test(linea)).join('\n');
+  const APERTURA_1 = '    // PE, Parte B, primer bloque: inicio de los ayudantes compartidos (Construction II, primer bloque; CD266 y CD291).';
+  const CIERRE_1 = '    // PE, Parte B, primer bloque: fin de los ayudantes compartidos.';
+  const APERTURA_2 = '    // PE, Parte B, primer bloque: inicio del estado de la Parte B (Construction II, primer bloque; CD260 a CD268 y CD292).';
+  const CIERRE_2 = '    // PE, Parte B, primer bloque: fin del estado de la Parte B.';
+  const region = (apertura, cierre) => guion.slice(guion.indexOf(apertura), guion.indexOf(cierre) + cierre.length);
+  const r1 = region(APERTURA_1, CIERRE_1);
+  const r2 = region(APERTURA_2, CIERRE_2);
+  const codigo1 = sinComentarios(r1);
+  const codigo2 = sinComentarios(r2);
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  // (a) La lista exacta de declaraciones de nivel superior de cada región.
+  const DECLARADAS_1 = ['normalizarTexto', 'decimalDosCifras', 'fechaDeHoy', 'tomarId', 'descartarSinUso'];
+  const DECLARADAS_2 = ['CAMPOS_FORMA_PARTE_B_PE', 'parteBVaciaPE', 'cumpleCamposFormaPE', 'esListaParteBFormaPE', 'esPeriodoFormaPE', 'esParFormaPE', 'parteBValidaPE', 'etapaActivaParteBCargadaPE', 'mayorIdentificadorParteBPE', 'normalizarParteBPE'];
+  exactoPI(esperar, [declaraciones(r1), declaraciones(r2)], [DECLARADAS_1, DECLARADAS_2], '(a) las declaraciones de nivel superior de cada región');
+  // (b) Cada nombre nuevo se declara una vez y no se declara nada nuevo fuera de las regiones.
+  DECLARADAS_1.concat(DECLARADAS_2).forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, '(b) se declara una vez: ' + nombre));
+  const fuera = declaraciones(sinBloque1PB(guion));
+  exactoPI(esperar, declaraciones(guion).filter((n) => !fuera.includes(n)), DECLARADAS_1.concat(DECLARADAS_2), '(b) lo nuevo es solo lo de las regiones');
+  exactoPI(esperar, declaraciones(guion).length - fuera.length, DECLARADAS_1.length + DECLARADAS_2.length, '(b) la cantidad de declaraciones nuevas');
+  // (c) Escaneo sin las líneas de comentario.
+  const todo = codigo1 + '\n' + codigo2;
+  ['document', 'window', 'localStorage', 'sessionStorage', 'Persistencia', 'Vista', 'Validador', 'MotorCalculo', 'MotorGraficos', 'Exportador', 'XLSX', 'Math.random', 'Intl', 'toLocale', 'toISOString', 'this', 'throw ', 'new Error', 'eval(', 'setTimeout', 'console', 'guardarEstado', 'innerHTML', 'confirm('].forEach((prohibido) => esperar(!todo.includes(prohibido), '(c) el código nuevo no contiene ' + prohibido));
+  esperar(!/(?<![.\w'"])estado(?![\w:'"])/.test(todo), '(c) el código nuevo no lee la variable global estado');
+  // (d) El reloj: la palabra Date solo dentro de fechaDeHoy y una sola llamada new Date( en todo el script.
+  const inicioFecha = codigo1.indexOf('    function fechaDeHoy(');
+  const cuerpoFecha = codigo1.slice(inicioFecha, codigo1.indexOf('\n    }', inicioFecha) + 6);
+  const sinFecha = codigo1.replace(cuerpoFecha, '') + '\n' + codigo2;
+  exactoPI(esperar, [inicioFecha >= 0, cuerpoFecha.includes('new Date()'), cuenta(sinFecha, 'Date')], [true, true, 0], '(d) la palabra Date solo aparece dentro de fechaDeHoy');
+  exactoPI(esperar, [cuenta(guion, 'new Date('), cuenta(cuerpoFecha, 'new Date(')], [1, 1], '(d) new Date( aparece una vez en todo el script y está en fechaDeHoy');
+  // (e) Quién llama a quién: lo que dicen E2 y E5, y nada más.
+  const codigoApp = sinComentarios(guion);
+  exactoPI(esperar, [cuenta(codigoApp, 'parteBVaciaPE('), cuenta(codigoApp, 'parteBValidaPE('), cuenta(codigoApp, 'normalizarParteBPE('), cuenta(codigoApp, 'peVacio(')], [3, 2, 2, 3], '(e) las llamadas a las funciones de estado de la Parte B');
+  esperar(codigoApp.includes('      return { parteA: parteAVaciaPE(), parteB: parteBVaciaPE() };'), '(e) peVacio llama a las dos funciones limpias');
+  esperar(codigoApp.includes('            if (!parteBValidaPE(pe.parteB)) pe.parteB = parteBVaciaPE();\n            else normalizarParteBPE(pe.parteB);'), '(e) cargar trata la Parte B por separado');
+  const cuerpoDe = (nombre) => { const i = codigo2.indexOf('    function ' + nombre + '('); return codigo2.slice(i, codigo2.indexOf('\n    }', i) + 6); };
+  ['peVacio(', 'parteBVaciaPE(', 'normalizarParteBPE(', 'parteAVaciaPE(', 'peValido('].forEach((llamada) => esperar(!cuerpoDe('parteBValidaPE').includes(llamada), '(e) parteBValidaPE no llama a ' + llamada));
+  ['peVacio(', 'parteBVaciaPE(', 'parteBValidaPE(', 'peValido('].forEach((llamada) => esperar(!cuerpoDe('normalizarParteBPE').includes(llamada), '(e) normalizarParteBPE no llama a ' + llamada));
+  esperar(!/\w\(/.test(cuerpoDe('parteBVaciaPE').replace('function parteBVaciaPE(', '')), '(e) parteBVaciaPE no llama a nada');
+  esperar(cuerpoDe('parteBValidaPE').includes('esObjetoFormaPE('), '(e) parteBValidaPE reutiliza esObjetoFormaPE');
+  // (f) Sin reloj: con Date que lanza, la aplicación carga y todo salvo fechaDeHoy sin argumento funciona.
+  const sinReloj = cargarAppPB({ Date: function () { throw new Error('Date no permitido en el estado ni en los ayudantes'); } });
+  exactoPI(esperar, sinReloj.parteBVaciaPE(), parteBVaciaLiteralPB(), '(f) parteBVaciaPE sin reloj');
+  exactoPI(esperar, [sinReloj.parteBValidaPE(parteBRicaPB()), sinReloj.parteBValidaPE(parteBVaciaLiteralPB()), sinReloj.parteBValidaPE(null)], [true, true, false], '(f) parteBValidaPE sin reloj');
+  const parteB = parteBRicaPB();
+  parteB.etapaActiva = 9;
+  sinReloj.normalizarParteBPE(parteB);
+  exactoPI(esperar, parteB.etapaActiva, 1, '(f) normalizarParteBPE sin reloj');
+  exactoPI(esperar, [sinReloj.normalizarTexto(' Ab '), sinReloj.decimalDosCifras(1.005), sinReloj.tomarId(1), sinReloj.descartarSinUso({}).cuentas.pares, sinReloj.fechaDeHoy(new Date(2026, 0, 15))], ['ab', '1.01', { id: 1, siguienteId: 2 }, 0, '2026-01-15'], '(f) los cinco ayudantes sin reloj');
+  exactoPI(esperar, sinReloj.estadoVacio().datos.PE, { parteA: parteAVaciaLiteralPE(), parteB: parteBVaciaLiteralPB() }, '(f) estadoVacio sin reloj');
+});
+
+prueba('X.206', 'Anclas del código, solo las inserciones del primer bloque de la Parte B sobre el código de la Parte A: las dos regiones, los cuatro fragmentos cambiados y los caracteres de lo agregado (CD293, X.192 como modelo)', (esperar) => {
+  const cuenta = (texto) => html.split(texto).length - 1;
+  const pos = (texto) => html.indexOf(texto);
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const APERTURA_1 = '    // PE, Parte B, primer bloque: inicio de los ayudantes compartidos (Construction II, primer bloque; CD266 y CD291).';
+  const CIERRE_1 = '    // PE, Parte B, primer bloque: fin de los ayudantes compartidos.';
+  const APERTURA_2 = '    // PE, Parte B, primer bloque: inicio del estado de la Parte B (Construction II, primer bloque; CD260 a CD268 y CD292).';
+  const CIERRE_2 = '    // PE, Parte B, primer bloque: fin del estado de la Parte B.';
+  const NUEVOS = [
+    '(desde el primer bloque de la Construction II de la Parte B también trae parteB)',
+    '      return { parteA: parteAVaciaPE(), parteB: parteBVaciaPE() };',
+    [
+      '          // Igual para PE: sin datos.PE (o algo que no es un objeto) se completa con peVacio(); la Parte A y la Parte B se tratan por separado. Con parteA ausente o',
+      '          // dañada solo se reemplaza parteA por la Parte A vacía; si es válida, solo se normalizan etapaActiva y siguienteId (CD57 a CD59). Con parteB ausente o',
+      '          // dañada solo se reemplaza parteB por la Parte B vacía; si es válida, solo se normalizan etapaActiva, siguienteId y los períodos actuales (CD268).',
+      '          // Las demás claves de datos.PE se conservan.'
+    ].join('\n'),
+    [
+      '          else {',
+      '            if (!peValido(pe.parteA)) pe.parteA = parteAVaciaPE();',
+      '            else normalizarParteAPE(pe.parteA);',
+      '            if (!parteBValidaPE(pe.parteB)) pe.parteB = parteBVaciaPE();',
+      '            else normalizarParteBPE(pe.parteB);',
+      '          }'
+    ].join('\n')
+  ];
+  const VIEJOS = [
+    '(la Parte B agregará parteB después)',
+    '      return { parteA: parteAVaciaPE() };',
+    [
+      '          // Igual para PE (Parte A): sin datos.PE (o algo que no es un objeto) se completa con peVacio(); con parteA ausente o dañada solo se reemplaza parteA',
+      '          // por la Parte A vacía, y las demás claves (parteB) se conservan; si parteA es válida, solo se normalizan etapaActiva y siguienteId (CD57 a CD59).'
+    ].join('\n'),
+    [
+      '          else if (!peValido(pe.parteA)) pe.parteA = parteAVaciaPE();',
+      '          else normalizarParteAPE(pe.parteA);'
+    ].join('\n')
+  ];
+  // (a) Los cuatro comentarios aparecen una vez, en su orden y en su lugar.
+  [APERTURA_1, CIERRE_1, APERTURA_2, CIERRE_2].forEach((marca) => exactoPI(esperar, cuenta(marca), 1, '(a) aparece una vez: ' + marca.slice(4, 60)));
+  esperar(pos(APERTURA_1) < pos(CIERRE_1) && pos(CIERRE_1) < pos(APERTURA_2) && pos(APERTURA_2) < pos(CIERRE_2), '(a) la región 1 va antes que la región 2');
+  esperar(pos('    function umbralPorDefecto(') < pos(APERTURA_1) && pos(CIERRE_1) < pos('    // AE: mínimo de dos variables'), '(a) la región 1 va entre umbralPorDefecto y el comentario de AE');
+  esperar(pos('    function normalizarParteAPE(') < pos(APERTURA_2) && pos(CIERRE_2) < pos('    function estadoVacio()'), '(a) la región 2 va entre normalizarParteAPE y estadoVacio');
+  [APERTURA_1, APERTURA_2].forEach((marca) => esperar(html.slice(0, pos(marca)).endsWith('    }\n\n'), '(a) antes de "' + marca.slice(4, 60) + '" hay una función cerrada y una línea en blanco'));
+  [CIERRE_1, CIERRE_2].forEach((marca) => esperar(html.slice(pos(marca) + marca.length).startsWith('\n\n') && !html.slice(pos(marca) + marca.length).startsWith('\n\n\n'), '(a) después de "' + marca.slice(4, 60) + '" hay una sola línea en blanco'));
+  const regiones = [html.slice(pos(APERTURA_1), pos(CIERRE_1) + CIERRE_1.length), html.slice(pos(APERTURA_2), pos(CIERRE_2) + CIERRE_2.length)];
+  regiones.forEach((texto, k) => esperar(!texto.includes('\n\n\n') && !/\n[ ]+\n/.test(texto), '(a) la región ' + (k + 1) + ' es contigua y sin líneas en blanco dobles'));
+  // (b) Quitando las dos regiones y restaurando los cuatro fragmentos, el código es el de la Parte A, byte por byte.
+  const viejo = sinBloque1PB(html);
+  exactoPI(esperar, [viejo.split('\n').length, Buffer.byteLength(viejo, 'utf8'), sha(viejo)], [9738, 1025087, 'e458798e8567c56c51e630ca5a59e7402c7e66184eaceef1cd1fbc044054d7f6'], '(b) sin lo nuevo el código es el de la corrida anterior');
+  // (c) La cantidad de líneas que agrega el bloque.
+  exactoPI(esperar, html.split('\n').length - viejo.split('\n').length, 277, '(c) las líneas nuevas de index.html');
+  // (d) Lo agregado no trae caracteres prohibidos, tabuladores ni espacios al final.
+  const agregado = regiones.join('\n') + '\n' + NUEVOS.join('\n');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), '(d) lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), '(d) sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  exactoPI(esperar, [cuenta('\u2212'), cuenta('\u2014')], [30, 4], '(d) el total de U+2212 y de U+2014 de index.html no cambió');
+  esperar(!html.includes('\r') && html.charCodeAt(0) !== 0xfeff, '(d) index.html sigue con LF y sin BOM');
+  // (e) Cada fragmento nuevo aparece una vez y cada uno de los viejos, ninguna.
+  NUEVOS.forEach((texto, k) => exactoPI(esperar, cuenta(texto), 1, '(e) el fragmento nuevo ' + (k + 1) + ' aparece una vez'));
+  VIEJOS.forEach((texto, k) => exactoPI(esperar, cuenta(texto), 0, '(e) el fragmento viejo ' + (k + 1) + ' ya no aparece'));
+  // (f) sinParteBPE es hoy sinBloque1PB, y sinBloque14PE la llama primero.
+  exactoPI(esperar, sha(sinParteBPE(html)), sha(sinBloque1PB(html)), '(f) sinParteBPE es hoy igual a sinBloque1PB');
+  exactoPI(esperar, sinBloque14PE.toString().split('\n').slice(0, 2), ['function sinBloque14PE(texto) {', '  let t = sinParteBPE(texto);'], '(f) sinBloque14PE llama primero a sinParteBPE');
+  exactoPI(esperar, sha(sinBloque14PE(html)), sha(sinBloque14PE(viejo)), '(f) el código de la Parte A que fijan X.183 y X.192 no depende de lo nuevo');
 });
 
 // ---------------------------------------------------------------------------

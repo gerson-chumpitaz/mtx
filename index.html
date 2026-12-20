@@ -963,6 +963,135 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return typeof color === 'string' && Object.prototype.hasOwnProperty.call(UMBRALES_POR_DEFECTO_PE, color) ? UMBRALES_POR_DEFECTO_PE[color] : null;
     }
 
+    // PE, Parte B, primer bloque: inicio de los ayudantes compartidos (Construction II, primer bloque; CD266 y CD291).
+    // Cinco funciones sueltas y puras que ningún objeto posee, como quitarElemento: sin DOM, sin almacenamiento, sin aleatoriedad, sin la variable global estado y
+    // sin llamar a ningún componente. Las llaman normalizarTexto y decimalDosCifras, el Validador y el Motor de Cálculo; fechaDeHoy, solo la Vista (es la única
+    // función de la Parte B que puede leer el reloj, y solo cuando no recibe la fecha); tomarId, el Motor de Cálculo y la Vista; descartarSinUso, el Motor de
+    // Cálculo. Ninguna modifica lo que recibe, ninguna lanza y todas recorren con un for de índice, de modo que un hueco de un arreglo cuenta como un elemento
+    // que no es un objeto.
+
+    // normalizarTexto: el texto sin espacios en los bordes y en minúsculas, para comparar elementos de la Parte B (PB21). No quita tildes ni toca los espacios
+    // interiores. Si no recibe un texto devuelve la cadena vacía.
+    function normalizarTexto(texto) {
+      return typeof texto === 'string' ? texto.trim().toLowerCase() : '';
+    }
+
+    // decimalDosCifras: el número como texto con punto decimal, exactamente dos decimales y sin separador de miles. Parte de la representación decimal más
+    // corta del número (la de String), la expande si viene con exponente y redondea la mitad alejándose del cero con aritmética sobre los dígitos: con toFixed
+    // saldría "1.00" para 1.005, porque redondea el valor binario. Un resultado que redondea a cero sale "0.00", sin signo menos. Si no recibe un número
+    // finito devuelve la cadena vacía.
+    function decimalDosCifras(numero) {
+      if (typeof numero !== 'number' || !Number.isFinite(numero)) return '';
+      let texto = String(numero);
+      const negativo = texto.charAt(0) === '-';
+      if (negativo) texto = texto.slice(1);
+      const marcaExponente = texto.indexOf('e');
+      const exponente = marcaExponente >= 0 ? Number(texto.slice(marcaExponente + 1)) : 0;
+      const mantisa = marcaExponente >= 0 ? texto.slice(0, marcaExponente) : texto;
+      const marcaPunto = mantisa.indexOf('.');
+      let enteros = marcaPunto >= 0 ? mantisa.slice(0, marcaPunto) : mantisa;
+      let decimales = marcaPunto >= 0 ? mantisa.slice(marcaPunto + 1) : '';
+      if (exponente > 0) {
+        decimales = decimales.padEnd(exponente, '0');
+        enteros += decimales.slice(0, exponente);
+        decimales = decimales.slice(exponente);
+      } else if (exponente < 0) {
+        enteros = enteros.padStart(-exponente, '0');
+        decimales = enteros.slice(enteros.length + exponente) + decimales;
+        enteros = enteros.slice(0, enteros.length + exponente);
+      }
+      if (enteros === '') enteros = '0';
+      const digitos = (enteros + decimales.slice(0, 2).padEnd(2, '0')).split('');
+      if (decimales.charAt(2) >= '5') {
+        let k = digitos.length - 1;
+        while (k >= 0 && digitos[k] === '9') {
+          digitos[k] = '0';
+          k--;
+        }
+        if (k < 0) digitos.unshift('1');
+        else digitos[k] = String(Number(digitos[k]) + 1);
+      }
+      const cifras = digitos.join('');
+      const esCero = !/[1-9]/.test(cifras);
+      return (negativo && !esCero ? '-' : '') + cifras.slice(0, cifras.length - 2) + '.' + cifras.slice(cifras.length - 2);
+    }
+
+    // fechaDeHoy: la fecha de calendario del equipo como AAAA-MM-DD, con el año de cuatro cifras y el mes y el día de dos. Sin argumento lee el reloj (es la
+    // única lectura del reloj de todo este código); con argumento exige una fecha con tiempo finito, que reconoce con Object.prototype.toString y no con
+    // instanceof, porque una fecha creada en otro contexto de ejecución no es instancia de esta clase. Si lo que recibe no es una fecha válida devuelve la
+    // cadena vacía. No usa Intl, toLocale ni toISOString: solo los campos de calendario locales.
+    function fechaDeHoy(ahora) {
+      const fecha = ahora === undefined ? new Date() : ahora;
+      if (Object.prototype.toString.call(fecha) !== '[object Date]' || typeof fecha.getTime !== 'function' || !Number.isFinite(fecha.getTime())) return '';
+      const dos = (numero) => String(numero).padStart(2, '0');
+      return String(fecha.getFullYear()).padStart(4, '0') + '-' + dos(fecha.getMonth() + 1) + '-' + dos(fecha.getDate());
+    }
+
+    // tomarId: { id, siguienteId } con id igual al contador y siguienteId igual al contador más 1, o null si el contador no es un entero mayor o igual que 1
+    // cuyo sucesor sea un entero seguro. No modifica nada: quien la llama guarda el contador nuevo.
+    function tomarId(contador) {
+      if (!Number.isInteger(contador) || contador < 1 || !Number.isSafeInteger(contador + 1)) return null;
+      return { id: contador, siguienteId: contador + 1 };
+    }
+
+    // descartarSinUso: quita del tablero lo que ninguna línea usa y devuelve { tablero, cuentas }. Un indicador, un inductor o una iniciativa se usa si alguna
+    // línea lo nombra en su campo del mismo nombre; un par se usa si alguna línea tiene a la vez su objetivo y su indicador; la ficha de un objetivo se usa si
+    // alguna línea lo tiene (una línea cuyo objetivo está oculto sigue usando todo: la función no sabe de visibilidad). El tablero que devuelve es un objeto
+    // nuevo con las demás claves del recibido en su orden: una lista sin cambios es la misma referencia y una con cambios es un arreglo nuevo con los mismos
+    // elementos. Una lista ausente o que no es un arreglo se trata como vacía y no se agrega al resultado, y un elemento que no es un objeto no usa ni es usado.
+    // La lista lineas nunca se modifica. Las cuentas suman los períodos de los pares descartados (periodos que no es un arreglo suma 0).
+    function descartarSinUso(tablero) {
+      const origen = tablero !== null && typeof tablero === 'object' && !Array.isArray(tablero) ? tablero : {};
+      const esObjeto = (valor) => valor !== null && typeof valor === 'object';
+      const lineas = Array.isArray(origen.lineas) ? origen.lineas : [];
+      const usados = { indicador: new Set(), inductor: new Set(), iniciativa: new Set(), objetivo: new Set() };
+      const combinaciones = new Map();
+      for (let i = 0; i < lineas.length; i++) {
+        const linea = lineas[i];
+        if (!esObjeto(linea)) continue;
+        usados.indicador.add(linea.indicador);
+        usados.inductor.add(linea.inductor);
+        usados.iniciativa.add(linea.iniciativa);
+        usados.objetivo.add(linea.objetivo);
+        if (!combinaciones.has(linea.objetivo)) combinaciones.set(linea.objetivo, new Set());
+        combinaciones.get(linea.objetivo).add(linea.indicador);
+      }
+      const usa = {
+        indicadores: (elemento) => usados.indicador.has(elemento.id),
+        inductores: (elemento) => usados.inductor.has(elemento.id),
+        iniciativas: (elemento) => usados.iniciativa.has(elemento.id),
+        fichasObjetivo: (elemento) => usados.objetivo.has(elemento.objetivo),
+        pares: (elemento) => combinaciones.has(elemento.objetivo) && combinaciones.get(elemento.objetivo).has(elemento.indicador)
+      };
+      const cuentas = { indicadores: 0, inductores: 0, iniciativas: 0, fichasObjetivo: 0, pares: 0, periodos: 0 };
+      const resultado = {};
+      const llaves = Object.keys(origen);
+      for (let k = 0; k < llaves.length; k++) {
+        const llave = llaves[k];
+        const valor = origen[llave];
+        if (llave === 'lineas') {
+          if (Array.isArray(valor)) resultado[llave] = valor;
+        } else if (Object.prototype.hasOwnProperty.call(usa, llave)) {
+          if (!Array.isArray(valor)) continue;
+          const quedan = [];
+          for (let i = 0; i < valor.length; i++) {
+            const elemento = valor[i];
+            if (esObjeto(elemento) && usa[llave](elemento)) {
+              quedan.push(elemento);
+            } else {
+              cuentas[llave]++;
+              if (llave === 'pares' && esObjeto(elemento) && Array.isArray(elemento.periodos)) cuentas.periodos += elemento.periodos.length;
+            }
+          }
+          resultado[llave] = quedan.length === valor.length ? valor : quedan;
+        } else {
+          resultado[llave] = valor;
+        }
+      }
+      return { tablero: resultado, cuentas };
+    }
+    // PE, Parte B, primer bloque: fin de los ayudantes compartidos.
+
     // AE: mínimo de dos variables, matriz cuadrada y calificaciones enteras de 0 a 4. La diagonal no cuenta como campo vacío
     // (validar solo le pasa a validarCamposVacios las celdas fuera de la diagonal).
     // [VERIFICAR] Elaboration I del Módulo 2: si una calificación con decimales (por ejemplo 2.5) se rechaza. Aquí sí, como en EFI, EFE y MPC.
@@ -2488,7 +2617,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
 
     // PE, Parte A: estado limpio, comprobación de forma y ayudantes de Persistencia.cargar (Construction II, quinto bloque; CD55 a CD59). parteAVaciaPE
-    // devuelve la Parte A limpia con objetos nuevos en cada llamada, y peVacio la envuelve como datos.PE (la Parte B agregará parteB después). peValido
+    // devuelve la Parte A limpia con objetos nuevos en cada llamada, y peVacio la envuelve como datos.PE (desde el primer bloque de la Construction II de la Parte B también trae parteB). peValido
     // revisa solo la forma, como piValido, y nunca rangos, referencias ni unicidad de identificadores (CD56): así los datos fuera de rango y las marcas a
     // elementos que no existen se conservan (PA.20, PA.35). etapaActiva no se revisa ahí: la normaliza cargar (CD58). Los ayudantes de cargar calculan
     // la etapaActiva válida (un entero de 1 a 11) y el siguienteId (mayor que todo identificador, CD59). Son funciones puras: recorren con un for de
@@ -2524,7 +2653,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
 
     function peVacio() {
-      return { parteA: parteAVaciaPE() };
+      return { parteA: parteAVaciaPE(), parteB: parteBVaciaPE() };
     }
 
     // PE: un objeto de forma: no es null ni un arreglo.
@@ -2670,6 +2799,148 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (!(Number.isInteger(parteA.siguienteId) && parteA.siguienteId > mayor)) parteA.siguienteId = mayor + 1;
     }
 
+    // PE, Parte B, primer bloque: inicio del estado de la Parte B (Construction II, primer bloque; CD260 a CD268 y CD292).
+    // parteBVaciaPE devuelve la Parte B limpia con objetos nuevos en cada llamada (CD268), y peVacio la envuelve junto a la Parte A. parteBValidaPE revisa solo
+    // la forma de datos.PE.parteB, como peValido (CD292): que sea un objeto con siguienteId numérico y con diez listas, cada una un arreglo sin huecos de
+    // objetos con los campos que fija la forma del estado guardado. Nunca mira rangos, referencias ni unicidad (un identificador repetido, un actual fuera de la
+    // lista o una perspectiva que ya no existe se conservan) y no revisa etapaActiva: la normaliza cargar. Los ayudantes de forma reutilizan esObjetoFormaPE y
+    // recorren con un for de índice, de modo que un hueco de un arreglo cuenta como un elemento que no es un objeto. normalizarParteBPE normaliza el objeto que
+    // recibe de Persistencia.cargar y no descarta nada más. Ninguna de estas funciones llama a otra de este grupo ni a otro componente.
+
+    // Los campos de cada lista según CD292 y la forma del estado guardado. 'numero' y 'texto' piden ese tipo; 'numeroONulo' y 'textoONulo' admiten además null.
+    // Un campo que falta no cumple ninguno de los cuatro (undefined no vale, como en la Parte A).
+    const CAMPOS_FORMA_PARTE_B_PE = Object.freeze({
+      perspectivas: Object.freeze({ id: 'numero', texto: 'texto' }),
+      seguimientos: Object.freeze({ origen: 'texto', id: 'numero', perspectiva: 'numeroONulo', texto: 'texto' }),
+      grupos: Object.freeze({ id: 'numero', texto: 'texto', perspectiva: 'numero' }),
+      extremo: Object.freeze({ tipo: 'texto', id: 'numero', punto: 'numero' }),
+      lineas: Object.freeze({ objetivo: 'numero', indicador: 'numero', inductor: 'numero', iniciativa: 'numero' }),
+      indicadores: Object.freeze({ id: 'numero', texto: 'texto' }),
+      fichaIndicador: Object.freeze({
+        definicion: 'texto', tipo: 'textoONulo', responsable: 'texto', formula: 'texto', fuente: 'texto', frecuencia: 'texto', unidad: 'texto',
+        lineaBase: 'numeroONulo', fechaLineaBase: 'textoONulo'
+      }),
+      inductores: Object.freeze({ id: 'numero', texto: 'texto' }),
+      iniciativas: Object.freeze({ id: 'numero', texto: 'texto' }),
+      fichaIniciativa: Object.freeze({ porQue: 'texto', donde: 'texto', cuando: 'texto', quien: 'texto', como: 'texto', costo: 'texto' }),
+      fichasObjetivo: Object.freeze({ objetivo: 'numero', definicion: 'texto', conceptualizacion: 'texto', responsables: 'texto' }),
+      pares: Object.freeze({ objetivo: 'numero', indicador: 'numero', actual: 'numeroONulo' })
+    });
+
+    function parteBVaciaPE() {
+      return {
+        siguienteId: 1,
+        etapaActiva: 1,
+        perspectivas: [],
+        seguimientos: [],
+        grupos: [],
+        relaciones: [],
+        lineas: [],
+        indicadores: [],
+        inductores: [],
+        iniciativas: [],
+        fichasObjetivo: [],
+        pares: []
+      };
+    }
+
+    // PE, Parte B: un objeto de forma cuyos campos cumplen el tipo que dice la tabla de campos que recibe.
+    function cumpleCamposFormaPE(objeto, campos) {
+      const nombres = Object.keys(campos);
+      for (let c = 0; c < nombres.length; c++) {
+        const valor = objeto[nombres[c]];
+        const tipo = campos[nombres[c]];
+        if (tipo === 'numero' && typeof valor !== 'number') return false;
+        if (tipo === 'texto' && typeof valor !== 'string') return false;
+        if (tipo === 'numeroONulo' && valor !== null && typeof valor !== 'number') return false;
+        if (tipo === 'textoONulo' && valor !== null && typeof valor !== 'string') return false;
+      }
+      return true;
+    }
+
+    // PE, Parte B: una lista de la Parte B: un arreglo sin huecos de objetos que cumplen los campos y, si se pide, también la comprobación propia de la lista.
+    function esListaParteBFormaPE(lista, campos, comprobacionPropia) {
+      if (!Array.isArray(lista)) return false;
+      for (let i = 0; i < lista.length; i++) {
+        const elemento = lista[i];
+        if (!esObjetoFormaPE(elemento) || !cumpleCamposFormaPE(elemento, campos)) return false;
+        if (comprobacionPropia !== undefined && !comprobacionPropia(elemento)) return false;
+      }
+      return true;
+    }
+
+    // PE, Parte B: un período guardado: un arreglo de cinco posiciones, con número o null en las cuatro primeras y texto o null en la quinta.
+    function esPeriodoFormaPE(periodo) {
+      if (!Array.isArray(periodo) || periodo.length !== 5) return false;
+      for (let k = 0; k < 4; k++) {
+        if (periodo[k] !== null && typeof periodo[k] !== 'number') return false;
+      }
+      return periodo[4] === null || typeof periodo[4] === 'string';
+    }
+
+    // PE, Parte B: la lista de períodos de un par: un arreglo sin huecos de períodos.
+    function esParFormaPE(par) {
+      if (!Array.isArray(par.periodos)) return false;
+      for (let p = 0; p < par.periodos.length; p++) {
+        if (!esPeriodoFormaPE(par.periodos[p])) return false;
+      }
+      return true;
+    }
+
+    // PE, cargar: revisa solo la forma de datos.PE.parteB (CD292). Devuelve true o false, nunca lanza y no modifica nada.
+    function parteBValidaPE(parteB) {
+      if (!esObjetoFormaPE(parteB) || typeof parteB.siguienteId !== 'number') return false;
+      const campos = CAMPOS_FORMA_PARTE_B_PE;
+      const conExtremos = (relacion) => esObjetoFormaPE(relacion.causa) && cumpleCamposFormaPE(relacion.causa, campos.extremo) &&
+        esObjetoFormaPE(relacion.efecto) && cumpleCamposFormaPE(relacion.efecto, campos.extremo);
+      const conFichaDeIndicador = (indicador) => esObjetoFormaPE(indicador.ficha) && cumpleCamposFormaPE(indicador.ficha, campos.fichaIndicador);
+      const conFichaDeIniciativa = (iniciativa) => esObjetoFormaPE(iniciativa.ficha) && cumpleCamposFormaPE(iniciativa.ficha, campos.fichaIniciativa);
+      return esListaParteBFormaPE(parteB.perspectivas, campos.perspectivas) &&
+        esListaParteBFormaPE(parteB.seguimientos, campos.seguimientos) &&
+        esListaParteBFormaPE(parteB.grupos, campos.grupos) &&
+        esListaParteBFormaPE(parteB.relaciones, {}, conExtremos) &&
+        esListaParteBFormaPE(parteB.lineas, campos.lineas) &&
+        esListaParteBFormaPE(parteB.indicadores, campos.indicadores, conFichaDeIndicador) &&
+        esListaParteBFormaPE(parteB.inductores, campos.inductores) &&
+        esListaParteBFormaPE(parteB.iniciativas, campos.iniciativas, conFichaDeIniciativa) &&
+        esListaParteBFormaPE(parteB.fichasObjetivo, campos.fichasObjetivo) &&
+        esListaParteBFormaPE(parteB.pares, campos.pares, esParFormaPE);
+    }
+
+    // PE, cargar: etapaActiva de la Parte B es válida si es un entero de 1 a 6; si no (o si falta), pasa a 1 (CD259, CD268).
+    function etapaActivaParteBCargadaPE(valor) {
+      return Number.isInteger(valor) && valor >= 1 && valor <= 6 ? valor : 1;
+    }
+
+    // PE, cargar: el mayor identificador de la Parte B, o 0 si no hay ninguno. Cuenta el id de los elementos de perspectivas, grupos, indicadores, inductores e
+    // iniciativas (los seguimientos, las relaciones, las líneas, las fichas de objetivo y los pares nombran identificadores de la Parte A o de esas listas, no
+    // los crean), y solo los enteros positivos cuyo sucesor es un entero seguro, como mayorIdentificadorPE. Supone que parteBValidaPE(parteB) es true.
+    function mayorIdentificadorParteBPE(parteB) {
+      let mayor = 0;
+      const listas = [parteB.perspectivas, parteB.grupos, parteB.indicadores, parteB.inductores, parteB.iniciativas];
+      for (let l = 0; l < listas.length; l++) {
+        for (let i = 0; i < listas[l].length; i++) {
+          const numero = listas[l][i].id;
+          if (Number.isInteger(numero) && numero >= 1 && Number.isSafeInteger(numero + 1) && numero > mayor) mayor = numero;
+        }
+      }
+      return mayor;
+    }
+
+    // PE, cargar: normaliza del objeto que recibe, que ya cumple parteBValidaPE, solo etapaActiva, siguienteId y el actual de cada par, y no descarta nada más
+    // (CD268). Un siguienteId que es un entero mayor que el mayor identificador se conserva; si no, pasa al mayor más 1. Un actual que no es un entero entre 1 y
+    // la cantidad de períodos del par pasa a null.
+    function normalizarParteBPE(parteB) {
+      parteB.etapaActiva = etapaActivaParteBCargadaPE(parteB.etapaActiva);
+      const mayor = mayorIdentificadorParteBPE(parteB);
+      if (!(Number.isInteger(parteB.siguienteId) && parteB.siguienteId > mayor)) parteB.siguienteId = mayor + 1;
+      for (let p = 0; p < parteB.pares.length; p++) {
+        const par = parteB.pares[p];
+        if (!(Number.isInteger(par.actual) && par.actual >= 1 && par.actual <= par.periodos.length)) par.actual = null;
+      }
+    }
+    // PE, Parte B, primer bloque: fin del estado de la Parte B.
+
     function estadoVacio() {
       const dos = (fabrica) => [fabrica(), fabrica()];
       return {
@@ -2742,12 +3013,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           // Igual para PI: sin datos.PI (o dañado) se completa con piVacio(); si es válido, iniciativaElegida pasa a null cuando no apunta a una iniciativa con descripción.
           if (!piValido(estado.datos.PI)) estado.datos.PI = piVacio();
           else if (!iniciativaElegidaValida(estado.datos.PI)) estado.datos.PI.iniciativaElegida = null;
-          // Igual para PE (Parte A): sin datos.PE (o algo que no es un objeto) se completa con peVacio(); con parteA ausente o dañada solo se reemplaza parteA
-          // por la Parte A vacía, y las demás claves (parteB) se conservan; si parteA es válida, solo se normalizan etapaActiva y siguienteId (CD57 a CD59).
+          // Igual para PE: sin datos.PE (o algo que no es un objeto) se completa con peVacio(); la Parte A y la Parte B se tratan por separado. Con parteA ausente o
+          // dañada solo se reemplaza parteA por la Parte A vacía; si es válida, solo se normalizan etapaActiva y siguienteId (CD57 a CD59). Con parteB ausente o
+          // dañada solo se reemplaza parteB por la Parte B vacía; si es válida, solo se normalizan etapaActiva, siguienteId y los períodos actuales (CD268).
+          // Las demás claves de datos.PE se conservan.
           const pe = estado.datos.PE;
           if (!esObjetoFormaPE(pe)) estado.datos.PE = peVacio();
-          else if (!peValido(pe.parteA)) pe.parteA = parteAVaciaPE();
-          else normalizarParteAPE(pe.parteA);
+          else {
+            if (!peValido(pe.parteA)) pe.parteA = parteAVaciaPE();
+            else normalizarParteAPE(pe.parteA);
+            if (!parteBValidaPE(pe.parteB)) pe.parteB = parteBVaciaPE();
+            else normalizarParteBPE(pe.parteB);
+          }
           return estado;
         } catch (error) {
           return estadoVacio();    // vacío, corrupto o inaccesible
