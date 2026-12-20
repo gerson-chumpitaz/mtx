@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada abiertos como límites conocidos. El repositorio tiene seis commits locales sin publicar, el del registro de la publicación del requisito, los de las dos corridas de la Elaboration II de la Parte A y los tres de la Construction I de la Parte A (la primera corrida y los dos de la segunda, el de los stubs y el de la sincronización), y el sitio sirve el contenido de c9edbe6. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A tiene registradas la Inception, la Elaboration I en dos corridas, la Elaboration II en dos corridas y la Construction I en dos corridas, y sigue la Construction II; la Parte B no ha empezado.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. Con esa Transition hay 19 commits locales sin publicar respecto de la referencia local de origin/master (6116608), que son los 14 de la Construction II, los 4 de la Construction III y el de la Transition; el push está pendiente de la autorización del juez, y el sitio se verificó por última vez con el contenido de c9edbe6. La Parte B no ha empezado.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -15751,3 +15751,224 @@ Las filas de esa tabla que dependen de D-PE2 o de las otras nueve matrices no se
 4. **Los anchos se leyeron con openpyxl.** Excel no se usó para medir el ancho de cada columna.
 5. **Excel guardó solo uno de los archivos de trabajo.** El de CP-255 quedó con otro contenido en disco tras cerrarse Excel (guardado automático). Es un archivo de trabajo fuera del repositorio y no es evidencia; los otros dos no cambiaron.
 6. **Siguen vigentes los demás puntos del Tercer bloque y los de fases anteriores**, incluidos los tres hallazgos del Segundo bloque (CD190), que pasan a la lista consolidada de la Transition.
+
+## Transition del Módulo 5, Parte A: Plan Estratégico (PE-BSC)
+
+Objetivo de la fase: dejar la Parte A de PE-BSC lista para publicarse, registrar quién verificó qué y con qué límites, consolidar en una sola lista los puntos [VERIFICAR] que siguen abiertos y dejar el documento listo para que el juez autorice el push. Esta sección registra el estado al 2026-12-19. No registra el push ni la verificación del sitio publicado, que ocurren después y se anotarán en una parte 7 cuando ocurran. La fase no cambia `index.html` ni `tests/`: solo agrega esta sección y actualiza la línea 3 de este documento. El plan de esta fase y sus decisiones CD197 a CD204 los aprobó el estudiante, dueño del proyecto, el 2026-12-19; aquí se registran con su razón y no se discuten.
+
+### Decisiones de esta fase (CD197 a CD204)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué es esta Transition y en cuántos pasos se hace? | **CD197.** tres pasos: un commit con esta sección y la línea 3; el push de todos los commits locales, que el juez autoriza con una referencia explícita y el estudiante ejecuta en PowerShell; y un commit con el registro de la publicación y de la verificación del sitio, que sale con el próximo push. Razón: es el precedente de la Transition del requisito de formato de las exportaciones, cuyas partes 1 a 7 se escribieron antes del push y cuya parte 8 se escribió después. |
+| ¿Qué contiene la sección? | **CD198.** seis partes: el estado de la publicación, el resultado de la verificación de la Parte A, el resumen del código, la lista consolidada de puntos [VERIFICAR], la Reflexión de cinco preguntas en blanco para que el estudiante la responda a mano y los pasos que quedan. |
+| ¿Cómo es la lista consolidada? | **CD199.** completa y dentro de esta sección, compilada por el juez leyendo cada sección donde se abrió o se cerró cada punto, y sin editar la lista del Módulo 1, que está fechada al 2026-10-05. Se agrupa en puntos para el profesor, contrastes con el libro, puntos de diseño que decide el estudiante, límites de la verificación y puntos transversales. Lo cerrado se excluye con su razón. Esto se aparta del Módulo 4, que sí actualizó la lista del Módulo 1. Razón: una lista con dos fechas dentro de un mismo cuadro es menos fiable que una lista nueva con su fecha. |
+| ¿Se corrige algo antes de publicar? | **CD200.** no. Los tres hallazgos del Segundo bloque de la Construction III (el cursor que se pierde tras un botón, la Parte A dañada que se descarta sin aviso y el guion común en los pesos negativos) pasan a la lista como límites conocidos. Razón: corregirlos exige código, pruebas y reescribir el ancla de X.192, y el segundo está ligado al punto 17, que se decide una sola vez después de la Parte B. El estudiante puede pedir corregir alguno antes del push. |
+| ¿Qué pasa con la línea 3? | **CD201.** se reescribe completa con el estado real y dice que el push está pendiente. El commit del paso 3 la actualiza una vez hecho el push. |
+| ¿Qué se comprueba antes del push? | **CD202.** sobre el rango entre la referencia local de `origin/master` y HEAD, el juez repite el escaneo de palabras reservadas del proyecto, el autor, los archivos tocados (solo `VUP.md`, `index.html` y `tests/elaboration1.test.js`) y los hashes. El estudiante pega la salida de `git ls-remote origin refs/heads/master` para confirmar que el push es un avance rápido. El juez da el comando exacto con el hash completo y Claude Code no ejecuta nada de red. |
+| ¿Qué se comprueba después del push? | **CD203.** tras unos 60 segundos, el juez descarga `index.html` y `VUP.md` del sitio y compara tamaño y SHA-256 con `git show`; carga el caso D-PE1 y hace una exportación real de `Mtx-PE.xlsx` desde la dirección publicada, lo que las Transition anteriores no cubrieron; y restaura el estado guardado del navegador al terminar. El estudiante ejecuta `gh api repos/gerson-chumpitaz/mtx/pages/builds/latest` en PowerShell, solo de lectura, y pega la respuesta. |
+| ¿Qué queda sin cubrir al cerrar? | **CD204.** Edge (CP-262), Firefox (CP-263), Chrome real en una ventana de Windows, el aspecto del selector de calendario y de los diálogos del navegador, la comodidad de uso con el máximo de elementos (CP-258 a CP-261), la Reflexión de la Parte A y la Parte B completa. Todo queda escrito como límite conocido. |
+
+### 1. Estado de la publicación
+
+Según el juez, el 2026-12-19 `git rev-parse origin/master` da `61166080cd0fba6794187baf2c8217c8f345ad19` (6116608) y `git rev-list --count origin/master..HEAD` da 18 antes del commit que agrega esta sección; Claude Code lo comprueba al empezar su trabajo. No se ejecutó `git fetch` ni `git ls-remote`, así que ese hash es la referencia local y no se ha confirmado contra el repositorio remoto [VERIFICAR]. El commit 6116608 es el de la sincronización de la segunda corrida de la Construction I de la Parte A. La línea 3 de este documento decía que ese commit y otros cinco estaban sin publicar; la referencia local indica que ya figuran en `origin/master`, de modo que esa línea estaba desactualizada [VERIFICAR hasta que el estudiante pegue la salida de `git ls-remote`]. El sitio sirvió por última vez el contenido de c9edbe6 según la verificación del requisito de formato; qué sirve hoy no se verificó.
+
+Los 18 commits sin publicar, del más antiguo al más nuevo, con los asuntos copiados de `git log`. El commit que agrega esta sección es el decimonoveno. El push está pendiente de la autorización del juez y esta fase no lo hizo.
+
+| Commit | Asunto |
+|---|---|
+| ca51b70 | Construction II (Modulo 5, Parte A), commit 1 de 13: Motor de evaluacion (ladoDelCorte, umbralPorDefecto, calcularEvaluacion, calcularSemaforo, prorratear, usarPromedios) y pruebas PA.3 a PA.12, PA.14 a PA.17, PA.19 a PA.21 del Motor |
+| 9fa20cd | Construction II (Modulo 5, Parte A), commit 2 de 13: Motor de diagnostico (calcularVariables, calcularFLOR) y pruebas PA.13, PA.23 y PA.24 del Motor |
+| 3e1355c | Construction II (Modulo 5, Parte A), commit 3 de 13: Motor de la Historia 3 (calcularValidacion, calcularFinales, calcularEstadoFinal) y pruebas PA.26 a PA.30, PA.32 y PA.33 del Motor |
+| d2032d7 | Construction II (Modulo 5, Parte A), commit 4 de 13: Validador (campo umbral de validarEntrada y listarAdvertencias) y pruebas PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35 del Validador |
+| 4483c14 | Construction II (Modulo 5, Parte A), commit 5 de 13: Estado (peVacio, peValido, cargar, quitarElemento y puerta minima de PE) y pruebas PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38 del Estado |
+| 76b99c7 | Construction II (Modulo 5, Parte A), commit 6 de 14: recorrido de las once etapas, estado de cada etapa y evaluarPE (CD66 a CD75) |
+| bb6bc28 | Construction II (Modulo 5, Parte A), commit 7 de 14: pantallas A1 y A2 y fecha de fundacion (CD76 a CD85) |
+| 1954f8e | Construction II (Modulo 5, Parte A), commit 8 de 14: pantallas de Mision y Vision y semaforo (CD86 a CD95) |
+| c8bf0f4 | Construction II (Modulo 5, Parte A), commit 9 de 14: pantallas de Valores, EFI y EFE y Resumen de variables (CD96 a CD105) |
+| fe8561b | Construction II (Modulo 5, Parte A), commit 10 de 14: panel de votacion y Usar promedios (CD106 a CD115) |
+| cb13b2b | Construction II (Modulo 5, Parte A), commit 11 de 14: lista de objetivos estrategicos y Analisis FLOR (CD116 a CD125) |
+| 5fd672a | Construction II (Modulo 5, Parte A), commit 12 de 14: ADN, validacion, alineamiento y SI o NO (CD126 a CD139) |
+| dac4507 | Construction II (Modulo 5, Parte A), commit 13 de 14: los objetivos finales, su alineamiento con los generales y la hoja final |
+| 728cea0 | Construction II (Modulo 5, Parte A), commit 14 de 14: el Exportador de la Parte A |
+| 2b612b2 | Construction III (Modulo 5, Parte A), bloque 1: el cierre de los huecos de cobertura de los bloques 13 y 14 |
+| 646d963 | Construction III (Modulo 5, Parte A), bloque 2: el plan de pruebas manual de la Parte A |
+| f1761ce | Construction III (Modulo 5, Parte A), bloque 3: la ejecucion del plan por el juez y la medicion de la capacidad |
+| 4c99d20 | Construction III (Modulo 5, Parte A), registro de la ejecucion en Excel (CP-250 a CP-255) |
+
+### 2. Resultado de la verificación de la Parte A
+
+Cada dato lleva su fuente. Lo que ejecutó el juez se escribe como observado por el juez. Las casillas "¿Pasó?" las marca una persona, y esa regla se sigue en el cuadro de abajo.
+
+| Qué | Quién y cómo | Resultado |
+|---|---|---|
+| Pruebas automáticas | El juez, con `node tests/elaboration1.test.js` en una copia limpia con el `VUP.md` del commit 4c99d20 | 317 de 317 comprobaciones correctas, con X.1 en verde. |
+| Cobertura de los bloques 13 y 14 | Construction III, bloque 1 (commit 2b612b2), con pruebas y sin cambiar la aplicación (CD167) | Cerrado según ese bloque; el juez verificó el commit. |
+| Plan de pruebas manual | Construction III, bloque 2 (commit 646d963): 69 casos, CP-195 a CP-263 | Escrito y aceptado por el juez; su ejecución es la de las filas siguientes. |
+| Ejecución en un navegador | El juez, en Chromium 158.0.8127.88 controlado por Playwright, sobre una copia byte a byte del `index.html` de HEAD (bloque 3, commit f1761ce) | Los 69 casos reproducen el resultado esperado: 360 textos entre comillas y 112 cifras con dos decimales comparados, sin errores de JavaScript. Las casillas "¿Pasó?" quedan en blanco porque no las ejecutó una persona. |
+| Excel de escritorio, CP-250 a CP-255 | El juez, en Excel de Microsoft 365 en el equipo del estudiante (versión exacta no registrada), sobre tres archivos `Mtx-PE.xlsx` que la aplicación generó en el Chromium del juez (commit 4c99d20) | Coinciden con el plan. El estudiante revisó el informe del juez y marcó Sí en los seis casos (CD195); no consta que abriera los archivos. |
+| Capacidad del almacenamiento | El juez, en Chromium 158 (bloque 3) | El límite de `mtx.estado` es de 5 242 870 caracteres. PI en su máximo, la Parte A en su máximo y otras nueve matrices en un tamaño de referencia suman 4 733 428 caracteres (90,3 %), con un margen de 509 442 (9,7 %); el aviso de guardado fallido funciona con la Parte A. El punto 28 queda resuelto para Chromium. |
+| Tiempos con la suma máxima | El juez, una sola corrida (bloque 3) | Recarga de 322 ms, cambio de etapa de 81,6 ms, una letra en A6 de 57,5 ms y exportación de 114 ms. Sirven como orden de magnitud; ningún criterio de tiempo se acordó con el profesor. |
+| No ejecutado | Nadie | CP-262 (Edge, inferido de Chromium), CP-263 (Firefox, límite conocido), una ventana de Chrome real en Windows, el aspecto del selector de calendario y de los diálogos, y lo que la persona percibe en CP-258 a CP-261. |
+
+Las casillas "¿Pasó?" del plan de la Parte A: están marcadas Sí las de CP-250 a CP-255, por el estudiante, a partir del informe del juez. Las 63 restantes están en blanco; de ellas, 61 las ejecutó el juez en Chromium y CP-262 y CP-263 no se ejecutaron en Edge ni en Firefox. Ningún caso del plan ha sido ejecutado por una persona de punta a punta.
+
+Los tres hallazgos del Segundo bloque de la Construction III siguen sin corregir (CD190 y CD200): el cursor se pierde después de un botón (CP-247), una Parte A dañada se descarta sin avisar (CP-246) y el signo menos de "Los pesos suman -0.30 y no 1." es el guion común (CP-245). Pasan a la lista de la parte 4.
+
+### 3. Resumen del código de la Parte A
+
+El código de la Parte A está en `index.html` junto al de las otras diez matrices y comparte con ellas la clave de almacenamiento `mtx.estado`; su estado vive en `estado.datos.PE.parteA`. Solo PI y PE tienen máximos de elementos en el código (la Parte A: 50 objetivos generales, 10 criterios por hoja, 20 valores, 50 factores por hoja, 50 participantes, 50 objetivos estratégicos y 10 ADN por lista); ninguna matriz limita el largo de un texto.
+
+Qué cambió desde la referencia local de `origin/master` (6116608) hasta HEAD, medido con `git` sobre el commit 4c99d20: `index.html` pasó de 4 262 líneas y 690 077 bytes a 9 737 líneas y 1 025 087 bytes (5 604 líneas agregadas y 129 quitadas); `tests/elaboration1.test.js` pasó de 6 885 a 20 257 líneas (13 377 agregadas y 5 quitadas); y este documento pasó de 9 592 a 15 753 líneas (6 168 agregadas y 7 quitadas) antes del commit de esta sección.
+
+| Componente | Qué agrega la Parte A | Dónde está documentado |
+|---|---|---|
+| Motor de Cálculo | `ladoDelCorte`, `umbralPorDefecto`, `calcularEvaluacion`, `calcularSemaforo`, `prorratear` y `usarPromedios` (las cinco hojas de evaluación y los votos), `calcularVariables` y `calcularFLOR` (diagnóstico), `calcularValidacion`, `calcularFinales` y `calcularEstadoFinal` (Historia 3) | Construction II, bloques 1 a 3 |
+| Validador | El campo `umbral` de `validarEntrada` y `listarAdvertencias` con las advertencias de la Parte A | Construction II, bloque 4 |
+| Estado y Persistencia | `peVacio`, `peValido`, `cargar`, `quitarElemento` y la puerta mínima de PE; identificadores internos estables por elemento | Construction II, bloque 5 |
+| Vista | El recorrido de las once etapas (A1 a A11) con el estado de cada una, `evaluarPE` y las pantallas de identidad, Misión y Visión con semáforo, Valores, EFI, EFE y Resumen de variables, el panel de votación con "Usar promedios", los objetivos estratégicos con el análisis FLOR, los ADN con la validación y el SÍ o NO, y los objetivos finales con la hoja final | Construction II, bloques 6 a 13 |
+| Motor de Gráficos | `dibujarSemaforo`, una barra de cuatro tramos con marcador, reutilizada por Misión, Visión, EFI y EFE | Construction II, bloque 8 |
+| Exportador | `Mtx-PE.xlsx` con las hojas "Datos" y "Resultados", formato y botón habilitado en PE | Construction II, bloque 14 |
+
+La prueba X.1 vuelve a verde en la Construction II y se mantiene. Cada bloque de la Construction II documenta sus mutaciones, sus escaneos y los puntos que dejó; el decimocuarto documenta 248 mutantes sobre el código nuevo, de los cuales tres no compilan, 235 murieron y 10 sobrevivieron (cinco equivalentes y cinco huecos de las pruebas del juez que se reportaron sin corregir).
+
+### 4. Lista consolidada de puntos [VERIFICAR] de la Parte A
+
+Es un listado, no una fase de decisiones: ningún punto se resolvió aquí. Solo incluye lo que sigue abierto al 2026-12-19 y lo compiló el juez leyendo la Inception, las dos corridas de la Elaboration I y de la Elaboration II, las dos de la Construction I, los catorce bloques de la Construction II y los tres bloques y el registro de la Construction III de la Parte A. Los puntos de la Construction I y de la Construction II llevan su número; los de la Inception y de la Elaboration I, el número P. Los puntos marcados S1 a S8 son los puntos 1 a 8 del Segundo bloque de la Construction III; los marcados T1 a T8 son límites que reúne esta lista y que constan en las secciones indicadas.
+
+**Excluidos por estar cerrados.** De los puntos 1 a 38 de la Elaboration II y de la Construction I quedaron resueltos los puntos 1 a 10, 12, 14 a 16, 19 y 20 (Construction I, primera corrida, con CD2 a CD13); el 21, 27, 29 a 31, 34, 37 y 38 (segunda corrida y bloques 5 y 6 de la Construction II); el 13 y el 18 (el contenido del Excel, cerrados en el bloque 14); y el 28 (la capacidad, cerrado en el bloque 3 de la Construction III, para Chromium). Los puntos de desarrollo a a h de la Inception, y los dos que agregó el juez (i y j), los resolvió el juez en la Elaboration I con las decisiones E1 a E22 y los fijan las pruebas PA.
+
+**A. Puntos para llevar al profesor.** Nada de esto se contrastó con el libro ejecutado: lo leído en el código y en las celdas no se pudo ejecutar. La base de cada punto está en la sección donde se abrió.
+
+| Punto | Qué falta saber |
+|---|---|
+| P1 | Prorratear: la guía dice que reparte en partes iguales y el código normaliza cada peso entre la suma de los pesos. |
+| P2 | Orden de A9 y A10: la guía numera los ADN con la columna SÍ o NO como A9 y Validación y Alineamiento como A10; el libro recorre otro orden. |
+| P3 | Qué decide el SÍ o NO de cada ADN y qué hacen las tres consultas de la hoja de ADN, cuyo texto no se recuperó. |
+| P4 | Si los nueve criterios de ejemplo de Misión y de Visión son los originales y de qué texto vienen [PENDIENTE VERIFICAR]. |
+| P5 | De dónde vienen la etiqueta "Modelo CONEAU" y los encabezados "Dimensión", "Factor" y "Criterio" sin función, y si el modelo debe servir para cualquier institución. |
+| P6 | El corte fijo de 2.5 entre fortalezas y limitaciones, y entre oportunidades y riesgos, no depende de los umbrales editables del semáforo. |
+| P7 | Reglas de borde del semáforo: la etiqueta usa el umbral amarillo y no distingue verde de azul, y "mayores" se decide con la mitad del umbral rojo. |
+| P8 | Terminología: FLOR frente a FODA, y ADN como "idea fuerza"; si el profesor las toma de un texto concreto. |
+| P9 | Dónde muestra el libro la cuenta de cruces del FLOR por objetivo, que la guía dice que sale sola; Mtx la hace visible (E14). |
+| P10 | Qué objetivo es final y qué ocurre con uno sin alineamiento; la consulta que arma la lista no se recuperó. |
+| P11 | Datos residuales de prueba en las celdas del libro, que el código reemplaza al activar cada hoja. |
+| P12 | El máximo de 70 objetivos finales (50 objetivos más hasta 20 ADN) está inferido de las hojas. |
+| P13 | Que el profesor autorice replicar la lógica de sus modelos en una herramienta pública, sin que Mtx use su código ni sus textos. No es una opinión legal. |
+| P14 | Regresar en EFI y EFE deja vacía la clasificación de un factor sin votos y en Misión, Visión y Valores no; Mtx aplica la regla de estas tres a las cinco hojas. |
+| P15 | Con total 0 por falta de datos, el libro muestra "LIMITACIONES MAYORES" en rojo y Mtx muestra "sin evaluar". |
+| P16 | Prorratear con un peso en blanco o con texto: el libro escribe 0 o se detiene con un error del código; Mtx deja el blanco y avisa el renglón. |
+| P17 | Al quitar un objetivo general del medio, los siguientes se renumeran y no se sabe si los alineamientos del libro sobreviven; E15 y E20 lo resuelven en Mtx, pero sigue sin saberse la intención del profesor (P19). |
+| P18 | Redondeo de un empate exacto, como el 2.525 que el libro muestra como 2.53; una forma común de redondear en el navegador da 2.52 y otra da 2.53. |
+| P19 | Quitar un elemento del medio no toca las marcas en el código del libro; Mtx hace que las marcas sigan a su elemento. |
+| P20 | Qué ADN lista la hoja de SÍ o NO (todos o solo los alineados) y cuál es la respuesta inicial de un ADN nuevo; el texto de las consultas no se recuperó. |
+| P21 | El orden de la lista de objetivos finales y si la consulta filtra exactamente por la marca de que pasa; el texto no se recuperó. |
+| P22 | Un objetivo alineado solo con ADN a los que se respondió NO sigue siendo final en el libro; Mtx lo replica. |
+| P23 | El libro guarda las marcas del FLOR y de los alineamientos solo al pulsar el botón de regreso; Mtx las guarda al instante. |
+| P24 | La hoja final del libro muestra siempre "Listo para Operativizar el Plan Estratégico"; Mtx distingue tres estados (sin finales, con avisos y listo). |
+
+Además, las decisiones que se apartan del libro y dependen de lo que diga el profesor son E3 (tres diferencias de Prorratear), E5 (Usar promedios con una sola regla), E7 (estado "sin evaluar" y redondeo a 6 decimales antes de comparar), E9 (los textos de los criterios de ejemplo los redacta Mtx), E12 (un factor sin clasificación fuera de las listas), E13 (advertencias de vacío y de repetido, y aviso de máximo), E14 (marcas guardadas al instante y cuenta visible de marcas), E15 (las marcas siguen a su elemento y las ocultas se conservan), E18 (se listan todos los ADN, SÍ con tilde y aviso de los que faltan por responder), E20 (aviso explícito de los finales sueltos) y E21 (tres estados de la hoja final). Quedan sin cubrir a propósito el formulario de calendario del libro, su pantalla de votación con sus botones, la gráfica del semáforo como paso manual y los textos de las tablas de ejemplo.
+
+**B. Contrastes con el libro que siguen abiertos.** No se lee esa parte del libro sin autorización del estudiante (CD173).
+
+| Punto | Qué falta contrastar |
+|---|---|
+| 22 | Los textos de confirmación de "Eliminar" en el libro; Mtx usa los del "−" de cada lista (CD13). |
+| 23 | Qué hace el libro con los votos de las encuestas al eliminar un renglón; Mtx quita la posición del renglón en los votos. |
+| 24 | La macro de "Eliminar" de los criterios: qué hace con los pesos, con la clasificación y con los votos, y si pide confirmación. |
+| 25 | Los textos y colores de los símbolos de Valores (JJ "Muy alto" en azul, J "Alto" en verde, K "Medio" en amarillo y L "Bajo" en rojo): son una propuesta del juez, implementada en el bloque 9, y no vienen del libro. |
+| 26 | La cuenta de participantes en 0 al eliminar el único renglón: PA.36 la extiende desde el "−" por consistencia. |
+| 39 | Peso vacío con clasificación numérica: el Motor devuelve ponderado 0, como creyó el juez que hace el libro, sin volver a contrastarlo; si el libro dejara el ponderado vacío cambiarían el total y la suma de pesos en ese caso. |
+| 33 (aa) a (ae) | Los nueve criterios de ejemplo de Misión y de Visión son propios de Mtx [PENDIENTE VERIFICAR] (ligado a P4 y E9). |
+| 33 (au) a (ax) | El contenido de `Mtx-PE.xlsx` (color por parte, medidas, qué se bloquea y los ceros del promedio ponderado) es decisión de diseño sin contraste con el libro. |
+| S6 | Los textos de D-PE1 son genéricos y no son los del libro (CD177), de modo que no se comprobó que los resultados de la Parte A coincidan con los del libro. |
+
+**C. Puntos de diseño que decide el estudiante.** No dependen del libro ni del profesor.
+
+| Punto | Qué decidir |
+|---|---|
+| 32 | Qué cuenta como "tiene datos" en cada hoja (la tabla de CD8 es una propuesta), si el SÍ o NO de cada ADN pertenece a A9 o a A10, y si las advertencias de la lista de finales ("sin descripción") cambian el estado de A11, que hoy solo se lee de `estadoFinal`. |
+| 35 | Los parámetros de las diez funciones de la Vista de CD16: los nombres son definitivos y, bloque a bloque, varias quedaron fijadas por las pruebas; el punto no se cerró de forma explícita en ningún bloque [VERIFICAR]. |
+| 36 | Qué hace el manejador de eventos cuando el identificador que lee de `data-campo` ya no pertenece a un elemento (una pantalla vieja tras quitar un elemento): CD29 lo previó para los bloques 11 a 13, y ningún bloque registra su cierre [VERIFICAR]. |
+| S1 | Los criterios de rendimiento y de comodidad de uso no se acordaron con el profesor; CP-258 a CP-261 solo anotan la experiencia. |
+| S2 | Quién ejecuta el plan manual, con qué frecuencia y cómo se registran los fallos (como el punto 5 de la Construction III del Módulo 1). |
+| S3 | El cursor se pierde después de un botón (CP-247), como en EFI y distinto de PI, donde vuelve al botón: accesibilidad por teclado. |
+| S4 | El signo menos de "Los pesos suman -0.30 y no 1." es el guion común y no "−" (CP-245). |
+| S5 | Una Parte A dañada se descarta sin avisar (CP-246); ligado al punto 17. |
+| S7 y S8 | CP-263 (Firefox) queda como límite conocido y CP-262 (Edge) se infiere de Chromium (CD196). |
+
+Las letras del punto 33 son detalles de forma y de redacción que ninguna prueba fija; cada una tiene su razón en el bloque donde se abrió y todas siguen [VERIFICAR] como las dejaron los bloques anteriores, salvo las que se indican como contraste con el libro en la tabla B. El Segundo bloque de la Construction III nombra como abiertas las letras (i), (j) y (p) a (z). Aquí no se volvieron a evaluar una por una [VERIFICAR].
+
+| Letras de 33 | Dónde se abrieron | Tema |
+|---|---|---|
+| (a) a (h) | Construction I | El símbolo de un valor sin calificación, el color del promedio en Valores, el aviso de Prorratear con suma 0 y un peso no numérico, el marcador con el total redondeado a 6 decimales, a qué campo se refiere "sin descripción" en un valor, si un voto de texto lleva advertencia, la suma de pesos distinta de 1 en una hoja sin renglones y una etiqueta guardada vacía. |
+| (i) a (k) | Bloques 1 y 2 | La forma de `cruces` de `calcularFLOR`, que `datos` sea `datos.PE.parteA` y qué es un umbral guardado inválido. |
+| (l) a (o) | Bloque 4 | La hoja y el campo de `respuestaInvalida`, qué respuestas no avisan, cómo se compara `textoRepetido` y que una hoja desconocida lance un `Error`. |
+| (p) a (t) | Bloque 5 | Que `peValido` revise solo la forma, que `etapaActiva` sea un entero de 1 a 11, qué hace `cargar` con un `siguienteId` alterado, qué hace `quitarElemento` con entradas inválidas y que `validar` no tenga caso propio para "PE". |
+| (u) y (v) | Bloque 6 | Que una marca huérfana cuente como dato y que un renglón vacío deje la etapa "con avisos". |
+| (w) a (z) | Bloque 7 | La fecha de fundación con un control nativo, los textos de diseño de A1 y A2, el control nativo con años de más de cuatro dígitos y con el año 0000 [PENDIENTE VERIFICAR] y que el foco no se restituya tras un botón. |
+| (aa) a (ae) | Bloque 8 | El alcance y el mecanismo compartido de A3 y A4 con sus textos, los nueve criterios de ejemplo propios de Mtx, el formato "título: texto" de PESOS VACIOS, que la barra del semáforo siga a los umbrales y lo que guarda Prorratear. |
+| (af) a (ah) | Bloque 9 | El alcance de A5, A6 y A7 con sus textos, que Valores coloree solo la celda del símbolo y que el Resumen de variables sea un panel de solo lectura. |
+| (ai) a (ak) | Bloque 10 | El panel de votación y sus textos, que el voto se guarde en cada evento sin Validador, que "Más" siga habilitado en el máximo y la manera en que "Usar promedios" escribe y cuándo pregunta. |
+| (al) a (an) | Bloque 11 | La pantalla de A8 con la hoja abierta como estado de pantalla, que "Eliminar", "−" y la confirmación pidan lo mismo que el libro, y que escribir y marcar guarden sin redibujar. |
+| (ao) a (aq) | Bloque 12 | Las pantallas de A9 y A10, que "+" siga habilitado con diez ADN, la lista desplegable con "SÍ" con tilde y que un valor guardado inválido se vea como sin responder. |
+| (ar) a (at) | Bloque 13 | Las pantallas de A11, que "Todos" y "Ningunos" actúen solo sobre lo que existe, que la hoja final no bloquee nada y que un final se identifique por su origen y su número; y la conservación de `TEXTO_ETAPA_SIN_PANTALLA_PE` y de sus dos respaldos, y las tres colocaciones forzadas por los escaneos, que el bloque dejó para consolidar. |
+| (au) a (ax) | Bloque 14 | El alcance y la forma de `Mtx-PE.xlsx`, el color por parte con colores y medidas provisionales, que se pueda exportar en cualquier estado menos vacío, y los ceros, la "Hoja final" siempre presente y los avisos sin el estado de A11. |
+
+**D. Límites de la verificación.**
+
+| Punto | Límite |
+|---|---|
+| T1 | El límite del almacenamiento solo se midió en Chromium: 5 242 870 caracteres en Chromium 158 y 5 242 873 en Chromium 141. Edge comparte el motor y se infiere igual; Firefox no se midió. |
+| T2 | El tamaño de las otras nueve matrices (50 filas por lista y 100 caracteres por texto) es una elección del juez y no un máximo de la aplicación; que la suma cabe vale para ese tamaño. Las filas de la tabla de capacidad no se suman entre sí: cada una incluye los 2 529 caracteres de las matrices vacías. |
+| T3 | La comparación automática de los 69 casos cubre textos y cifras, no colores, posiciones ni anchos; la apertura en Excel de CP-250 a CP-255 fue visual. |
+| T4 | No se registró la versión de Excel; la Vista protegida y el paso "Habilitar edición" no se ejercitaron; los archivos no se descargaron del navegador del estudiante; los anchos se leyeron con openpyxl y no con el cuadro de ancho de Excel. |
+| T5 | Nadie ha ejecutado el plan de la Parte A de punta a punta con una persona. Faltan Edge, Firefox, una ventana de Chrome real en Windows, el aspecto del selector de calendario y de los diálogos, y la percepción de CP-258 a CP-261. |
+| T6 | La referencia local de `origin/master` no se contrastó con el repositorio remoto, y no se sabe qué sirve hoy el sitio (parte 1). |
+| T7 | El punto 9 de los puntos nuevos del Segundo bloque cita "el 45", que no existe: los puntos de la Parte A llegan al 39, y la numeración de 39 a 43 que consta en otra parte de este documento es la del requisito de formato de las exportaciones [VERIFICAR]. |
+| T8 | CD28 remite al punto 25 para el contenido exacto del Excel, pero el punto 25 es el de los símbolos de Valores; el contenido del Excel quedó en los puntos 13 y 18, cerrados en el bloque 14 [VERIFICAR]. |
+
+**E. Puntos transversales y de la Parte B.**
+
+| Punto | Qué queda abierto |
+|---|---|
+| 11 | Cómo consume la Parte B la lista de objetivos finales: origen y número, o también el identificador (ED12). Se decide en la Elaboration de la Parte B. |
+| 17 | Si se avisa al descartar un estado corrupto: se decide una sola vez, después de la Parte B, para todas las matrices. |
+| 39 y 43 del requisito de formato | Siguen abiertos como límites conocidos (enteros de 21 dígitos o más; participación relativa de 401 dígitos en BCG). Su numeración es la del requisito, distinta de la de este cuadro. |
+| Parte B | No ha empezado. La figura del mapa estratégico y la perspectiva asignada son suyas. |
+
+### 5. Reflexión
+
+Preguntas de VUP para responder a mano. No las respondió la IA.
+
+**1. ¿Qué fue lo más importante de la especificación?**
+
+Respuesta:
+
+**2. ¿Qué harías distinto?**
+
+Respuesta:
+
+**3. ¿Qué te sorprendió de cómo la IA implementó los requisitos?**
+
+Respuesta:
+
+**4. ¿Cómo ayudó tener un plan de pruebas claro?**
+
+Respuesta:
+
+**5. ¿Qué agregarías si siguieras desarrollando el proyecto?**
+
+Respuesta:
+
+### 6. Pasos que quedan
+
+1. Que el juez revise el commit de esta sección.
+2. Que el juez haga la comprobación previa al push (CD202): escaneo del rango, autor, archivos y hashes.
+3. Que el estudiante pegue la salida de `git ls-remote origin refs/heads/master` y que el juez autorice el push de los 19 commits con una referencia explícita, que el estudiante ejecuta en PowerShell.
+4. Que después del push el juez verifique el sitio publicado y la exportación de `Mtx-PE.xlsx` desde él (CD203), y que el estudiante pegue la respuesta de `gh api repos/gerson-chumpitaz/mtx/pages/builds/latest`.
+5. Que un commit propio registre la publicación en una parte 7 de esta sección y actualice la línea 3.
+6. Que el estudiante responda la Reflexión de la parte 5 y decida, si quiere, corregir alguno de los puntos de la lista antes o después del push.
+7. Que empiece la Inception de la Parte B.
+
+Ninguno de estos pasos se ha hecho.
