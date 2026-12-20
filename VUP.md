@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19, con las decisiones CD205 a CD213, y cerró su Elaboration I el 2026-12-20 en dos corridas, con las decisiones CD214 a CD234, las decisiones de comportamiento EB1 a EB25 y las pruebas BS.1 a BS.63; los dos commits de esas corridas son locales y saldrán en el próximo push. Siguen la Elaboration II, la Construction y la Transition de la Parte B.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19, con las decisiones CD205 a CD213; cerró su Elaboration I el 2026-12-20 en dos corridas, con las decisiones CD214 a CD234, las decisiones de comportamiento EB1 a EB25 y las pruebas BS.1 a BS.63; y cerró su Elaboration II el 2026-12-20 en dos corridas, con las decisiones CD235 a CD246, las decisiones de diseño EDB1 a EDB17 y once escenarios. Los cuatro commits de esas dos fases son locales y saldrán en el próximo push. Siguen la Construction y la Transition de la Parte B.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -416,6 +416,18 @@ classDiagram
         +calcularValidacion(objetivos, adn, alineamientos) ResultadoValidacionADN
         +calcularFinales(objetivos, adn, alineamientos, generales, alineamientosGenerales) ResultadoFinales
         +calcularEstadoFinal(finales) ResultadoEstadoFinal
+        +resolverFinales(finales, perspectivas, seguimientos) ResultadoVisibilidad
+        +armarMapa(finales visibles, perspectivas, grupos, relaciones) LecturaMapa
+        +resolverLinea(piezas, tablero) ResultadoLinea
+        +resolverCambioDeElemento(linea, campo, texto, tablero) ResultadoCambio
+        +consolidarTablero(lineas, elementos, finales visibles) ResultadoTablero
+        +resolverPeriodos(pares, accion, datos) ResultadoPeriodos
+        +resolverPeriodoActual(pares, accion, valor) ResultadoPeriodoActual
+        +armarControl(tablero, periodos, filtro) ResultadoControl
+        +calcularColorMeta(tipo, precaucion, meta, ideal, resultado) ResultadoColorMeta
+        +textoPeligro(tipo, precaucion) string
+        +armarSerie(par, desde, hasta) ResultadoSerie
+        +calcularDescarte(estado, accion) ResultadoDescarte
     }
     class MotorGraficos {
         +dibujarBCG(resultado)
@@ -426,6 +438,8 @@ classDiagram
         +dibujarRadar(resultado)
         +dibujarCronograma(resultado)
         +dibujarSemaforo(resultado)
+        +dibujarMapa(lectura)
+        +dibujarGrafico(serie, forma)
     }
     class Persistencia {
         +guardar(estado)
@@ -446,6 +460,7 @@ Notas del diagrama de clases:
 
 - `calcularAE` y `dibujarAE` se agregaron en la Elaboration II del Módulo 2 (Análisis Estructural). `calcularRadar` y `dibujarRadar` se agregaron en la Elaboration II del Módulo 3 (Radar Estratégico). Las otras firmas no cambian. `calcularCasa`, `calcularCronograma`, `calcularSeguimiento` y `dibujarCronograma` se agregaron en la Elaboration II del Módulo 4 (Priorización de Iniciativas). `validarEntrada` se agregó en la Construction I del Módulo 4.
 - `listarAdvertencias`, `calcularEvaluacion`, `calcularSemaforo`, `prorratear`, `usarPromedios`, `calcularVariables`, `calcularFLOR`, `calcularValidacion`, `calcularFinales`, `calcularEstadoFinal` y `dibujarSemaforo` se agregaron en la Elaboration II del Módulo 5, Parte A (Plan Estratégico). Sus nombres y firmas se fijaron en la Construction I de esa parte (CD4) y son definitivos; el tipo de retorno de `calcularValidacion` pasó a llamarse `ResultadoValidacionADN` (CD17). La ampliación de `validarEntrada` para el umbral editable no cambia su firma.
+- `resolverFinales`, `armarMapa`, `resolverLinea`, `resolverCambioDeElemento`, `consolidarTablero`, `resolverPeriodos`, `resolverPeriodoActual`, `armarControl`, `calcularColorMeta`, `textoPeligro`, `armarSerie`, `calcularDescarte`, `dibujarMapa` y `dibujarGrafico` se agregaron en la Elaboration II del Módulo 5, Parte B (Balanced Scorecard). Sus nombres y firmas son provisionales hasta la Construction I de esa parte [VERIFICAR]. La ampliación de `validarEntrada` y de `listarAdvertencias` para la Parte B no cambia sus firmas.
 - Las firmas de `ubicarGE` y `dibujarGE` son provisionales: dependen de las decisiones pendientes de la Historia 6 (origen y escala de los ejes) [VERIFICAR].
 - El Motor de Gráficos solo lista los métodos de las matrices con representación visual definida en Elaboration I (BCG, PEYEA, MIE, GE). [VERIFICAR] si EFI, EFE y MPC llevan también una representación gráfica (por ejemplo barras en el MPC) o solo tabla.
 
@@ -17680,3 +17695,357 @@ Siguen abiertos para el profesor los puntos PB1 a PB36 de la Inception y de la E
 Esta corrida deja listas las decisiones del plan CD235 a CD246 y las decisiones EDB1 a EDB9, las correcciones y precisiones a la Elaboration I, los principios de la arquitectura, el modelo lógico de datos de toda la Parte B, la tabla de lo que suma cada componente, la relación con las pruebas BS.1 a BS.28 y los escenarios BS-1 a BS-5 con tres diagramas de secuencia. Falta la segunda corrida: la cadena del semáforo y del período actual, el dibujo de los gráficos y de Comparar, el contrato con la Parte A, la exportación, el protocolo de medición de la capacidad, los escenarios BS-6 a BS-11, la edición del diagrama de clases del Módulo 1, la tabla de cobertura completa con las pruebas BS.1 a BS.63 y los puntos nuevos. No se modificó `index.html` ni `tests`. Los cuatro bloques mermaid de esta sección (un diagrama de clases y tres de secuencia) no se renderizaron por el constructor; los renderiza el juez.
 
 Estado de la publicación, según el juez: los dos commits de la Elaboration I de la Parte B (e1091db y 805ae66) están locales y sin publicar, y `origin/master` apuntaba a c785f1d en la última comprobación del juez de esta sesión.
+
+## Elaboration II del Módulo 5, Parte B: Balanced Scorecard (PE-BSC), segunda corrida
+
+Objetivo de la corrida: cerrar la Elaboration II de la Parte B. La primera corrida fijó el plan de la fase (CD235 a CD246), las decisiones EDB1 a EDB9, el modelo lógico de datos de toda la Parte B, lo que suma cada componente y los escenarios BS-1 a BS-5. Esta corrida agrega la cadena del semáforo y del período actual en el Motor de Cálculo, el dibujo de los gráficos y de Comparar, el contrato con la Parte A, la exportación, el protocolo de medición de la capacidad, los escenarios BS-6 a BS-11 con tres diagramas de secuencia más, la edición del diagrama de clases de la Elaboration II del Módulo 1, la tabla de cobertura de las 63 pruebas BS.1 a BS.63 y los puntos de diseño que siguen abiertos. Como la primera, no escribe código ni reinterpreta las pruebas ni las decisiones EB1 a EB25: los componentes solo las aplican. Esta fase no modifica `index.html` ni la carpeta `tests`. Dos cosas de esta corrida cambian líneas que ya existían en este documento, y las dos están registradas más abajo: la edición del diagrama de clases del Módulo 1 (como hicieron las Elaboration II de los Módulos 2 a 4 y de la Parte A) y la cola de la línea 3, que se actualiza al cerrar la fase (como hizo CD225 con la Elaboration I). Esta corrida no contiene aritmética del libro; el protocolo de capacidad dice qué medir y no afirma ningún tamaño medido. Lo que esta fase no resuelve se marca [VERIFICAR] y se consolida en "Puntos de esta corrida". El plan de la fase lo aprobó el estudiante, dueño del proyecto, el 2026-12-20, y esta corrida lo ejecuta tal como se aprobó.
+
+### Decisiones de esta corrida
+
+Son decisiones del juez, ya tomadas y aprobadas por Gerson, dueño del proyecto, con el plan de la fase. Se registran aquí con su razón y no se discuten en este documento. Continúan la numeración EDB de la primera corrida.
+
+- **EDB10. La cadena de la Historia 3 en el Motor de Cálculo (CD237 y CD242).** Cinco roles puros, con nombres provisionales, que se suman a los de la primera corrida. `armarControl(tablero, periodos, filtro)`: las filas del Control (EB16), una por par de líneas que se ven, con perspectiva, objetivo, indicador, tipo (el vacío se muestra "Creciente"), cuenta de períodos y las opciones de período actual (los números 1 a N), y con el filtro por frecuencia aplicado (PB35). `resolverPeriodoActual(pares, accion, valor)`: elegir el período de una fila, fijar el campo global "Periodo" o vaciarlo, según la precisión 4 de la segunda corrida de la Elaboration I; devuelve los períodos actuales nuevos y, de cada fila afectada, los valores guardados de su período para cargarlos. `resolverPeriodos(pares, accion, datos)`: las acciones que cambian la lista de períodos de un par: agregar un período ("+"), quitar el último ("-", que baja el período actual si hace falta, precisión 5 de la segunda corrida de la Elaboration I), borrar las metas de un indicador, escribir una meta (incluida la vacía, que borra la precaución, el ideal, el resultado y la fecha de ese período, BS.34), guardar un período (la precaución, el ideal, el resultado y la fecha, y pasar al período siguiente si no era el último, EB18) y borrar todo el Control (EB21); devuelve las listas de períodos nuevas, los períodos actuales nuevos y las cuentas que muestran las confirmaciones. `calcularColorMeta(tipo, precaucion, meta, ideal, resultado)`: el color (Rojo, Amarillo, Verde o Azul) o su ausencia, y si los umbrales están en orden; evalúa las cuatro condiciones de EB19 una tras otra y gana la última que se cumple, toma el tipo vacío como Creciente, cuenta el cero como un valor, no da color si falta el resultado y no avisa, y no da color si hay resultado y falta algún umbral y entonces lo dice para que la Vista muestre el aviso. `textoPeligro(tipo, precaucion)`: "< n" en creciente y "> n" en decreciente, con n en dos decimales redondeados sobre la representación decimal del número y no sobre su representación binaria (EB20); vacío si no hay precaución. Ninguno de los cinco guarda nada ni lee el reloj: la fecha de hoy la entrega la Vista. El Control nunca usa un color guardado: la Vista pide el color y el texto de Peligro con los valores que hay en pantalla (EB19 y EB20), y usa los guardados solo para cargarlos al elegir un período. Cómo se reparte el trabajo con los otros dos componentes: el Validador rechaza al escribir lo que EB14 y EB18 bloquean (la meta contra la línea base, los números de precaución, ideal y resultado, la fecha entre 01/01/1900 y 31/12/2100) y lista las advertencias (umbral faltante con resultado, umbrales fuera de orden, meta que dejó de cumplir la línea base tras un cambio de tipo o de línea base, y Desde mayor que Hasta). Razón: es la misma separación de la Parte A (ED4): el Motor de Cálculo calcula, el Validador rechaza y advierte, y la Vista orquesta y guarda.
+- **EDB11. Dibujo del gráfico de un indicador (CD241).** `armarSerie(par, desde, hasta)` (Motor de Cálculo) devuelve la serie y la tabla de datos: por cada período del rango, su número, su fecha (o ninguna), la etiqueta del eje ("dd/mm/aaaa" si hay fecha y "Período n" si no), la meta, el resultado (o ninguno) y el color con su nombre (o ninguno), calculado con los valores guardados de hoy y no con un color guardado; devuelve además el rango por defecto (del menor al mayor número de período) y, cuando Desde es mayor que Hasta, una serie vacía con ese motivo. `dibujarGrafico(serie, forma)` (Motor de Gráficos) dibuja un SVG propio, sin librerías. El eje vertical es lineal, va de cero (o del menor valor, si hay negativos) al mayor valor de meta y de resultado, con una escala redonda. Cada período ocupa una posición del eje horizontal, en orden de período (PB32). En barras, cada período lleva dos barras. En líneas, hay dos líneas con marcadores, y la del resultado se corta donde no hay resultado en lugar de unir los puntos que quedan a ambos lados. La meta se dibuja en verde pero con borde discontinuo y sin relleno sólido (barras) o con línea discontinua y marcador circular (líneas), y el resultado va con relleno sólido (barras) o con marcador cuadrado (líneas) y el color de su estado. Razón: el estado Verde del resultado y la meta en verde serían indistinguibles si solo los separara el color, y el color no puede ser lo único que distinga algo (requisito no funcional de la Inception). Cada marca lleva su texto (período, meta o resultado y nombre del color) para quien no ve el color. El eje horizontal rotula todos los períodos si son 12 o menos, y si son más rotula uno de cada k, con k elegido para que haya a lo sumo 12 rótulos, siempre el primero y el último. El ancho del dibujo crece con los períodos y el dibujo se desplaza horizontalmente; con 365 períodos las barras son finas y la tabla es la lectura completa. La Vista muestra el título "GRAFICO META VS LOGROS", el objetivo, el indicador, los selectores de forma, Desde y Hasta, el dibujo y, debajo, la tabla de datos con el nombre del color, siempre (EB23). Si el indicador no tiene períodos, la Vista avisa "No estableció el Periodo" antes de llamar a nada; si Desde es mayor que Hasta, la Vista avisa y no dibuja (PB25). La forma y el rango no se guardan (EB25). La geometría fina (márgenes, tamaño de las marcas, escala del ancho) queda para la Construction II [VERIFICAR].
+- **EDB12. Comparar (CD241 y EB24).** Seis cuadros independientes en una cuadrícula de tres arriba y tres abajo, que en una pantalla angosta pasa a una sola columna. Cada cuadro guarda en la Vista (no en la Persistencia) su objetivo, su indicador, su Desde y su Hasta, elegidos por identificador y no por texto (DB8). Las listas salen de `armarControl`: los objetivos son los que se ven y tienen al menos una fila, y los indicadores son los de las filas de ese objetivo. Cada cuadro llama por su cuenta a `armarSerie` y a `dibujarGrafico`, con la misma función que el gráfico de un indicador en un tamaño menor. Un solo par de botones fija la forma de los seis (barras o líneas). Cambiar el objetivo de un cuadro vacía su indicador y el cuadro. Un indicador sin períodos deja el cuadro vacío con una nota. Un mismo indicador puede estar en más de un cuadro. Razón: reutilizar la serie y el dibujo del gráfico garantiza que Comparar y el gráfico digan lo mismo, y que los seis cuadros no compartan estado evita los efectos de uno sobre otro que tiene el libro, que elige por texto.
+- **EDB13. Contrato con la Parte A (CD244).** Se detalla en "Contrato con la Parte A". En una frase: la Vista pide la lista vigente de finales a `calcularFinales` de la Parte A, que ya entrega el identificador de cada final, la pasa a `resolverFinales` y nunca guarda esa lista; el seguimiento de la Parte B guarda el tipo de origen y el identificador; y la Parte B no escribe en la Parte A. Razón: EB8 y ED12 de la Parte A.
+- **EDB14. Exportación (CD243).** Se detalla en el escenario BS-10. En una frase: se agregan las hojas de la Parte B al mismo archivo `Mtx-PE.xlsx` que ya exporta la Parte A, con perspectivas, el mapa en texto con sus relaciones, el tablero, las fichas y una tabla larga de períodos con el nombre del color, sin gráficos nativos, aplicando el requisito de formato ya publicado, y solo con lo que se ve y lo que está guardado. La disposición de las celdas la decide la Construction II. Razón: el estudiante entrega un archivo y el requisito de formato fija estados con relleno y nombre, dos decimales y anchos; la librería de estilos que ya se fijó en el requisito de formato (D3) no está pensada para escribir gráficos nativos [VERIFICAR] y los datos de la tabla larga bastan para que el estudiante arme uno.
+- **EDB15. Protocolo de capacidad (CD238 y CD221).** Se escribe en la subsección "Protocolo de medición de la capacidad". Razón: la Elaboration II debía guardar los períodos de forma compacta (EDB4) y dejar listo qué medir; medir con el estado real corresponde a la Construction I.
+- **EDB16. Lugar de la Historia 4 en la Construction (CD245).** Entra como el último bloque y separable. El orden indicativo de los bloques de la Construction, que el juez fija con el plan de esa fase [VERIFICAR]: (1) el estado, la Persistencia y la medición de la capacidad con un estado sintético; (2) perspectivas y hoja de objetivos del BSC; (3) mapa, grupos, relaciones y su dibujo; (4) propagación desde la Parte A y datos huérfanos; (5) tablero y fichas; (6) metas y período actual; (7) Control y semáforo; (8) exportación de la Parte B; (9) gráfico de un indicador y Comparar. La medición va en el primer bloque porque de ella sale el tope que usan las metas, y se repite al final con el estado real. Razón: cada bloque se apoya en los anteriores y la Historia 4 es la única que no hace falta para tener un tablero con semáforos (CD206).
+- **EDB17. Escenarios, diagramas y cobertura.** Los escenarios de esta corrida son BS-6 a BS-11, con tres diagramas de secuencia (BS-7, BS-9 y BS-11). La asignación de las pruebas es la de EDB9, y la tabla de cobertura completa de BS.1 a BS.63 está en "Relación con las pruebas". BS-10 no cubre ninguna prueba porque la Elaboration I dejó la exportación para esta fase (CD223). Razón: cada escenario con un diagrama es el que tiene una secuencia no obvia entre componentes.
+
+### Correcciones y precisiones a la primera corrida y a la Elaboration I
+
+El texto de la Elaboration I y el de la primera corrida no se modifican: lo que sigue los complementa y, donde hay diferencia, rige esta sección.
+
+1. **Quién arma el estado después de un borrado en cascada.** En BS-1, BS-3 y BS-4 de la primera corrida, la Vista "quita" lo que cuelga de una perspectiva, de un final o de una línea. Se precisa que la Vista pide la confirmación y guarda, y que quien calcula el estado nuevo y las cuentas de las confirmaciones es el Motor de Cálculo, con un rol puro de nombre provisional `calcularDescarte(estado, accion)`: eliminar una perspectiva (EB2), quitar los datos huérfanos (EB8 y precisión 5 de la primera corrida), eliminar una línea, borrar todo el tablero (EB10), borrar grupos y borrar todo el mapa (EB6). Devuelve el estado sin lo descartado y las cuentas (objetivos, líneas, pares con períodos) que la confirmación muestra. Razón: el principio del Módulo 1 de que la Vista no calcula.
+2. **El seguimiento de un final guarda su tipo de origen y su identificador.** La fila "Seguimiento de un final" del modelo lógico dice que guarda "el identificador del elemento de origen en la Parte A". Se precisa que guarda el tipo de origen (objetivo estratégico, ADN de misión o ADN de visión) y ese identificador, y que se comparan los dos. Razón: EDB13; así no hace falta saber si los identificadores de las tres listas pueden coincidir.
+3. **Un final sin identificador no se puede seguir.** `calcularFinales` devuelve el identificador guardado de cada elemento, o `null` si el elemento no lo tiene (leído en el código de la Parte A, no ejecutado). Un final con identificador `null` aparece en la hoja de objetivos del BSC, pero la Vista no le ofrece perspectiva y muestra un aviso en su fila [redacción de Mtx], de modo que no entra al mapa ni al tablero. En Mtx no debería ocurrir con elementos creados por la aplicación (ED3 de la Parte A) [VERIFICAR].
+4. **Lo que está escrito en el Control sin guardar es estado de la Vista.** EB18 dice que lo escrito y no guardado se pierde al cambiar de período, de fila, de filtro o de hoja. Se precisa dónde vive: en la Vista, que conserva los valores de pantalla de cada fila, no los pasa a la Persistencia y los vacía en esos cambios. El campo global "Periodo", el filtro, la fila elegida, el rango y la forma del gráfico y las elecciones de los seis cuadros también son estado de la Vista y no se guardan (EB25). Lo que sí se guarda de esa pantalla es el período actual de cada par.
+5. **La fecha de hoy la entrega la Vista.** El Motor de Cálculo no lee el reloj. La Vista propone en la elección de fecha la fecha guardada del período o, si no hay, la de hoy del equipo como fecha de calendario sin hora ni zona horaria (BS.48), y entrega la fecha elegida a `resolverPeriodos`.
+6. **El gráfico y Comparar usan los valores de hoy.** Precisión 8 de la segunda corrida de la Elaboration I: el libro dibuja con el color que guardó. Mtx pide el color a `calcularColorMeta` con lo guardado, y por eso el Control, el gráfico y Comparar coinciden siempre (BS.49).
+7. **Cierre de la Elaboration II.** Con esta corrida la fase queda cerrada. La cola de la línea 3 de este documento se actualiza en el mismo commit, como hizo CD225 con la Elaboration I. Es la única línea existente que cambia, además de las del diagrama de clases del Módulo 1.
+
+### 1. Componentes del framework (complemento)
+
+Se agrega a la tabla de la primera corrida solo lo que suman las Historias 3 y 4 y la exportación. Los nombres de métodos son provisionales y se fijan en la Construction I.
+
+| Componente | Qué suma esta corrida |
+|---|---|
+| Vista | Sin firmas decididas en esta fase. La hoja de Metas (EDB8): una lista vertical de períodos con el encabezado fijo y los datos de la ficha arriba. El Control (EDB8): las columnas Perspectiva, Objetivo e Indicador fijas al desplazar, hasta 100 filas, el campo global "Periodo", el filtro por frecuencia y las acciones "Ver ficha", "Definir metas", "Guardar" y "Graficar" de cada fila. Conserva los valores de pantalla de cada fila y los descarta en los cambios que dice la precisión 4 de esta corrida. Propone la fecha de "Guardar" y entrega la de hoy. Pide las confirmaciones de "-" y "Borrar metas" en Metas y de "Borrar escalas" y "Borrar todo" en el Control, y muestra "No estableció el Periodo" y "Número máximo de Periodos". Muestra el gráfico con su título, sus selectores y su tabla, y la cuadrícula de los seis cuadros de Comparar. Pide a la Parte A la lista de finales y orquesta la exportación. |
+| Validador | Amplía `validarEntrada(campo, valor, contexto)` con la meta contra la línea base (creciente: mayor o igual; decreciente: menor o igual; sin línea base vale 0), los números de precaución, ideal y resultado (cualquier decimal sin límites, EB18) y la fecha de "Guardar" (real, entre 01/01/1900 y 31/12/2100). Amplía `listarAdvertencias(hoja, datos)` con el umbral faltante cuando hay resultado, los umbrales fuera de orden, la meta que dejó de cumplir la línea base tras un cambio de tipo o de línea base (EB15) y Desde mayor que Hasta (PB25). Las firmas no cambian. |
+| Motor de Cálculo | `armarControl`, `resolverPeriodoActual`, `resolverPeriodos`, `calcularColorMeta` y `textoPeligro` (EDB10), `armarSerie` (EDB11 y EDB12) y `calcularDescarte` (precisión 1 de esta corrida). Todas son funciones puras sobre lo guardado y sobre lo que la Vista entrega; ninguna guarda nada, lee el reloj ni depende del navegador. |
+| Motor de Gráficos | Un método nuevo, `dibujarGrafico(serie, forma)`: el SVG de un gráfico de un indicador, que reutilizan los seis cuadros de Comparar (EDB11 y EDB12). Junto con `dibujarMapa(lectura)` de la primera corrida son los dos métodos de la Parte B. |
+| Persistencia | Sin métodos nuevos. Guarda los períodos de forma compacta (EDB4) y el período actual de cada par, y completa con vacío lo que falte. El protocolo de medición de su capacidad está en esta corrida. |
+| Exportador | Sin métodos nuevos y sin cambios en su firma. Escribe las hojas de la Parte B en el mismo archivo `Mtx-PE.xlsx` (EDB14); qué columnas y qué anchos lleva cada una lo cierra la Construction II. |
+
+### Contrato con la Parte A
+
+La Parte B lee de la Parte A la lista de objetivos finales y nada más, y nunca escribe en la Parte A. La Parte A no conoce a la Parte B y no guarda copia de esa lista (ED12 de la Parte A).
+
+La lista la entrega `calcularFinales` de la Parte A y es un resultado derivado, siempre vigente. Por cada final entrega, además del texto, el origen y si está alineado, el identificador del elemento de origen: cada final es un objeto con el tipo de origen ("objetivo", "adnMision" o "adnVision"), el número en su lista de origen, el identificador guardado (o `null`), el texto, si no tiene descripción y si está alineado (leído en el código de la Parte A, no ejecutado). `calcularFinales` no recorta a 70; el máximo de 70 finales (CD219) lo aplica la Vista de la Parte B. Con esto se responde lo que ED12 de la Parte A dejó para la Elaboration de la Parte B (su punto 11): la Parte B sí necesita el identificador, y la Parte A ya lo entrega.
+
+La Parte B sigue a cada final por el tipo de origen y el identificador, no por el número ni por el texto. El número cambia cuando se quita un elemento anterior de su lista (PA.31 (a)), y el texto puede cambiar sin que cambie el final. La Vista hace una sola llamada a `calcularFinales` cada vez que muestra o recalcula una pantalla de la Parte B y la pasa a `resolverFinales`, que la compara con los seguimientos guardados. De esa comparación salen los cuatro resultados de EB8: el final que sigue estando (se ve, con su texto nuevo si cambió), el que dejó de ser final o cuyo elemento se eliminó (queda huérfano y oculto, con su último texto conocido, EDB5), el que vuelve a serlo (reaparece con todo) y el que nunca tuvo datos (no hay nada que seguir). Ningún componente llama a otro: la Vista es quien llama a `calcularFinales` de la Parte A y a los métodos de la Parte B. El Motor de Cálculo calcula lo oculto y lo huérfano.
+
+Dos consecuencias para la Construction I. Primera, la lista de la Parte A debe seguir entregando el identificador; si cambia su resultado, cambia este contrato [VERIFICAR]. Segunda, los identificadores de la Parte A no se reutilizan (ED3), de modo que un elemento nuevo no hereda datos de uno quitado aunque tenga el mismo texto (BS.11 (ii) y BS.12).
+
+### Protocolo de medición de la capacidad
+
+Lo escribe esta fase y lo ejecuta la Construction I (CD238, CD221 y EDB15). La estimación del documento de la primera corrida no es una medida y no se usa para fijar ningún tope. El protocolo dice qué estado construir, qué contar y qué topes probar. Los valores marcados "de referencia" son hipótesis para medir y no son límites del producto.
+
+1. **Entorno.** El mismo navegador de la medición de la Transition de la Parte A (Chromium 158, según la Inception de la Parte B), con un perfil limpio. Otros navegadores no se midieron [VERIFICAR]. Se mide escribiendo el estado en el almacenamiento local, no con una cuenta de caracteres.
+2. **El resto de la aplicación en su máximo.** El estado de PI, de la Parte A y de las otras nueve matrices en su máximo, como en esa medición. Si el generador de ese estado está en el repositorio, se reutiliza; si no, se reconstruye con las reglas de esa Transition [VERIFICAR].
+3. **La Parte B, sin períodos.** 10 perspectivas; 70 finales, todos con perspectiva; 50 grupos y 500 relaciones (de referencia, porque no tienen máximo propio); 100 líneas sobre 100 pares distintos, con 70 objetivos que tienen al menos una línea, 100 indicadores, 100 inductores y 100 iniciativas; y las fichas completas: 70 fichas de objetivo, 100 de indicador y 100 de iniciativa.
+4. **Tres estados de las fichas.** Todos los campos de texto libre de las fichas, y los textos de los elementos, con 0 caracteres (F0), con 50 (F1) y con 200 (F2), con tildes y otros caracteres no ASCII, porque el tamaño de los textos no tiene límite fijado (BS.23, reglas) y es lo que más varía de un estudiante a otro.
+5. **Los períodos.** En cada par, períodos con los cinco valores escritos (meta, precaución, ideal y resultado como decimales de dos decimales y una fecha). Se prueban 0, 10, 36, 100 y 365 períodos por par con los 100 pares, y 365 períodos con 1, 10 y 50 pares.
+6. **Qué contar.** Por cada combinación: la longitud en caracteres de lo que se guarda, descompuesta en lo que ocupan los períodos, las fichas y el resto de la Parte B; si el navegador acepta o rechaza la escritura; y, para F0, F1 y F2, el mayor total de períodos que cabe y el mayor número de períodos por par con los 100 pares. Se escribe cada cifra con su navegador, su versión y su fecha.
+7. **Qué decidir con eso.** Si el máximo de diseño cabe (se espera que no, EDB4); si hace falta un tope por par o uno global y cuál; y qué margen se deja libre (propuesta de referencia: al menos el 10 % del límite medido, [VERIFICAR]). Si el tope es global, "+" en Metas se rechaza al llegar a él con un aviso nuevo [redacción de Mtx], porque en v1 no hay aviso previo al límite en la Persistencia (CD221) y el tope debe ser suficientemente conservador para que no se llegue al límite por otra vía.
+8. **Pruebas que dependen del tope.** BS.32 (365 períodos en un par) y BS.59 (más de 36 períodos) se adaptan si el tope por par es menor que 365, y esa adaptación se registra como corrección (precisión 6 de la primera corrida). BS.27 (100 líneas) y BS.62 (recarga) no dependen del tope de períodos. Si guardar falla de todos modos, rige el aviso de siempre, "No se pudo guardar; exporte sus datos antes de cerrar" (EB25).
+9. **Informe.** Una tabla con cada combinación y su resultado, el tope decidido con su razón, y la lista de lo que no se midió. No se extrapola a otros navegadores.
+
+### Relación con las pruebas
+
+La primera corrida cubrió BS.1 a BS.28 con la tabla de su subsección. Esta completa la tabla con BS.29 a BS.63. La columna "Escenario" pone primero los que asigna EDB9 y, con "en parte", las asignaciones secundarias que el texto de la prueba justifica.
+
+| Prueba | Escenario | Métodos nuevos que la ejercitan | Otros componentes que la ejercitan |
+|---|---|---|---|
+| BS.29 | BS-6 | `resolverPeriodos` (agregar y escribir meta) | Vista (hoja de Metas con los datos de la ficha) y Persistencia |
+| BS.30 | BS-6 | `validarEntrada` (meta contra la línea base) y `resolverPeriodos` | Vista y Persistencia |
+| BS.31 | BS-6 | `listarAdvertencias` (metas que dejaron de cumplir) | Vista y Persistencia (la ficha cambia) |
+| BS.32 | BS-6; en parte BS-11 | `resolverPeriodos` (agregar hasta el máximo) | Vista (aviso "Número máximo de Periodos") y Persistencia (capacidad) |
+| BS.33 | BS-6 | `resolverPeriodos` (quitar el último) y la regla del período actual | Vista (confirmación) y Persistencia |
+| BS.34 | BS-6 | `resolverPeriodos` (meta vacía) | Vista y Persistencia |
+| BS.35 | BS-6 | `resolverPeriodos` (borrar metas) | Vista (confirmación) y Persistencia |
+| BS.36 | BS-7 | `armarControl` | Vista (acciones de cada fila) |
+| BS.37 | BS-7 | `resolverPeriodoActual`, `calcularColorMeta` y `textoPeligro` | Vista y Persistencia (período actual) |
+| BS.38 | BS-7 | `resolverPeriodoActual` (campo global) | Vista y Persistencia |
+| BS.39 | BS-7 | `armarControl` (filtro) | Vista (descarta lo no guardado) |
+| BS.40 | BS-7 | `textoPeligro` | Vista |
+| BS.41 | BS-7 | `calcularColorMeta` (creciente) | Vista |
+| BS.42 | BS-7 | `calcularColorMeta` (decreciente) | Vista |
+| BS.43 | BS-7 | `calcularColorMeta` (umbrales fuera de orden) y `listarAdvertencias` | Vista |
+| BS.44 | BS-7 | `calcularColorMeta` (ausentes y cero), `validarEntrada` y `listarAdvertencias` | Vista |
+| BS.45 | BS-7 | `calcularColorMeta`, `textoPeligro` y `listarAdvertencias` (tipo vacío) | Vista |
+| BS.46 | BS-7 | `resolverPeriodos` (guardar), `calcularColorMeta` y `textoPeligro` | Vista y Persistencia |
+| BS.47 | BS-7 | `resolverPeriodoActual` (lo no guardado se pierde al cambiar de período) | Vista ("Guardar" sin período y "Cancelar") |
+| BS.48 | BS-7 | `validarEntrada` (fecha) y `resolverPeriodos` (guardar) | Vista (fecha de hoy) y Persistencia |
+| BS.49 | BS-7; en parte BS-6 | `calcularColorMeta` (valores de hoy) y `listarAdvertencias` | Vista y Persistencia (la meta) |
+| BS.50 | BS-7 | `resolverPeriodoActual` (al volver a elegir el período) | Vista (vacía la pantalla sin tocar lo guardado) |
+| BS.51 | BS-7 | `resolverPeriodos` (borrar todo del Control) | Vista (confirmación) y Persistencia |
+| BS.52 | BS-8; en parte BS-4 | `resolverCambioDeElemento` y `calcularDescarte` (cuenta de períodos) | Vista (confirmación) y Persistencia |
+| BS.53 | BS-8; en parte BS-3 | `resolverFinales`, `armarControl` y `calcularDescarte` | Vista (aviso y confirmación) y Persistencia |
+| BS.54 | BS-9 | `armarSerie`, `calcularColorMeta` y `dibujarGrafico` | Vista (título, selectores y tabla) |
+| BS.55 | BS-9 | `dibujarGrafico` (forma) | Vista |
+| BS.56 | BS-9 | `armarSerie` (rango) y `listarAdvertencias` (Desde mayor que Hasta) | Vista |
+| BS.57 | BS-9 | `armarSerie` (períodos sin resultado o sin fecha) y `dibujarGrafico` | Vista |
+| BS.58 | BS-9 | `armarSerie` (indicador sin períodos) | Vista (aviso "No estableció el Periodo") |
+| BS.59 | BS-9; en parte BS-11 | `armarSerie` y `dibujarGrafico` (más de 36 períodos) | Vista y Persistencia (capacidad) |
+| BS.60 | BS-9 | `armarControl` (listas de Comparar) y `armarSerie` | Vista |
+| BS.61 | BS-9 | `armarSerie` y `dibujarGrafico` (seis cuadros) | Vista (un par de botones) |
+| BS.62 | BS-11 | Los que recalculan lo derivado tras recargar | Persistencia (recarga y completar con vacío) y Vista (lo no guardado se pierde) |
+| BS.63 | BS-3, BS-4 y BS-9, cada uno en parte | `resolverFinales`, `armarControl`, `armarSerie` y `resolverCambioDeElemento` | Vista |
+
+La tabla de la primera corrida sigue vigente para BS.1 a BS.28: BS.28 queda en BS-11, que escribe esta corrida. Resumen de la cobertura completa por escenario:
+
+| Escenario | Pruebas | Cantidad |
+|---|---|---|
+| BS-1 Perspectivas y asignación | BS.1 a BS.5 | 5 |
+| BS-2 Mapa, grupos y relaciones | BS.6 a BS.10 | 5 |
+| BS-3 Propagación desde la Parte A | BS.11 y BS.12, y en parte BS.63 | 2 |
+| BS-4 Tablero y elementos | BS.13 a BS.22 y BS.27, y en parte BS.63 | 11 |
+| BS-5 Fichas | BS.23 a BS.26 | 4 |
+| BS-6 Metas y períodos | BS.29 a BS.35 | 7 |
+| BS-7 Control, Guardar y semáforo | BS.36 a BS.51 | 16 |
+| BS-8 Pares que dejan de usarse y objetivos ocultos | BS.52 y BS.53 | 2 |
+| BS-9 Gráfico y Comparar | BS.54 a BS.61, y en parte BS.63 | 8 |
+| BS-10 Exportación | Ninguna de la Elaboration I | 0 |
+| BS-11 Recarga y capacidad | BS.28 y BS.62, y en parte BS.27, BS.32 y BS.59 | 2 |
+| Total con escenario propio | BS.1 a BS.62 | 62 |
+
+La BS.63 tiene escenario en parte en tres escenarios y ninguno propio, porque cruza el tablero, la propagación y los gráficos. Cada una de las 63 pruebas queda en al menos un escenario.
+
+### 2. Escenarios (plays), continuación
+
+Los escenarios BS-1 a BS-5 están en la primera corrida. Estos siguen su numeración y usan los mismos estados base de la Elaboration I (B1, B2, H2, H3, M4 y S5).
+
+**Escenario BS-6: Metas y períodos**
+
+El estudiante pulsa "Definir metas" en la fila de "Satisfacción de clientes" del Control (BS.29). La Vista abre la hoja de Metas con los datos de la ficha del indicador, que lee tal como están guardados: el objetivo, el indicador, el tipo (el vacío se muestra "Creciente"), la frecuencia, la unidad y la línea base con su fecha (con la línea base vacía muestra 0, precisión 7 de la segunda corrida de la Elaboration I). Si la ficha cambia, Metas muestra el cambio al volver a abrirla, porque no guarda copia de esos datos. Con cada "+" la Vista pide a `resolverPeriodos` agregar un período: el motor devuelve la lista del par con un período más al final, con la meta vacía, y la Vista guarda. Los períodos son consecutivos desde 1 y no hay saltos. Cada meta escrita pasa por el Validador (BS.30): se acepta cualquier decimal con punto, se rechaza un texto como "abc" y se rechaza la meta que no cumple la línea base (creciente: mayor o igual; decreciente: menor o igual; con la línea base vacía vale 0, y por eso -0.01 se rechaza en "Participación de mercado"). Un rechazo conserva la meta anterior y avisa con una advertencia [redacción de Mtx]. Si pasa, `resolverPeriodos` devuelve la lista con esa meta, la Vista la muestra con dos decimales ("80.00") y guarda; el valor guardado es el que se escribió. Con los tres períodos 80, 85 y 90, la fila del Control dice 3 en "Períodos".
+
+Cambiar la línea base o el tipo de un indicador que ya tiene metas (BS.31) no borra ni rechaza nada. La Vista pide a `listarAdvertencias` la lista con los períodos cuya meta ya no cumple la línea base (EB15) y marca cada uno con una advertencia "por debajo de la línea base" [redacción de Mtx], y marca la fila del Control. Corregir la meta quita la marca, y volver al estado anterior de la ficha quita todas. La marca no bloquea ningún cálculo: el semáforo se calcula igual (CD220). El máximo de 365 períodos (BS.32) lo aplica la Vista: con 365, "+" no llama a nada, muestra "Número máximo de Periodos" y no cambia el estado; con 364, agrega el 365 sin aviso. La medición de si ese máximo cabe en el almacenamiento corresponde al protocolo de capacidad y a BS-11, no a esta prueba (CD233).
+
+"-" (BS.33) pide la confirmación "¿Está seguro que desea borrar la Meta?" con "No" por defecto. La Vista calcula la confirmación con `resolverPeriodos` y, al confirmar, esa misma función devuelve la lista sin el último período, los períodos actuales nuevos (la regla de la precisión 5 de la segunda corrida de la Elaboration I: si el período actual de un par era el que se quita, baja al anterior, y si no queda ninguno, queda vacío) y lo guardado de ese período descartado. Con el estado S5, quitar el período 3 de "Satisfacción de clientes" baja su período actual de 3 a 2, quitar el último de "Reclamos por mes" (que tiene el período actual 1) lo deja en 1, y quitar el único período de "Participación de mercado" deja el par sin períodos y sin período actual. Los períodos anteriores nunca cambian, y con 0 períodos "-" no hace nada. Dejar vacía la meta de un período (BS.34) no es un rechazo: `resolverPeriodos` borra la meta y, en el mismo resultado, la precaución, el ideal, el resultado y la fecha de ese período, y el período sigue existiendo; escribir una meta después no devuelve lo borrado. "Borrar metas" (BS.35) pide su confirmación literal, con título "BORRADO DE METAS" y "No" por defecto; al confirmar, el mismo método vacía todas las metas y todo lo guardado de los períodos del indicador, conserva la cuenta de períodos (PB28) y deja vacío el período actual del par. Ningún otro indicador cambia.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo.
+Este escenario cubre las pruebas BS.29, BS.30, BS.31, BS.32, BS.33, BS.34 y BS.35, y en parte la prueba BS.49, la de la meta que cambia con resultados guardados.
+
+**Escenario BS-7: Control, Guardar y semáforo**
+
+La Vista abre el Control pidiendo al Motor de Cálculo `armarControl(tablero, periodos, filtro)` (BS.36). El resultado son las filas que se ven, una por par, con la perspectiva, el objetivo, el indicador, el tipo ("Creciente" cuando está vacío) y la cuenta de períodos, en el orden de la primera línea de cada par [VERIFICAR, PB15]. La Vista muestra además, vacíos y no editables, el período actual, el texto de Peligro, la precaución, la meta, el ideal y el resultado de cada fila. Cada fila ofrece "Ver ficha", "Definir metas", "Guardar" y "Graficar". Agregar al tablero una línea cuyo par ya existe no agrega fila. Un objetivo que no se ve no tiene filas (BS.53), y sin líneas el Control está vacío.
+
+Al elegir el período actual de una fila (BS.37), la Vista pide a `resolverPeriodoActual` los valores guardados de ese período. Se muestran la meta y, si están guardados, la precaución, el ideal y el resultado; la Vista pide entonces a `textoPeligro` el texto de Peligro con la precaución que hay en pantalla y a `calcularColorMeta` el color del resultado, con los valores que hay en pantalla, guardados o no. La meta nunca se edita en el Control. Elegir la opción vacía vacía los campos, el texto y el color. Con el campo global "Periodo" (BS.38), `resolverPeriodoActual` aplica la regla de EB17: a cada fila le asigna ese período, o el último que tenga si tiene menos (con el valor 2, "Participación de mercado", que tiene un período, queda en el 1), y deja vacío el de las filas sin períodos; el campo ofrece los números de 1 a la mayor cantidad de períodos de una fila. Los períodos actuales resultantes se guardan, y el campo global no. El filtro por frecuencia (BS.39) lo aplica `armarControl`; cambiar el filtro, el período o la fila descarta lo escrito sin guardar, porque eso vive solo en la Vista (precisión 4 de esta corrida).
+
+El Peligro (BS.40) lo calcula `textoPeligro(tipo, precaucion)`: "< n" en creciente o con el tipo vacío y "> n" en decreciente, con n en dos decimales, con punto decimal y sin separador de miles. El redondeo se hace sobre el número escrito como decimal, y por eso 1.005 da "1.01", 2.675 da "2.68", 59.995 da "60.00" y -1.005 da "-1.01"; con la precaución vacía el texto queda vacío (EB20). El color (BS.41 a BS.45) lo calcula `calcularColorMeta`: con las cuatro condiciones de EB19, evaluadas en ese orden y con prioridad de la última que se cumple, un resultado en el borde de un umbral cae del lado que dice la tabla de la prueba (en un creciente, 60 es Amarillo y 80 es Verde). Con los umbrales fuera de orden la regla se aplica igual, mecánicamente, y el resultado trae la marca de umbrales fuera de orden que la Vista muestra como advertencia (BS.43). Sin resultado no hay color ni aviso, y con resultado y un umbral ausente (la precaución, la meta o el ideal) no hay color y la Vista avisa que faltan datos del semáforo, lo mismo en un período sin meta (BS.44). El cero es un valor, un resultado de -5 se acepta y "abc" o "7x" se rechazan por el Validador conservando el valor anterior. Un tipo vacío se toma como Creciente sin escribirlo en la ficha (BS.45).
+
+"Guardar" (BS.46 a BS.48) sin período actual muestra "No estableció el Periodo" y no llama a nada (BS.47). Con período, la Vista propone la fecha ya guardada de ese período o, si no hay, la de hoy del equipo, sin hora ni zona horaria (precisión 5 de esta corrida), y el estudiante la acepta o la cambia; "Cancelar" no guarda nada y deja lo escrito en pantalla. La fecha elegida pasa por el Validador, que acepta una fecha real entre 01/01/1900 y 31/12/2100 y rechaza "31/02/2027" con una advertencia [redacción de Mtx]. Si pasa, `resolverPeriodos(guardar)` devuelve la lista con la precaución, el ideal, el resultado y la fecha de ese período, y el período actual: si el período no era el último, el siguiente, con sus campos vacíos; si era el último, el mismo. La Vista guarda y vuelve a pedir `armarControl`. Guardar con campos vacíos guarda esos vacíos (PB24). Volver a guardar un período usa la fecha guardada como propuesta (BS.48), y lo escrito y no guardado se pierde al cambiar de período. Con los siete períodos de la tabla de BS.46 el estado resultante es el S5 y los colores salen de `calcularColorMeta` con los valores guardados, sin guardar ninguno.
+
+Cambiar una meta con resultados guardados (BS.49) no cambia lo guardado del período: cambia el color, porque la Vista pide el color con la meta de hoy. La meta pasa por el Validador y por `resolverPeriodos` como en BS-6, y la Vista pide a `listarAdvertencias` la advertencia de orden. "Borrar escalas" (BS.50) pide su confirmación, por defecto "No", y solo vacía la pantalla: `resolverPeriodoActual` no interviene, y al volver a elegir el período, aunque sea el mismo, la Vista pide de nuevo los valores guardados y reaparecen. "Borrar todo" (BS.51) pide su confirmación literal; al confirmar, `resolverPeriodos(borrar todo)` devuelve las listas con la precaución, el ideal, el resultado y la fecha de todos los períodos de todas las filas vacíos, los períodos actuales vacíos y las metas y la cuenta de períodos intactas. Ningún paso del Control toca el tablero, las fichas, el mapa ni la Parte A.
+Componentes: Vista, Persistencia, Validador, Motor de Cálculo.
+Este escenario cubre las pruebas BS.36, BS.37, BS.38, BS.39, BS.40, BS.41, BS.42, BS.43, BS.44, BS.45, BS.46, BS.47, BS.48, BS.49, BS.50 y BS.51.
+
+**Escenario BS-8: Pares que dejan de usarse y objetivos ocultos**
+
+Cuando una acción del tablero deja un par sin líneas, la Vista no decide qué se pierde: pide a `calcularDescarte(estado, accion)` el estado sin lo descartado y las cuentas que muestra la confirmación (precisión 1 de esta corrida). Con el estado S5 y la línea E, eliminar la línea A (BS.52) no genera ninguna pregunta nueva, porque el par (Final 2, "Satisfacción de clientes") sigue en la línea E y su fila del Control conserva sus 3 períodos. Eliminar la línea E sí la genera: `calcularDescarte` devuelve la cuenta 3 y la confirmación agrega "Se borrarán también 3 períodos con sus metas y resultados" [redacción de Mtx], por defecto "No". Al cancelar no cambia nada. Al confirmar, la Vista guarda el estado nuevo, la fila desaparece del Control y "Satisfacción de clientes" se descarta con su ficha porque ninguna línea más lo usa (BS.21). Cambiar el objetivo de la línea C a "Excelencia académica" (BS.20) deja sin líneas el par (Final 1, "Participación de mercado") con 1 período: `resolverCambioDeElemento` lo informa, la confirmación agrega "Se borrará también 1 período con su meta y sus resultados", y el Control, al confirmar, tiene la fila de "Participación de mercado" bajo "Excelencia académica" y "Aprendizaje y crecimiento", con 0 períodos. Renombrar un indicador, un inductor o una iniciativa conserva el par y todos sus datos, un elemento nuevo creado al cambiar una sola línea empieza sin períodos, y un par sin períodos que deja de usarse no genera ninguna pregunta nueva. "Borrar todo" del tablero con períodos guardados agrega la misma cuenta a su confirmación (BS.22).
+
+Un objetivo que sale del mapa no pierde sus datos (BS.53). Si el estudiante le quita la perspectiva al Final 2 en la hoja de objetivos del BSC, `resolverFinales` lo devuelve como oculto y la Vista, al pedir `armarControl`, recibe el Control sin sus dos filas: ni esas filas ni el Final 2 en las listas de Comparar, y no se borra nada. Si vuelve a asignarle "Clientes", las dos filas reaparecen con sus 3 períodos, metas, resultados, fechas y períodos actuales. Lo mismo pasa si en la Parte A el Final 2 deja de ser final y luego vuelve a serlo (BS-3). Si deja de ser final y el estudiante pulsa "Quitar datos huérfanos" y confirma, `calcularDescarte` descarta también sus períodos, metas, resultados y fechas, y las filas no vuelven aunque el Final 2 vuelva a ser final.
+Componentes: Vista, Persistencia, Motor de Cálculo.
+Este escenario cubre las pruebas BS.52 y BS.53, y en parte las pruebas BS.11, BS.20, BS.21 y BS.22.
+
+**Escenario BS-9: Gráfico de un indicador y Comparar**
+
+El estudiante pulsa "Graficar" en la fila de "Satisfacción de clientes" con el estado S5 (BS.54). Si el par no tiene períodos, la Vista avisa "No estableció el Periodo" sin llamar a nada, y el gráfico no se abre (BS.58). Si tiene períodos, aunque no haya un período actual, la Vista pide a `armarSerie(par, desde, hasta)` la serie con el rango por defecto, de 1 a 3, y la tabla de datos con la meta, el resultado, la fecha y el color de cada período, calculado con los valores guardados de hoy (BS.54 y BS.49). La Vista entrega la serie y la forma, que al abrir es siempre barras, a `dibujarGrafico`, y muestra el título "GRAFICO META VS LOGROS", el objetivo, el indicador, los selectores de forma, Desde y Hasta, el dibujo y la tabla con el nombre del color. El dibujo no lleva ninguna información que la tabla no lleve. En el estado S5 la tabla del indicador es la de BS.54: período 1, 31/03/2027, 80.00, 78.00, Amarillo; período 2, 30/06/2027, 85.00, 88.00, Verde; período 3, 30/09/2027, 90.00, 84.00, Rojo. Cambiar la forma (BS.55) vuelve a llamar solo a `dibujarGrafico` con la misma serie, y la tabla no cambia. Cambiar Desde o Hasta (BS.56) llama a `armarSerie` con el rango nuevo, y las listas de Desde y Hasta ofrecen solo los períodos que existen; con Desde mayor que Hasta la Vista pide a `listarAdvertencias` el aviso de que el período inicial no puede ser mayor que el final [redacción de Mtx; PB25], `armarSerie` devuelve la serie vacía y no se dibuja nada. Un período sin resultado o sin fecha (BS.57) aparece en la tabla con la meta y las celdas vacías, y el eje lo rotula "Período n"; el dibujo corta la línea del resultado en lugar de unir los puntos. Con 40 períodos o con 365 (BS.59) el rango por defecto los incluye todos y no hay tope de 36 puntos: la tabla es la lectura completa y el dibujo rotula solo algunos puntos (EDB11).
+
+En Comparar, la Vista arma las listas con `armarControl` (BS.60): los objetivos que se ven y tienen al menos una fila, y, al elegir uno, los indicadores de sus filas. Cada uno de los seis cuadros guarda en la Vista, por identificador, su objetivo, su indicador, su Desde y su Hasta, y llama por su cuenta a `armarSerie` y a `dibujarGrafico`, con lo que su gráfico y su tabla son los de BS.54 para ese indicador. Cambiar el objetivo de un cuadro vacía su indicador y el cuadro. Un indicador sin períodos deja el cuadro vacío con una nota [redacción de Mtx]. Un par de botones fija la forma de los seis cuadros a la vez (BS.61), y los cuadros son independientes: elegir "Satisfacción de clientes" con Desde 2 y Hasta 3 en un cuarto cuadro no cambia el primero, y un mismo indicador puede estar en dos cuadros. Cuando un texto de la Parte A o del tablero cambia (BS.63), los cuadros no guardan ninguna copia del texto: la Vista vuelve a pedir `calcularFinales`, `resolverFinales` y `armarControl`, y el objetivo y el indicador aparecen con el texto nuevo, con los mismos períodos, metas y resultados. Ninguna elección de gráfico ni de Comparar se guarda (EB25).
+Componentes: Vista, Validador, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas BS.54, BS.55, BS.56, BS.57, BS.58, BS.59, BS.60 y BS.61, y en parte las pruebas BS.49 y BS.63.
+
+**Escenario BS-10: Exportación**
+
+Es el único escenario de esta fase sin una prueba de la Elaboration I, porque la Elaboration I dejó la exportación para esta fase (CD223). Con la Parte B en cualquier estado, el estudiante pulsa "Exportar" y la Vista arma, con los métodos que ya usa para mostrar cada hoja, lo que el archivo lleva: la lista de finales y los seguimientos (`calcularFinales` y `resolverFinales`), la lectura del mapa (`armarMapa`), las líneas, los elementos y las fichas (`consolidarTablero`), las filas del Control (`armarControl`) y, por cada par con períodos, la serie sin rango (`armarSerie`), que ya trae el color con su nombre. La Vista entrega todo al Exportador con la misma firma que ya tiene, `exportarXLSX(matriz, datos, resultado)`, sin que ningún componente llame a otro, y el Exportador solo escribe lo que recibe; no calcula, no decide qué se ve y no consulta el reloj. La Vista agrega las hojas de la Parte B al mismo archivo `Mtx-PE.xlsx` que ya exporta la Parte A (CD243).
+
+Lo que cada hoja contiene se fija aquí en términos de qué datos lleva, y no en qué celda va cada uno: una hoja de perspectivas con su número y su texto; una hoja del mapa con, por perspectiva, sus grupos y sus objetivos en el orden de la lectura en texto, y la lista numerada de relaciones con el nombre y el punto de cada extremo; una hoja del tablero con una fila por línea (perspectiva, objetivo, indicador, inductor, iniciativa); una o más hojas de fichas (objetivo, indicador e iniciativa) con todos sus campos; y una hoja larga de períodos, con una fila por período de cada par (perspectiva, objetivo, indicador, número de período, fecha, meta, precaución, ideal, resultado, nombre del color y texto de Peligro). La hoja de períodos no lleva gráficos: lleva los datos con los que el estudiante arma uno (EDB14). Solo se exporta lo que se ve y lo que está guardado: lo oculto y lo huérfano no aparece, y ningún valor derivado se guarda en el estado para exportarlo. Una hoja sin datos se escribe vacía, con solo sus encabezados, en lugar de omitirse, para que el estudiante sepa que no hay nada [VERIFICAR]. El archivo cumple el requisito de formato ya publicado de las exportaciones: decimales con dos cifras, los estados con relleno y con su nombre, encabezados en negrita, anchos de columna, y sin paneles inmovilizados, que la librería ya elegida no escribe (D3 de ese requisito). Los nombres de hoja tienen como máximo 31 caracteres y los de la Parte B son provisionales [VERIFICAR]. Si el estudiante exporta con avisos, si el archivo los lleva y en qué hoja es un punto abierto (punto 22). Qué columnas y qué anchos lleva cada hoja se cierra en la Construction II, como hizo la Parte A con su Excel.
+Componentes: Vista, Motor de Cálculo, Exportador.
+Este escenario no cubre ninguna prueba de la Elaboration I. La Construction II le agregará sus pruebas, como hizo la Parte A.
+
+**Escenario BS-11: Recarga y capacidad**
+
+Al recargar la página (BS.62), la Persistencia carga el estado guardado y completa con vacío lo que falte, como en todos los módulos. La Vista vuelve a calcular lo derivado: pide `calcularFinales`, pasa la lista a `resolverFinales` y pide `armarControl`, `armarMapa` y el resto de lo que muestra la pantalla inicial. Siguen guardados las perspectivas y las asignaciones, los grupos, las relaciones, las líneas, los elementos con sus fichas, las metas, los períodos con su precaución, ideal, resultado y fecha, y el período actual de cada par; este último se carga y cada fila muestra sus valores guardados, con el color y el Peligro recalculados. No se conservan lo escrito sin guardar (el 99 de la prueba), el filtro, el campo global "Periodo", la fila elegida, el gráfico abierto con su rango y su forma, ni las elecciones de los seis cuadros de Comparar, porque viven solo en la Vista (EB25). La recarga de BS.28 y la de BS.62 usan el mismo camino: lo que cambia es qué lleva el estado.
+
+La capacidad no se prueba con un valor de este documento: la mide la Construction I con el protocolo (EDB15) y cualquier tope por par o global que salga de esa medición decide si BS.32 y BS.59 se mantienen como están o se adaptan (precisión 6 de la primera corrida). Cuando guardar falla, sea por capacidad o porque el almacenamiento no está disponible, la Vista muestra el aviso que ya existe, "No se pudo guardar; exporte sus datos antes de cerrar", y no cambia lo que muestra: el estudiante conserva lo que escribió en pantalla hasta que cierre. Si el tope resultante es global, el rechazo de "+" por tope es un aviso nuevo [redacción de Mtx] y lo decide la Construction I (punto 20).
+Componentes: Vista, Persistencia, Motor de Cálculo, Motor de Gráficos.
+Este escenario cubre las pruebas BS.28 y BS.62, y en parte las pruebas BS.27, BS.32 y BS.59.
+
+### 3. Diagramas, continuación
+
+**Diagrama de clases**
+
+Esta corrida edita el `classDiagram` de la Elaboration II del Módulo 1 y no crea ninguno nuevo: agrega a `MotorCalculo` los doce métodos de la Parte B que esta fase nombra (`resolverFinales`, `armarMapa`, `resolverLinea`, `resolverCambioDeElemento`, `consolidarTablero`, `resolverPeriodos`, `resolverPeriodoActual`, `armarControl`, `calcularColorMeta`, `textoPeligro`, `armarSerie` y `calcularDescarte`), agrega a `MotorGraficos` `dibujarMapa` y `dibujarGrafico`, y agrega una nota debajo del diagrama que dice que los nombres y las firmas son provisionales hasta la Construction I de la Parte B. El diagrama de la Parte A no cambia. La ampliación de `validarEntrada` y de `listarAdvertencias` para la Parte B no cambia sus firmas. Es la única edición de líneas existentes de esta corrida además de la cola de la línea 3.
+
+**Diagrama de secuencia del escenario BS-7: guardar un período del Control**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    U->>V: elige el período actual de una fila
+    V->>MC: resolverPeriodoActual(pares, accion, valor)
+    MC-->>V: períodos actuales y valores guardados de ese período
+    V-->>U: muestra la meta y los valores guardados
+    U->>V: escribe la precaución, el ideal y el resultado
+    V->>VA: validarEntrada(campo, valor, contexto)
+    VA-->>V: valor aceptado o rechazado con advertencia
+    V->>MC: calcularColorMeta(tipo, precaucion, meta, ideal, resultado)
+    MC-->>V: color o ausencia de color y marca de umbrales fuera de orden
+    V->>MC: textoPeligro(tipo, precaucion)
+    MC-->>V: texto de Peligro
+    V->>VA: listarAdvertencias(hoja, datos)
+    VA-->>V: advertencias de la fila
+    V-->>U: muestra Peligro, color con su nombre y advertencias
+    U->>V: pulsa Guardar
+    alt la fila no tiene período actual
+        V-->>U: muestra No estableció el Periodo y no cambia nada
+    else la fila tiene período actual
+        V-->>U: propone la fecha guardada del período o la de hoy
+        alt el estudiante cancela
+            U->>V: cancela
+            V-->>U: no guarda nada y deja lo escrito en pantalla
+        else el estudiante elige una fecha
+            U->>V: acepta una fecha
+            V->>VA: validarEntrada(fecha, contexto)
+            alt la fecha no es válida
+                VA-->>V: rechazo con advertencia
+                V-->>U: avisa y no guarda nada
+            else la fecha es válida
+                VA-->>V: fecha aceptada
+                V->>MC: resolverPeriodos(pares, guardar, datos)
+                MC-->>V: lista de períodos con lo guardado y período actual siguiente
+                V->>P: guardar(estado con el período guardado y el período actual)
+                V->>MC: armarControl(tablero, periodos, filtro)
+                MC-->>V: filas del Control
+                V-->>U: muestra la fila con el período siguiente y los campos vacíos
+            end
+        end
+    end
+```
+
+El Motor de Gráficos y el Exportador no intervienen. El color y el Peligro no se guardan en ningún mensaje: la Vista los pide cada vez con lo que hay en pantalla (EB19). Cambiar la meta de un período (BS.49) pasa por el mismo Validador y por `resolverPeriodos`, y no cambia lo guardado de ese período; "Borrar todo" del Control (BS.51) agrega la confirmación de la Vista antes de `resolverPeriodos`.
+
+**Diagrama de secuencia del escenario BS-9: gráfico de un indicador y Comparar**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant VA as Validador
+    participant MC as Motor de Cálculo
+    participant MG as Motor de Gráficos
+    U->>V: pulsa Graficar en una fila o elige un indicador en un cuadro de Comparar
+    V->>MC: armarControl(tablero, periodos, filtro)
+    MC-->>V: filas del Control con la cuenta de períodos de cada par
+    alt el par no tiene períodos
+        V-->>U: avisa No estableció el Periodo y no abre el gráfico
+    else el par tiene períodos
+        V->>MC: armarSerie(par, desde, hasta)
+        MC-->>V: serie con meta, resultado, fecha y color con su nombre
+        V->>MG: dibujarGrafico(serie, forma)
+        MG-->>V: dibujo del gráfico
+        V-->>U: muestra el título, los selectores, el dibujo y la tabla de datos
+        U->>V: cambia Desde o Hasta
+        V->>VA: listarAdvertencias(hoja, datos)
+        VA-->>V: advertencia si Desde es mayor que Hasta
+        alt Desde es mayor que Hasta
+            V-->>U: avisa y no dibuja nada
+        else el rango es válido
+            V->>MC: armarSerie(par, desde, hasta)
+            MC-->>V: serie del rango
+            V->>MG: dibujarGrafico(serie, forma)
+            MG-->>V: dibujo del rango
+            V-->>U: muestra el dibujo y la tabla del rango
+        end
+    end
+```
+
+La Persistencia y el Exportador no intervienen: abrir un gráfico y cambiar su forma o su rango no guardan nada (EB25). En Comparar, cada uno de los seis cuadros repite esta secuencia por su cuenta, con su propio objetivo, indicador y rango, y un solo par de botones cambia la forma de los seis volviendo a llamar a `dibujarGrafico` con cada serie.
+
+**Diagrama de secuencia del escenario BS-11: recarga y fallo al guardar**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant V as Vista
+    participant P as Persistencia
+    participant MC as Motor de Cálculo
+    participant MG as Motor de Gráficos
+    U->>V: recarga la página
+    V->>P: cargar()
+    P-->>V: estado guardado completado con vacío
+    V->>MC: calcularFinales(datos de la Parte A)
+    MC-->>V: lista vigente de finales
+    V->>MC: resolverFinales(finales, perspectivas, seguimientos)
+    MC-->>V: filas visibles, ocultos y huérfanos
+    V->>MC: armarControl(tablero, periodos, filtro)
+    MC-->>V: filas del Control con el período actual guardado de cada par
+    V->>MC: armarMapa(finales visibles, perspectivas, grupos, relaciones)
+    MC-->>V: lectura del mapa
+    V->>MG: dibujarMapa(lectura)
+    MG-->>V: mapa
+    V-->>U: muestra la pantalla inicial con lo guardado y sin lo escrito sin guardar
+    U->>V: hace un cambio que se guarda
+    V->>P: guardar(estado)
+    alt el almacenamiento no está disponible o no cabe
+        P-->>V: fallo al guardar
+        V-->>U: muestra No se pudo guardar y exporte sus datos antes de cerrar
+    else se guardó
+        P-->>V: guardado
+        V-->>U: muestra el cambio
+    end
+```
+
+El Validador y el Exportador no intervienen. Este diagrama muestra el camino de recarga y el aviso de guardado, que son los dos que cruzan todo el estado; el rechazo de "+" por el máximo de períodos (BS.32) lo decide la Vista antes de llamar a nada y no cambia la forma del diagrama.
+
+### Puntos de esta corrida
+
+Puntos de diseño [VERIFICAR] que quedan para la Construction I, cada uno con su razón. Continúan la numeración de los de la primera corrida (1 a 14).
+
+15. **Nombres y firmas definitivos de la cadena de la Historia 3 y del gráfico.** De `armarControl`, `resolverPeriodoActual`, `resolverPeriodos`, `calcularColorMeta`, `textoPeligro`, `armarSerie`, `calcularDescarte` y `dibujarGrafico`, con la forma de sus resultados, y si `resolverPeriodos` queda como una función con acciones o se divide en una por acción. Razón: son provisionales, y la corrida los separa por rol y no por implementación.
+16. **Granularidad de `calcularDescarte`.** Si es una función con una acción por cada descarte o varias, y cómo calcula las cuentas de las confirmaciones sin duplicar lo que hacen `resolverCambioDeElemento` y `resolverPeriodos`. Razón: la precisión 1 la declara un rol puro, y ningún texto dice si se parte.
+17. **Finales sin identificador y unicidad entre listas.** Qué hace la Vista con un final cuyo identificador es `null` (aviso en la fila, precisión 3 de esta corrida) y si los identificadores son únicos entre los tres orígenes. Razón: el seguimiento guarda el tipo de origen y el identificador (precisión 2 de esta corrida), de modo que la unicidad no hace falta, pero un `null` no se puede seguir, y el código de la Parte A se leyó y no se ejecutó.
+18. **Geometría del gráfico.** Márgenes, tamaño de las marcas, ancho por período, cómo se rotulan los ejes y cómo se hace accesible cada marca (texto de cada barra y de cada marcador). Razón: EDB11 fija qué se dibuja y no las medidas, y a 365 períodos hay que decidir si el dibujo se desplaza o se reduce.
+19. **Mensajes nuevos.** Las advertencias y avisos que la Parte B agrega al Validador y a la Vista y que no tienen texto del libro (la meta por debajo de la línea base, los umbrales fuera de orden, los datos faltantes del semáforo, Desde mayor que Hasta, el cuadro de Comparar sin períodos, el aviso de un final sin identificador y la cuenta de períodos de la confirmación), con su título y su lugar en la pantalla. Razón: están marcados como [redacción de Mtx] en las pruebas y la Construction I debe fijarlos una vez.
+20. **Tope de períodos y aviso nuevo.** Si la medición lleva a un tope por par, a uno global o a ninguno, y en el caso global, el texto del rechazo de "+" y qué se hace con los pares ya cargados. Razón: el máximo de diseño no cabe en el almacenamiento según la estimación del juez, y esa estimación no es una medida (protocolo, punto 7).
+21. **Orden de los bloques de la Construction.** El orden indicativo de EDB16, con el primer bloque (estado, Persistencia y medición) y la Historia 4 al final. Razón: lo fija el plan de esa fase con el juez.
+22. **Contenido de las hojas de la Parte B del Excel.** Qué columnas, qué anchos, qué color por parte, qué se escribe en una hoja vacía y si el archivo lleva las advertencias, con lo que intervendría el Validador. Razón: BS-10 fija los datos y no las celdas, y el requisito de formato fija el aspecto de las otras matrices y no el de la Parte B.
+23. **Valores sin guardar del Control.** Cómo conserva la Vista lo escrito en cada fila entre cambios de fila, de período o de filtro, y cuándo lo descarta (precisión 4 de esta corrida). Razón: EB18 dice que se pierde al cambiar y ningún texto dice dónde vive hasta entonces.
+24. **Redondeo de `textoPeligro`.** Cómo se redondea sobre la representación decimal del número escrito (1.005 da "1.01", 2.675 da "2.68", -1.005 da "-1.01") y cómo se evita el error de la representación binaria. Razón: BS.40 (iv) lo exige y la forma de hacerlo es de la Construction I; el juez comprobó los valores esperados con LibreOffice, que no es Excel (PB33).
+25. **La fecha de hoy.** Cómo obtiene la Vista la fecha de calendario del equipo sin hora ni zona horaria para proponerla en "Guardar" (BS.48), y cómo se prueba sin depender del reloj. Razón: el Motor de Cálculo no lee el reloj (precisión 5 de esta corrida) y la prueba necesita una fecha fija.
+26. **Márgenes de capacidad.** Qué margen libre del límite medido se deja (la propuesta del protocolo es una referencia) y si se mide en otros navegadores, además de Chromium. Razón: el protocolo mide un navegador; Firefox y Edge no se midieron.
+
+Siguen abiertos para el profesor los puntos PB1 a PB36 de la Inception y de la Elaboration I. Esta fase no agrega ninguno: PB37 no se usó. Puntos de desarrollo de la Inception: pB12 queda cerrado con EDB11, EDB12 y CD241 en lo que toca al dibujo, y la geometría fina queda para la Construction II. pB10 queda encaminado con EDB14 y CD243, y el contenido exacto de las hojas se cierra en la Construction II. pB6 queda encaminado con CD238, EDB4 y EDB15, y la medición con el estado real queda para la Construction I. pB3 ya estaba cerrado con CD240 y EDB7. Con esto no queda ningún punto de desarrollo de la Inception abierto en la Elaboration.
+
+### Resumen de la Elaboration II de la Parte B
+
+| Corrida | Contenido | Decisiones | Escenarios |
+|---|---|---|---|
+| Primera | Decisiones del plan, correcciones a la Elaboration I, principios, modelo lógico de datos, lo que suma cada componente, escenarios de las Historias 1 y 2 | CD235 a CD246 y EDB1 a EDB9 | BS-1 a BS-5 |
+| Segunda | Cadena del semáforo y del período actual, dibujo de los gráficos y de Comparar, contrato con la Parte A, exportación, protocolo de capacidad, escenarios restantes, edición del diagrama de clases del Módulo 1, cobertura de BS.1 a BS.63 | EDB10 a EDB17 | BS-6 a BS-11 |
+| Total de la fase | | CD235 a CD246 y EDB1 a EDB17 | BS-1 a BS-11 |
+
+### Estado de la fase
+
+Con esta corrida la Elaboration II de la Parte B queda cerrada: están las decisiones del plan CD235 a CD246, las decisiones EDB1 a EDB17, las correcciones y precisiones, los principios de la arquitectura, el modelo lógico de datos, la tabla de lo que suma cada componente, el contrato con la Parte A, el protocolo de medición de la capacidad, la relación de las 63 pruebas BS.1 a BS.63 con sus escenarios, los once escenarios BS-1 a BS-11 con sus seis diagramas de secuencia, la edición del diagrama de clases del Módulo 1 y los puntos para la Construction I. Siguen la Construction y la Transition de la Parte B. No se modificó `index.html` ni `tests`. Los seis bloques mermaid de secuencia de esta fase y el diagrama de clases del Módulo 1 los renderiza el juez, no el constructor.
+
+Estado de la publicación, según el juez: los tres commits anteriores de la Parte B (e1091db, 805ae66 y a9e3e6a) y el de esta corrida están locales y sin publicar, y `origin/master` apuntaba a c785f1d en la última comprobación del juez de esta sesión.
