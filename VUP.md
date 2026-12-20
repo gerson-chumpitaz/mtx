@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación es un commit local sin publicar. La Parte B no ha empezado.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) es un commit local sin publicar. La Parte B abrió su Inception el 2026-12-19, con las decisiones CD205 a CD213; esa sección y el registro de la publicación saldrán juntos en el próximo push. Siguen la Elaboration I y II, la Construction y la Transition de la Parte B.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -16009,3 +16009,245 @@ Los hechos del push, de la compilación de Pages y de la verificación del sitio
 **Estado al cerrar este registro.** El `VUP.md` publicado es el de d7b8a23 y no contiene esta parte 7. Este registro es un commit local sin publicar y saldrá en el próximo push, que autorizará el juez y ejecutará el estudiante.
 
 **Siguiente paso.** Que el estudiante responda la Reflexión de la parte 5 y decida si corrige alguno de los puntos de la lista consolidada. Después, la Inception de la Parte B de PE-BSC.
+
+## Inception del Módulo 5, Parte B: Balanced Scorecard (PE-BSC)
+
+Objetivo de la fase: abrir el sexto ciclo VUP dentro de este mismo documento, para la Parte B de PE-BSC, con la misma estructura de la Inception de la Parte A y de las de los Módulos 2, 3 y 4. Esta fase no escribe código, no define firmas de componentes ni pruebas Given-When-Then (eso es Elaboration I de esta parte) y no modifica `index.html` ni `tests/`. El módulo reutiliza la visión, la justificación y los requisitos no funcionales generales de la Inception original y los de la Inception de la Parte A; aquí solo se agrega lo que es propio de esta parte. La Parte B es la segunda mitad del libro "Soft PE-BSC.xlsm": 13 de sus 34 hojas, que van de las perspectivas del tablero a los gráficos de metas y logros. Arranca de la lista de objetivos finales que entrega la Parte A, ya publicada. El plan de esta fase y sus decisiones CD205 a CD213 los aprobó el estudiante, dueño del proyecto, el 2026-12-19; aquí se registran con su razón y no se discuten. Los hallazgos los leyó el juez el 2026-12-19 sobre el libro, la base y los tres PDF del profesor (ver "Fuentes consultadas").
+
+### Decisiones de esta fase (CD205 a CD213)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué es esta fase? | **CD205.** Abre un sexto ciclo VUP en este documento con la estructura de la Inception de la Parte A. No escribe código ni toca `index.html` ni `tests/`. El juez redacta la sección desde sus hallazgos y el constructor la agrega en un commit sin push. |
+| ¿Qué cubre? | **CD206.** Las 13 hojas de la Parte B, en las seis etapas de la guía de uso: B1 Perspectivas, B2 Objetivos BSC, B3 Mapa Estratégico, B4 Tablero con tres fichas, B5 Metas y B6 Control y Gráficos. Se escriben cuatro historias de usuario; la cuarta, gráficos y comparación, es la única que no hace falta para tener un tablero con semáforos y es separable de las otras tres si el esfuerzo lo exigiera. Esa decisión no se toma ahora. |
+| ¿Quién manda, el libro o la guía? | **CD207.** El libro (sus celdas y su código), como en la Parte A. Cada diferencia con la guía se registra como punto [VERIFICAR] para el profesor. |
+| ¿Qué máximos se adoptan? | **CD208.** Los que el código aplica: 10 perspectivas, 100 líneas de tablero y 365 períodos por indicador. No se copian el tope de 36 puntos de los gráficos ni el de 50 filas de la hoja de objetivos. Cuántos objetivos admite la lista se decide en la Elaboration I (punto de desarrollo pB1). |
+| ¿Qué se excluye? | **CD209.** Lo mismo que en la Parte A: la base Access, las contraseñas, la conexión, la protección de hojas, el período de prueba y la licencia, la referencia a una consultora, los botones de impresión y de navegación entre portadas y el botón de reinicio. También las tablas y consultas de versiones anteriores sin código activo y el botón que exporta los datos de un indicador y ofrece borrar su historial. |
+| ¿Cómo se valida el cálculo? | **CD210.** El libro no recalcula el semáforo de las metas con fórmulas sino con código que el juez leyó y no ejecutó, y el profesor no publica ningún caso resuelto. Por eso las tablas de bordes de "Caso de referencia para validar el cálculo" las calculó el juez a mano sobre la regla leída del código, y así se declaran. El constructor repetirá la aritmética con un cálculo propio, fuera del repositorio. |
+| ¿Qué pasa con el punto 11 y con la propagación? | **CD211.** El contrato con la Parte A se registra como en la Inception de la Parte A. Si la Parte B necesita un identificador estable del objetivo final y qué ocurre en el mapa y en el tablero cuando un final cambia o sale de la lista (punto 11 de la Elaboration II de la Parte A) se deciden en la Elaboration I de esta parte. |
+| ¿Qué se hace con la Reflexión de la Parte A? | **CD212.** No se registra en este documento hasta que el estudiante revise el borrador del juez. Si lo adopta, el commit que la registre cambia la frase "No las respondió la IA" de la parte 5 de la Transition de la Parte A por una que diga quién la redactó y quién la revisó. |
+| ¿Cuándo se publica? | **CD213.** El commit de esta sección y el que registra la publicación de la Parte A (37ece6e) salen juntos en el próximo push. Antes, el juez hace la comprobación previa con la salida de `git ls-remote` que pegue el estudiante y autoriza el push con una referencia explícita; el estudiante lo ejecuta en PowerShell. |
+
+### Nombre del módulo
+
+PE-BSC, Parte B: Balanced Scorecard (el libro lo presenta en su portada BSC con el título "BALANCED SCORECARD").
+
+### Alcance v1
+
+Esta parte es una herramienta que se recorre en orden y que va de las perspectivas del tablero hasta el semáforo de cada meta y los gráficos de metas y logros. Cada hallazgo dice de dónde salió, con una de estas bases: leído en las celdas (valores, fórmulas, validaciones y formatos del Excel); leído en el código VBA, no ejecutado; dicho por la guía (o por el manual técnico); calculado por el juez a mano sobre la regla leída del código; o inferido, no comprobado.
+
+Las 13 hojas de la Parte B, en el orden de sus pestañas, son: PortadaBSC, PerspectivasBSC, ObjetivosBSC, MapaBSC, TableroBSC, FOBJBSC, FINDBSC, FINIBSC, ControlBSC, MetasBSC, GraficoBSC, CompararBSC y DatosCompararBSC (esta última es un apoyo de CompararBSC y no tiene pantalla propia). La guía las agrupa en seis etapas: B1 Perspectivas, B2 Objetivos BSC, B3 Mapa Estratégico, B4 Tablero, B5 Metas y B6 Control y Gráficos. Dice que el modelo se hace en orden y que la Parte B arranca de la lista de objetivos finales de la Parte A. El libro tiene un solo tablero: el número de tablero está fijo en 1 en la portada (leído en las celdas).
+
+**Parte 1. Perspectivas y objetivos con su perspectiva (hojas PerspectivasBSC y ObjetivosBSC, etapas B1 y B2).**
+
+- **Perspectivas (B1).** Es una lista de textos libres. El botón "+" agrega un renglón y el máximo es 10: con 10 avisa "Se llegó al número máximo de Perspectiva". Cada renglón tiene un enlace "Eliminar" que pide confirmación (por defecto No), renumera las perspectivas siguientes, quita del mapa las cajas de los objetivos que tenían esa perspectiva y deja esos objetivos sin perspectiva y sin incorporar al mapa (leído en las celdas y en el código VBA, no ejecutado). La guía dice "las cuatro miradas del tablero" y sugiere Financiera, Clientes, Procesos Internos y Aprendizaje y Crecimiento; el libro no impone cuatro ni esos nombres (ver PB1).
+- **Objetivos BSC (B2).** La hoja lista los objetivos finales de la Parte A, cada uno con un desplegable de perspectiva alimentado por la hoja anterior. Cambiar la perspectiva de un objetivo ya incorporado al mapa lo mueve a la banda de la nueva perspectiva; si el texto elegido no corresponde a ninguna perspectiva, el objetivo queda sin perspectiva y sale del mapa (leído en el código VBA, no ejecutado). Las filas de la hoja llegan a 50, mientras que la Parte A admite hasta 70 finales (ver PB4). Cada fila tiene un texto "Eliminar" en una columna oculta para la que no se encontró código (ver PB5).
+
+**Parte 2. Mapa Estratégico (hoja MapaBSC, etapa B3).**
+
+- **Qué es.** Una hoja de dibujo con una banda horizontal por perspectiva. Los objetivos son óvalos y los grupos son rectángulos redondeados que agrupan objetivos de una perspectiva. Las relaciones de causa y efecto son flechas curvas con punta de triángulo entre dos elementos (leído en el código VBA, no ejecutado).
+- **Operaciones.** "Agregar objetivo" abre un formulario con las perspectivas y con los objetivos que todavía no están en el mapa, y deja al elegido en la banda de su perspectiva. "Agrupar" crea un grupo con nombre en una perspectiva y no admite un nombre repetido ("EL GRUPO ... YA EXISTE"). "Modificar" cambia el nombre de un grupo. "Borrar" elimina un grupo, con confirmación. "Causa y efecto" une dos elementos (objetivos o grupos) eligiendo el punto de conexión de cada lado, 8 puntos en un objetivo y 4 en un grupo. "Borrar todo" ofrece tres opciones (grupos, relaciones causales o todo), cada una con confirmación. "Actualizar" reconstruye el mapa entero desde los datos, con confirmación si ya tiene contenido. Un objetivo no se quita del mapa desde el mapa: sale cuando cambia o se vacía su perspectiva, o cuando se elimina la perspectiva (leído en el código VBA, no ejecutado).
+- **Qué se guarda.** Los grupos se guardan en la base. La posición de las cajas y las flechas son figuras del propio libro y no se encontró que se guarden en la base (inferido; ver PB8).
+- **Incorporado.** Un objetivo que está en el mapa se llama incorporado. Solo los objetivos incorporados aparecen en el Tablero (ver Parte 3 y PB3).
+
+**Parte 3. Tablero y fichas (hojas TableroBSC, FOBJBSC, FINDBSC y FINIBSC, etapa B4).**
+
+- **Tablero.** Cada línea es una combinación de objetivo, indicador, inductor e iniciativa, y la hoja muestra además la perspectiva del objetivo. Se arma eligiendo cada pieza en su desplegable de arriba y pulsando "Agregar". El objetivo se elige entre los incorporados al mapa. El indicador, el inductor y la iniciativa se pueden elegir de los ya existentes o escribir: si el texto no existe, se crea como un elemento nuevo que luego se puede reutilizar en otras líneas. Si falta cualquiera de las cuatro piezas, avisa "Ud no completo ..." y no agrega. Repetir una combinación avisa "No se pueden repetir los elementos del tablero". La hoja muestra hasta 100 líneas (el código limpia y llena un rango de 100 filas) y no se encontró un aviso al llegar al máximo (ver PB11).
+- **Modificar y eliminar.** Doble clic en el objetivo, el indicador, el inductor o la iniciativa de una línea abre un formulario para cambiarlo. Si el indicador, el inductor o la iniciativa se usa en más de una línea, el cambio crea uno nuevo solo para esa línea; si se usa en una sola, se renombra. "Eliminar" quita la línea con confirmación (por defecto No) y borra de los elementos disponibles lo que deja de usarse. Otro botón borra todo el tablero con confirmación (leído en el código VBA, no ejecutado).
+- **Ficha del objetivo (FOBJBSC).** Tres textos libres por objetivo del tablero: definición del objetivo ("¿qué quiero realmente conseguir?"), conceptualizar la medición ("¿qué necesito asegurar?") y responsables.
+- **Ficha del indicador (FINDBSC).** Nueve campos por indicador: definición, tipo (lista "Creciente" o "Decreciente", "por defecto es Creciente"), responsable, fórmula de cálculo, fuente de verificación, frecuencia de medición (lista de nueve: DIARIO, SEMANAL, QUINCENAL, MENSUAL, BIMESTRAL, TRIMESTRAL, SEMESTRAL, ANUAL y OTROS), unidad de medición (texto libre), línea base (decimal mayor o igual que -9999) y fecha de la línea base (fecha). Un tipo vacío se toma como Creciente (leído en las celdas y en el código VBA, no ejecutado).
+- **Ficha de la iniciativa (FINIBSC).** Seis textos libres por iniciativa: por qué, dónde, cuándo, quién, cómo y cuánto va a costar. "Cuándo" y "cuánto" son texto, sin formato de fecha ni de moneda.
+- **Las tres fichas.** Cada una tiene un desplegable para elegir el elemento y un botón "Eliminar" que vacía sus campos con confirmación (por defecto No). Lo escrito se guarda al instante, como en la Parte A (leído en el código VBA, no ejecutado).
+
+**Parte 4. Metas, Control y semáforo (hojas MetasBSC y ControlBSC, etapas B5 y B6).**
+
+- **Metas (MetasBSC).** Se llega desde una fila del Control. Muestra el objetivo, el indicador, el tipo, la frecuencia, la unidad, la línea base y su fecha, todo tomado de la ficha del indicador. Cada período es una columna, hasta 365 ("Número máximo de Periodos" si se pasa), y en ella se escribe la meta del período. El botón "−" quita el último período con confirmación ("¿Está seguro que desea borrar la Meta?", por defecto No) y borra sus datos. "Borrar metas" vacía todas con confirmación. Una validación exige que la meta sea mayor o igual que la línea base si el indicador es creciente, y menor o igual si es decreciente. Dejar vacía la meta de un período borra también su precaución, su ideal, su resultado y su fecha (leído en las celdas y en el código VBA, no ejecutado).
+- **Qué carga cada hoja.** La hoja de Metas guarda solo la meta de cada período. La precaución, el ideal y el resultado se cargan en el Control y se guardan por período con una fecha. La guía dice que en Metas se cargan "Meta, Precaución, Ideal y Actual" (ver PB2).
+- **Control (ControlBSC).** Lista una fila por cada combinación de objetivo e indicador del tablero. Se puede filtrar por frecuencia, y un campo "Periodo" fija el período de todas las filas (si es mayor que el número de períodos de una fila, usa el último de esa fila). Cada fila muestra el objetivo, el indicador, el tipo y las columnas Peligro, Precaución, Meta, Ideal, Resultado Final, Período Actual y Períodos. La columna Peligro es un texto automático con la precaución: "< n" si el indicador es creciente y "> n" si es decreciente, con n en dos decimales (leído en la fórmula). Se editan la precaución, el ideal y el resultado; la meta viene de Metas y no se edita aquí. Al elegir un período se cargan sus cuatro valores. "Guardar" pide una fecha en un calendario y guarda precaución, ideal, resultado, fecha y color del período; si se cancela el calendario no guarda nada, y si el período no es el último pasa al siguiente. Hay botones para ver la ficha del indicador, borrar las escalas (solo las celdas de la hoja), borrar todo el tablero (con confirmación) y graficar (leído en las celdas y en el código VBA, no ejecutado).
+- **Semáforo de cada fila.** Lo calcula el código cuando cambia un valor de la fila, y guarda el color del resultado con el período. Los colores son los índices 3, 6, 4 y 5 de la paleta de Excel: rojo, amarillo, verde y azul. La regla, con P la precaución, M la meta, I el ideal y V el resultado, es esta (leído en el código VBA, no ejecutado):
+  - Indicador creciente: rojo si V es menor que P; amarillo si V es mayor o igual que P y menor que M; verde si V es mayor o igual que M y menor que I; azul si V es mayor o igual que I.
+  - Indicador decreciente: rojo si V es mayor que P; amarillo si V es menor o igual que P y mayor que M; verde si V es menor o igual que M y mayor que I; azul si V es menor o igual que I.
+  - Con el resultado vacío la celda queda sin color.
+  - Las cuatro condiciones se evalúan una tras otra, sin "si no": con P, M e I en orden exactamente una se cumple; si no están en orden puede ganar la última que se cumple (ver PB7).
+
+**Parte 5. Gráficos y comparación (hojas GraficoBSC, CompararBSC y DatosCompararBSC, etapa B6).**
+
+- **Gráfico de un indicador.** Se abre desde una fila del Control y muestra, por período, la meta y el logro contra su fecha, con el título "GRAFICO META VS LOGROS". El estudiante elige el período inicial y el final de una lista (por defecto, el mínimo y el máximo). Hay dos formas: barras y líneas con marcadores. Cada punto del logro lleva el color que se guardó para ese período, y la meta se dibuja en verde. Sin períodos avisa "No estableció el Periodo". El código limpia 36 filas de datos aunque la hoja admite 365 períodos (ver PB10).
+- **Comparar indicadores.** Seis cuadros, tres arriba y tres abajo, cada uno con su objetivo, su indicador, su período inicial y su período final, y el mismo gráfico del punto anterior. Un solo par de botones cambia los seis a barras o a líneas. El código limpia 36 filas de datos por cuadro (ver PB10).
+- **Exportar datos de un indicador.** Un botón del Control copia los datos de un indicador a un libro nuevo y ofrece borrar su historial guardado "cuando el porcentaje de datos almacenados haya alcanzado el 100 %", lo que sugiere un tope de 36 períodos en esa exportación (inferido). No se replica (CD209).
+
+### Fuera de alcance (v1) de esta parte
+
+- **La base Access, las contraseñas, la conexión, la protección de hojas, el período de prueba, la licencia y la referencia a una consultora.** Son los mecanismos con los que el libro guarda y protege sus datos y los de su distribución. Están escritos dentro del libro y no se copian (leído en el código VBA, no ejecutado; dicho por el manual técnico). Los datos de esta parte se guardan en el navegador, como en los demás módulos.
+- **Los botones de impresión y de navegación entre portadas, el logo de la portada y el reinicio del tablero.**
+- **Lo que quedó de versiones anteriores del libro.** La base conserva una tabla de objetivos del BSC, una de objetivos del mapa, una de ruta y una de importación de iniciativas, y el código tiene instrucciones comentadas que las usaban; ninguna tiene código activo y no se replican.
+- **El intercambio de datos con los otros cuatro módulos.** No cambia D6 del Módulo 4: PE-BSC no comparte datos con ellos. Sí lee la lista de objetivos finales de la Parte A (ver "Contrato con la Parte A").
+- **El botón que exporta los datos de un indicador a un libro nuevo y borra su historial** (CD209).
+- **Los botones de gráfica y de actualización como pasos manuales (DB8).** El resultado se recalcula solo.
+- **Los datos de prueba residuales en las celdas del libro.** Hay textos y fechas de ejemplo en las hojas de Metas y de Gráfico que el código reemplaza al activar cada hoja; el estudiante no los ve normalmente (leído en las celdas y en el código VBA, no ejecutado).
+
+### Decisiones de alcance y diferencias deliberadas con el Excel
+
+Son decisiones del juez, ya tomadas, salvo DB2, que el estudiante aprobó con el plan de esta fase. Se registran aquí con su razón y no se discuten en este documento.
+
+- **DB1. Alcance v1: toda la Parte B.** Va de las perspectivas al semáforo de cada meta y a los gráficos. Se escriben cuatro historias de usuario; la cuarta es separable (CD206). Razón: es el mismo criterio de la Parte A, donde se replicó todo el recorrido del libro.
+- **DB2. El mapa en v1: las cajas se acomodan solas y no se arrastran.** Cada objetivo incorporado y cada grupo quedan en la banda de su perspectiva, y las relaciones de causa y efecto se crean desde un formulario con los mismos puntos de conexión del libro. El mapa no tiene arrastre con el mouse en v1. Razón: la posición de las cajas y las flechas son figuras del libro y no un dato que el modelo calcule, el arrastre es lo más costoso de verificar en un navegador y no cambia ningún resultado. Cómo se pueden mover los elementos dentro de su banda queda como punto de desarrollo (pB3).
+- **DB3. Máximos de v1.** Los que el código aplica (CD208): 10 perspectivas, 100 líneas de tablero y 365 períodos por indicador. Los máximos de la Parte A siguen siendo los de la Parte A.
+- **DB4. El semáforo replica las reglas del código con sus bordes.** Las dos tablas de "Caso de referencia para validar el cálculo" fijan los bordes: con un valor igual a un umbral, el color cae en el tramo que dice la regla (por ejemplo, un resultado igual a la meta es verde en un indicador creciente y verde también en uno decreciente). El color se deriva siempre del tipo, de los tres umbrales y del resultado, y no se guarda: el libro guarda el color de cada período al guardarlo y por eso un cambio posterior de tipo deja colores viejos (ver pB5). Qué hacer cuando los tres umbrales no están en orden se decide en la Elaboration I (PB7).
+- **DB5. El tablero depende del mapa, como en el libro.** Un objetivo solo aparece en el tablero si está incorporado al mapa, y para incorporarse necesita una perspectiva. Qué significa "incorporar" con el diseño automático de DB2 es un punto de desarrollo (pB2).
+- **DB6. Indicador, inductor e iniciativa se crean al escribirlos y se reutilizan.** Una combinación de objetivo, indicador, inductor e iniciativa no se repite, y un elemento que deja de usarse se descarta. Razón: es lo que hace el libro y no cambia ningún resultado.
+- **DB7. Quién carga cada valor sigue al libro.** La meta se carga en Metas y la precaución, el ideal y el resultado en el Control, con una fecha por período. La diferencia con la guía va a PB2.
+- **DB8. Diferencias deliberadas con el Excel.** Todas son mejoras de interfaz y no cambios de cálculo:
+  - El resultado se recalcula solo; los botones de gráfica y de actualización no se replican como pasos manuales.
+  - Mtx arranca vacío, sin los datos residuales de las celdas del libro.
+  - Las fechas usan el control de fecha del navegador y se tratan como fecha de calendario, sin hora ni zona horaria, como en la Parte A.
+  - Los elementos se eligen por su número y no por su texto en los formularios del mapa y del tablero, para que dos textos iguales no se confundan (el libro busca por texto).
+  - La columna "Eliminar" oculta de la hoja de objetivos y las columnas auxiliares ocultas del Control no se replican (ver PB5 y PB9).
+  - Los gráficos y la comparación no tienen el tope de 36 puntos del libro (ver PB10).
+  - Un solo tablero: en el libro el número de tablero está fijo en 1 en la portada.
+- **DB9. Lo que la Parte A cambie se propaga a la Parte B.** Es lo que hace el libro y se registra en "Contrato con la Parte A". Cómo se propaga se decide en la Elaboration I (CD211).
+
+### Historias de usuario
+
+- **Historia 1.** Como estudiante, quiero definir las perspectivas de mi tablero, asignar una a cada objetivo final y ver mis objetivos en un mapa estratégico donde los agrupo y los uno con relaciones de causa y efecto, para mostrar cómo un objetivo empuja a otro.
+- **Historia 2.** Como estudiante, quiero armar el tablero combinando objetivo, indicador, inductor e iniciativa y completar la ficha de cada uno, para dejar definido qué se mide, cómo, quién lo hace y qué se hace para lograrlo.
+- **Historia 3.** Como estudiante, quiero cargar las metas de cada indicador por período y, en cada período, la precaución, el ideal y el resultado, para ver el semáforo de cada meta según el indicador sea creciente o decreciente.
+- **Historia 4 (separable, CD206).** Como estudiante, quiero ver la evolución de la meta y del logro de un indicador y comparar varios indicadores, para entender la tendencia sin recorrer las filas del Control.
+
+Son cuatro historias y no una porque cada una tiene entradas y salidas propias. La primera recibe la lista de objetivos finales de la Parte A, las perspectivas y las relaciones que dibuja el estudiante, y entrega los objetivos con su perspectiva y el mapa. La segunda recibe las combinaciones del tablero y los textos de las fichas y entrega el tablero consolidado. La tercera recibe las metas por período y los tres valores de cada período, y entrega el semáforo de cada fila. La cuarta recibe las metas y los logros de uno o varios indicadores y entrega los gráficos; es la única que no hace falta para tener un tablero con semáforos, y por eso es separable (CD206).
+
+### Contrato con la Parte A
+
+La Parte B lee de la Parte A la lista de objetivos finales (E22 y ED12 de la Parte A). Por cada final recibe tres datos: su texto, su origen (objetivo estratégico, ADN de misión o ADN de visión, con su número en su lista de origen) y si está alineado con algún objetivo general. En el libro, la lista que arma la Parte A es la misma que alimenta la hoja de objetivos del BSC, el mapa y el tablero (leído en el código VBA, no ejecutado).
+
+En el libro, lo que la Parte A cambia después de empezar la Parte B se propaga: si cambia el texto de un objetivo o de un ADN que ya es final, el texto de su caja en el mapa se actualiza; si un final deja de serlo (se elimina, o su SÍ pasa a NO, o pierde su último alineamiento), su caja se borra del mapa y se le quita la perspectiva (leído en el código VBA, no ejecutado). En esta fase no se decide cómo lo hace Mtx. Dos puntos quedan abiertos para la Elaboration I: si la Parte B necesita un identificador estable del objetivo final, dado que el número de origen cambia cuando se quita un elemento anterior (punto 11 de la Elaboration II de la Parte A), y qué ocurre con las líneas del tablero, las fichas y las metas de un objetivo que deja de ser final (punto de desarrollo pB4).
+
+### Caso de referencia para validar el cálculo
+
+El profesor no publica ningún caso resuelto de la Parte B y el semáforo no sale de fórmulas de las celdas sino de código que el juez leyó y no ejecutó, de modo que no hay nada que recalcular en el libro. Las tablas de abajo las calculó el juez a mano sobre la regla de "Parte 4" (indicador creciente y decreciente), valor por valor. El constructor repitió la aritmética con un cálculo propio, fuera del repositorio, y todas las cifras deben coincidir; eso no equivale a haber ejecutado el libro. Los valores se escriben sin redondear y en pantalla se muestran con dos decimales.
+
+**Indicador creciente** con precaución 60, meta 80 e ideal 100:
+
+| Resultado | Color | Por qué |
+|---|---|---|
+| 59.99 | Rojo | Es menor que la precaución |
+| 60 | Amarillo | Es igual a la precaución |
+| 79.99 | Amarillo | Es menor que la meta |
+| 80 | Verde | Es igual a la meta |
+| 99.99 | Verde | Es menor que el ideal |
+| 100 | Azul | Es igual al ideal |
+| 120 | Azul | Es mayor que el ideal |
+
+**Indicador decreciente** con precaución 10, meta 5 e ideal 2:
+
+| Resultado | Color | Por qué |
+|---|---|---|
+| 11 | Rojo | Es mayor que la precaución |
+| 10 | Amarillo | Es igual a la precaución |
+| 5.01 | Amarillo | Es mayor que la meta |
+| 5 | Verde | Es igual a la meta |
+| 2.01 | Verde | Es mayor que el ideal |
+| 2 | Azul | Es igual al ideal |
+| 1 | Azul | Es menor que el ideal |
+
+**Umbrales fuera de orden** (leído en el código VBA, no ejecutado; ver PB7). Indicador creciente con precaución 80, meta 60 e ideal 100: un resultado de 50 es rojo; uno de 70 es verde y no rojo, porque la condición del verde se evalúa después de la del rojo y la reemplaza; uno de 90 es verde; uno de 100 es azul.
+
+**Texto de la columna Peligro** (leído en la fórmula de la celda, no recalculado): con un indicador creciente y precaución 60 muestra "< 60.00"; con uno decreciente y precaución 10 muestra "> 10.00".
+
+**Validación de la meta contra la línea base** (leído en la validación de la hoja de Metas). Indicador creciente con línea base 50: una meta de 50 se acepta y una de 49.99 se rechaza. Indicador decreciente con línea base 20: una meta de 20 se acepta y una de 20.01 se rechaza.
+
+**Dos indicadores completos**, con los valores puestos por el juez:
+
+| Indicador | Tipo | Línea base | Período | Meta | Precaución | Ideal | Resultado | Color |
+|---|---|---|---|---|---|---|---|---|
+| Satisfacción de clientes | Creciente | 70 | 1 | 80 | 75 | 90 | 78 | Amarillo |
+| Satisfacción de clientes | Creciente | 70 | 2 | 85 | 80 | 95 | 88 | Verde |
+| Reclamos por mes | Decreciente | 20 | 1 | 12 | 15 | 8 | 14 | Amarillo |
+| Reclamos por mes | Decreciente | 20 | 2 | 10 | 12 | 6 | 6 | Azul |
+
+En el primer indicador, 78 es mayor o igual que 75 y menor que 80 (amarillo en el período 1), y 88 es mayor o igual que 85 y menor que 95 (verde en el período 2). En el segundo, 14 es menor o igual que 15 y mayor que 12 (amarillo en el período 1), y 6 es menor o igual que 6, el ideal (azul en el período 2). Todas las metas respetan la línea base: 80 y 85 son mayores o iguales que 70, y 12 y 10 son menores o iguales que 20.
+
+### Requisitos no funcionales específicos de la parte
+
+Ya cubiertos por los requisitos no funcionales generales de la Inception original y por los de la Inception de la Parte A, y por lo tanto no se repiten: cálculo íntegro en el navegador, apertura con doble clic sin instalación, interfaz usable por un estudiante sin conocimientos técnicos, guardado automático del progreso en localStorage, listas con "+" y "−" y fechas de calendario sin zona horaria. Los que no están cubiertos:
+
+- **Capacidad del almacenamiento.** La Parte B es la que más datos puede sumar: hasta 100 líneas de tablero y hasta 365 períodos por indicador, cada período con meta, precaución, ideal, resultado y fecha. El juez estimó, sin medirlo, que 100 indicadores con 365 períodos son unos 36 500 registros de unos 60 a 80 caracteres, es decir entre 2,2 y 2,9 millones de caracteres. En la Transition de la Parte A se midió en Chromium 158 un margen de 509 442 caracteres sobre el límite de 5 242 870 con PI, la Parte A y otras nueve matrices en su máximo, y esa medición no incluye la Parte B. Es decir que la Parte B en su máximo no cabe con todo lo demás en su máximo [VERIFICAR; estimación del juez, no medida]. Cómo se resuelve queda para la Elaboration I (pB6).
+- **Usabilidad de las listas largas.** La cuadrícula de 365 períodos de un indicador y las 100 líneas del tablero y del Control deben seguir siendo usables en una sola página sin backend: el estudiante debe poder recorrerlas sin perder la referencia de a qué objetivo, indicador o período corresponde cada celda. No se fija un tiempo de respuesta objetivo, porque no está acordado [VERIFICAR].
+- **El semáforo se entiende sin depender solo del color.** El libro pinta el resultado y no escribe el nombre del color; el verde y el azul se distinguen solo por color. En Mtx cada semáforo muestra también su nombre (rojo, amarillo, verde o azul), como se hizo con el semáforo de la Parte A.
+- **El mapa y los gráficos se entienden sin ver sus colores ni su dibujo.** Cada elemento del mapa y cada relación de causa y efecto deben poder leerse como texto (qué objetivo causa qué efecto), y cada gráfico debe tener una tabla con los mismos datos.
+- **Fidelidad a las reglas del libro, no a la descripción de la guía.** Donde la guía y el libro difieran, el sistema sigue al libro (CD207). El redondeo es solo de presentación, como en la Parte A: el cálculo y el color usan los valores sin redondear.
+
+### Riesgos de desarrollo y puntos [VERIFICAR] de esta parte
+
+Riesgos:
+
+- La lógica sale de las celdas y del código VBA que el juez leyó y no pudo ejecutar. El semáforo de las metas, el mapa, la propagación desde la Parte A y qué se guarda en cada momento están leídos, no observados.
+- No hay un caso resuelto por el profesor; hay que validar con los casos que calculó el juez a mano (ver "Caso de referencia para validar el cálculo").
+- Falta el texto de las consultas guardadas de la base que arman el tablero, el Control, los máximos y mínimos y los rangos de períodos. Por eso el orden exacto de las líneas del tablero y del Control y los datos que entregan los máximos y mínimos de un indicador se leyeron solo en el código del libro. El manual técnico agrega que las tres bases de datos fueron reconstruidas porque las originales no llegaron (dicho por el manual técnico).
+- El mapa es lo más difícil de replicar en el navegador. DB2 lo simplifica y deja la posición de las cajas como diseño propio de Mtx; que el libro no guarde esas posiciones en la base es inferido y no comprobado (PB8).
+- La capacidad del almacenamiento con la Parte B en su máximo (ver los requisitos no funcionales). Es el riesgo con más probabilidad de obligar a decidir un límite o un formato de guardado más compacto.
+- Cuando la Parte A cambia, la Parte B puede quedar con líneas de tablero, fichas y metas que apuntan a un objetivo que ya no es final (CD211, pB4).
+- Terminología. "Inductor" no está definido en la guía ni en el libro; se usa como la pieza que impulsa el indicador, junto a la iniciativa. Si el profesor lo toma de Kaplan y Norton (conocimiento general del juez, no verificado contra el libro) es el punto PB14.
+
+Puntos [VERIFICAR] para el profesor (entre paréntesis, la base de cada hallazgo):
+
+1. **PB1. Cuántas perspectivas y con qué nombres.** La guía dice "las cuatro miradas del tablero" y sugiere cuatro nombres; el libro admite hasta 10 y no impone nombres (dicho por la guía; leído en las celdas y en el código VBA, no ejecutado).
+2. **PB2. Qué se carga en la hoja de Metas.** La guía dice que por cada indicador se cargan los períodos con "Meta, Precaución, Ideal y Actual"; el libro guarda en Metas solo la meta, y la precaución, el ideal y el resultado se cargan en el Control con una fecha (dicho por la guía; leído en las celdas y en el código VBA, no ejecutado).
+3. **PB3. El tablero depende del mapa.** Solo los objetivos incorporados al mapa aparecen en el tablero. La guía dice que en B2 se asigna la perspectiva y que en B3 "se agregan los objetivos como cajas", pero no dice que sin esa caja el objetivo no llega al tablero (dicho por la guía; leído en el código VBA, no ejecutado).
+4. **PB4. Cincuenta filas frente a setenta finales.** La hoja de objetivos del BSC tiene filas para 50 objetivos y la Parte A admite hasta 70 finales; qué pasa con los finales 51 a 70 no se comprobó (leído en las celdas; inferido, no comprobado).
+5. **PB5. La columna "Eliminar" de la hoja de objetivos.** Está oculta y no se encontró código que la atienda (leído en las celdas y en el código VBA, no ejecutado).
+6. **PB6. Cómo se marca un objetivo como incorporado al mapa.** La instrucción que marca como incorporados a los objetivos que tienen perspectiva compara con NULL con un "distinto de", lo que en SQL no selecciona ninguna fila; el efecto exacto no se pudo comprobar porque el código no se ejecutó y el texto de las consultas no se recuperó (leído en el código VBA, no ejecutado).
+7. **PB7. Umbrales fuera de orden.** Ninguna celda del Control valida que la precaución, la meta y el ideal estén en orden, y el código evalúa las cuatro condiciones sin "si no", de modo que puede ganar la última que se cumple (leído en el código VBA, no ejecutado; calculado por el juez a mano).
+8. **PB8. Dónde se guardan las posiciones de las cajas y las flechas del mapa.** Se guardan los grupos; la posición de las cajas y las flechas de causa y efecto parecen vivir solo en el dibujo del libro (inferido, no comprobado).
+9. **PB9. Las columnas auxiliares ocultas del Control.** Nueve columnas, de la O a la W, calculan cocientes entre el resultado y el ideal y una suma dividida por una cantidad de la hoja; no se encontró dónde se usan (leído en las celdas; ningún gráfico del libro las usa, comprobado en sus referencias, y no se encontró código que las use).
+10. **PB10. El tope de 36 puntos.** El código limpia 36 filas de datos en el gráfico y en cada cuadro de comparar, y la exportación de un indicador usa 36 filas, aunque la hoja admite 365 períodos; qué hace el libro con un indicador de más de 36 períodos no se comprobó (leído en el código VBA, no ejecutado).
+11. **PB11. Cien o doscientas líneas.** El código del tablero y del Control usa 100 filas, y las fórmulas y los formatos del Control llegan a 206 filas; no se encontró un aviso al llegar al máximo (leído en las celdas y en el código VBA, no ejecutado).
+12. **PB12. Tipo de indicador vacío.** El código toma un tipo vacío como Creciente en el Control y en Metas, y la ficha dice "por defecto es Creciente", pero la celda de tipo de la ficha está vacía hasta que alguien elige; una fila del Control puede mostrar Creciente sin que nadie lo haya elegido (leído en las celdas y en el código VBA, no ejecutado).
+13. **PB13. Período de prueba, licencia y consultora.** Es el mismo mecanismo y la misma referencia que registró el punto P13 de la Parte A: hay que confirmar con el profesor que autoriza replicar la lógica de los modelos en una herramienta pública, sin que Mtx use su código ni sus textos. No es una opinión legal; el juez no la ofrece (leído en el código VBA, no ejecutado; dicho por el manual técnico).
+14. **PB14. Terminología.** "Inductor" frente a "indicador" y "iniciativa", y las cuatro perspectivas clásicas del Balanced Scorecard: si el profesor las toma de un texto concreto de Kaplan y Norton o de otro autor (conocimiento general del juez, no verificado contra el libro) [PENDIENTE VERIFICAR].
+15. **PB15. El orden de las filas del Control y del tablero.** El texto de las consultas guardadas que las ordena no se recuperó, y el libro muestra las filas en el orden en que las devuelve la base (inferido, no comprobado).
+
+Puntos de desarrollo, se resuelven en la Elaboration I (no se toma ninguna decisión sobre ellos en esta fase):
+
+pB1. **Cuántos objetivos admite la lista de la Parte B**, dado PB4 (50 filas frente a 70 finales), y qué muestra la hoja con los que no caben.
+
+pB2. **Qué significa "incorporar" un objetivo al mapa** con el diseño automático de DB2 y si sigue siendo un paso manual, dado que el tablero depende de ello (DB5, PB3).
+
+pB3. **Cómo se pueden mover los elementos del mapa dentro de su banda** (DB2): si el orden dentro de la banda es el de la lista o lo elige el estudiante, y cómo se evita que las flechas se crucen sin sentido.
+
+pB4. **La propagación desde la Parte A** (CD211, DB9): el identificador estable, qué pasa con las líneas del tablero, las fichas, las metas y los grupos de un objetivo que deja de ser final, y qué se avisa.
+
+pB5. **Cambios de tipo, de línea base o de umbrales con datos ya guardados.** Si cambia el tipo de un indicador o su línea base cuando ya tiene metas y resultados, qué pasa con las metas que dejan de cumplir la validación y con los colores, que en Mtx se derivan (DB4).
+
+pB6. **La capacidad con la Parte B en su máximo** (requisitos no funcionales): si se fija un máximo menor, un formato de guardado más compacto o un aviso, y cómo se mide.
+
+pB7. **Los umbrales fuera de orden y el resultado vacío** (PB7): si Mtx repite la evaluación del libro o la valida, y qué muestra.
+
+pB8. **Qué es "Plan estratégico completo" para la Parte B.** Qué estados distingue la hoja final de la Parte B y cuándo se considera listo el tablero (el libro no tiene una hoja final en la Parte B).
+
+pB9. **El período actual del Control**: cómo se elige en Mtx, qué hace "Periodo" cuando las filas tienen distinto número de períodos y qué pasa con la fecha de cada período al guardarlo.
+
+pB10. **La exportación a Excel de la Parte B.** Si agrega hojas a `Mtx-PE.xlsx` o genera un archivo propio, y qué contiene.
+
+pB11. **Líneas repetidas y textos vacíos o repetidos** en perspectivas, grupos, indicadores, inductores e iniciativas (el libro avisa los grupos repetidos y las combinaciones repetidas, pero no el resto).
+
+pB12. **Gráficos.** Cómo se dibujan la meta, el logro y los colores sin la librería de gráficos de Excel, cómo se eligen los períodos inicial y final y si el gráfico tiene tabla de datos (requisitos no funcionales).
+
+### Fuentes consultadas
+
+Archivos originales del profesor, revisados directamente por el juez y usados aquí como hallazgos, con la base de cada uno indicada en el texto:
+
+- `Soft PE-BSC.xlsm`: el libro de Excel con macros. De él salen las celdas, las fórmulas, las validaciones, los formatos condicionales y el código VBA (leído, no ejecutado) de las 13 hojas de la Parte B. El semáforo de las metas no sale de fórmulas sino de código; sus tablas las calculó el juez a mano.
+- `data-pe-bsc.mdb`: la base Access. De ella salen los nombres de las consultas y de las tablas; el texto de las consultas no se recuperó.
+- Tres PDF: la guía de uso, el manual técnico y el documento "Qué carga usted y qué sale solo".
+
+Este Inception se escribió a partir de esos hallazgos, medidos el 2026-12-19. El constructor no abrió los archivos originales en esta fase y no probó nada en Excel de escritorio.
+
+### Fases siguientes
+
+- **Elaboration I de la Parte B:** las historias en Given-When-Then, la estructura de datos, los componentes y los casos de prueba, y la resolución de los puntos de desarrollo pB1 a pB12.
+- **Elaboration II de la Parte B:** la segunda fase de elaboración, que sigue a la Elaboration I como en la Parte A.
+- **Construction de la Parte B:** su implementación, con pruebas automáticas y un plan de pruebas manual.
+- **Transition de la Parte B:** verificación con casos manuales y publicación.
+- **Decisión transversal pendiente:** el aviso al descartar un estado guardado dañado (punto 17 de la Parte A) se decide una sola vez después de la Parte B.
+- **Reflexión de la Parte A:** pendiente de la revisión del estudiante (CD212).
