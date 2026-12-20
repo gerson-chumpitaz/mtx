@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) es un commit local sin publicar. La Parte B abrió su Inception el 2026-12-19, con las decisiones CD205 a CD213; esa sección y el registro de la publicación saldrán juntos en el próximo push. Siguen la Elaboration I y II, la Construction y la Transition de la Parte B.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19, con las decisiones CD205 a CD213, y cerró su Elaboration I el 2026-12-20 en dos corridas, con las decisiones CD214 a CD234, las decisiones de comportamiento EB1 a EB25 y las pruebas BS.1 a BS.63; los dos commits de esas corridas son locales y saldrán en el próximo push. Siguen la Elaboration II, la Construction y la Transition de la Parte B.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -16648,3 +16648,626 @@ Todos son [VERIFICAR] para el profesor o para la Construction. La base de cada u
 - **PB20. Qué pasa con las líneas de tablero, las fichas y las relaciones de un objetivo que sale del mapa.** Sea porque pierde su perspectiva o porque deja de ser final en la Parte A, el código solo muestra que la caja y la perspectiva se borran. Mtx deja todo oculto y reaparece al volver a verse el objetivo (EB4 y EB8).
 - **PB21. Cómo se comparan los textos.** Si el libro distingue mayúsculas de minúsculas y espacios en los bordes al reconocer un elemento existente o un grupo repetido no se pudo comprobar; Mtx no los distingue (inferido, no comprobado).
 - **PB22. Qué agrupa un grupo.** El libro guarda el nombre del grupo y su perspectiva y no guarda qué objetivos contiene; la agrupación solo sería visual, por la posición de las figuras en el dibujo (inferido, no comprobado).
+
+## Elaboration I del Módulo 5, Parte B: Balanced Scorecard (PE-BSC), segunda corrida
+
+Objetivo de la corrida: definir, para las Historias 3 y 4 de la Inception de la Parte B, pruebas de aceptación en formato Given-When-Then (Dado, Cuando, Entonces), con valores exactos y resultado esperado exacto, cerrar las pruebas transversales de la parte, resumir toda la Elaboration I y registrar los puntos pendientes. Como en la primera corrida, no hay código: las pruebas no nombran funciones, componentes ni estructuras de datos, y dicen qué ve y qué obtiene el estudiante. Esta corrida sí contiene aritmética: el semáforo y el texto de la columna Peligro. El juez calculó a mano cada color y cada texto de las pruebas BS.40 a BS.49, BS.54 y BS.61, y los repitió con un script propio; el constructor debe repetir esas cuentas con un cálculo suyo, fuera del repositorio, y todas las cifras deben coincidir. Eso no equivale a haber ejecutado el libro. El redondeo del texto de Peligro se contrastó además con LibreOffice, que no es Excel (PB33). Los textos literales de avisos y confirmaciones salen del código del libro, que el juez volvió a leer el 2026-12-20 y no ejecutó. El plan de la corrida y sus decisiones CD224 a CD234 los aprobó el estudiante, dueño del proyecto, el 2026-12-20; aquí se registran con su razón y no se discuten.
+
+### Decisiones del plan (CD224 a CD234)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué cubre la corrida y en qué orden? | **CD224.** La Historia 3 (metas, control y semáforo) desde BS.29 y después la Historia 4 (gráfico y comparar), al final para que, si se separa, no renumere ninguna prueba. Termina con las pruebas transversales, el resumen de toda la fase y los puntos nuevos desde PB23. |
+| ¿Se cierra la Elaboration I? | **CD225.** Sí. El commit de esta corrida actualiza la línea 3 de este documento: la Parte B cierra su Elaboration I y sigue la Elaboration II. |
+| ¿Qué se guarda y cuándo en el Control? | **CD226.** Como en el libro: la precaución, el ideal y el resultado se escriben en pantalla y solo se guardan con "Guardar" y su fecha. Un botón "Cancelar" en la elección de fecha no guarda nada. Lo que no se guardó se pierde al cambiar de período o de filtro. Es la decisión que más se aleja del guardado inmediato del resto de Mtx; la meta, en cambio, se guarda al instante en Metas. |
+| ¿Cómo se calcula el color? | **CD227.** Siempre derivado y nunca guardado, a partir del tipo, los tres umbrales y el resultado. Si falta el resultado no hay color y no hay aviso; si hay resultado y falta algún umbral, no hay color y hay un aviso. Esto difiere del libro, que trata el vacío como cero (PB23). Con umbrales fuera de orden se evalúa mecánicamente y se avisa (CD220). |
+| ¿Qué muestra la columna Peligro? | **CD228.** "< n" si el indicador es creciente y "> n" si es decreciente, con n en dos decimales, con redondeo decimal correcto (1.005 muestra 1.01 y 2.675 muestra 2.68), y vacía si no hay precaución. El contraste con LibreOffice quedó marcado en PB33. |
+| ¿Cómo funciona el período actual? | **CD229.** Cada indicador guarda el suyo; al principio no hay ninguno. Hay un campo global "Periodo" que fija el de todas las filas. Las reglas del "-" y de "Borrar metas" sobre el período actual son las de los hallazgos de la relectura (precisiones 4 y 5). |
+| ¿Qué borra cada borrado? | **CD230.** Dejar vacía una meta borra la precaución, el ideal, el resultado y la fecha de ese período. "Borrar todo" del Control borra todos los resultados y los períodos actuales y conserva las metas. "Borrar escalas" solo vacía lo que está en pantalla. |
+| ¿Cómo es el gráfico de un indicador? | **CD231.** Barras o líneas, meta en verde y logro con el color derivado. El eje usa la fecha del período y, si no la tiene, el número. Se elige Desde y Hasta entre los períodos existentes, sin el tope de 36. Sin períodos muestra "No estableció el Periodo". Junto al gráfico va siempre una tabla con los mismos datos. |
+| ¿Cómo es Comparar? | **CD232.** Seis cuadros independientes, cada uno con objetivo, indicador y rango propios, y un solo par de botones que cambia los seis entre barras y líneas. |
+| ¿Qué se prueba de la capacidad? | **CD233.** Las pruebas llegan hasta el máximo de 365 períodos ("Número máximo de Periodos") sin afirmar nada sobre el tamaño guardado. Eso lo mide la Construction I (CD221). |
+| ¿Qué pasa con los límites del mapa? | **CD234.** El código del mapa no tiene un tope propio fuera de las 10 perspectivas, que ya cubrió la primera corrida. Rigen los máximos de CD208 y CD219 y no se agrega ninguna prueba de límite de dibujo. Los puntos nuevos de esta corrida se registran desde PB23. |
+
+### Correcciones y precisiones a la Inception de esta parte
+
+El texto de la Inception y el de la primera corrida no se modifican: lo que sigue los complementa y, donde hay diferencia, rige esta sección. Todo lo de esta lista sale de la relectura del código y de las celdas del libro del 2026-12-20 ("leído en el código VBA, no ejecutado" y "leído en las celdas").
+
+1. **Dónde está el texto de Peligro.** Es la fórmula de la columna "Peligro" del Control: si la fila tiene objetivo, muestra "> " y la precaución con dos decimales cuando el tipo es "Decreciente", y "< " y la precaución con dos decimales en cualquier otro caso (leído en la celda). Con la precaución vacía la fórmula da "< 0.00" o "> 0.00", porque el texto de una celda vacía es cero (comprobado con LibreOffice, que no es Excel; PB33). El texto sale de lo que hay en pantalla, guardado o no.
+2. **Qué hace el color en pantalla y qué guarda "Guardar".** Al cambiar la precaución, la meta, el ideal o el resultado de una fila, el código solo vuelve a calcular el color de la celda del resultado en pantalla. "Guardar" escribe en la base la precaución, el ideal, el resultado, la fecha y el índice de color de ese período; la meta no se escribe porque ya estaba. Si el resultado está vacío, la celda queda sin color.
+3. **La fecha y el calendario.** "Guardar" abre un calendario que propone la fecha ya guardada de ese período o, si no hay, la de hoy. Si se cierra sin elegir un día, no se guarda nada y el período no avanza. El calendario ofrece años hasta 2100 (leído; la cota inferior no se leyó, PB26). Con un día elegido se guarda y, si el período no era el último de la fila, el período actual pasa al siguiente.
+4. **El período actual.** Se guarda por indicador y empieza vacío: "Guardar" sin período avisa "No estableció el Periodo" (con un solo botón de aceptar) y no hace nada (PB27). Con períodos creados, la fila ofrece los números 1 a N. Al elegir uno se cargan la precaución, la meta, el ideal y el resultado de ese período y se recalcula el color; con la opción vacía se vacían los cuatro valores. El campo global "Periodo" pone el mismo número en todas las filas; si una fila tiene menos períodos, usa su último, y si no tiene ninguno, queda vacía. Vaciar el campo global quita el período actual de todas las filas.
+5. **El "-" y "Borrar metas" de Metas.** "+" agrega un período al final y no se puede pasar de 365: avisa "Número máximo de Periodos". "-" no hace nada si no hay períodos; si los hay, pide confirmación ("¿Está seguro que desea borrar la Meta?", por defecto No), borra la meta y todo lo guardado del último período (precaución, ideal, resultado, fecha y color) y quita el período; si el período actual del indicador era mayor que el nuevo total, lo baja a ese total, o lo deja vacío si ya no hay períodos. "Borrar metas" pide confirmación ("LAS METAS ALMACENADAS SERAN BORRADAS PERMANENTEMENTE, ¿DESEA CONTINUAR?", título "BORRADO DE METAS", sin botón por defecto declarado, PB29), vacía todas las metas y todo lo guardado de todos los períodos, deja el período actual vacío y no cambia la cantidad de períodos (PB28).
+6. **Meta vacía.** Dejar vacía la meta de un período borra la precaución, el ideal, el resultado y la fecha de ese período, y no toca el color guardado (leído). El período sigue existiendo.
+7. **La línea base vacía vale cero.** La hoja de Metas muestra 0 cuando la ficha del indicador no tiene línea base, y la validación de la meta usa ese valor (leído). Un tipo vacío se muestra y se usa como "Creciente" (PB12).
+8. **El Control recalcula y el gráfico lee lo guardado.** Al elegir un período, el Control recalcula el color con los valores cargados. El gráfico y la comparación usan el color que se guardó en "Guardar". Los dos coinciden salvo que, después de guardar, cambie una meta o el tipo (PB31). En Mtx el color nunca se guarda y los tres lugares coinciden siempre.
+9. **Los 36 renglones son una zona de limpieza.** El código del gráfico y de cada cuadro de comparar vacía 36 renglones de datos, pero escribe todos los períodos del indicador y fija el rango del gráfico a la cantidad real. El libro dibuja entonces todos los períodos, y lo del tope de 36 de la Inception (PB10) queda como "limpia 36 renglones; no limita lo que dibuja". El eje horizontal del gráfico es la fecha guardada del período, no su número (PB32).
+10. **El gráfico se abre con períodos, no con período actual.** Se abre desde una fila y exige que el indicador tenga al menos un período; si no, avisa "No estableció el Periodo". El rango por defecto va del mínimo al máximo de períodos (los nombres de la consulta se leyeron y su texto no, PB36). La lista de Desde y Hasta ofrece solo los períodos existentes. Se abre en barras.
+11. **Comparar busca por texto.** Cada cuadro elige el objetivo por su texto y de ahí saca el indicador y el rango; los seis cuadros trabajan por separado y comparten un solo par de botones de barras y líneas. Si el período inicial o el final están vacíos, el cuadro no cambia.
+12. **Quién toca las metas y los resultados.** Solo el código del Control y el de Metas escriben en esas tablas (comprobado con una búsqueda en los módulos extraídos). Ninguna instrucción del tablero las borra al quitar una línea, un indicador o un objetivo (PB30).
+13. **Las columnas O a W del Control.** Siguen sin uso (PB9): son fórmulas de la plantilla que el código no llama. No se replican.
+14. **La exportación de datos de un indicador.** El botón copia metas, resultados y fechas a un libro nuevo y ofrece borrar el historial. No se replica (CD209); queda para la Elaboration II (pB10).
+
+### Convenciones de esta sección
+
+- Las pruebas siguen la numeración "Prueba BS.n" de la primera corrida y continúan desde BS.29. Las decisiones llevan "EB" y continúan desde EB13. Los puntos [VERIFICAR] continúan desde PB23.
+- Las hojas se llaman por su nombre en la interfaz: Metas, Control, Gráfico y Comparar. El Control tiene las columnas Perspectiva, Objetivo, Indicador, Tipo, Peligro, Precaución, Meta, Ideal, Resultado final, Período actual y Períodos.
+- Los textos literales del libro se comparan tal cual. Son los de las precisiones de arriba y estos: "No estableció el Periodo"; "Número máximo de Periodos"; "¿Está seguro que desea borrar la Meta?" (por defecto No); "LAS METAS ALMACENADAS SERAN BORRADAS PERMANENTEMENTE, ¿DESEA CONTINUAR?" con el título "BORRADO DE METAS"; "LA INFORMACION DE LOS INDICADORES SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN SER RECUPERADOS" y, en otra línea, "¿DESEA CONTINUAR CON LA ACCION?", con el título "BORRADO DE DATOS" (por defecto No); y el título del gráfico, "GRAFICO META VS LOGROS". En Mtx todas las confirmaciones de borrado tienen por defecto "No", aunque el libro no lo declare en "Borrar metas" (PB29). Los demás avisos son redacción de Mtx y las pruebas no los comparan palabra por palabra; se marcan "[redacción de Mtx]".
+- Los finales, las perspectivas y los estados base B1, B2 y H2 son los de la primera corrida. Esta corrida agrega estos:
+  - **Estado base H3**: el estado base H2 más las fichas de indicador de "Satisfacción de clientes" y de "Reclamos por mes" de BS.24 (tipos Creciente y Decreciente, frecuencias TRIMESTRAL y MENSUAL, unidades "%" y "reclamos", líneas base 70 y 20, ambas con fecha 31/12/2026). Los indicadores "Participación de mercado" e "Índice de liquidez" tienen la ficha vacía: tipo vacío, que vale Creciente, y línea base vacía, que vale 0.
+  - **Estado base M4**: el estado base H3 más los períodos y las metas que dejan BS.29 y BS.30. "Satisfacción de clientes", Final 2: 3 períodos con metas 80, 85 y 90. "Reclamos por mes", Final 2: 3 períodos con metas 12, 10 y 8. "Participación de mercado", Final 1: 1 período con meta 50. "Índice de liquidez", Final 3: ningún período. Sin resultados guardados y sin período actual en ninguna fila.
+  - **Estado base S5**: el estado base M4 más los resultados que deja BS.46 (tabla en esa prueba).
+- Un "par" es la combinación de un objetivo con un indicador. Es lo que tiene metas y resultados y lo que ocupa una fila del Control (EB13). Las cuatro líneas de H2 son cuatro pares; si se agrega la línea E (Final 2, "Satisfacción de clientes", "Soporte en línea", "Encuesta de salida"), hay cinco líneas y los mismos cuatro pares.
+- Las fechas se escriben dd/mm/aaaa en pantalla y se guardan AAAA-MM-DD, como en EB11. Los valores numéricos se muestran con dos decimales y se guardan como se escribieron.
+- Los colores de las pruebas son los nombres de la Inception: Rojo, Amarillo, Verde y Azul. "Sin color" significa que la celda del resultado no tiene color.
+- "Estado de BS.n" es el estado que deja esa prueba al terminar. Cuando una prueba no lo declara, no deja un estado que otra use.
+- Las marcas [VERIFICAR] señalan lo que no midió el constructor o lo que depende de lo que diga el profesor; se consolidan en "Puntos de esta corrida".
+
+### Decisiones de esta corrida
+
+Son decisiones del juez, ya tomadas y aprobadas por Gerson, dueño del proyecto, con el plan de la corrida. Se registran aquí con su razón y no se discuten en este documento.
+
+- **EB13. De quién son las metas y los resultados (BS.29, BS.36 y BS.52).** Pertenecen al par (objetivo, indicador), que se identifica por los identificadores de sus dos elementos y no por su texto. Hay una sola fila del Control por par, aunque el par esté en varias líneas del tablero (con distinto inductor o iniciativa). Renombrar un elemento no cambia el par. Si el par deja de usarse (se quita su última línea, o una línea cambia de objetivo o de indicador y el par queda sin líneas), sus períodos, metas, resultados y fechas se descartan con él. Si el par tenía al menos un período, Mtx lo avisa antes con una línea más en la confirmación, con la cuenta de períodos y con "No" por defecto [redacción de Mtx]; si no tenía ninguno, no pregunta nada nuevo. Razón: es la misma regla que ya descarta la ficha de un elemento sin uso (EB10); el libro no borra esas filas de su base (PB30), pero tampoco las muestra, y no se pueden volver a alcanzar porque el elemento ya no existe, de modo que el efecto visible es el mismo.
+- **EB14. Metas (BS.29 a BS.35).** Se llega desde una fila del Control. La hoja muestra el objetivo, el indicador, el tipo, la frecuencia, la unidad, la línea base y su fecha, tomados de la ficha del indicador y siempre actuales. "+" agrega un período al final, hasta 365 (CD208), con el aviso literal al pasarse; no hay períodos intermedios ni saltos. La meta de cada período se escribe y se guarda al instante, se acepta como número decimal y se muestra con dos decimales. La validación contra la línea base (creciente: meta mayor o igual; decreciente: meta menor o igual) solo se aplica al escribir; una meta rechazada avisa [redacción de Mtx] y conserva el valor anterior. "-" y "Borrar metas" siguen la precisión 5, con "No" por defecto en las dos confirmaciones. Razón: es lo que hace el libro, con la única diferencia del botón por defecto de "Borrar metas" (PB29).
+- **EB15. Cambiar el tipo o la línea base con metas cargadas (BS.31).** Las metas ya cargadas no se tocan ni se borran. Las que dejan de cumplir la validación quedan marcadas con una advertencia en Metas y en la fila del Control [redacción de Mtx], y la marca desaparece cuando la meta se corrige o la ficha vuelve a cumplirla. El semáforo se recalcula con el nuevo tipo en cuanto cambia. Razón: CD220 (el cálculo sigue al libro y las advertencias no bloquean) y DB4 (el color se deriva).
+- **EB16. Filas del Control (BS.36 y BS.39).** Una fila por par de líneas que se ven en la Parte B (EB4), en el orden de la primera línea de cada par [VERIFICAR, PB15]. Las columnas son las de las convenciones. El tipo vacío se muestra "Creciente". La precaución, el ideal y el resultado de la fila son editables solo cuando la fila tiene período actual; la meta nunca se edita aquí. Cada fila ofrece "Ver ficha", "Definir metas", "Guardar" y "Graficar". El filtro por frecuencia ofrece la opción vacía (todas las filas) y las nueve frecuencias; con una frecuencia, la lista muestra solo los pares cuyo indicador tiene esa frecuencia, y las filas sin frecuencia solo aparecen sin filtro (PB35). Cambiar el filtro vacía lo que estaba en pantalla sin guardar, como en el libro. Con 100 líneas, el Control puede tener hasta 100 filas.
+- **EB17. Período actual (BS.37 y BS.38).** Cada par tiene un período actual guardado, que empieza vacío (PB27). Se elige en la fila entre los números 1 a N, o con el campo global "Periodo", que sigue la precisión 4. Cambiar el período actual carga los cuatro valores de ese período guardados y recalcula el color. Razón: es el comportamiento del libro; resuelve pB9 de la Inception.
+- **EB18. Escribir y guardar en el Control (BS.44, BS.46 a BS.48).** La precaución, el ideal y el resultado aceptan cualquier número decimal, positivo, negativo o cero, sin límites (PB34); un texto no numérico avisa [redacción de Mtx] y conserva el valor anterior. El cero cuenta como un valor y no como vacío. "Guardar" sin período avisa "No estableció el Periodo". Con período, abre una elección de fecha con "Aceptar" y "Cancelar": propone la fecha guardada de ese período o la de hoy, y acepta una fecha real entre 01/01/1900 y 31/12/2100 (PB26). Con "Cancelar" no se guarda nada y el período no avanza. Con "Aceptar" se guardan la precaución, el ideal, el resultado y la fecha de ese período (aunque alguno esté vacío, PB24), y si el período no es el último de la fila, el período actual pasa al siguiente. Lo escrito y no guardado se pierde al cambiar de período, de fila, de filtro o de hoja. Razón: CD226.
+- **EB19. El semáforo (BS.40 a BS.45 y BS.49).** El color es una función del tipo, la precaución P, la meta M, el ideal I y el resultado V. Creciente: Rojo si V < P; Amarillo si P <= V < M; Verde si M <= V < I; Azul si V >= I. Decreciente: Rojo si V > P; Amarillo si M < V <= P; Verde si I < V <= M; Azul si V <= I. Las cuatro condiciones se evalúan una tras otra y gana la última que se cumple, como en el libro; con P, M e I en orden exactamente una se cumple. Sin V no hay color. Con V pero sin P, M o I no hay color y la fila muestra un aviso [redacción de Mtx] (PB23). Los umbrales están "en orden" si P <= M <= I en un creciente o P >= M >= I en un decreciente, y los iguales cuentan como en orden; si no lo están, se evalúa igual y la fila muestra una advertencia [redacción de Mtx]. El color se calcula al mostrar, en el Control, el gráfico y la comparación, y no se guarda. Razón: DB4, CD220 y CD227; cierra pB5 y pB7 de la Inception.
+- **EB20. Peligro (BS.40).** El texto es "< n" en creciente (y con tipo vacío) y "> n" en decreciente, con n igual a la precaución con dos decimales, redondeada como un número decimal (la mitad se aleja del cero), con punto decimal y sin separador de miles. Se calcula con lo que hay en pantalla. Con la precaución vacía, la celda queda vacía (el libro muestra "< 0.00", PB23).
+- **EB21. Borrados del Control (BS.50 y BS.51).** "Borrar escalas" vacía en pantalla la precaución, el ideal y el resultado de todas las filas, sin tocar lo guardado, y pide confirmación con un texto de Mtx que lo dice así [redacción de Mtx; el texto del libro promete borrar lo guardado y el código no lo hace, PB29]. Los valores guardados vuelven al elegir otra vez el período. "Borrar todo" borra todo lo guardado de todos los períodos de todos los pares (precaución, ideal, resultado y fecha) y los períodos actuales, y conserva los períodos y las metas, con el texto literal y "No" por defecto. Ninguno de los dos toca el tablero, las fichas ni el mapa.
+- **EB22. Lo que se oculta se queda (BS.53).** Las metas, los resultados y los períodos actuales de un par pertenecen a su objetivo: si el objetivo deja de verse (pierde la perspectiva o deja de ser final, EB4 y EB8), sus filas desaparecen del Control, de Comparar y de los gráficos y no se borra nada; si el objetivo vuelve a verse, todo reaparece. "Quitar datos huérfanos" los quita junto con lo demás (EB8).
+- **EB23. Gráfico de un indicador (BS.54 a BS.59).** Se abre desde una fila con al menos un período. Muestra el objetivo y el indicador, el título "GRAFICO META VS LOGROS", dos series por período (la meta en verde y el logro con el color derivado, sin punto de logro donde no hay resultado) y una tabla con los mismos datos: período, fecha, meta, resultado y nombre del color. La tabla es lo que las pruebas comparan, y garantiza que el color no sea lo único que distingue un estado (requisito no funcional de la Inception). El eje usa la fecha del período y, si el período no tiene fecha guardada, "Período n". Los puntos van en orden de período (PB32). Hay dos formas, barras y líneas con marcadores, y se abre en barras; la forma elegida no se guarda. Desde y Hasta se eligen entre los períodos existentes, con el mínimo y el máximo por defecto; si Desde es mayor que Hasta, no se dibuja nada y se avisa [redacción de Mtx] (PB25). No hay tope de 36 puntos. Razón: precisiones 9 y 10; resuelve pB12 en lo que toca a comportamiento (el dibujo queda para la Elaboration II).
+- **EB24. Comparar (BS.60 y BS.61).** Seis cuadros, tres arriba y tres abajo. Cada uno elige un objetivo entre los que se ven y tienen al menos una fila, luego un indicador de ese objetivo, y tiene su propio Desde y Hasta (mínimo y máximo por defecto) y su propia tabla. Cambiar el objetivo vacía el indicador y el cuadro. Un indicador sin períodos deja el cuadro vacío con una nota [redacción de Mtx]. Un mismo indicador puede estar en más de un cuadro. Un solo par de botones cambia los seis cuadros entre barras y líneas, y no se guarda. Los cuadros eligen por identificador, no por texto (DB8).
+- **EB25. Guardado de esta corrida (BS.62).** Se guardan al instante, y reaparecen al recargar, las metas, los períodos, el período actual de cada par, y lo que "Guardar" escribió (precaución, ideal, resultado y fecha). No se guardan lo escrito en el Control sin guardar, la fila elegida, el filtro, el campo global "Periodo", el rango y la forma del gráfico ni las elecciones de los seis cuadros. Si el almacenamiento falla, rige el aviso que ya existe en la aplicación ("No se pudo guardar; exporte sus datos antes de cerrar"), sin cambios (CD221).
+
+### Historia 3: Metas, control y semáforo
+
+**Prueba BS.29: Metas, abrir la hoja y agregar períodos**
+
+- Dado el estado base H3
+- Cuando el estudiante pulsa "Definir metas" en la fila de "Satisfacción de clientes" del Control
+- Entonces la hoja de Metas muestra el objetivo "Mejorar la satisfacción de los clientes", el indicador "Satisfacción de clientes", el tipo "Creciente", la frecuencia "TRIMESTRAL", la unidad "%", la línea base 70 y su fecha 31/12/2026, y no tiene períodos.
+- Cuando pulsa "+" tres veces
+- Entonces aparecen los períodos 1, 2 y 3, cada uno agregado al final y con la meta vacía y editable.
+- Cuando escribe 80, 85 y 90 en los períodos 1, 2 y 3
+- Entonces se muestran "80.00", "85.00" y "90.00", cada meta se guardó al instante, y la fila de "Satisfacción de clientes" en el Control dice 3 en "Períodos".
+- Reglas:
+  - (i) Los datos del indicador son siempre los de su ficha: si la unidad pasa a "puntos" en la ficha, Metas muestra "puntos".
+  - (ii) Con la línea base vacía en la ficha, Metas muestra 0 (precisión 7). Con el tipo vacío muestra "Creciente".
+  - (iii) Los períodos son consecutivos desde 1 y el nuevo siempre se agrega al final; no hay saltos.
+  - (iv) Una meta de 80.5 se muestra "80.50"; el valor guardado es el que se escribió.
+  - (v) Al volver a abrir Metas aparecen los mismos períodos y metas.
+- Estado de BS.29: "Satisfacción de clientes" con 3 períodos y metas 80, 85 y 90.
+
+**Prueba BS.30: Validación de la meta contra la línea base**
+
+- Dado el estado de BS.29
+- Cuando el estudiante abre Metas de "Reclamos por mes" (Decreciente, línea base 20), pulsa "+" y escribe 20.01
+- Entonces la meta se rechaza con una advertencia [redacción de Mtx] y el período queda sin meta.
+- Cuando escribe 20
+- Entonces se acepta y se muestra "20.00".
+- Cuando escribe 12, pulsa "+" dos veces y escribe 10 y 8
+- Entonces el indicador tiene 3 períodos con metas 12, 10 y 8.
+- Cuando abre Metas de "Participación de mercado" (tipo vacío, que vale Creciente, y línea base vacía, que vale 0), pulsa "+" y escribe -0.01
+- Entonces se rechaza con una advertencia.
+- Cuando escribe 0 y después 50
+- Entonces 0 se acepta y queda 50 como meta del período 1.
+- Reglas:
+  - (i) Con una línea base de 50, un indicador creciente acepta una meta de 50 y rechaza una de 49.99; con una línea base de 20, un indicador decreciente acepta 20 y rechaza 20.01 (Inception, "Validación de la meta contra la línea base").
+  - (ii) Se acepta cualquier decimal con punto, por ejemplo 80.5, y se rechaza un texto como "abc".
+  - (iii) Una meta rechazada conserva el valor que había antes.
+  - (iv) La validación solo se aplica al escribir (EB15). Dejar el campo vacío no es un rechazo: es borrar la meta (BS.34).
+- Estado de BS.30: el estado base M4.
+
+**Prueba BS.31: Cambiar el tipo o la línea base con metas ya cargadas**
+
+- Dado el estado base M4
+- Cuando el estudiante cambia en la ficha de "Satisfacción de clientes" la línea base de 70 a 82
+- Entonces las tres metas se conservan (80, 85 y 90); la del período 1, 80, queda marcada con una advertencia "por debajo de la línea base" [redacción de Mtx], y la fila del Control muestra una advertencia. Las metas 85 y 90 no tienen marca. No se borró ni se rechazó nada.
+- Cuando corrige la meta del período 1 a 82
+- Entonces la marca desaparece.
+- Cuando cambia el tipo de "Satisfacción de clientes" de "Creciente" a "Decreciente" con la línea base en 82
+- Entonces las metas 85 y 90 quedan marcadas, 82 no, y la fila del Control dice "Decreciente".
+- Cuando vuelve a "Creciente" y a la línea base 70 y la meta del período 1 a 80
+- Entonces todo vuelve al estado base M4 y no queda ninguna marca.
+- Reglas: la marca no bloquea ningún cálculo; con una marca, el semáforo se calcula igual (CD220).
+
+**Prueba BS.32: Máximo de 365 períodos**
+
+- Dado un indicador con 365 períodos (por ejemplo, "Índice de liquidez" con metas 0 en todos)
+- Cuando el estudiante pulsa "+"
+- Entonces no se agrega ningún período y se muestra "Número máximo de Periodos". El indicador sigue con 365 períodos y el Control dice 365 en "Períodos".
+- Reglas: con 364 períodos, "+" agrega el 365 sin aviso. Esta prueba no afirma nada sobre el tamaño del estado guardado (CD233).
+
+**Prueba BS.33: Quitar el último período**
+
+- Dado el estado base S5, con el período actual de "Satisfacción de clientes" en 3 y el de "Reclamos por mes" en 1
+- Cuando el estudiante pulsa "-" en Metas de "Satisfacción de clientes" y cancela la confirmación "¿Está seguro que desea borrar la Meta?" (por defecto No)
+- Entonces no cambia nada.
+- Cuando vuelve a pulsarlo y confirma
+- Entonces el indicador tiene 2 períodos (metas 80 y 85), la meta 90 y todo lo guardado del período 3 (precaución 85, ideal 100, resultado 84 y fecha 30/09/2027) dejaron de existir, y el período actual de la fila pasó de 3 a 2.
+- Cuando hace lo mismo en "Reclamos por mes", cuyo período actual es 1
+- Entonces el indicador queda con 2 períodos y el período actual sigue en 1.
+- Cuando hace lo mismo en "Participación de mercado", que tiene 1 período
+- Entonces queda sin períodos, su meta 50 y sus resultados dejaron de existir y el período actual queda vacío.
+- Reglas:
+  - (i) Con 0 períodos, "-" no hace nada.
+  - (ii) Quitar un período nunca altera los períodos anteriores.
+- Estado de BS.33: ninguno que otra prueba use.
+
+**Prueba BS.34: Dejar vacía la meta de un período**
+
+- Dado el estado base S5
+- Cuando el estudiante borra el texto de la meta del período 2 de "Satisfacción de clientes" (era 85)
+- Entonces la meta queda vacía y se borran la precaución 80, el ideal 95, el resultado 88 y la fecha 30/06/2027 de ese período; el período 2 sigue existiendo y los períodos 1 y 3 no cambian. En el Control, con el período actual en 2, la fila no muestra valores ni color.
+- Cuando escribe 90 como meta del período 2
+- Entonces la meta vuelve, pero la precaución, el ideal, el resultado y la fecha siguen vacíos.
+- Estado de BS.34: ninguno que otra prueba use.
+
+**Prueba BS.35: Borrar todas las metas de un indicador**
+
+- Dado el estado base S5
+- Cuando el estudiante pulsa "Borrar metas" en Metas de "Satisfacción de clientes" y cancela la confirmación "LAS METAS ALMACENADAS SERAN BORRADAS PERMANENTEMENTE, ¿DESEA CONTINUAR?" (título "BORRADO DE METAS", por defecto No en Mtx)
+- Entonces no cambia nada.
+- Cuando vuelve a pulsarlo y confirma
+- Entonces las tres metas y todo lo guardado de los tres períodos (precaución, ideal, resultado y fecha) quedan vacíos, el indicador conserva sus 3 períodos, y el período actual queda vacío. "Reclamos por mes" y "Participación de mercado" no cambian.
+- Reglas: la cantidad de períodos no cambia (PB28); para quitar períodos se usa "-".
+- Estado de BS.35: ninguno que otra prueba use.
+
+**Prueba BS.36: Filas del Control**
+
+- Dado el estado base M4
+- Cuando el estudiante abre el Control
+- Entonces hay 4 filas, en este orden y con estos valores:
+
+| Fila | Perspectiva | Objetivo | Indicador | Tipo | Períodos |
+|---|---|---|---|---|---|
+| 1 | Clientes | Mejorar la satisfacción de los clientes | Satisfacción de clientes | Creciente | 3 |
+| 2 | Clientes | Mejorar la satisfacción de los clientes | Reclamos por mes | Decreciente | 3 |
+| 3 | Financiera | Aumentar la participación de mercado | Participación de mercado | Creciente | 1 |
+| 4 | Financiera | Fortalecer la liquidez de la institución | Índice de liquidez | Creciente | 0 |
+
+- Y en las cuatro filas el período actual, el texto de Peligro, la precaución, la meta, el ideal y el resultado están vacíos, y esos campos no se pueden editar. Cada fila ofrece "Ver ficha", "Definir metas", "Guardar" y "Graficar".
+- Cuando pulsa "Ver ficha" en la fila 2
+- Entonces se abre la ficha del indicador con "Reclamos por mes" elegido.
+- Cuando el estudiante agrega en el tablero la línea E (Final 2, "Satisfacción de clientes", "Soporte en línea", "Encuesta de salida")
+- Entonces el Control sigue con 4 filas: el par (Final 2, "Satisfacción de clientes") ya existía y comparte sus períodos y su fila.
+- Reglas:
+  - (i) Un objetivo que no se ve en la Parte B no tiene filas (BS.53).
+  - (ii) Sin líneas en el tablero, el Control está vacío.
+  - (iii) Con 100 líneas hay hasta 100 filas, y el Control no ofrece agregar ni quitar pares: eso se hace en el tablero.
+  - (iv) El orden de las filas es el de la primera línea de cada par [VERIFICAR, PB15].
+
+**Prueba BS.37: Período actual de una fila**
+
+- Dado el estado base S5
+- Cuando el estudiante abre la lista de período actual de "Satisfacción de clientes"
+- Entonces ofrece la opción vacía y los números 1, 2 y 3.
+- Cuando elige 2
+- Entonces la fila muestra: Peligro "< 80.00", Precaución 80.00, Meta 85.00, Ideal 95.00, Resultado 88.00 con color Verde, y Períodos 3.
+- Cuando elige 3
+- Entonces muestra: Peligro "< 85.00", Precaución 85.00, Meta 90.00, Ideal 100.00, Resultado 84.00 con color Rojo.
+- Cuando elige la opción vacía
+- Entonces los cuatro valores, el texto de Peligro y el color quedan vacíos, y los campos dejan de ser editables.
+- Cuando abre la lista de "Índice de liquidez", que no tiene períodos
+- Entonces no ofrece números y su período actual no se puede elegir.
+- Reglas:
+  - (i) Con un período elegido y nada guardado en él (por ejemplo, el período 1 de "Satisfacción de clientes" en el estado base M4), la fila muestra solo la meta, 80.00; la precaución, el ideal y el resultado están vacíos y se pueden editar.
+  - (ii) La meta nunca se edita en el Control (EB16).
+  - (iii) El período actual de cada fila se guarda (EB25).
+
+**Prueba BS.38: Campo global "Periodo"**
+
+- Dado el estado base S5
+- Cuando el estudiante elige 2 en el campo "Periodo" del Control
+- Entonces "Satisfacción de clientes" queda en el período 2, "Reclamos por mes" en el 2, "Participación de mercado" en el 1 (su último, porque solo tiene uno) e "Índice de liquidez" queda vacío (no tiene períodos). Cada fila muestra los valores guardados de su período.
+- Cuando elige 3
+- Entonces quedan en 3, 3, 1 y vacío.
+- Cuando elige 1
+- Entonces quedan en 1, 1, 1 y vacío.
+- Cuando vacía el campo
+- Entonces todos los períodos actuales quedan vacíos y los valores desaparecen de la pantalla.
+- Reglas:
+  - (i) El campo ofrece los números de 1 hasta la mayor cantidad de períodos que tenga una fila (3).
+  - (ii) El período de cada fila se guardó: tras recargar, cada fila conserva el suyo; el campo global aparece vacío.
+
+**Prueba BS.39: Filtro por frecuencia**
+
+- Dado el estado base S5, con el período actual de "Satisfacción de clientes" en 2 y escrito 99 en su resultado, sin guardar
+- Cuando el estudiante elige "TRIMESTRAL" en el filtro de frecuencia
+- Entonces el Control muestra solo "Satisfacción de clientes", con su período 2 y sus valores guardados (precaución 80.00, meta 85.00, ideal 95.00, resultado 88.00); el 99 sin guardar se perdió.
+- Cuando elige "MENSUAL"
+- Entonces muestra solo "Reclamos por mes".
+- Cuando elige "ANUAL"
+- Entonces no muestra ninguna fila.
+- Cuando elige la opción vacía
+- Entonces muestra las 4 filas.
+- Reglas:
+  - (i) El filtro ofrece la opción vacía y las nueve frecuencias de EB11.
+  - (ii) Los indicadores sin frecuencia, "Participación de mercado" e "Índice de liquidez", solo aparecen con el filtro vacío [VERIFICAR, PB35].
+  - (iii) El filtro no se guarda (EB25).
+
+**Prueba BS.40: Texto de la columna Peligro**
+
+- Dado el estado base M4, con el período actual en 1 en las filas de "Satisfacción de clientes", "Reclamos por mes" y "Participación de mercado"
+- Cuando el estudiante escribe como precaución 60 en "Satisfacción de clientes", 10 en "Reclamos por mes" y 40 en "Participación de mercado" (cuyo tipo está vacío)
+- Entonces Peligro dice "< 60.00", "> 10.00" y "< 40.00".
+- Cuando escribe en "Satisfacción de clientes" estos valores de precaución, uno a la vez
+- Entonces Peligro dice:
+
+| Precaución escrita | Peligro |
+|---|---|
+| 60.5 | < 60.50 |
+| 1234.5 | < 1234.50 |
+| 1.005 | < 1.01 |
+| 2.675 | < 2.68 |
+| 59.995 | < 60.00 |
+| -1.005 | < -1.01 |
+| 0 | < 0.00 |
+| (vacía) | (vacío) |
+
+- Reglas:
+  - (i) En "Reclamos por mes", decreciente, los mismos valores dan el texto con "> " (por ejemplo, 1.005 da "> 1.01").
+  - (ii) El texto sigue lo que está escrito en pantalla, guardado o no.
+  - (iii) El número usa siempre punto decimal y sin separador de miles; con la precaución vacía el libro muestra "< 0.00" y Mtx deja la celda vacía (EB20 y PB23).
+  - (iv) Un valor como 1.005 se redondea como decimal, no como número binario: con un redondeo binario saldría "1.00" y es "1.01" lo que se espera.
+
+**Prueba BS.41: Semáforo de un indicador creciente**
+
+- Dado el estado base M4, con el período actual de "Satisfacción de clientes" en 1 (meta 80)
+- Cuando el estudiante escribe precaución 60 e ideal 100 y, uno a la vez, estos resultados
+- Entonces el color del resultado es:
+
+| Resultado | Color | Por qué |
+|---|---|---|
+| 59.99 | Rojo | Es menor que la precaución |
+| 60 | Amarillo | Es igual a la precaución |
+| 79.99 | Amarillo | Es menor que la meta |
+| 80 | Verde | Es igual a la meta |
+| 99.99 | Verde | Es menor que el ideal |
+| 100 | Azul | Es igual al ideal |
+| 120 | Azul | Es mayor que el ideal |
+
+- Reglas: no se guarda nada; el color se calcula en pantalla con la regla de EB19 y es el mismo que da la tabla de la Inception, "Indicador creciente".
+
+**Prueba BS.42: Semáforo de un indicador decreciente**
+
+- Dado el estado base M4, con la ficha de "Índice de liquidez" con tipo "Decreciente" y línea base 20, un período con meta 5 y ese período como el actual
+- Cuando el estudiante escribe precaución 10 e ideal 2 y, uno a la vez, estos resultados
+- Entonces el color del resultado es:
+
+| Resultado | Color | Por qué |
+|---|---|---|
+| 11 | Rojo | Es mayor que la precaución |
+| 10 | Amarillo | Es igual a la precaución |
+| 5.01 | Amarillo | Es mayor que la meta |
+| 5 | Verde | Es igual a la meta |
+| 2.01 | Verde | Es mayor que el ideal |
+| 2 | Azul | Es igual al ideal |
+| 1 | Azul | Es menor que el ideal |
+
+- Reglas: el Peligro de esa fila dice "> 10.00". La tabla es la de la Inception, "Indicador decreciente".
+
+**Prueba BS.43: Umbrales fuera de orden**
+
+- Dado el estado base M4, con "Índice de liquidez" con tipo vacío (vale Creciente), un período con meta 60 y ese período como el actual
+- Cuando el estudiante escribe precaución 80 e ideal 100 y, uno a la vez, estos resultados
+- Entonces el color es: 50 Rojo; 70 Verde (porque la condición del verde se evalúa después de la del rojo y la reemplaza); 90 Verde; 100 Azul. La fila muestra una advertencia de que los umbrales no están en orden [redacción de Mtx] y nada se bloquea.
+- Dado ahora "Índice de liquidez" con tipo "Decreciente", línea base 20, un período con meta 15, precaución 10 e ideal 2
+- Cuando escribe, uno a la vez, 20, 12, 5, 2 y 1
+- Entonces el color es: 20 Rojo; 12 Verde; 5 Verde; 2 Azul; 1 Azul, con la misma advertencia.
+- Reglas:
+  - (i) Un creciente está en orden si precaución <= meta <= ideal; un decreciente, si precaución >= meta >= ideal. Los iguales cuentan como en orden y no dan advertencia.
+  - (ii) Con precaución, meta e ideal iguales a 70 en un creciente, un resultado de 69.99 es Rojo y uno de 70 es Azul, sin advertencia.
+  - (iii) La advertencia desaparece cuando los tres umbrales vuelven a estar en orden, y "Guardar" no se bloquea con ella.
+
+**Prueba BS.44: Valores ausentes, cero y no numéricos**
+
+- Dado el estado base M4, con el período actual de "Satisfacción de clientes" en 1 (meta 80)
+- Cuando escribe precaución 75 e ideal 90 y deja el resultado vacío
+- Entonces no hay color y no hay aviso.
+- Cuando escribe resultado 78 y vacía la precaución
+- Entonces no hay color y la fila muestra un aviso de que faltan datos del semáforo [redacción de Mtx]. Lo mismo si vacía el ideal en lugar de la precaución.
+- Dado un período sin meta (el que deja BS.34), con precaución 75, ideal 90 y resultado 78
+- Entonces no hay color y la fila muestra el mismo aviso.
+- Cuando escribe precaución 10, ideal 100 y resultado 0
+- Entonces el color es Rojo: el cero es un valor y no un vacío.
+- Cuando escribe resultado -5
+- Entonces se acepta y el color es Rojo.
+- Cuando escribe "abc" o "7x" como resultado
+- Entonces se rechaza con una advertencia [redacción de Mtx] y se conserva el valor anterior.
+- Reglas: la regla es la misma para la precaución y el ideal (que aceptan cualquier número, EB18). El libro, con una precaución o un ideal vacíos, calcularía el color como si valieran 0 (inferido, no ejecutado; PB23).
+
+**Prueba BS.45: Tipo vacío**
+
+- Dado el estado base M4, con "Participación de mercado" con el período 1 (meta 50) como el actual
+- Cuando el estudiante mira la fila
+- Entonces el tipo dice "Creciente".
+- Cuando escribe precaución 40 e ideal 60 y, uno a la vez, los resultados 55 y 35
+- Entonces el color es Verde para 55 y Rojo para 35, y Peligro dice "< 40.00".
+- Cuando elige "Decreciente" en la ficha de ese indicador
+- Entonces la fila dice "Decreciente" y Peligro dice "> 40.00". Con precaución 40, meta 50 e ideal 60 los umbrales quedan fuera de orden para un decreciente y la fila lo advierte; el resultado 55 pasa a Azul (la condición del azul se evalúa al final y 55 es menor o igual que 60), y la meta 50 queda marcada por estar por encima de la línea base 0 (EB15 y EB19).
+- Reglas: la ficha dice en una nota que un tipo vacío se toma como Creciente (BS.24), y la fila nunca escribe un tipo en la ficha. Al volver a dejar el tipo vacío, la fila vuelve a decir "Creciente".
+
+**Prueba BS.46: Guardar, caso completo de tres indicadores**
+
+- Dado el estado base M4
+- Cuando el estudiante, en cada fila, elige un período, escribe la precaución, el ideal y el resultado de la tabla, pulsa "Guardar" y elige la fecha de la tabla
+- Entonces cada período queda guardado con los valores y el color de esta tabla, y el Peligro y el color vuelven a salir iguales cada vez que se elige ese período:
+
+| Indicador | Tipo | Línea base | Período | Fecha | Meta | Precaución | Ideal | Resultado | Color | Peligro |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Satisfacción de clientes | Creciente | 70 | 1 | 31/03/2027 | 80 | 75 | 90 | 78 | Amarillo | < 75.00 |
+| Satisfacción de clientes | Creciente | 70 | 2 | 30/06/2027 | 85 | 80 | 95 | 88 | Verde | < 80.00 |
+| Satisfacción de clientes | Creciente | 70 | 3 | 30/09/2027 | 90 | 85 | 100 | 84 | Rojo | < 85.00 |
+| Reclamos por mes | Decreciente | 20 | 1 | 31/01/2027 | 12 | 15 | 8 | 14 | Amarillo | > 15.00 |
+| Reclamos por mes | Decreciente | 20 | 2 | 28/02/2027 | 10 | 12 | 6 | 6 | Azul | > 12.00 |
+| Reclamos por mes | Decreciente | 20 | 3 | 31/03/2027 | 8 | 10 | 4 | 9 | Amarillo | > 10.00 |
+| Participación de mercado | Creciente (tipo vacío) | 0 | 1 | 15/02/2027 | 50 | 40 | 60 | 55 | Verde | < 40.00 |
+
+- Y al terminar, el período actual de "Satisfacción de clientes" es 3, el de "Reclamos por mes" es 3 y el de "Participación de mercado" es 1; "Índice de liquidez" no tiene períodos ni datos.
+- Cuentas del juez, con la regla de EB19:
+  - Satisfacción de clientes, período 1: 78 no es menor que 75, es mayor o igual que 75 y menor que 80, así que es Amarillo. Período 2: 88 es mayor o igual que 85 y menor que 95, así que es Verde. Período 3: 84 es menor que 85, así que es Rojo.
+  - Reclamos por mes, período 1: 14 no es mayor que 15, es menor o igual que 15 y mayor que 12, así que es Amarillo. Período 2: 6 es menor o igual que 6, el ideal, así que es Azul. Período 3: 9 no es mayor que 10, es menor o igual que 10 y mayor que 8, así que es Amarillo.
+  - Participación de mercado, período 1: 55 es mayor o igual que 50 y menor que 60, así que es Verde.
+  - Todas las metas respetan la línea base: 80, 85 y 90 son mayores o iguales que 70; 12, 10 y 8 son menores o iguales que 20; 50 es mayor o igual que 0.
+- Reglas:
+  - (i) Después de guardar un período que no es el último, el período actual pasa al siguiente y sus campos aparecen vacíos; al guardar el último, el período actual no cambia.
+  - (ii) La fecha guardada es la elegida, sin hora ni zona horaria, guardada AAAA-MM-DD.
+  - (iii) Los dos primeros indicadores, con sus períodos 1 y 2, son los de la Inception, "Dos indicadores completos".
+- Estado de BS.46: el estado base S5.
+
+**Prueba BS.47: "Guardar" sin período y con "Cancelar"**
+
+- Dado el estado base M4
+- Cuando el estudiante pulsa "Guardar" en la fila de "Satisfacción de clientes" sin período actual
+- Entonces se muestra "No estableció el Periodo" y no se guarda nada. Lo mismo en la fila de "Índice de liquidez", que no tiene períodos.
+- Cuando elige el período 1 de "Satisfacción de clientes", escribe precaución 75, ideal 90 y resultado 78, pulsa "Guardar" y, en la elección de fecha, "Cancelar"
+- Entonces no se guarda nada, el período actual sigue en 1 y lo escrito sigue en pantalla.
+- Cuando cambia al período 2 y vuelve al 1
+- Entonces el período 1 está vacío: lo que no se guardó se perdió.
+- Reglas: después de "Cancelar", el estudiante puede volver a pulsar "Guardar" con normalidad.
+
+**Prueba BS.48: Volver a guardar un período**
+
+- Dado el estado base S5
+- Cuando el estudiante elige el período 2 de "Satisfacción de clientes", cambia la precaución a 82 y el resultado a 90, y pulsa "Guardar"
+- Entonces la elección de fecha propone 30/06/2027 (la fecha ya guardada de ese período).
+- Cuando elige 05/07/2027 y acepta
+- Entonces el período 2 queda con precaución 82, ideal 95, resultado 90 y fecha 05/07/2027; el color es Verde (90 es mayor o igual que 85 y menor que 95), y el período actual pasa al 3.
+- Dado un período sin fecha guardada, por ejemplo el período 1 de "Índice de liquidez" una vez creado
+- Cuando pulsa "Guardar"
+- Entonces la elección de fecha propone la fecha de hoy del equipo, como fecha de calendario sin hora ni zona horaria.
+- Cuando escribe un resultado distinto y cambia de período sin guardar
+- Entonces vuelve a ver el valor guardado, no el escrito.
+- Reglas: la elección de fecha acepta una fecha real entre 01/01/1900 y 31/12/2100 y rechaza "31/02/2027" con una advertencia [redacción de Mtx] (PB26).
+- Estado de BS.48: ninguno que otra prueba use.
+
+**Prueba BS.49: Cambiar una meta con resultados guardados**
+
+- Dado el estado base S5
+- Cuando el estudiante cambia en Metas la meta del período 2 de "Satisfacción de clientes" de 85 a 90
+- Entonces la precaución 80, el ideal 95, el resultado 88 y la fecha del período no cambian, pero el color del resultado pasa de Verde a Amarillo (88 es mayor o igual que 80 y menor que 90). El Control, el gráfico y la comparación muestran Amarillo. No hay advertencia de orden: 80 <= 90 <= 95.
+- Cuando cambia la meta del período 2 de "Reclamos por mes" de 10 a 14
+- Entonces la meta se acepta (14 es menor o igual que la línea base 20), la fila muestra la advertencia de umbrales fuera de orden (12 >= 14 no se cumple) y el color del resultado 6 sigue Azul (6 es menor o igual que el ideal 6).
+- Reglas: el color siempre es el que da la regla con los valores de hoy (EB19); el libro, en cambio, conserva el color guardado en el gráfico (PB31).
+- Estado de BS.49: ninguno que otra prueba use.
+
+**Prueba BS.50: Borrar escalas**
+
+- Dado el estado base S5, con el período 2 elegido en "Satisfacción de clientes" y en "Reclamos por mes"
+- Cuando el estudiante pulsa "Borrar escalas" y cancela la confirmación (título "Borrado de Semaforos" en el libro, redacción de Mtx del texto, por defecto No)
+- Entonces no cambia nada.
+- Cuando vuelve a pulsarlo y confirma
+- Entonces la precaución, el ideal y el resultado de todas las filas se vacían en pantalla, el color y el Peligro quedan vacíos, y la meta sigue visible. Lo guardado no cambió.
+- Cuando vuelve a elegir el período 2 en "Satisfacción de clientes" (aunque ya fuera el 2)
+- Entonces reaparecen 80.00, 95.00, 88.00 y el color Verde.
+- Reglas: si el estudiante guardara con los campos vacíos, esos valores vacíos se guardarían (PB24). El texto del libro promete borrar lo guardado y su código no lo hace (PB29).
+- Estado de BS.50: ninguno que otra prueba use.
+
+**Prueba BS.51: Borrar todo en el Control**
+
+- Dado el estado base S5
+- Cuando el estudiante pulsa "Borrar todo" en el Control y cancela la confirmación "LA INFORMACION DE LOS INDICADORES SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN SER RECUPERADOS" y, en otra línea, "¿DESEA CONTINUAR CON LA ACCION?" (título "BORRADO DE DATOS", por defecto No)
+- Entonces no cambia nada.
+- Cuando vuelve a pulsarlo y confirma
+- Entonces la precaución, el ideal, el resultado y la fecha de todos los períodos de todas las filas quedan vacíos, los períodos actuales quedan vacíos, y las metas y los períodos se conservan: "Satisfacción de clientes" sigue con 3 períodos y metas 80, 85 y 90, "Reclamos por mes" con 3 y 12, 10 y 8, "Participación de mercado" con 1 y 50.
+- Y el tablero, las fichas, el mapa y la Parte A no cambian.
+- Estado de BS.51: ninguno que otra prueba use.
+
+**Prueba BS.52: Un par que deja de usarse**
+
+- Dado el estado base S5, con la línea E (Final 2, "Satisfacción de clientes", "Soporte en línea", "Encuesta de salida")
+- Cuando el estudiante elimina la línea A y confirma "¿Está seguro que desea eliminar?" (título "Eliminar")
+- Entonces no hay ninguna pregunta nueva, porque el par (Final 2, "Satisfacción de clientes") sigue en la línea E, y el Control conserva su fila con sus 3 períodos, metas y resultados.
+- Cuando elimina la línea E
+- Entonces la confirmación agrega una línea con la cuenta de períodos: "Se borrarán también 3 períodos con sus metas y resultados" [redacción de Mtx], por defecto No. Al cancelar no cambia nada; al confirmar, la fila desaparece del Control, los períodos, metas y resultados se descartan, y "Satisfacción de clientes" se descarta con su ficha (BS.21) porque ninguna línea más lo usa. Las demás filas no cambian.
+- Dado de nuevo el estado base S5
+- Cuando cambia el objetivo de la línea C a "Excelencia académica" (BS.20)
+- Entonces, como el par (Final 1, "Participación de mercado") queda sin líneas y tiene 1 período, la confirmación agrega "Se borrará también 1 período con su meta y sus resultados". Al confirmar, el Control tiene la fila "Participación de mercado" con el objetivo "Excelencia académica", la perspectiva "Aprendizaje y crecimiento" y 0 períodos.
+- Reglas:
+  - (i) Renombrar un indicador, un inductor o una iniciativa (BS.18) conserva el par y todos sus datos.
+  - (ii) Cuando un elemento que usan dos líneas se cambia en una sola (BS.18), el elemento nuevo empieza sin períodos, y el par original conserva sus datos con la otra línea.
+  - (iii) "Borrar todo" del tablero con períodos guardados agrega la misma cuenta a su confirmación y descarta todo (BS.22).
+  - (iv) Si un par sin períodos deja de usarse, no se hace ninguna pregunta nueva.
+- Estado de BS.52: ninguno que otra prueba use.
+
+**Prueba BS.53: Metas y resultados de un objetivo que sale del mapa**
+
+- Dado el estado base S5
+- Cuando el estudiante quita la perspectiva del Final 2 en la hoja de objetivos del BSC
+- Entonces las filas de "Satisfacción de clientes" y "Reclamos por mes" desaparecen del Control, que queda con 2 filas; el Final 2 no se ofrece en Comparar; y no se borra nada.
+- Cuando vuelve a asignarle la perspectiva "Clientes"
+- Entonces las dos filas reaparecen con sus 3 períodos, metas, resultados, fechas y períodos actuales, como estaban.
+- Cuando, en la Parte A, el Final 2 deja de ser final y luego vuelve a serlo (BS.11)
+- Entonces pasa lo mismo.
+- Cuando el Final 2 deja de ser final y el estudiante pulsa "Quitar datos huérfanos" y confirma (BS.11)
+- Entonces se borran también sus períodos, metas, resultados y fechas, y las filas ya no vuelven aunque el Final 2 vuelva a ser final.
+- Estado de BS.53: ninguno que otra prueba use.
+
+### Historia 4: Gráficos y comparación (separable)
+
+**Prueba BS.54: Gráfico de un indicador**
+
+- Dado el estado base S5
+- Cuando el estudiante pulsa "Graficar" en la fila de "Satisfacción de clientes"
+- Entonces se abre el gráfico con el título "GRAFICO META VS LOGROS", el objetivo "Mejorar la satisfacción de los clientes" y el indicador "Satisfacción de clientes", en barras, con Desde 1 y Hasta 3, y esta tabla de datos:
+
+| Período | Fecha | Meta | Resultado | Color |
+|---|---|---|---|---|
+| 1 | 31/03/2027 | 80.00 | 78.00 | Amarillo |
+| 2 | 30/06/2027 | 85.00 | 88.00 | Verde |
+| 3 | 30/09/2027 | 90.00 | 84.00 | Rojo |
+
+- Y la meta se dibuja en verde y cada resultado con su color de la tabla.
+- Reglas:
+  - (i) Los colores salen de la regla de EB19 con los valores de hoy, no de un color guardado.
+  - (ii) La lista de Desde y la de Hasta ofrecen solo los períodos existentes, 1, 2 y 3.
+  - (iii) La tabla muestra el nombre del color además de dibujarlo.
+  - (iv) El gráfico se puede abrir con el período actual de la fila vacío: lo que importa es que el indicador tenga períodos.
+
+**Prueba BS.55: Barras y líneas**
+
+- Dado el gráfico de BS.54
+- Cuando el estudiante elige la forma de líneas con marcadores
+- Entonces la tabla de datos es la misma, la meta sigue en verde y cada marcador del resultado conserva su color.
+- Cuando elige otra vez barras
+- Entonces vuelve a las barras con la misma tabla.
+- Reglas: el gráfico se abre siempre en barras; la forma elegida no se guarda (EB25).
+
+**Prueba BS.56: Rango de períodos**
+
+- Dado el gráfico de BS.54
+- Cuando el estudiante elige Desde 2 y Hasta 3
+- Entonces la tabla y el gráfico muestran solo los períodos 2 y 3.
+- Cuando elige Desde 2 y Hasta 2
+- Entonces muestra solo el período 2.
+- Cuando elige Desde 3 y Hasta 1
+- Entonces no se dibuja nada, la tabla queda vacía y se muestra un aviso de que el período inicial no puede ser mayor que el final [redacción de Mtx; PB25].
+- Cuando vuelve a Desde 1 y Hasta 3
+- Entonces reaparecen los tres períodos.
+- Reglas: al abrir el gráfico de otro indicador, Desde y Hasta vuelven a su mínimo y su máximo.
+
+**Prueba BS.57: Períodos sin resultado o sin fecha**
+
+- Dado el estado base M4, con solo el período 1 de "Satisfacción de clientes" guardado (precaución 75, ideal 90, resultado 78 y fecha 31/03/2027)
+- Cuando el estudiante abre su gráfico
+- Entonces la tabla de datos es:
+
+| Período | Fecha | Meta | Resultado | Color |
+|---|---|---|---|---|
+| 1 | 31/03/2027 | 80.00 | 78.00 | Amarillo |
+| 2 | (vacía) | 85.00 | (vacío) | (vacío) |
+| 3 | (vacía) | 90.00 | (vacío) | (vacío) |
+
+- Y el eje rotula los períodos 2 y 3 como "Período 2" y "Período 3", la meta se dibuja en los tres y el resultado solo en el primero.
+- Reglas: un período guardado con el resultado vacío (PB24) muestra su fecha, la meta y el resultado vacío.
+
+**Prueba BS.58: Indicador sin períodos**
+
+- Dado el estado base M4
+- Cuando el estudiante pulsa "Graficar" en la fila de "Índice de liquidez", que no tiene períodos
+- Entonces se muestra "No estableció el Periodo" y el gráfico no se abre.
+- Cuando pulsa "Graficar" en la fila de "Satisfacción de clientes", que tiene 3 períodos y ningún período actual
+- Entonces el gráfico se abre con la meta de los tres períodos y sin resultados.
+
+**Prueba BS.59: Más de 36 períodos**
+
+- Dado un indicador con 40 períodos, con metas de 1 a 40 y resultados guardados en todos
+- Cuando el estudiante abre su gráfico
+- Entonces Desde es 1 y Hasta es 40, el gráfico y la tabla muestran los 40 períodos, y con Desde 5 y Hasta 38 muestran 34 períodos.
+- Reglas: no hay tope de 36 puntos (DB8). Con 365 períodos pasa lo mismo: se muestran todos los del rango.
+
+**Prueba BS.60: Comparar, un cuadro**
+
+- Dado el estado base S5
+- Cuando el estudiante abre Comparar y abre la lista de objetivos del primer cuadro
+- Entonces ofrece la opción vacía y tres objetivos: "Aumentar la participación de mercado", "Mejorar la satisfacción de los clientes" y "Fortalecer la liquidez de la institución". No ofrece "Formación de calidad" ni "Excelencia académica", que no tienen filas.
+- Cuando elige "Mejorar la satisfacción de los clientes"
+- Entonces la lista de indicadores ofrece "Satisfacción de clientes" y "Reclamos por mes".
+- Cuando elige "Satisfacción de clientes"
+- Entonces el cuadro muestra Desde 1 y Hasta 3, el gráfico y la misma tabla de datos de BS.54.
+- Cuando cambia el objetivo de ese cuadro a "Fortalecer la liquidez de la institución"
+- Entonces el indicador queda vacío y el cuadro queda vacío; al elegir "Índice de liquidez", que no tiene períodos, el cuadro sigue vacío con una nota de que no tiene períodos [redacción de Mtx].
+- Reglas: Desde y Hasta ofrecen solo los períodos del indicador elegido, y los objetivos que se ocultan (BS.53) no se ofrecen.
+
+**Prueba BS.61: Comparar, seis cuadros y un par de botones**
+
+- Dado el estado base S5
+- Cuando el estudiante elige, en el cuadro 1, "Satisfacción de clientes"; en el cuadro 2, "Reclamos por mes"; en el cuadro 3, "Participación de mercado"; y deja vacíos los cuadros 4, 5 y 6
+- Entonces los tres primeros cuadros muestran su gráfico y su tabla (la del cuadro 1 como en BS.54), y los tres últimos están vacíos:
+
+| Cuadro | Período | Fecha | Meta | Resultado | Color |
+|---|---|---|---|---|---|
+| 2 | 1 | 31/01/2027 | 12.00 | 14.00 | Amarillo |
+| 2 | 2 | 28/02/2027 | 10.00 | 6.00 | Azul |
+| 2 | 3 | 31/03/2027 | 8.00 | 9.00 | Amarillo |
+| 3 | 1 | 15/02/2027 | 50.00 | 55.00 | Verde |
+
+- Cuando pulsa el botón de líneas
+- Entonces los seis cuadros pasan a líneas con marcadores, con las mismas tablas; con el botón de barras vuelven a barras.
+- Cuando elige, en el cuadro 4, "Satisfacción de clientes", con Desde 2 y Hasta 3
+- Entonces el cuadro 4 muestra los períodos 2 y 3 y el cuadro 1 sigue mostrando los tres: los cuadros son independientes y un mismo indicador puede estar en dos.
+- Reglas: la forma y las elecciones de los cuadros no se guardan (EB25).
+
+### Pruebas transversales
+
+**Prueba BS.62: Recarga**
+
+- Dado el estado base S5, con las líneas y el estado de BS.28, el período 2 elegido en "Satisfacción de clientes" y escrito 99 sin guardar en el resultado, el filtro "TRIMESTRAL", el gráfico abierto con Desde 2 y Hasta 3 y los seis cuadros de Comparar con elecciones
+- Cuando el estudiante recarga la página
+- Entonces siguen igual las metas, los períodos, lo guardado en cada período (precaución, ideal, resultado y fecha) y el período actual de cada fila, incluido el 2 de "Satisfacción de clientes", que muestra sus valores guardados (precaución 80.00, resultado 88.00 y color Verde, no el 99).
+- Y no se conservan: el 99 sin guardar, el filtro, el campo global "Periodo", la fila elegida, el gráfico abierto con su rango y su forma, ni las elecciones de los seis cuadros.
+- Si el almacenamiento no está disponible, aparece el aviso que ya existe en la aplicación, "No se pudo guardar; exporte sus datos antes de cerrar".
+
+**Prueba BS.63: Propagación de textos de la Parte A al Control y a los gráficos**
+
+- Dado el estado base S5
+- Cuando en la Parte A el texto del Final 2 cambia de "Mejorar la satisfacción de los clientes" a "Mejorar la experiencia de los clientes" (como en BS.11)
+- Entonces el Control muestra el texto nuevo en las dos filas de ese objetivo, la lista de objetivos de Comparar lo ofrece con el texto nuevo, y los gráficos muestran el objetivo con el texto nuevo. Los períodos, metas y resultados no cambian.
+- Cuando en el tablero se cambia el texto del indicador "Satisfacción de clientes" por "Satisfacción del cliente" en su única línea (renombrar, BS.18)
+- Entonces el Control, Metas, el gráfico y Comparar muestran el nombre nuevo y conservan todos los datos.
+
+### Resumen de esta corrida
+
+| Bloque | Pruebas | Cantidad |
+|---|---|---|
+| Historia 3: metas | BS.29 a BS.35 | 7 |
+| Historia 3: control y semáforo | BS.36 a BS.51 | 16 |
+| Historia 3: pares que dejan de usarse y objetivos ocultos | BS.52 y BS.53 | 2 |
+| Historia 4: gráfico de un indicador | BS.54 a BS.59 | 6 |
+| Historia 4: comparar | BS.60 y BS.61 | 2 |
+| Transversales | BS.62 y BS.63 | 2 |
+| Total de la corrida | BS.29 a BS.63 | 35 |
+
+### Resumen de la Elaboration I de la Parte B
+
+| Corrida | Pruebas | Cantidad | Decisiones |
+|---|---|---|---|
+| Primera: Historias 1 y 2 y propagación | BS.1 a BS.28 | 28 | EB1 a EB12 |
+| Segunda: Historias 3 y 4 y transversales | BS.29 a BS.63 | 35 | EB13 a EB25 |
+| Total de la fase | BS.1 a BS.63 | 63 | EB1 a EB25 |
+
+La Historia 4 (BS.54 a BS.61) es la separable (CD206 y CD214): si se separa, desaparecen esas ocho pruebas sin renumerar ninguna otra, y de BS.62 se descarta la parte que habla del gráfico y de Comparar.
+
+Puntos de desarrollo de la Inception: quedan resueltos en la Elaboration I pB1 a pB5, pB7, pB8, pB9, pB11 y pB12 en lo que toca a comportamiento (pB5 con EB15 y EB19; pB7 con EB19; pB8 con CD223; pB9 con EB17 y EB18; pB12 con EB23 y EB24). Pasan a la Elaboration II: el dibujo de las flechas del mapa (pB3), el dibujo de los gráficos y de Comparar (pB12), la exportación a Excel (pB10), el guardado compacto de los períodos y la medición de la capacidad con el estado real al máximo (pB6, CD221 y CD233) y la decisión de si la Historia 4 entra a la Construction (CD223).
+
+### Puntos de esta corrida
+
+Todos son [VERIFICAR] para el profesor o para la Construction. La base de cada uno es "leído en el código VBA, no ejecutado" o "leído en las celdas", salvo que se diga otra. Continúan la numeración de la primera corrida (PB16 a PB22).
+
+- **PB23. Un umbral vacío cuenta como cero en el libro.** El código compara el resultado con las celdas tal como están, y una celda vacía entra en la comparación como cero (inferido de cómo trata el lenguaje a los vacíos, no ejecutado); y la fórmula de Peligro con la precaución vacía da "< 0.00" (leído en la celda; el texto de una celda vacía como cero se comprobó con LibreOffice, que no es Excel). Mtx no colorea cuando falta un umbral, avisa, y deja Peligro vacío (EB19 y EB20).
+- **PB24. "Guardar" no pide nada.** El código guarda aunque el resultado, la precaución o el ideal estén vacíos, y no avisa. Mtx hace lo mismo (EB18).
+- **PB25. Qué hace el libro con Desde mayor que Hasta.** Las listas de Desde y Hasta ofrecen cualquier par de períodos; el texto de la consulta que devuelve el rango no se recuperó (PB15). Mtx no dibuja nada y avisa.
+- **PB26. Los límites de la elección de fecha.** El calendario del libro llega hasta el año 2100 (leído); su cota inferior no se leyó. Mtx acepta de 01/01/1900 a 31/12/2100, que es el mismo mínimo que la fecha de la ficha (EB11).
+- **PB27. El período actual inicial.** El libro crea el registro del indicador con el período actual vacío y el Control lo muestra vacío (leído); que sea el comportamiento buscado y no un efecto de la creación no se pudo confirmar.
+- **PB28. "Borrar metas" conserva los períodos.** El código vacía las metas y lo guardado y no quita períodos ni cambia el contador (leído); que sea intencional no se pudo confirmar.
+- **PB29. Los textos de dos confirmaciones.** "Borrar metas" no declara botón por defecto, de modo que el libro lo deja en "Sí"; Mtx lo deja en "No" como en el resto de los borrados. El texto de "Borrar escalas" del libro dice que los resultados y las escalas "seran borrados y no podran ser recuperados", pero el código solo vacía las celdas de la pantalla y lo guardado reaparece al volver a elegir el período. Mtx usa un texto propio y explica lo que ocurre.
+- **PB30. Qué ocurre con las metas y los resultados de un par que deja de usarse.** Solo el código del Control y el de Metas escriben en esas tablas (comprobado por búsqueda en los módulos extraídos); ninguna instrucción del tablero las borra al quitar una línea o un elemento. Si la base las borra por una relación en cascada no se pudo comprobar. Mtx las descarta con el par y avisa antes (EB13).
+- **PB31. Color guardado frente a color derivado.** El libro guarda el color al guardar un período y no lo borra al vaciar una meta (borra solo la precaución, el ideal, el resultado y la fecha). El Control recalcula el color al mostrar un período, y el gráfico y Comparar usan el guardado, de modo que pueden diferir tras cambiar una meta o el tipo. Mtx lo deriva siempre (EB19, DB4).
+- **PB32. El eje del gráfico y el orden de los puntos.** El libro usa la fecha guardada como eje horizontal; si las fechas no siguen el orden de los períodos o faltan, cómo ordena y rotula el gráfico no se pudo determinar. Mtx dibuja los puntos en orden de período y rotula con la fecha o, si no hay, con "Período n" (EB23).
+- **PB33. El redondeo y el separador del texto de Peligro.** El libro usa la función de texto de Excel, que depende de la configuración regional (punto o coma decimal) y de su manera de redondear. El juez comprobó los valores de BS.40 con LibreOffice, que no es Excel: 1.005 dio 1.01, 2.675 dio 2.68, 59.995 dio 60.00 y -1.005 dio -1.01. Mtx usa siempre punto decimal.
+- **PB34. Límites de los valores.** El libro no pone límites a la precaución, el ideal y el resultado, ni al tamaño de un número; Mtx acepta cualquier número decimal sin límites fijados.
+- **PB35. Filas sin frecuencia con el filtro.** El filtro compara la frecuencia del indicador con la elegida, de modo que los indicadores sin frecuencia solo salen sin filtro (inferido del código; el texto de la consulta no se recuperó).
+- **PB36. El rango por defecto del gráfico.** El mínimo y el máximo salen de una consulta guardada cuyo texto no se recuperó; sus nombres hacen pensar que son el menor y el mayor número de período (inferido, no comprobado).
