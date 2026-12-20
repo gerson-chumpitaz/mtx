@@ -782,6 +782,29 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       // Construction II/III
     }
 
+    // Ayudantes compartidos de la Parte B (Construction II/III): funciones puras, sin DOM ni reloj, que ningún objeto posee (CD266 en Construction I del Módulo 5, Parte B).
+    // normalizarTexto y decimalDosCifras los usan el Validador y el Motor de Cálculo; fechaDeHoy, solo la Vista (es la única que puede leer el reloj);
+    // tomarId, el Motor de Cálculo y la Vista; descartarSinUso, el Motor de Cálculo
+    function normalizarTexto(texto) {
+      // Construction II/III
+    }
+
+    function decimalDosCifras(numero) {
+      // Construction II/III
+    }
+
+    function fechaDeHoy(ahora) {
+      // Construction II/III
+    }
+
+    function tomarId(contador) {
+      // Construction II/III
+    }
+
+    function descartarSinUso(tablero) {
+      // Construction II/III
+    }
+
     // Auxiliar privada del Validador para AE (Construction II/III): aplica el mínimo de dos variables y excluye la diagonal del conteo de campos vacíos
     function erroresAE(datos, errores) {
       // Construction II/III
@@ -891,6 +914,42 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       },
       calcularEstadoFinal(finales) {
         // Construction II/III (devuelve un ResultadoEstadoFinal; ver "Forma de ResultadoEstadoFinal" en Construction I del Módulo 5, Parte A)
+      },
+      resolverFinales(finales, perspectivas, seguimientos) {
+        // Construction II/III (devuelve un ResultadoVisibilidad; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      armarMapa(finalesVisibles, perspectivas, grupos, relaciones) {
+        // Construction II/III (devuelve una LecturaMapa; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      resolverLinea(piezas, tablero) {
+        // Construction II/III (devuelve un ResultadoLinea; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      resolverCambioDeElemento(linea, campo, texto, tablero) {
+        // Construction II/III (devuelve un ResultadoCambio; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      consolidarTablero(lineas, elementos, finalesVisibles) {
+        // Construction II/III (devuelve un ResultadoTablero; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      resolverPeriodos(pares, accion, datos) {
+        // Construction II/III (devuelve un ResultadoPeriodos; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      resolverPeriodoActual(pares, accion, valor) {
+        // Construction II/III (devuelve un ResultadoPeriodoActual; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      armarControl(tablero, periodos, filtro) {
+        // Construction II/III (devuelve un ResultadoControl; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      calcularColorMeta(tipo, precaucion, meta, ideal, resultado) {
+        // Construction II/III (devuelve un ResultadoColorMeta; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      textoPeligro(tipo, precaucion) {
+        // Construction II/III (devuelve un texto; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      armarSerie(par, desde, hasta) {
+        // Construction II/III (devuelve un ResultadoSerie; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
+      },
+      calcularDescarte(estado, accion) {
+        // Construction II/III (devuelve un ResultadoDescarte; ver "Formas de los resultados" en Construction I del Módulo 5, Parte B)
       }
     };
 
@@ -918,6 +977,12 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
       },
       dibujarSemaforo(resultado) {
         // Construction II/III (solo pinta lo que trae ResultadoSemaforo y no dibuja nada con estado "sinEvaluar")
+      },
+      dibujarMapa(lectura) {
+        // Construction II/III (devuelve el nodo SVG del mapa sin insertarlo; solo pinta lo que trae LecturaMapa)
+      },
+      dibujarGrafico(serie, forma) {
+        // Construction II/III (devuelve el nodo SVG del gráfico sin insertarlo; solo pinta lo que trae ResultadoSerie)
       }
     };
 
@@ -930,6 +995,7 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
         // Construction II/III (igual para RADAR: si el estado guardado no trae datos.RADAR, devolver RADAR con 56 null)
         // Construction II/III (igual para PI: si el estado guardado no trae datos.PI, o lo trae dañado, devolver piVacio(); normalizar datos.PI.iniciativaElegida a null; sin cambio de versión del formato)
         // Construction II/III (igual para PE: si el estado guardado no trae datos.PE, devolver peVacio(); si trae datos.PE.parteA dañada (peValido comprueba solo la forma), reemplazarla por la Parte A vacía sin tocar los otros módulos; normalizar etapaActiva a 1 si no es un número de 1 a 11; corregir siguienteId al mayor identificador más 1 si es menor o igual que algún identificador existente; sin cambio de versión del formato)
+        // Construction II/III (igual para la Parte B de PE: si datos.PE.parteB falta o tiene una forma dañada (parteBValidaPE comprueba solo la forma), reemplazar solo parteB por parteBVaciaPE() y conservar parteA; con una forma válida, normalizarParteBPE normaliza etapaActiva, siguienteId y los períodos actuales fuera de rango (a null); misma clave y versión 1; ver CD268 en Construction I del Módulo 5, Parte B)
       },
       limpiar() {
         // Construction II/III
@@ -1034,6 +1100,53 @@ Esqueleto del archivo. Las firmas de los métodos son las del diagrama de clases
     }
 
     function quitarElemento(estado, tipo, indice) {
+      // Construction II/III
+    }
+
+    // Auxiliares privadas de la Vista para la Parte B de PE (Construction II/III): una por familia de pantallas, como las de la Parte A (CD16).
+    // Los nombres son definitivos y los parámetros provisionales hasta diseñar las pantallas (ver "Pantallas de las etapas" en Construction I del Módulo 5, Parte B, segunda corrida).
+    // La Parte B no tiene un evaluador propio: la Vista llama directamente a los métodos del Motor de Cálculo. estadoEtapasPB calcula el estado de las seis etapas y recorridoPB lo dibuja
+    function formularioPerspectivas(datos) {
+      // Construction II/III
+    }
+
+    function hojaObjetivosBSC(datos, resultado) {
+      // Construction II/III
+    }
+
+    function formularioMapa(datos, lectura) {
+      // Construction II/III
+    }
+
+    function pantallaTablero(datos, tablero) {
+      // Construction II/III
+    }
+
+    function formularioFicha(datos, tablero, ficha) {
+      // Construction II/III
+    }
+
+    function pantallaMetas(datos, par) {
+      // Construction II/III
+    }
+
+    function pantallaControl(datos, control) {
+      // Construction II/III
+    }
+
+    function pantallaGrafico(datos, serie) {
+      // Construction II/III
+    }
+
+    function pantallaComparar(datos, control) {
+      // Construction II/III
+    }
+
+    function estadoEtapasPB(estado) {
+      // Construction II/III
+    }
+
+    function recorridoPB(estados, etapaActiva) {
       // Construction II/III
     }
 
@@ -18255,3 +18368,201 @@ Siguen para la corrida 2 los puntos 6 a 10, 19 y 23 de la Elaboration II, y los 
 Con esta corrida quedan decididos los puntos 1 a 5, 11 a 17, 20, 24, 25 y 26 de la Elaboration II y fijados el estado guardado de la Parte B, la forma de lo que devuelve cada método y la política de capacidad. Falta la corrida 2: los stubs de los métodos en el esqueleto del Módulo 1, la sincronización de las secciones anteriores y de la línea 3, y los puntos 6 a 10, 19, 23 y 27 a 29. No se modificó `index.html` ni `tests`. La prueba X.1 sigue en rojo, con 316 de 317 pruebas verdes, porque los 14 métodos del diagrama de clases no están en `index.html`; vuelve a verde en la Construction II.
 
 Estado de la publicación, según el juez: los cuatro commits locales de la Parte B (e1091db, 805ae66, a9e3e6a y 222036a) y el de esta corrida no están publicados, y `origin/master` apuntaba a c785f1d en la última comprobación del juez de esta sesión.
+
+## Construction I del Módulo 5, Parte B: Balanced Scorecard (PE-BSC), segunda corrida
+
+Objetivo de la corrida: cerrar la Construction I de la Parte B. La primera corrida fijó el plan de la fase (CD247 a CD258), la forma del estado guardado, la forma de lo que devuelve cada método y la medición de la capacidad (CD259 a CD270). Esta corrida extiende el esqueleto del Módulo 1 con los stubs de la Parte B (CD272 y CD273), resuelve los puntos 6 a 10, 19, 23 y 27 a 29 de las pantallas y de los mensajes, agrega la prueba BS.64 y corrige dos errores de la corrida anterior (CD277). Como la corrida anterior y la Parte A, la fase es solo documentación: no toca `index.html` ni `tests`, y la prueba X.1 sigue en rojo, con 316 de 317 pruebas verdes, antes y después de cada commit de esta corrida. Las decisiones siguen la numeración de la fase, CD271 a CD280. El estudiante aprobó este plan el 2026-12-20 y las propuestas de cada punto; los textos de los mensajes (CD275) los redacta el juez y el estudiante los revisa en esta sección.
+
+### Decisiones de esta corrida
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Cómo se parte la corrida y cómo se verifica? | **CD271.** Dos commits, como la corrida 2 de la Construction I de la Parte A (CD14). El A agrega los stubs al esqueleto de la Construction I del Módulo 1 (solo inserciones, salvo la coma que gana el cierre del método anterior en dos objetos) y la sección nueva al final del documento. El B hace sustituciones exactas de la corrida anterior, de la Elaboration II y de la nota del diagrama de clases, y actualiza la línea 3. Ninguno toca `index.html` ni `tests`. Antes de entregar el prompt, el juez arma el `VUP.md` esperado de cada commit y le corre la suite, para que los SHA y el resultado de la suite del informe del constructor sean comprobables. |
+| ¿Qué stubs agrega la Parte B? | **CD272.** Treinta stubs y un comentario, todos con cuerpo vacío y el marcador "// Construction II/III": cinco funciones puras compartidas, doce métodos del Motor de Cálculo, dos del Motor de Gráficos y once auxiliares de la Vista. Van en la tabla "Dónde en el esqueleto, stub nuevo y tipo" de la subsección "2. Esqueleto del proyecto". `parteBVaciaPE`, `parteBValidaPE` y `normalizarParteBPE` no llevan stub, como `peVacio` y `peValido`: se escriben en la Construction II junto con `cargar`. El Validador no suma métodos (CD269 solo suma campos y hojas), el Exportador no cambia (el contenido del Excel sigue abierto, punto 22) y no hay contenedores HTML nuevos: la Parte B usa los de la sección de PE. Razón: es el patrón de CD15 de la Parte A. |
+| ¿Cómo se llaman las auxiliares de la Vista para la Parte B? | **CD273.** Once funciones sueltas, con estos nombres definitivos y parámetros provisionales hasta diseñar las pantallas en la Construction II (como el punto 35 de la Parte A): `formularioPerspectivas(datos)` (B1), `hojaObjetivosBSC(datos, resultado)` (B2), `formularioMapa(datos, lectura)` (B3, con grupos y relaciones), `pantallaTablero(datos, tablero)` (B4), `formularioFicha(datos, tablero, ficha)` (las tres fichas de B4), `pantallaMetas(datos, par)` (B5), `pantallaControl(datos, control)` (B6), `pantallaGrafico(datos, serie)` (el gráfico de B6), `pantallaComparar(datos, control)` (Comparar de B6), `estadoEtapasPB(estado)` y `recorridoPB(estados, etapaActiva)`. Las dos últimas calculan y dibujan el estado de cada etapa (punto 8). No hay `evaluarPB`: la Vista llama a los métodos del Motor directamente (CD259). Razón: CD16 de la Parte A usa funciones sueltas por familia de pantallas y no una por etapa. |
+| ¿Cómo se resuelven los puntos 6 a 10? | **CD274.** Punto 6: lista desplegable con número y nombre, sin dibujo de la caja. Punto 7: bandas a todo el ancho y cajas de ancho fijo con el texto completo en el título y en la lectura. Punto 8: criterio de estado por etapa de B1 a B6. Punto 9: prueba nueva BS.64. Punto 10: el orden de la primera línea que queda de cada par. El detalle está en las subsecciones "Pantallas de las etapas" y "El Control". |
+| ¿Cómo se resuelven el punto 19 y los mensajes? | **CD275.** Trece mensajes nuevos, marcados "[redacción de Mtx]", con su título, su texto y su lugar, en la subsección "Mensajes nuevos". Los textos son del juez y el estudiante los revisa ahí. Los mensajes que ya tienen texto fijado (los del libro y los de la Elaboration I) no se repiten. |
+| ¿Cómo se resuelven los puntos 23 y 27 a 29? | **CD276.** Punto 23: un solo borrador del Control en la Vista. Punto 27: dos pestañas en la sección de PE, cuya selección no se guarda. Punto 28: los primeros 70 finales de la lista se ofrecen, los demás se avisan. Punto 29: la Vista pasa el texto al Validador y al Motor solo llega el número interpretado. El detalle está en las subsecciones "El Control" y "Navegación, tope de finales y números escritos". |
+| ¿Qué se corrige y qué se sincroniza en el commit B? | **CD277.** Dos correcciones a la corrida anterior (subsección "Correcciones a la corrida anterior") y trece sustituciones exactas, listadas en la subsección "Sincronización del commit B". Razón: es el patrón de CD20 y CD21 de la Parte A. |
+| ¿Cambian las pruebas? | **CD278.** BS.1 a BS.63 no cambian. Se agrega BS.64, que queda en el escenario BS-8, y el escenario pasa a cubrir BS.52, BS.53 y BS.64; el resumen de cobertura de la Elaboration II no se edita (es historia, y rige esta sección). X.94 y X.96 de `tests/elaboration1.test.js` siguen para la Construction II (CD270). |
+| ¿Qué queda fuera de esta fase? | **CD279.** Para la Construction II: la geometría fina del gráfico (punto 18), el orden de los bloques de implementación (punto 21) y las celdas del Excel (punto 22). PB1 a PB36 siguen abiertos para el profesor y se cubren con textos por analogía, como hizo la Parte A. |
+| ¿Cuándo se publica? | **CD280.** Un solo push al cerrar esta corrida, con los siete commits locales de la Parte B (e1091db, 805ae66, a9e3e6a, 222036a, a934cf5 y los dos de esta corrida). Antes, el juez compara el `git rev-parse HEAD` y el `git ls-remote origin refs/heads/master` del estudiante, escribe el refspec explícito y el estudiante lo ejecuta; el constructor nunca hace push. Razón: la aplicación no cambia, de modo que el push solo publica documentación. |
+
+### 2. Esqueleto del proyecto
+
+No hay un bloque de código nuevo. Se extendió el esqueleto de la Construction I del Módulo 1 (arriba, en este documento) agregando solo estos stubs, en el lugar de cada componente que corresponde y con la convención de nombres ya usada. Cada cuerpo queda vacío con el marcador "// Construction II/III". Son 30 stubs, más un comentario en `Persistencia.cargar`. La edición solo agrega líneas; las únicas líneas existentes que cambian son los cierres de `calcularEstadoFinal` y de `dibujarSemaforo`, que ganan una coma porque dejan de ser el último método de su objeto.
+
+| Dónde en el esqueleto | Stub nuevo | Tipo |
+|---|---|---|
+| Después de `umbralPorDefecto` y antes de `erroresAE` | `normalizarTexto(texto)`, `decimalDosCifras(numero)`, `fechaDeHoy(ahora)`, `tomarId(contador)` y `descartarSinUso(tablero)` | Ayudantes compartidos de la Parte B (funciones sueltas, CD266): `normalizarTexto` y `decimalDosCifras` los usan el Validador y el Motor de Cálculo; `fechaDeHoy`, solo la Vista; `tomarId`, el Motor de Cálculo y la Vista; `descartarSinUso`, el Motor de Cálculo |
+| `MotorCalculo`, después de `calcularEstadoFinal` | `resolverFinales(finales, perspectivas, seguimientos)`, `armarMapa(finalesVisibles, perspectivas, grupos, relaciones)`, `resolverLinea(piezas, tablero)`, `resolverCambioDeElemento(linea, campo, texto, tablero)`, `consolidarTablero(lineas, elementos, finalesVisibles)`, `resolverPeriodos(pares, accion, datos)`, `resolverPeriodoActual(pares, accion, valor)`, `armarControl(tablero, periodos, filtro)`, `calcularColorMeta(tipo, precaucion, meta, ideal, resultado)`, `textoPeligro(tipo, precaucion)`, `armarSerie(par, desde, hasta)` y `calcularDescarte(estado, accion)` | Métodos públicos, ya definidos en el diagrama de clases de la Elaboration II (nombres y firmas definitivos por CD265) |
+| `MotorGraficos`, después de `dibujarSemaforo` | `dibujarMapa(lectura)` y `dibujarGrafico(serie, forma)` | Métodos públicos, ya definidos en el diagrama de clases; devuelven el nodo SVG (CD267) |
+| `Persistencia.cargar` | Solo un comentario: devolver `peVacio()` con la Parte B vacía si el estado guardado no trae `datos.PE.parteB` o la trae dañada, sin tocar la Parte A; normalizar `etapaActiva` a un entero de 1 a 6, corregir `siguienteId` y llevar a `null` los períodos actuales fuera de rango, sin cambio de versión | Comentario |
+| Antes de `Vista`, después de `quitarElemento` | `formularioPerspectivas`, `hojaObjetivosBSC`, `formularioMapa`, `pantallaTablero`, `formularioFicha`, `pantallaMetas`, `pantallaControl`, `pantallaGrafico`, `pantallaComparar`, `estadoEtapasPB` y `recorridoPB`, con los parámetros de CD273 | Auxiliares privadas de la Vista |
+
+Lo que no cambia en el esqueleto: los seis objetos y sus firmas públicas ya están en el diagrama de clases, y los stubs de los doce métodos del Motor de Cálculo y de los dos del Motor de Gráficos las copian sin ninguna diferencia, salvo que el parámetro "finales visibles" del diagrama, que no es un identificador válido, se escribe `finalesVisibles`; la prueba X.1 compara los nombres de los métodos y el número de parámetros, no los nombres de los parámetros. `Validador`, `Vista` y `Exportador` no suman ningún método público. Las auxiliares de la Vista y los ayudantes compartidos son funciones sueltas del script, igual que `formularioAE` y `quitarElemento`: no son métodos de los objetos y no modifican sus firmas. Los comentarios de los stubs del Motor de Cálculo remiten a la subsección "Formas de los resultados" de la corrida anterior, cuya tabla dice qué campos tiene cada resultado. La ampliación de `validarEntrada` y de `listarAdvertencias` (CD269) no lleva stub porque no cambia sus firmas.
+
+### Correcciones a la corrida anterior
+
+Dos textos de la corrida anterior estaban equivocados. Se corrigen en el commit B, y esta subsección deja rastro de qué se cambió y por qué (CD277).
+
+1. **Los colores del semáforo son cuatro.** La fila de `calcularColorMeta` de la tabla de "Formas de los resultados" decía que `color` es `"rojo"`, `"amarillo"`, `"verde"` o `null`, y el párrafo siguiente decía que el texto que ve el estudiante es "Rojo", "Amarillo" o "Verde" y lo dejaba [VERIFICAR] contra la tabla de BS.54. EB19 define cuatro condiciones: Rojo, Amarillo, Verde y Azul; EDB8 (d) los nombra los cuatro y las pruebas BS.41, BS.42, BS.43, BS.45 y BS.49 usan Azul (BS.54 muestra solo tres porque ninguno de sus períodos es Azul). Debe decir `"rojo"`, `"amarillo"`, `"verde"`, `"azul"` o `null`, y los nombres que ve el estudiante son los cuatro. Fue un error del juez, que redactó la fila sin releer EB19. La fila de `armarSerie` ya tiene `color` y `nombreColor` sin listar los valores, de modo que no cambia.
+2. **Quién agrega el par nuevo.** La tabla de campos de "Forma del estado guardado" decía que "la Vista guarda el par que `resolverLinea` o `resolverCambioDeElemento` informan como nuevo", pero la fila de `resolverLinea` de la tabla de resultados dice que el tablero que devuelve ya trae el par nuevo, y la precisión 6 de la corrida anterior dice que quien arma el estado nuevo es el Motor de Cálculo. Rige la segunda: el par nuevo, con `periodos` vacía y `actual` en `null`, viene dentro del tablero que devuelven `resolverLinea` y `resolverCambioDeElemento`, y la Vista solo guarda ese tablero. Se corrige la fila de la tabla de campos en el commit B.
+
+Ninguna de las dos correcciones cambia una decisión: cambian lo que dicen dos textos, y por eso se registran.
+
+### Sincronización del commit B
+
+Son trece sustituciones exactas, cada una de un texto que aparece una vez en el documento después del commit A (el constructor lo comprueba con `split` y no con expresiones regulares). Las marcas "[ACTUALIZADO en la Construction I de la Parte B]" y "[CORREGIDO en la corrida 2]" no cambian ninguna decisión de las secciones anteriores: dicen que algo se resolvió o se corrigió después y dónde. La tabla tiene once filas y trece sustituciones, porque la fila 11 agrupa tres.
+
+| N | Dónde | Qué cambia |
+|---|---|---|
+| 1 | Línea 3 de este documento | La frase final ("y once escenarios. Los cuatro commits de esas dos fases ... de la Parte B.") se reemplaza por una que registra el cierre de la Construction I en dos corridas, con las decisiones CD247 a CD280, la prueba BS.64 y los siete commits locales de las tres fases |
+| 2 | Nota del diagrama de clases del Módulo 1 | "provisionales hasta la Construction I de esa parte [VERIFICAR]" pasa a "eran provisionales ... [ACTUALIZADO: son definitivos por CD265]" |
+| 3 | Elaboration II, primera corrida, fila "Motor de Cálculo" de la tabla de componentes | Después de "con nombres provisionales" se agrega la marca: definitivos por CD265 |
+| 4 | Elaboration II, segunda corrida, EDB10 | Igual: la marca después de "con nombres provisionales" |
+| 5 | Elaboration II, primera corrida, introducción de los puntos 1 a 14 | La marca: resueltos los puntos 1 a 5 y 11 a 14 en la primera corrida de la Construction I y los puntos 6 a 10 en la segunda |
+| 6 | Elaboration II, segunda corrida, introducción de los puntos 15 a 26 | La marca: resueltos 15 a 17, 20, 24, 25 y 26 en la primera corrida, y 19 y 23 en la segunda; quedan 18, 21 y 22 |
+| 7 | Elaboration II, segunda corrida, paso 7 del protocolo de medición | Tras "(se espera que no, EDB4)", la marca: el máximo de diseño cabe salvo con PI en su máximo teórico |
+| 8 | Elaboration II, primera corrida, EDB4 | Tras "ni siquiera compactando", la misma marca |
+| 9 | Construction I, primera corrida, fila de `calcularColorMeta` | Se agrega `"azul"` al valor de `color` (corrección 1) |
+| 10 | Construction I, primera corrida, párrafo de los nombres de los colores | Se agrega Azul a los dos grupos de nombres y se quita la marca de verificación contra BS.54 (corrección 1) |
+| 11 | Construction I, primera corrida: fila `pares` de la tabla de campos, "Estado de la fase" y cierre de "Puntos de esta corrida" | Tres sustituciones: la fila dice que el par nuevo viene dentro del tablero (corrección 2), y las otras dos registran que la corrida 2 hizo lo que faltaba y resolvió los puntos 6 a 10, 19, 23 y 27 a 29 |
+
+El prompt de la corrida trae las sustituciones en un archivo de edición con el mismo formato que las de la Elaboration II (un arreglo de objetos con las claves "old" y "new"), y el constructor las aplica con un script de node que comprueba antes que cada "old" aparece una vez.
+
+### Pantallas de las etapas
+
+Esta subsección resuelve los puntos 6, 7 y 8 de la Elaboration II. Fija qué ve el estudiante y qué decide cada auxiliar de la Vista de CD273, sin medidas de píxeles definitivas (CD279): esas se ajustan en la Construction II con el dibujo delante.
+
+**Punto 6, puntos de conexión (CD274).** En el formulario de la relación de B3, cada extremo (causa y efecto) tiene dos listas desplegables: la primera elige el objetivo o el grupo, con las opciones que entrega `armarMapa` en `elementos` (EB7), y la segunda, que aparece al elegir, elige el punto de conexión. Las opciones son el número seguido de su nombre, en el orden de EDB7. Para un objetivo: "1 Arriba", "2 Esquina superior derecha", "3 Derecha", "4 Esquina inferior derecha", "5 Abajo", "6 Esquina inferior izquierda", "7 Izquierda" y "8 Esquina superior izquierda". Para un grupo: "1 Arriba", "2 Derecha", "3 Abajo" y "4 Izquierda". No hay un esquema de la caja ni una vista previa: el nombre dice dónde está el punto, y la lectura en texto de la relación (EB7) repite el número elegido ("punto 3"). Razón: EDB7 fija la numeración propia de Mtx y deja la presentación; una lista con nombre funciona con teclado y con lector de pantalla sin un dibujo adicional,. Cómo numera el libro los puntos sigue sin determinarse [VERIFICAR], como dice EDB7.
+
+**Punto 7, maquetación del mapa (CD274).** `dibujarMapa(lectura)` devuelve un nodo SVG con estas reglas, cuyas medidas son indicativas:
+
+| Elemento | Regla |
+|---|---|
+| Bandas | Una por perspectiva, apiladas de arriba abajo en el orden de las perspectivas, cada una a todo el ancho del dibujo y con su nombre (o "Perspectiva n") en el borde superior izquierdo. Una banda sin objetivos ni grupos se dibuja con su nombre y una altura mínima |
+| Cajas | De ancho fijo (indicativo: 168), con el texto en hasta tres líneas, cortado con puntos suspensivos si no cabe, y alto mínimo indicativo de 56. Los grupos y los objetivos se distinguen por la forma del borde y por una marca de texto ("Grupo" u "Objetivo"), no solo por el color |
+| Acomodo | De izquierda a derecha, con separación indicativa de 16, y pasan a otra fila cuando la banda no tiene más ancho (EDB7). Con 70 objetivos en una banda, la banda crece en alto; no hay un máximo de filas |
+| Desplazamiento | El dibujo se desplaza en vertical con la página. Si la pantalla es más angosta que el ancho mínimo del dibujo (indicativo: 720), el dibujo se desplaza también en horizontal, y no se reduce ni se amplía con un zoom |
+| Flechas | Una por relación que se ve, de la causa al efecto y entre los puntos elegidos; una relación con un extremo oculto no se dibuja (`ocultas`, EB8) |
+| Accesibilidad | El SVG lleva `role="img"` y un `<title>` general; cada caja lleva su texto completo en un `<title>`, de modo que el texto cortado se lee entero; y la lectura en texto (EB7) está siempre visible debajo del dibujo, con las mismas cajas y las mismas relaciones |
+
+Razón: la regla de EDB7 (dibujar desde la lectura) deja la geometría, y la maquetación por bandas de ancho completo es la más simple que cumple "una banda por perspectiva" con hasta 70 objetivos sin reordenar a mano ni arrastrar (DB2). Las medidas finales las fija la Construction II al ver el dibujo con 70 objetivos (punto 30).
+
+**Punto 8, estado de cada etapa (CD274).** `estadoEtapasPB(estado)` devuelve, por cada etapa B1 a B6, uno de tres estados: "vacía", "con datos" o "con avisos". El estado se escribe con su palabra junto al nombre de la etapa, de modo que el color no es lo único que lo distingue (EDB8 (d)). Ninguna etapa se bloquea (EDB8 (a)). Cuando una etapa cumple las condiciones de dos estados, rige el primero de esta lista: con avisos, con datos, vacía, que es la misma precedencia de CD8 de la Parte A. "Tiene texto" quiere decir que pasa `tieneDescripcion`, la regla de la Construction I del Módulo 4 que reutiliza la Parte A. La tabla dice qué cuenta en cada etapa:
+
+| Etapa | Con datos cuando | Con avisos cuando |
+|---|---|---|
+| B1 Perspectivas | Al menos una perspectiva tiene texto (con descripción) | `listarAdvertencias("perspectivas", ...)` devuelve alguna (texto vacío, texto repetido) |
+| B2 Objetivos BSC | Al menos un final de la Parte A tiene perspectiva | Hay datos huérfanos (BS.11), finales sin identificador (`sinId`) o más de 70 finales, o `listarAdvertencias("objetivosBSC", ...)` devuelve alguna |
+| B3 Mapa | Hay al menos un grupo o una relación | Hay relaciones ocultas (`ocultas` de `armarMapa`) o `listarAdvertencias("mapa", ...)` devuelve alguna |
+| B4 Tablero | Hay al menos una línea | `listarAdvertencias("tablero", ...)` devuelve alguna |
+| B5 Metas | Algún par tiene al menos un período | `listarAdvertencias("metas", ...)` devuelve alguna (por ejemplo, una meta por debajo de la línea base, BS.31) |
+| B6 Control y Gráficos | `armarControl` devuelve al menos una fila | `listarAdvertencias("control", ...)` o `listarAdvertencias("grafico", ...)` devuelve alguna (umbrales fuera de orden, datos faltantes, Desde mayor que Hasta) |
+
+`recorridoPB(estados, etapaActiva)` dibuja el recorrido con lo que devuelve `estadoEtapasPB` y marca la etapa activa con texto ("etapa actual") y no solo con un color. La etapa activa es la guardada en `parteB.etapaActiva` (CD259). Razón: EDB8 pide el estado visible y ninguna prueba lo define; un criterio por etapa, con una precedencia fija, es el más corto que se puede comprobar con una prueba, y reutiliza lo que el Validador y el Motor de Cálculo ya devuelven, sin un cálculo nuevo (primer principio de la Elaboration II).
+
+### El Control
+
+Esta subsección resuelve los puntos 10 y 23 de la Elaboration II.
+
+**Punto 10, orden de las filas (CD274).** Una fila por par de líneas que se ven (EB16), en el orden de la primera línea de cada par que sigue en el tablero. Si se elimina la primera línea de un par que tiene otras líneas, el par pasa a ocupar el lugar de su primera línea restante, y las demás filas conservan su orden relativo. Los pares con todas sus líneas ocultas no tienen fila (BS.53). `consolidarTablero` ya entrega `pares` en ese orden (tabla de "Formas de los resultados") y `armarControl` lo conserva. Razón: es la lectura natural de EB16 cuando falta la primera línea; sigue [VERIFICAR, PB15] porque el libro no se pudo determinar.
+
+**Punto 23, valores sin guardar (CD276).** La Vista conserva un solo borrador del Control, en una variable propia que no es parte del estado de la aplicación ni de `datos`:
+
+```
+borradorControl = { objetivo, indicador, periodo, precaucion, ideal, resultado }
+```
+
+`objetivo` e `indicador` son los identificadores del par (EB13), `periodo` es el período actual de la fila y los otros tres son números o `null`. Solo hay un borrador a la vez, el de la fila que el estudiante está editando. Se descarta, sin avisar, cuando el estudiante cambia de período, de fila, de filtro o de hoja (EB18), cuando pulsa "Borrar escalas" (EB21), cuando "Guardar" termina con "Aceptar", y al recargar la página (BS.62). Con "Cancelar" en la elección de fecha no se descarta (BS.47). Nunca se entrega a `Persistencia`: `guardarEstado` guarda solo lo que está en `datos`, así que lo escrito y no guardado no llega al almacenamiento aunque otra acción lo dispare. Mientras existe el borrador, el color y el Peligro de esa fila se calculan con sus valores (`calcularColorMeta` y `textoPeligro`) y no con los guardados; el resto de las filas usa lo guardado. Un texto no numérico no entra al borrador: se rechaza con el mensaje 10 de "Mensajes nuevos" y el campo vuelve al valor anterior (EB18). Razón: EB18 dice que lo no guardado se pierde al cambiar y no dice dónde vive hasta entonces; una variable única de la Vista evita una segunda ruta de guardado (punto 13 de la Elaboration II) y hace verificable que no se guarda solo.
+
+### Navegación, tope de finales y números escritos
+
+**Punto 27, navegación entre las dos partes (CD276).** La sección de PE tiene dos pestañas, "Parte A, Plan Estratégico (11 etapas)" y "Parte B, Balanced Scorecard (6 etapas)", y cada una muestra su propio recorrido de etapas (el de la Parte A, que ya define CD8 de su Construction I, y `recorridoPB` para la B). La pestaña activa se marca con texto ("pestaña activa") y no solo con un color. La pestaña activa es un estado de la Vista que no se guarda: al abrir la sección o recargar, se abre la Parte A. Cada parte conserva su propia `etapaActiva` guardada (CD259), así que al volver a una pestaña el estudiante encuentra la etapa donde la dejó. Razón: la Parte A y la Parte B tienen etapas distintas y estados distintos, de modo que un solo recorrido de 17 etapas mezclaría dos conjuntos con reglas propias; dos pestañas evitan eso sin una pantalla de selección previa, y no guardar la pestaña activa mantiene el estado guardado de la Parte B en lo que CD259 ya fijó.
+
+**Punto 28, más de 70 finales (CD276).** La Vista pasa a `resolverFinales` la lista completa de la Parte A, de modo que un final posterior al número 70 no se cuente como huérfano ni pierda su seguimiento. Antes de pedir `armarMapa`, `consolidarTablero` y `armarControl`, recorta `filas` a las 70 primeras por posición en la lista de la Parte A y toma de ellas las visibles. La hoja de B2 muestra todos los finales: los 70 primeros con su selector de perspectiva y los demás sin selector, con la marca "Fuera del máximo de 70" y el aviso de arriba (mensaje 9). No se descarta ningún dato: si un final posterior al 70 tenía un seguimiento, este se conserva y vuelve a verse cuando deje de estar después del 70. Razón: CD219 pone el máximo de 70 en la Parte B y la Parte A no recorta (contrato con la Parte A); el recorte en la Vista deja a `resolverFinales` con la lista entera y evita datos huérfanos falsos. Ninguna prueba BS fija este comportamiento: lo prueba la Construction II (punto 32).
+
+**Punto 29, números escritos (CD276).** La Vista pasa a `Validador.validarEntrada` el texto tal como se escribió, y solo si el Validador lo acepta entrega al Motor de Cálculo el número ya interpretado. `resolverPeriodos` recibe números y no interpreta texto. La regla de interpretación es la de EB18 y EB14: un número decimal con punto, positivo, negativo o cero, sin separador de miles; "80.5" y "-5" se aceptan, y "80,5", "abc" y "7x" se rechazan con el mismo mensaje (10). El campo vacío significa "sin valor" y no un rechazo. Cómo trata la Parte A los números con coma [VERIFICAR contra el comportamiento de la Parte A, que lee la Construction II]: si la Parte A acepta "80,5", esta regla se revisa en un solo lugar, el Validador, sin cambiar el Motor. Razón: el Validador es el único lugar donde el texto se interpreta (CD269), y entregar números al Motor mantiene sus funciones puras y comprobables sin texto.
+
+### Mensajes nuevos
+
+Resuelve el punto 19 (CD275). Son los avisos, advertencias y notas de la Parte B que no tienen texto del libro. Los redacta el juez y el estudiante los revisa aquí. Los textos de las filas 2 (en su variante creciente) y 8 los fijan las pruebas BS.31, BS.20 y BS.52 y se comparan tal cual; los demás son [redacción de Mtx] y las pruebas comparan su contenido y su lugar, no la palabra exacta. Los textos del libro y los de la Elaboration I no se repiten aquí. Todos se muestran con el texto en pantalla y nunca como un color solo. Ninguno es una confirmación de borrado: las confirmaciones tienen siempre "No" por defecto (EB21).
+
+| N | Cuándo aparece | Título | Texto | Lugar |
+|---|---|---|---|---|
+| 1 | El estudiante escribe en Metas una meta que no cumple la línea base: menor que ella en un indicador creciente o mayor que ella en uno decreciente (BS.30) | Meta no válida | Creciente: "La meta no puede ser menor que la línea base (70.00)." Decreciente: "La meta no puede ser mayor que la línea base (20.00)." El número es la línea base del indicador con dos decimales (EB14) | Aviso junto al campo de la meta; el campo conserva el valor anterior y el período queda sin meta si no tenía |
+| 2 | Una meta ya guardada deja de cumplir la línea base porque cambió el tipo o la línea base (BS.31) | Sin título (marca) | Creciente: "por debajo de la línea base". Decreciente: "por encima de la línea base" (solo el primero lo fija BS.31). En la fila del Control: "Hay metas que no cumplen la línea base." | Marca junto a la meta en Metas, y una advertencia en la fila del Control. Desaparece cuando la meta se corrige o la ficha vuelve a cumplirla (EB15) |
+| 3 | Los umbrales de una fila no están en orden, con precaución, meta e ideal escritos (BS.43 y BS.49): creciente cuando no se cumple precaución <= meta <= ideal, decreciente cuando no se cumple precaución >= meta >= ideal | Sin título (advertencia) | "Los umbrales no están en orden. El color se calcula igual, pero revise la precaución, la meta y el ideal." | Advertencia en la fila del Control, junto al Peligro, y en el cuadro del gráfico del indicador. No bloquea nada |
+| 4 | Falta la precaución, la meta, el ideal o el resultado de la fila, y por eso no hay color (BS.44) | Sin título (aviso) | "Faltan datos para el semáforo (precaución, meta, ideal o resultado). No se muestra ningún color." | Aviso en la fila del Control y en la tabla del gráfico del período afectado |
+| 5 | El rango del gráfico o de un cuadro de Comparar tiene Desde mayor que Hasta (BS.56, PB25) | Rango de períodos | "El período inicial no puede ser mayor que el final." | Aviso sobre el gráfico, que no se dibuja, y sobre el cuadro afectado de Comparar |
+| 6 | Un cuadro de Comparar tiene un indicador sin períodos (BS.60) | Sin título (nota) | "Este indicador no tiene períodos. Defina sus metas en la hoja de Metas." | Nota dentro del cuadro vacío |
+| 7 | Un final de la Parte A llega sin identificador (`sinId`, CD261) | Sin título (aviso) | "Este objetivo no tiene identificador en la Parte A y no se puede seguir en la Parte B. Revise la Parte A." | Aviso en su fila de B2, sin selector de perspectiva |
+| 8 | Una acción deja un par sin líneas con períodos, o "Borrar todo", "Quitar datos huérfanos" o un cambio de objetivo descartan pares con períodos (BS.20, BS.22, BS.52 y BS.53) | Los de la confirmación de la acción | Plural: "Se borrarán también 3 períodos con sus metas y resultados". Singular: "Se borrará también 1 período con su meta y sus resultados". El número es el de `cuentas.periodos` de `calcularDescarte` o de `resolverCambioDeElemento` | Segunda línea de la confirmación de la acción; "No" por defecto |
+| 9 | La Parte A tiene más de 70 finales (punto 28) | Máximo de objetivos | "La Parte A tiene más de 70 objetivos finales. La Parte B muestra los primeros 70; los demás aparecen aquí con la marca 'Fuera del máximo de 70' y no se pueden asignar a una perspectiva." | Aviso arriba de B2, y la marca en cada fila fuera del máximo |
+| 10 | El estudiante escribe en Control o en Metas un texto que no es un número decimal con punto (BS.44, punto 29) | Número no válido | "Escriba un número con punto decimal, por ejemplo 80.5." | Aviso junto al campo; el campo conserva el valor anterior |
+| 11 | La elección de fecha del Control recibe una fecha que no es real o está fuera de 01/01/1900 a 31/12/2100 (BS.48, PB26) | Fecha no válida | "Escriba una fecha real entre 01/01/1900 y 31/12/2100." | Aviso dentro de la elección de fecha, que sigue abierta |
+| 12 | La línea base de la ficha del indicador no es un número mayor o igual que -9999 (BS.24) | Línea base no válida | "La línea base debe ser un número mayor o igual que -9999." | Aviso junto al campo; conserva el valor anterior |
+| 13 | La fecha de la línea base no es una fecha real desde 01/01/1900 (BS.24) | Fecha no válida | "La fecha de la línea base debe ser una fecha real desde 01/01/1900." | Aviso junto al campo; conserva el valor anterior |
+
+No hay un mensaje nuevo para la capacidad: el rechazo de "+" al llegar a 365 períodos usa el texto del libro "Número máximo de Periodos" (BS.32), y no hay tope propio que avisar (CD262 y CD263). Los textos 1, 5 y 8 dependen del tipo, del rango y de la cuenta, y la Vista los arma con los datos que le entrega el Motor de Cálculo o el Validador, sin guardar ningún texto en el estado. Razón: BS.30, BS.31, BS.43, BS.44, BS.48, BS.52, BS.56 y BS.60 los marcan [redacción de Mtx] y exigen que la Construction I los fije una vez; fijarlos aquí evita que el constructor de la Construction II los invente cada uno por su lado.
+
+### Prueba nueva BS.64
+
+Resuelve el punto 9 (CD274 y CD278). La prueba confirma, con el estado S5, la precisión 4 de la primera corrida de la Elaboration II: las listas de indicadores, inductores e iniciativas ofrecen todo elemento que existe, y una línea oculta sigue usando sus elementos. La numeración continúa la de la Elaboration I (BS.63). Se agrega a esta sección y no a las de la Elaboration I, y BS.1 a BS.63 no cambian (CD278). Tiene el mismo formato que las demás, y queda asignada al escenario BS-8.
+
+**Prueba BS.64: Las listas de elementos y las líneas ocultas**
+
+- Dado el estado base S5
+- Cuando el estudiante quita la perspectiva del Final 2 en la hoja de objetivos del BSC (BS.53)
+- Entonces el tablero muestra 2 líneas (C y D), y la lista de objetivos del tablero ofrece 4 objetivos, en el orden de la lista de la Parte A: "Aumentar la participación de mercado", "Fortalecer la liquidez de la institución", "Formación de calidad" y "Excelencia académica". "Mejorar la satisfacción de los clientes" no aparece.
+- Cuando despliega las listas de indicadores, de inductores y de iniciativas del tablero y de las tres fichas
+- Entonces ofrecen todo elemento que existe: 4 indicadores ("Satisfacción de clientes", "Reclamos por mes", "Participación de mercado" e "Índice de liquidez"), 3 inductores ("Atención postventa", "Campañas de captación" y "Gestión de caja") y 3 iniciativas ("Programa de fidelización", "Plan comercial 2027" y "Política de tesorería"), aunque "Satisfacción de clientes", "Reclamos por mes", "Atención postventa" y "Programa de fidelización" solo los usan las líneas A y B, que están ocultas.
+- Cuando hace doble clic en la iniciativa de la línea D, elige "Programa de fidelización" y acepta (BS.19)
+- Entonces la línea D pasa a "Programa de fidelización". "Política de tesorería" solo la usaba la línea D, así que se descarta con su ficha, y las listas ofrecen 2 iniciativas.
+- Cuando vuelve a hacer doble clic en la iniciativa de la línea D, elige "Plan comercial 2027" y acepta
+- Entonces la línea D pasa a "Plan comercial 2027". Ninguna línea que se ve usa ya "Programa de fidelización", pero sí las líneas A y B, que están ocultas: no se descarta, conserva su ficha y las listas siguen ofreciéndola, con 2 iniciativas.
+- Cuando en la Parte A el Final 2 deja de ser final y el estudiante pulsa "Quitar datos huérfanos" y confirma (BS.11)
+- Entonces la confirmación agrega la cuenta de períodos que se descartan, 6 [redacción de Mtx]. Al confirmar, se quitan las líneas A y B, y con ellas se descartan, con sus fichas, "Satisfacción de clientes", "Reclamos por mes", "Atención postventa" y "Programa de fidelización", porque ninguna línea más los usa. Las listas ofrecen 2 indicadores ("Participación de mercado" e "Índice de liquidez"), 2 inductores ("Campañas de captación" y "Gestión de caja") y 1 iniciativa ("Plan comercial 2027").
+- Reglas:
+  - (i) Ocultar es una propiedad del objetivo y no del elemento: un elemento que usa una línea oculta se ofrece y no se descarta.
+  - (ii) Las listas de objetivos, en cambio, ofrecen solo los objetivos que se ven (BS.13 y BS.20 (i)).
+  - (iii) Un elemento que solo usan líneas ocultas se descarta, con su ficha, cuando "Quitar datos huérfanos" quita esas líneas.
+- Estado de BS.64: ninguno que otra prueba use.
+
+La relación de la prueba con los componentes, en el formato de la tabla de cobertura de la Elaboration II:
+
+| Prueba | Escenarios | Llama a | Otros componentes que intervienen |
+|---|---|---|---|
+| BS.64 | BS-8; en parte BS-4 | `resolverFinales`, `consolidarTablero`, `resolverCambioDeElemento` y `calcularDescarte` | Vista (confirmación) y Persistencia |
+
+El escenario BS-8 pasa a cubrir BS.52, BS.53 y BS.64, y en parte BS.11, BS.19, BS.20, BS.21 y BS.22 (la fila de BS-8 de la Elaboration II no se edita: queda como historia y rige esta sección). Con BS.64 son 64 pruebas: 63 con escenario propio (BS.1 a BS.62 y BS.64) y la BS.63, que sigue sin escenario propio y cruza el tablero, la propagación y los gráficos. La suite de la aplicación no cambia con esta prueba (CD278): su transcripción a `tests` es de la Construction II.
+
+### Resumen de esta corrida
+
+| Elemento | Contenido |
+|---|---|
+| Decisiones | CD271 a CD280 |
+| Esqueleto | 30 stubs más un comentario en `Persistencia.cargar`; 5 funciones sueltas, 12 métodos del Motor de Cálculo, 2 del Motor de Gráficos y 11 auxiliares de la Vista |
+| Correcciones | Los colores del semáforo son cuatro (con Azul) y el par nuevo viene dentro del tablero que devuelven `resolverLinea` y `resolverCambioDeElemento` |
+| Puntos resueltos | 6 a 10, 19, 23 y 27 a 29 |
+| Mensajes nuevos | 13, con título, texto y lugar |
+| Pruebas | BS.64 agregada; BS.1 a BS.63 sin cambio |
+| Puntos nuevos | 30 a 33, para la Construction II |
+
+### Puntos de esta corrida
+
+Puntos de diseño [VERIFICAR] que quedan para la Construction II, cada uno con su razón. Continúan la numeración de los de la primera corrida (27 a 29).
+
+30. **Medidas del dibujo del mapa.** Ancho y alto de las cajas, separación, ancho mínimo del dibujo, grosor y forma de las flechas, y qué pasa con una banda de 70 objetivos. Razón: las cifras de "Punto 7" son indicativas y solo se comprueban viendo el dibujo con 70 objetivos.
+31. **Cómo trata la Parte A los números con coma.** Si la Parte A acepta "80,5" y la Parte B debe aceptarlo también. Razón: el punto 29 deja la regla en el Validador y la marca [VERIFICAR] hasta que el constructor lea el código de la Parte A.
+32. **Prueba de más de 70 finales.** Cómo se prueba el recorte a 70 y que un final posterior al 70 no se cuenta como huérfano. Razón: ninguna prueba BS fija el comportamiento (punto 28).
+33. **Teclado y foco de las pestañas y del recorrido.** Orden de foco, teclas y texto de lector de pantalla de las dos pestañas, del recorrido de seis etapas y de las listas de puntos de conexión. Razón: el punto 27 fija qué se ve y no cómo se opera con teclado.
+
+Siguen para la Construction II los puntos 18, 21 y 22 de la Elaboration II, y los puntos 30 a 33. Siguen abiertos para el profesor los puntos PB1 a PB36; esta fase no agrega ninguno. Puntos de desarrollo de la Inception: pB6 queda cerrado con CD262, CD263 y la medición de la primera corrida, con la salvedad de la medición con el estado real en la Construction II; no queda ningún otro punto de desarrollo abierto en esta fase.
+
+### Estado de la fase
+
+Con esta corrida la Construction I de la Parte B queda cerrada. Están las decisiones CD247 a CD280, la forma del estado guardado, los 14 métodos con la forma de lo que devuelven, la política de capacidad y su medición, los 30 stubs del esqueleto, la resolución de los puntos 1 a 17, 19, 20 y 23 a 29 (los puntos 18, 21 y 22 quedan para la Construction II), los 13 mensajes nuevos y la prueba BS.64. Siguen la Construction II y la Transition de la Parte B. No se modificó `index.html` ni `tests`. La prueba X.1 sigue en rojo, con 316 de 317 pruebas verdes, porque los 14 métodos del diagrama de clases no están en `index.html`; vuelve a verde en la Construction II. Esta sección no tiene bloques mermaid.
+
+Estado de la publicación, según el juez: los cinco commits locales de la Parte B anteriores a esta corrida (e1091db, 805ae66, a9e3e6a, 222036a y a934cf5) y los dos de esta corrida no están publicados, y `origin/master` apuntaba a c785f1d en la última comprobación del juez de esta sesión. El juez publica los siete commits en un solo push al cerrar la corrida (CD280).
