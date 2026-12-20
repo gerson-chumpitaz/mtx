@@ -15599,7 +15599,7 @@ Las cifras de esta sección las midió el juez en un Chromium 158.0.8127.88 cont
 
 Otras mediciones, en el mismo Chromium:
 
-- **Capacidad.** D-PE2 es el máximo de elementos de la Parte A y ocupa 82 374 caracteres; con 500 letras en cada descripción y cada texto ocupa 218 406. El navegador dejó de aceptar datos cerca de los 5,2 millones de caracteres en la medición de PI, de modo que la Parte A en su máximo ocupa entre el 1,6 % y el 4,2 % de ese límite. La suma con los datos de los demás módulos, que comparten la clave `mtx.estado`, y el aviso de guardado fallido con la Parte A, se miden en el tercer bloque (CD172). [VERIFICAR] el límite de 5,2 millones se midió en otro navegador y en otro bloque.
+- **Capacidad.** D-PE2 es el máximo de elementos de la Parte A y ocupa 82 374 caracteres; con 500 letras en cada descripción y cada texto ocupa 218 406. El navegador dejó de aceptar datos cerca de los 5,2 millones de caracteres en la medición de PI, de modo que la Parte A en su máximo ocupa entre el 1,6 % y el 4,2 % de ese límite. La suma con los datos de los demás módulos, que comparten la clave `mtx.estado`, y el aviso de guardado fallido con la Parte A se midieron en el Tercer bloque (CD172 y CD188; sus cifras están en el apartado 3 de ese bloque): el estado de las once matrices con PI y la Parte A en su máximo ocupa el 90,3 % del límite y cabe. [VERIFICAR] el límite de 5,2 millones se midió en Chromium 158 y en Chromium 141; en Edge y en Firefox no se midió.
 - **Exportar el máximo.** `Mtx-PE.xlsx` con D-PE2 tiene la hoja Datos de A1 a AZ645 (50 columnas de votos) y la hoja Resultados de A1 a G368; la hoja final dice "Listo" con 70 objetivos finales y 0 sueltos (CP-261).
 - **Exportar D-PE1.** Datos de A1 a F132 y Resultados de A1 a G91; la hoja final dice "Con avisos" con 5 finales y 1 suelto, y la hoja Resultados lista el aviso de A8 ("Falta la descripción." en el renglón 4).
 
@@ -15624,3 +15624,85 @@ Observaciones al preparar el plan (no se cambió código ni pruebas):
 7. **Firefox.** CP-263 queda como límite conocido: el campo de fecha lo dibuja Firefox a su manera. Si el estudiante no tiene Firefox, el caso se registra "No ejecutado".
 8. **Edge.** CP-262 se infiere de lo medido en Chromium; no se ha comprobado en Edge.
 9. Siguen abiertos los puntos de las fases anteriores de la Parte A, entre ellos el 11 (la Parte B), el 17, el 32 y el 33 (letras (i), (j) y (p) a (z)), el 35 y el 45.
+
+### Tercer bloque: la ejecución del plan por el juez y la medición de la capacidad
+
+Este bloque no escribe ni modifica código de la aplicación ni de las pruebas automáticas. Registra que el juez ejecutó en un navegador los 69 casos del plan de la Parte A que no necesitan a una persona, mide la capacidad del almacenamiento con la Parte A al máximo (CD172) y actualiza una línea del apartado 5 del plan que esa medición dejó desactualizada. Es el tercer paso del plan acordado para la Construction III de la Parte A (cerrar huecos, escribir el plan, ejecutarlo, publicar). El plan sigue sin ser ejecutado por una persona: las casillas "¿Pasó?" quedan en blanco.
+
+#### Decisiones de este bloque (CD185 a CD192)
+
+Las aprobó el estudiante, dueño del proyecto; aquí se registran con su razón y no se discuten.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué ejecuta el juez y sobre qué? | **CD185.** los 69 casos, sobre el commit 646d963 y siguiendo el texto del plan tal como quedó en este documento. Cada texto entre comillas, cada cifra con dos decimales y cada porcentaje de la columna "Resultado esperado" se compara de forma automática con lo que la aplicación muestra en pantalla, en los diálogos y en los archivos exportados. Razón: en el Segundo bloque los casos se escribieron mientras se ejecutaban; ahora se comprueba que el texto publicado dice lo que la aplicación hace. |
+| ¿En qué navegador? | **CD186.** en el mismo Chromium 158.0.8127.88 controlado por Playwright del Segundo bloque, y no en el Chrome del estudiante, porque la extensión de Chrome no estaba conectada a la sesión. CD171 decía "Chrome real"; el Módulo 4 también ejecutó en Chromium con Playwright. Lo que solo se ve con una ventana de Chrome en Windows (el aspecto del selector de calendario y de los diálogos) queda sin comprobar y se registra como límite. |
+| ¿Qué casos quedan para el estudiante? | **CD187.** CP-250 a CP-255 (Excel de escritorio), CP-262 (Edge) y, si el estudiante quiere, CP-263 (Firefox) conservan su casilla en blanco. Sus respuestas Sí o No se registran después, en un commit propio, tal como las reporte y sin completar lo que no diga. Razón: así este bloque no espera a una persona y nada se registra como visto si nadie lo vio. |
+| ¿Cómo se mide la capacidad? | **CD188.** cuatro mediciones: el límite de este Chromium; la Parte A en su máximo de elementos con textos cortos y con textos largos; la suma con PI en su máximo teórico (SC-GEN con MAXIMO) y con las otras nueve matrices que comparten la clave `mtx.estado`; y el aviso de guardado fallido con la Parte A. Razón: la estimación de la Construction I era un cálculo con supuestos y no una medida (punto 28). |
+| ¿Qué pasa si la suma no cabe? | **CD189.** no se cambia nada sin consultar al estudiante (CD172). La suma cabe, de modo que esta decisión no se activó. |
+| ¿Qué pasa con los hallazgos y los puntos [VERIFICAR] del Segundo bloque? | **CD190.** no se corrigen en este bloque: el cursor que se pierde tras un botón, la Parte A dañada que se descarta sin aviso y el guion común en los pesos negativos pasan a la lista consolidada de la Transition. Un cambio de la aplicación sería un commit propio, con su prueba, solo si el estudiante lo pide. Razón: CD166 no permite agregar funciones y esos puntos son decisiones de comportamiento del estudiante. |
+| ¿Cómo entra el texto en este documento? | **CD191.** el juez escribe esta sección como archivo de texto y el constructor la copia al final tal cual, con su SHA-256, su número de líneas y su tamaño en bytes. A diferencia del Segundo bloque, una línea existente cambia: la viñeta "Capacidad" del apartado 5 del plan, que decía que la medición faltaba. Razón: dejar escrita una medición pendiente cuando ya se hizo sería una redacción inexacta. |
+| ¿Cómo se verifica este commit? | **CD192.** con el procedimiento de los commits que solo cambian este documento (CD174): hashes, prefijo, comprobación de la línea reemplazada, escaneos de caracteres y de tablas, suite en copia limpia y reejecución del juez. Si la ejecución hubiera encontrado una falla de la aplicación, iría como commit aparte con su prueba y con el ancla de X.192 reescrita, porque esa ancla fija el SHA-256 de `index.html`. No la hubo. |
+
+#### 1. Cómo se ejecutó
+
+El juez ejecutó los 69 casos de CP-195 a CP-263 en un Chromium 158.0.8127.88 controlado por Playwright (sin ventana visible, contenedor Linux, configuración regional es-PE, zona horaria America/Lima y ventana de 1366 por 768) sobre una copia de `index.html` servida desde un servidor temporal fuera del repositorio. Esa copia es byte a byte la del commit 646d963, porque el Segundo bloque solo cambió este documento. Siguió los pasos de cada fila con eventos reales del DOM (clics, escritura con teclas reales, F5, los diálogos de confirmación, el botón de exportar y scripts de consola). Para cada caso comparó de forma automática, contra la fila tal como está publicada en este documento, cada texto entre comillas y cada cifra con dos decimales de la columna "Resultado esperado" con lo que apareció en pantalla (el texto visible, el valor de los campos y los textos emergentes), en los diálogos y en las celdas de los archivos exportados, que leyó con la librería openpyxl. En total comparó 360 textos entre comillas y 112 cifras con dos decimales; la columna no cita porcentajes.
+
+Los casos CP-250 a CP-255 se ejecutaron en lo que se puede medir fuera de Excel: el contenido del archivo `Mtx-PE.xlsx` (los valores, los rellenos, las negritas, los formatos de número y los anchos). CP-262 y CP-263 se ejecutaron en Chromium y no en Edge ni en Firefox.
+
+#### 2. Resultado
+
+Los 69 casos reproducen el resultado esperado del plan. Todos los textos y todas las cifras aparecieron, no hubo errores de JavaScript, ni excepciones, ni mensajes de error en la consola, y los diálogos de confirmación dijeron lo que el plan cita. Los textos que la comparación automática no encontró son siete y todos tienen una explicación:
+
+1. En CP-236 son tres textos que el caso dice que no deben aparecer ("Renovar los equipos de las aulas", "Atención personalizada" y "Alcance nacional"); no aparecen.
+2. En CP-250 es "Habilitar edición", el botón de la vista protegida de Excel, que no es un texto de la aplicación.
+3. En CP-255 es "####", lo que Excel muestra en una celda demasiado angosta, que tampoco es de la aplicación.
+4. En CP-263 es "No ejecutado", el rótulo del registro del caso para quien no tiene Firefox.
+5. En CP-198 es un fragmento que la lectura automática de las comillas partió mal (el texto entre dos pares de comillas contiguos), no un texto citado.
+
+Las mediciones de tiempo coinciden en orden de magnitud con las del apartado 5 del plan (la tabla de abajo da las de esta corrida). La comparación cubre textos y cifras; los colores, las posiciones y los anchos de los casos de Excel los comprobó cada caso en su propio código. Por eso ninguna redacción de los 69 casos necesitó corrección. Lo único que cambia en el plan es la viñeta "Capacidad" del apartado 5, que decía que la medición faltaba y ya se hizo (CD191).
+
+#### 3. La capacidad del almacenamiento (CD188)
+
+El límite se midió escribiendo en la clave `mtx.estado` un texto de longitud creciente hasta que el navegador lo rechazó: 5 242 870 caracteres en esta corrida (5 242 873 en la medición de PI, en Chromium 141). Las cifras de la tabla son el tamaño del estado completo de las once matrices en JSON, con las otras matrices vacías salvo donde se indica.
+
+| Estado | Caracteres | Parte del límite |
+|---|---|---|
+| Las once matrices vacías | 2 529 | 0,05 % |
+| Parte A en su máximo de elementos con textos cortos (D-PE2) | 82 374 | 1,6 % |
+| D-PE2 con 500 letras en cada texto | 218 406 | 4,2 % |
+| D-PE2 con 1000 letras en cada texto | 359 406 | 6,9 % |
+| D-PE2 con 2000 letras en cada texto | 641 406 | 12,2 % |
+| PI en su máximo teórico (SC-GEN con MAXIMO) | 4 582 136 | 87,4 % |
+| Las otras nueve matrices con 50 filas por lista y 100 caracteres por texto | 73 976 | 1,4 % |
+| Suma: PI al máximo, Parte A al máximo con textos cortos y las otras nueve matrices | 4 733 428 | 90,3 % |
+
+La suma cabe: `Persistencia.guardar` devolvió `true` y quedan 509 442 caracteres de margen (el 9,7 %). Con PI al máximo y las otras nueve matrices en ese tamaño, cada texto que D-PE2 llena en la Parte A puede llegar a 1824 letras antes de que el guardado falle (el estado ocupa entonces 5 242 828 caracteres); con PI vacío, a 18 063 letras. Las otras nueve matrices no tienen un tope de filas en el código, de modo que sus 50 filas de 100 caracteres son un valor de referencia del juez y no un máximo de la aplicación.
+
+El aviso de guardado fallido funciona con la Parte A. Con el estado de la suma, más un texto de relleno en el objetivo general 1 que dejó el estado a 3 caracteres del límite, se escribieron seis letras en el objetivo general 2 de A1: las tres primeras se guardaron y desde la cuarta apareció en el encabezado el aviso "No se pudo guardar; exporte sus datos antes de cerrar". El campo conservó las seis letras y lo guardado quedó en 5 242 870 caracteres, el límite. Al vaciar el campo de relleno y escribir una letra en él, el aviso se ocultó y lo guardado pasó a 4 733 417 caracteres; tras F5, el campo mostró esa letra.
+
+La suma cabe y el aviso aparece, de modo que no hay nada que cambiar en la aplicación. El punto 28 de la Construction I queda resuelto para Chromium: el máximo teórico de PI más el máximo de la Parte A ocupa el 90,3 % del límite medido. Edge y Firefox no se midieron.
+
+#### 4. Mediciones de esta corrida
+
+Cada fila de D-PE1 y de D-PE2 son dos corridas (cada una con la mediana de cinco recargas, siete cambios de etapa, siete letras y tres exportaciones, como en el apartado 5 del plan); la fila de la suma es una sola corrida y usa el estado de la tabla del apartado 3. Otra máquina dará otras cifras: sirven como orden de magnitud.
+
+| Estado | Caracteres | Recarga | Cambio de etapa | Una letra en A6 | Exportar | Archivo | Memoria de JavaScript |
+|---|---|---|---|---|---|---|---|
+| D-PE1 | 5 240 | 67 ms | 12,5 a 12,8 ms | 15,2 a 15,3 ms | 42 a 43 ms | 61 277 bytes | 16 MB |
+| D-PE2 | 82 374 | 76 a 83 ms | 10 a 12,4 ms | 14,9 a 15,8 ms | 92 a 103 ms | 466 941 bytes | 40 a 43 MB |
+| La suma (PI al máximo, Parte A al máximo, otras nueve matrices) | 4 733 428 | 322 ms | 81,6 ms | 57,5 ms | 114 ms | 466 941 bytes | 78 MB |
+
+D-PE1 y D-PE2 coinciden en orden de magnitud con las cifras del apartado 5 del plan. Con la suma, el archivo pesa lo mismo que con D-PE2 porque `Mtx-PE.xlsx` solo lleva la Parte A; la recarga, el cambio de etapa y una letra tardan más porque el estado completo es mucho más grande. No se separó qué parte de ese tiempo es de leer y escribir el estado y cuál es de dibujar la pantalla. Ningún criterio de tiempo se acordó con el profesor.
+
+#### 5. Lo que sigue sin ejecutarse
+
+No se pudo ejecutar, o no se puede simular, lo siguiente: abrir `Mtx-PE.xlsx` en Excel de escritorio y ver cómo muestra las celdas, los rellenos, la barra de estado y la vista protegida (CP-250 a CP-255; el contenido del archivo sí se leyó con openpyxl y coincide con el plan); CP-262 en Edge y CP-263 en Firefox; el aspecto del selector de calendario y de los diálogos del navegador; la ejecución en una ventana de Chrome en Windows; y la comodidad de uso de las pantallas con el máximo de elementos y de la exportación con el máximo (CP-258 a CP-261 piden anotar lo que la persona percibe). Esos casos conservan su casilla "¿Pasó?" en blanco.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+1. **El límite del almacenamiento solo se midió en Chromium.** Es de 5 242 870 caracteres en Chromium 158 y de 5 242 873 en Chromium 141 (Módulo 4). Edge comparte el motor y se infiere igual; Firefox no se midió.
+2. **El tamaño de las otras nueve matrices es un valor de referencia.** Ninguna de ellas fija un tope de filas en el código y no se acordó con el profesor un tamaño máximo; las 50 filas por lista y los 100 caracteres por texto son una elección del juez. La conclusión de que la suma cabe vale para ese tamaño y no para un estado de las otras matrices mucho mayor.
+3. **Los tres hallazgos del Segundo bloque siguen sin corregir** (el cursor que se pierde tras un botón, la Parte A dañada que se descarta sin aviso y el guion común en los pesos negativos). Pasan a la lista consolidada de la Transition (CD190).
+4. **Ejecución por una persona.** Sigue vigente el punto 2 de los puntos nuevos del Segundo bloque: ningún caso ha sido ejecutado por una persona, y faltan Edge, Firefox, la apertura de `Mtx-PE.xlsx` en Excel de escritorio y una ventana de Chrome en Windows.
+5. **La comparación automática cubre textos y cifras.** No compara colores, posiciones ni anchos; esos los comprobó cada caso en su propio código, y el aspecto en pantalla lo verifica la persona que ejecute el plan.
