@@ -2003,6 +2003,86 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
     // PE, Parte B, tercer bloque: fin de las ayudas del Motor de Cálculo.
 
+    // PE, Parte B, cuarto bloque: inicio de las ayudas del tablero (Construction II, cuarto bloque; CD302 a CD305).
+    // Funciones sueltas y puras de resolverLinea, resolverCambioDeElemento, consolidarTablero y calcularDescarte. Ninguna modifica lo que recibe de quien
+    // llama al método ni llama a ningún componente; filtrarEnPB y descartarSeguimientosPB escriben solo en la copia que el método está armando.
+
+    // Recibe una lista de elementos y un texto escrito y devuelve el primer elemento de la lista que ese texto designa (con el criterio de idsConTextoPB),
+    // o null si no designa ninguno (CD302, CD303).
+    function designadoPB(elementos, texto) {
+      const lista = listaPE(elementos);
+      for (let i = 0; i < lista.length; i++) {
+        if (idsConTextoPB([lista[i]], texto).length > 0) return lista[i];
+      }
+      return null;
+    }
+
+    // Recibe el campo de una pieza, su identificador y su texto y devuelve el elemento nuevo, con la ficha vacía si su clase la tiene (CD302).
+    function elementoNuevoPB(campo, id, texto) {
+      if (campo === 'indicador') {
+        return { id, texto, ficha: { definicion: '', tipo: null, responsable: '', formula: '', fuente: '', frecuencia: '', unidad: '', lineaBase: null, fechaLineaBase: null } };
+      }
+      if (campo === 'iniciativa') return { id, texto, ficha: { porQue: '', donde: '', cuando: '', quien: '', como: '', costo: '' } };
+      return { id, texto };
+    }
+
+    // Recibe las líneas y una posición y devuelve true si en esa posición hay una línea (CD303, CD305).
+    function existeLineaPB(lineas, posicion) {
+      return Number.isInteger(posicion) && posicion >= 0 && posicion < lineas.length && objetoPE(lineas[posicion]) === lineas[posicion];
+    }
+
+    // Recibe una lista de pares, un objetivo y un indicador y devuelve true si la combinación ya está (CD302 a CD304).
+    function hayParPB(pares, objetivo, indicador) {
+      return listaPE(pares).some((par) => objetoPE(par).objetivo === objetivo && objetoPE(par).indicador === indicador);
+    }
+
+    // Recibe la lista de pares, un objetivo y un indicador y devuelve la misma lista si el par está, o una nueva con el par sin períodos al final (CD302, CD303).
+    function conParPB(pares, objetivo, indicador) {
+      if (hayParPB(pares, objetivo, indicador)) return pares;
+      return listaPE(pares).concat([{ objetivo, indicador, actual: null, periodos: [] }]);
+    }
+
+    // Recibe el error y la regla y devuelve un ResultadoCambio sin tablero y con las cuentas en 0 (CD303).
+    function sinCambioPB(error, regla) {
+      return { error, regla, tablero: null, cuentas: { pares: 0, periodos: 0, fichas: 0 } };
+    }
+
+    // No recibe nada y devuelve el ResultadoDescarte de una acción sin efecto (CD305).
+    function sinDescartePB() {
+      return { estado: null, cuentas: { objetivos: 0, lineas: 0, pares: 0, periodos: 0 } };
+    }
+
+    // Recibe la copia que se arma, la clave de una de sus listas y qué elementos quedan: reemplaza la lista solo si alguno sale (CD305).
+    function filtrarEnPB(destino, clave, queda) {
+      const lista = listaPE(destino[clave]);
+      const quedan = lista.filter(queda);
+      if (quedan.length !== lista.length) destino[clave] = quedan;
+    }
+
+    // Recibe una relación, un tipo de extremo y un conjunto de identificadores (null vale por cualquiera) y devuelve true si la causa o el efecto es uno de
+    // ellos (CD305).
+    function tocaRelacionPB(relacion, tipo, ids) {
+      return [objetoPE(relacion).causa, objetoPE(relacion).efecto].some((valor) => {
+        const extremo = objetoPE(valor);
+        return extremo.tipo === tipo && (ids === null || ids.has(extremo.id));
+      });
+    }
+
+    // Recibe la copia que se arma y le quita los seguimientos con perspectiva null de los que ya no depende ninguna relación, línea, ficha de objetivo ni
+    // par (CD264, CD305).
+    function descartarSeguimientosPB(estado) {
+      const relaciones = listaPE(estado.relaciones);
+      const conObjetivo = [listaPE(estado.lineas), listaPE(estado.fichasObjetivo), listaPE(estado.pares)];
+      filtrarEnPB(estado, 'seguimientos', (valor) => {
+        const seguimiento = objetoPE(valor);
+        if (seguimiento.perspectiva !== null) return true;
+        const ids = new Set([seguimiento.id]);
+        return relaciones.some((relacion) => tocaRelacionPB(relacion, 'objetivo', ids)) ||
+          conObjetivo.some((lista) => lista.some((elemento) => objetoPE(elemento).objetivo === seguimiento.id));
+      });
+    }
+    // PE, Parte B, cuarto bloque: fin de las ayudas del tablero.
+
     const MotorCalculo = {
       calcularBCG(divisiones) {
         const filas = divisiones.map((d) => ({
@@ -2626,6 +2706,199 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         return { vacio, bandas, relaciones: mostradas, elementos, ocultas };
       },
       // PE, Parte B, tercer bloque: fin de resolverFinales y armarMapa.
+
+      // PE, Parte B, cuarto bloque: inicio de resolverLinea, resolverCambioDeElemento y consolidarTablero (CD302 a CD304).
+      // PE. piezas: { objetivo, indicador, inductor, iniciativa }, con el id del final y los tres textos escritos. tablero: la porción de parteB (o la parteB
+      // completa). Devuelve un ResultadoLinea: { repetida, piezas, tablero } (CD302). piezas y tablero son null si falta una pieza o no hay identificador;
+      // tablero también es null si la combinación ya es una línea, con el criterio del Validador (CD295). No modifica nada.
+      resolverLinea(piezas, tablero) {
+        const escritas = objetoPE(piezas);
+        const origen = objetoPE(tablero);
+        const incompleta = { repetida: false, piezas: null, tablero: null };
+        if (!Number.isFinite(escritas.objetivo) || !PIEZAS_PB.every((pieza) => tieneDescripcion(escritas[pieza.campo]))) return incompleta;
+        const linea = { objetivo: escritas.objetivo };
+        const resueltas = {};
+        const ids = {};
+        const nuevos = [];
+        let siguienteId = origen.siguienteId;
+        for (let p = 0; p < PIEZAS_PB.length; p++) {
+          const { campo, lista } = PIEZAS_PB[p];
+          const texto = escritas[campo];
+          const designado = designadoPB(origen[lista], texto);
+          ids[campo] = idsConTextoPB(origen[lista], texto);
+          if (designado !== null) {
+            resueltas[campo] = { nuevo: false, id: designado.id, texto: designado.texto };
+          } else {
+            const tomado = tomarId(siguienteId);
+            if (tomado === null) return incompleta;
+            siguienteId = tomado.siguienteId;
+            resueltas[campo] = { nuevo: true, id: tomado.id, texto };
+            nuevos.push({ lista, elemento: elementoNuevoPB(campo, tomado.id, texto) });
+          }
+          linea[campo] = resueltas[campo].id;
+        }
+        const lineas = listaPE(origen.lineas);
+        if (hayLineaPB(lineas, linea.objetivo, ids, -1)) return { repetida: true, piezas: resueltas, tablero: null };
+        const resultado = Object.assign({}, origen);
+        resultado.lineas = lineas.concat([linea]);
+        nuevos.forEach(({ lista, elemento }) => { resultado[lista] = listaPE(origen[lista]).concat([elemento]); });
+        if (nuevos.length > 0) resultado.siguienteId = siguienteId;
+        resultado.pares = conParPB(origen.pares, linea.objetivo, linea.indicador);
+        return { repetida: false, piezas: resueltas, tablero: resultado };
+      },
+
+      // PE. linea: posición en lineas, desde 0. campo: "objetivo", "indicador", "inductor" o "iniciativa". texto: el id del objetivo nuevo o el texto escrito.
+      // Devuelve un ResultadoCambio: { error, regla, tablero, cuentas } (CD303). El tablero sale ya sin lo que descartarSinUso quita, y cuentas dice cuánto
+      // es. Sin nada que hacer, error, regla y tablero son null. No modifica nada.
+      resolverCambioDeElemento(linea, campo, texto, tablero) {
+        const origen = objetoPE(tablero);
+        const lineas = listaPE(origen.lineas);
+        const pieza = PIEZAS_PB.find((candidata) => candidata.campo === campo);
+        if ((campo !== 'objetivo' && pieza === undefined) || !existeLineaPB(lineas, linea)) return sinCambioPB(null, null);
+        const actual = lineas[linea];
+        const cambiada = Object.assign({}, actual);
+        const ids = { indicador: [actual.indicador], inductor: [actual.inductor], iniciativa: [actual.iniciativa] };
+        const resultado = Object.assign({}, origen);
+        let regla = 'existente';
+        if (pieza === undefined) {
+          if (!Number.isFinite(texto) || texto === actual.objetivo) return sinCambioPB(null, null);
+          cambiada.objetivo = texto;
+        } else {
+          if (!tieneDescripcion(texto)) return sinCambioPB(null, null);
+          const elementos = listaPE(origen[pieza.lista]);
+          ids[campo] = idsConTextoPB(elementos, texto);
+          if (ids[campo].includes(actual[campo])) return sinCambioPB(null, null);
+          const designado = designadoPB(elementos, texto);
+          const propio = buscarPorIdPB(elementos, actual[campo]);
+          if (designado !== null) {
+            cambiada[campo] = designado.id;
+          } else if (propio === null || lineas.some((otra, i) => i !== linea && objetoPE(otra)[campo] === actual[campo])) {
+            const tomado = tomarId(origen.siguienteId);
+            if (tomado === null) return sinCambioPB(null, null);
+            regla = 'nuevo';
+            cambiada[campo] = tomado.id;
+            resultado.siguienteId = tomado.siguienteId;
+            resultado[pieza.lista] = elementos.concat([elementoNuevoPB(campo, tomado.id, texto)]);
+          } else {
+            regla = 'renombrar';
+            resultado[pieza.lista] = elementos.map((elemento) => (elemento === propio ? Object.assign({}, propio, { texto }) : elemento));
+          }
+        }
+        if (hayLineaPB(lineas, cambiada.objetivo, ids, linea)) return sinCambioPB('repetida', regla);
+        if (regla !== 'renombrar') resultado.lineas = lineas.map((otra, i) => (i === linea ? cambiada : otra));
+        if (cambiada.objetivo !== actual.objetivo || cambiada.indicador !== actual.indicador) {
+          resultado.pares = conParPB(origen.pares, cambiada.objetivo, cambiada.indicador);
+        }
+        const limpio = descartarSinUso(resultado);
+        const fichas = limpio.cuentas.fichasObjetivo + limpio.cuentas.indicadores + limpio.cuentas.iniciativas;
+        return { error: null, regla, tablero: limpio.tablero, cuentas: { pares: limpio.cuentas.pares, periodos: limpio.cuentas.periodos, fichas } };
+      },
+
+      // PE. lineas: la lista de parteB. elementos: un objeto con indicadores, inductores e iniciativas. finalesVisibles: filas de resolverFinales.
+      // Devuelve un ResultadoTablero: { lineas, ocultas, listas, pares } (CD304). Una línea se ve si su objetivo es el de una fila visible con id; las
+      // listas de elementos traen también los que solo usan líneas ocultas (BS.64). No modifica nada.
+      consolidarTablero(lineas, elementos, finalesVisibles) {
+        const listaLineas = listaPE(lineas);
+        const definidos = objetoPE(elementos);
+        const filas = new Map();
+        listaPE(finalesVisibles).forEach((valor) => {
+          const fila = objetoPE(valor);
+          if (fila.visible === true && Number.isFinite(fila.id) && !filas.has(fila.id)) filas.set(fila.id, fila);
+        });
+        const objetivoDe = (fila) => ({ id: fila.id, numero: numeroFinitoPB(fila.numero), texto: tieneDescripcion(fila.texto) ? fila.texto : 'sin descripción' });
+        const visibles = [];
+        const pares = [];
+        const conLinea = new Set();
+        for (let i = 0; i < listaLineas.length; i++) {
+          const linea = objetoPE(listaLineas[i]);
+          const fila = filas.get(linea.objetivo);
+          if (fila === undefined) continue;
+          const perspectiva = numeroFinitoPB(fila.perspectiva);
+          const mostrada = { posicion: i, perspectiva, objetivo: objetivoDe(fila) };
+          PIEZAS_PB.forEach(({ campo, lista }) => {
+            mostrada[campo] = { id: linea[campo], texto: textoRecibidoPB(objetoPE(buscarPorIdPB(definidos[lista], linea[campo])).texto) };
+          });
+          visibles.push(mostrada);
+          conLinea.add(fila.id);
+          if (!hayParPB(pares, linea.objetivo, linea.indicador)) {
+            const ficha = objetoPE(objetoPE(buscarPorIdPB(definidos.indicadores, linea.indicador)).ficha);
+            const tipo = ficha.tipo === 'creciente' || ficha.tipo === 'decreciente' ? ficha.tipo : null;
+            pares.push({ perspectiva, objetivo: linea.objetivo, indicador: linea.indicador, tipo, frecuencia: textoRecibidoPB(ficha.frecuencia) });
+          }
+        }
+        const elementosDe = (lista) => listaPE(definidos[lista]).filter((valor) => Number.isFinite(objetoPE(valor).id))
+          .map((elemento) => ({ id: elemento.id, texto: textoRecibidoPB(elemento.texto) }));
+        const contadas = Array.from(filas.values());
+        const listas = {
+          objetivos: contadas.map(objetivoDe),
+          objetivosConLinea: contadas.filter((fila) => conLinea.has(fila.id)).map(objetivoDe),
+          indicadores: elementosDe('indicadores'),
+          inductores: elementosDe('inductores'),
+          iniciativas: elementosDe('iniciativas')
+        };
+        return { lineas: visibles, ocultas: listaLineas.length - visibles.length, listas, pares };
+      },
+      // PE, Parte B, cuarto bloque: fin de resolverLinea, resolverCambioDeElemento y consolidarTablero.
+
+      // PE, Parte B, cuarto bloque: inicio de calcularDescarte (CD305).
+      // PE. estado: la parteB. accion: { tipo } y, según el tipo, id, ids o posicion. Devuelve un ResultadoDescarte: { estado, cuentas } (CD305), con estado
+      // null si la acción no tiene efecto posible. La Vista confirma con las cuentas y guarda el estado. No modifica nada.
+      calcularDescarte(estado, accion) {
+        if (objetoPE(estado) !== estado || objetoPE(accion) !== accion) return sinDescartePB();
+        const resultado = Object.assign({}, estado);
+        const lineas = listaPE(estado.lineas);
+        let objetivos = 0;
+        let quitaDelTablero = false;
+        if (accion.tipo === 'perspectiva') {
+          if (buscarPorIdPB(estado.perspectivas, accion.id) === null) return sinDescartePB();
+          const grupos = new Set();
+          filtrarEnPB(resultado, 'perspectivas', (perspectiva) => objetoPE(perspectiva).id !== accion.id);
+          filtrarEnPB(resultado, 'grupos', (grupo) => {
+            if (objetoPE(grupo).perspectiva !== accion.id) return true;
+            grupos.add(grupo.id);
+            return false;
+          });
+          filtrarEnPB(resultado, 'relaciones', (relacion) => !tocaRelacionPB(relacion, 'grupo', grupos));
+          const seguimientos = listaPE(estado.seguimientos).map((seguimiento) => {
+            if (objetoPE(seguimiento).perspectiva !== accion.id) return seguimiento;
+            objetivos++;
+            return Object.assign({}, seguimiento, { perspectiva: null });
+          });
+          if (objetivos > 0) resultado.seguimientos = seguimientos;
+        } else if (accion.tipo === 'huerfanos') {
+          const seguidos = new Set(listaPE(estado.seguimientos).map((seguimiento) => objetoPE(seguimiento).id));
+          const tratados = new Set(listaPE(accion.ids).filter((id) => Number.isFinite(id) && seguidos.has(id)));
+          if (tratados.size === 0) return sinDescartePB();
+          objetivos = tratados.size;
+          quitaDelTablero = true;
+          filtrarEnPB(resultado, 'seguimientos', (seguimiento) => !tratados.has(objetoPE(seguimiento).id));
+          filtrarEnPB(resultado, 'relaciones', (relacion) => !tocaRelacionPB(relacion, 'objetivo', tratados));
+          filtrarEnPB(resultado, 'lineas', (linea) => !tratados.has(objetoPE(linea).objetivo));
+        } else if (accion.tipo === 'linea') {
+          if (!existeLineaPB(lineas, accion.posicion)) return sinDescartePB();
+          quitaDelTablero = true;
+          filtrarEnPB(resultado, 'lineas', (linea, posicion) => posicion !== accion.posicion);
+        } else if (accion.tipo === 'tablero') {
+          quitaDelTablero = true;
+          filtrarEnPB(resultado, 'lineas', () => false);
+        } else if (accion.tipo === 'grupos') {
+          if (accion.id !== undefined && buscarPorIdPB(estado.grupos, accion.id) === null) return sinDescartePB();
+          const pedidos = accion.id === undefined ? null : new Set([accion.id]);
+          filtrarEnPB(resultado, 'grupos', (grupo) => pedidos !== null && !pedidos.has(objetoPE(grupo).id));
+          filtrarEnPB(resultado, 'relaciones', (relacion) => !tocaRelacionPB(relacion, 'grupo', pedidos));
+        } else if (accion.tipo === 'mapa') {
+          filtrarEnPB(resultado, 'grupos', () => false);
+          filtrarEnPB(resultado, 'relaciones', () => false);
+        } else {
+          return sinDescartePB();
+        }
+        const limpio = quitaDelTablero ? descartarSinUso(resultado) : { tablero: resultado, cuentas: { pares: 0, periodos: 0 } };
+        const nuevo = limpio.tablero;
+        descartarSeguimientosPB(nuevo);
+        const cuentas = { objetivos, lineas: lineas.length - listaPE(nuevo.lineas).length, pares: limpio.cuentas.pares, periodos: limpio.cuentas.periodos };
+        return { estado: nuevo, cuentas };
+      },
+      // PE, Parte B, cuarto bloque: fin de calcularDescarte.
     };
 
     // ---------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -19542,14 +19542,34 @@ function sinBloque3PB(texto) {
   if (ini >= 0 && fin > ini && t.slice(0, ini).endsWith(antes)) t = t.slice(0, ini - antes.length) + '      }\n' + t.slice(fin + cierre2.length + 1);
   return t;
 }
+// Quita de index.html lo que insertó el cuarto bloque de la Construction II de la Parte B: la región de las ayudas del tablero, con los dos saltos de línea que siguen a su cierre, y las
+// dos regiones de métodos, cada una con la línea en blanco que la precede (CD306). Es una declaración de función y todas sus cadenas están dentro de su cuerpo, como las anteriores.
+function sinBloque4PB(texto) {
+  let t = texto;
+  const apertura = '    // PE, Parte B, cuarto bloque: inicio de las ayudas del tablero (Construction II, cuarto bloque; CD302 a CD305).';
+  const cierre = '    // PE, Parte B, cuarto bloque: fin de las ayudas del tablero.';
+  const ini = t.indexOf(apertura);
+  const fin = t.indexOf(cierre, ini);
+  if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + 2);
+  [
+    ['      // PE, Parte B, cuarto bloque: inicio de resolverLinea, resolverCambioDeElemento y consolidarTablero (CD302 a CD304).', '      // PE, Parte B, cuarto bloque: fin de resolverLinea, resolverCambioDeElemento y consolidarTablero.'],
+    ['      // PE, Parte B, cuarto bloque: inicio de calcularDescarte (CD305).', '      // PE, Parte B, cuarto bloque: fin de calcularDescarte.']
+  ].forEach(([abre, cierra]) => {
+    const desde = t.indexOf(abre);
+    const hasta = t.indexOf(cierra, desde);
+    if (desde >= 0 && hasta > desde && t.slice(0, desde).endsWith('\n\n')) t = t.slice(0, desde - 1) + t.slice(hasta + cierra.length + 1);
+  });
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 4) t = sinBloque4PB(t);
   if (n < 3) t = sinBloque3PB(t);
   return t;
 }
-// El primer paso de la cadena de anclas de la Parte B: quita lo que insertó cada bloque de la Parte B, del último al primero. Hoy solo existe el primer bloque, así que es igual a
-// sinBloque1PB; los bloques siguientes la extienden con sus propias inserciones (CD293). También es una declaración de función, por la misma razón.
+// El primer paso de la cadena de anclas de la Parte B: quita lo que insertó cada bloque de la Parte B, del último al primero. Los bloques posteriores al segundo salen con
+// sinPosterioresPB, y después sinBloque2PB y sinBloque1PB (CD293, CD301). También es una declaración de función, por la misma razón.
 function sinParteBPE(texto) {
   return sinBloque1PB(sinBloque2PB(sinPosterioresPB(2, texto)));
 }
@@ -21648,6 +21668,9 @@ prueba('X.228', 'resolverFinales pide renovar el texto y señala los huérfanos 
   exactoPI(esperar, resolverPB3(finalesPB3(), perspectivasPB3(), [suelto]).huerfanos, [suelto], 'un huérfano sin perspectiva también sale');
   const duplicados = [seguimientoPB3('objetivo', 999, 1, 'a'), seguimientoPB3('objetivo', 998, null, 'b')];
   exactoPI(esperar, resolverPB3(finalesPB3(), perspectivasPB3(), duplicados).huerfanos.map((s) => s.id), [999, 998], 'los huérfanos salen en el orden de los seguimientos');
+  const conEspacio = seguimientosPB3();
+  conEspacio[0].texto = 'Aumentar la participación de mercado ';
+  exactoPI(esperar, resolverPB3(finalesPB3(), perspectivasPB3(), conEspacio).renovar, [seguimientoPB3('objetivo', 101, 1, 'Aumentar la participación de mercado')], 'un texto que difiere solo en un espacio se renueva con el del final');
 });
 
 prueba('X.229', 'resolverFinales sigue al final por su identificador y no recorta la lista (CD299, BS.12, punto 32)', (esperar) => {
@@ -21717,6 +21740,8 @@ prueba('X.231', 'armarMapa: los grupos de cada banda y las listas que ofrecen lo
   renombrados[0].texto = 'Alianzas estratégicas';
   const cambiado = mapaPB3(filasPB3(), perspectivasPB3(), renombrados, relacionesPB3());
   exactoPI(esperar, [cambiado.bandas[1].grupos[0].texto, cambiado.relaciones[2].causa.texto], ['Alianzas estratégicas', 'Alianzas estratégicas'], 'el texto nuevo del grupo sale en la banda y en el extremo');
+  const conBordes = mapaPB3([], perspectivasPB3(), [{ id: 15, texto: '  Alianzas norte  ', perspectiva: 2 }], []);
+  exactoPI(esperar, [conBordes.bandas[1].grupos[0].texto, conBordes.elementos.grupos[0].texto], ['  Alianzas norte  ', '  Alianzas norte  '], 'el texto de un grupo sale tal como se guardó en la banda y en elementos.grupos');
 });
 
 prueba('X.232', 'armarMapa: las relaciones visibles numeradas y las ocultas que se conservan (CD300, BS.8, BS.10)', (esperar) => {
@@ -21820,20 +21845,470 @@ prueba('X.236', 'Anclas del código, solo las inserciones del tercer bloque de l
   MARCAS_PB3.forEach(([apertura, cierre]) => exactoPI(esperar, [cuenta(html, apertura), cuenta(html, cierre)], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 70)));
   const regiones = [regionPB3(html, 0), regionPB3(html, 1)];
   esperar(regiones.every((texto) => texto.length > 0 && !texto.includes('\n\n\n') && !/\n[ ]+\n/.test(texto)), 'las dos regiones existen, contiguas y sin líneas en blanco dobles');
-  esperar(html.includes('\n' + MARCAS_PB3[0][1] + '\n\n    const MotorCalculo = {\n'), 'la región de ayudas va justo antes de MotorCalculo');
+  esperar(sinPosterioresPB(3, html).includes('\n' + MARCAS_PB3[0][1] + '\n\n    const MotorCalculo = {\n'), 'la región de ayudas va justo antes de MotorCalculo');
   const cambiada = '        return { estado, finales: lista.length, sueltos };\n      },\n\n' + MARCAS_PB3[1][0] + '\n';
   exactoPI(esperar, cuenta(html, cambiada), 1, 'la región de métodos sigue a calcularEstadoFinal');
-  esperar(html.includes('\n' + MARCAS_PB3[1][1] + '\n    };\n'), 'la región de métodos cierra el objeto');
+  esperar(sinPosterioresPB(3, html).includes('\n' + MARCAS_PB3[1][1] + '\n    };\n'), 'la región de métodos cierra el objeto');
   const agregado = regiones.join('\n') + '\n      },';
   ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
   esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
   exactoPI(esperar, [cuenta(html, '\u2212'), cuenta(html, '\u2014'), cuenta(html, '\u2013')], [30, 4, 2], 'los totales de signos menos y de rayas no cambian');
   const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
-  const guion = scriptPorId('app');
+  const guion = sinPosterioresPB(3, scriptPorId('app'));
   const propias = declaraciones(regiones[0]);
   esperar(propias.length > 0 && propias.every((nombre) => nombre.endsWith('PB')), 'todos los nombres de la región de ayudas terminan en PB');
   propias.forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, 'se declara una vez: ' + nombre));
-  const fuera = declaraciones(sinBloque3PB(sinPosterioresPB(3, guion)));
+  const fuera = declaraciones(sinBloque3PB(guion));
+  exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región de ayudas');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, cuarto bloque: tablero y descartes (pruebas X.237 a X.248). Cargador propio: los anteriores no cambian.
+// Los valores esperados se transcriben de CD302 a CD306, del prompt del bloque y de VUP.md (BS.3 a BS.64), no se derivan de index.html.
+// ---------------------------------------------------------------------------
+function cargarAppPB4(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const cargada = vm.runInContext(scriptPorId('app') + '\n;({ MotorCalculo, Validador, parteBVaciaPE, parteBValidaPE, normalizarParteBPE });', contexto);
+  cargada.html = html;
+  return cargada;
+}
+const appPB4 = cargarAppPB4();
+const agregarPB4 = (piezas, tablero) => appPB4.MotorCalculo.resolverLinea(piezas, tablero);
+const cambiarPB4 = (linea, campo, texto, tablero) => appPB4.MotorCalculo.resolverCambioDeElemento(linea, campo, texto, tablero);
+const consolidarPB4 = (lineas, elementos, finalesVisibles) => appPB4.MotorCalculo.consolidarTablero(lineas, elementos, finalesVisibles);
+const descartarPB4 = (estado, accion) => appPB4.MotorCalculo.calcularDescarte(estado, accion);
+const validarPB4 = (campo, valor, contexto) => appPB4.Validador.validarEntrada(campo, valor, contexto).valido;
+
+const gruposPB4 = () => [{ id: 5, texto: 'Alianzas', perspectiva: 2 }, { id: 6, texto: 'Posicionamiento', perspectiva: 1 }];
+const b2PB4 = () => Object.assign(appPB4.parteBVaciaPE(), { perspectivas: perspectivasPB3(), seguimientos: seguimientosPB3(), grupos: gruposPB4(), siguienteId: 7 });
+const relacionesPB4 = () => [
+  relacionPB3(extremoPB3('objetivo', 201, 3), extremoPB3('objetivo', 102, 1)),
+  relacionPB3(extremoPB3('objetivo', 102, 1), extremoPB3('objetivo', 101, 5)),
+  relacionPB3(extremoPB3('grupo', 5, 2), extremoPB3('objetivo', 102, 4))
+];
+const DATOS_H2_PB4 = [
+  [102, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'],
+  [102, 'Reclamos por mes', 'Atención postventa', 'Programa de fidelización'],
+  [101, 'Participación de mercado', 'Campañas de captación', 'Plan comercial 2027'],
+  [104, 'Índice de liquidez', 'Gestión de caja', 'Política de tesorería']
+];
+const sumarPB4 = (tablero, datos) => agregarPB4(piezasPB(...datos), tablero).tablero;
+const h2PB4 = () => DATOS_H2_PB4.reduce(sumarPB4, b2PB4());
+// S5: H2 con 3, 3, 1 y 0 períodos en sus cuatro pares.
+const s5PB4 = () => {
+  const tablero = h2PB4();
+  [3, 3, 1, 0].forEach((cantidad, k) => { tablero.pares[k].periodos = Array.from({ length: cantidad }, () => periodoPB(80, 70, 90)); });
+  return tablero;
+};
+const LINEA_E_PB4 = [102, 'Satisfacción de clientes', 'Soporte en línea', 'Encuesta de salida'];
+const LINEA_F_PB4 = [101, 'Satisfacción de clientes', 'Atención postventa', 'Plan comercial 2027'];
+
+const lineasPB4 = (tablero) => tablero.lineas.map((l) => [l.objetivo, l.indicador, l.inductor, l.iniciativa]);
+const paresPB4 = (tablero) => tablero.pares.map((p) => [p.objetivo, p.indicador, p.periodos.length]);
+const idsPB4 = (lista) => lista.map((e) => e.id);
+const elementosPB4 = (tablero) => [idsPB4(tablero.indicadores), idsPB4(tablero.inductores), idsPB4(tablero.iniciativas)];
+const filasPB4 = (seguimientos, finales) => appPB4.MotorCalculo.resolverFinales(finales || finalesPB3(), perspectivasPB3(), seguimientos || seguimientosPB3()).filas;
+const verPB4 = (tablero, filas) => consolidarPB4(tablero.lineas, tablero, filas || filasPB4());
+const sinPerspectiva102PB4 = () => {
+  const seguimientos = seguimientosPB3();
+  seguimientos[1].perspectiva = null;
+  return seguimientos;
+};
+const fichaObjetivoPB4 = (objetivo) => ({ objetivo, definicion: 'Crecer en ventas', conceptualizacion: '', responsables: '' });
+const fichaIndicadorVaciaPB4 = () => ({ definicion: '', tipo: null, responsable: '', formula: '', fuente: '', frecuencia: '', unidad: '', lineaBase: null, fechaLineaBase: null });
+const fichaIniciativaVaciaPB4 = () => ({ porQue: '', donde: '', cuando: '', quien: '', como: '', costo: '' });
+const cambioPB4 = (pares, periodos, fichas) => ({ pares, periodos, fichas });
+const descartePB4 = (objetivos, lineas, pares, periodos) => ({ objetivos, lineas, pares, periodos });
+const SIN_CAMBIO_PB4 = { error: null, regla: null, tablero: null, cuentas: { pares: 0, periodos: 0, fichas: 0 } };
+const SIN_DESCARTE_PB4 = { estado: null, cuentas: { objetivos: 0, lineas: 0, pares: 0, periodos: 0 } };
+const SIN_PIEZAS_PB4 = { repetida: false, piezas: null, tablero: null };
+
+const MARCAS_PB4 = [
+  ['    // PE, Parte B, cuarto bloque: inicio de las ayudas del tablero (Construction II, cuarto bloque; CD302 a CD305).', '    // PE, Parte B, cuarto bloque: fin de las ayudas del tablero.'],
+  ['      // PE, Parte B, cuarto bloque: inicio de resolverLinea, resolverCambioDeElemento y consolidarTablero (CD302 a CD304).', '      // PE, Parte B, cuarto bloque: fin de resolverLinea, resolverCambioDeElemento y consolidarTablero.'],
+  ['      // PE, Parte B, cuarto bloque: inicio de calcularDescarte (CD305).', '      // PE, Parte B, cuarto bloque: fin de calcularDescarte.']
+];
+const regionPB4 = (texto, k) => {
+  const ini = texto.indexOf(MARCAS_PB4[k][0]);
+  const fin = texto.indexOf(MARCAS_PB4[k][1], ini);
+  return ini >= 0 && fin > ini ? texto.slice(ini, fin + MARCAS_PB4[k][1].length) : '';
+};
+
+prueba('X.237', 'resolverLinea arma H2 sobre B2: identificadores, líneas, fichas vacías, pares y el tablero que se puede guardar (CD302, BS.14)', (esperar) => {
+  let tablero = b2PB4();
+  const claves = Object.keys(tablero);
+  const respuestas = DATOS_H2_PB4.map((datos) => {
+    const respuesta = agregarPB4(piezasPB(...datos), tablero);
+    tablero = respuesta.tablero;
+    return respuesta;
+  });
+  const pieza = (nuevo, id, texto) => ({ nuevo, id, texto });
+  exactoPI(esperar, respuestas.map((r) => Object.keys(r)), [1, 2, 3, 4].map(() => ['repetida', 'piezas', 'tablero']), 'las claves de cada respuesta en orden');
+  exactoPI(esperar, respuestas.map((r) => r.repetida), [false, false, false, false], 'ninguna repetida');
+  exactoPI(esperar, respuestas.map((r) => r.piezas), [
+    { indicador: pieza(true, 7, 'Satisfacción de clientes'), inductor: pieza(true, 8, 'Atención postventa'), iniciativa: pieza(true, 9, 'Programa de fidelización') },
+    { indicador: pieza(true, 10, 'Reclamos por mes'), inductor: pieza(false, 8, 'Atención postventa'), iniciativa: pieza(false, 9, 'Programa de fidelización') },
+    { indicador: pieza(true, 11, 'Participación de mercado'), inductor: pieza(true, 12, 'Campañas de captación'), iniciativa: pieza(true, 13, 'Plan comercial 2027') },
+    { indicador: pieza(true, 14, 'Índice de liquidez'), inductor: pieza(true, 15, 'Gestión de caja'), iniciativa: pieza(true, 16, 'Política de tesorería') }
+  ], 'las piezas de A, B, C y D');
+  exactoPI(esperar, tablero.siguienteId, 17, 'siguienteId');
+  exactoPI(esperar, tablero.lineas, [lineaPB(102, 7, 8, 9), lineaPB(102, 10, 8, 9), lineaPB(101, 11, 12, 13), lineaPB(104, 14, 15, 16)], 'las cuatro líneas');
+  exactoPI(esperar, tablero.indicadores, [[7, 'Satisfacción de clientes'], [10, 'Reclamos por mes'], [11, 'Participación de mercado'], [14, 'Índice de liquidez']].map(([id, texto]) => ({ id, texto, ficha: fichaIndicadorVaciaPB4() })), 'cuatro indicadores con su ficha vacía');
+  exactoPI(esperar, tablero.inductores, [{ id: 8, texto: 'Atención postventa' }, { id: 12, texto: 'Campañas de captación' }, { id: 15, texto: 'Gestión de caja' }], 'tres inductores sin ficha');
+  exactoPI(esperar, tablero.iniciativas, [[9, 'Programa de fidelización'], [13, 'Plan comercial 2027'], [16, 'Política de tesorería']].map(([id, texto]) => ({ id, texto, ficha: fichaIniciativaVaciaPB4() })), 'tres iniciativas con su ficha vacía');
+  exactoPI(esperar, tablero.pares, [[102, 7], [102, 10], [101, 11], [104, 14]].map(([objetivo, indicador]) => ({ objetivo, indicador, actual: null, periodos: [] })), 'cuatro pares en el orden de las líneas');
+  exactoPI(esperar, tablero.fichasObjetivo, [], 'no crea fichas de objetivo');
+  exactoPI(esperar, Object.keys(tablero), claves, 'el tablero conserva las claves de la entrada en su orden');
+  esperar(appPB4.parteBValidaPE(tablero) === true, 'el resultado pasa parteBValidaPE');
+  const copia = structuredClone(tablero);
+  appPB4.normalizarParteBPE(copia);
+  exactoPI(esperar, copia, tablero, 'normalizarParteBPE no lo cambia');
+  const porcion = { siguienteId: 1, lineas: [], indicadores: [], inductores: [], iniciativas: [], fichasObjetivo: [], pares: [] };
+  exactoPI(esperar, Object.keys(agregarPB4(piezasPB(...DATOS_H2_PB4[0]), porcion).tablero), Object.keys(porcion), 'con la porción del tablero devuelve esa porción');
+});
+
+prueba('X.238', 'resolverLinea: piezas que faltan, combinación repetida y elementos que se reutilizan escribiéndolos, de acuerdo con el Validador (CD302, BS.15 a BS.17)', (esperar) => {
+  const h2 = h2PB4();
+  const completa = () => piezasPB(102, 'Uno', 'Dos', 'Tres');
+  [null, undefined, NaN, '102'].forEach((objetivo) => exactoPI(esperar, agregarPB4(Object.assign(completa(), { objetivo }), h2), SIN_PIEZAS_PB4, 'falta el objetivo: ' + String(objetivo)));
+  ['indicador', 'inductor', 'iniciativa'].forEach((campo) => {
+    ['', '   ', '\t\n\r ', null, undefined, 5].forEach((valor) => exactoPI(esperar, agregarPB4(Object.assign(completa(), { [campo]: valor }), h2), SIN_PIEZAS_PB4, 'falta ' + campo + ': ' + JSON.stringify(valor)));
+  });
+  const repetida = agregarPB4(piezasPB(...DATOS_H2_PB4[0]), h2);
+  exactoPI(esperar, repetida, {
+    repetida: true,
+    piezas: { indicador: { nuevo: false, id: 7, texto: 'Satisfacción de clientes' }, inductor: { nuevo: false, id: 8, texto: 'Atención postventa' }, iniciativa: { nuevo: false, id: 9, texto: 'Programa de fidelización' } },
+    tablero: null
+  }, 'repetir la línea A');
+  const otra = agregarPB4(piezasPB(102, 'Satisfacción de clientes', 'Atención postventa', 'Encuesta de salida'), h2).tablero;
+  exactoPI(esperar, [otra.lineas.length, otra.pares.length, idsPB4(otra.iniciativas), lineasPB4(otra)[4], otra.siguienteId], [5, 4, [9, 13, 16, 17], [102, 7, 8, 17], 18], 'cambiar solo la iniciativa sí agrega, sin par nuevo');
+  const reuso = agregarPB4(piezasPB(101, ' satisfacción de clientes ', 'Atención postventa', 'Plan comercial 2027'), h2);
+  exactoPI(esperar, reuso.piezas.indicador, { nuevo: false, id: 7, texto: 'Satisfacción de clientes' }, 'el indicador escrito es el existente, con su texto guardado');
+  exactoPI(esperar, [lineasPB4(reuso.tablero)[4], paresPB4(reuso.tablero)[4], reuso.tablero.pares.length, idsPB4(reuso.tablero.indicadores), reuso.tablero.siguienteId], [[101, 7, 8, 13], [101, 7, 0], 5, [7, 10, 11, 14], 17], 'línea y quinto par');
+  esperar(reuso.tablero.indicadores === h2.indicadores, 'una lista que no cambia se comparte');
+  const anual = agregarPB4(piezasPB(101, 'Satisfacción de clientes (anual)', 'Atención postventa', 'Plan comercial 2027'), h2);
+  exactoPI(esperar, [anual.piezas.indicador, anual.tablero.indicadores.length], [{ nuevo: true, id: 17, texto: 'Satisfacción de clientes (anual)' }, 5], 'un texto distinto es un indicador nuevo');
+  const bordes = agregarPB4(piezasPB(101, '  Ventas  ', 'Atención postventa', 'Plan comercial 2027'), h2);
+  exactoPI(esperar, [bordes.piezas.indicador.texto, bordes.tablero.indicadores[4].texto], ['  Ventas  ', '  Ventas  '], 'un texto nuevo se guarda como se escribió');
+  const dobles = h2PB4();
+  dobles.inductores.push({ id: 90, texto: 'atención postventa' });
+  dobles.lineas.push(lineaPB(104, 7, 90, 9));
+  const porSegundo = agregarPB4(piezasPB(104, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'), dobles);
+  exactoPI(esperar, [porSegundo.repetida, porSegundo.piezas.inductor.id], [true, 8], 'la repetida mira todos los elementos que coinciden y la pieza es la del primero');
+  const casos = [
+    DATOS_H2_PB4[0], DATOS_H2_PB4[1], DATOS_H2_PB4[3], [102, 'SATISFACCIÓN DE CLIENTES', ' atención postventa', 'programa de fidelización '],
+    [101, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'], [102, 'Reclamos por mes', 'Gestión de caja', 'Programa de fidelización'],
+    [102, 'Índice de liquidez', 'Atención postventa', 'Programa de fidelización'], [102, 'Satisfacción de clientes', 'Atención postventa', 'Plan comercial 2027'],
+    [102, 'Nuevo indicador', 'Atención postventa', 'Programa de fidelización'], [101, 'Participación de mercado', 'Campañas de captación', 'PLAN COMERCIAL 2027']
+  ];
+  const resultados = casos.map((datos) => agregarPB4(piezasPB(...datos), h2).repetida);
+  exactoPI(esperar, resultados, casos.map((datos) => !validarPB4('linea', piezasPB(...datos), h2)), 'repetida es lo que rechaza el Validador');
+  exactoPI(esperar, resultados, [true, true, true, true, false, false, false, false, false, true], 'los diez casos');
+  const sinContador = Object.assign(h2PB4(), { siguienteId: 0 });
+  exactoPI(esperar, agregarPB4(completa(), sinContador), SIN_PIEZAS_PB4, 'sin identificador disponible no crea nada');
+  exactoPI(esperar, agregarPB4(piezasPB(101, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'), sinContador).tablero.lineas.length, 5, 'sin elementos nuevos no pide identificador');
+});
+
+prueba('X.239', 'resolverCambioDeElemento en el indicador, el inductor y la iniciativa: nuevo, renombrar y existente (CD303, BS.18, BS.19)', (esperar) => {
+  const nuevo = cambiarPB4(0, 'inductor', 'Servicio al cliente', h2PB4());
+  exactoPI(esperar, Object.keys(nuevo), ['error', 'regla', 'tablero', 'cuentas'], 'las claves en orden');
+  exactoPI(esperar, [nuevo.error, nuevo.regla, nuevo.cuentas], [null, 'nuevo', cambioPB4(0, 0, 0)], 'un inductor que usan dos líneas');
+  exactoPI(esperar, [lineasPB4(nuevo.tablero)[0], lineasPB4(nuevo.tablero)[1], idsPB4(nuevo.tablero.inductores), nuevo.tablero.inductores[3], nuevo.tablero.siguienteId], [[102, 7, 17, 9], [102, 10, 8, 9], [8, 12, 15, 17], { id: 17, texto: 'Servicio al cliente' }, 18], 'se crea solo para la línea A');
+  const renombrado = cambiarPB4(3, 'inductor', 'Control de caja', h2PB4());
+  exactoPI(esperar, [renombrado.error, renombrado.regla, renombrado.cuentas], [null, 'renombrar', cambioPB4(0, 0, 0)], 'un inductor que usa una sola línea');
+  exactoPI(esperar, [lineasPB4(renombrado.tablero)[3], renombrado.tablero.inductores, renombrado.tablero.siguienteId], [[104, 14, 15, 16], [{ id: 8, texto: 'Atención postventa' }, { id: 12, texto: 'Campañas de captación' }, { id: 15, texto: 'Control de caja' }], 17], 'conserva su identificador y no gasta ninguno');
+  const conDatos = h2PB4();
+  conDatos.indicadores[2].ficha.definicion = 'Cuota sobre el total del mercado';
+  conDatos.pares[2].periodos = [periodoPB(50, 40, 60)];
+  const indicador = cambiarPB4(2, 'indicador', '  Cuota de mercado ', conDatos);
+  exactoPI(esperar, [indicador.regla, indicador.cuentas, indicador.tablero.indicadores[2]], ['renombrar', cambioPB4(0, 0, 0), { id: 11, texto: '  Cuota de mercado ', ficha: Object.assign(fichaIndicadorVaciaPB4(), { definicion: 'Cuota sobre el total del mercado' }) }], 'renombrar un indicador conserva su ficha');
+  exactoPI(esperar, indicador.tablero.pares, conDatos.pares, 'y su par con sus períodos');
+  exactoPI(esperar, conDatos.indicadores[2].texto, 'Participación de mercado', 'sin modificar lo recibido');
+  const conFicha = () => {
+    const tablero = h2PB4();
+    tablero.iniciativas[1].ficha.porQue = 'Aumentar las ventas';
+    return tablero;
+  };
+  const existente = cambiarPB4(2, 'iniciativa', 'Programa de fidelización', conFicha());
+  exactoPI(esperar, [existente.error, existente.regla, existente.cuentas, idsPB4(existente.tablero.iniciativas), lineasPB4(existente.tablero)[2]], [null, 'existente', cambioPB4(0, 0, 1), [9, 16], [101, 11, 12, 9]], 'la iniciativa sin uso se descarta con su ficha');
+  const compartida = sumarPB4(conFicha(), [101, 'Otro indicador', 'Gestión de caja', 'Plan comercial 2027']);
+  const conservada = cambiarPB4(2, 'iniciativa', 'PROGRAMA DE FIDELIZACIÓN', compartida);
+  exactoPI(esperar, [conservada.regla, conservada.cuentas, idsPB4(conservada.tablero.iniciativas), conservada.tablero.iniciativas[1].ficha.porQue], ['existente', cambioPB4(0, 0, 0), [9, 13, 16], 'Aumentar las ventas'], 'si otra línea la usa se conserva con su ficha');
+  const otroIndicador = cambiarPB4(2, 'indicador', 'Reclamos por mes', s5PB4());
+  exactoPI(esperar, [otroIndicador.regla, otroIndicador.cuentas, idsPB4(otroIndicador.tablero.indicadores), paresPB4(otroIndicador.tablero)], ['existente', cambioPB4(1, 1, 1), [7, 10, 14], [[102, 7, 3], [102, 10, 3], [104, 14, 0], [101, 10, 0]]], 'el indicador sin uso cuenta como ficha descartada');
+  const otroInductor = cambiarPB4(3, 'inductor', 'Atención postventa', h2PB4());
+  exactoPI(esperar, [otroInductor.regla, otroInductor.cuentas, idsPB4(otroInductor.tablero.inductores)], ['existente', cambioPB4(0, 0, 0), [8, 12]], 'un inductor no tiene ficha y no cuenta');
+  const sinElemento = h2PB4();
+  sinElemento.inductores.splice(2, 1);
+  const creado = cambiarPB4(3, 'inductor', 'Control de caja', sinElemento);
+  exactoPI(esperar, [creado.regla, lineasPB4(creado.tablero)[3], idsPB4(creado.tablero.inductores)], ['nuevo', [104, 14, 17, 16], [8, 12, 17]], 'si el elemento actual no está en su lista se crea uno');
+  const indicadorNuevo = sumarPB4(h2PB4(), [101, 'Índice de liquidez', 'Gestión de caja', 'Plan comercial 2027']);
+  const separado = cambiarPB4(3, 'indicador', 'Liquidez corriente', indicadorNuevo);
+  exactoPI(esperar, [separado.regla, separado.tablero.indicadores[separado.tablero.indicadores.length - 1]], ['nuevo', { id: 17, texto: 'Liquidez corriente', ficha: fichaIndicadorVaciaPB4() }], 'un indicador nuevo nace con la ficha vacía');
+  const iniciativaNueva = cambiarPB4(0, 'iniciativa', 'Club de socios', h2PB4());
+  exactoPI(esperar, [iniciativaNueva.regla, iniciativaNueva.tablero.iniciativas[3]], ['nuevo', { id: 17, texto: 'Club de socios', ficha: fichaIniciativaVaciaPB4() }], 'una iniciativa nueva nace con la ficha vacía');
+});
+
+prueba('X.240', 'resolverCambioDeElemento en el objetivo y los pares que dejan de usarse, con sus cuentas (CD303, BS.20, BS.52)', (esperar) => {
+  const conFicha = (tablero) => Object.assign(tablero, { fichasObjetivo: [fichaObjetivoPB4(101)] });
+  const movida = cambiarPB4(2, 'objetivo', 302, conFicha(h2PB4()));
+  exactoPI(esperar, [movida.error, movida.regla, movida.cuentas], [null, 'existente', cambioPB4(1, 0, 1)], 'sin períodos');
+  exactoPI(esperar, [lineasPB4(movida.tablero)[2], paresPB4(movida.tablero), movida.tablero.fichasObjetivo, movida.tablero.pares[3]], [[302, 11, 12, 13], [[102, 7, 0], [102, 10, 0], [104, 14, 0], [302, 11, 0]], [], { objetivo: 302, indicador: 11, actual: null, periodos: [] }], 'sale el par viejo y la ficha y entra el par nuevo al final');
+  exactoPI(esperar, cambiarPB4(2, 'objetivo', 302, conFicha(s5PB4())).cuentas, cambioPB4(1, 1, 1), 'sobre S5 se pierde 1 período');
+  const conE = sumarPB4(s5PB4(), LINEA_E_PB4);
+  const enE = cambiarPB4(0, 'indicador', 'Encuestas respondidas', conE);
+  exactoPI(esperar, [enE.regla, enE.cuentas], ['nuevo', cambioPB4(0, 0, 0)], 'con la línea E no se pierde nada');
+  exactoPI(esperar, paresPB4(enE.tablero), [[102, 7, 3], [102, 10, 3], [101, 11, 1], [104, 14, 0], [102, 19, 0]], 'el par original conserva sus períodos y el nuevo nace sin ninguno');
+  const conF = sumarPB4(s5PB4(), LINEA_F_PB4);
+  const enF = cambiarPB4(0, 'indicador', 'Encuestas respondidas', conF);
+  exactoPI(esperar, [enF.regla, enF.cuentas], ['nuevo', cambioPB4(1, 3, 0)], 'sin la línea E el par se descarta con sus períodos');
+  exactoPI(esperar, [idsPB4(enF.tablero.indicadores).includes(7), paresPB4(enF.tablero)], [true, [[102, 10, 3], [101, 11, 1], [104, 14, 0], [101, 7, 0], [102, 17, 0]]], 'el indicador sigue porque lo usa la línea F');
+  const aOtroPar = cambiarPB4(2, 'objetivo', 102, sumarPB4(s5PB4(), [102, 'Participación de mercado', 'Gestión de caja', 'Plan comercial 2027']));
+  exactoPI(esperar, [aOtroPar.cuentas, aOtroPar.tablero.pares.length], [cambioPB4(1, 1, 0), 4], 'si el par resultante ya existe no se agrega otro');
+});
+
+prueba('X.241', 'resolverCambioDeElemento: combinación repetida, casos sin nada que hacer y coincidencia con el Validador (CD303)', (esperar) => {
+  const repetida = { error: 'repetida', regla: 'existente', tablero: null, cuentas: cambioPB4(0, 0, 0) };
+  exactoPI(esperar, cambiarPB4(1, 'indicador', 'Satisfacción de clientes', h2PB4()), repetida, 'el indicador de B pasa a ser el de A');
+  const conOtra = sumarPB4(h2PB4(), [101, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización']);
+  exactoPI(esperar, cambiarPB4(4, 'objetivo', 102, conOtra), repetida, 'el objetivo de 101 a 102');
+  const h2 = h2PB4();
+  [-1, 4, 1.5, '0', null, undefined, NaN].forEach((posicion) => exactoPI(esperar, cambiarPB4(posicion, 'indicador', 'Otro', h2), SIN_CAMBIO_PB4, 'la línea ' + String(posicion) + ' no existe'));
+  exactoPI(esperar, cambiarPB4(0, 'perspectiva', 'Otro', h2), SIN_CAMBIO_PB4, 'un campo que no es de la línea');
+  ['104', NaN, null, undefined, Infinity].forEach((valor) => exactoPI(esperar, cambiarPB4(0, 'objetivo', valor, h2), SIN_CAMBIO_PB4, 'objetivo ' + String(valor)));
+  ['indicador', 'inductor', 'iniciativa'].forEach((campo) => {
+    ['', '  ', '\t\n\r', 5, null].forEach((valor) => exactoPI(esperar, cambiarPB4(0, campo, valor, h2), SIN_CAMBIO_PB4, campo + ' vacío ' + JSON.stringify(valor)));
+  });
+  exactoPI(esperar, cambiarPB4(0, 'objetivo', 102, h2), SIN_CAMBIO_PB4, 'el mismo objetivo');
+  [['indicador', '  SATISFACCIÓN DE CLIENTES '], ['inductor', 'atención postventa'], ['iniciativa', 'Programa de fidelización']].forEach(([campo, texto]) => exactoPI(esperar, cambiarPB4(0, campo, texto, h2), SIN_CAMBIO_PB4, 'el mismo ' + campo));
+  const amplio = sumarPB4(conOtra, [101, 'Reclamos por mes', 'Gestión de caja', 'Plan comercial 2027']);
+  const casos = [
+    [1, 'indicador', 'Satisfacción de clientes'], [0, 'indicador', 'reclamos por mes'], [4, 'objetivo', 102], [0, 'objetivo', 101], [0, 'objetivo', 104], [1, 'objetivo', 101],
+    [0, 'indicador', 'Participación de mercado'], [0, 'inductor', 'Gestión de caja'], [0, 'iniciativa', 'Plan comercial 2027'], [5, 'inductor', 'Atención postventa'],
+    [5, 'indicador', 'Algo nuevo'], [0, 'objetivo', 102]
+  ];
+  const rechazados = casos.map(([linea, campo, valor]) => !validarPB4('elemento', valor, Object.assign({}, amplio, { tipo: campo, linea })));
+  exactoPI(esperar, casos.map(([linea, campo, valor]) => cambiarPB4(linea, campo, valor, amplio).error === 'repetida'), rechazados, 'error "repetida" exactamente cuando el Validador rechaza');
+  esperar(rechazados.filter((r) => r).length >= 3 && rechazados.filter((r) => !r).length >= 6, 'la tabla tiene casos de los dos tipos');
+  const sinContador = Object.assign(h2PB4(), { siguienteId: 0 });
+  exactoPI(esperar, cambiarPB4(0, 'inductor', 'Servicio al cliente', sinContador), SIN_CAMBIO_PB4, 'sin identificador disponible no cambia nada');
+  exactoPI(esperar, cambiarPB4(3, 'inductor', 'Control de caja', sinContador).regla, 'renombrar', 'renombrar no pide identificador');
+});
+
+prueba('X.242', 'consolidarTablero con H2: las líneas, las listas y los pares con su tipo y su frecuencia (CD304, BS.13, BS.14, BS.23, BS.25)', (esperar) => {
+  const h2 = h2PB4();
+  Object.assign(h2.indicadores[0].ficha, { tipo: 'creciente', frecuencia: 'TRIMESTRAL' });
+  Object.assign(h2.indicadores[1].ficha, { tipo: 'decreciente', frecuencia: 'MENSUAL' });
+  const vista = verPB4(h2);
+  exactoPI(esperar, Object.keys(vista), ['lineas', 'ocultas', 'listas', 'pares'], 'las claves en orden');
+  exactoPI(esperar, vista.lineas.map((l) => Object.keys(l)), [1, 2, 3, 4].map(() => ['posicion', 'perspectiva', 'objetivo', 'indicador', 'inductor', 'iniciativa']), 'las claves de cada línea');
+  exactoPI(esperar, vista.lineas[0], {
+    posicion: 0, perspectiva: 2, objetivo: { id: 102, numero: 2, texto: 'Mejorar la satisfacción de los clientes' },
+    indicador: { id: 7, texto: 'Satisfacción de clientes' }, inductor: { id: 8, texto: 'Atención postventa' }, iniciativa: { id: 9, texto: 'Programa de fidelización' }
+  }, 'la primera línea completa');
+  exactoPI(esperar, vista.lineas.map((l) => [l.posicion, l.perspectiva, l.objetivo.id, l.indicador.id, l.inductor.id, l.iniciativa.id]), [[0, 2, 102, 7, 8, 9], [1, 2, 102, 10, 8, 9], [2, 1, 101, 11, 12, 13], [3, 1, 104, 14, 15, 16]], 'las cuatro líneas en el orden guardado');
+  exactoPI(esperar, vista.ocultas, 0, 'ninguna oculta');
+  exactoPI(esperar, Object.keys(vista.listas), ['objetivos', 'objetivosConLinea', 'indicadores', 'inductores', 'iniciativas'], 'las claves de listas');
+  exactoPI(esperar, [idsPB4(vista.listas.objetivos), vista.listas.objetivos.map((o) => o.numero)], [[101, 102, 104, 201, 302], [1, 2, 4, 1, 2]], 'los objetivos que se ven, sin el 203');
+  exactoPI(esperar, vista.listas.objetivos[0], { id: 101, numero: 1, texto: 'Aumentar la participación de mercado' }, 'la forma de un objetivo');
+  exactoPI(esperar, idsPB4(vista.listas.objetivosConLinea), [101, 102, 104], 'solo los que tienen línea');
+  exactoPI(esperar, [idsPB4(vista.listas.indicadores), idsPB4(vista.listas.inductores), idsPB4(vista.listas.iniciativas)], [[7, 10, 11, 14], [8, 12, 15], [9, 13, 16]], 'los elementos');
+  exactoPI(esperar, [vista.listas.indicadores[0], vista.listas.iniciativas[0]], [{ id: 7, texto: 'Satisfacción de clientes' }, { id: 9, texto: 'Programa de fidelización' }], 'cada elemento con id y texto, sin ficha');
+  const par = (perspectiva, objetivo, indicador, tipo, frecuencia) => ({ perspectiva, objetivo, indicador, tipo, frecuencia });
+  exactoPI(esperar, vista.pares, [par(2, 102, 7, 'creciente', 'TRIMESTRAL'), par(2, 102, 10, 'decreciente', 'MENSUAL'), par(1, 101, 11, null, ''), par(1, 104, 14, null, '')], 'los cuatro pares');
+  h2.indicadores[0].ficha.tipo = 'constante';
+  delete h2.indicadores[0].ficha.frecuencia;
+  exactoPI(esperar, verPB4(h2).pares[0], par(2, 102, 7, null, ''), 'un tipo desconocido sale null y una frecuencia que falta, vacía');
+});
+
+prueba('X.243', 'consolidarTablero con líneas ocultas, textos que faltan y entradas que no sirven (CD304, BS.53, BS.64, CD274)', (esperar) => {
+  const h2 = h2PB4();
+  const antes = verPB4(h2);
+  const oculta = verPB4(h2, filasPB4(sinPerspectiva102PB4()));
+  exactoPI(esperar, [oculta.lineas.map((l) => l.posicion), oculta.ocultas], [[2, 3], 2], 'las líneas del 102 se ocultan');
+  exactoPI(esperar, [idsPB4(oculta.listas.objetivos), idsPB4(oculta.listas.objetivosConLinea)], [[101, 104, 201, 302], [101, 104]], 'los objetivos');
+  exactoPI(esperar, [oculta.listas.indicadores, oculta.listas.inductores, oculta.listas.iniciativas], [antes.listas.indicadores, antes.listas.inductores, antes.listas.iniciativas], 'los mismos elementos');
+  exactoPI(esperar, oculta.pares.map((p) => [p.objetivo, p.indicador]), [[101, 11], [104, 14]], 'sin los pares ocultos');
+  exactoPI(esperar, verPB4(h2), antes, 'al devolver la perspectiva sale como antes');
+  const tres = [DATOS_H2_PB4[0], DATOS_H2_PB4[1], [102, 'Satisfacción de clientes', 'Otro inductor', 'Programa de fidelización']].reduce(sumarPB4, b2PB4());
+  exactoPI(esperar, verPB4(tres).pares.map((p) => p.indicador), [7, 10], 'un par por combinación');
+  tres.lineas.shift();
+  exactoPI(esperar, verPB4(tres).pares.map((p) => p.indicador), [10, 7], 'el par pasa al lugar de su primera línea restante');
+  const finales = finalesPB3();
+  finales[1].texto = '  ';
+  const sinTexto = verPB4(h2, filasPB4(null, finales));
+  exactoPI(esperar, [sinTexto.lineas[0].objetivo.texto, sinTexto.listas.objetivosConLinea[1].texto], ['sin descripción', 'sin descripción'], 'un final sin descripción');
+  const rota = consolidarPB4([lineaPB(102, 77, 78, 79)], h2, filasPB4());
+  exactoPI(esperar, [rota.lineas[0].indicador, rota.lineas[0].inductor, rota.lineas[0].iniciativa], [{ id: 77, texto: '' }, { id: 78, texto: '' }, { id: 79, texto: '' }], 'un elemento que no existe sale sin texto');
+  exactoPI(esperar, rota.pares, [{ perspectiva: 2, objetivo: 102, indicador: 77, tipo: null, frecuencia: '' }], 'y su par, sin tipo ni frecuencia');
+  const nadie = verPB4(h2, filasPB4([]));
+  exactoPI(esperar, [nadie.lineas, nadie.ocultas, nadie.pares, nadie.listas.objetivos, nadie.listas.indicadores.length], [[], 4, [], [], 4], 'sin filas visibles');
+  const vacia = { lineas: [], ocultas: 0, listas: { objetivos: [], objetivosConLinea: [], indicadores: [], inductores: [], iniciativas: [] }, pares: [] };
+  [null, undefined, 'x', 7, {}].forEach((x) => exactoPI(esperar, consolidarPB4(x, x, x), vacia, 'entradas que no son arreglos: ' + String(x)));
+  const fila = (cambios) => Object.assign({ id: 102, numero: 2, texto: 'a', perspectiva: 2, visible: true }, cambios);
+  const repetidas = consolidarPB4([lineaPB(102, 7, 8, 9)], h2, [fila({ visible: false, texto: 'no' }), fila({ texto: 'primera' }), fila({ texto: 'segunda', perspectiva: 3 }), fila({ id: null }), fila({ id: '103' }), null]);
+  exactoPI(esperar, [repetidas.listas.objetivos, repetidas.lineas[0].perspectiva], [[{ id: 102, numero: 2, texto: 'primera' }], 2], 'cuentan las visibles con id y manda la primera');
+  const conBasura = consolidarPB4([null, lineaPB(102, 7, 8, 9)], { indicadores: [null, { id: null, texto: 'x' }, { id: 7, texto: 'y' }] }, filasPB4());
+  exactoPI(esperar, [conBasura.lineas.map((l) => l.posicion), conBasura.ocultas, conBasura.listas.indicadores], [[1], 1, [{ id: 7, texto: 'y' }]], 'la posición es la guardada y lo que no es un elemento no se ofrece');
+});
+
+prueba('X.244', 'calcularDescarte "linea" y "tablero": qué se quita, qué se conserva y las cuentas (CD305, BS.21, BS.22, BS.52)', (esperar) => {
+  const conFichas = () => {
+    const tablero = Object.assign(h2PB4(), { fichasObjetivo: [fichaObjetivoPB4(101)], relaciones: relacionesPB4() });
+    tablero.indicadores[2].ficha.definicion = 'Cuota sobre el total del mercado';
+    return tablero;
+  };
+  const h2 = conFichas();
+  const sinC = descartarPB4(h2, { tipo: 'linea', posicion: 2 });
+  exactoPI(esperar, Object.keys(sinC), ['estado', 'cuentas'], 'las claves en orden');
+  exactoPI(esperar, sinC.cuentas, descartePB4(0, 1, 1, 0), 'cuentas al quitar la línea C');
+  exactoPI(esperar, [lineasPB4(sinC.estado), elementosPB4(sinC.estado), sinC.estado.fichasObjetivo, paresPB4(sinC.estado)], [[[102, 7, 8, 9], [102, 10, 8, 9], [104, 14, 15, 16]], [[7, 10, 14], [8, 15], [9, 16]], [], [[102, 7, 0], [102, 10, 0], [104, 14, 0]]], 'salen la ficha, el indicador 11, el inductor 12, la iniciativa 13 y el par');
+  exactoPI(esperar, [sinC.estado.perspectivas, sinC.estado.seguimientos, sinC.estado.grupos, sinC.estado.relaciones, sinC.estado.siguienteId], [h2.perspectivas, h2.seguimientos, h2.grupos, h2.relaciones, 17], 'lo demás no cambia');
+  exactoPI(esperar, Object.keys(sinC.estado), Object.keys(h2), 'las claves del estado en orden');
+  const sinB = descartarPB4(conFichas(), { tipo: 'linea', posicion: 1 });
+  exactoPI(esperar, [sinB.cuentas, elementosPB4(sinB.estado), paresPB4(sinB.estado), sinB.estado.fichasObjetivo.length], [descartePB4(0, 1, 1, 0), [[7, 11, 14], [8, 12, 15], [9, 13, 16]], [[102, 7, 0], [101, 11, 0], [104, 14, 0]], 1], 'quitar la línea B solo descarta su indicador y su par');
+  const conE = sumarPB4(s5PB4(), LINEA_E_PB4);
+  const sinA = descartarPB4(conE, { tipo: 'linea', posicion: 0 });
+  exactoPI(esperar, [sinA.cuentas, paresPB4(sinA.estado)[0]], [descartePB4(0, 1, 0, 0), [102, 7, 3]], 'con la línea E el par conserva sus períodos');
+  const sinE = descartarPB4(sinA.estado, { tipo: 'linea', posicion: 3 });
+  exactoPI(esperar, [sinE.cuentas, elementosPB4(sinE.estado)], [descartePB4(0, 1, 1, 3), [[10, 11, 14], [8, 12, 15], [9, 13, 16]]], 'al quitar la línea E se descarta lo que solo ella usaba');
+  [-1, 4, 1.5, '0', undefined].forEach((posicion) => exactoPI(esperar, descartarPB4(h2, { tipo: 'linea', posicion }), SIN_DESCARTE_PB4, 'la línea ' + String(posicion) + ' no existe'));
+  const s5 = Object.assign(s5PB4(), { fichasObjetivo: [fichaObjetivoPB4(101)] });
+  const vacio = descartarPB4(s5, { tipo: 'tablero' });
+  exactoPI(esperar, vacio.cuentas, descartePB4(0, 4, 4, 7), 'cuentas de borrar todo');
+  exactoPI(esperar, [vacio.estado.lineas, vacio.estado.indicadores, vacio.estado.inductores, vacio.estado.iniciativas, vacio.estado.fichasObjetivo, vacio.estado.pares], [[], [], [], [], [], []], 'el tablero queda vacío');
+  exactoPI(esperar, [vacio.estado.siguienteId, vacio.estado.perspectivas, vacio.estado.seguimientos, vacio.estado.grupos], [17, s5.perspectivas, s5.seguimientos, s5.grupos], 'sin tocar lo demás');
+  const limpio = descartarPB4(b2PB4(), { tipo: 'tablero' });
+  exactoPI(esperar, [limpio.estado, limpio.cuentas], [b2PB4(), descartePB4(0, 0, 0, 0)], 'sin líneas devuelve un estado igual');
+});
+
+prueba('X.245', 'calcularDescarte "huerfanos" después de cambiar iniciativas con líneas ocultas (CD305, BS.11, BS.64)', (esperar) => {
+  const inicial = Object.assign(s5PB4(), { relaciones: relacionesPB4(), seguimientos: sinPerspectiva102PB4(), fichasObjetivo: [fichaObjetivoPB4(102)] });
+  const primero = cambiarPB4(3, 'iniciativa', 'Programa de fidelización', inicial);
+  exactoPI(esperar, [primero.regla, primero.cuentas, idsPB4(primero.tablero.iniciativas)], ['existente', cambioPB4(0, 0, 1), [9, 13]], 'sale "Política de tesorería"');
+  const segundo = cambiarPB4(3, 'iniciativa', 'Plan comercial 2027', primero.tablero);
+  exactoPI(esperar, [segundo.regla, segundo.cuentas, idsPB4(segundo.tablero.iniciativas)], ['existente', cambioPB4(0, 0, 0), [9, 13]], 'la 9 la usan las líneas ocultas');
+  const limpio = descartarPB4(segundo.tablero, { tipo: 'huerfanos', ids: [102] });
+  exactoPI(esperar, limpio.cuentas, descartePB4(1, 2, 2, 6), 'cuentas');
+  exactoPI(esperar, [idsPB4(limpio.estado.seguimientos), limpio.estado.relaciones, limpio.estado.fichasObjetivo], [[101, 104, 201, 302], [], []], 'salen su seguimiento, sus relaciones y su ficha');
+  exactoPI(esperar, [lineasPB4(limpio.estado), elementosPB4(limpio.estado), paresPB4(limpio.estado)], [[[101, 11, 12, 13], [104, 14, 15, 13]], [[11, 14], [12, 15], [13]], [[101, 11, 1], [104, 14, 0]]], 'y lo que solo sus líneas usaban');
+  exactoPI(esperar, descartarPB4(segundo.tablero, { tipo: 'huerfanos', ids: [102, 102, 999, '101', null] }).cuentas, descartePB4(1, 2, 2, 6), 'solo cuentan los id numéricos con seguimiento, una vez');
+  const dos = descartarPB4(segundo.tablero, { tipo: 'huerfanos', ids: [101, 201] });
+  exactoPI(esperar, [dos.cuentas, idsPB4(dos.estado.seguimientos), dos.estado.relaciones], [descartePB4(2, 1, 1, 1), [102, 104, 302], [segundo.tablero.relaciones[2]]], 'dos huérfanos a la vez, con la relación como causa y como efecto');
+  [[999], [], undefined, '102', ['102']].forEach((ids) => exactoPI(esperar, descartarPB4(segundo.tablero, { tipo: 'huerfanos', ids }), SIN_DESCARTE_PB4, 'sin ningún id con seguimiento: ' + JSON.stringify(ids)));
+});
+
+prueba('X.246', 'calcularDescarte "perspectiva", "grupos" y "mapa", los seguimientos que ya no sostiene nada y los casos sin efecto (CD305, CD264, BS.3, BS.7, BS.9)', (esperar) => {
+  const conR = () => Object.assign(b2PB4(), { relaciones: relacionesPB4() });
+  const sinClientes = descartarPB4(conR(), { tipo: 'perspectiva', id: 2 });
+  exactoPI(esperar, sinClientes.cuentas, descartePB4(1, 0, 0, 0), 'cuentas');
+  exactoPI(esperar, [idsPB4(sinClientes.estado.perspectivas), idsPB4(sinClientes.estado.grupos), sinClientes.estado.relaciones], [[1, 3, 4], [6], relacionesPB4().slice(0, 2)], 'salen la perspectiva, su grupo y la relación del grupo');
+  exactoPI(esperar, sinClientes.estado.seguimientos[1], seguimientoPB3('objetivo', 102, null, 'Mejorar la satisfacción de los clientes'), 'el seguimiento del 102 queda sin perspectiva');
+  exactoPI(esperar, sinClientes.estado.seguimientos.length, 5, 'los demás siguen');
+  const sinR = descartarPB4(b2PB4(), { tipo: 'perspectiva', id: 2 });
+  exactoPI(esperar, [idsPB4(sinR.estado.seguimientos), sinR.cuentas], [[101, 104, 201, 302], descartePB4(1, 0, 0, 0)], 'sin nada que dependa de él se descarta');
+  const conH2 = descartarPB4(h2PB4(), { tipo: 'perspectiva', id: 2 });
+  exactoPI(esperar, [idsPB4(conH2.estado.seguimientos), conH2.estado.lineas.length, conH2.estado.pares.length, conH2.estado.indicadores.length, conH2.cuentas], [[101, 102, 104, 201, 302], 4, 4, 4, descartePB4(1, 0, 0, 0)], 'con líneas se conserva y no se borra nada del tablero');
+  const sostenes = {
+    'una ficha de objetivo': { fichasObjetivo: [fichaObjetivoPB4(102)] },
+    'un par': { pares: [{ objetivo: 102, indicador: 99, actual: null, periodos: [] }] },
+    'una línea': { lineas: [lineaPB(102, 1, 2, 3)] },
+    'una relación como causa': { relaciones: [relacionesPB4()[1]] },
+    'una relación como efecto': { relaciones: [relacionesPB4()[0]] }
+  };
+  Object.keys(sostenes).forEach((nombre) => {
+    const resultado = descartarPB4(Object.assign(b2PB4(), sostenes[nombre]), { tipo: 'perspectiva', id: 2 });
+    exactoPI(esperar, idsPB4(resultado.estado.seguimientos), [101, 102, 104, 201, 302], 'el seguimiento se conserva por ' + nombre);
+  });
+  const grupoHomonimo = Object.assign(b2PB4(), { relaciones: [relacionPB3(extremoPB3('grupo', 102, 1), extremoPB3('objetivo', 101, 1))] });
+  exactoPI(esperar, idsPB4(descartarPB4(grupoHomonimo, { tipo: 'perspectiva', id: 2 }).estado.seguimientos), [101, 104, 201, 302], 'un grupo con el mismo número no sostiene al objetivo');
+  [{ tipo: 'grupos', id: 5 }, { tipo: 'grupos' }].forEach((accion) => {
+    const resultado = descartarPB4(conR(), accion);
+    exactoPI(esperar, [idsPB4(resultado.estado.grupos), resultado.estado.relaciones, resultado.cuentas], [accion.id === 5 ? [6] : [], relacionesPB4().slice(0, 2), descartePB4(0, 0, 0, 0)], 'borrar ' + (accion.id === 5 ? 'un grupo' : 'los grupos'));
+    exactoPI(esperar, [resultado.estado.perspectivas, resultado.estado.seguimientos], [perspectivasPB3(), seguimientosPB3()], 'sin tocar perspectivas ni asignaciones');
+  });
+  const mapa = descartarPB4(conR(), { tipo: 'mapa' });
+  exactoPI(esperar, [mapa.estado.grupos, mapa.estado.relaciones, mapa.estado.perspectivas, mapa.estado.seguimientos, mapa.cuentas], [[], [], perspectivasPB3(), seguimientosPB3(), descartePB4(0, 0, 0, 0)], 'borrar todo el mapa');
+  const oculto = descartarPB4(Object.assign(conR(), { seguimientos: sinPerspectiva102PB4() }), { tipo: 'mapa' });
+  exactoPI(esperar, idsPB4(oculto.estado.seguimientos), [101, 104, 201, 302], 'sin relaciones se descarta el seguimiento que ya estaba sin perspectiva');
+  const vacios = [{ tipo: 'mapa' }, { tipo: 'grupos' }, { tipo: 'tablero' }];
+  vacios.forEach((accion) => esperar(descartarPB4(appPB4.parteBVaciaPE(), accion).estado !== null, accion.tipo + ' devuelve siempre un estado'));
+  [{ tipo: 'grupos', id: 99 }, { tipo: 'grupos', id: null }, { tipo: 'perspectiva', id: 9 }, { tipo: 'perspectiva' }, { tipo: 'linea', posicion: 0 }, { tipo: 'relaciones' }, {}, null, 'mapa', 5, []].forEach((accion) => {
+    exactoPI(esperar, descartarPB4(conR(), accion), SIN_DESCARTE_PB4, 'acción sin efecto: ' + JSON.stringify(accion));
+  });
+  [null, undefined, 'x', 5, []].forEach((estado) => exactoPI(esperar, descartarPB4(estado, { tipo: 'mapa' }), SIN_DESCARTE_PB4, 'estado que no es un objeto: ' + String(estado)));
+});
+
+prueba('X.247', 'Los cuatro métodos son puros: no cambian sus entradas, funcionan sueltos, devuelven estados que se pueden guardar y no usan el reloj, el DOM ni el almacenamiento (CD302 a CD306)', (esperar) => {
+  const base = () => Object.assign(s5PB4(), { relaciones: relacionesPB4(), fichasObjetivo: [fichaObjetivoPB4(101)] });
+  const libre = base();
+  const congelado = congelarPB(libre);
+  const antes = JSON.stringify(congelado);
+  const filas = congelarPB(filasPB4());
+  const resolver = appPB4.MotorCalculo.resolverLinea;
+  const cambiar = appPB4.MotorCalculo.resolverCambioDeElemento;
+  const consolidar = appPB4.MotorCalculo.consolidarTablero;
+  const descartar = appPB4.MotorCalculo.calcularDescarte;
+  const devueltos = [
+    resolver(congelarPB(piezasPB(...LINEA_E_PB4)), congelado).tablero,
+    resolver(congelarPB(piezasPB(101, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización')), congelado).tablero,
+    cambiar(0, 'objetivo', 302, congelado).tablero,
+    cambiar(0, 'inductor', 'Servicio al cliente', congelado).tablero,
+    cambiar(3, 'inductor', 'Control de caja', congelado).tablero,
+    cambiar(2, 'iniciativa', 'Programa de fidelización', congelado).tablero,
+    descartar(congelado, congelarPB({ tipo: 'perspectiva', id: 2 })).estado,
+    descartar(congelado, congelarPB({ tipo: 'huerfanos', ids: [102] })).estado,
+    descartar(congelado, congelarPB({ tipo: 'linea', posicion: 0 })).estado,
+    descartar(congelado, congelarPB({ tipo: 'tablero' })).estado,
+    descartar(congelado, congelarPB({ tipo: 'grupos', id: 5 })).estado,
+    descartar(congelado, congelarPB({ tipo: 'grupos' })).estado,
+    descartar(congelado, congelarPB({ tipo: 'mapa' })).estado
+  ];
+  const vista = consolidar(congelado.lineas, congelado, filas);
+  exactoPI(esperar, vista.lineas.length, 4, 'consolidarTablero suelto y congelado');
+  exactoPI(esperar, JSON.stringify(congelado), antes, 'las entradas no cambian');
+  devueltos.forEach((estado, k) => esperar(estado !== null && estado !== congelado && appPB4.parteBValidaPE(estado) === true, 'el resultado ' + k + ' es un objeto nuevo que pasa parteBValidaPE'));
+  const basura = [null, 5, 'x', [], {}, undefined];
+  const conHuecos = new Array(3);
+  [basura, conHuecos, null, 'x', {}].forEach((lista) => {
+    const rara = { lineas: lista, indicadores: lista, inductores: lista, iniciativas: lista, pares: lista, fichasObjetivo: lista, perspectivas: lista, seguimientos: lista, grupos: lista, relaciones: lista, siguienteId: 1 };
+    resolver(piezasPB(101, 'a', 'b', 'c'), rara);
+    resolver(lista, lista);
+    cambiar(0, 'indicador', 'a', rara);
+    cambiar(1, 'objetivo', 101, rara);
+    consolidar(lista, rara, lista);
+    ['perspectiva', 'huerfanos', 'linea', 'tablero', 'grupos', 'mapa'].forEach((tipo) => descartar(rara, { tipo, id: 1, ids: lista, posicion: 1 }));
+  });
+  esperar(resolver(piezasPB(101, 'a', 'b', 'c'), null).tablero === null, 'sin tablero no hay contador y no crea nada');
+  [0, 1, 2].forEach((k) => {
+    const region = regionPB4(html, k);
+    esperar(region.length > 0, 'la región ' + (k + 1) + ' existe');
+    esperar(!/\b(Date|document|window|localStorage|sessionStorage|this)\b/.test(region), 'la región ' + (k + 1) + ' no nombra el reloj, el DOM, el almacenamiento ni this');
+  });
+});
+
+prueba('X.248', 'Anclas del código, solo las inserciones del cuarto bloque de la Parte B sobre el código anterior: las tres regiones, su lugar, los caracteres y los nombres de la región de ayudas (CD306)', (esperar) => {
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const viejo = sinBloque4PB(sinPosterioresPB(4, html));
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8')], ['f91728a9c94b9f6ced3335299904c829324ee0eb064c055cde798cf758d528a7', 1074653], 'sin lo nuevo es el index.html de e34a594');
+  MARCAS_PB4.forEach(([apertura, cierre]) => exactoPI(esperar, [cuenta(html, apertura), cuenta(html, cierre)], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 80)));
+  const regiones = [0, 1, 2].map((k) => regionPB4(html, k));
+  esperar(regiones.every((texto) => texto.length > 0 && !texto.includes('\n\n\n') && !/\n[ ]+\n/.test(texto)), 'las tres regiones existen, contiguas y sin líneas en blanco dobles');
+  esperar(html.includes('\n' + MARCAS_PB3[0][1] + '\n\n' + MARCAS_PB4[0][0] + '\n'), 'la región de ayudas sigue a la del tercer bloque');
+  esperar(html.includes('\n' + MARCAS_PB4[0][1] + '\n\n    const MotorCalculo = {\n'), 'y va justo antes de MotorCalculo');
+  esperar(html.includes('\n' + MARCAS_PB3[1][1] + '\n\n' + MARCAS_PB4[1][0] + '\n'), 'la región de los tres métodos sigue a la del tercer bloque');
+  esperar(html.includes('\n' + MARCAS_PB4[1][1] + '\n\n' + MARCAS_PB4[2][0] + '\n'), 'la de calcularDescarte sigue a la anterior');
+  esperar(html.includes('\n' + MARCAS_PB4[2][1] + '\n    };\n'), 'y cierra el objeto');
+  const agregado = regiones.join('\n');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const guion = sinPosterioresPB(4, scriptPorId('app'));
+  const propias = declaraciones(regiones[0]);
+  esperar(propias.length > 0 && propias.every((nombre) => nombre.endsWith('PB')), 'todos los nombres de la región de ayudas terminan en PB');
+  propias.forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, 'se declara una vez: ' + nombre));
+  const fuera = declaraciones(sinBloque4PB(guion));
   exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región de ayudas');
 });
 
