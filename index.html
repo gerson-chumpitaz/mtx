@@ -1963,6 +1963,46 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return 'DEPENDIENTES';
     }
 
+    // PE, Parte B, tercer bloque: inicio de las ayudas del Motor de Cálculo (Construction II, tercer bloque; CD299 y CD300).
+    // Constantes y funciones sueltas y puras de resolverFinales y armarMapa. No modifican lo que reciben ni llaman a ningún componente.
+
+    // Puntos de conexión que ofrecen los formularios: ocho un objetivo y cuatro un grupo (CD300).
+    const PUNTOS_OBJETIVO_PB = 8;
+    const PUNTOS_GRUPO_PB = 4;
+
+    // Recibe cualquier valor y devuelve el mismo si es un número finito, o null. Así salen numero e id de una fila (CD299).
+    function numeroFinitoPB(valor) {
+      return Number.isFinite(valor) ? valor : null;
+    }
+
+    // Recibe cualquier valor y devuelve el mismo si es un texto, sin recortarlo, o la cadena vacía (CD299 y CD300).
+    function textoRecibidoPB(valor) {
+      return typeof valor === 'string' ? valor : '';
+    }
+
+    // Recibe la lista de perspectivas y devuelve el conjunto de sus id numéricos finitos, los únicos a los que se puede asignar (CD299 y CD300).
+    function idsPerspectivaPB(perspectivas) {
+      const lista = listaPE(perspectivas);
+      const ids = new Set();
+      for (let i = 0; i < lista.length; i++) {
+        const id = objetoPE(lista[i]).id;
+        if (Number.isFinite(id)) ids.add(id);
+      }
+      return ids;
+    }
+
+    // Recibe un seguimiento y el texto que debe llevar y devuelve uno nuevo con las cuatro claves; origen, id y perspectiva son los guardados (CD299).
+    function seguimientoSalidaPB(seguimiento, texto) {
+      return { origen: seguimiento.origen, id: seguimiento.id, perspectiva: seguimiento.perspectiva, texto };
+    }
+
+    // Recibe un extremo de una relación guardada y devuelve una copia con tipo, id y punto, sin revisarlos (CD300).
+    function extremoGuardadoPB(extremo) {
+      const guardado = objetoPE(extremo);
+      return { tipo: guardado.tipo, id: guardado.id, punto: guardado.punto };
+    }
+    // PE, Parte B, tercer bloque: fin de las ayudas del Motor de Cálculo.
+
     const MotorCalculo = {
       calcularBCG(divisiones) {
         const filas = divisiones.map((d) => ({
@@ -2488,7 +2528,104 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         }
         const estado = lista.length === 0 ? 'sinFinales' : (sueltos > 0 ? 'conAvisos' : 'listo');
         return { estado, finales: lista.length, sueltos };
-      }
+      },
+
+      // PE, Parte B, tercer bloque: inicio de resolverFinales y armarMapa (CD299 y CD300).
+      // PE. finales: el arreglo finales de calcularFinales. perspectivas y seguimientos: las listas de parteB. Devuelve un ResultadoVisibilidad:
+      // { filas, huerfanos, renovar, sinId } (CD299, CD261 y CD264). filas tiene una entrada por final, en su orden y sin recortar. huerfanos son los
+      // seguimientos cuyo final no está y renovar, los que guardan un texto distinto del actual. Lo que no es un arreglo equivale a una lista vacía.
+      // No modifica nada y devuelve objetos nuevos en cada llamada.
+      resolverFinales(finales, perspectivas, seguimientos) {
+        const listaFinales = listaPE(finales);
+        const listaSeguimientos = listaPE(seguimientos);
+        const existentes = idsPerspectivaPB(perspectivas);
+        const primeros = new Map();
+        for (let i = 0; i < listaSeguimientos.length; i++) {
+          const seguimiento = objetoPE(listaSeguimientos[i]);
+          if (Number.isFinite(seguimiento.id) && !primeros.has(seguimiento.id)) primeros.set(seguimiento.id, seguimiento.perspectiva);
+        }
+        const filas = [];
+        const textos = new Map();
+        for (let i = 0; i < listaFinales.length; i++) {
+          const final = objetoPE(listaFinales[i]);
+          const id = numeroFinitoPB(final.id);
+          const texto = textoRecibidoPB(final.texto);
+          const asignada = id === null ? null : primeros.get(id);
+          const perspectiva = existentes.has(asignada) ? asignada : null;
+          if (id !== null && !textos.has(id)) textos.set(id, texto);
+          filas.push({
+            origen: textoRecibidoPB(final.origen), numero: numeroFinitoPB(final.numero), id, texto, sinDescripcion: !tieneDescripcion(texto),
+            alineado: final.alineado === true, perspectiva, visible: id !== null && perspectiva !== null
+          });
+        }
+        const huerfanos = [];
+        const renovar = [];
+        for (let i = 0; i < listaSeguimientos.length; i++) {
+          const seguimiento = objetoPE(listaSeguimientos[i]);
+          if (!textos.has(seguimiento.id)) huerfanos.push(seguimientoSalidaPB(seguimiento, seguimiento.texto));
+          else if (seguimiento.texto !== textos.get(seguimiento.id)) renovar.push(seguimientoSalidaPB(seguimiento, textos.get(seguimiento.id)));
+        }
+        const sinId = filas.filter((fila) => fila.id === null).map((fila) => Object.assign({}, fila));
+        return { filas, huerfanos, renovar, sinId };
+      },
+
+      // PE. finalesVisibles: filas de resolverFinales (entregar todas o solo las visibles da lo mismo). perspectivas, grupos y relaciones: las listas de
+      // parteB. Devuelve una LecturaMapa: { vacio, bandas, relaciones, elementos, ocultas } (CD300), de la que salen el texto y el dibujo. Una relación
+      // se ve solo con sus dos extremos visibles; las demás van a ocultas y se conservan (EB8). No modifica nada y devuelve objetos nuevos.
+      armarMapa(finalesVisibles, perspectivas, grupos, relaciones) {
+        const listaFilas = listaPE(finalesVisibles);
+        const listaPerspectivas = listaPE(perspectivas);
+        const listaGrupos = listaPE(grupos);
+        const listaRelaciones = listaPE(relaciones);
+        const existentes = idsPerspectivaPB(listaPerspectivas);
+        const objetivos = [];
+        for (let i = 0; i < listaFilas.length; i++) {
+          const fila = objetoPE(listaFilas[i]);
+          if (fila.visible !== true || !Number.isFinite(fila.id) || !existentes.has(fila.perspectiva)) continue;
+          const texto = tieneDescripcion(fila.texto) ? fila.texto : 'sin descripción';
+          objetivos.push({ id: fila.id, numero: numeroFinitoPB(fila.numero), texto, perspectiva: fila.perspectiva });
+        }
+        const visibles = [];
+        for (let i = 0; i < listaGrupos.length; i++) {
+          const grupo = objetoPE(listaGrupos[i]);
+          if (!Number.isFinite(grupo.id) || !existentes.has(grupo.perspectiva)) continue;
+          visibles.push({ id: grupo.id, texto: textoRecibidoPB(grupo.texto), perspectiva: grupo.perspectiva });
+        }
+        const bandas = [];
+        for (let i = 0; i < listaPerspectivas.length; i++) {
+          const perspectiva = objetoPE(listaPerspectivas[i]);
+          if (!Number.isFinite(perspectiva.id)) continue;
+          bandas.push({
+            id: perspectiva.id,
+            numero: i + 1,
+            texto: tieneDescripcion(perspectiva.texto) ? perspectiva.texto : '<Perspectiva ' + (i + 1) + '>',
+            grupos: visibles.filter((g) => g.perspectiva === perspectiva.id).map((g) => ({ id: g.id, texto: g.texto })),
+            objetivos: objetivos.filter((o) => o.perspectiva === perspectiva.id).map((o) => ({ id: o.id, numero: o.numero, texto: o.texto }))
+          });
+        }
+        // El texto que muestra la caja de cada extremo visible, por tipo e id.
+        const cajas = { objetivo: new Map(), grupo: new Map() };
+        objetivos.forEach((o) => { if (!cajas.objetivo.has(o.id)) cajas.objetivo.set(o.id, o.texto); });
+        visibles.forEach((g) => { if (!cajas.grupo.has(g.id)) cajas.grupo.set(g.id, g.texto); });
+        const seVe = (extremo) => (extremo.tipo === 'objetivo' || extremo.tipo === 'grupo') && cajas[extremo.tipo].has(extremo.id);
+        const conTexto = (extremo) => Object.assign(extremo, { texto: cajas[extremo.tipo].get(extremo.id) });
+        const mostradas = [];
+        const ocultas = [];
+        for (let i = 0; i < listaRelaciones.length; i++) {
+          const relacion = objetoPE(listaRelaciones[i]);
+          const causa = extremoGuardadoPB(relacion.causa);
+          const efecto = extremoGuardadoPB(relacion.efecto);
+          if (seVe(causa) && seVe(efecto)) mostradas.push({ numero: mostradas.length + 1, posicion: i, causa: conTexto(causa), efecto: conTexto(efecto) });
+          else ocultas.push({ posicion: i, causa, efecto });
+        }
+        const elementos = {
+          objetivos: objetivos.map((o) => ({ id: o.id, numero: o.numero, texto: o.texto, puntos: PUNTOS_OBJETIVO_PB })),
+          grupos: visibles.map((g) => ({ id: g.id, texto: g.texto, puntos: PUNTOS_GRUPO_PB }))
+        };
+        const vacio = bandas.every((banda) => banda.grupos.length === 0 && banda.objetivos.length === 0);
+        return { vacio, bandas, relaciones: mostradas, elementos, ocultas };
+      },
+      // PE, Parte B, tercer bloque: fin de resolverFinales y armarMapa.
     };
 
     // ---------------------------------------------------------------------------
