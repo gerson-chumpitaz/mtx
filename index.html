@@ -1473,6 +1473,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             return esPorcentajeValido(valor) ? aceptado : rechazo('El % ejecutado debe ser un número mayor o igual que 0.');
           case 'umbral':
             return umbralValidoPE(valor) ? aceptado : rechazo('El umbral debe ser un número mayor o igual que 0.');
+          // PE, Parte B, segundo bloque: inicio de los campos nuevos de validarEntrada (CD294 a CD296).
+          case 'perspectiva': return validarPerspectivaPB(valor, contexto);
+          case 'grupo': return validarGrupoPB(valor, contexto);
+          case 'relacion': return validarRelacionPB(valor);
+          case 'linea': return validarLineaPB(valor, contexto);
+          case 'elemento': return validarElementoPB(valor, contexto);
+          case 'lineaBase': return validarLineaBasePB(valor);
+          case 'fechaLineaBase': return validarFechaLineaBasePB(valor);
+          case 'meta': return validarMetaPB(valor, contexto);
+          case 'valorControl': return validarValorControlPB(valor);
+          case 'fechaControl': return validarFechaControlPB(valor);
+          // PE, Parte B, segundo bloque: fin de los campos nuevos de validarEntrada.
           default:
             return rechazo('Campo desconocido: ' + campo + '.');
         }
@@ -1483,7 +1495,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // que falta o no tiene forma equivale a vacío). Devuelve un ResultadoAdvertencias: { advertencias: [{ hoja, nivel, codigo, indice, participante,
       // campo }] }, en el orden de CD46. No modifica sus argumentos, no usa this y no llama a ningún método ni componente (CD43, CD45).
       listarAdvertencias(hoja, datos) {
-        if (typeof hoja !== 'string' || !Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PE, hoja)) {
+        if (typeof hoja !== 'string' || !(Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PE, hoja) || Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PB, hoja))) {
           throw new Error('listarAdvertencias: la hoja ' + (typeof hoja === 'string' ? '"' + hoja + '"' : 'recibida (' + typeof hoja + ')') + ' no es una de las once hojas con advertencias.');
         }
         const parteA = objetoPE(datos);
@@ -1495,11 +1507,399 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'adnVision': advertencias = advertenciasTextosPE(hoja, parteA[hoja]); break;
           case 'respuestas': advertencias = advertenciasRespuestasPE(parteA); break;
           case 'finales': advertencias = advertenciasFinalesPE(parteA); break;
+          // PE, Parte B, segundo bloque: inicio de las hojas nuevas de listarAdvertencias (CD297).
+          case 'perspectivas': advertencias = advertenciasPerspectivasPB(datos); break;
+          case 'objetivosBSC': advertencias = advertenciasObjetivosBSCPB(datos); break;
+          case 'mapa': advertencias = advertenciasMapaPB(datos); break;
+          case 'tablero': advertencias = advertenciasTableroPB(datos); break;
+          case 'metas': advertencias = advertenciasMetasPB(datos); break;
+          case 'control': advertencias = advertenciasControlPB(datos); break;
+          case 'grafico': advertencias = advertenciasGraficoPB(datos); break;
+          // PE, Parte B, segundo bloque: fin de las hojas nuevas de listarAdvertencias.
           default: advertencias = advertenciasEvaluacionPE(hoja, parteA);
         }
         return { advertencias };
       }
     };
+
+    // PE, Parte B, segundo bloque: inicio de las ayudas del Validador (Construction II, segundo bloque; CD294 a CD297).
+    // Constantes, mensajes y funciones sueltas y puras de los diez campos nuevos de validarEntrada y de las siete hojas nuevas de listarAdvertencias. Ninguna modifica
+    // lo que recibe ni lanza, todas devuelven objetos nuevos, no leen el reloj, no tocan la pantalla ni el almacenamiento y no llaman a ningún método de otro componente.
+
+    // Las siete hojas de la Parte B que acepta listarAdvertencias. Congelada: se consulta con hasOwnProperty, como la de la Parte A (CD297).
+    const HOJAS_ADVERTENCIAS_PB = Object.freeze({
+      perspectivas: true, objetivosBSC: true, mapa: true, tablero: true, metas: true, control: true, grafico: true
+    });
+
+    // Los mensajes literales de los campos nuevos (CD294 a CD296). Los del libro se copian tal cual y los demás son los de la tabla "Mensajes nuevos" (1, 10, 11,
+    // 12 y 13). Las marcas {nombre} y {lineaBase} se reemplazan al armar el mensaje.
+    const MENSAJES_PB = Object.freeze({
+      sinPerspectivas: 'Primero defina sus Perspectivas',
+      seleccionPerspectiva: 'Seleccion una Perspectiva',
+      ingreseGrupo: 'Ingrese el Grupo',
+      grupoExiste: 'EL GRUPO "{nombre}" YA EXISTE',
+      seleccionCausa: 'Seleccion una Causa',
+      seleccionEfecto: 'Seleccion un Efecto',
+      faltaObjetivo: 'Ud no completo el Objetivo respectivo , complete por favor',
+      faltaIndicador: 'Ud no completo el Indicador respectivo , complete por favor',
+      faltaInductor: 'Ud no completo el Inductor respectivo , complete por favor',
+      faltaIniciativa: 'Ud no completo la Iniciativa respectiva , complete por favor',
+      combinacionRepetida: 'No se pueden repetir los elementos del tablero',
+      contextoNoValido: 'Contexto no válido.',
+      ingreseObjetivo: 'Ingrese el Objetivo',
+      ingreseIndicador: 'Ingrese el Indicador',
+      ingreseInductor: 'Ingrese el Inductor',
+      ingreseIniciativa: 'Ingrese la Iniciativa',
+      metaMenor: 'La meta no puede ser menor que la línea base ({lineaBase}).',
+      metaMayor: 'La meta no puede ser mayor que la línea base ({lineaBase}).',
+      numeroNoValido: 'Escriba un número con punto decimal, por ejemplo 80.5.',
+      fechaControlNoValida: 'Escriba una fecha real entre 01/01/1900 y 31/12/2100.',
+      lineaBaseNoValida: 'La línea base debe ser un número mayor o igual que -9999.',
+      fechaLineaBaseNoValida: 'La fecha de la línea base debe ser una fecha real desde 01/01/1900.'
+    });
+
+    // Las tres piezas de texto de una línea, en el orden en que se revisan: su campo en la línea, la lista de la Parte B que lo define y las claves de sus dos
+    // mensajes en MENSAJES_PB (CD295).
+    const PIEZAS_PB = Object.freeze([
+      Object.freeze({ campo: 'indicador', lista: 'indicadores', falta: 'faltaIndicador', ingrese: 'ingreseIndicador' }),
+      Object.freeze({ campo: 'inductor', lista: 'inductores', falta: 'faltaInductor', ingrese: 'ingreseInductor' }),
+      Object.freeze({ campo: 'iniciativa', lista: 'iniciativas', falta: 'faltaIniciativa', ingrese: 'ingreseIniciativa' })
+    ]);
+
+    // aceptadoPB: no recibe nada y devuelve un { valido: true, mensaje: null } nuevo (CD294).
+    function aceptadoPB() {
+      return { valido: true, mensaje: null };
+    }
+
+    // rechazoPB: recibe el mensaje y devuelve un { valido: false, mensaje } nuevo (CD294).
+    function rechazoPB(mensaje) {
+      return { valido: false, mensaje };
+    }
+
+    // recortarPB: recibe un texto y lo devuelve sin los espacios, tabulaciones, saltos de línea y retornos de carro de los extremos; no toca las mayúsculas ni el
+    // U+00A0 (CD294 y CD296).
+    function recortarPB(texto) {
+      return texto.replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, '');
+    }
+
+    // buscarPorIdPB: recibe una lista y un identificador y devuelve el primer objeto de la lista con ese id, o null. Un identificador que no es un número finito no
+    // designa nada (CD295 y CD297).
+    function buscarPorIdPB(elementos, id) {
+      if (!Number.isFinite(id)) return null;
+      const lista = listaPE(elementos);
+      for (let i = 0; i < lista.length; i++) {
+        const elemento = objetoPE(lista[i]);
+        if (elemento.id === id) return elemento;
+      }
+      return null;
+    }
+
+    // idsConTextoPB: recibe una lista de elementos y un texto escrito y devuelve los identificadores de los elementos cuyo texto es igual con normalizarTexto
+    // (ninguno si el texto designa un elemento nuevo) (CD295, BS.17).
+    function idsConTextoPB(elementos, texto) {
+      const lista = listaPE(elementos);
+      const clave = normalizarTexto(texto);
+      const ids = [];
+      for (let i = 0; i < lista.length; i++) {
+        const elemento = objetoPE(lista[i]);
+        if (Number.isFinite(elemento.id) && typeof elemento.texto === 'string' && normalizarTexto(elemento.texto) === clave) ids.push(elemento.id);
+      }
+      return ids;
+    }
+
+    // hayLineaPB: recibe las líneas, un objetivo, los identificadores posibles de cada pieza de texto ({ indicador, inductor, iniciativa }, cada uno un arreglo) y la
+    // posición de una línea que no se mira (o -1). Devuelve true si alguna línea tiene ese objetivo y un identificador posible en cada pieza (CD295).
+    function hayLineaPB(lineas, objetivo, ids, omitida) {
+      for (let i = 0; i < lineas.length; i++) {
+        if (i === omitida) continue;
+        const linea = objetoPE(lineas[i]);
+        if (linea.objetivo === objetivo && ids.indicador.includes(linea.indicador) && ids.inductor.includes(linea.inductor) && ids.iniciativa.includes(linea.iniciativa)) return true;
+      }
+      return false;
+    }
+
+    // validarPerspectivaPB: recibe el identificador elegido (o null) y { perspectivas }; devuelve { valido, mensaje } (CD294).
+    function validarPerspectivaPB(valor, contexto) {
+      const lista = listaPE(objetoPE(contexto).perspectivas);
+      let hayPerspectivas = false;
+      for (let i = 0; i < lista.length; i++) {
+        if (objetoPE(lista[i]) === lista[i]) hayPerspectivas = true;
+      }
+      if (!hayPerspectivas) return rechazoPB(MENSAJES_PB.sinPerspectivas);
+      return buscarPorIdPB(lista, valor) === null ? rechazoPB(MENSAJES_PB.seleccionPerspectiva) : aceptadoPB();
+    }
+
+    // validarGrupoPB: recibe el nombre escrito y { grupos }; devuelve { valido, mensaje }. El nombre repetido se compara con claveTextoPE y sale en mayúsculas en el
+    // mensaje (CD294).
+    function validarGrupoPB(valor, contexto) {
+      if (!tieneDescripcion(valor)) return rechazoPB(MENSAJES_PB.ingreseGrupo);
+      const grupos = listaPE(objetoPE(contexto).grupos);
+      const clave = claveTextoPE(valor);
+      for (let i = 0; i < grupos.length; i++) {
+        const texto = objetoPE(grupos[i]).texto;
+        if (typeof texto === 'string' && claveTextoPE(texto) === clave) {
+          const nombre = recortarPB(valor).toUpperCase();
+          return rechazoPB(MENSAJES_PB.grupoExiste.replace('{nombre}', () => nombre));
+        }
+      }
+      return aceptadoPB();
+    }
+
+    // esExtremoPB: recibe un extremo de una relación y devuelve true si es un objeto con el tipo en texto y el id numérico (CD294).
+    function esExtremoPB(extremo) {
+      return objetoPE(extremo) === extremo && typeof extremo.tipo === 'string' && Number.isFinite(extremo.id);
+    }
+
+    // validarRelacionPB: recibe { causa, efecto } y devuelve { valido, mensaje }: avisa la causa que falta antes que el efecto (CD294).
+    function validarRelacionPB(valor) {
+      const relacion = objetoPE(valor);
+      if (!esExtremoPB(relacion.causa)) return rechazoPB(MENSAJES_PB.seleccionCausa);
+      return esExtremoPB(relacion.efecto) ? aceptadoPB() : rechazoPB(MENSAJES_PB.seleccionEfecto);
+    }
+
+    // validarLineaPB: recibe { objetivo, indicador, inductor, iniciativa } y { lineas, indicadores, inductores, iniciativas }; devuelve { valido, mensaje }: avisa la
+    // primera pieza que falta o, si ninguna falta, la combinación repetida (CD295).
+    function validarLineaPB(valor, contexto) {
+      const piezas = objetoPE(valor);
+      if (!Number.isFinite(piezas.objetivo)) return rechazoPB(MENSAJES_PB.faltaObjetivo);
+      for (let p = 0; p < PIEZAS_PB.length; p++) {
+        if (!tieneDescripcion(piezas[PIEZAS_PB[p].campo])) return rechazoPB(MENSAJES_PB[PIEZAS_PB[p].falta]);
+      }
+      const datos = objetoPE(contexto);
+      const ids = {};
+      for (let p = 0; p < PIEZAS_PB.length; p++) ids[PIEZAS_PB[p].campo] = idsConTextoPB(datos[PIEZAS_PB[p].lista], piezas[PIEZAS_PB[p].campo]);
+      return hayLineaPB(listaPE(datos.lineas), piezas.objetivo, ids, -1) ? rechazoPB(MENSAJES_PB.combinacionRepetida) : aceptadoPB();
+    }
+
+    // validarElementoPB: recibe el valor nuevo de una pieza (el objetivo como número o el texto) y el contexto de "linea" más { tipo, linea }; devuelve
+    // { valido, mensaje } (CD295).
+    function validarElementoPB(valor, contexto) {
+      const datos = objetoPE(contexto);
+      const lineas = listaPE(datos.lineas);
+      const posicion = datos.linea;
+      const esObjetivo = datos.tipo === 'objetivo';
+      let pieza = null;
+      for (let p = 0; p < PIEZAS_PB.length; p++) {
+        if (PIEZAS_PB[p].campo === datos.tipo) pieza = PIEZAS_PB[p];
+      }
+      const existeLinea = Number.isInteger(posicion) && posicion >= 0 && posicion < lineas.length && objetoPE(lineas[posicion]) === lineas[posicion];
+      if ((!esObjetivo && pieza === null) || !existeLinea) return rechazoPB(MENSAJES_PB.contextoNoValido);
+      const linea = lineas[posicion];
+      let objetivo = linea.objetivo;
+      const ids = { indicador: [linea.indicador], inductor: [linea.inductor], iniciativa: [linea.iniciativa] };
+      if (esObjetivo) {
+        if (!Number.isFinite(valor)) return rechazoPB(MENSAJES_PB.ingreseObjetivo);
+        if (valor === linea.objetivo) return aceptadoPB();
+        objetivo = valor;
+      } else {
+        if (!tieneDescripcion(valor)) return rechazoPB(MENSAJES_PB[pieza.ingrese]);
+        const designados = idsConTextoPB(datos[pieza.lista], valor);
+        if (designados.includes(linea[pieza.campo])) return aceptadoPB();
+        ids[pieza.campo] = designados;
+      }
+      return hayLineaPB(lineas, objetivo, ids, posicion) ? rechazoPB(MENSAJES_PB.combinacionRepetida) : aceptadoPB();
+    }
+
+    // validarLineaBasePB: recibe la línea base escrita y devuelve { valido, mensaje }: vacía, o un número mayor o igual que -9999 (CD296).
+    function validarLineaBasePB(valor) {
+      if (esVacio(valor)) return aceptadoPB();
+      const numero = numeroPE(valor);
+      return numero !== null && numero >= -9999 ? aceptadoPB() : rechazoPB(MENSAJES_PB.lineaBaseNoValida);
+    }
+
+    // fechaEscritaAIsoPB: recibe el texto escrito como dd/mm/aaaa y devuelve la fecha como AAAA-MM-DD, o null si no tiene esa forma exacta o no existe en el
+    // calendario (lo decide aDiaNumero) (CD296).
+    function fechaEscritaAIsoPB(texto) {
+      if (typeof texto !== 'string') return null;
+      const partes = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(recortarPB(texto));
+      if (partes === null) return null;
+      const iso = partes[3] + '-' + partes[2] + '-' + partes[1];
+      return aDiaNumero(iso) === null ? null : iso;
+    }
+
+    // validarFechaLineaBasePB: recibe la fecha escrita y devuelve { valido, mensaje }: vacía, o una fecha real desde 01/01/1900 (CD296).
+    function validarFechaLineaBasePB(valor) {
+      if (esVacio(valor)) return aceptadoPB();
+      const iso = fechaEscritaAIsoPB(valor);
+      return iso !== null && iso >= '1900-01-01' ? aceptadoPB() : rechazoPB(MENSAJES_PB.fechaLineaBaseNoValida);
+    }
+
+    // validarMetaPB: recibe la meta escrita y { tipo, lineaBase }; devuelve { valido, mensaje }. Vacía borra la meta; una meta igual a la línea base se acepta, y
+    // cualquier tipo que no sea "decreciente" se toma como creciente (CD296).
+    function validarMetaPB(valor, contexto) {
+      if (esVacio(valor)) return aceptadoPB();
+      const meta = numeroPE(valor);
+      if (meta === null) return rechazoPB(MENSAJES_PB.numeroNoValido);
+      const datos = objetoPE(contexto);
+      const lineaBase = Number.isFinite(datos.lineaBase) ? datos.lineaBase : 0;
+      const decreciente = datos.tipo === 'decreciente';
+      if (decreciente ? meta <= lineaBase : meta >= lineaBase) return aceptadoPB();
+      const mensaje = decreciente ? MENSAJES_PB.metaMayor : MENSAJES_PB.metaMenor;
+      return rechazoPB(mensaje.replace('{lineaBase}', decimalDosCifras(lineaBase)));
+    }
+
+    // validarValorControlPB: recibe la precaución, el ideal o el resultado escritos y devuelve { valido, mensaje }: vacío o un número cualquiera (CD296).
+    function validarValorControlPB(valor) {
+      return esVacio(valor) || numeroPE(valor) !== null ? aceptadoPB() : rechazoPB(MENSAJES_PB.numeroNoValido);
+    }
+
+    // validarFechaControlPB: recibe la fecha escrita y devuelve { valido, mensaje }: una fecha real entre 01/01/1900 y 31/12/2100; vacía no se acepta (CD296).
+    function validarFechaControlPB(valor) {
+      const iso = fechaEscritaAIsoPB(valor);
+      return iso !== null && iso >= '1900-01-01' && iso <= '2100-12-31' ? aceptadoPB() : rechazoPB(MENSAJES_PB.fechaControlNoValida);
+    }
+
+    // advertenciasPerspectivasPB: recibe la parteB y devuelve las entradas sinDescripcion y textoRepetido de las perspectivas (CD297).
+    function advertenciasPerspectivasPB(datos) {
+      return advertenciasTextosPE('perspectivas', objetoPE(datos).perspectivas);
+    }
+
+    // advertenciasObjetivosBSCPB: recibe la parteB y devuelve perspectivaInexistente por cada seguimiento cuya perspectiva no es null (ni falta) y no es el id de
+    // ninguna perspectiva (CD297).
+    function advertenciasObjetivosBSCPB(datos) {
+      const parteB = objetoPE(datos);
+      const seguimientos = listaPE(parteB.seguimientos);
+      const avisos = [];
+      for (let i = 0; i < seguimientos.length; i++) {
+        const perspectiva = objetoPE(seguimientos[i]).perspectiva;
+        if (perspectiva === null || perspectiva === undefined) continue;
+        if (buscarPorIdPB(parteB.perspectivas, perspectiva) === null) avisos.push(advertenciaPE('objetivosBSC', 'advertencia', 'perspectivaInexistente', i, null, 'perspectiva'));
+      }
+      return avisos;
+    }
+
+    // mismoExtremoPB: recibe dos extremos completos y devuelve true si tienen el mismo tipo, id y punto (CD297).
+    function mismoExtremoPB(uno, otro) {
+      return uno.tipo === otro.tipo && uno.id === otro.id && uno.punto === otro.punto;
+    }
+
+    // advertenciasMapaPB: recibe la parteB y devuelve, por cada relación y en este orden, mismoElemento y relacionRepetida. Una relación sin sus dos extremos no
+    // avisa ni cuenta como repetida (CD297, BS.8).
+    function advertenciasMapaPB(datos) {
+      const relaciones = listaPE(objetoPE(datos).relaciones);
+      const completas = [];
+      for (let i = 0; i < relaciones.length; i++) {
+        const relacion = objetoPE(relaciones[i]);
+        completas.push(esExtremoPB(relacion.causa) && esExtremoPB(relacion.efecto) ? relacion : null);
+      }
+      const avisos = [];
+      for (let i = 0; i < completas.length; i++) {
+        const relacion = completas[i];
+        if (relacion === null) continue;
+        if (relacion.causa.tipo === relacion.efecto.tipo && relacion.causa.id === relacion.efecto.id) avisos.push(advertenciaPE('mapa', 'advertencia', 'mismoElemento', i, null, null));
+        let repetida = false;
+        for (let j = 0; j < completas.length; j++) {
+          if (j !== i && completas[j] !== null && mismoExtremoPB(completas[j].causa, relacion.causa) && mismoExtremoPB(completas[j].efecto, relacion.efecto)) repetida = true;
+        }
+        if (repetida) avisos.push(advertenciaPE('mapa', 'advertencia', 'relacionRepetida', i, null, null));
+      }
+      return avisos;
+    }
+
+    // advertenciasTableroPB: recibe la parteB y devuelve referenciaInexistente por cada línea, en el orden indicador, inductor e iniciativa. El objetivo no se
+    // revisa porque pertenece a la Parte A (CD297).
+    function advertenciasTableroPB(datos) {
+      const parteB = objetoPE(datos);
+      const lineas = listaPE(parteB.lineas);
+      const avisos = [];
+      for (let i = 0; i < lineas.length; i++) {
+        const linea = objetoPE(lineas[i]);
+        for (let p = 0; p < PIEZAS_PB.length; p++) {
+          const pieza = PIEZAS_PB[p];
+          if (buscarPorIdPB(parteB[pieza.lista], linea[pieza.campo]) === null) avisos.push(advertenciaPE('tablero', 'advertencia', 'referenciaInexistente', i, null, pieza.campo));
+        }
+      }
+      return avisos;
+    }
+
+    // datosIndicadorPB: recibe la parteB y un par y devuelve { existe, decreciente, lineaBase } del indicador del par. Sin indicador, o con un tipo que no es
+    // "decreciente", es creciente; una línea base que no es un número vale 0 (CD297).
+    function datosIndicadorPB(parteB, par) {
+      const indicador = buscarPorIdPB(parteB.indicadores, par.indicador);
+      const ficha = objetoPE(objetoPE(indicador).ficha);
+      const lineaBase = numeroPE(ficha.lineaBase);
+      return { existe: indicador !== null, decreciente: ficha.tipo === 'decreciente', lineaBase: lineaBase === null ? 0 : lineaBase };
+    }
+
+    // advertenciasMetasPB: recibe la parteB y devuelve, por cada par y cada período con meta, la que no cumple la línea base. indice es la posición del par y
+    // participante la del período. Un par sin indicador no se evalúa (CD297, BS.31).
+    function advertenciasMetasPB(datos) {
+      const parteB = objetoPE(datos);
+      const pares = listaPE(parteB.pares);
+      const avisos = [];
+      for (let i = 0; i < pares.length; i++) {
+        const par = objetoPE(pares[i]);
+        const indicador = datosIndicadorPB(parteB, par);
+        if (!indicador.existe) continue;
+        const periodos = listaPE(par.periodos);
+        for (let k = 0; k < periodos.length; k++) {
+          const meta = numeroPE(listaPE(periodos[k])[0]);
+          if (meta === null) continue;
+          if (indicador.decreciente ? meta > indicador.lineaBase : meta < indicador.lineaBase) {
+            avisos.push(advertenciaPE('metas', 'advertencia', indicador.decreciente ? 'metaPorEncimaDeLineaBase' : 'metaPorDebajoDeLineaBase', i, k, 'meta'));
+          }
+        }
+      }
+      return avisos;
+    }
+
+    // avisoSemaforoPB: recibe la hoja, un período [meta, precaucion, ideal, resultado, fecha], si el par es decreciente y las posiciones del par y del período.
+    // Devuelve la entrada faltanDatosSemaforo o umbralesFueraDeOrden que corresponde, o null (CD297, BS.43 a BS.45).
+    function avisoSemaforoPB(hoja, periodo, decreciente, indice, posicion) {
+      const valores = listaPE(periodo);
+      const meta = numeroPE(valores[0]);
+      const precaucion = numeroPE(valores[1]);
+      const ideal = numeroPE(valores[2]);
+      if (meta === null || precaucion === null || ideal === null) {
+        return numeroPE(valores[3]) === null ? null : advertenciaPE(hoja, 'advertencia', 'faltanDatosSemaforo', indice, posicion, null);
+      }
+      const enOrden = decreciente ? precaucion >= meta && meta >= ideal : precaucion <= meta && meta <= ideal;
+      return enOrden ? null : advertenciaPE(hoja, 'advertencia', 'umbralesFueraDeOrden', indice, posicion, null);
+    }
+
+    // advertenciasControlPB: recibe la parteB y revisa el período actual de cada par cuyo actual es un entero entre 1 y la cantidad de períodos (CD297).
+    function advertenciasControlPB(datos) {
+      const parteB = objetoPE(datos);
+      const pares = listaPE(parteB.pares);
+      const avisos = [];
+      for (let i = 0; i < pares.length; i++) {
+        const par = objetoPE(pares[i]);
+        const periodos = listaPE(par.periodos);
+        const actual = par.actual;
+        if (!Number.isInteger(actual) || actual < 1 || actual > periodos.length) continue;
+        const aviso = avisoSemaforoPB('control', periodos[actual - 1], datosIndicadorPB(parteB, par).decreciente, i, actual - 1);
+        if (aviso !== null) avisos.push(aviso);
+      }
+      return avisos;
+    }
+
+    // advertenciasGraficoPB: recibe { parteB, objetivo, indicador, desde, hasta } (el rango por números de período desde 1). Con desde mayor que hasta devuelve solo
+    // rangoInvertido, de nivel error; si no, revisa cada período del rango, recortado a los que existen, del primer par con esos identificadores (CD297, BS.56).
+    function advertenciasGraficoPB(datos) {
+      const pedido = objetoPE(datos);
+      const desde = pedido.desde;
+      const hasta = pedido.hasta;
+      if (Number.isInteger(desde) && Number.isInteger(hasta) && desde > hasta) return [advertenciaPE('grafico', 'error', 'rangoInvertido', null, null, 'desde')];
+      const parteB = objetoPE(pedido.parteB);
+      const pares = listaPE(parteB.pares);
+      const avisos = [];
+      if (!Number.isFinite(pedido.objetivo) || !Number.isFinite(pedido.indicador)) return avisos;
+      for (let i = 0; i < pares.length; i++) {
+        const par = objetoPE(pares[i]);
+        if (par.objetivo !== pedido.objetivo || par.indicador !== pedido.indicador) continue;
+        const periodos = listaPE(par.periodos);
+        const decreciente = datosIndicadorPB(parteB, par).decreciente;
+        const primero = Number.isInteger(desde) ? Math.max(desde, 1) : 1;
+        const ultimo = Number.isInteger(hasta) ? Math.min(hasta, periodos.length) : periodos.length;
+        for (let n = primero; n <= ultimo; n++) {
+          const aviso = avisoSemaforoPB('grafico', periodos[n - 1], decreciente, i, n - 1);
+          if (aviso !== null) avisos.push(aviso);
+        }
+        break;
+      }
+      return avisos;
+    }
+    // PE, Parte B, segundo bloque: fin de las ayudas del Validador.
 
     // ---------------------------------------------------------------------------
     // MotorCalculo

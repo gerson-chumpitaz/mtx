@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -19506,10 +19506,28 @@ function sinBloque1PB(texto) {
   ].forEach(([nuevo, viejo]) => { t = t.split(nuevo).join(viejo); });
   return t;
 }
+// Quita de index.html lo que insertó el segundo bloque de la Construction II de la Parte B: las tres regiones delimitadas por sus comentarios (la de las ayudas del Validador, con
+// los dos saltos de línea que siguen a su cierre, y las dos de casos, con el salto de línea que sigue a cada cierre) y la guarda de listarAdvertencias, que restaura a su texto de
+// antes (CD298). Es una declaración de función y todas sus cadenas están dentro de su cuerpo, porque X.183 y X.192 la usan, por sinParteBPE, antes de que se evalúe el resto del
+// bloque de pruebas de la Parte B.
+function sinBloque2PB(texto) {
+  let t = texto;
+  [
+    ['    // PE, Parte B, segundo bloque: inicio de las ayudas del Validador (Construction II, segundo bloque; CD294 a CD297).', '    // PE, Parte B, segundo bloque: fin de las ayudas del Validador.', 2],
+    ['          // PE, Parte B, segundo bloque: inicio de los campos nuevos de validarEntrada (CD294 a CD296).', '          // PE, Parte B, segundo bloque: fin de los campos nuevos de validarEntrada.', 1],
+    ['          // PE, Parte B, segundo bloque: inicio de las hojas nuevas de listarAdvertencias (CD297).', '          // PE, Parte B, segundo bloque: fin de las hojas nuevas de listarAdvertencias.', 1]
+  ].forEach(([apertura, cierre, saltos]) => {
+    const ini = t.indexOf(apertura);
+    const fin = t.indexOf(cierre, ini);
+    if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + saltos);
+  });
+  return t.split("        if (typeof hoja !== 'string' || !(Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PE, hoja) || Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PB, hoja))) {")
+    .join("        if (typeof hoja !== 'string' || !Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PE, hoja)) {");
+}
 // El primer paso de la cadena de anclas de la Parte B: quita lo que insertó cada bloque de la Parte B, del último al primero. Hoy solo existe el primer bloque, así que es igual a
 // sinBloque1PB; los bloques siguientes la extienden con sus propias inserciones (CD293). También es una declaración de función, por la misma razón.
 function sinParteBPE(texto) {
-  return sinBloque1PB(texto);
+  return sinBloque1PB(sinBloque2PB(texto));
 }
 // Quita de index.html lo que insertó el decimocuarto bloque, para comparar con el código del bloque anterior. Es una declaración de función: X.183 la usa antes de que se evalúe el resto del bloque.
 function sinBloque14PE(texto) {
@@ -20171,7 +20189,7 @@ prueba('X.192', 'Anclas del código y del CSS del Exportador de la Parte A, solo
   // (c) Solo esas inserciones: quitándolas el código es el del bloque anterior, byte por byte.
   const viejo = sinBloque14PE(html);
   exactoPI(esperar, [sha(viejo), viejo.split('\n').length], ['5af0fc809c8b27eb8acf6237e2dd282372b2980b09587fec36fd99f03571327a', 9196], '(c) sin lo nuevo el código es el del decimotercer bloque');
-  exactoPI(esperar, html.split('\n').length - viejo.split('\n').length, 819, '(c) las líneas nuevas de index.html');
+  exactoPI(esperar, sinParteBPE(html).split('\n').length - viejo.split('\n').length, 542, '(c) las líneas nuevas de index.html');
   // (d) Lo agregado no trae caracteres prohibidos, tabuladores ni espacios al final.
   const agregado = html.slice(pos(marcaPuro14), pos(marcaCierre)) + '\n' + cuerpoDe('exportarActiva') + '\n' + html.slice(pos('    .pe-aviso-archivo'), pos('    .pe-aviso-archivo') + 80);
   ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), '(d) lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
@@ -20952,7 +20970,7 @@ prueba('X.205', 'Escaneo del código nuevo: las dos regiones no tocan el DOM, el
   exactoPI(esperar, sinReloj.estadoVacio().datos.PE, { parteA: parteAVaciaLiteralPE(), parteB: parteBVaciaLiteralPB() }, '(f) estadoVacio sin reloj');
 });
 
-prueba('X.206', 'Anclas del código, solo las inserciones del primer bloque de la Parte B sobre el código de la Parte A: las dos regiones, los cuatro fragmentos cambiados y los caracteres de lo agregado (CD293, X.192 como modelo)', (esperar) => {
+prueba('X.206', 'Anclas del código, solo las inserciones del primer bloque de la Parte B sobre el código de la Parte A y del segundo bloque: las dos regiones, los cuatro fragmentos cambiados y los caracteres de lo agregado (CD293, X.192 como modelo)', (esperar) => {
   const cuenta = (texto) => html.split(texto).length - 1;
   const pos = (texto) => html.indexOf(texto);
   const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
@@ -21000,10 +21018,10 @@ prueba('X.206', 'Anclas del código, solo las inserciones del primer bloque de l
   const regiones = [html.slice(pos(APERTURA_1), pos(CIERRE_1) + CIERRE_1.length), html.slice(pos(APERTURA_2), pos(CIERRE_2) + CIERRE_2.length)];
   regiones.forEach((texto, k) => esperar(!texto.includes('\n\n\n') && !/\n[ ]+\n/.test(texto), '(a) la región ' + (k + 1) + ' es contigua y sin líneas en blanco dobles'));
   // (b) Quitando las dos regiones y restaurando los cuatro fragmentos, el código es el de la Parte A, byte por byte.
-  const viejo = sinBloque1PB(html);
+  const viejo = sinBloque1PB(sinBloque2PB(html));
   exactoPI(esperar, [viejo.split('\n').length, Buffer.byteLength(viejo, 'utf8'), sha(viejo)], [9738, 1025087, 'e458798e8567c56c51e630ca5a59e7402c7e66184eaceef1cd1fbc044054d7f6'], '(b) sin lo nuevo el código es el de la corrida anterior');
   // (c) La cantidad de líneas que agrega el bloque.
-  exactoPI(esperar, html.split('\n').length - viejo.split('\n').length, 277, '(c) las líneas nuevas de index.html');
+  exactoPI(esperar, sinBloque2PB(html).split('\n').length - viejo.split('\n').length, 277, '(c) las líneas nuevas de index.html');
   // (d) Lo agregado no trae caracteres prohibidos, tabuladores ni espacios al final.
   const agregado = regiones.join('\n') + '\n' + NUEVOS.join('\n');
   ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), '(d) lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
@@ -21014,9 +21032,455 @@ prueba('X.206', 'Anclas del código, solo las inserciones del primer bloque de l
   NUEVOS.forEach((texto, k) => exactoPI(esperar, cuenta(texto), 1, '(e) el fragmento nuevo ' + (k + 1) + ' aparece una vez'));
   VIEJOS.forEach((texto, k) => exactoPI(esperar, cuenta(texto), 0, '(e) el fragmento viejo ' + (k + 1) + ' ya no aparece'));
   // (f) sinParteBPE es hoy sinBloque1PB, y sinBloque14PE la llama primero.
-  exactoPI(esperar, sha(sinParteBPE(html)), sha(sinBloque1PB(html)), '(f) sinParteBPE es hoy igual a sinBloque1PB');
+  exactoPI(esperar, sha(sinParteBPE(html)), sha(sinBloque1PB(sinBloque2PB(html))), '(f) sinParteBPE es hoy igual a sinBloque1PB');
   exactoPI(esperar, sinBloque14PE.toString().split('\n').slice(0, 2), ['function sinBloque14PE(texto) {', '  let t = sinParteBPE(texto);'], '(f) sinBloque14PE llama primero a sinParteBPE');
   exactoPI(esperar, sha(sinBloque14PE(html)), sha(sinBloque14PE(viejo)), '(f) el código de la Parte A que fijan X.183 y X.192 no depende de lo nuevo');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, segundo bloque: el Validador (pruebas X.207 a X.225). Cargador propio: los anteriores no cambian.
+// Los diez campos nuevos de validarEntrada y las siete hojas nuevas de listarAdvertencias (CD294 a CD298). Los valores esperados se transcriben de las decisiones, del prompt
+// del bloque y de VUP.md, no se derivan de index.html.
+// ---------------------------------------------------------------------------
+function cargarAppPB2(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const opcional = (nombre) => nombre + ': typeof ' + nombre + " === 'undefined' ? undefined : " + nombre;
+  const cargada = vm.runInContext(
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, Persistencia, Vista, estadoVacio, esEstadoValido, peVacio, peValido, quitarElemento, mostrarMatriz, actualizarMatriz, evaluarMatriz, MATRICES, claveTextoPE, normalizarTexto, decimalDosCifras, ' +
+      opcional('HOJAS_ADVERTENCIAS_PB') + ', ' + opcional('fechaEscritaAIsoPB') + ', fijarEstado: (nuevo) => { estado = nuevo; } });',
+    contexto
+  );
+  cargada.html = html;
+  return cargada;
+}
+const appPB2 = cargarAppPB2();
+const congelarPB = (valor) => congelarPE(structuredClone(valor));
+
+const HOJAS_NUEVAS_PB = ['perspectivas', 'objetivosBSC', 'mapa', 'tablero', 'metas', 'control', 'grafico'];
+const MARCAS_PB2 = [
+  ['          // PE, Parte B, segundo bloque: inicio de los campos nuevos de validarEntrada (CD294 a CD296).', '          // PE, Parte B, segundo bloque: fin de los campos nuevos de validarEntrada.'],
+  ['          // PE, Parte B, segundo bloque: inicio de las hojas nuevas de listarAdvertencias (CD297).', '          // PE, Parte B, segundo bloque: fin de las hojas nuevas de listarAdvertencias.'],
+  ['    // PE, Parte B, segundo bloque: inicio de las ayudas del Validador (Construction II, segundo bloque; CD294 a CD297).', '    // PE, Parte B, segundo bloque: fin de las ayudas del Validador.']
+];
+const regionPB2 = (texto, k) => {
+  const ini = texto.indexOf(MARCAS_PB2[k][0]);
+  const fin = texto.indexOf(MARCAS_PB2[k][1], ini);
+  return ini >= 0 && fin > ini ? texto.slice(ini, fin + MARCAS_PB2[k][1].length) : '';
+};
+
+const entradaPB = (campo, valor, contexto) => appPB2.Validador.validarEntrada(campo, valor, contexto);
+const hojaPB = (hoja, datos) => appPB2.Validador.listarAdvertencias(hoja, datos).advertencias;
+const etiquetaPB = (valor) => (typeof valor === 'number' || valor === undefined ? String(valor) : JSON.stringify(valor));
+const aceptaPB = (esperar, campo, valor, contexto, detalle) =>
+  exactoPI(esperar, entradaPB(campo, valor, contexto), { valido: true, mensaje: null }, campo + ' acepta ' + etiquetaPB(valor) + (detalle ? ' (' + detalle + ')' : ''));
+const rechazaPB = (esperar, campo, valor, contexto, mensaje, detalle) =>
+  exactoPI(esperar, entradaPB(campo, valor, contexto), { valido: false, mensaje }, campo + ' rechaza ' + etiquetaPB(valor) + (detalle ? ' (' + detalle + ')' : ''));
+
+// El estado H2 de BS.14 con identificadores abstractos: cuatro líneas, A, B, C y D.
+const lineaPB = (objetivo, indicador, inductor, iniciativa) => ({ objetivo, indicador, inductor, iniciativa });
+const estadoH2PB = () => ({
+  lineas: [lineaPB(2, 10, 20, 30), lineaPB(2, 11, 20, 30), lineaPB(1, 12, 21, 31), lineaPB(3, 13, 22, 32)],
+  indicadores: [{ id: 10, texto: 'Satisfacción de clientes' }, { id: 11, texto: 'Reclamos por mes' }, { id: 12, texto: 'Participación de mercado' }, { id: 13, texto: 'Índice de liquidez' }],
+  inductores: [{ id: 20, texto: 'Atención postventa' }, { id: 21, texto: 'Campañas de captación' }, { id: 22, texto: 'Gestión de caja' }],
+  iniciativas: [{ id: 30, texto: 'Programa de fidelización' }, { id: 31, texto: 'Plan comercial 2027' }, { id: 32, texto: 'Política de tesorería' }]
+});
+const piezasPB = (objetivo, indicador, inductor, iniciativa) => ({ objetivo, indicador, inductor, iniciativa });
+// Un período es [meta, precaucion, ideal, resultado, fecha].
+const periodoPB = (meta, precaucion, ideal, resultado) => [meta, precaucion, ideal, resultado === undefined ? null : resultado, null];
+
+// Una Parte B pequeña con al menos un aviso en cada una de las siete hojas.
+const parteBRevisarPB = () => ({
+  perspectivas: [{ id: 1, texto: 'Financiera' }, { id: 2, texto: '' }],
+  seguimientos: [{ origen: 'objetivo', id: 5, perspectiva: 9, texto: 'Innovación' }],
+  grupos: [{ id: 4, texto: 'Alianzas', perspectiva: 1 }],
+  relaciones: [{ causa: { tipo: 'objetivo', id: 5, punto: 1 }, efecto: { tipo: 'objetivo', id: 5, punto: 2 } }],
+  lineas: [lineaPB(2, 99, 20, 30)],
+  indicadores: [{ id: 10, texto: 'Satisfacción de clientes', ficha: { tipo: 'creciente', lineaBase: 82 } }],
+  inductores: [{ id: 20, texto: 'Atención postventa' }],
+  iniciativas: [{ id: 30, texto: 'Programa de fidelización' }],
+  pares: [{ objetivo: 2, indicador: 10, actual: 1, periodos: [periodoPB(80, 90, 100, 85), periodoPB(85, null, 100, 88)] }]
+});
+// Una llamada por lo menos a cada uno de los diez campos y a cada una de las siete hojas, con datos reales de prueba.
+function llamadasPB() {
+  const campos = [
+    ['perspectiva', 1, { perspectivas: [{ id: 1 }] }],
+    ['perspectiva', 9, { perspectivas: [{ id: 1 }] }],
+    ['grupo', 'Alianzas', { grupos: [{ texto: 'alianzas' }] }],
+    ['grupo', 'Posicionamiento', { grupos: [{ texto: 'alianzas' }] }],
+    ['relacion', { causa: { tipo: 'objetivo', id: 4, punto: 3 }, efecto: { tipo: 'objetivo', id: 2, punto: 1 } }, null],
+    ['relacion', { causa: null, efecto: null }, null],
+    ['linea', piezasPB(2, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'), estadoH2PB()],
+    ['elemento', 'Servicio al cliente', Object.assign(estadoH2PB(), { tipo: 'inductor', linea: 0 })],
+    ['elemento', 'Satisfacción de clientes', Object.assign(estadoH2PB(), { tipo: 'indicador', linea: 1 })],
+    ['elemento', 6, Object.assign(estadoH2PB(), { tipo: 'objetivo', linea: 2 })],
+    ['lineaBase', '70,5', null],
+    ['lineaBase', -10000, null],
+    ['fechaLineaBase', '31/12/2026', null],
+    ['meta', '49.99', { tipo: 'creciente', lineaBase: 50 }],
+    ['valorControl', 'abc', null],
+    ['valorControl', 78, null],
+    ['fechaControl', '31/02/2027', null],
+    ['fechaControl', '05/07/2027', null]
+  ];
+  const hojas = HOJAS_NUEVAS_PB.map((hoja) => [hoja, hoja === 'grafico' ? { parteB: parteBRevisarPB(), objetivo: 2, indicador: 10, desde: 1, hasta: 3 } : parteBRevisarPB()]);
+  return { campos, hojas };
+}
+
+prueba('X.207', 'listarAdvertencias acepta las once hojas de la Parte A y las siete de la Parte B, y con una hoja desconocida lanza el mismo Error de antes (CD297, CD298)', (esperar) => {
+  HOJAS_PE.concat(HOJAS_NUEVAS_PB).forEach((hoja) => {
+    let salida = null;
+    try { salida = appPB2.Validador.listarAdvertencias(hoja, {}); } catch (error) { salida = 'lanzó ' + error.message; }
+    exactoPI(esperar, Array.isArray(salida.advertencias), true, 'la hoja ' + hoja + ' se acepta');
+  });
+  [['constructor', '"constructor"'], ['tablero2', '"tablero2"'], ['', '""'], [5, 'recibida (number)'], [null, 'recibida (object)'], [undefined, 'recibida (undefined)']].forEach(([hoja, dicho]) => {
+    let error = null;
+    try { appPB2.Validador.listarAdvertencias(hoja, {}); } catch (e) { error = e; }
+    exactoPI(esperar, error === null ? null : [error.name, error.message], ['Error', 'listarAdvertencias: la hoja ' + dicho + ' no es una de las once hojas con advertencias.'], 'la hoja ' + String(hoja) + ' lanza el Error de antes');
+  });
+  HOJAS_NUEVAS_PB.forEach((hoja) => [null, undefined, 'texto', 7, [], {}].forEach((datos, k) => {
+    exactoPI(esperar, appPB2.Validador.listarAdvertencias(hoja, datos), { advertencias: [] }, 'la hoja ' + hoja + ' con datos sin forma ' + k);
+  }));
+  const hojas = appPB2.HOJAS_ADVERTENCIAS_PB;
+  exactoPI(esperar, [typeof hojas, Object.isFrozen(hojas), Object.keys(hojas || {}).sort()], ['object', true, HOJAS_NUEVAS_PB.slice().sort()], 'HOJAS_ADVERTENCIAS_PB está congelada y tiene las siete claves');
+  exactoPI(esperar, hojaPB('grafico', null), [], 'grafico con datos null');
+});
+
+prueba('X.208', 'validarEntrada "perspectiva": sin perspectivas, con una elegida que no existe y con una que sí (CD294, BS.6)', (esperar) => {
+  [null, undefined, {}, { perspectivas: [] }, { perspectivas: 5 }, { perspectivas: [null, 5, 'x', [], true] }].forEach((contexto, k) => {
+    rechazaPB(esperar, 'perspectiva', 1, contexto, 'Primero defina sus Perspectivas', 'sin perspectivas ' + k);
+  });
+  const contexto = { perspectivas: [{ id: 1 }, { id: 2 }] };
+  [3, null, undefined, '1', '', true, {}].forEach((valor) => rechazaPB(esperar, 'perspectiva', valor, contexto, 'Seleccion una Perspectiva'));
+  [1, 2].forEach((valor) => aceptaPB(esperar, 'perspectiva', valor, contexto));
+});
+
+prueba('X.209', 'validarEntrada "grupo": nombre vacío, repetido con su mayúscula en el mensaje y nombres nuevos, con U+00A0 como contenido (CD294, BS.6 y BS.7)', (esperar) => {
+  const contexto = { grupos: [{ texto: 'Alianzas' }] };
+  ['alianzas', ' Alianzas ', '\tAlianzas\n'].forEach((valor) => rechazaPB(esperar, 'grupo', valor, contexto, 'EL GRUPO "ALIANZAS" YA EXISTE'));
+  ['', '   ', '\n\t', null, 5, {}].forEach((valor) => rechazaPB(esperar, 'grupo', valor, contexto, 'Ingrese el Grupo'));
+  ['Posicionamiento', 'Alianzas estratégicas', 'Alian\u00A0zas', 'Alianzas\u00A0', '\u00A0'].forEach((valor) => aceptaPB(esperar, 'grupo', valor, contexto));
+  rechazaPB(esperar, 'grupo', ' año ', { grupos: [{ texto: 'AÑO' }] }, 'EL GRUPO "AÑO" YA EXISTE');
+  [null, undefined, {}, { grupos: 5 }, { grupos: [null, 5, {}, { texto: 7 }] }].forEach((sinForma, k) => aceptaPB(esperar, 'grupo', 'Alianzas', sinForma, 'grupos sin forma ' + k));
+});
+
+prueba('X.210', 'validarEntrada "relacion": falta la causa, falta el efecto y las relaciones que se aceptan, incluida la de un elemento consigo mismo (CD294, BS.8)', (esperar) => {
+  const objetivo = (id, punto) => ({ tipo: 'objetivo', id, punto });
+  const efecto = objetivo(2, 1);
+  [null, undefined, {}, { id: 4 }, { tipo: 'objetivo', id: '4' }, { tipo: 5, id: 4 }].forEach((causa, k) => {
+    rechazaPB(esperar, 'relacion', { causa, efecto }, null, 'Seleccion una Causa', 'sin causa ' + k);
+    rechazaPB(esperar, 'relacion', { causa, efecto: null }, null, 'Seleccion una Causa', 'sin causa ni efecto ' + k);
+  });
+  [null, undefined, { tipo: 'objetivo' }, { tipo: 'objetivo', id: '2' }].forEach((sinEfecto, k) => {
+    rechazaPB(esperar, 'relacion', { causa: objetivo(4, 3), efecto: sinEfecto }, null, 'Seleccion un Efecto', 'sin efecto ' + k);
+  });
+  aceptaPB(esperar, 'relacion', { causa: objetivo(4, 3), efecto: objetivo(2, 1) }, null, 'la primera de BS.8');
+  aceptaPB(esperar, 'relacion', { causa: objetivo(2, 1), efecto: objetivo(5, 5) }, null, 'la segunda de BS.8');
+  aceptaPB(esperar, 'relacion', { causa: { tipo: 'grupo', id: 7, punto: 2 }, efecto: objetivo(2, 4) }, null, 'la tercera de BS.8');
+  aceptaPB(esperar, 'relacion', { causa: objetivo(4, 1), efecto: objetivo(4, 1) }, null, 'un elemento consigo mismo');
+  aceptaPB(esperar, 'relacion', { causa: objetivo(4, 99), efecto: objetivo(2, 99) }, null, 'el punto no se revisa');
+  [null, 5, 'x', [], undefined].forEach((valor) => rechazaPB(esperar, 'relacion', valor, null, 'Seleccion una Causa', 'valor que no es un objeto'));
+});
+
+prueba('X.211', 'validarEntrada "linea": solo avisa la primera pieza que falta, en el orden objetivo, indicador, inductor e iniciativa (CD295, BS.15)', (esperar) => {
+  const vacio = () => ({ lineas: [], indicadores: [], inductores: [], iniciativas: [] });
+  const faltaObjetivo = 'Ud no completo el Objetivo respectivo , complete por favor';
+  [null, '', '2', undefined].forEach((objetivo) => {
+    rechazaPB(esperar, 'linea', piezasPB(objetivo, 'i', 'd', 'c'), vacio(), faltaObjetivo, 'objetivo ' + etiquetaPB(objetivo));
+    rechazaPB(esperar, 'linea', piezasPB(objetivo, '', 'd', 'c'), vacio(), faltaObjetivo, 'sin objetivo ni indicador ' + etiquetaPB(objetivo));
+  });
+  ['', '   ', null].forEach((texto) => {
+    rechazaPB(esperar, 'linea', piezasPB(2, texto, 'd', 'c'), vacio(), 'Ud no completo el Indicador respectivo , complete por favor', 'indicador');
+    rechazaPB(esperar, 'linea', piezasPB(2, texto, '', ''), vacio(), 'Ud no completo el Indicador respectivo , complete por favor', 'indicador primero');
+    rechazaPB(esperar, 'linea', piezasPB(2, 'i', texto, 'c'), vacio(), 'Ud no completo el Inductor respectivo , complete por favor', 'inductor');
+    rechazaPB(esperar, 'linea', piezasPB(2, 'i', texto, ''), vacio(), 'Ud no completo el Inductor respectivo , complete por favor', 'inductor primero');
+    rechazaPB(esperar, 'linea', piezasPB(2, 'i', 'd', texto), vacio(), 'Ud no completo la Iniciativa respectiva , complete por favor', 'iniciativa');
+  });
+  aceptaPB(esperar, 'linea', piezasPB(2, 'i', 'd', 'c'), vacio(), 'cuatro piezas y listas vacías');
+  aceptaPB(esperar, 'linea', piezasPB(2, 'i', 'd', 'c'), null, 'contexto ausente');
+  rechazaPB(esperar, 'linea', null, vacio(), faltaObjetivo, 'valor ausente');
+});
+
+prueba('X.212', 'validarEntrada "linea": la combinación repetida, con los textos sin mayúsculas ni bordes, y lo que sí se agrega (CD295, BS.14 y BS.16)', (esperar) => {
+  const repetida = 'No se pueden repetir los elementos del tablero';
+  const H2 = estadoH2PB;
+  rechazaPB(esperar, 'linea', piezasPB(2, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'), H2(), repetida, 'BS.16');
+  rechazaPB(esperar, 'linea', piezasPB(2, ' satisfacción de CLIENTES ', 'Atención postventa', 'Programa de fidelización'), H2(), repetida, 'mayúsculas y espacios');
+  aceptaPB(esperar, 'linea', piezasPB(1, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'), H2(), 'otro objetivo');
+  aceptaPB(esperar, 'linea', piezasPB(2, 'Satisfacción de clientes', 'Atención postventa', 'Encuesta de salida'), H2(), 'iniciativa nueva');
+  aceptaPB(esperar, 'linea', piezasPB(2, 'Satisfacción de clientes (anual)', 'Atención postventa', 'Programa de fidelización'), H2(), 'indicador nuevo');
+  rechazaPB(esperar, 'linea', piezasPB(2, 'Reclamos por mes', 'Atención postventa', 'Programa de fidelización'), H2(), repetida, 'la línea B escrita igual');
+  aceptaPB(esperar, 'linea', piezasPB(2, 'Atención postventa', 'Satisfacción de clientes', 'Programa de fidelización'), H2(), 'los textos cambiados de pieza');
+});
+
+prueba('X.213', 'validarEntrada "elemento": el cambio de una pieza de una línea, su pieza vacía, el valor actual, la combinación repetida y el contexto no válido (CD295, BS.18 y BS.20)', (esperar) => {
+  const contexto = (tipo, linea) => {
+    const estado = estadoH2PB();
+    estado.lineas.push(lineaPB(5, 12, 21, 31));
+    return Object.assign(estado, { tipo, linea });
+  };
+  const repetida = 'No se pueden repetir los elementos del tablero';
+  aceptaPB(esperar, 'elemento', 'Servicio al cliente', contexto('inductor', 0));
+  rechazaPB(esperar, 'elemento', '', contexto('inductor', 0), 'Ingrese el Inductor');
+  rechazaPB(esperar, 'elemento', '   ', contexto('indicador', 0), 'Ingrese el Indicador');
+  rechazaPB(esperar, 'elemento', null, contexto('iniciativa', 0), 'Ingrese la Iniciativa');
+  rechazaPB(esperar, 'elemento', null, contexto('objetivo', 0), 'Ingrese el Objetivo');
+  rechazaPB(esperar, 'elemento', '2', contexto('objetivo', 0), 'Ingrese el Objetivo');
+  ['Atención postventa', ' ATENCIÓN POSTVENTA ', 'atención postventa'].forEach((texto) => aceptaPB(esperar, 'elemento', texto, contexto('inductor', 0), 'el texto actual'));
+  rechazaPB(esperar, 'elemento', 'Satisfacción de clientes', contexto('indicador', 1), repetida, 'B queda igual que A');
+  aceptaPB(esperar, 'elemento', 6, contexto('objetivo', 2), 'C pasa al 6');
+  rechazaPB(esperar, 'elemento', 5, contexto('objetivo', 2), repetida, 'C queda igual que E');
+  aceptaPB(esperar, 'elemento', 1, contexto('objetivo', 2), 'el objetivo actual');
+  const duplicadas = contexto('objetivo', 0);
+  duplicadas.lineas.push(lineaPB(2, 10, 20, 30));
+  aceptaPB(esperar, 'elemento', 2, duplicadas, 'el valor actual se acepta aunque otra línea sea igual');
+  aceptaPB(esperar, 'elemento', 'ATENCIÓN postventa', Object.assign({}, duplicadas, { tipo: 'inductor' }), 'el texto actual se acepta aunque otra línea sea igual');
+  [['otro', 0], ['inductor', 9], ['inductor', -1], ['inductor', '0'], ['inductor', 1.5], ['objetivo', 5], [undefined, 0], ['inductor', undefined]].forEach(([tipo, linea]) => {
+    rechazaPB(esperar, 'elemento', 'x', contexto(tipo, linea), 'Contexto no válido.', 'tipo ' + String(tipo) + ' línea ' + etiquetaPB(linea));
+  });
+  rechazaPB(esperar, 'elemento', 'x', null, 'Contexto no válido.', 'contexto ausente');
+});
+
+prueba('X.214', 'validarEntrada "lineaBase": vacío y números desde -9999 (CD296, BS.24 iii)', (esperar) => {
+  const mensaje = 'La línea base debe ser un número mayor o igual que -9999.';
+  [70, 70.5, 0, -9999, '70', '-9999', '70,5', '', null, undefined].forEach((valor) => aceptaPB(esperar, 'lineaBase', valor, null));
+  ['abc', -9999.01, '-9999.01', NaN, Infinity, true, {}].forEach((valor) => rechazaPB(esperar, 'lineaBase', valor, null, mensaje));
+});
+
+prueba('X.215', 'fechaEscritaAIsoPB y los campos "fechaLineaBase" y "fechaControl": dd/mm/aaaa, fechas reales y sus límites (CD296, BS.24 y BS.48, PB26)', (esperar) => {
+  const iso = appPB2.fechaEscritaAIsoPB;
+  exactoPI(esperar, [iso('05/07/2027'), iso(' \t05/07/2027\r\n '), iso('29/02/2028')], ['2027-07-05', '2027-07-05', '2028-02-29'], 'las fechas reales');
+  ['31/02/2027', '29/02/2100', '1/1/2026', '31/12/26', '2026-12-31', '05-07-2027', '', null, 20261231, 'abc'].forEach((texto) => {
+    exactoPI(esperar, iso(texto), null, 'fechaEscritaAIsoPB ' + etiquetaPB(texto));
+  });
+  const lineaBase = 'La fecha de la línea base debe ser una fecha real desde 01/01/1900.';
+  ['31/12/2026', '01/01/1900', '29/02/2028', '31/12/2300', '', null].forEach((valor) => aceptaPB(esperar, 'fechaLineaBase', valor, null));
+  ['31/02/2027', '31/12/1899', '2026-12-31', '1/1/2026', 'abc', 20261231].forEach((valor) => rechazaPB(esperar, 'fechaLineaBase', valor, null, lineaBase));
+  const control = 'Escriba una fecha real entre 01/01/1900 y 31/12/2100.';
+  ['01/01/1900', '31/12/2100', '05/07/2027', ' 05/07/2027 ', '29/02/2000'].forEach((valor) => aceptaPB(esperar, 'fechaControl', valor, null));
+  ['31/12/2101', '31/12/1899', '31/02/2027', '29/02/2100', '', null, 'abc'].forEach((valor) => rechazaPB(esperar, 'fechaControl', valor, null, control));
+});
+
+prueba('X.216', 'validarEntrada "meta": contra la línea base según el tipo, con los mensajes del número y de la línea base (CD296, BS.30, punto 31)', (esperar) => {
+  const menor = (base) => 'La meta no puede ser menor que la línea base (' + base + ').';
+  const mayor = (base) => 'La meta no puede ser mayor que la línea base (' + base + ').';
+  const numero = 'Escriba un número con punto decimal, por ejemplo 80.5.';
+  const creciente = { tipo: 'creciente', lineaBase: 50 };
+  [50, '50'].forEach((valor) => aceptaPB(esperar, 'meta', valor, creciente));
+  rechazaPB(esperar, 'meta', '49.99', creciente, menor('50.00'));
+  const decreciente = { tipo: 'decreciente', lineaBase: 20 };
+  aceptaPB(esperar, 'meta', 20, decreciente);
+  rechazaPB(esperar, 'meta', 20.01, decreciente, mayor('20.00'));
+  const vacia = { tipo: null, lineaBase: null };
+  rechazaPB(esperar, 'meta', -0.01, vacia, menor('0.00'));
+  [0, 50].forEach((valor) => aceptaPB(esperar, 'meta', valor, vacia));
+  const decrecienteSinBase = { tipo: 'decreciente', lineaBase: null };
+  aceptaPB(esperar, 'meta', 0, decrecienteSinBase);
+  rechazaPB(esperar, 'meta', 0.01, decrecienteSinBase, mayor('0.00'));
+  rechazaPB(esperar, 'meta', 81, { tipo: 'creciente', lineaBase: 82 }, menor('82.00'));
+  [creciente, decreciente, vacia, decrecienteSinBase, null].forEach((contexto) => {
+    ['abc', '7x'].forEach((valor) => rechazaPB(esperar, 'meta', valor, contexto, numero, 'texto que no es un número'));
+  });
+  ['', '   ', null, undefined].forEach((valor) => aceptaPB(esperar, 'meta', valor, creciente, 'borrar la meta'));
+  ['80.5', '80,5'].forEach((valor) => aceptaPB(esperar, 'meta', valor, { tipo: 'creciente', lineaBase: 70 }, 'punto 31'));
+  aceptaPB(esperar, 'meta', 0, null, 'sin contexto');
+  rechazaPB(esperar, 'meta', -1, null, menor('0.00'), 'sin contexto');
+});
+
+prueba('X.217', 'validarEntrada "valorControl" y los números con coma: la misma lectura que la Parte A, sobre una tabla de textos (CD296, BS.44, punto 31)', (esperar) => {
+  const numero = 'Escriba un número con punto decimal, por ejemplo 80.5.';
+  ['78', 0, '0', -5, '-5', '80.5', '80,5', '', null, undefined].forEach((valor) => aceptaPB(esperar, 'valorControl', valor, null));
+  ['abc', '7x', NaN, true].forEach((valor) => rechazaPB(esperar, 'valorControl', valor, null, numero));
+  ['80.5', '80,5', ' 80,5 ', '-5', '+3', '.5', '5.', 'abc', '7x', '1,234.5', '1e3', '0', '--1', '1 2'].forEach((texto) => {
+    const parteA = entradaPB('escala', texto, { nivel: 'fuerte' }).valido;
+    exactoPI(esperar, entradaPB('valorControl', texto, null).valido, parteA, 'valorControl coincide con la Parte A en ' + JSON.stringify(texto));
+    exactoPI(esperar, entradaPB('lineaBase', texto, null).valido, parteA, 'lineaBase coincide con la Parte A en ' + JSON.stringify(texto));
+  });
+});
+
+prueba('X.218', 'listarAdvertencias "perspectivas": sin descripción y texto repetido, con la forma de entrada de la Parte A (CD297, BS.1, EB1)', (esperar) => {
+  const perspectivas = [{ id: 1, texto: 'Financiera' }, { id: 2, texto: 'Clientes' }, { id: 3, texto: '' }, { id: 4, texto: 'clientes ' }];
+  const salida = hojaPB('perspectivas', { perspectivas });
+  exactoPI(esperar, salida, [
+    advPE('perspectivas', 'advertencia', 'textoRepetido', 1, null, 'texto'),
+    advPE('perspectivas', 'advertencia', 'sinDescripcion', 2, null, 'texto'),
+    advPE('perspectivas', 'advertencia', 'textoRepetido', 3, null, 'texto')
+  ], 'las tres advertencias, en orden');
+  exactoPI(esperar, salida.map((aviso) => Object.keys(aviso).join()), [0, 1, 2].map(() => 'hoja,nivel,codigo,indice,participante,campo'), 'las seis claves en ese orden');
+  exactoPI(esperar, hojaPB('perspectivas', { perspectivas: perspectivas.slice(0, 2) }), [], 'distintas y con texto');
+});
+
+prueba('X.219', 'listarAdvertencias "objetivosBSC", "mapa" y "tablero": perspectiva inexistente, relaciones consigo mismas o repetidas y referencias inexistentes (CD297, BS.8 iv)', (esperar) => {
+  const seguimiento = (perspectiva) => ({ origen: 'objetivo', id: 5, perspectiva, texto: 'x' });
+  exactoPI(esperar, hojaPB('objetivosBSC', { perspectivas: [{ id: 1 }], seguimientos: [seguimiento(1), seguimiento(9), seguimiento(null)] }),
+    [advPE('objetivosBSC', 'advertencia', 'perspectivaInexistente', 1, null, 'perspectiva')], 'solo la perspectiva que no existe');
+  const A = (punto) => ({ tipo: 'objetivo', id: 4, punto });
+  const B = (punto) => ({ tipo: 'grupo', id: 7, punto });
+  const relacion = (causa, efecto) => ({ causa, efecto });
+  const mismo = (indice) => advPE('mapa', 'advertencia', 'mismoElemento', indice, null, null);
+  const repetida = (indice) => advPE('mapa', 'advertencia', 'relacionRepetida', indice, null, null);
+  exactoPI(esperar, hojaPB('mapa', { relaciones: [relacion(A(1), A(1)), relacion(A(1), B(1)), relacion(A(1), B(1)), relacion(A(1), B(2))] }),
+    [mismo(0), repetida(1), repetida(2)], 'consigo mismo y repetidas');
+  exactoPI(esperar, hojaPB('mapa', { relaciones: [relacion(A(1), A(1)), relacion(A(1), A(1))] }), [mismo(0), repetida(0), mismo(1), repetida(1)], 'mismoElemento antes de relacionRepetida');
+  exactoPI(esperar, hojaPB('mapa', { relaciones: [relacion({ tipo: 'objetivo', id: 7, punto: 1 }, B(1)), null, relacion(null, null), relacion(null, null)] }), [], 'otro tipo con el mismo id y extremos ausentes');
+  const estado = estadoH2PB();
+  estado.lineas = [lineaPB(2, 99, 20, 30), lineaPB(2, 10, 98, 97), lineaPB(2, 10, 20, 30)];
+  const referencia = (indice, campo) => advPE('tablero', 'advertencia', 'referenciaInexistente', indice, null, campo);
+  exactoPI(esperar, hojaPB('tablero', estado), [referencia(0, 'indicador'), referencia(1, 'inductor'), referencia(1, 'iniciativa')], 'las referencias que no existen');
+});
+
+prueba('X.220', 'listarAdvertencias "metas": metas que no cumplen la línea base según el tipo, por par y período (CD297, BS.31)', (esperar) => {
+  const par = (indicador, metas) => ({ objetivo: 2, indicador, actual: null, periodos: metas.map((meta) => periodoPB(meta, null, null)) });
+  const parteB = (tipo, lineaBase, metas) => ({ indicadores: [{ id: 10, ficha: { tipo, lineaBase } }], pares: [par(10, metas)] });
+  const debajo = (indice, periodo) => advPE('metas', 'advertencia', 'metaPorDebajoDeLineaBase', indice, periodo, 'meta');
+  const encima = (indice, periodo) => advPE('metas', 'advertencia', 'metaPorEncimaDeLineaBase', indice, periodo, 'meta');
+  exactoPI(esperar, hojaPB('metas', parteB('creciente', 82, [80, 85, 90])), [debajo(0, 0)], 'creciente con línea base 82');
+  exactoPI(esperar, hojaPB('metas', parteB('creciente', 70, [80, 85, 90])), [], 'creciente con línea base 70');
+  exactoPI(esperar, hojaPB('metas', parteB('decreciente', 82, [82, 85, 90])), [encima(0, 1), encima(0, 2)], 'decreciente con línea base 82');
+  exactoPI(esperar, hojaPB('metas', parteB(null, null, [-1])), [debajo(0, 0)], 'tipo y línea base vacíos');
+  exactoPI(esperar, hojaPB('metas', parteB('creciente', 82, [null])), [], 'una meta vacía no avisa');
+  exactoPI(esperar, hojaPB('metas', { indicadores: [], pares: [par(10, [-5])] }), [], 'un par sin indicador no avisa');
+  const varios = {
+    indicadores: [{ id: 10, ficha: { tipo: 'creciente', lineaBase: 82 } }, { id: 11, ficha: { tipo: 'decreciente', lineaBase: 10 } }],
+    pares: [par(10, [80, 90, 81]), par(99, [-5]), par(11, [9, 11])]
+  };
+  exactoPI(esperar, hojaPB('metas', varios), [debajo(0, 0), debajo(0, 2), encima(2, 1)], 'por orden de par y de período');
+});
+
+prueba('X.221', 'listarAdvertencias "control": faltan datos del semáforo y umbrales fuera de orden sobre el período actual (CD297, BS.43 a BS.45 y BS.49)', (esperar) => {
+  const parteB = (tipo, periodos, actual) => ({ indicadores: [{ id: 10, ficha: { tipo, lineaBase: 0 } }], pares: [{ objetivo: 2, indicador: 10, actual, periodos }] });
+  const orden = (indice, periodo) => advPE('control', 'advertencia', 'umbralesFueraDeOrden', indice, periodo, null);
+  const faltan = (indice, periodo) => advPE('control', 'advertencia', 'faltanDatosSemaforo', indice, periodo, null);
+  const ver = (tipo, periodos, actual, esperado, detalle) => exactoPI(esperar, hojaPB('control', parteB(tipo, periodos, actual)), esperado, detalle);
+  ver('creciente', [periodoPB(60, 80, 100)], 1, [orden(0, 0)], 'creciente fuera de orden');
+  ver('creciente', [periodoPB(70, 70, 70, 75)], 1, [], 'los iguales están en orden');
+  ver('creciente', [periodoPB(60, 40, 60, 55)], 1, [], 'creciente en orden');
+  ver('decreciente', [periodoPB(15, 10, 2)], 1, [orden(0, 0)], 'decreciente 15, 10, 2');
+  ver('decreciente', [periodoPB(14, 12, 6)], 1, [orden(0, 0)], 'decreciente 14, 12, 6');
+  ver('decreciente', [periodoPB(15, 20, 2)], 1, [], 'decreciente en orden');
+  ver('creciente', [periodoPB(80, null, 90, 78)], 1, [faltan(0, 0)], 'sin precaución');
+  ver('creciente', [periodoPB(80, 75, null, 78)], 1, [faltan(0, 0)], 'sin ideal');
+  ver('creciente', [periodoPB(null, 75, 90, 78)], 1, [faltan(0, 0)], 'sin meta');
+  [periodoPB(80, 75, 90), periodoPB(80, null, 90), periodoPB(80, 75, null), periodoPB(null, 75, 90)].forEach((periodo, k) => ver('creciente', [periodo], 1, [], 'sin resultado ' + k));
+  ver('creciente', [periodoPB(60, 80, 100, null)], 1, [orden(0, 0)], 'fuera de orden sin resultado');
+  const dos = [periodoPB(60, 80, 100), periodoPB(60, 40, 60)];
+  ver('creciente', dos, 2, [], 'solo se mira el segundo período');
+  ver('creciente', dos, 1, [orden(0, 0)], 'solo se mira el primer período');
+  ver('creciente', dos.slice().reverse(), 2, [orden(0, 1)], 'el segundo período avisa con su posición');
+  [null, 0, 1.5, '1', 3, undefined].forEach((actual) => ver('creciente', dos, actual, [], 'actual ' + etiquetaPB(actual)));
+  exactoPI(esperar, hojaPB('control', { indicadores: [], pares: [{ objetivo: 2, indicador: 10, actual: 1, periodos: [periodoPB(15, 10, 20)] }, { objetivo: 2, indicador: 11, actual: 1, periodos: [periodoPB(15, 20, 10)] }] }),
+    [orden(1, 0)], 'un par sin indicador se trata como creciente');
+});
+
+prueba('X.222', 'listarAdvertencias "grafico": rango invertido, rango recortado, par inexistente y par sin períodos (CD297, BS.56, PB25)', (esperar) => {
+  const parteB = {
+    indicadores: [{ id: 10, ficha: { tipo: 'creciente', lineaBase: 0 } }],
+    pares: [
+      { objetivo: 9, indicador: 9, actual: null, periodos: [] },
+      { objetivo: 2, indicador: 10, actual: 1, periodos: [periodoPB(60, 80, 100), periodoPB(60, 40, null, 50), periodoPB(60, 70, 80)] }
+    ]
+  };
+  const datos = (objetivo, indicador, desde, hasta) => ({ parteB, objetivo, indicador, desde, hasta });
+  const invertido = advPE('grafico', 'error', 'rangoInvertido', null, null, 'desde');
+  const orden = (periodo) => advPE('grafico', 'advertencia', 'umbralesFueraDeOrden', 1, periodo, null);
+  const faltan = (periodo) => advPE('grafico', 'advertencia', 'faltanDatosSemaforo', 1, periodo, null);
+  const todos = [orden(0), faltan(1), orden(2)];
+  exactoPI(esperar, hojaPB('grafico', datos(2, 10, 3, 1)), [invertido], 'desde 3 hasta 1: solo el rango invertido');
+  exactoPI(esperar, hojaPB('grafico', datos(2, 99, 3, 1)), [invertido], 'el rango invertido no depende del par');
+  exactoPI(esperar, hojaPB('grafico', datos(2, 10, 2, 3)), [faltan(1), orden(2)], 'desde 2 hasta 3');
+  exactoPI(esperar, hojaPB('grafico', datos(2, 10, undefined, undefined)), todos, 'sin rango');
+  exactoPI(esperar, hojaPB('grafico', datos(2, 10, 1, 3)), todos, 'desde 1 hasta 3');
+  exactoPI(esperar, hojaPB('grafico', datos(2, 10, 1, 99)), todos, 'hasta 99 se recorta');
+  exactoPI(esperar, hojaPB('grafico', datos(2, 10, 2, 2)), [faltan(1)], 'desde 2 hasta 2');
+  exactoPI(esperar, hojaPB('grafico', datos(2, 99, 1, 3)), [], 'un par que no existe');
+  exactoPI(esperar, hojaPB('grafico', datos(9, 9, 1, 3)), [], 'un par sin períodos');
+});
+
+prueba('X.223', 'Las tres regiones no usan el reloj, el DOM, el almacenamiento, this ni otro componente, y todo lo nuevo corre con un Date que lanza (CD298, E10)', (esperar) => {
+  MARCAS_PB2.forEach(([apertura, cierre], k) => exactoPI(esperar, [html.split(apertura).length - 1, html.split(cierre).length - 1], [1, 1], 'los marcadores de la región ' + (k + 1) + ' aparecen una vez'));
+  const posiciones = [].concat(...MARCAS_PB2).map((marca) => html.indexOf(marca));
+  esperar(posiciones.every((pos, k) => pos >= 0 && (k === 0 || pos > posiciones[k - 1])), 'los marcadores están en orden: campos, hojas y ayudas');
+  const codigo = [0, 1, 2].map((k) => regionPB2(html, k)).join('\n');
+  esperar(codigo.includes('HOJAS_ADVERTENCIAS_PB') && codigo.includes('fechaEscritaAIsoPB'), 'las regiones traen el código del bloque');
+  ['Date', 'document', 'window', 'localStorage', 'sessionStorage', 'Math.random'].forEach((prohibido) => esperar(!codigo.includes(prohibido), 'las regiones no contienen ' + prohibido));
+  esperar(!/\bthis\b/.test(codigo), 'las regiones no contienen this');
+  const pendientes = ['resolverFinales', 'armarMapa', 'resolverLinea', 'resolverCambioDeElemento', 'consolidarTablero', 'resolverPeriodos', 'resolverPeriodoActual', 'armarControl', 'calcularColorMeta', 'textoPeligro', 'armarSerie', 'calcularDescarte', 'dibujarMapa', 'dibujarGrafico'];
+  const metodos = [].concat(...[MotorCalculo, MotorGraficos, Vista, Persistencia, Exportador].map((objeto) => Object.keys(objeto)), pendientes);
+  metodos.forEach((nombre) => esperar(!new RegExp('(?<![\\w$])' + nombre + '\\(').test(codigo), 'las regiones no llaman a ' + nombre));
+  const sinReloj = cargarAppPB2({ Date: function () { throw new Error('Date no permitido en el Validador'); } });
+  const { campos, hojas } = llamadasPB();
+  campos.forEach(([campo, valor, contexto]) => {
+    let salida;
+    try { salida = sinReloj.Validador.validarEntrada(campo, valor, contexto); } catch (error) { salida = 'lanzó ' + error.message; }
+    exactoPI(esperar, salida, entradaPB(campo, valor, contexto), 'sin reloj, el campo ' + campo);
+    esperar(!String(salida.mensaje).startsWith('Campo desconocido'), 'el campo ' + campo + ' existe');
+  });
+  hojas.forEach(([hoja, datos]) => {
+    let salida;
+    try { salida = sinReloj.Validador.listarAdvertencias(hoja, datos).advertencias; } catch (error) { salida = 'lanzó ' + error.message; }
+    exactoPI(esperar, salida, hojaPB(hoja, datos), 'sin reloj, la hoja ' + hoja);
+    esperar(Array.isArray(salida) && salida.length > 0, 'la hoja ' + hoja + ' da avisos con datos reales');
+  });
+});
+
+prueba('X.224', 'Los campos y las hojas nuevas son puros: no modifican lo que reciben, devuelven objetos nuevos y funcionan llamados sueltos (CD294 a CD297)', (esperar) => {
+  const { campos, hojas } = llamadasPB();
+  const { validarEntrada, listarAdvertencias } = appPB2.Validador;
+  const objetosDe = (valor, conjunto) => {
+    if (valor !== null && typeof valor === 'object' && !conjunto.has(valor)) {
+      conjunto.add(valor);
+      Object.values(valor).forEach((hijo) => objetosDe(hijo, conjunto));
+    }
+    return conjunto;
+  };
+  const probar = (etiqueta, llamar, entradas) => {
+    const antes = JSON.stringify(entradas);
+    let primera = null;
+    let segunda = null;
+    try { primera = llamar(); segunda = llamar(); } catch (error) { esperar(false, etiqueta + ' lanzó ' + error.message); return null; }
+    exactoPI(esperar, JSON.stringify(entradas), antes, etiqueta + ' no modifica lo que recibe');
+    esperar(primera !== segunda, etiqueta + ' devuelve objetos distintos');
+    exactoPI(esperar, primera, segunda, etiqueta + ' devuelve lo mismo');
+    return primera;
+  };
+  campos.forEach((llamada, k) => {
+    const [campo, valor, contexto] = congelarPB(llamada);
+    const salida = probar('el campo ' + campo + ' ' + k, () => appPB2.Validador.validarEntrada(campo, valor, contexto), [valor, contexto]);
+    esperar(salida !== null && !String(salida.mensaje).startsWith('Campo desconocido'), 'el campo ' + campo + ' existe');
+    exactoPI(esperar, validarEntrada(campo, valor, contexto), salida, 'validarEntrada suelta, ' + campo + ' ' + k);
+  });
+  hojas.forEach((llamada) => {
+    const [hoja, datos] = congelarPB(llamada);
+    const salida = probar('la hoja ' + hoja, () => appPB2.Validador.listarAdvertencias(hoja, datos), [datos]);
+    if (salida === null) return;
+    const recibidos = objetosDe(datos, new Set());
+    esperar(salida.advertencias.length > 0 && !recibidos.has(salida.advertencias) && salida.advertencias.every((aviso) => !recibidos.has(aviso)), 'la hoja ' + hoja + ' no comparte nada con la entrada');
+    exactoPI(esperar, listarAdvertencias(hoja, datos), salida, 'listarAdvertencias suelta, ' + hoja);
+  });
+});
+
+prueba('X.225', 'Anclas del código, solo las inserciones del segundo bloque de la Parte B sobre el código anterior: las tres regiones, la guarda cambiada, los caracteres y los nombres de la región de ayudas (CD298)', (esperar) => {
+  const cuenta = (texto) => html.split(texto).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const viejo = sinBloque2PB(html);
+  // El archivo anterior tiene 10014 saltos de línea, es decir 10015 trozos.
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8'), viejo.split('\n').length - 1], ['a8d44d6de6b568beb2bb57b42d058b59d714a6bcdcc537443e9aad999b281d66', 1042803, 10014], 'sin lo nuevo es el index.html del commit anterior');
+  const guardaNueva = "        if (typeof hoja !== 'string' || !(Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PE, hoja) || Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PB, hoja))) {";
+  const guardaVieja = "        if (typeof hoja !== 'string' || !Object.prototype.hasOwnProperty.call(HOJAS_ADVERTENCIAS_PE, hoja)) {";
+  exactoPI(esperar, [cuenta(guardaNueva), cuenta(guardaVieja)], [1, 0], 'la guarda cambiada aparece una vez y la anterior no aparece');
+  MARCAS_PB2.forEach(([apertura, cierre]) => exactoPI(esperar, [cuenta(apertura), cuenta(cierre)], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 70)));
+  const regiones = [0, 1, 2].map((k) => regionPB2(html, k));
+  const agregado = regiones.join('\n') + '\n' + guardaNueva;
+  esperar(regiones.every((texto) => texto.length > 0 && !texto.includes('\n\n\n') && !/\n[ ]+\n/.test(texto)), 'las tres regiones existen, contiguas y sin líneas en blanco dobles');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const guion = scriptPorId('app');
+  const propias = declaraciones(regiones[2]);
+  esperar(propias.includes('HOJAS_ADVERTENCIAS_PB') && propias.includes('fechaEscritaAIsoPB'), 'la región de ayudas declara la constante de hojas y la lectura de fechas');
+  esperar(propias.every((nombre) => nombre.endsWith('PB')), 'todos los nombres de la región de ayudas terminan en PB');
+  propias.forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, 'se declara una vez: ' + nombre));
+  const fuera = declaraciones(sinBloque2PB(guion));
+  exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región de ayudas');
 });
 
 // ---------------------------------------------------------------------------
