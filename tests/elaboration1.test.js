@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -19561,9 +19561,26 @@ function sinBloque4PB(texto) {
   });
   return t;
 }
+// Quita de index.html lo que insertó el quinto bloque de la Construction II de la Parte B: la región de sus ayudas, con los dos saltos de línea que siguen a su cierre, y la región de
+// sus dos métodos, con la línea en blanco que la precede (CD309). Es una declaración de función y todas sus cadenas están dentro de su cuerpo, como las anteriores.
+function sinBloque5PB(texto) {
+  let t = texto;
+  const apertura = '    // PE, Parte B, quinto bloque: inicio de las ayudas de las metas y el período actual (Construction II, quinto bloque; CD307 y CD308).';
+  const cierre = '    // PE, Parte B, quinto bloque: fin de las ayudas de las metas y el período actual.';
+  const ini = t.indexOf(apertura);
+  const fin = t.indexOf(cierre, ini);
+  if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + 2);
+  const abre = '      // PE, Parte B, quinto bloque: inicio de resolverPeriodos y resolverPeriodoActual (CD307 y CD308).';
+  const cierra = '      // PE, Parte B, quinto bloque: fin de resolverPeriodos y resolverPeriodoActual.';
+  const desde = t.indexOf(abre);
+  const hasta = t.indexOf(cierra, desde);
+  if (desde >= 0 && hasta > desde && t.slice(0, desde).endsWith('\n\n')) t = t.slice(0, desde - 1) + t.slice(hasta + cierra.length + 1);
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 5) t = sinBloque5PB(t);
   if (n < 4) t = sinBloque4PB(t);
   if (n < 3) t = sinBloque3PB(t);
   return t;
@@ -22014,6 +22031,8 @@ prueba('X.239', 'resolverCambioDeElemento en el indicador, el inductor y la inic
   exactoPI(esperar, Object.keys(nuevo), ['error', 'regla', 'tablero', 'cuentas'], 'las claves en orden');
   exactoPI(esperar, [nuevo.error, nuevo.regla, nuevo.cuentas], [null, 'nuevo', cambioPB4(0, 0, 0)], 'un inductor que usan dos líneas');
   exactoPI(esperar, [lineasPB4(nuevo.tablero)[0], lineasPB4(nuevo.tablero)[1], idsPB4(nuevo.tablero.inductores), nuevo.tablero.inductores[3], nuevo.tablero.siguienteId], [[102, 7, 17, 9], [102, 10, 8, 9], [8, 12, 15, 17], { id: 17, texto: 'Servicio al cliente' }, 18], 'se crea solo para la línea A');
+  const segunda = cambiarPB4(1, 'inductor', 'Servicio al cliente', h2PB4());
+  exactoPI(esperar, [segunda.regla, lineasPB4(segunda.tablero)[0], lineasPB4(segunda.tablero)[1]], ['nuevo', [102, 7, 8, 9], [102, 10, 17, 9]], 'si el que comparte el elemento es una línea anterior también se crea uno');
   const renombrado = cambiarPB4(3, 'inductor', 'Control de caja', h2PB4());
   exactoPI(esperar, [renombrado.error, renombrado.regla, renombrado.cuentas], [null, 'renombrar', cambioPB4(0, 0, 0)], 'un inductor que usa una sola línea');
   exactoPI(esperar, [lineasPB4(renombrado.tablero)[3], renombrado.tablero.inductores, renombrado.tablero.siguienteId], [[104, 14, 15, 16], [{ id: 8, texto: 'Atención postventa' }, { id: 12, texto: 'Campañas de captación' }, { id: 15, texto: 'Control de caja' }], 17], 'conserva su identificador y no gasta ninguno');
@@ -22295,11 +22314,11 @@ prueba('X.248', 'Anclas del código, solo las inserciones del cuarto bloque de l
   MARCAS_PB4.forEach(([apertura, cierre]) => exactoPI(esperar, [cuenta(html, apertura), cuenta(html, cierre)], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 80)));
   const regiones = [0, 1, 2].map((k) => regionPB4(html, k));
   esperar(regiones.every((texto) => texto.length > 0 && !texto.includes('\n\n\n') && !/\n[ ]+\n/.test(texto)), 'las tres regiones existen, contiguas y sin líneas en blanco dobles');
-  esperar(html.includes('\n' + MARCAS_PB3[0][1] + '\n\n' + MARCAS_PB4[0][0] + '\n'), 'la región de ayudas sigue a la del tercer bloque');
-  esperar(html.includes('\n' + MARCAS_PB4[0][1] + '\n\n    const MotorCalculo = {\n'), 'y va justo antes de MotorCalculo');
-  esperar(html.includes('\n' + MARCAS_PB3[1][1] + '\n\n' + MARCAS_PB4[1][0] + '\n'), 'la región de los tres métodos sigue a la del tercer bloque');
-  esperar(html.includes('\n' + MARCAS_PB4[1][1] + '\n\n' + MARCAS_PB4[2][0] + '\n'), 'la de calcularDescarte sigue a la anterior');
-  esperar(html.includes('\n' + MARCAS_PB4[2][1] + '\n    };\n'), 'y cierra el objeto');
+  esperar(sinPosterioresPB(4, html).includes('\n' + MARCAS_PB3[0][1] + '\n\n' + MARCAS_PB4[0][0] + '\n'), 'la región de ayudas sigue a la del tercer bloque');
+  esperar(sinPosterioresPB(4, html).includes('\n' + MARCAS_PB4[0][1] + '\n\n    const MotorCalculo = {\n'), 'y va justo antes de MotorCalculo');
+  esperar(sinPosterioresPB(4, html).includes('\n' + MARCAS_PB3[1][1] + '\n\n' + MARCAS_PB4[1][0] + '\n'), 'la región de los tres métodos sigue a la del tercer bloque');
+  esperar(sinPosterioresPB(4, html).includes('\n' + MARCAS_PB4[1][1] + '\n\n' + MARCAS_PB4[2][0] + '\n'), 'la de calcularDescarte sigue a la anterior');
+  esperar(sinPosterioresPB(4, html).includes('\n' + MARCAS_PB4[2][1] + '\n    };\n'), 'y cierra el objeto');
   const agregado = regiones.join('\n');
   ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
   esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
@@ -22309,6 +22328,288 @@ prueba('X.248', 'Anclas del código, solo las inserciones del cuarto bloque de l
   esperar(propias.length > 0 && propias.every((nombre) => nombre.endsWith('PB')), 'todos los nombres de la región de ayudas terminan en PB');
   propias.forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, 'se declara una vez: ' + nombre));
   const fuera = declaraciones(sinBloque4PB(guion));
+  exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región de ayudas');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, quinto bloque: metas y período actual (pruebas X.249 a X.258). Cargador propio: los anteriores no cambian.
+// Los valores esperados se transcriben de CD307 a CD309, del prompt del bloque y de VUP.md (BS.29 a BS.53), no se derivan de index.html.
+// ---------------------------------------------------------------------------
+function cargarAppPB5(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const cargada = vm.runInContext(scriptPorId('app') + '\n;({ MotorCalculo, parteBVaciaPE, parteBValidaPE });', contexto);
+  cargada.html = html;
+  return cargada;
+}
+const appPB5 = cargarAppPB5();
+const periodosPB5 = (pares, accion, datos) => appPB5.MotorCalculo.resolverPeriodos(pares, accion, datos);
+const actualPB5 = (pares, accion, valor) => appPB5.MotorCalculo.resolverPeriodoActual(pares, accion, valor);
+
+// Los cuatro pares de H2, cada uno por su objetivo y su indicador.
+const SATISFACCION_PB5 = { objetivo: 102, indicador: 7 };
+const RECLAMOS_PB5 = { objetivo: 102, indicador: 10 };
+const PARTICIPACION_PB5 = { objetivo: 101, indicador: 11 };
+const LIQUIDEZ_PB5 = { objetivo: 104, indicador: 14 };
+const H2_PB5 = [SATISFACCION_PB5, RECLAMOS_PB5, PARTICIPACION_PB5, LIQUIDEZ_PB5];
+const paresPB5 = () => H2_PB5.map((par) => Object.assign({}, par, { actual: null, periodos: [] }));
+const datosPB5 = (par, extra) => Object.assign({}, par, extra || {});
+const aplicarPB5 = (pares, accion, par, extra) => periodosPB5(pares, accion, datosPB5(par, extra)).pares;
+
+// M4: los períodos y las metas de BS.29 y BS.30, armados con "agregar" y "meta".
+const METAS_M4_PB5 = [[SATISFACCION_PB5, [80, 85, 90]], [RECLAMOS_PB5, [12, 10, 8]], [PARTICIPACION_PB5, [50]]];
+const m4PB5 = () => METAS_M4_PB5.reduce((pares, [par, metas]) => metas.reduce(
+  (lista, meta, k) => aplicarPB5(aplicarPB5(lista, 'agregar', par), 'meta', par, { periodo: k + 1, valor: meta }), pares), paresPB5());
+
+// S5: M4 más los siete "guardar" de la tabla de BS.46: par, período, precaución, ideal, resultado y fecha.
+const GUARDADOS_BS46_PB5 = [
+  [SATISFACCION_PB5, 1, 75, 90, 78, '2027-03-31'], [SATISFACCION_PB5, 2, 80, 95, 88, '2027-06-30'], [SATISFACCION_PB5, 3, 85, 100, 84, '2027-09-30'],
+  [RECLAMOS_PB5, 1, 15, 8, 14, '2027-01-31'], [RECLAMOS_PB5, 2, 12, 6, 6, '2027-02-28'], [RECLAMOS_PB5, 3, 10, 4, 9, '2027-03-31'],
+  [PARTICIPACION_PB5, 1, 40, 60, 55, '2027-02-15']
+];
+const extraBS46PB5 = ([, periodo, precaucion, ideal, resultado, fecha]) => ({ periodo, precaucion, ideal, resultado, fecha });
+const s5PB5 = () => GUARDADOS_BS46_PB5.reduce((pares, fila) => aplicarPB5(pares, 'guardar', fila[0], extraBS46PB5(fila)), m4PB5());
+
+const soloMetaPB5 = (meta) => [meta, null, null, null, null];
+const VACIO_PB5 = () => soloMetaPB5(null);
+const periodosM4PB5 = () => [[80, 85, 90].map(soloMetaPB5), [12, 10, 8].map(soloMetaPB5), [50].map(soloMetaPB5), []];
+const periodosS5PB5 = () => [
+  [[80, 75, 90, 78, '2027-03-31'], [85, 80, 95, 88, '2027-06-30'], [90, 85, 100, 84, '2027-09-30']],
+  [[12, 15, 8, 14, '2027-01-31'], [10, 12, 6, 6, '2027-02-28'], [8, 10, 4, 9, '2027-03-31']],
+  [[50, 40, 60, 55, '2027-02-15']],
+  []
+];
+const deParesPB5 = (pares) => pares.map((par) => par.periodos);
+const actualesDePB5 = (pares) => pares.map((par) => par.actual);
+const entradaActualPB5 = (par, actual) => ({ objetivo: par.objetivo, indicador: par.indicador, actual });
+const filaValorPB5 = (par, actual, guardado) => ({ objetivo: par.objetivo, indicador: par.indicador, actual, guardado });
+const descartadoPB5 = (periodos, valores) => ({ periodos, valores });
+const NADA_PB5 = { pares: null, actuales: [], descartado: { periodos: 0, valores: 0 }, rechazo: null };
+const SIN_ACTUAL_PB5 = { pares: null, valores: [] };
+
+const MARCAS_PB5 = [
+  ['    // PE, Parte B, quinto bloque: inicio de las ayudas de las metas y el período actual (Construction II, quinto bloque; CD307 y CD308).', '    // PE, Parte B, quinto bloque: fin de las ayudas de las metas y el período actual.'],
+  ['      // PE, Parte B, quinto bloque: inicio de resolverPeriodos y resolverPeriodoActual (CD307 y CD308).', '      // PE, Parte B, quinto bloque: fin de resolverPeriodos y resolverPeriodoActual.']
+];
+const regionPB5 = (texto, k) => {
+  const ini = texto.indexOf(MARCAS_PB5[k][0]);
+  const fin = texto.indexOf(MARCAS_PB5[k][1], ini);
+  return ini >= 0 && fin > ini ? texto.slice(ini, fin + MARCAS_PB5[k][1].length) : '';
+};
+
+prueba('X.249', '"agregar" pone un período vacío al final y llega hasta 365 (CD307, BS.29, BS.32)', (esperar) => {
+  const base = s5PB5();
+  const respuesta = periodosPB5(base, 'agregar', datosPB5(SATISFACCION_PB5));
+  exactoPI(esperar, Object.keys(respuesta), ['pares', 'actuales', 'descartado', 'rechazo'], 'las cuatro claves en orden');
+  exactoPI(esperar, respuesta.pares[0].periodos, periodosS5PB5()[0].concat([VACIO_PB5()]), 'el período nuevo va al final con cinco null');
+  exactoPI(esperar, [respuesta.pares[0].actual, respuesta.pares.slice(1)], [3, base.slice(1)], 'no toca actual ni los otros pares');
+  exactoPI(esperar, [respuesta.actuales, respuesta.descartado, respuesta.rechazo], [[entradaActualPB5(SATISFACCION_PB5, 3)], descartadoPB5(0, 0), null], 'actuales del par nombrado y nada descartado');
+  const sinPeriodos = periodosPB5(paresPB5(), 'agregar', datosPB5(LIQUIDEZ_PB5));
+  exactoPI(esperar, [sinPeriodos.pares[3], sinPeriodos.actuales], [datosPB5(LIQUIDEZ_PB5, { actual: null, periodos: [VACIO_PB5()] }), [entradaActualPB5(LIQUIDEZ_PB5, null)]], 'el primero de un par sin períodos');
+  const conCantidad = (cantidad) => {
+    const pares = paresPB5();
+    pares[3].periodos = Array.from({ length: cantidad }, () => soloMetaPB5(0));
+    return pares;
+  };
+  const ultimo = periodosPB5(conCantidad(364), 'agregar', datosPB5(LIQUIDEZ_PB5));
+  exactoPI(esperar, [ultimo.rechazo, ultimo.pares && ultimo.pares[3].periodos.length, ultimo.pares && ultimo.pares[3].periodos[364]], [null, 365, VACIO_PB5()], 'con 364 agrega el 365');
+  exactoPI(esperar, periodosPB5(conCantidad(365), 'agregar', datosPB5(LIQUIDEZ_PB5)), Object.assign({}, NADA_PB5, { rechazo: 'maximo' }), 'con 365 rechaza y no devuelve pares');
+});
+
+prueba('X.250', '"meta" escribe el valor y, vacía, borra lo guardado de ese período (CD307, BS.30, BS.34, BS.49)', (esperar) => {
+  const m4 = m4PB5();
+  exactoPI(esperar, deParesPB5(m4), periodosM4PB5(), 'los períodos de M4');
+  exactoPI(esperar, actualesDePB5(m4), [null, null, null, null], 'sin período actual');
+  const escribir = (pares, periodo, valor) => periodosPB5(pares, 'meta', datosPB5(SATISFACCION_PB5, { periodo, valor }));
+  exactoPI(esperar, [80.5, 0, 1].map((valor) => escribir(m4, 1, valor).pares[0].periodos[0]), [80.5, 0, 1].map(soloMetaPB5), '80.5, 0 y una meta menor que la línea base se guardan como números');
+  const base = s5PB5();
+  const vaciada = escribir(base, 2, null);
+  const esperados = periodosS5PB5()[0];
+  esperados[1] = VACIO_PB5();
+  exactoPI(esperar, vaciada.pares[0].periodos, esperados, 'vaciar la meta del período 2 deja sus cinco valores en null y no toca los otros');
+  exactoPI(esperar, [vaciada.descartado, vaciada.pares[0].actual, vaciada.actuales, vaciada.pares.slice(1)], [descartadoPB5(0, 5), 3, [entradaActualPB5(SATISFACCION_PB5, 3)], base.slice(1)], 'cinco valores descartados, sin tocar actual ni los otros pares');
+  const repuesta = escribir(vaciada.pares, 2, 90);
+  exactoPI(esperar, [repuesta.pares[0].periodos[1], repuesta.descartado], [soloMetaPB5(90), descartadoPB5(0, 0)], 'volver a escribir 90 no recupera lo borrado');
+  const cambiada = escribir(base, 2, 90);
+  exactoPI(esperar, [cambiada.pares[0].periodos[1], cambiada.descartado, cambiada.pares[0].actual], [[90, 80, 95, 88, '2027-06-30'], descartadoPB5(0, 0), 3], 'cambiar 85 a 90 conserva los otros cuatro');
+});
+
+prueba('X.251', '"quitar" saca el último período y baja el período actual si hace falta (CD307, BS.33)', (esperar) => {
+  const base = s5PB5();
+  base[1].actual = 1;
+  exactoPI(esperar, actualesDePB5(base), [3, 1, 1, null], 'los períodos actuales de partida');
+  const quitar = (par) => periodosPB5(base, 'quitar', datosPB5(par));
+  const primero = quitar(SATISFACCION_PB5);
+  exactoPI(esperar, [primero.pares[0].periodos, primero.pares[0].actual, primero.descartado, primero.rechazo], [periodosS5PB5()[0].slice(0, 2), 2, descartadoPB5(1, 5), null], 'quedan dos, el actual baja a 2 y los anteriores no cambian');
+  exactoPI(esperar, [primero.actuales, primero.pares.slice(1)], [[entradaActualPB5(SATISFACCION_PB5, 2)], base.slice(1)], 'actuales del par y los demás iguales');
+  const segundo = quitar(RECLAMOS_PB5);
+  exactoPI(esperar, [segundo.pares[1].periodos, segundo.pares[1].actual, segundo.descartado], [periodosS5PB5()[1].slice(0, 2), 1, descartadoPB5(1, 5)], 'el actual en 1 se conserva');
+  const tercero = quitar(PARTICIPACION_PB5);
+  exactoPI(esperar, [tercero.pares[2].periodos, tercero.pares[2].actual, tercero.descartado, tercero.actuales], [[], null, descartadoPB5(1, 5), [entradaActualPB5(PARTICIPACION_PB5, null)]], 'sin períodos el actual queda vacío');
+  exactoPI(esperar, quitar(LIQUIDEZ_PB5), NADA_PB5, 'con 0 períodos no hace nada');
+  const soloMetas = periodosPB5(m4PB5(), 'quitar', datosPB5(SATISFACCION_PB5));
+  exactoPI(esperar, [soloMetas.descartado, soloMetas.pares[0].actual], [descartadoPB5(1, 1), null], 'sobre M4 el período quitado solo tenía la meta');
+});
+
+prueba('X.252', '"borrarMetas" vacía los períodos del par y "borrarTodo" conserva las metas de todos (CD307, BS.35, BS.51)', (esperar) => {
+  const base = s5PB5();
+  const metas = periodosPB5(base, 'borrarMetas', datosPB5(SATISFACCION_PB5));
+  exactoPI(esperar, [metas.pares[0].periodos, metas.pares[0].actual], [[VACIO_PB5(), VACIO_PB5(), VACIO_PB5()], null], 'tres períodos vacíos y sin actual');
+  exactoPI(esperar, [metas.descartado, metas.actuales, metas.rechazo, metas.pares.slice(1)], [descartadoPB5(0, 15), [entradaActualPB5(SATISFACCION_PB5, null)], null, base.slice(1)], 'quince valores y los demás pares iguales');
+  const todo = periodosPB5(base, 'borrarTodo');
+  exactoPI(esperar, deParesPB5(todo.pares), periodosM4PB5(), 'quedan las metas y las cantidades');
+  exactoPI(esperar, actualesDePB5(todo.pares), [null, null, null, null], 'sin ningún período actual');
+  exactoPI(esperar, [todo.descartado, todo.actuales, todo.rechazo], [descartadoPB5(0, 28), H2_PB5.map((par) => entradaActualPB5(par, null)), null], 'veintiocho valores y actuales con los cuatro pares en orden');
+  exactoPI(esperar, todo.pares.map((par) => [par.objetivo, par.indicador]), H2_PB5.map((par) => [par.objetivo, par.indicador]), 'los pares en su orden');
+  exactoPI(esperar, periodosPB5(base, 'borrarTodo', datosPB5({ objetivo: 999, indicador: 999 })), todo, '"borrarTodo" no usa datos');
+});
+
+prueba('X.253', '"guardar" escribe sin tocar la meta y pasa al período siguiente (CD307, BS.46, BS.48)', (esperar) => {
+  let pares = m4PB5();
+  const vistos = GUARDADOS_BS46_PB5.map((fila) => {
+    const respuesta = periodosPB5(pares, 'guardar', datosPB5(fila[0], extraBS46PB5(fila)));
+    pares = respuesta.pares;
+    return [respuesta.actuales, respuesta.descartado];
+  });
+  exactoPI(esperar, vistos, [2, 3, 3, 2, 3, 3, 1].map((actual, k) => [[entradaActualPB5(GUARDADOS_BS46_PB5[k][0], actual)], descartadoPB5(0, 0)]), 'después de cada uno, el siguiente o el último');
+  exactoPI(esperar, deParesPB5(pares), periodosS5PB5(), 'los siete dan exactamente S5');
+  exactoPI(esperar, actualesDePB5(pares), [3, 3, 1, null], 'los períodos actuales de S5');
+  const otra = periodosPB5(s5PB5(), 'guardar', datosPB5(SATISFACCION_PB5, { periodo: 2, precaucion: 82, ideal: 95, resultado: 90, fecha: '2027-07-05' }));
+  exactoPI(esperar, [otra.pares[0].periodos[1], otra.pares[0].actual, otra.descartado], [[85, 82, 95, 90, '2027-07-05'], 3, descartadoPB5(0, 0)], 'volver a guardar el período 2 conserva la meta');
+  const vacia = periodosPB5(s5PB5(), 'guardar', datosPB5(SATISFACCION_PB5, { periodo: 2, precaucion: null, ideal: null, resultado: null, fecha: '2027-07-05' }));
+  exactoPI(esperar, [vacia.pares[0].periodos[1], vacia.pares[0].actual, vacia.descartado], [[85, null, null, null, '2027-07-05'], 3, descartadoPB5(0, 3)], 'guardar vacíos los borra y los cuenta (PB24)');
+});
+
+prueba('X.254', '"resolverPeriodos" sin nada que hacer devuelve las cuatro claves sin efecto (CD307)', (esperar) => {
+  const base = s5PB5();
+  const nada = (pares, accion, datos, detalle) => exactoPI(esperar, periodosPB5(pares, accion, datos), NADA_PB5, detalle);
+  const acciones = ['agregar', 'quitar', 'borrarMetas', 'meta', 'guardar'];
+  const completos = { periodo: 1, valor: 80, precaucion: 1, ideal: 2, resultado: 3, fecha: '2027-03-31' };
+  [null, undefined, {}, 'x', 5].forEach((pares) => acciones.concat(['borrarTodo']).forEach((accion) => nada(pares, accion, datosPB5(SATISFACCION_PB5, completos), 'pares que no es arreglo: ' + String(pares) + ' en ' + accion)));
+  ['otra', 'Agregar', '', null, undefined].forEach((accion) => nada(base, accion, datosPB5(SATISFACCION_PB5, completos), 'acción desconocida: ' + String(accion)));
+  acciones.forEach((accion) => [datosPB5({ objetivo: 102, indicador: 11 }, completos), completos, null, undefined].forEach((datos) => nada(base, accion, datos, 'par inexistente en ' + accion)));
+  const guardar = (cambios) => datosPB5(SATISFACCION_PB5, Object.assign({ periodo: 1, precaucion: 1, ideal: 2, resultado: 3, fecha: '2027-03-31' }, cambios));
+  const meta = (cambios) => datosPB5(SATISFACCION_PB5, Object.assign({ periodo: 1, valor: 80 }, cambios));
+  [0, 4, 1.5, '1', null, undefined].forEach((periodo) => {
+    nada(base, 'meta', meta({ periodo }), 'periodo en "meta": ' + JSON.stringify(periodo));
+    nada(base, 'guardar', guardar({ periodo }), 'periodo en "guardar": ' + JSON.stringify(periodo));
+  });
+  ['80', NaN, Infinity, undefined].forEach((valor) => nada(base, 'meta', meta({ valor }), 'valor: ' + String(valor)));
+  nada(base, 'meta', datosPB5(SATISFACCION_PB5, { periodo: 1 }), 'sin la clave valor');
+  ['precaucion', 'ideal', 'resultado'].forEach((clave) => {
+    const sinClave = guardar({});
+    delete sinClave[clave];
+    nada(base, 'guardar', sinClave, 'sin la clave ' + clave);
+    ['1', NaN, undefined].forEach((valor) => nada(base, 'guardar', guardar({ [clave]: valor }), clave + ': ' + String(valor)));
+  });
+  [null, '', '31/03/2027', '2027-3-31', '2027-03-31 ', 20270331, undefined].forEach((fecha) => nada(base, 'guardar', guardar({ fecha }), 'fecha: ' + JSON.stringify(fecha)));
+  ['quitar', 'borrarMetas'].forEach((accion) => nada(base, accion, datosPB5(LIQUIDEZ_PB5), accion + ' sin períodos'));
+  nada(base, 'meta', datosPB5(LIQUIDEZ_PB5, { periodo: 1, valor: 1 }), '"meta" sin períodos');
+});
+
+prueba('X.255', '"elegir" fija el período actual de una fila y devuelve lo guardado (CD308, BS.37, BS.47, BS.50)', (esperar) => {
+  const base = s5PB5();
+  const elegir = (pares, par, periodo) => actualPB5(pares, 'elegir', datosPB5(par, { periodo }));
+  [2, 3].forEach((periodo) => {
+    const respuesta = elegir(base, SATISFACCION_PB5, periodo);
+    exactoPI(esperar, Object.keys(respuesta), ['pares', 'valores'], 'las claves en orden');
+    exactoPI(esperar, respuesta.valores, [filaValorPB5(SATISFACCION_PB5, periodo, periodosS5PB5()[0][periodo - 1])], 'los cinco valores del período ' + periodo);
+    exactoPI(esperar, [respuesta.pares[0], respuesta.pares.slice(1)], [datosPB5(SATISFACCION_PB5, { actual: periodo, periodos: periodosS5PB5()[0] }), base.slice(1)], 'solo cambia el par elegido');
+  });
+  const vacio = elegir(base, SATISFACCION_PB5, null);
+  exactoPI(esperar, [vacio.pares && vacio.pares[0].actual, vacio.valores], [null, [filaValorPB5(SATISFACCION_PB5, null, null)]], 'la opción vacía');
+  const primera = elegir(m4PB5(), SATISFACCION_PB5, 1);
+  exactoPI(esperar, primera.valores, [filaValorPB5(SATISFACCION_PB5, 1, [80, null, null, null, null])], 'sobre M4 solo está la meta');
+  const repetida = elegir(primera.pares, SATISFACCION_PB5, 1);
+  exactoPI(esperar, [repetida.pares && repetida.pares[0].actual, repetida.valores], [1, primera.valores], 'elegir otra vez el mismo vuelve a devolverlo');
+  const nada = (pares, accion, valor, detalle) => exactoPI(esperar, actualPB5(pares, accion, valor), SIN_ACTUAL_PB5, detalle);
+  nada(base, 'elegir', datosPB5(LIQUIDEZ_PB5, { periodo: 1 }), 'un par sin períodos con 1');
+  [4, 0, 1.5, -1, '1', undefined].forEach((periodo) => nada(base, 'elegir', datosPB5(SATISFACCION_PB5, { periodo }), 'periodo: ' + JSON.stringify(periodo)));
+  nada(base, 'elegir', datosPB5({ objetivo: 102, indicador: 11 }, { periodo: 1 }), 'un par inexistente');
+  [null, undefined, 2, 'x', []].forEach((valor) => nada(base, 'elegir', valor, 'valor que no es objeto: ' + JSON.stringify(valor)));
+  ['otra', 'Elegir', undefined].forEach((accion) => nada(base, accion, datosPB5(SATISFACCION_PB5, { periodo: 1 }), 'acción desconocida: ' + String(accion)));
+  [null, {}, 'x'].forEach((pares) => nada(pares, 'elegir', datosPB5(SATISFACCION_PB5, { periodo: 1 }), 'pares que no es arreglo: ' + String(pares)));
+});
+
+prueba('X.256', '"global" lleva cada fila al período pedido o a su último, y no toca las que no se ven (CD308, BS.38, BS.53)', (esperar) => {
+  const base = s5PB5();
+  const filas = () => H2_PB5.map((par) => datosPB5(par)).reverse();
+  const global = (periodo, lista) => actualPB5(base, 'global', { periodo, filas: lista || filas() });
+  [[2, [2, 2, 1, null]], [3, [3, 3, 1, null]], [1, [1, 1, 1, null]], [null, [null, null, null, null]], [10, [3, 3, 1, null]]].forEach(([periodo, actuales]) => {
+    const respuesta = global(periodo);
+    exactoPI(esperar, actualesDePB5(respuesta.pares), actuales, 'período ' + periodo);
+    exactoPI(esperar, respuesta.valores, H2_PB5.map((par, k) => filaValorPB5(par, actuales[k], actuales[k] === null ? null : periodosS5PB5()[k][actuales[k] - 1])), 'valores en el orden de pares, período ' + periodo);
+    exactoPI(esperar, deParesPB5(respuesta.pares), periodosS5PB5(), 'los períodos no cambian con ' + periodo);
+  });
+  const sinReclamos = global(1, [datosPB5(PARTICIPACION_PB5), datosPB5(SATISFACCION_PB5), datosPB5(LIQUIDEZ_PB5), datosPB5({ objetivo: 999, indicador: 1 })]);
+  exactoPI(esperar, actualesDePB5(sinReclamos.pares), [1, 3, 1, null], 'el par que no está en las filas conserva el suyo');
+  exactoPI(esperar, sinReclamos.valores.map((v) => [v.objetivo, v.indicador]), [[102, 7], [101, 11], [104, 14]], 'una entrada por fila afectada, en el orden de pares');
+  const nada = (valor, detalle) => exactoPI(esperar, actualPB5(base, 'global', valor), SIN_ACTUAL_PB5, detalle);
+  nada({ periodo: 2, filas: [] }, 'filas vacías');
+  nada({ periodo: 2, filas: [{ objetivo: 999, indicador: 1 }, null] }, 'filas que no nombran ningún par');
+  [null, undefined, {}, 'x'].forEach((lista) => nada({ periodo: 2, filas: lista }, 'filas que no es arreglo: ' + String(lista)));
+  [0, 1.5, '2', undefined].forEach((periodo) => nada({ periodo, filas: filas() }, 'periodo: ' + JSON.stringify(periodo)));
+});
+
+prueba('X.257', 'Los dos métodos son puros: no cambian sus entradas, funcionan sueltos, devuelven pares que se pueden guardar y no usan el reloj, el DOM ni el almacenamiento (CD307 a CD309)', (esperar) => {
+  const resolver = appPB5.MotorCalculo.resolverPeriodos;
+  const elegir = appPB5.MotorCalculo.resolverPeriodoActual;
+  const guardado = { periodo: 2, precaucion: 1, ideal: 2, resultado: 3, fecha: '2027-07-05' };
+  const llamadas = (pares, preparar) => [
+    resolver(pares, 'agregar', preparar(datosPB5(SATISFACCION_PB5))),
+    resolver(pares, 'quitar', preparar(datosPB5(SATISFACCION_PB5))),
+    resolver(pares, 'borrarMetas', preparar(datosPB5(SATISFACCION_PB5))),
+    resolver(pares, 'meta', preparar(datosPB5(SATISFACCION_PB5, { periodo: 2, valor: 99 }))),
+    resolver(pares, 'meta', preparar(datosPB5(SATISFACCION_PB5, { periodo: 2, valor: null }))),
+    resolver(pares, 'guardar', preparar(datosPB5(SATISFACCION_PB5, guardado))),
+    resolver(pares, 'borrarTodo'),
+    elegir(pares, 'elegir', preparar(datosPB5(SATISFACCION_PB5, { periodo: 2 }))),
+    elegir(pares, 'global', preparar({ periodo: 2, filas: H2_PB5.map((par) => datosPB5(par)) }))
+  ];
+  const libre = s5PB5();
+  const antesLibre = JSON.stringify(libre);
+  llamadas(libre, (datos) => datos);
+  exactoPI(esperar, JSON.stringify(libre), antesLibre, 'una entrada sin congelar no cambia');
+  const congelado = congelarPB(s5PB5());
+  const antes = JSON.stringify(congelado);
+  const devueltos = llamadas(congelado, congelarPB);
+  exactoPI(esperar, JSON.stringify(congelado), antes, 'una entrada congelada no cambia');
+  devueltos.forEach((respuesta, k) => esperar(respuesta.pares !== null && respuesta.pares !== congelado && appPB5.parteBValidaPE(Object.assign(appPB5.parteBVaciaPE(), { pares: respuesta.pares })) === true, 'el resultado ' + k + ' es una lista nueva que pasa parteBValidaPE'));
+  const elegido = devueltos[7];
+  esperar(elegido.valores[0].guardado !== elegido.pares[0].periodos[1] && elegido.valores[0].guardado !== congelado[0].periodos[1], '"guardado" es una copia del período');
+  const basura = [null, 5, 'x', [], {}, undefined];
+  [basura, new Array(3), []].forEach((lista) => {
+    ['agregar', 'quitar', 'borrarMetas', 'meta', 'guardar', 'borrarTodo'].forEach((accion) => resolver(lista, accion, datosPB5(SATISFACCION_PB5, guardado)));
+    ['elegir', 'global'].forEach((accion) => elegir(lista, accion, { periodo: null, filas: lista }));
+  });
+  [0, 1].forEach((k) => {
+    const region = regionPB5(html, k);
+    esperar(region.length > 0, 'la región ' + (k + 1) + ' existe');
+    esperar(!/\b(Date|document|window|localStorage|sessionStorage|this)\b/.test(region), 'la región ' + (k + 1) + ' no nombra el reloj, el DOM, el almacenamiento ni this');
+  });
+});
+
+prueba('X.258', 'Anclas del código, solo las inserciones del quinto bloque de la Parte B sobre el código anterior: las dos regiones, su lugar, los caracteres y los nombres de la región de ayudas (CD309)', (esperar) => {
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  MARCAS_PB5.forEach(([apertura, cierre]) => exactoPI(esperar, [cuenta(html, apertura), cuenta(html, cierre)], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 80)));
+  const hasta5 = sinPosterioresPB(5, html);
+  const viejo = sinBloque5PB(hasta5);
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8')], ['41d6c03da32a56fa0505b137756a5e7cf2297119e396d8d122191ae7bfd1d12f', 1091688], 'sin lo nuevo es el index.html de 76606a3');
+  const regiones = [0, 1].map((k) => regionPB5(html, k));
+  esperar(regiones.every((texto) => texto.length > 0 && !texto.includes('\n\n\n') && !/\n[ ]+\n/.test(texto)), 'las dos regiones existen, contiguas y sin líneas en blanco dobles');
+  esperar(hasta5.includes('\n' + MARCAS_PB4[0][1] + '\n\n' + MARCAS_PB5[0][0] + '\n'), 'la región de ayudas sigue a la del cuarto bloque');
+  esperar(hasta5.includes('\n' + MARCAS_PB5[0][1] + '\n\n    const MotorCalculo = {\n'), 'y va justo antes de MotorCalculo');
+  esperar(hasta5.includes('\n' + MARCAS_PB4[1][1] + '\n\n' + MARCAS_PB5[1][0] + '\n'), 'la región de los dos métodos sigue a la de consolidarTablero');
+  esperar(hasta5.includes('\n' + MARCAS_PB5[1][1] + '\n\n' + MARCAS_PB4[2][0] + '\n'), 'y va justo antes de la de calcularDescarte');
+  const agregado = regiones.join('\n');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const guion = sinPosterioresPB(5, scriptPorId('app'));
+  const propias = declaraciones(regiones[0]);
+  esperar(propias.length > 0 && propias.every((nombre) => nombre.endsWith('PB')), 'todos los nombres de la región de ayudas terminan en PB');
+  propias.forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, 'se declara una vez: ' + nombre));
+  const fuera = declaraciones(sinBloque5PB(guion));
   exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región de ayudas');
 });
 

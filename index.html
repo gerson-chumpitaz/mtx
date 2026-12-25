@@ -2083,6 +2083,46 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
     // PE, Parte B, cuarto bloque: fin de las ayudas del tablero.
 
+    // PE, Parte B, quinto bloque: inicio de las ayudas de las metas y el período actual (Construction II, quinto bloque; CD307 y CD308).
+    // Constantes y funciones sueltas y puras de resolverPeriodos y resolverPeriodoActual. No modifican lo que reciben ni llaman a ningún componente.
+
+    // El máximo de períodos de un par (BS.32), las acciones de resolverPeriodos y la forma AAAA-MM-DD de la fecha de "guardar" (CD307).
+    const MAX_PERIODOS_PB = 365;
+    const ACCIONES_PERIODOS_PB = Object.freeze(['agregar', 'quitar', 'borrarMetas', 'meta', 'guardar', 'borrarTodo']);
+    const FORMA_FECHA_PB = /^\d{4}-\d{2}-\d{2}$/;
+
+    // Recibe la lista de pares y un objeto con objetivo e indicador y devuelve la posición del primer par que ambos nombran, o -1 (CD307, CD308).
+    function posicionParPB(pares, nombre) {
+      const pedido = objetoPE(nombre);
+      return listaPE(pares).findIndex((par) => objetoPE(par) === par && par.objetivo === pedido.objetivo && par.indicador === pedido.indicador);
+    }
+
+    // Recibe un valor de datos y devuelve true si es un número finito o null. Una clave ausente llega como undefined y no vale (CD307).
+    function numeroONuloPB(valor) {
+      return valor === null || Number.isFinite(valor);
+    }
+
+    // No recibe nada y devuelve un período nuevo sin ningún dato: [meta, precaucion, ideal, resultado, fecha] (CD307).
+    function periodoVacioPB() {
+      return [null, null, null, null, null];
+    }
+
+    // Recibe un período antes y después de un cambio y devuelve cuántos de sus valores tenían dato y quedaron en null (CD307).
+    function valoresPerdidosPB(antes, despues) {
+      return listaPE(antes).filter((valor, k) => valor !== null && despues[k] === null).length;
+    }
+
+    // Recibe null o "maximo" y devuelve un ResultadoPeriodos sin efecto (CD307).
+    function sinPeriodosPB(rechazo) {
+      return { pares: null, actuales: [], descartado: { periodos: 0, valores: 0 }, rechazo };
+    }
+
+    // Recibe un par y devuelve su entrada de "actuales" (CD307).
+    function actualDeParPB(par) {
+      return { objetivo: par.objetivo, indicador: par.indicador, actual: par.actual };
+    }
+    // PE, Parte B, quinto bloque: fin de las ayudas de las metas y el período actual.
+
     const MotorCalculo = {
       calcularBCG(divisiones) {
         const filas = divisiones.map((d) => ({
@@ -2839,6 +2879,93 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         return { lineas: visibles, ocultas: listaLineas.length - visibles.length, listas, pares };
       },
       // PE, Parte B, cuarto bloque: fin de resolverLinea, resolverCambioDeElemento y consolidarTablero.
+
+      // PE, Parte B, quinto bloque: inicio de resolverPeriodos y resolverPeriodoActual (CD307 y CD308).
+      // PE. pares: la lista de parteB. accion: "agregar", "quitar", "borrarMetas", "meta", "guardar" o "borrarTodo". datos: { objetivo, indicador }, más
+      // periodo y valor en "meta", o periodo, precaucion, ideal, resultado y fecha en "guardar"; "borrarTodo" no los usa. Devuelve un ResultadoPeriodos:
+      // { pares, actuales, descartado, rechazo } (CD307), con pares null si no hay nada que hacer o si se pide agregar con el máximo. No modifica nada.
+      resolverPeriodos(pares, accion, datos) {
+        if (!Array.isArray(pares) || !ACCIONES_PERIODOS_PB.includes(accion)) return sinPeriodosPB(null);
+        const descartado = { periodos: 0, valores: 0 };
+        if (accion === 'borrarTodo') {
+          const limpios = pares.map((par) => {
+            if (objetoPE(par) !== par) return par;
+            const periodos = listaPE(par.periodos).map((periodo) => {
+              const limpio = periodoVacioPB();
+              limpio[0] = listaPE(periodo)[0] ?? null;
+              descartado.valores += valoresPerdidosPB(periodo, limpio);
+              return limpio;
+            });
+            return Object.assign({}, par, { actual: null, periodos });
+          });
+          return { pares: limpios, actuales: limpios.filter((par) => objetoPE(par) === par).map(actualDeParPB), descartado, rechazo: null };
+        }
+        const posicion = posicionParPB(pares, datos);
+        if (posicion < 0) return sinPeriodosPB(null);
+        const par = Object.assign({}, pares[posicion]);
+        const periodos = listaPE(par.periodos).slice();
+        if (accion === 'agregar') {
+          if (periodos.length >= MAX_PERIODOS_PB) return sinPeriodosPB('maximo');
+          periodos.push(periodoVacioPB());
+        } else if (accion === 'quitar') {
+          if (periodos.length === 0) return sinPeriodosPB(null);
+          descartado.periodos = 1;
+          descartado.valores = valoresPerdidosPB(periodos.pop(), periodoVacioPB());
+          if (par.actual > periodos.length) par.actual = periodos.length || null;
+        } else if (accion === 'borrarMetas') {
+          if (periodos.length === 0) return sinPeriodosPB(null);
+          periodos.forEach((periodo, k) => {
+            periodos[k] = periodoVacioPB();
+            descartado.valores += valoresPerdidosPB(periodo, periodos[k]);
+          });
+          par.actual = null;
+        } else {
+          const { periodo, valor, precaucion, ideal, resultado, fecha } = objetoPE(datos);
+          if (!Number.isInteger(periodo) || periodo < 1 || periodo > periodos.length) return sinPeriodosPB(null);
+          const anterior = listaPE(periodos[periodo - 1]);
+          if (accion === 'meta') {
+            if (!numeroONuloPB(valor)) return sinPeriodosPB(null);
+            periodos[periodo - 1] = valor === null ? periodoVacioPB() : [valor].concat(anterior.slice(1));
+          } else {
+            if (![precaucion, ideal, resultado].every(numeroONuloPB) || typeof fecha !== 'string' || !FORMA_FECHA_PB.test(fecha)) return sinPeriodosPB(null);
+            periodos[periodo - 1] = [anterior[0], precaucion, ideal, resultado, fecha];
+            par.actual = Math.min(periodo + 1, periodos.length);
+          }
+          descartado.valores = valoresPerdidosPB(anterior, periodos[periodo - 1]);
+        }
+        par.periodos = periodos;
+        const nuevos = pares.slice();
+        nuevos[posicion] = par;
+        return { pares: nuevos, actuales: [actualDeParPB(par)], descartado, rechazo: null };
+      },
+
+      // PE. accion: "elegir" o "global". valor: { objetivo, indicador, periodo } en "elegir", o { periodo, filas } en "global", con filas como arreglo de
+      // { objetivo, indicador }. Devuelve un ResultadoPeriodoActual: { pares, valores } (CD308), con pares null si no hay nada que hacer. No modifica nada.
+      resolverPeriodoActual(pares, accion, valor) {
+        const sinEfecto = { pares: null, valores: [] };
+        if (!Array.isArray(pares) || (accion !== 'elegir' && accion !== 'global') || objetoPE(valor) !== valor) return sinEfecto;
+        const { periodo } = valor;
+        if (periodo !== null && !(Number.isInteger(periodo) && periodo >= 1)) return sinEfecto;
+        let posiciones;
+        if (accion === 'elegir') {
+          const posicion = posicionParPB(pares, valor);
+          if (posicion < 0 || (periodo !== null && periodo > listaPE(pares[posicion].periodos).length)) return sinEfecto;
+          posiciones = new Set([posicion]);
+        } else {
+          posiciones = new Set(listaPE(valor.filas).map((fila) => posicionParPB(pares, fila)).filter((posicion) => posicion >= 0));
+          if (posiciones.size === 0) return sinEfecto;
+        }
+        const valores = [];
+        const nuevos = pares.map((par, i) => {
+          if (!posiciones.has(i)) return par;
+          const periodos = listaPE(par.periodos);
+          const actual = periodo === null || periodos.length === 0 ? null : Math.min(periodo, periodos.length);
+          valores.push({ objetivo: par.objetivo, indicador: par.indicador, actual, guardado: actual === null ? null : listaPE(periodos[actual - 1]).slice() });
+          return Object.assign({}, par, { actual });
+        });
+        return { pares: nuevos, valores };
+      },
+      // PE, Parte B, quinto bloque: fin de resolverPeriodos y resolverPeriodoActual.
 
       // PE, Parte B, cuarto bloque: inicio de calcularDescarte (CD305).
       // PE. estado: la parteB. accion: { tipo } y, según el tipo, id, ids o posicion. Devuelve un ResultadoDescarte: { estado, cuentas } (CD305), con estado
