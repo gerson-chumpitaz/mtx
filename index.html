@@ -6,6 +6,22 @@
   <title>Mtx</title>
   <style>
     /* Estilos base mínimos de Construction II; el diseño visual definitivo no está definido todavía. */
+    /* PE, Parte B, séptimo bloque: inicio del estilo de las pestañas y de las pantallas (CD313 a CD317). */
+    .pestanas-pe { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+    .pestanas-pe button[data-pb-parte][aria-current="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+    .pestana-marca, .pb-actual { font-size: 0.8rem; font-style: italic; }
+    .pb-recorrido .etapa-pe { width: auto; margin: 0; }
+    .pb-recorrido .etapa-pe[aria-current="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+    .etapa-pe[data-pb-estado="conDatos"]:not([aria-current="true"]) .etapa-estado { color: #1e6b34; }
+    .etapa-pe[data-pb-estado="conAvisos"]:not([aria-current="true"]) .etapa-estado { color: #7c5e10; }
+    .pb-campo { flex: 1; }
+    .pb-campo input[type="text"] { width: 100%; box-sizing: border-box; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; }
+    .pe-renglon.pb-fila { flex-wrap: wrap; align-items: center; }
+    .pb-texto { flex: 1 1 12rem; overflow-wrap: anywhere; }
+    .pb-origen { flex: 0 0 11rem; color: #4a5560; font-size: 0.9rem; }
+    .pb-fila select { flex: 0 1 13rem; max-width: 100%; margin-left: auto; }
+    .pb-marca { color: #7c5e10; font-weight: 600; }
+    /* PE, Parte B, séptimo bloque: fin del estilo. */
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #f5f7fa; line-height: 1.4; }
     header { background: #fff; border-bottom: 1px solid #d9e0e7; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -357,6 +373,12 @@
 
     <section id="matriz-pe" class="matriz" data-matriz="PE" hidden>
       <h2>PE</h2>
+      <!-- PE, Parte B, séptimo bloque: inicio de las pestañas (CD313). -->
+      <div class="pestanas-pe" role="group" aria-label="Partes del módulo PE">
+        <button type="button" data-accion="partePE" data-pb-parte="A" aria-current="true">Parte A, Plan Estratégico (11 etapas)<span class="pestana-marca" data-pb-marca> pestaña activa</span></button>
+        <button type="button" data-accion="partePE" data-pb-parte="B" aria-current="false">Parte B, Balanced Scorecard (6 etapas)<span class="pestana-marca" data-pb-marca hidden> pestaña activa</span></button>
+      </div>
+      <!-- PE, Parte B, séptimo bloque: fin de las pestañas. -->
       <div class="formulario"></div>
       <div class="errores"></div>
       <div class="resultados"></div>
@@ -5088,6 +5110,343 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Vista: único orquestador de los otros cinco componentes
     // ---------------------------------------------------------------------------
 
+    // PE, Parte B, séptimo bloque: inicio de la Vista de las pestañas, las perspectivas y los objetivos del BSC (Construction II, séptimo bloque; CD313 a CD317).
+    // Funciones sueltas de la Vista: llaman al Motor y al Validador, piden confirmación antes de borrar y guardan. Lo que escribe el estudiante llega al DOM
+    // solo como texto o como valor de un atributo. Todo atributo de estas pantallas empieza por data-pb-, salvo data-accion, para que los manejadores y las
+    // sincronizaciones de la Parte A no las toquen. Los datos se leen y se guardan en datos.PE.parteB; la Parte A solo se lee.
+
+    // Los nombres de las seis etapas (CD313), los dos máximos (CD263) y los textos de B1 y B2. Los del libro y los de "Mensajes nuevos" van tal cual.
+    const NOMBRES_ETAPAS_PB = Object.freeze(['Perspectivas', 'Objetivos BSC', 'Mapa', 'Tablero', 'Metas', 'Control y Gráficos']);
+    const MAXIMO_PERSPECTIVAS_PB = 10;
+    const MAXIMO_FINALES_PB = 70;
+    const TEXTOS_VISTA_PB = Object.freeze({
+      maximoPerspectivas: 'Se llegó al número máximo de Perspectiva',
+      confirmarEliminarPerspectiva: '¿Está seguro que desea eliminar la Perspectiva?',
+      sinDescripcion: 'sin descripción',
+      textoRepetido: 'texto repetido',
+      sinPerspectiva: 'Sin perspectiva',
+      sinFinales: 'La Parte A todavía no tiene objetivos finales.',
+      fueraDelMaximo: 'Fuera del máximo de 70',
+      tituloMaximoFinales: 'Máximo de objetivos',
+      maximoFinales: 'La Parte A tiene más de 70 objetivos finales. La Parte B muestra los primeros 70; los demás aparecen aquí con la marca \'Fuera del máximo de 70\' y no se pueden asignar a una perspectiva.',
+      finalSinId: 'Este objetivo no tiene identificador en la Parte A y no se puede seguir en la Parte B. Revise la Parte A.',
+      quitarHuerfanos: 'Quitar datos huérfanos',
+      confirmarHuerfanos: '¿Quitar los datos de los objetivos que ya no son finales?'
+    });
+
+    // La pestaña activa de PE, 'A' o 'B'. Es de la Vista y no se guarda: empieza en la A y vuelve a la A al entrar a PE desde otra sección (CD313, CD276).
+    let parteActivaPB = 'A';
+
+    // Recibe datos.PE y devuelve lo que entrega resolverFinales con la lista completa de finales de la Parte A, sin recortar (CD299, CD276).
+    function resolverFinalesPB(datos) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      return MotorCalculo.resolverFinales(finalesDeParteAPE(objetoPE(datos).parteA).finales, parteB.perspectivas, parteB.seguimientos);
+    }
+
+    // Recibe el estado de la aplicación y devuelve seis { estado }, "vacia", "conDatos" o "conAvisos", uno por etapa de B1 a B6, con las condiciones y la
+    // precedencia de CD274 (punto 8). El mapa, el tablero y el Control reciben solo las primeras 70 filas (CD276) y en B6 cuentan solo los avisos de
+    // "control". No modifica nada (CD314).
+    function estadoEtapasPB(estado) {
+      const datos = objetoPE(objetoPE(objetoPE(estado).datos).PE);
+      const parteB = objetoPE(datos.parteB);
+      const visibilidad = resolverFinalesPB(datos);
+      const filas = visibilidad.filas.slice(0, MAXIMO_FINALES_PB);
+      const mapa = MotorCalculo.armarMapa(filas, parteB.perspectivas, parteB.grupos, parteB.relaciones);
+      const tablero = MotorCalculo.consolidarTablero(parteB.lineas, parteB, filas);
+      const avisa = (hoja) => Validador.listarAdvertencias(hoja, parteB).advertencias.length > 0;
+      const etapa = (conAvisos, conDatos) => ({ estado: conAvisos ? 'conAvisos' : (conDatos ? 'conDatos' : 'vacia') });
+      return [
+        etapa(avisa('perspectivas'), listaPE(parteB.perspectivas).some((perspectiva) => tieneDescripcion(objetoPE(perspectiva).texto))),
+        etapa(visibilidad.huerfanos.length > 0 || visibilidad.sinId.length > 0 || visibilidad.filas.length > MAXIMO_FINALES_PB || avisa('objetivosBSC'),
+          visibilidad.filas.some((fila) => fila.perspectiva !== null)),
+        etapa(mapa.ocultas.length > 0 || avisa('mapa'), listaPE(parteB.grupos).length > 0 || listaPE(parteB.relaciones).length > 0),
+        etapa(avisa('tablero'), listaPE(parteB.lineas).length > 0),
+        etapa(avisa('metas'), listaPE(parteB.pares).some((par) => listaPE(objetoPE(par).periodos).length > 0)),
+        etapa(avisa('control'), MotorCalculo.armarControl(tablero, parteB.pares, null).filas.length > 0)
+      ];
+    }
+
+    // Recibe lo que devuelve estadoEtapasPB y la etapa activa (1 a 6) y devuelve el recorrido de B1 a B6: un botón por etapa con su sigla, su nombre, la
+    // palabra de su estado y, en la activa, "etapa actual" y aria-current (CD313, CD274).
+    function recorridoPB(estados, etapaActiva) {
+      const lista = listaPE(estados);
+      return el('div', { clase: 'recorrido-pe pb-recorrido', role: 'group', 'aria-label': 'Etapas de la Parte B', 'data-pb-recorrido': true }, NOMBRES_ETAPAS_PB.map((nombre, i) => {
+        const estado = objetoPE(lista[i]).estado || 'vacia';
+        const actual = i + 1 === etapaActiva;
+        const marca = el('span', { clase: 'pb-actual', 'data-pb-actual': true, texto: 'etapa actual' });
+        marca.hidden = !actual;
+        return el('button', { clase: 'etapa-pe', type: 'button', 'data-accion': 'etapaPB', 'data-pb-etapa': i + 1, 'data-pb-estado': estado, 'aria-current': actual ? 'true' : 'false' }, [
+          el('span', { clase: 'etapa-sigla', texto: 'B' + (i + 1) }),
+          el('span', { clase: 'etapa-nombre', texto: nombre }),
+          el('span', { clase: 'etapa-estado', texto: ESTADOS_ETAPA_PE[estado] }),
+          marca
+        ]);
+      }));
+    }
+
+    // Recibe la sección de PE y lo que devuelve estadoEtapasPB y deja al día el estado de cada botón del recorrido sin reemplazar ningún nodo (CD315, CD316).
+    function sincronizarRecorridoPB(raiz, estados) {
+      const botones = raiz.querySelectorAll('[data-pb-etapa]');
+      for (let i = 0; i < botones.length && i < estados.length; i++) {
+        botones[i].setAttribute('data-pb-estado', estados[i].estado);
+        const celda = botones[i].querySelector('.etapa-estado');
+        if (celda) celda.textContent = ESTADOS_ETAPA_PE[estados[i].estado];
+      }
+    }
+
+    // Recibe la parteB y devuelve, por cada perspectiva, la lista de sus avisos como { nivel, texto }: "sin descripción" o "texto repetido" (CD315, CD297).
+    function avisosPerspectivasPB(parteB) {
+      const avisos = listaPE(objetoPE(parteB).perspectivas).map(() => []);
+      Validador.listarAdvertencias('perspectivas', parteB).advertencias.forEach((aviso) => {
+        const texto = aviso.codigo === 'textoRepetido' ? TEXTOS_VISTA_PB.textoRepetido : TEXTOS_VISTA_PB.sinDescripcion;
+        if (avisos[aviso.indice] !== undefined) avisos[aviso.indice].push({ nivel: aviso.nivel, texto });
+      });
+      return avisos;
+    }
+
+    // B1. Recibe datos.PE y devuelve la hoja de perspectivas: un renglón por perspectiva con su número, su campo, sus avisos y "Eliminar", y debajo "+" y el
+    // lugar del aviso de máximo (CD315, BS.1).
+    function formularioPerspectivas(datos) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      const avisos = avisosPerspectivasPB(parteB);
+      const renglones = listaPE(parteB.perspectivas).map((valor, i) => {
+        const perspectiva = objetoPE(valor);
+        const numero = i + 1;
+        return el('div', { clase: 'pe-renglon', 'data-pb-renglon': perspectiva.id }, [
+          el('span', { clase: 'pe-numero', texto: String(numero) }),
+          el('div', { clase: 'pb-campo' }, [
+            el('input', { type: 'text', autocomplete: 'off', 'data-pb-perspectiva': perspectiva.id, 'aria-label': 'Perspectiva ' + numero, value: perspectiva.texto }),
+            el('div', { 'data-pb-avisos': true }, nodosAvisosPE(avisos[i]))
+          ]),
+          el('button', { type: 'button', 'data-accion': 'eliminarPerspectivaPB', 'data-pb-id': perspectiva.id, 'aria-label': 'Eliminar la perspectiva ' + numero, texto: 'Eliminar' })
+        ]);
+      });
+      const mensaje = el('p', { clase: 'pe-mensaje', role: 'status' });
+      mensaje.hidden = true;
+      return el('div', { clase: 'pe-pantalla', 'data-pb-pantalla': 'perspectivas' }, [
+        el('h3', { texto: 'Perspectivas' }),
+        el('div', { clase: 'pe-lista' }, renglones),
+        el('div', { clase: 'pe-acciones' }, [el('button', { type: 'button', 'data-accion': 'agregarPerspectivaPB', 'aria-label': 'Agregar una perspectiva', texto: '+' })]),
+        mensaje
+      ]);
+    }
+
+    // Recibe la sección de PE y la parteB y deja al día los avisos de cada renglón de B1 sin redibujar los campos (CD315).
+    function sincronizarPerspectivasPB(raiz, parteB) {
+      const lugares = raiz.querySelectorAll('[data-pb-avisos]');
+      const avisos = avisosPerspectivasPB(parteB);
+      for (let i = 0; i < lugares.length && i < avisos.length; i++) lugares[i].replaceChildren(...nodosAvisosPE(avisos[i]));
+    }
+
+    // Recibe una fila de resolverFinales, las perspectivas y el número de la fila y devuelve la lista de su perspectiva: "Sin perspectiva" y cada
+    // perspectiva con su número y su texto, elegidas por identificador (CD316).
+    function selectorPerspectivaPB(fila, perspectivas, numero) {
+      const opciones = [el('option', { value: '', selected: fila.perspectiva === null, texto: TEXTOS_VISTA_PB.sinPerspectiva })];
+      perspectivas.forEach((valor, k) => {
+        const perspectiva = objetoPE(valor);
+        const texto = tieneDescripcion(perspectiva.texto) ? perspectiva.texto : '<Perspectiva ' + (k + 1) + '>';
+        opciones.push(el('option', { value: perspectiva.id, selected: perspectiva.id === fila.perspectiva, texto: (k + 1) + '. ' + texto }));
+      });
+      return el('select', { 'data-pb-final': fila.id, 'aria-label': 'Perspectiva del objetivo ' + numero }, opciones);
+    }
+
+    // Recibe los huérfanos de resolverFinales y devuelve el texto del aviso: cuántos objetivos son y el último texto de cada uno (CD317, BS.11).
+    function textoHuerfanosPB(huerfanos) {
+      const ultimos = new Map();
+      huerfanos.forEach((huerfano) => {
+        if (!ultimos.has(huerfano.id)) ultimos.set(huerfano.id, tieneDescripcion(huerfano.texto) ? huerfano.texto : TEXTOS_VISTA_PB.sinDescripcion);
+      });
+      const textos = Array.from(ultimos.values()).map((texto) => '"' + texto + '"').join('; ');
+      if (ultimos.size === 1) return 'Hay 1 objetivo que ya no es final y conserva datos en la Parte B. Último texto: ' + textos + '.';
+      return 'Hay ' + ultimos.size + ' objetivos que ya no son finales y conservan datos en la Parte B. Últimos textos: ' + textos + '.';
+    }
+
+    // B2. Recibe datos.PE y lo que devuelve resolverFinales y devuelve la hoja de objetivos del BSC: la cuenta, el aviso de huérfanos, el de más de 70
+    // finales y una fila por final, en el orden de la Parte A, con su texto y su origen de solo lectura (CD316, CD317, BS.4).
+    function hojaObjetivosBSC(datos, resultado) {
+      const perspectivas = listaPE(objetoPE(objetoPE(datos).parteB).perspectivas);
+      const filas = listaPE(objetoPE(resultado).filas);
+      const huerfanos = listaPE(objetoPE(resultado).huerfanos);
+      const partes = [el('h3', { texto: 'Objetivos del BSC' }), el('p', { clase: 'pe-cuenta', 'data-pb-cuenta': true, texto: 'Objetivos finales: ' + filas.length })];
+      if (huerfanos.length > 0) {
+        partes.push(el('div', { clase: 'aviso', 'data-pb-huerfanos': true }, [
+          el('p', { texto: textoHuerfanosPB(huerfanos) }),
+          el('button', { type: 'button', 'data-accion': 'quitarHuerfanosPB', texto: TEXTOS_VISTA_PB.quitarHuerfanos })
+        ]));
+      }
+      if (filas.length > MAXIMO_FINALES_PB) {
+        partes.push(el('div', { clase: 'aviso', 'data-pb-maximo': true }, [
+          el('strong', { texto: TEXTOS_VISTA_PB.tituloMaximoFinales }),
+          el('p', { texto: TEXTOS_VISTA_PB.maximoFinales })
+        ]));
+      }
+      if (filas.length === 0) partes.push(el('p', { clase: 'pendiente', texto: TEXTOS_VISTA_PB.sinFinales }));
+      if (perspectivas.length === 0) partes.push(el('p', { clase: 'pendiente', texto: MENSAJES_PB.sinPerspectivas }));
+      partes.push(el('div', { clase: 'pe-lista' }, filas.map((valor, i) => {
+        const fila = objetoPE(valor);
+        const celdas = [
+          el('span', { clase: 'pe-numero', 'data-pb-numero': true, texto: String(i + 1) }),
+          el('span', { clase: 'pb-texto', 'data-pb-texto': true, texto: tieneDescripcion(fila.texto) ? fila.texto : TEXTOS_VISTA_PB.sinDescripcion }),
+          el('span', { clase: 'pb-origen', 'data-pb-origen': true, texto: textoOrigenFinalPE(fila.origen, fila.numero) })
+        ];
+        if (i >= MAXIMO_FINALES_PB) celdas.push(el('span', { clase: 'pb-marca', 'data-pb-fuera': true, texto: TEXTOS_VISTA_PB.fueraDelMaximo }));
+        if (fila.id === null) celdas.push(el('p', { clase: 'pe-aviso', texto: TEXTOS_VISTA_PB.finalSinId }));
+        if (i < MAXIMO_FINALES_PB && fila.id !== null && perspectivas.length > 0) celdas.push(selectorPerspectivaPB(fila, perspectivas, i + 1));
+        return el('div', { clase: 'pe-renglon pb-fila', 'data-pb-fila': i }, celdas);
+      })));
+      return el('div', { clase: 'pe-pantalla', 'data-pb-pantalla': 'objetivos' }, partes);
+    }
+
+    // Recibe datos.PE y devuelve lo que muestra el formulario de PE con la pestaña B: el recorrido y la pantalla de la etapa activa de la Parte B. B3 a B6
+    // todavía no tienen pantalla (CD313).
+    function formularioParteBPB(datos) {
+      const activa = etapaActivaParteBCargadaPE(objetoPE(objetoPE(datos).parteB).etapaActiva);
+      let cuerpo;
+      if (activa === 1) cuerpo = formularioPerspectivas(datos);
+      else if (activa === 2) cuerpo = hojaObjetivosBSC(datos, resolverFinalesPB(datos));
+      else cuerpo = el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE });
+      return [recorridoPB(estadoEtapasPB({ datos: { PE: datos } }), activa), el('div', { clase: 'etapa-pe-cuerpo', 'data-pb-activa': activa }, [cuerpo])];
+    }
+
+    // Deja los dos botones fijos de la sección de PE según la pestaña activa: aria-current y el texto visible "pestaña activa" (CD313).
+    function marcarPestanasPB() {
+      const botones = seccionDe('PE').querySelectorAll('[data-pb-parte]');
+      for (let i = 0; i < botones.length; i++) {
+        const activa = botones[i].dataset.pbParte === parteActivaPB;
+        botones[i].setAttribute('aria-current', activa ? 'true' : 'false');
+        const marca = botones[i].querySelector('[data-pb-marca]');
+        if (marca) marca.hidden = !activa;
+      }
+    }
+
+    // Redibuja el formulario de PE y recalcula: solo cuando cambia la estructura de la pantalla.
+    function redibujarPB() {
+      Vista.renderFormulario('PE');
+      actualizarMatriz('PE');
+    }
+
+    // Recibe una parteB nueva, la deja en el estado sin tocar la Parte A y guarda.
+    function guardarParteBPB(parteB) {
+      const PE = Object.assign({}, estado.datos.PE, { parteB });
+      estado = Object.assign({}, estado, { datos: Object.assign({}, estado.datos, { PE }) });
+      guardarEstado(estado);
+    }
+
+    // Recibe datos.PE y devuelve la parteB con la copia del texto de los seguimientos al día, según lo que informa resolverFinales en renovar, o la misma
+    // parteB si no hay nada que renovar (CD316, CD264).
+    function parteBRenovadaPB(datos) {
+      const renovar = resolverFinalesPB(datos).renovar;
+      if (renovar.length === 0) return datos.parteB;
+      const textos = new Map(renovar.map((seguimiento) => [seguimiento.id, seguimiento.texto]));
+      const seguimientos = datos.parteB.seguimientos.map((seguimiento) => (textos.has(seguimiento.id) ? Object.assign({}, seguimiento, { texto: textos.get(seguimiento.id) }) : seguimiento));
+      return Object.assign({}, datos.parteB, { seguimientos });
+    }
+
+    // Recibe 'A' o 'B' y cambia de pestaña. Al abrir la Parte B renueva las copias de texto y guarda si alguna cambió (CD313, CD316).
+    function elegirPartePB(parte) {
+      if ((parte !== 'A' && parte !== 'B') || parte === parteActivaPB) return;
+      parteActivaPB = parte;
+      marcarPestanasPB();
+      if (parte === 'B') {
+        const renovada = parteBRenovadaPB(estado.datos.PE);
+        if (renovada !== estado.datos.PE.parteB) guardarParteBPB(renovada);
+      }
+      redibujarPB();
+    }
+
+    // Vuelve a la pestaña A al entrar a PE desde otra sección y redibuja el formulario; con la A ya activa no hace nada (CD313).
+    function regresarParteAPB() {
+      if (parteActivaPB === 'A') return;
+      parteActivaPB = 'A';
+      marcarPestanasPB();
+      Vista.renderFormulario('PE');
+    }
+
+    // Recibe el número de una etapa de B1 a B6, lo guarda como etapa activa de la Parte B junto con las copias de texto al día y redibuja (CD313, CD316).
+    function elegirEtapaPB(numero) {
+      if (!Number.isInteger(numero) || numero < 1 || numero > NOMBRES_ETAPAS_PB.length) return;
+      guardarParteBPB(Object.assign({}, parteBRenovadaPB(estado.datos.PE), { etapaActiva: numero }));
+      redibujarPB();
+    }
+
+    // "+" en B1: con 10 perspectivas solo avisa; si no, agrega una vacía con el identificador de siguienteId, guarda y redibuja (CD315, BS.2).
+    function agregarPerspectivaPB() {
+      const parteB = estado.datos.PE.parteB;
+      if (parteB.perspectivas.length >= MAXIMO_PERSPECTIVAS_PB) {
+        mostrarMensajePE(TEXTOS_VISTA_PB.maximoPerspectivas);
+        return;
+      }
+      const tomado = tomarId(parteB.siguienteId);
+      if (tomado === null) return;
+      guardarParteBPB(Object.assign({}, parteB, { siguienteId: tomado.siguienteId, perspectivas: parteB.perspectivas.concat([{ id: tomado.id, texto: '' }]) }));
+      redibujarPB();
+    }
+
+    // Recibe el campo de una perspectiva y guarda lo escrito, tal como está, en cada evento; deja al día los avisos y el recorrido sin redibujar (CD315).
+    function escribirPerspectivaPB(campo) {
+      const parteB = estado.datos.PE.parteB;
+      const id = Number(campo.dataset.pbPerspectiva);
+      const actual = parteB.perspectivas.find((perspectiva) => perspectiva.id === id);
+      if (actual === undefined || actual.texto === campo.value) return;
+      const perspectivas = parteB.perspectivas.map((perspectiva) => (perspectiva === actual ? Object.assign({}, perspectiva, { texto: campo.value }) : perspectiva));
+      guardarParteBPB(Object.assign({}, parteB, { perspectivas }));
+      sincronizarPerspectivasPB(seccionDe('PE'), estado.datos.PE.parteB);
+      sincronizarRecorridoPB(seccionDe('PE'), estadoEtapasPB(estado));
+    }
+
+    // Recibe el identificador de una perspectiva, pide confirmación y, si se acepta, guarda lo que devuelve calcularDescarte (CD315, CD305, BS.3).
+    function eliminarPerspectivaPB(id) {
+      const descarte = MotorCalculo.calcularDescarte(estado.datos.PE.parteB, { tipo: 'perspectiva', id });
+      if (descarte.estado === null || !confirmarAccion(TEXTOS_VISTA_PB.confirmarEliminarPerspectiva)) return;
+      guardarParteBPB(descarte.estado);
+      redibujarPB();
+    }
+
+    // Recibe la lista de una fila de B2. Elegir una perspectiva crea el seguimiento del final o cambia el que existe, con el origen y el texto de este
+    // momento; "Sin perspectiva" la deja en null y descarta el seguimiento del que ya no depende nada. No redibuja la hoja (CD316, CD264).
+    function elegirPerspectivaPB(lista) {
+      const parteB = estado.datos.PE.parteB;
+      const id = Number(lista.dataset.pbFinal);
+      const fila = resolverFinalesPB(estado.datos.PE).filas.slice(0, MAXIMO_FINALES_PB).find((dada) => dada.id === id);
+      if (fila === undefined) return;
+      const perspectiva = lista.value === '' ? null : Number(lista.value);
+      if (perspectiva !== null && !parteB.perspectivas.some((dada) => dada.id === perspectiva)) return;
+      const actual = parteB.seguimientos.find((seguimiento) => seguimiento.id === id);
+      if (actual === undefined ? perspectiva === null : actual.perspectiva === perspectiva) return;
+      const nuevo = { origen: fila.origen, id, perspectiva, texto: fila.texto };
+      const seguimientos = actual === undefined ? parteB.seguimientos.concat([nuevo])
+        : parteB.seguimientos.map((seguimiento) => (seguimiento.id === id ? Object.assign({}, seguimiento, nuevo) : seguimiento));
+      const cambiada = Object.assign({}, parteB, { seguimientos });
+      if (perspectiva === null) descartarSeguimientosPB(cambiada);
+      guardarParteBPB(cambiada);
+      sincronizarRecorridoPB(seccionDe('PE'), estadoEtapasPB(estado));
+    }
+
+    // "Quitar datos huérfanos": pide confirmación, con los períodos que se perderían en la segunda línea (mensaje 8), y si se acepta guarda lo que devuelve
+    // calcularDescarte solo con los identificadores que informa resolverFinales (CD317, BS.11).
+    function quitarHuerfanosPB() {
+      const ids = resolverFinalesPB(estado.datos.PE).huerfanos.map((huerfano) => huerfano.id);
+      const descarte = MotorCalculo.calcularDescarte(estado.datos.PE.parteB, { tipo: 'huerfanos', ids });
+      if (descarte.estado === null) return;
+      const periodos = descarte.cuentas.periodos;
+      let segunda = '';
+      if (periodos === 1) segunda = '\nSe borrará también 1 período con su meta y sus resultados';
+      else if (periodos > 1) segunda = '\nSe borrarán también ' + periodos + ' períodos con sus metas y resultados';
+      if (!confirmarAccion(TEXTOS_VISTA_PB.confirmarHuerfanos + segunda)) return;
+      guardarParteBPB(descarte.estado);
+      redibujarPB();
+    }
+
+    // Recibe la acción de un botón de la Parte B y sus atributos y la ejecuta. Una acción desconocida no hace nada.
+    function ejecutarAccionPB(accion, datos) {
+      if (accion === 'partePE') elegirPartePB(datos.pbParte);
+      else if (accion === 'etapaPB') elegirEtapaPB(Number(datos.pbEtapa));
+      else if (accion === 'agregarPerspectivaPB') agregarPerspectivaPB();
+      else if (accion === 'eliminarPerspectivaPB') eliminarPerspectivaPB(Number(datos.pbId));
+      else if (accion === 'quitarHuerfanosPB') quitarHuerfanosPB();
+    }
+    // PE, Parte B, séptimo bloque: fin de la Vista de las pestañas, las perspectivas y los objetivos del BSC.
+
     function el(etiqueta, propiedades, hijos) {
       const nodo = document.createElement(etiqueta);
       Object.entries(propiedades || {}).forEach(([clave, valor]) => {
@@ -6411,6 +6770,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
 
     function mostrarMatriz(matriz) {
+      // PE, Parte B, séptimo bloque: inicio del regreso a la Parte A (CD313).
+      if (matriz === 'PE' && estado.matrizActiva !== 'PE') regresarParteAPB();
+      // PE, Parte B, séptimo bloque: fin del regreso a la Parte A.
       estado.matrizActiva = matriz;
       MATRICES.forEach((sigla) => { seccionDe(sigla).hidden = sigla !== matriz; });
       document.querySelectorAll('#navegacion [data-matriz]').forEach((boton) => {
@@ -7058,6 +7420,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
 
     function formularioPE(datos) {
+      // PE, Parte B, séptimo bloque: inicio de la derivación a la Parte B (CD313).
+      if (parteActivaPB === 'B') return formularioParteBPB(datos);
+      // PE, Parte B, séptimo bloque: fin de la derivación a la Parte B.
       const estadoLocal = { datos: { PE: datos } };
       const activa = etapaActivaPE(estadoLocal);
       const resultado = evaluarPE(estadoLocal);
@@ -10801,6 +11166,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           return;
         }
         if (evento.type === 'input' || evento.type === 'change') {
+          // PE, Parte B, séptimo bloque: inicio de los campos de la Parte B (CD315 y CD316).
+          if (objetivo.dataset.pbPerspectiva !== undefined) {
+            escribirPerspectivaPB(objetivo);
+            return;
+          }
+          if (objetivo.dataset.pbFinal !== undefined) {
+            elegirPerspectivaPB(objetivo);
+            return;
+          }
+          // PE, Parte B, séptimo bloque: fin de los campos de la Parte B.
           if (evento.type === 'change' && objetivo.dataset.fichaLista) {
             elegirFichaPI(objetivo.dataset.fichaLista, objetivo.value);
             return;
@@ -10903,6 +11278,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         const seccion = boton.closest('.matriz');
         const matriz = seccion ? seccion.dataset.matriz : estado.matrizActiva;
         switch (boton.dataset.accion) {
+          // PE, Parte B, séptimo bloque: inicio de las acciones de la Parte B (CD313 a CD317).
+          case 'partePE':
+          case 'etapaPB':
+          case 'agregarPerspectivaPB':
+          case 'eliminarPerspectivaPB':
+          case 'quitarHuerfanosPB':
+            ejecutarAccionPB(boton.dataset.accion, boton.dataset);
+            break;
+          // PE, Parte B, séptimo bloque: fin de las acciones de la Parte B.
           case 'navegar':
             mostrarMatriz(boton.dataset.matriz);
             break;

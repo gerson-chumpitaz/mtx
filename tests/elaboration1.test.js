@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -10194,7 +10194,7 @@ prueba('X.103', 'La puerta mínima de PE: botón, sección, evaluación con eval
   const botones = html.slice(html.indexOf('<nav id="navegacion">'), html.indexOf('</nav>'));
   esperar(botones.indexOf('data-matriz="PI"') >= 0 && botones.indexOf('data-matriz="PI"') < botones.indexOf('data-matriz="PE"'), '(b) el botón de PE va dentro de la navegación y después del de PI');
   const seccion = '<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>\n      <h2>PE</h2>\n      <div class="formulario"></div>\n      <div class="errores"></div>\n      <div class="resultados"></div>\n      <div class="grafico"></div>\n    </section>\n  </main>';
-  exactoPI(esperar, cuenta(seccion), 1, '(b) la sección de PE, con sus cuatro contenedores en orden, justo antes de </main>');
+  exactoPI(esperar, sinBloque7PB(html).split(seccion).length - 1, 1, '(b) la sección de PE, con sus cuatro contenedores en orden, justo antes de </main>');
   esperar(html.indexOf('id="matriz-pi"') < html.indexOf('id="matriz-pe"'), '(b) la sección de PE va después de la de PI');
   const trozo = html.slice(html.indexOf('<section id="matriz-pe"'), html.indexOf('</main>'));
   exactoPI(esperar, trozo.includes('<p'), false, '(b) la sección de PE no lleva párrafo de aviso');
@@ -19593,9 +19593,29 @@ function sinBloque6PB(texto) {
   if (desde >= 0 && hasta > desde && t.slice(0, desde).endsWith('\n\n')) t = t.slice(0, desde - 1) + t.slice(hasta + cierra.length + 1);
   return t;
 }
+// Quita de index.html lo que insertó el séptimo bloque de la Construction II de la Parte B: sus siete fragmentos, cada uno de líneas completas entre su comentario de apertura y su
+// cierre; después de la región de funciones quita además su línea en blanco (CD317). Es una declaración de función y todas sus cadenas están dentro de su cuerpo, como las anteriores.
+function sinBloque7PB(texto) {
+  let t = texto;
+  [
+    ['    /* PE, Parte B, séptimo bloque: inicio del estilo de las pestañas y de las pantallas (CD313 a CD317). */', '    /* PE, Parte B, séptimo bloque: fin del estilo. */', 1],
+    ['      <!-- PE, Parte B, séptimo bloque: inicio de las pestañas (CD313). -->', '      <!-- PE, Parte B, séptimo bloque: fin de las pestañas. -->', 1],
+    ['      // PE, Parte B, séptimo bloque: inicio de la derivación a la Parte B (CD313).', '      // PE, Parte B, séptimo bloque: fin de la derivación a la Parte B.', 1],
+    ['    // PE, Parte B, séptimo bloque: inicio de la Vista de las pestañas, las perspectivas y los objetivos del BSC (Construction II, séptimo bloque; CD313 a CD317).', '    // PE, Parte B, séptimo bloque: fin de la Vista de las pestañas, las perspectivas y los objetivos del BSC.', 2],
+    ['      // PE, Parte B, séptimo bloque: inicio del regreso a la Parte A (CD313).', '      // PE, Parte B, séptimo bloque: fin del regreso a la Parte A.', 1],
+    ['          // PE, Parte B, séptimo bloque: inicio de los campos de la Parte B (CD315 y CD316).', '          // PE, Parte B, séptimo bloque: fin de los campos de la Parte B.', 1],
+    ['          // PE, Parte B, séptimo bloque: inicio de las acciones de la Parte B (CD313 a CD317).', '          // PE, Parte B, séptimo bloque: fin de las acciones de la Parte B.', 1]
+  ].forEach(([apertura, cierre, saltos]) => {
+    const ini = t.indexOf(apertura + '\n');
+    const fin = t.indexOf(cierre + '\n', ini);
+    if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + saltos);
+  });
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 7) t = sinBloque7PB(t);
   if (n < 6) t = sinBloque6PB(t);
   if (n < 5) t = sinBloque5PB(t);
   if (n < 4) t = sinBloque4PB(t);
@@ -22883,6 +22903,551 @@ prueba('X.270', 'Anclas del código, solo las inserciones del sexto bloque de la
   propias.forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, 'se declara una vez: ' + nombre));
   const fuera = declaraciones(sinBloque6PB(guion));
   exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región de ayudas');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, séptimo bloque: pestañas, B1 y B2 (pruebas X.271 a X.281). Cargador propio: los anteriores no cambian.
+// Los valores esperados se transcriben de CD313 a CD317, del prompt del bloque y de VUP.md (BS.1 a BS.5, BS.11, BS.12, los estados base y "Mensajes nuevos"), no se derivan de
+// index.html. Las pruebas de pantalla usan el DOM simulado de PE y actúan solo con Vista.despacharEvento (clic, input y change).
+// ---------------------------------------------------------------------------
+function cargarAppPB7(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const interfaz = vm.runInContext(scriptPorId('app') + '\n;({ Vista, estadoVacio, peVacio, parteBVaciaPE, parteBValidaPE, actualizarMatriz, estadoEtapasPB: typeof estadoEtapasPB === "function" ? estadoEtapasPB : undefined, fijarEstado: (nuevo) => { estado = nuevo; }, leerEstado: () => estado });', contexto);
+  return Object.assign({ contexto }, interfaz);
+}
+const appPB7 = cargarAppPB7();
+
+// La Parte A del estado base de la Historia 3: seis finales, en este orden, con los identificadores 13, 14, 16, 17, 19 y 21 (Final 1 a Final 6 de las pruebas BS).
+const parteAPB7 = (mutar) => {
+  const base = baseH3PE();
+  const parteA = Object.assign(appPB7.peVacio().parteA, {
+    objetivosGenerales: base.generales, objetivosEstrategicos: base.objetivos, adnMision: base.adn.mision, adnVision: base.adn.vision,
+    alineamientos: base.alineamientos, alineamientosGenerales: base.alineamientosGenerales, siguienteId: 31
+  });
+  if (mutar) mutar(parteA);
+  return parteA;
+};
+// Muchos finales: ADN de misión afirmativos con identificadores desde 100.
+const muchosPB7 = (cantidad) => parteAPB7((pa) => {
+  pa.objetivosEstrategicos = [];
+  pa.adnVision = [];
+  pa.alineamientos = {};
+  pa.adnMision = Array.from({ length: cantidad }, (x, i) => ({ id: 100 + i, texto: 'Final ' + (i + 1), respuesta: 'SÍ' }));
+  pa.siguienteId = 100 + cantidad;
+});
+const FINALES_PB7 = [
+  ['Aumentar la participación de mercado', 'Objetivo estratégico 1', 13, 'objetivo'], ['Mejorar la satisfacción de los clientes', 'Objetivo estratégico 2', 14, 'objetivo'],
+  ['Fortalecer la liquidez de la institución', 'Objetivo estratégico 4', 16, 'objetivo'], ['Formación de calidad', 'ADN de misión 1', 17, 'adnMision'],
+  ['Innovación', 'ADN de misión 3', 19, 'adnMision'], ['Excelencia académica', 'ADN de visión 2', 21, 'adnVision']
+];
+const perspectivasPB7 = () => [{ id: 1, texto: 'Financiera' }, { id: 2, texto: 'Clientes' }, { id: 3, texto: 'Procesos internos' }, { id: 4, texto: 'Aprendizaje y crecimiento' }];
+const seguimientoPB7 = (id, perspectiva, texto) => {
+  const final = FINALES_PB7.find((f) => f[2] === id);
+  return { origen: final ? final[3] : 'adnMision', id, perspectiva, texto: texto !== undefined ? texto : (final ? final[0] : '') };
+};
+const parteBPB7 = (cambios) => Object.assign(appPB7.parteBVaciaPE(), cambios || {});
+const conPerspectivasPB7 = (cambios) => parteBPB7(Object.assign({ perspectivas: perspectivasPB7(), siguienteId: 5 }, cambios || {}));
+const fichaIndicadorPB7 = (extra) => Object.assign({ definicion: '', tipo: null, responsable: '', formula: '', fuente: '', frecuencia: '', unidad: '', lineaBase: null, fechaLineaBase: null }, extra || {});
+const elementoPB7 = (id, texto, ficha) => (ficha ? { id, texto, ficha } : { id, texto });
+const fichaIniciativaPB7 = () => ({ porQue: '', donde: '', cuando: '', quien: '', como: '', costo: '' });
+const parPB7 = (objetivo, indicador, periodos, actual) => ({ objetivo, indicador, actual: actual === undefined ? null : actual, periodos: periodos || [] });
+const relacionPB7 = (tipoCausa, causa, tipoEfecto, efecto) => ({ causa: { tipo: tipoCausa, id: causa, punto: 1 }, efecto: { tipo: tipoEfecto, id: efecto, punto: 1 } });
+// El estado base H2 de VUP.md con una relación que toca a "Alianzas" y otra que no.
+const h2PB7 = () => parteBPB7({
+  siguienteId: 17,
+  perspectivas: perspectivasPB7(),
+  seguimientos: [seguimientoPB7(13, 1), seguimientoPB7(14, 2), seguimientoPB7(16, 1), seguimientoPB7(17, 4), seguimientoPB7(21, 4)],
+  grupos: [{ id: 5, texto: 'Alianzas', perspectiva: 2 }, { id: 6, texto: 'Posicionamiento', perspectiva: 1 }],
+  relaciones: [relacionPB7('grupo', 5, 'objetivo', 13), relacionPB7('objetivo', 17, 'objetivo', 13)],
+  lineas: [
+    { objetivo: 14, indicador: 7, inductor: 8, iniciativa: 9 }, { objetivo: 14, indicador: 10, inductor: 8, iniciativa: 9 },
+    { objetivo: 13, indicador: 11, inductor: 12, iniciativa: 13 }, { objetivo: 16, indicador: 14, inductor: 15, iniciativa: 16 }
+  ],
+  indicadores: [elementoPB7(7, 'Satisfacción de clientes', fichaIndicadorPB7()), elementoPB7(10, 'Reclamos por mes', fichaIndicadorPB7()),
+    elementoPB7(11, 'Participación de mercado', fichaIndicadorPB7()), elementoPB7(14, 'Índice de liquidez', fichaIndicadorPB7())],
+  inductores: [elementoPB7(8, 'Atención postventa'), elementoPB7(12, 'Campañas de captación'), elementoPB7(15, 'Gestión de caja')],
+  iniciativas: [elementoPB7(9, 'Programa de fidelización', fichaIniciativaPB7()), elementoPB7(13, 'Plan comercial 2027', fichaIniciativaPB7()), elementoPB7(16, 'Política de tesorería', fichaIniciativaPB7())],
+  fichasObjetivo: [{ objetivo: 14, definicion: 'Clientes contentos', conceptualizacion: '', responsables: '' }],
+  pares: [parPB7(14, 7), parPB7(14, 10), parPB7(13, 11), parPB7(16, 14)]
+});
+
+// Los dos botones de la sección de PE tal como están en el HTML, antes del formulario.
+const atributosPB7 = (texto) => {
+  const atributos = {};
+  (texto.match(/[A-Za-z][\w-]*(="[^"]*")?/g) || []).forEach((par) => {
+    const corte = par.indexOf('=');
+    atributos[corte < 0 ? par : par.slice(0, corte)] = corte < 0 ? '' : par.slice(corte + 2, -1);
+  });
+  return atributos;
+};
+const seccionHtmlPB7 = () => (html.match(/<section id="matriz-pe"[\s\S]*?<\/section>/) || [''])[0];
+const pestanasHtmlPB7 = () => Array.from(seccionHtmlPB7().matchAll(/<button([^>]*)>([^<]*)<span([^>]*)>([^<]*)<\/span><\/button>/g))
+  .map((m) => ({ atributos: atributosPB7(m[1]), texto: m[2], atributosMarca: atributosPB7(m[3]), marca: m[4], lugar: m.index }));
+const nodoPB7 = (etiqueta, atributos, texto) => {
+  const nodo = nodoDOMPE(etiqueta);
+  Object.entries(atributos).forEach(([clave, valor]) => { if (clave === 'class') nodo.className = valor; else if (clave === 'hidden') nodo.hidden = true; else nodo.setAttribute(clave, valor); });
+  nodo.textContent = texto;
+  return nodo;
+};
+const hijosPB7 = (nodo) => nodo.hijos.filter((hijo) => hijo !== null && typeof hijo === 'object');
+const arbolPB7 = (nodo) => [nodo].concat(...hijosPB7(nodo).map(arbolPB7));
+// El texto que se ve: el de un nodo oculto y el de sus hijos no cuentan. Las opciones de una lista sí.
+const textoPB7 = (nodo) => (nodo.hidden ? '' : [nodo.textContent].concat(nodo.hijos.map((hijo) => (hijo !== null && typeof hijo === 'object' ? textoPB7(hijo) : String(hijo)))).filter((t) => t !== '').join(' '));
+
+// Monta la aplicación con una Parte A y una Parte B en la sección PE, con las dos pestañas del HTML, un almacenamiento y un diálogo simulados.
+function montarPB7(parteA, parteB, opciones) {
+  const almacen = {};
+  const registro = registroPE(true);
+  const m = { guardados: 0, registro };
+  const app = cargarAppPB7({
+    localStorage: { setItem: (clave, valor) => { almacen[clave] = String(valor); m.guardados++; }, getItem: (clave) => (Object.prototype.hasOwnProperty.call(almacen, clave) ? almacen[clave] : null) },
+    confirm: registro.confirmar
+  });
+  const documento = documentoDOMPE();
+  app.contexto.document = documento;
+  const estado = app.estadoVacio();
+  estado.datos.PE = JSON.parse(JSON.stringify({ parteA, parteB }));
+  estado.matrizActiva = (opciones || {}).matriz || 'PE';
+  app.fijarEstado(estado);
+  const seccion = documento.getElementById('matriz-pe');
+  const pestanas = pestanasHtmlPB7().map((dada) => {
+    const boton = nodoPB7('button', dada.atributos, dada.texto);
+    boton.append(nodoPB7('span', dada.atributosMarca, dada.marca));
+    seccion.append(boton);
+    return boton;
+  });
+  app.Vista.renderFormulario('PE');
+  app.actualizarMatriz('PE');
+  Object.assign(m, {
+    app, seccion, pestanas,
+    almacenado: () => JSON.parse(Object.values(almacen)[0] || 'null'),
+    estado: () => app.leerEstado(),
+    pa: () => app.leerEstado().datos.PE.parteA,
+    pb: () => app.leerEstado().datos.PE.parteB,
+    form: () => seccion.querySelector('.formulario'),
+    todos: (atributo) => m.form().querySelectorAll('[' + atributo + ']'),
+    uno: (atributo) => m.todos(atributo)[0],
+    texto: () => textoPB7(m.form()),
+    botones: (accion, extra) => botonesPE(m.form(), accion, extra),
+    clic: (boton) => { if (!boton) throw new Error('falta el botón'); clicPE(app, seccion, boton); },
+    pestana: (letra) => m.clic(pestanas.find((b) => b.atributos['data-pb-parte'] === letra)),
+    etapa: (n) => m.clic(m.botones('etapaPB', { 'data-pb-etapa': String(n) })[0]),
+    navegar: (sigla) => {
+      const boton = nodoPB7('button', { 'data-accion': 'navegar', 'data-matriz': sigla }, sigla);
+      boton.closest = () => null;
+      app.Vista.despacharEvento({ type: 'click', target: { closest: (selector) => (selector === '[data-accion]' ? boton : null) } });
+    },
+    escribir: (nodo, valor, tipo) => {
+      if (!nodo) throw new Error('falta el campo');
+      app.Vista.despacharEvento({ type: tipo || 'input', target: { closest: () => null, dataset: nodo.dataset, value: valor } });
+    },
+    elegir: (nodo, valor) => { m.escribir(nodo, valor, 'input'); m.escribir(nodo, valor, 'change'); },
+    lista: (id) => m.todos('data-pb-final').find((n) => n.atributos['data-pb-final'] === String(id)),
+    abrirB: (etapa) => { m.pestana('B'); if (etapa) m.etapa(etapa); }
+  });
+  return m;
+}
+const activaPB7 = (m) => m.pestanas.map((b) => [b.atributos['aria-current'], hijosPB7(b)[0].hidden]);
+const recorridoBPB7 = (m) => m.botones('etapaPB').map((b) => ({
+  etapa: b.atributos['data-pb-etapa'], nombre: b.querySelector('.etapa-nombre').textContent, estado: b.querySelector('.etapa-estado').textContent, actual: b.atributos['aria-current'],
+  marca: textoPB7(b).includes('etapa actual')
+}));
+const renglonesPB7 = (m) => m.todos('data-pb-renglon').map((r) => ({
+  numero: r.querySelector('.pe-numero').textContent, texto: r.querySelector('[data-pb-perspectiva]').atributos.value,
+  avisos: textoPB7(r.querySelector('[data-pb-avisos]'))
+}));
+const campoPB7 = (m, k) => m.todos('data-pb-perspectiva')[k];
+const filasBSCPB7 = (m) => m.todos('data-pb-fila').map((f) => [f.querySelector('[data-pb-numero]').textContent, f.querySelector('[data-pb-texto]').textContent, f.querySelector('[data-pb-origen]').textContent]);
+const opcionesPB7 = (lista) => hijosPB7(lista).map((o) => [o.atributos.value, o.textContent, Object.prototype.hasOwnProperty.call(o.atributos, 'selected')]);
+const elegidaPB7 = (m, id) => (opcionesPB7(m.lista(id)).filter((o) => o[2])[0] || [''])[0];
+
+const NOMBRES_ETAPAS_PB7 = ['Perspectivas', 'Objetivos BSC', 'Mapa', 'Tablero', 'Metas', 'Control y Gráficos'];
+const MENSAJE_MAXIMO_PERSPECTIVA_PB7 = 'Se llegó al número máximo de Perspectiva';
+const CONFIRMAR_PERSPECTIVA_PB7 = '¿Está seguro que desea eliminar la Perspectiva?';
+const CONFIRMAR_HUERFANOS_PB7 = '¿Quitar los datos de los objetivos que ya no son finales?';
+const MENSAJE_SIN_ID_PB7 = 'Este objetivo no tiene identificador en la Parte A y no se puede seguir en la Parte B. Revise la Parte A.';
+const MENSAJE_MAS_DE_70_PB7 = "La Parte A tiene más de 70 objetivos finales. La Parte B muestra los primeros 70; los demás aparecen aquí con la marca 'Fuera del máximo de 70' y no se pueden asignar a una perspectiva.";
+
+prueba('X.271', 'Las dos pestañas de PE y el recorrido de B1 a B6: textos, marca de la activa, etapa guardada y vuelta a la Parte A (CD313)', (esperar) => {
+  const botones = pestanasHtmlPB7();
+  exactoPI(esperar, botones.map((b) => [b.atributos['data-accion'], b.atributos['data-pb-parte'], b.texto.trim(), b.atributos['aria-current'], b.marca.trim(), 'hidden' in b.atributosMarca]), [
+    ['partePE', 'A', 'Parte A, Plan Estratégico (11 etapas)', 'true', 'pestaña activa', false], ['partePE', 'B', 'Parte B, Balanced Scorecard (6 etapas)', 'false', 'pestaña activa', true]
+  ], 'los dos botones del HTML');
+  esperar(botones.length === 2 && botones[1].lugar < seccionHtmlPB7().indexOf('<div class="formulario">'), 'los botones van antes del formulario');
+  const m = montarPB7(parteAPB7((pa) => { pa.etapaActiva = 2; }), parteBPB7());
+  const etapasA = () => m.form().querySelectorAll('[data-etapa]').filter((n) => n.atributos['aria-current'] === 'true').map((n) => n.atributos['data-etapa']);
+  exactoPI(esperar, [hijosPB7(m.form()).length, m.form().querySelectorAll('[data-etapa]').length, etapasA(), m.botones('etapaPB').length], [2, 11, ['2'], 0], 'al entrar se ve la Parte A');
+  m.pestana('B');
+  exactoPI(esperar, activaPB7(m), [['false', true], ['true', false]], 'la B queda marcada');
+  exactoPI(esperar, recorridoBPB7(m), NOMBRES_ETAPAS_PB7.map((nombre, i) => ({ etapa: String(i + 1), nombre, estado: 'Vacía', actual: i === 0 ? 'true' : 'false', marca: i === 0 })), 'las seis etapas');
+  exactoPI(esperar, m.form().querySelectorAll('[data-etapa]').length, 0, 'sin etapas de la Parte A');
+  m.etapa(3);
+  exactoPI(esperar, [m.pb().etapaActiva, m.pa().etapaActiva, m.almacenado().datos.PE.parteB.etapaActiva], [3, 2, 3], 'elegir B3 guarda su etapa y no la de la A');
+  exactoPI(esperar, recorridoBPB7(m).map((e) => e.marca), [false, false, true, false, false, false], 'la marca pasa a B3');
+  [3, 4, 5, 6].forEach((n) => {
+    m.etapa(n);
+    esperar(m.texto().includes('Esta etapa todavía no tiene pantalla en esta versión.'), 'B' + n + ' no tiene pantalla');
+  });
+  m.etapa(3);
+  esperar(!/partePB|parteActiva|pestana/i.test(JSON.stringify(m.almacenado())), 'la pestaña activa no queda en el estado guardado');
+  exactoPI(esperar, Object.keys(m.pb()).sort(), Object.keys(appPB7.parteBVaciaPE()).sort(), 'la parteB guardada no suma claves');
+  m.pestana('A');
+  exactoPI(esperar, [activaPB7(m), etapasA(), hijosPB7(m.form()).length], [[['true', false], ['false', true]], ['2'], 2], 'volver a A conserva su etapa');
+  m.pestana('B');
+  exactoPI(esperar, recorridoBPB7(m).map((e) => e.actual), ['false', 'false', 'true', 'false', 'false', 'false'], 'y la B conserva la suya');
+  m.navegar('PE');
+  exactoPI(esperar, activaPB7(m)[1], ['true', false], 'pulsar PE estando en PE no cambia de pestaña');
+  m.navegar('BCG');
+  m.navegar('PE');
+  exactoPI(esperar, [activaPB7(m), m.botones('etapaPB').length, m.form().querySelectorAll('[data-etapa]').length], [[['true', false], ['false', true]], 0, 11], 'al regresar de otra sección se ve la A');
+});
+
+prueba('X.272', '"estadoEtapasPB": vacía, con datos y con avisos en las seis etapas, sin modificar el estado (CD314)', (esperar) => {
+  esperar(typeof appPB7.estadoEtapasPB === 'function', 'estadoEtapasPB no es una función');
+  const estadoDe = (parteA, parteB) => { const estado = appPB7.estadoVacio(); estado.datos.PE = JSON.parse(JSON.stringify({ parteA, parteB })); return estado; };
+  const letras = (estado) => {
+    const antes = JSON.stringify(estado);
+    const salida = appPB7.estadoEtapasPB(estado);
+    exactoPI(esperar, JSON.stringify(estado), antes, 'no modifica el estado');
+    exactoPI(esperar, salida.map((e) => Object.keys(e).join()), Array(6).fill('estado'), 'seis elementos con solo la clave estado');
+    return salida.map((e) => ({ vacia: 'V', conDatos: 'D', conAvisos: 'W' }[e.estado] || '?')).join('');
+  };
+  exactoPI(esperar, letras(appPB7.estadoVacio()), 'VVVVVV', 'el estado vacío');
+  const caso = (etapa, esperado, parteA, parteB, detalle) => exactoPI(esperar, letras(estadoDe(parteA, parteB))[etapa - 1], esperado, 'B' + etapa + ', ' + detalle);
+  const vaciaA = () => appPB7.peVacio().parteA;
+  caso(1, 'D', vaciaA(), parteBPB7({ perspectivas: [{ id: 1, texto: 'Financiera' }], siguienteId: 2 }), 'una perspectiva con texto');
+  caso(1, 'W', vaciaA(), parteBPB7({ perspectivas: [{ id: 1, texto: '' }], siguienteId: 2 }), 'texto vacío');
+  caso(1, 'W', vaciaA(), parteBPB7({ perspectivas: [{ id: 1, texto: 'Clientes' }, { id: 2, texto: 'Clientes' }], siguienteId: 3 }), 'texto repetido');
+  caso(2, 'D', parteAPB7(), conPerspectivasPB7({ seguimientos: [seguimientoPB7(13, 1)] }), 'un final con perspectiva');
+  caso(2, 'V', parteAPB7(), conPerspectivasPB7(), 'finales sin perspectiva');
+  caso(2, 'W', parteAPB7(), conPerspectivasPB7({ seguimientos: [seguimientoPB7(99, 1, 'Ya no está')] }), 'huérfanos');
+  caso(2, 'W', parteAPB7((pa) => { pa.adnMision.push({ texto: 'Sin identificador', respuesta: 'SÍ' }); }), conPerspectivasPB7(), 'un final sin id');
+  caso(2, 'V', muchosPB7(70), conPerspectivasPB7(), '70 finales no avisan');
+  caso(2, 'W', muchosPB7(71), conPerspectivasPB7(), '71 finales');
+  caso(2, 'W', parteAPB7(), conPerspectivasPB7({ seguimientos: [seguimientoPB7(13, 9)] }), 'una perspectiva que no existe');
+  const grupo = [{ id: 5, texto: 'Alianzas', perspectiva: 2 }];
+  caso(3, 'D', parteAPB7(), conPerspectivasPB7({ grupos: grupo, siguienteId: 6 }), 'un grupo');
+  caso(3, 'D', parteAPB7(), conPerspectivasPB7({ seguimientos: [seguimientoPB7(13, 1), seguimientoPB7(14, 2)], relaciones: [relacionPB7('objetivo', 14, 'objetivo', 13)] }), 'una relación visible');
+  caso(3, 'W', parteAPB7(), conPerspectivasPB7({ seguimientos: [seguimientoPB7(13, 1)], relaciones: [relacionPB7('objetivo', 19, 'objetivo', 13)] }), 'una relación oculta');
+  const tablero = (extra) => conPerspectivasPB7(Object.assign({
+    siguienteId: 10, seguimientos: [seguimientoPB7(14, 2)], lineas: [{ objetivo: 14, indicador: 7, inductor: 8, iniciativa: 9 }],
+    indicadores: [elementoPB7(7, 'Satisfacción', fichaIndicadorPB7())], inductores: [elementoPB7(8, 'Atención')], iniciativas: [elementoPB7(9, 'Programa', fichaIniciativaPB7())]
+  }, extra || {}));
+  caso(4, 'D', parteAPB7(), tablero(), 'una línea');
+  caso(4, 'W', parteAPB7(), tablero({ indicadores: [] }), 'una línea que nombra un indicador que no existe');
+  caso(5, 'V', parteAPB7(), tablero({ pares: [parPB7(14, 7)] }), 'un par sin períodos');
+  caso(5, 'D', parteAPB7(), tablero({ pares: [parPB7(14, 7, [[80, null, null, null, null]])] }), 'un par con un período');
+  caso(5, 'W', parteAPB7(), tablero({ indicadores: [elementoPB7(7, 'Satisfacción', fichaIndicadorPB7({ lineaBase: 90 }))], pares: [parPB7(14, 7, [[80, null, null, null, null]])] }), 'una meta por debajo de la línea base');
+  caso(6, 'D', parteAPB7(), tablero(), 'una fila del Control');
+  caso(6, 'W', parteAPB7(), tablero({ pares: [parPB7(14, 7, [[80, 90, 100, 85, null]], 1)] }), 'umbrales fuera de orden');
+  // El mapa, el tablero y el Control solo ven los primeros 70 finales (CD276).
+  const setentaYUno = conPerspectivasPB7({
+    siguienteId: 10, seguimientos: [{ origen: 'adnMision', id: 170, perspectiva: 1, texto: 'Final 71' }, { origen: 'adnMision', id: 100, perspectiva: 1, texto: 'Final 1' }], relaciones: [relacionPB7('objetivo', 170, 'objetivo', 100)],
+    lineas: [{ objetivo: 170, indicador: 7, inductor: 8, iniciativa: 9 }], indicadores: [elementoPB7(7, 'Satisfacción', fichaIndicadorPB7())], inductores: [elementoPB7(8, 'Atención')], iniciativas: [elementoPB7(9, 'Programa', fichaIniciativaPB7())]
+  });
+  const recortado = letras(estadoDe(muchosPB7(71), setentaYUno));
+  exactoPI(esperar, [recortado[2], recortado[3], recortado[5]], ['W', 'D', 'V'], 'el final 71: su relación queda oculta, la línea cuenta en B4 y no da fila en B6');
+});
+
+prueba('X.273', 'BS.1: "+" y escribir las cuatro perspectivas, guardado en cada evento sin redibujar, con las advertencias en el lugar (CD315)', (esperar) => {
+  const m = montarPB7(parteAPB7(), parteBPB7());
+  m.abrirB();
+  exactoPI(esperar, [renglonesPB7(m), m.botones('agregarPerspectivaPB').map((b) => b.textContent)], [[], ['+']], 'sin renglones y con "+"');
+  for (let k = 0; k < 4; k++) m.clic(m.botones('agregarPerspectivaPB')[0]);
+  exactoPI(esperar, renglonesPB7(m), ['1', '2', '3', '4'].map((numero) => ({ numero, texto: '', avisos: 'sin descripción' })), 'cuatro renglones vacíos');
+  exactoPI(esperar, [m.pb().perspectivas.map((p) => p.id), m.pb().siguienteId], [[1, 2, 3, 4], 5], 'ids tomados de siguienteId');
+  const nodos = m.todos('data-pb-perspectiva');
+  ['Financiera', 'Clientes', 'Procesos internos', 'Aprendizaje y crecimiento'].forEach((texto, k) => {
+    const antes = m.guardados;
+    m.escribir(campoPB7(m, k), texto);
+    exactoPI(esperar, [m.guardados - antes, m.almacenado().datos.PE.parteB.perspectivas[k].texto], [1, texto], 'guardado al escribir ' + texto);
+  });
+  esperar(m.todos('data-pb-perspectiva').every((nodo, k) => nodo === nodos[k]), 'escribir no redibuja: los campos son los mismos nodos');
+  exactoPI(esperar, m.pb().perspectivas, perspectivasPB7(), 'las cuatro perspectivas');
+  exactoPI(esperar, renglonesPB7(m).map((r) => r.avisos), ['', '', '', ''], 'sin advertencias');
+  m.escribir(campoPB7(m, 1), 'Financiera');
+  exactoPI(esperar, renglonesPB7(m).map((r) => r.avisos), ['texto repetido', 'texto repetido', '', ''], 'texto repetido en los dos');
+  m.escribir(campoPB7(m, 1), '');
+  exactoPI(esperar, renglonesPB7(m).map((r) => r.avisos), ['', 'sin descripción', '', ''], 'texto vacío');
+  exactoPI(esperar, recorridoBPB7(m)[0].estado, 'Con avisos', 'el estado de B1 se actualiza en el lugar');
+  m.escribir(campoPB7(m, 1), 'Clientes', 'change');
+  exactoPI(esperar, [renglonesPB7(m).map((r) => r.avisos), recorridoBPB7(m)[0].estado], [['', '', '', ''], 'Con datos'], 'las advertencias desaparecen');
+  esperar(m.botones('eliminarPerspectivaPB').length === 4 && m.botones('eliminarPerspectivaPB').every((b) => b.textContent === 'Eliminar'), 'cada renglón ofrece "Eliminar"');
+  esperar(m.todos('data-pb-perspectiva').every((n, k) => n.atributos['aria-label'] === 'Perspectiva ' + (k + 1)), 'cada campo lleva su etiqueta');
+  const otro = montarPB7(parteAPB7(), parteBPB7({ siguienteId: 10 }));
+  otro.abrirB();
+  otro.clic(otro.botones('agregarPerspectivaPB')[0]);
+  exactoPI(esperar, [otro.pb().perspectivas, otro.pb().siguienteId], [[{ id: 10, texto: '' }], 11], 'el identificador sale de siguienteId');
+});
+
+prueba('X.274', 'BS.2: con 10 perspectivas "+" no agrega y avisa; con 9 agrega la décima (CD315)', (esperar) => {
+  const m = montarPB7(parteAPB7(), conPerspectivasPB7());
+  m.abrirB();
+  for (let k = 0; k < 6; k++) m.clic(m.botones('agregarPerspectivaPB')[0]);
+  exactoPI(esperar, [renglonesPB7(m).length, m.pb().siguienteId], [10, 11], 'diez renglones');
+  const antes = JSON.stringify(m.pb());
+  const guardados = m.guardados;
+  m.clic(m.botones('agregarPerspectivaPB')[0]);
+  const mensaje = m.form().querySelector('.pe-mensaje');
+  exactoPI(esperar, [JSON.stringify(m.pb()), m.guardados - guardados, mensaje.hidden, mensaje.textContent], [antes, 0, false, MENSAJE_MAXIMO_PERSPECTIVA_PB7], 'no agrega y avisa');
+  exactoPI(esperar, m.botones('agregarPerspectivaPB').length, 1, '"+" se sigue ofreciendo');
+  const nueve = montarPB7(parteAPB7(), parteBPB7({ perspectivas: Array.from({ length: 9 }, (x, i) => ({ id: i + 1, texto: 'P' + (i + 1) })), siguienteId: 10 }));
+  nueve.abrirB();
+  nueve.clic(nueve.botones('agregarPerspectivaPB')[0]);
+  exactoPI(esperar, [renglonesPB7(nueve).length, nueve.pb().perspectivas[9]], [10, { id: 10, texto: '' }], 'con 9 agrega la décima');
+});
+
+prueba('X.275', 'BS.3: eliminar una perspectiva pide confirmación y descarta solo lo que le toca (CD315, EB2)', (esperar) => {
+  const m = montarPB7(parteAPB7(), h2PB7());
+  m.abrirB();
+  const antes = JSON.stringify(m.pb());
+  const guardados = m.guardados;
+  m.registro.respuesta = false;
+  m.clic(m.botones('eliminarPerspectivaPB', { 'data-pb-id': '2' })[0]);
+  exactoPI(esperar, [m.registro.mensajes, JSON.stringify(m.pb()), m.guardados - guardados, renglonesPB7(m).length], [[CONFIRMAR_PERSPECTIVA_PB7], antes, 0, 4], 'cancelar no cambia nada');
+  m.registro.respuesta = true;
+  m.clic(m.botones('eliminarPerspectivaPB', { 'data-pb-id': '2' })[0]);
+  const pb = m.pb();
+  const esperado = h2PB7();
+  exactoPI(esperar, pb.perspectivas, [{ id: 1, texto: 'Financiera' }, { id: 3, texto: 'Procesos internos' }, { id: 4, texto: 'Aprendizaje y crecimiento' }], 'quedan tres');
+  exactoPI(esperar, renglonesPB7(m).map((r) => [r.numero, r.texto]), [['1', 'Financiera'], ['2', 'Procesos internos'], ['3', 'Aprendizaje y crecimiento']], 'renumeradas');
+  exactoPI(esperar, pb.seguimientos.map((s) => [s.id, s.perspectiva]), [[13, 1], [14, null], [16, 1], [17, 4], [21, 4]], 'el Final 2 queda sin perspectiva y los demás conservan la suya');
+  exactoPI(esperar, pb.grupos, [{ id: 6, texto: 'Posicionamiento', perspectiva: 1 }], '"Alianzas" se quita');
+  exactoPI(esperar, pb.relaciones, [relacionPB7('objetivo', 17, 'objetivo', 13)], 'se quita la relación que lo toca');
+  ['lineas', 'indicadores', 'inductores', 'iniciativas', 'fichasObjetivo', 'pares', 'siguienteId'].forEach((clave) => exactoPI(esperar, pb[clave], esperado[clave], 'se conserva ' + clave));
+  exactoPI(esperar, m.almacenado().datos.PE.parteB, pb, 'guardado');
+});
+
+prueba('X.276', 'BS.4: la hoja de objetivos del BSC, con la cuenta, las seis filas, la lista por identificador y los avisos (CD316, mensaje 7)', (esperar) => {
+  const m = montarPB7(parteAPB7(), conPerspectivasPB7());
+  m.abrirB(2);
+  esperar(m.texto().includes('Objetivos finales: 6'), 'la cuenta es 6');
+  exactoPI(esperar, filasBSCPB7(m), FINALES_PB7.map((f, k) => [String(k + 1), f[0], f[1]]), 'las seis filas');
+  FINALES_PB7.forEach((f, k) => exactoPI(esperar, opcionesPB7(m.lista(f[2])), [['', 'Sin perspectiva', true], ['1', '1. Financiera', false], ['2', '2. Clientes', false], ['3', '3. Procesos internos', false], ['4', '4. Aprendizaje y crecimiento', false]], 'la lista de la fila ' + (k + 1)));
+  esperar(FINALES_PB7.every((f, k) => m.lista(f[2]).atributos['aria-label'] === 'Perspectiva del objetivo ' + (k + 1)), 'cada lista lleva su etiqueta');
+  esperar(m.todos('data-pb-fila').every((fila) => arbolPB7(fila).every((n) => n.etiqueta !== 'input' && n.etiqueta !== 'textarea')), 'el texto y el origen no se editan');
+  const sin = montarPB7(parteAPB7(), parteBPB7());
+  sin.abrirB(2);
+  exactoPI(esperar, [filasBSCPB7(sin).length, sin.todos('data-pb-final').length, sin.texto().includes('Primero defina sus Perspectivas')], [6, 0, true], 'sin perspectivas no hay lista');
+  const vacio = montarPB7(parteAPB7((pa) => { pa.adnMision[0].texto = ''; }), parteBPB7({ perspectivas: [{ id: 1, texto: 'Financiera' }, { id: 2, texto: ' ' }], siguienteId: 3 }));
+  vacio.abrirB(2);
+  exactoPI(esperar, filasBSCPB7(vacio)[3], ['4', 'sin descripción', 'ADN de misión 1'], 'texto vacío');
+  exactoPI(esperar, opcionesPB7(vacio.lista(17)).map((o) => o[1]), ['Sin perspectiva', '1. Financiera', '2. <Perspectiva 2>'], 'una perspectiva sin texto');
+  const nada = montarPB7(appPB7.peVacio().parteA, conPerspectivasPB7());
+  nada.abrirB(2);
+  exactoPI(esperar, [filasBSCPB7(nada).length, nada.texto().includes('Objetivos finales: 0'), nada.texto().includes('La Parte A todavía no tiene objetivos finales.')], [0, true, true], 'sin finales');
+  const sinId = montarPB7(parteAPB7((pa) => { pa.adnMision.push({ texto: 'Sin identificador', respuesta: 'SÍ' }); }), conPerspectivasPB7());
+  sinId.abrirB(2);
+  const fila = sinId.todos('data-pb-fila')[5];
+  exactoPI(esperar, [filasBSCPB7(sinId)[5][1], fila.querySelectorAll('[data-pb-final]').length, textoPB7(fila).includes(MENSAJE_SIN_ID_PB7), sinId.todos('data-pb-final').length], ['Sin identificador', 0, true, 6], 'un final sin identificador');
+});
+
+prueba('X.277', 'BS.5 y BS.12: asignar, cambiar y quitar la perspectiva; el seguimiento se crea, se descarta o se conserva (CD316, CD264)', (esperar) => {
+  const m = montarPB7(parteAPB7(), conPerspectivasPB7());
+  m.abrirB(2);
+  const nodo = m.lista(13);
+  let guardados = m.guardados;
+  m.elegir(nodo, '1');
+  exactoPI(esperar, [m.pb().seguimientos, m.guardados - guardados], [[seguimientoPB7(13, 1)], 1], 'se crea con el origen y el texto');
+  esperar(m.lista(13) === nodo, 'elegir no redibuja la hoja');
+  exactoPI(esperar, recorridoBPB7(m)[1].estado, 'Con datos', 'el estado de B2 se actualiza');
+  m.elegir(m.lista(17), '4');
+  m.elegir(m.lista(13), '2');
+  exactoPI(esperar, m.pb().seguimientos, [seguimientoPB7(13, 2), seguimientoPB7(17, 4)], 'cambia el que existe');
+  m.elegir(m.lista(13), '');
+  exactoPI(esperar, m.pb().seguimientos, [seguimientoPB7(17, 4)], 'sin dependientes se descarta');
+  guardados = m.guardados;
+  m.elegir(m.lista(21), '');
+  exactoPI(esperar, [m.pb().seguimientos.length, m.guardados - guardados], [1, 0], '"Sin perspectiva" en un final sin seguimiento no cambia nada');
+  m.etapa(2);
+  exactoPI(esperar, [elegidaPB7(m, 17), elegidaPB7(m, 13), m.almacenado().datos.PE.parteB.seguimientos], ['4', '', [seguimientoPB7(17, 4)]], 'al volver se ve lo guardado');
+  const dependientes = {
+    'una línea': { lineas: [{ objetivo: 13, indicador: 7, inductor: 8, iniciativa: 9 }] },
+    'una relación': { relaciones: [relacionPB7('objetivo', 17, 'objetivo', 13)] },
+    'una ficha de objetivo': { fichasObjetivo: [{ objetivo: 13, definicion: 'Crecer en ventas', conceptualizacion: '', responsables: '' }] },
+    'un par': { pares: [parPB7(13, 7)] }
+  };
+  Object.entries(dependientes).forEach(([detalle, extra]) => {
+    const d = montarPB7(parteAPB7(), conPerspectivasPB7(Object.assign({ seguimientos: [seguimientoPB7(13, 1)] }, extra)));
+    d.abrirB(2);
+    d.elegir(d.lista(13), '');
+    exactoPI(esperar, d.pb().seguimientos, [seguimientoPB7(13, null)], 'con ' + detalle + ' se conserva en null');
+    Object.keys(extra).forEach((clave) => exactoPI(esperar, d.pb()[clave], extra[clave], detalle + ' no se toca'));
+  });
+  const dobles = montarPB7(parteAPB7(), parteBPB7({ perspectivas: [{ id: 2, texto: 'Clientes' }, { id: 5, texto: 'Clientes' }], siguienteId: 6 }));
+  dobles.abrirB(2);
+  exactoPI(esperar, opcionesPB7(dobles.lista(14)).map((o) => o[1]), ['Sin perspectiva', '1. Clientes', '2. Clientes'], 'las dos se ven');
+  dobles.elegir(dobles.lista(14), '5');
+  dobles.etapa(2);
+  exactoPI(esperar, [dobles.pb().seguimientos[0].perspectiva, elegidaPB7(dobles, 14)], [5, '5'], 'se guarda por identificador');
+  const numero = montarPB7(parteAPB7((pa) => { pa.objetivosEstrategicos.splice(1, 1); }), conPerspectivasPB7({ seguimientos: [seguimientoPB7(16, 1)] }));
+  numero.abrirB(2);
+  exactoPI(esperar, [filasBSCPB7(numero)[1], elegidaPB7(numero, 16), numero.todos('data-pb-huerfanos').length], [['2', 'Fortalecer la liquidez de la institución', 'Objetivo estratégico 3'], '1', 0], 'el final cambia de número y conserva la suya');
+});
+
+prueba('X.278', 'Más de 70 finales: todas las filas, lista solo en las 70 primeras, la marca, el aviso y el seguimiento del 71 conservado (CD276, mensaje 9)', (esperar) => {
+  const seguimiento71 = { origen: 'adnMision', id: 170, perspectiva: 1, texto: 'Final 71' };
+  const m = montarPB7(muchosPB7(72), conPerspectivasPB7({ seguimientos: [seguimiento71] }));
+  m.abrirB(2);
+  const filas = m.todos('data-pb-fila');
+  exactoPI(esperar, [filas.length, m.todos('data-pb-final').length, m.texto().includes('Objetivos finales: 72')], [72, 70, true], '72 filas y 70 listas');
+  exactoPI(esperar, filas.map((f) => f.querySelectorAll('[data-pb-final]').length), Array(70).fill(1).concat([0, 0]), 'sin lista desde la 71');
+  exactoPI(esperar, filas.map((f, i) => (textoPB7(f).includes('Fuera del máximo de 70') ? i + 1 : 0)).filter(Boolean), [71, 72], 'la marca en las dos últimas');
+  const aviso = m.uno('data-pb-maximo');
+  esperar(aviso !== undefined && textoPB7(aviso).includes(MENSAJE_MAS_DE_70_PB7) && textoPB7(aviso).includes('Máximo de objetivos'), 'el mensaje 9 con su título');
+  const orden = arbolPB7(m.form());
+  esperar(orden.indexOf(aviso) >= 0 && orden.indexOf(aviso) < orden.indexOf(filas[0]), 'el aviso va arriba');
+  exactoPI(esperar, m.todos('data-pb-huerfanos').length, 0, 'el final 71 no cuenta como huérfano');
+  m.elegir(m.lista(100), '2');
+  m.elegir(m.lista(100), '');
+  exactoPI(esperar, m.pb().seguimientos, [seguimiento71], 'el seguimiento del 71 se conserva');
+  // Aunque llegue un evento con el identificador de un final posterior al 70, no se crea ni cambia su seguimiento.
+  [['170', '2'], ['170', ''], ['171', '2']].forEach(([id, valor]) => m.elegir({ dataset: { pbFinal: id } }, valor));
+  exactoPI(esperar, m.pb().seguimientos, [seguimiento71], 'desde el 71 no se escribe');
+  const setenta = montarPB7(muchosPB7(70), conPerspectivasPB7());
+  setenta.abrirB(2);
+  exactoPI(esperar, [setenta.todos('data-pb-final').length, setenta.todos('data-pb-maximo').length, setenta.texto().includes('Fuera del máximo')], [70, 0, false], 'con 70 no hay aviso ni marca');
+});
+
+prueba('X.279', 'BS.11: el texto se renueva al abrir la Parte B, y los huérfanos se avisan y se quitan solo con confirmación (CD316, CD317, mensaje 8)', (esperar) => {
+  const inicial = (periodos) => conPerspectivasPB7({
+    siguienteId: 30,
+    seguimientos: [seguimientoPB7(14, 2), seguimientoPB7(17, 4)],
+    relaciones: [relacionPB7('objetivo', 17, 'objetivo', 14), relacionPB7('objetivo', 14, 'objetivo', 14)],
+    lineas: [{ objetivo: 17, indicador: 20, inductor: 21, iniciativa: 22 }, { objetivo: 14, indicador: 23, inductor: 21, iniciativa: 22 }],
+    indicadores: [elementoPB7(20, 'Egresados', fichaIndicadorPB7()), elementoPB7(23, 'Satisfacción', fichaIndicadorPB7())],
+    inductores: [elementoPB7(21, 'Docencia')], iniciativas: [elementoPB7(22, 'Capacitación', fichaIniciativaPB7())],
+    fichasObjetivo: [{ objetivo: 17, definicion: 'Formar', conceptualizacion: '', responsables: '' }],
+    pares: [parPB7(17, 20, periodos), parPB7(14, 23, [[10, null, null, null, null]])]
+  });
+  const periodo = [80, null, null, null, null];
+  const m = montarPB7(parteAPB7(), inicial([periodo]));
+  m.pa().adnMision[0].texto = 'Formación de excelencia';
+  let guardados = m.guardados;
+  m.abrirB();
+  exactoPI(esperar, [m.pb().seguimientos[1], m.almacenado().datos.PE.parteB.seguimientos[1].texto], [seguimientoPB7(17, 4, 'Formación de excelencia'), 'Formación de excelencia'], 'abrir la Parte B renueva y guarda la copia');
+  m.etapa(2);
+  exactoPI(esperar, [filasBSCPB7(m)[3][1], elegidaPB7(m, 17), m.todos('data-pb-huerfanos').length], ['Formación de excelencia', '4', 0], 'se muestra con la misma perspectiva');
+  m.pa().adnMision[0].texto = 'Formación integral';
+  m.etapa(1);
+  exactoPI(esperar, m.pb().seguimientos[1].texto, 'Formación integral', 'abrir una etapa también renueva');
+  m.pa().adnMision[0].texto = 'Formación de excelencia';
+  m.etapa(2);
+  m.pa().adnMision[0].respuesta = 'NO';
+  m.pestana('A');
+  m.pestana('B');
+  const aviso = () => m.uno('data-pb-huerfanos');
+  esperar(aviso() !== undefined && textoPB7(aviso()).includes('Hay 1 objetivo que ya no es final') && textoPB7(aviso()).includes('"Formación de excelencia"'), 'el aviso con la cuenta 1 y el último texto');
+  exactoPI(esperar, [m.botones('quitarHuerfanosPB').map((b) => b.textContent), filasBSCPB7(m).length], [['Quitar datos huérfanos'], 5], 'el botón, sin la fila');
+  const antes = JSON.stringify(m.pb());
+  guardados = m.guardados;
+  m.registro.respuesta = false;
+  m.clic(m.botones('quitarHuerfanosPB')[0]);
+  exactoPI(esperar, [m.registro.mensajes, JSON.stringify(m.pb()), m.guardados - guardados], [[CONFIRMAR_HUERFANOS_PB7 + '\nSe borrará también 1 período con su meta y sus resultados'], antes, 0], 'cancelar no cambia nada');
+  m.pa().adnMision[0].respuesta = 'SÍ';
+  m.etapa(2);
+  exactoPI(esperar, [aviso(), filasBSCPB7(m).length, elegidaPB7(m, 17), JSON.stringify(m.pb())], [undefined, 6, '4', antes], 'si vuelve a ser final reaparece todo');
+  m.pa().adnMision[0].respuesta = 'NO';
+  m.etapa(2);
+  m.registro.respuesta = true;
+  m.clic(m.botones('quitarHuerfanosPB')[0]);
+  const pb = m.pb();
+  const base = inicial([periodo]);
+  exactoPI(esperar, pb.seguimientos, [seguimientoPB7(14, 2)], 'se borra su seguimiento');
+  exactoPI(esperar, pb.relaciones, [base.relaciones[1]], 'y sus relaciones');
+  exactoPI(esperar, pb.lineas, [base.lineas[1]], 'y sus líneas');
+  exactoPI(esperar, pb.fichasObjetivo, [], 'y su ficha de objetivo');
+  exactoPI(esperar, pb.pares, [base.pares[1]], 'y sus pares');
+  exactoPI(esperar, [pb.indicadores.map((e) => e.id), m.almacenado().datos.PE.parteB.lineas, aviso()], [[23], [base.lineas[1]], undefined], 'guardado y sin aviso');
+  m.pa().adnMision[0].respuesta = 'SÍ';
+  m.etapa(2);
+  exactoPI(esperar, [filasBSCPB7(m).length, elegidaPB7(m, 17)], [6, ''], 'vuelve sin perspectiva');
+  [[[periodo, periodo, periodo], '\nSe borrarán también 3 períodos con sus metas y resultados'], [[], '']].forEach(([periodos, segunda]) => {
+    const n = montarPB7(parteAPB7((pa) => { pa.adnMision[0].respuesta = 'NO'; }), inicial(periodos));
+    n.registro.respuesta = false;
+    n.abrirB(2);
+    n.clic(n.botones('quitarHuerfanosPB')[0]);
+    exactoPI(esperar, n.registro.mensajes, [CONFIRMAR_HUERFANOS_PB7 + segunda], 'con ' + periodos.length + ' períodos');
+  });
+  const dos = montarPB7(parteAPB7((pa) => { pa.adnMision[0].respuesta = 'NO'; pa.objetivosEstrategicos.splice(1, 1); }), inicial([periodo]));
+  dos.abrirB(2);
+  const texto = textoPB7(dos.uno('data-pb-huerfanos') || nodoDOMPE('div'));
+  esperar(texto.includes('Hay 2 objetivos que ya no son finales') && texto.includes('"Mejorar la satisfacción de los clientes"') && texto.includes('"Formación de calidad"'), 'dos objetivos, con el último texto de cada uno');
+});
+
+prueba('X.280', 'La Parte A no cambia con las acciones de la Parte B, sus pantallas siguen funcionando y lo escrito queda como texto (CD313, CD316)', (esperar) => {
+  const parteB = h2PB7();
+  parteB.seguimientos.push({ origen: 'adnMision', id: 99, perspectiva: 1, texto: 'Ya no está' });
+  const m = montarPB7(parteAPB7(), parteB);
+  const parteA = JSON.stringify(m.pa());
+  const limpios = (detalle) => esperar(arbolPB7(m.form()).every((n) => Object.keys(n.atributos).every((a) => !a.startsWith('data-pe-') && a !== 'data-etapa' && (!a.startsWith('data-') || a === 'data-accion' || a.startsWith('data-pb-')))), 'los atributos de ' + detalle);
+  m.abrirB();
+  limpios('B1');
+  m.clic(m.botones('agregarPerspectivaPB')[0]);
+  m.escribir(campoPB7(m, 4), '<img src=x onerror=alert(1)>');
+  m.etapa(1);
+  exactoPI(esperar, [campoPB7(m, 4).atributos.value, arbolPB7(m.form()).some((n) => n.etiqueta === 'img')], ['<img src=x onerror=alert(1)>', false], 'el texto queda como texto en B1');
+  m.clic(m.botones('eliminarPerspectivaPB', { 'data-pb-id': '2' })[0]);
+  m.etapa(2);
+  limpios('B2');
+  exactoPI(esperar, [opcionesPB7(m.lista(13)).map((o) => o[1])[4], arbolPB7(m.form()).some((n) => n.etiqueta === 'img')], ['4. <img src=x onerror=alert(1)>', false], 'y en la lista de B2');
+  m.elegir(m.lista(19), '1');
+  m.elegir(m.lista(19), '');
+  m.clic(m.botones('quitarHuerfanosPB')[0]);
+  exactoPI(esperar, m.pb().seguimientos.some((s) => s.id === 99), false, 'se quitó el huérfano');
+  [3, 4, 5, 6].forEach((n) => { m.etapa(n); limpios('B' + n); });
+  exactoPI(esperar, JSON.stringify(m.pa()), parteA, 'datos.PE.parteA no cambió');
+  exactoPI(esperar, JSON.stringify(m.almacenado().datos.PE.parteA), parteA, 'ni lo guardado');
+  m.pestana('A');
+  const clicA = (selector) => m.clic(m.form().querySelectorAll(selector[0]).filter(selector[1])[0]);
+  const irA = (n) => clicA(['[data-etapa]', (b) => b.atributos['data-etapa'] === String(n)]);
+  irA(1);
+  m.clic(m.botones('agregarPE', { 'data-tipo': 'objetivoGeneral' })[0]);
+  const campo = m.form().querySelectorAll('[data-pe-campo]').filter((n) => n.atributos['data-pe-campo'] === 'objetivoGeneral')[4];
+  escribirPE(m.app, campo, 'Quinto objetivo general');
+  exactoPI(esperar, [m.pa().objetivosGenerales.length, m.pa().objetivosGenerales[4].texto, m.pa().etapaActiva], [5, 'Quinto objetivo general', 1], 'A1 funciona como antes');
+  irA(11);
+  exactoPI(esperar, [m.pa().etapaActiva, m.form().querySelectorAll('[data-pe-pantalla]').length > 0, m.botones('alinearFinalPE').length, m.texto().includes('Objetivos Finales')], [11, true, 6, true], 'A11 funciona como antes');
+});
+
+const MARCAS_PB7 = [
+  ['    /* PE, Parte B, séptimo bloque: inicio del estilo de las pestañas y de las pantallas (CD313 a CD317). */', '    /* PE, Parte B, séptimo bloque: fin del estilo. */'],
+  ['      <!-- PE, Parte B, séptimo bloque: inicio de las pestañas (CD313). -->', '      <!-- PE, Parte B, séptimo bloque: fin de las pestañas. -->'],
+  ['      // PE, Parte B, séptimo bloque: inicio de la derivación a la Parte B (CD313).', '      // PE, Parte B, séptimo bloque: fin de la derivación a la Parte B.'],
+  ['    // PE, Parte B, séptimo bloque: inicio de la Vista de las pestañas, las perspectivas y los objetivos del BSC (Construction II, séptimo bloque; CD313 a CD317).', '    // PE, Parte B, séptimo bloque: fin de la Vista de las pestañas, las perspectivas y los objetivos del BSC.'],
+  ['      // PE, Parte B, séptimo bloque: inicio del regreso a la Parte A (CD313).', '      // PE, Parte B, séptimo bloque: fin del regreso a la Parte A.'],
+  ['          // PE, Parte B, séptimo bloque: inicio de los campos de la Parte B (CD315 y CD316).', '          // PE, Parte B, séptimo bloque: fin de los campos de la Parte B.'],
+  ['          // PE, Parte B, séptimo bloque: inicio de las acciones de la Parte B (CD313 a CD317).', '          // PE, Parte B, séptimo bloque: fin de las acciones de la Parte B.']
+];
+
+prueba('X.281', 'Anclas del código: solo las inserciones del séptimo bloque sobre el index.html de fc91318, marcadas, sin caracteres prohibidos y con los nombres de la casa (CD317)', (esperar) => {
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const hasta7 = sinPosterioresPB(7, html);
+  const viejo = sinBloque7PB(hasta7);
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8')], ['74cadb504f0140ee902bfde306ad0e86c0bcb028480dafb23398d3659dc9160f', 1105628], 'sin lo nuevo es el index.html de fc91318');
+  const fragmentos = MARCAS_PB7.map(([apertura, cierre]) => {
+    exactoPI(esperar, [cuenta(html, apertura + '\n'), cuenta(html, cierre + '\n')], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 90));
+    const ini = html.indexOf(apertura);
+    const fin = html.indexOf(cierre, ini);
+    return ini >= 0 && fin > ini ? html.slice(ini, fin + cierre.length) : '';
+  });
+  exactoPI(esperar, [cuenta(html, 'PE, Parte B, séptimo bloque: inicio'), cuenta(html, 'PE, Parte B, séptimo bloque: fin')], [7, 7], 'siete aperturas y siete cierres');
+  const agregado = fragmentos.join('\n');
+  esperar(fragmentos.every((texto) => texto.length > 0), 'los siete fragmentos existen');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b/.test(agregado), 'lo agregado no escribe HTML ni nombra el reloj');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const guion = sinPosterioresPB(7, scriptPorId('app'));
+  const propias = declaraciones(fragmentos[3]);
+  const DE_CD273 = ['formularioPerspectivas', 'hojaObjetivosBSC', 'estadoEtapasPB', 'recorridoPB'];
+  esperar(propias.length > 0 && propias.every((nombre) => nombre.endsWith('PB') || DE_CD273.includes(nombre)), 'los nombres nuevos son de CD273 o terminan en PB: ' + propias.join());
+  DE_CD273.forEach((nombre) => esperar(propias.includes(nombre), 'se declara ' + nombre));
+  propias.forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, 'se declara una vez: ' + nombre));
+  const fuera = declaraciones(sinBloque7PB(guion));
+  exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región');
+  esperar(hasta7.indexOf(MARCAS_PB7[3][0]) > 0 && hasta7.indexOf(MARCAS_PB7[3][1]) < hasta7.indexOf('    const Vista = {'), 'la región va antes de "const Vista"');
 });
 
 // ---------------------------------------------------------------------------
