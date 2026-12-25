@@ -2123,6 +2123,46 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
     // PE, Parte B, quinto bloque: fin de las ayudas de las metas y el período actual.
 
+    // PE, Parte B, sexto bloque: inicio de las ayudas del Control y el semáforo (Construction II, sexto bloque; CD310 y CD311).
+    // Constantes y funciones sueltas y puras de armarControl. No modifican lo que reciben ni llaman a ningún componente.
+
+    // Las nueve frecuencias de la ficha del indicador, en su orden, que ofrece el filtro del Control (EB11, CD310).
+    const FRECUENCIAS_PB = Object.freeze(['DIARIO', 'SEMANAL', 'QUINCENAL', 'MENSUAL', 'BIMESTRAL', 'TRIMESTRAL', 'SEMESTRAL', 'ANUAL', 'OTROS']);
+
+    // Recibe una cantidad entera y devuelve una lista nueva con los números de 1 a ella, vacía si es 0 (CD310).
+    function numerosHastaPB(cantidad) {
+      return Array.from({ length: cantidad }, (_, k) => k + 1);
+    }
+
+    // Recibe un elemento de tablero.pares y devuelve true si es un objeto que nombra un objetivo y un indicador con sus identificadores (CD310).
+    function parNombradoPB(par) {
+      return objetoPE(par) === par && Number.isFinite(par.objetivo) && Number.isFinite(par.indicador);
+    }
+
+    // Recibe un par del tablero, las líneas del tablero y la lista de pares con sus períodos y devuelve la fila del Control, con objetos nuevos: la
+    // perspectiva, el objetivo y el indicador de la primera línea del par, el tipo, la cantidad de períodos, el actual y sus opciones, y una copia de lo
+    // guardado en el período actual (CD310).
+    function filaControlPB(par, lineas, pares) {
+      const linea = objetoPE(lineas.find((valor) =>
+        objetoPE(objetoPE(valor).objetivo).id === par.objetivo && objetoPE(objetoPE(valor).indicador).id === par.indicador));
+      const objetivo = objetoPE(linea.objetivo);
+      const posicion = posicionParPB(pares, par);
+      const periodos = posicion < 0 ? [] : listaPE(pares[posicion].periodos);
+      const elegido = posicion < 0 ? null : pares[posicion].actual;
+      const actual = Number.isInteger(elegido) && elegido >= 1 && elegido <= periodos.length ? elegido : null;
+      return {
+        perspectiva: numeroFinitoPB(par.perspectiva),
+        objetivo: { id: par.objetivo, numero: numeroFinitoPB(objetivo.numero), texto: textoRecibidoPB(objetivo.texto) },
+        indicador: { id: par.indicador, texto: textoRecibidoPB(objetoPE(linea.indicador).texto) },
+        tipo: par.tipo === 'decreciente' ? 'decreciente' : 'creciente',
+        periodos: periodos.length,
+        actual,
+        opciones: numerosHastaPB(periodos.length),
+        guardado: actual === null ? null : listaPE(periodos[actual - 1]).slice()
+      };
+    }
+    // PE, Parte B, sexto bloque: fin de las ayudas del Control y el semáforo.
+
     const MotorCalculo = {
       calcularBCG(divisiones) {
         const filas = divisiones.map((d) => ({
@@ -2966,6 +3006,63 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         return { pares: nuevos, valores };
       },
       // PE, Parte B, quinto bloque: fin de resolverPeriodos y resolverPeriodoActual.
+
+      // PE, Parte B, sexto bloque: inicio de armarControl, calcularColorMeta y textoPeligro (CD310 y CD311).
+      // PE. tablero: el resultado de consolidarTablero. periodos: la lista pares de parteB. filtro: null, "" o una de las nueve frecuencias. Devuelve un
+      // ResultadoControl: { filas, global, comparar, frecuencias } (CD310), con una fila por par del tablero que pasa el filtro. global sale de las filas
+      // que se ven; comparar, de todos los pares. No modifica nada.
+      armarControl(tablero, periodos, filtro) {
+        const origen = objetoPE(tablero);
+        const lineas = listaPE(origen.lineas);
+        const pares = listaPE(origen.pares).filter(parNombradoPB);
+        const todas = pares.map((par) => filaControlPB(par, lineas, periodos));
+        const sinFiltro = typeof filtro !== 'string' || filtro === '';
+        const filas = todas.filter((fila, i) => sinFiltro || pares[i].frecuencia === filtro);
+        const mayor = filas.reduce((maximo, fila) => Math.max(maximo, fila.periodos), 0);
+        const comparar = [];
+        listaPE(objetoPE(origen.listas).objetivosConLinea).forEach((objetivo) => {
+          const suyas = todas.filter((fila) => fila.objetivo.id === objetoPE(objetivo).id);
+          if (suyas.length === 0) return;
+          const indicadores = suyas.map((fila) => Object.assign({}, fila.indicador));
+          comparar.push({ objetivo: Object.assign({}, suyas[0].objetivo), indicadores });
+        });
+        return { filas, global: numerosHastaPB(mayor), comparar, frecuencias: FRECUENCIAS_PB.slice() };
+      },
+
+      // PE. tipo: "decreciente", o cualquier otro valor, que es creciente. Los otros cuatro son números; lo que no es un número finito cuenta como
+      // ausente. Devuelve un ResultadoColorMeta: { color, datosFaltantes, fueraDeOrden } (CD311). Las cuatro condiciones del color se evalúan en orden
+      // y gana la última que se cumple (EB19). No modifica nada.
+      calcularColorMeta(tipo, precaucion, meta, ideal, resultado) {
+        const decreciente = tipo === 'decreciente';
+        const hayUmbrales = [precaucion, meta, ideal].every(Number.isFinite);
+        const hayResultado = Number.isFinite(resultado);
+        const datosFaltantes = hayResultado && !hayUmbrales;
+        const fueraDeOrden = hayUmbrales && !(decreciente ? precaucion >= meta && meta >= ideal : precaucion <= meta && meta <= ideal);
+        let color = null;
+        if (hayUmbrales && hayResultado) {
+          if (decreciente) {
+            if (resultado > precaucion) color = 'rojo';
+            if (meta < resultado && resultado <= precaucion) color = 'amarillo';
+            if (ideal < resultado && resultado <= meta) color = 'verde';
+            if (resultado <= ideal) color = 'azul';
+          } else {
+            if (resultado < precaucion) color = 'rojo';
+            if (precaucion <= resultado && resultado < meta) color = 'amarillo';
+            if (meta <= resultado && resultado < ideal) color = 'verde';
+            if (resultado >= ideal) color = 'azul';
+          }
+        }
+        return { color, datosFaltantes, fueraDeOrden };
+      },
+
+      // PE. tipo como en calcularColorMeta y la precaución que está en pantalla. Devuelve el texto de la columna Peligro, "< n" o "> n" con n de
+      // decimalDosCifras, o la cadena vacía si la precaución no es un número (CD311, EB20). No modifica nada.
+      textoPeligro(tipo, precaucion) {
+        const numero = decimalDosCifras(precaucion);
+        if (numero === '') return '';
+        return (tipo === 'decreciente' ? '> ' : '< ') + numero;
+      },
+      // PE, Parte B, sexto bloque: fin de armarControl, calcularColorMeta y textoPeligro.
 
       // PE, Parte B, cuarto bloque: inicio de calcularDescarte (CD305).
       // PE. estado: la parteB. accion: { tipo } y, según el tipo, id, ids o posicion. Devuelve un ResultadoDescarte: { estado, cuentas } (CD305), con estado

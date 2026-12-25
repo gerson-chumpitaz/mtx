@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -19577,9 +19577,26 @@ function sinBloque5PB(texto) {
   if (desde >= 0 && hasta > desde && t.slice(0, desde).endsWith('\n\n')) t = t.slice(0, desde - 1) + t.slice(hasta + cierra.length + 1);
   return t;
 }
+// Quita de index.html lo que insertó el sexto bloque de la Construction II de la Parte B: la región de sus ayudas, con los dos saltos de línea que siguen a su cierre, y la región de
+// sus tres métodos, con la línea en blanco que la precede (CD312). Es una declaración de función y todas sus cadenas están dentro de su cuerpo, como las anteriores.
+function sinBloque6PB(texto) {
+  let t = texto;
+  const apertura = '    // PE, Parte B, sexto bloque: inicio de las ayudas del Control y el semáforo (Construction II, sexto bloque; CD310 y CD311).';
+  const cierre = '    // PE, Parte B, sexto bloque: fin de las ayudas del Control y el semáforo.';
+  const ini = t.indexOf(apertura);
+  const fin = t.indexOf(cierre, ini);
+  if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + 2);
+  const abre = '      // PE, Parte B, sexto bloque: inicio de armarControl, calcularColorMeta y textoPeligro (CD310 y CD311).';
+  const cierra = '      // PE, Parte B, sexto bloque: fin de armarControl, calcularColorMeta y textoPeligro.';
+  const desde = t.indexOf(abre);
+  const hasta = t.indexOf(cierra, desde);
+  if (desde >= 0 && hasta > desde && t.slice(0, desde).endsWith('\n\n')) t = t.slice(0, desde - 1) + t.slice(hasta + cierra.length + 1);
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 6) t = sinBloque6PB(t);
   if (n < 5) t = sinBloque5PB(t);
   if (n < 4) t = sinBloque4PB(t);
   if (n < 3) t = sinBloque3PB(t);
@@ -22461,6 +22478,9 @@ prueba('X.252', '"borrarMetas" vacía los períodos del par y "borrarTodo" conse
   exactoPI(esperar, [todo.descartado, todo.actuales, todo.rechazo], [descartadoPB5(0, 28), H2_PB5.map((par) => entradaActualPB5(par, null)), null], 'veintiocho valores y actuales con los cuatro pares en orden');
   exactoPI(esperar, todo.pares.map((par) => [par.objetivo, par.indicador]), H2_PB5.map((par) => [par.objetivo, par.indicador]), 'los pares en su orden');
   exactoPI(esperar, periodosPB5(base, 'borrarTodo', datosPB5({ objetivo: 999, indicador: 999 })), todo, '"borrarTodo" no usa datos');
+  const sinMeta = aplicarPB5(m4PB5(), 'agregar', LIQUIDEZ_PB5);
+  const borrado = periodosPB5(sinMeta, 'borrarTodo').pares[3].periodos;
+  exactoPI(esperar, borrado, [[null, null, null, null, null]], 'una meta vacía sigue vacía, no pasa a 0');
 });
 
 prueba('X.253', '"guardar" escribe sin tocar la meta y pasa al período siguiente (CD307, BS.46, BS.48)', (esperar) => {
@@ -22610,6 +22630,258 @@ prueba('X.258', 'Anclas del código, solo las inserciones del quinto bloque de l
   esperar(propias.length > 0 && propias.every((nombre) => nombre.endsWith('PB')), 'todos los nombres de la región de ayudas terminan en PB');
   propias.forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, 'se declara una vez: ' + nombre));
   const fuera = declaraciones(sinBloque5PB(guion));
+  exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región de ayudas');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, sexto bloque: Control y semáforo (pruebas X.259 a X.270). Cargador propio: los anteriores no cambian.
+// Los valores esperados se transcriben de CD310 a CD312, del prompt del bloque y de VUP.md (BS.36 a BS.60), no se derivan de index.html.
+// ---------------------------------------------------------------------------
+function cargarAppPB6(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const cargada = vm.runInContext(scriptPorId('app') + '\n;({ MotorCalculo, Validador, parteBVaciaPE });', contexto);
+  cargada.html = html;
+  return cargada;
+}
+const appPB6 = cargarAppPB6();
+const controlPB6 = (tablero, periodos, filtro) => appPB6.MotorCalculo.armarControl(tablero, periodos, filtro);
+const colorPB6 = (tipo, precaucion, meta, ideal, resultado) => appPB6.MotorCalculo.calcularColorMeta(tipo, precaucion, meta, ideal, resultado);
+const peligroPB6 = (tipo, precaucion) => appPB6.MotorCalculo.textoPeligro(tipo, precaucion);
+const elegirPB6 = (pares, par, periodo) => appPB6.MotorCalculo.resolverPeriodoActual(pares, 'elegir', datosPB5(par, { periodo })).pares;
+
+// El tablero del Control: H2 con las fichas de los indicadores 7 y 10 llenas y las de 11 y 14 vacías.
+const h2ControlPB6 = () => {
+  const h2 = h2PB4();
+  Object.assign(h2.indicadores[0].ficha, { tipo: 'creciente', frecuencia: 'TRIMESTRAL' });
+  Object.assign(h2.indicadores[1].ficha, { tipo: 'decreciente', frecuencia: 'MENSUAL' });
+  return h2;
+};
+const tableroPB6 = (tablero, filas) => {
+  const origen = tablero || h2ControlPB6();
+  return appPB6.MotorCalculo.consolidarTablero(origen.lineas, origen, filas || filasPB4());
+};
+
+const NUEVE_PB6 = ['DIARIO', 'SEMANAL', 'QUINCENAL', 'MENSUAL', 'BIMESTRAL', 'TRIMESTRAL', 'SEMESTRAL', 'ANUAL', 'OTROS'];
+const CLAVES_FILA_PB6 = ['perspectiva', 'objetivo', 'indicador', 'tipo', 'periodos', 'actual', 'opciones', 'guardado'];
+const OBJETIVO_101_PB6 = { id: 101, numero: 1, texto: 'Aumentar la participación de mercado' };
+const OBJETIVO_102_PB6 = { id: 102, numero: 2, texto: 'Mejorar la satisfacción de los clientes' };
+const OBJETIVO_104_PB6 = { id: 104, numero: 4, texto: 'Fortalecer la liquidez de la institución' };
+const INDICADOR_7_PB6 = { id: 7, texto: 'Satisfacción de clientes' };
+const INDICADOR_10_PB6 = { id: 10, texto: 'Reclamos por mes' };
+const INDICADOR_11_PB6 = { id: 11, texto: 'Participación de mercado' };
+const INDICADOR_14_PB6 = { id: 14, texto: 'Índice de liquidez' };
+const filaPB6 = (perspectiva, objetivo, indicador, tipo, periodos, opciones) => ({ perspectiva, objetivo, indicador, tipo, periodos, actual: null, opciones, guardado: null });
+const paresDeFilasPB6 = (filas) => filas.map((fila) => [fila.objetivo.id, fila.indicador.id]);
+const vacioPB6 = () => ({ filas: [], global: [], comparar: [], frecuencias: NUEVE_PB6 });
+
+// Cada caso es [resultado, color]; fueraDeOrden es el mismo para todos los casos de una llamada.
+const coloresPB6 = (esperar, tipo, precaucion, meta, ideal, casos, fueraDeOrden, detalle) => casos.forEach(([resultado, color]) => exactoPI(esperar,
+  colorPB6(tipo, precaucion, meta, ideal, resultado), { color, datosFaltantes: false, fueraDeOrden }, detalle + ', resultado ' + resultado));
+
+const MARCAS_PB6 = [
+  ['    // PE, Parte B, sexto bloque: inicio de las ayudas del Control y el semáforo (Construction II, sexto bloque; CD310 y CD311).', '    // PE, Parte B, sexto bloque: fin de las ayudas del Control y el semáforo.'],
+  ['      // PE, Parte B, sexto bloque: inicio de armarControl, calcularColorMeta y textoPeligro (CD310 y CD311).', '      // PE, Parte B, sexto bloque: fin de armarControl, calcularColorMeta y textoPeligro.']
+];
+const regionPB6 = (texto, k) => {
+  const ini = texto.indexOf(MARCAS_PB6[k][0]);
+  const fin = texto.indexOf(MARCAS_PB6[k][1], ini);
+  return ini >= 0 && fin > ini ? texto.slice(ini, fin + MARCAS_PB6[k][1].length) : '';
+};
+
+prueba('X.259', '"calcularColorMeta" en un creciente, con sus bordes (CD311, BS.41, BS.45)', (esperar) => {
+  coloresPB6(esperar, 'creciente', 60, 80, 100, [[59.99, 'rojo'], [60, 'amarillo'], [79.99, 'amarillo'], [80, 'verde'], [99.99, 'verde'], [100, 'azul'], [120, 'azul']], false, 'P 60, M 80, I 100');
+  coloresPB6(esperar, null, 40, 50, 60, [[55, 'verde'], [35, 'rojo']], false, 'tipo vacío');
+  exactoPI(esperar, Object.keys(colorPB6('creciente', 60, 80, 100, 70)), ['color', 'datosFaltantes', 'fueraDeOrden'], 'las tres claves en orden');
+});
+
+prueba('X.260', '"calcularColorMeta" en un decreciente, con sus bordes (CD311, BS.42, BS.45)', (esperar) => {
+  coloresPB6(esperar, 'decreciente', 10, 5, 2, [[11, 'rojo'], [10, 'amarillo'], [5.01, 'amarillo'], [5, 'verde'], [2.01, 'verde'], [2, 'azul'], [1, 'azul']], false, 'P 10, M 5, I 2');
+  coloresPB6(esperar, 'decreciente', 40, 50, 60, [[55, 'azul']], true, 'un tipo vacío pasado a decreciente');
+});
+
+prueba('X.261', '"calcularColorMeta" con umbrales fuera de orden o iguales: gana la última condición (CD311, BS.43, BS.49)', (esperar) => {
+  coloresPB6(esperar, null, 80, 60, 100, [[50, 'rojo'], [70, 'verde'], [90, 'verde'], [100, 'azul']], true, 'creciente fuera de orden');
+  coloresPB6(esperar, 'decreciente', 10, 15, 2, [[20, 'rojo'], [12, 'verde'], [5, 'verde'], [2, 'azul'], [1, 'azul']], true, 'decreciente fuera de orden');
+  exactoPI(esperar, [colorPB6(null, 80, 60, 100, null), colorPB6('decreciente', 10, 15, 2, null)],
+    [1, 2].map(() => ({ color: null, datosFaltantes: false, fueraDeOrden: true })), 'fuera de orden también sin resultado');
+  coloresPB6(esperar, 'creciente', 70, 70, 70, [[69.99, 'rojo'], [70, 'azul']], false, 'los tres iguales');
+  coloresPB6(esperar, 'creciente', 80, 90, 95, [[88, 'amarillo']], false, 'la meta cambiada a 90');
+  coloresPB6(esperar, 'decreciente', 12, 14, 6, [[6, 'azul']], true, 'la meta cambiada a 14');
+});
+
+prueba('X.262', '"calcularColorMeta" sin datos, con cero y con valores que no son números; sus avisos son los del Validador (CD311, CD297, BS.44)', (esperar) => {
+  const sinColor = (datosFaltantes) => ({ color: null, datosFaltantes, fueraDeOrden: false });
+  exactoPI(esperar, colorPB6('creciente', 75, 80, 90, null), sinColor(false), 'sin resultado no hay color ni avisos');
+  [[null, 80, 90], [75, null, 90], [75, 80, null]].forEach(([precaucion, meta, ideal]) => exactoPI(esperar,
+    colorPB6('creciente', precaucion, meta, ideal, 78), sinColor(true), 'falta un umbral: ' + JSON.stringify([precaucion, meta, ideal])));
+  coloresPB6(esperar, 'creciente', 10, 80, 100, [[0, 'rojo'], [-5, 'rojo']], false, 'el cero y los negativos son valores');
+  [undefined, NaN, Infinity, -Infinity, '7'].forEach((ausente) => {
+    exactoPI(esperar, colorPB6('creciente', ausente, 80, 90, 78), sinColor(true), 'precaución ' + String(ausente));
+    exactoPI(esperar, colorPB6('creciente', 75, ausente, 90, 78), sinColor(true), 'meta ' + String(ausente));
+    exactoPI(esperar, colorPB6('creciente', 75, 80, ausente, 78), sinColor(true), 'ideal ' + String(ausente));
+    exactoPI(esperar, colorPB6('creciente', 75, 80, 90, ausente), sinColor(false), 'resultado ' + String(ausente));
+  });
+  const valores = [null, 0, 1, 2];
+  const distintos = [];
+  const vistos = { casos: 0, faltan: 0, desorden: 0 };
+  ['creciente', 'decreciente', null].forEach((tipo) => valores.forEach((precaucion) => valores.forEach((meta) => valores.forEach((ideal) => valores.forEach((resultado) => {
+    const parteB = Object.assign(appPB6.parteBVaciaPE(), {
+      indicadores: [Object.assign({}, INDICADOR_7_PB6, { ficha: Object.assign(fichaIndicadorVaciaPB4(), { tipo }) })],
+      pares: [{ objetivo: 102, indicador: 7, actual: 1, periodos: [[meta, precaucion, ideal, resultado, null]] }]
+    });
+    const codigos = appPB6.Validador.listarAdvertencias('control', parteB).advertencias.map((aviso) => aviso.codigo);
+    const salida = colorPB6(tipo, precaucion, meta, ideal, resultado);
+    vistos.casos++;
+    if (salida.datosFaltantes) vistos.faltan++;
+    if (salida.fueraDeOrden) vistos.desorden++;
+    if (salida.datosFaltantes !== codigos.includes('faltanDatosSemaforo') || salida.fueraDeOrden !== codigos.includes('umbralesFueraDeOrden')) {
+      distintos.push(JSON.stringify([tipo, precaucion, meta, ideal, resultado]));
+    }
+  })))));
+  exactoPI(esperar, distintos.slice(0, 5), [], 'los avisos coinciden con los del Validador');
+  esperar(vistos.casos === 768 && vistos.faltan > 0 && vistos.desorden > 0, 'la comparación recorre las 768 combinaciones y ve los dos avisos');
+});
+
+prueba('X.263', 'Color y Peligro de los siete períodos de S5 (CD311, BS.46)', (esperar) => {
+  const filas = controlPB6(tableroPB6(), s5PB5(), null).filas;
+  const esperados = [
+    [['amarillo', '< 75.00'], ['verde', '< 80.00'], ['rojo', '< 85.00']],
+    [['amarillo', '> 15.00'], ['azul', '> 12.00'], ['amarillo', '> 10.00']],
+    [['verde', '< 40.00']],
+    []
+  ];
+  exactoPI(esperar, filas.length, 4, 'las cuatro filas');
+  filas.forEach((fila, k) => {
+    const salida = periodosS5PB5()[k].map(([meta, precaucion, ideal, resultado]) => [colorPB6(fila.tipo, precaucion, meta, ideal, resultado).color, peligroPB6(fila.tipo, precaucion)]);
+    exactoPI(esperar, salida, esperados[k], 'fila ' + (k + 1));
+  });
+});
+
+prueba('X.264', '"textoPeligro" redondea como decimal y queda vacío sin precaución (CD311, BS.40)', (esperar) => {
+  [[60, '< 60.00'], [60.5, '< 60.50'], [1234.5, '< 1234.50'], [1.005, '< 1.01'], [2.675, '< 2.68'], [59.995, '< 60.00'], [-1.005, '< -1.01'], [0, '< 0.00']]
+    .forEach(([precaucion, texto]) => exactoPI(esperar, peligroPB6('creciente', precaucion), texto, 'creciente ' + precaucion));
+  [[1.005, '> 1.01'], [10, '> 10.00']].forEach(([precaucion, texto]) => exactoPI(esperar, peligroPB6('decreciente', precaucion), texto, 'decreciente ' + precaucion));
+  exactoPI(esperar, peligroPB6(null, 40), '< 40.00', 'tipo vacío');
+  ['creciente', 'decreciente', null].forEach((tipo) => [null, undefined, NaN, '60'].forEach((precaucion) => exactoPI(esperar,
+    peligroPB6(tipo, precaucion), '', 'sin precaución: ' + String(tipo) + ' y ' + String(precaucion))));
+});
+
+prueba('X.265', '"armarControl" arma las cuatro filas de M4, una por par que se ve (CD310, BS.36, BS.53)', (esperar) => {
+  const salida = controlPB6(tableroPB6(), m4PB5(), null);
+  exactoPI(esperar, Object.keys(salida), ['filas', 'global', 'comparar', 'frecuencias'], 'las cuatro claves en orden');
+  exactoPI(esperar, salida.filas.map((fila) => Object.keys(fila)), [1, 2, 3, 4].map(() => CLAVES_FILA_PB6), 'las ocho claves de cada fila en orden');
+  exactoPI(esperar, salida.filas, [
+    filaPB6(2, OBJETIVO_102_PB6, INDICADOR_7_PB6, 'creciente', 3, [1, 2, 3]),
+    filaPB6(2, OBJETIVO_102_PB6, INDICADOR_10_PB6, 'decreciente', 3, [1, 2, 3]),
+    filaPB6(1, OBJETIVO_101_PB6, INDICADOR_11_PB6, 'creciente', 1, [1]),
+    filaPB6(1, OBJETIVO_104_PB6, INDICADOR_14_PB6, 'creciente', 0, [])
+  ], 'las filas de BS.36');
+  const conE = sumarPB4(h2ControlPB6(), LINEA_E_PB4);
+  exactoPI(esperar, [conE.lineas.length, controlPB6(tableroPB6(conE), m4PB5(), null).filas.length], [5, 4], 'la línea E no agrega una fila');
+  exactoPI(esperar, controlPB6(tableroPB6(b2PB4()), [], null), vacioPB6(), 'sin líneas');
+  const sinDos = controlPB6(tableroPB6(null, filasPB4(sinPerspectiva102PB4())), m4PB5(), null);
+  exactoPI(esperar, paresDeFilasPB6(sinDos.filas), [[101, 11], [104, 14]], 'sin la perspectiva del Final 2 quedan dos filas');
+  exactoPI(esperar, sinDos.comparar.map((entrada) => entrada.objetivo.id), [101, 104], 'y comparar no ofrece el 102');
+});
+
+prueba('X.266', '"armarControl" filtra por la frecuencia exacta y da el campo global y las nueve frecuencias (CD310, BS.39)', (esperar) => {
+  const tablero = tableroPB6();
+  const pares = elegirPB6(s5PB5(), SATISFACCION_PB5, 2);
+  const trimestral = controlPB6(tablero, pares, 'TRIMESTRAL');
+  exactoPI(esperar, trimestral.filas.map((fila) => [fila.objetivo.id, fila.indicador.id, fila.actual, fila.guardado]), [[102, 7, 2, [85, 80, 95, 88, '2027-06-30']]], 'TRIMESTRAL');
+  const mensual = controlPB6(tablero, pares, 'MENSUAL');
+  exactoPI(esperar, [paresDeFilasPB6(mensual.filas), mensual.global], [[[102, 10]], [1, 2, 3]], 'MENSUAL');
+  ['ANUAL', 'mensual'].forEach((filtro) => {
+    const salida = controlPB6(tablero, pares, filtro);
+    exactoPI(esperar, [salida.filas, salida.global], [[], []], filtro);
+  });
+  [null, ''].forEach((filtro) => {
+    const salida = controlPB6(tablero, pares, filtro);
+    exactoPI(esperar, [salida.filas.length, salida.global], [4, [1, 2, 3]], 'sin filtro: ' + JSON.stringify(filtro));
+    exactoPI(esperar, salida.frecuencias, NUEVE_PB6, 'las nueve frecuencias en el orden de la ficha');
+  });
+  exactoPI(esperar, trimestral.frecuencias, NUEVE_PB6, 'con filtro siguen las nueve');
+});
+
+prueba('X.267', '"armarControl" da el período actual, sus opciones y lo guardado (CD310, BS.37, BS.38)', (esperar) => {
+  const tablero = tableroPB6();
+  const resumen = (pares) => controlPB6(tablero, pares, null).filas.map((fila) => [fila.actual, fila.periodos, fila.opciones, fila.guardado]);
+  const s5 = s5PB5();
+  exactoPI(esperar, resumen(s5), [
+    [3, 3, [1, 2, 3], periodosS5PB5()[0][2]], [3, 3, [1, 2, 3], periodosS5PB5()[1][2]], [1, 1, [1], periodosS5PB5()[2][0]], [null, 0, [], null]
+  ], 'S5 con 3, 3, 1 y vacío');
+  [4, 0, 1.5, '1', null].forEach((actual) => {
+    const pares = s5PB5();
+    pares[0].actual = actual;
+    exactoPI(esperar, resumen(pares)[0], [null, 3, [1, 2, 3], null], 'actual ' + JSON.stringify(actual));
+  });
+  exactoPI(esperar, resumen(s5.slice(1))[0], [null, 0, [], null], 'un par que no está en la lista');
+  const respuesta = appPB6.MotorCalculo.resolverPeriodoActual(s5, 'global', { periodo: 2, filas: H2_PB5.map((par) => datosPB5(par)) });
+  const filas = controlPB6(tablero, respuesta.pares, null).filas;
+  exactoPI(esperar, filas.map((fila) => fila.actual), [2, 2, 1, null], 'tras el campo global en 2');
+  exactoPI(esperar, filas.map((fila) => fila.guardado), respuesta.valores.map((valor) => valor.guardado), 'lo guardado es lo que devolvió resolverPeriodoActual');
+});
+
+prueba('X.268', '"armarControl" arma las listas de Comparar, que no dependen del filtro (CD310, BS.60)', (esperar) => {
+  const tablero = tableroPB6();
+  const esperado = [
+    { objetivo: OBJETIVO_101_PB6, indicadores: [INDICADOR_11_PB6] },
+    { objetivo: OBJETIVO_102_PB6, indicadores: [INDICADOR_7_PB6, INDICADOR_10_PB6] },
+    { objetivo: OBJETIVO_104_PB6, indicadores: [INDICADOR_14_PB6] }
+  ];
+  [null, 'TRIMESTRAL', 'ANUAL'].forEach((filtro) => exactoPI(esperar, controlPB6(tablero, s5PB5(), filtro).comparar, esperado, 'filtro ' + JSON.stringify(filtro)));
+});
+
+prueba('X.269', 'Los tres métodos son puros: no cambian sus entradas, funcionan sueltos, devuelven copias, toleran la basura y no usan el reloj, el DOM ni el almacenamiento (CD310 a CD312)', (esperar) => {
+  const armar = appPB6.MotorCalculo.armarControl;
+  const colorear = appPB6.MotorCalculo.calcularColorMeta;
+  const rotular = appPB6.MotorCalculo.textoPeligro;
+  const tablero = congelarPB(tableroPB6());
+  const pares = congelarPB(s5PB5());
+  const antes = JSON.stringify([tablero, pares]);
+  const salida = armar(tablero, pares, null);
+  armar(tablero, pares, 'TRIMESTRAL');
+  exactoPI(esperar, [colorear('creciente', 75, 80, 90, 78).color, rotular('decreciente', 10)], ['amarillo', '> 10.00'], 'los tres funcionan sueltos');
+  exactoPI(esperar, JSON.stringify([tablero, pares]), antes, 'las entradas congeladas no cambian');
+  const fila = salida.filas[0];
+  const copias = [fila.guardado, fila.opciones, fila.objetivo, fila.indicador, salida.filas, salida.global, salida.comparar, salida.frecuencias, salida.comparar[1].objetivo, salida.comparar[1].indicadores[0]];
+  copias.forEach((copia, k) => esperar(copia !== null && typeof copia === 'object' && !Object.isFrozen(copia), 'la parte ' + k + ' es un objeto nuevo'));
+  esperar(fila.guardado !== pares[0].periodos[2] && fila.objetivo !== tablero.lineas[0].objetivo && fila.indicador !== tablero.lineas[0].indicador, 'guardado, objetivo e indicador no son los recibidos');
+  esperar(salida.comparar[1].objetivo !== fila.objetivo && salida.comparar[1].indicadores[0] !== fila.indicador, 'comparar no comparte objetos con las filas');
+  salida.frecuencias.push('OTRA');
+  exactoPI(esperar, armar(tablero, pares, null).frecuencias, NUEVE_PB6, 'cada llamada devuelve una lista nueva de frecuencias');
+  const basura = [null, undefined, 0, 5, 'x', true, [], {}, { pares: 'x' }, { pares: [null, 5, 'x', [], {}] }, { pares: new Array(3) }];
+  basura.forEach((valor, k) => exactoPI(esperar, armar(valor, valor, valor), vacioPB6(), 'tablero basura ' + k));
+  [null, 'x', {}, [null, 5, []], new Array(3)].forEach((lista, k) => exactoPI(esperar, armar(tablero, lista, 7).filas.map((f) => f.periodos), [0, 0, 0, 0], 'períodos basura ' + k));
+  [0, 1].forEach((k) => {
+    const region = regionPB6(html, k);
+    esperar(region.length > 0, 'la región ' + (k + 1) + ' existe');
+    esperar(!/\b(Date|document|window|localStorage|sessionStorage|this)\b/.test(region), 'la región ' + (k + 1) + ' no nombra el reloj, el DOM, el almacenamiento ni this');
+  });
+});
+
+prueba('X.270', 'Anclas del código, solo las inserciones del sexto bloque de la Parte B sobre el código anterior: las dos regiones, su lugar, los caracteres y los nombres de la región de ayudas (CD312)', (esperar) => {
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const hasta6 = sinPosterioresPB(6, html);
+  const viejo = sinBloque6PB(hasta6);
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8')], ['7462161aed0c9e6f1bb2ec92409f8da515652d6fe4a25ca0087e0c6cb23c004c', 1099333], 'sin lo nuevo es el index.html de 71954d2');
+  MARCAS_PB6.forEach(([apertura, cierre]) => exactoPI(esperar, [cuenta(html, apertura), cuenta(html, cierre)], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 80)));
+  const regiones = [0, 1].map((k) => regionPB6(html, k));
+  esperar(regiones.every((texto) => texto.length > 0 && !texto.includes('\n\n\n') && !/\n[ ]+\n/.test(texto)), 'las dos regiones existen, contiguas y sin líneas en blanco dobles');
+  esperar(hasta6.includes('\n' + MARCAS_PB5[0][1] + '\n\n' + MARCAS_PB6[0][0] + '\n'), 'la región de ayudas sigue a la del quinto bloque');
+  esperar(hasta6.includes('\n' + MARCAS_PB6[0][1] + '\n\n    const MotorCalculo = {\n'), 'y va justo antes de MotorCalculo');
+  esperar(hasta6.includes('\n' + MARCAS_PB5[1][1] + '\n\n' + MARCAS_PB6[1][0] + '\n'), 'la región de los tres métodos sigue a la de resolverPeriodoActual');
+  esperar(hasta6.includes('\n' + MARCAS_PB6[1][1] + '\n\n' + MARCAS_PB4[2][0] + '\n'), 'y va justo antes de la de calcularDescarte');
+  const agregado = regiones.join('\n');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const guion = sinPosterioresPB(6, scriptPorId('app'));
+  const propias = declaraciones(regiones[0]);
+  esperar(propias.length > 0 && propias.every((nombre) => nombre.endsWith('PB')), 'todos los nombres de la región de ayudas terminan en PB');
+  propias.forEach((nombre) => exactoPI(esperar, declaraciones(guion).filter((n) => n === nombre).length, 1, 'se declara una vez: ' + nombre));
+  const fuera = declaraciones(sinBloque6PB(guion));
   exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región de ayudas');
 });
 

@@ -18871,3 +18871,45 @@ Los puntos nuevos siguen la numeración y empiezan en el 44.
 
 44. **Respuesta al pasar el máximo.** CD307 fija `rechazo: "maximo"` y no dice qué traen los otros tres campos. Se entregan como en una acción sin efecto, de modo que la Vista no guarda nada.
 45. **Forma de `actuales`.** CD307 la describe como `{ objetivo, indicador, actual }` del par nombrado y, sin efecto, como `[]`. Se entrega siempre un arreglo, también con un solo par.
+
+### Decisiones del juez al preparar el sexto bloque (CD310 a CD312)
+
+El sexto bloque implementa `armarControl`, `calcularColorMeta` y `textoPeligro`. CD265 y la tabla "Formas de los resultados" fijaron sus firmas y los nombres de lo que devuelven, pero no la forma exacta de cada parte ni los bordes. Estas tres decisiones lo fijan. Las tomó el juez a partir de EB16, EB17, EB19, EB20, CD274, CD276, CD297 y las pruebas BS.36, BS.39 a BS.45, BS.49, BS.53 y BS.60; el estudiante las revisa aquí. Los tres métodos son puros: no modifican lo que reciben, no lanzan, no usan `this` ni `Date`, no tocan el DOM ni el almacenamiento y no llaman a ningún método ni componente. Lo que devuelven son objetos y arreglos nuevos.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué recibe y qué devuelve `armarControl`? | **CD310.** `tablero` es lo que devuelve `consolidarTablero`, `periodos` es `parteB.pares` y `filtro` es `null` o una de las nueve frecuencias. Los pares se nombran por los identificadores `objetivo` e `indicador`, lo que confirma el punto 41. Devuelve `{ filas, global, comparar, frecuencias }`, en ese orden. `filas`: una por cada par de `tablero.pares`, en su orden (CD274); con `filtro` en `null` o en `""` van todas, y con otro texto solo las de esa frecuencia exacta, de modo que un par sin frecuencia solo sale sin filtro (EB16). Cada fila es `{ perspectiva, objetivo, indicador, tipo, periodos, actual, opciones, guardado }`, en ese orden. `perspectiva` es el identificador, porque el método no recibe los nombres y los pone la Vista. `objetivo` es `{ id, numero, texto }` e `indicador` es `{ id, texto }`, copiados de la primera línea del par. `tipo` es `"creciente"` o `"decreciente"`, y el vacío vale `"creciente"`. `periodos` es la cantidad de períodos del par y 0 si el par no está en la lista. `actual` es el guardado si es un entero entre 1 y esa cantidad, y si no `null`. `opciones` son los números de 1 a la cantidad. `guardado` es un campo nuevo respecto de la tabla: una copia de los cinco valores del período `actual`, o `null`, con la que la Vista muestra la fila al abrir o recargar sin cambiar nada. `global` son los números de 1 a la mayor cantidad entre las filas que salen con el filtro, porque el campo global actúa sobre las filas a la vista (CD308). `comparar` no depende del filtro: una entrada `{ objetivo, indicadores }` por cada objetivo que tiene al menos una fila, en el orden de `tablero.listas.objetivosConLinea`, con sus indicadores `{ id, texto }` en el orden de las filas (BS.60). `frecuencias` son siempre las nueve, en el orden de la ficha. Si `tablero` no es un objeto o no tiene pares, las tres primeras listas van vacías. |
+| ¿Qué devuelven `calcularColorMeta` y `textoPeligro`? | **CD311.** En los dos, `tipo` decide: `"decreciente"` es decreciente y cualquier otro valor es creciente (BS.45). Un número es un número finito; `null`, `undefined`, `NaN`, un infinito o un texto cuentan como ausentes, porque el motor recibe números ya interpretados (CD276). `calcularColorMeta` devuelve `{ color, datosFaltantes, fueraDeOrden }`, en ese orden. `color` es `null` si falta el resultado, la precaución, la meta o el ideal; si no, se evalúan rojo, amarillo, verde y azul en ese orden y gana la última condición que se cumple (EB19). `datosFaltantes` es `true` solo si hay resultado y falta alguno de los otros tres (CD297). `fueraDeOrden` es `true` si están los tres umbrales y no están en orden, haya o no resultado; los iguales cuentan como en orden. Los dos avisos coinciden con los que ya da el Validador (CD297). `textoPeligro` devuelve `"< n"` o `"> n"`, con `n` de `decimalDosCifras`, y la cadena vacía si la precaución no es un número. |
+| ¿Cómo se organiza el código, cómo se protegen las anclas y qué prueba anterior se refuerza? | **CD312.** El código nuevo va en dos regiones con comentarios de apertura y de cierre: la de ayudas, entre la de ayudas del quinto bloque y `const MotorCalculo`, y la de los tres métodos, entre la región de `resolverPeriodoActual` y la de `calcularDescarte`, en el orden del diagrama de clases: `armarControl`, `calcularColorMeta` y `textoPeligro`. No cambia ninguna línea existente de `index.html`. La cadena de anclas suma el sexto bloque en `sinPosterioresPB`. X.248 y X.258 ya miden sus posiciones sobre el texto sin los bloques posteriores, de modo que no cambian. X.252 suma un caso, porque las mutaciones del juez mostraron que ninguna prueba cubría que "borrarTodo" conserve vacía una meta vacía. Razón: CD306, CD309 y la verificación del quinto bloque. |
+
+### Sexto bloque: Control y semáforo
+
+#### 1. Qué se implementó
+
+Este bloque agrega a `index.html` los métodos `armarControl`, `calcularColorMeta` y `textoPeligro` del Motor de Cálculo, según CD310 a CD312. El primero arma las filas del Control, una por cada par de objetivo e indicador, con las opciones del campo global, las listas de Comparar y las frecuencias del filtro. El segundo da el color del semáforo de un resultado y sus dos avisos. El tercero da el texto de la columna Peligro. Nada se ve en pantalla.
+
+El código va en las dos regiones de CD312 y no cambia ninguna línea existente. La de ayudas declara `FRECUENCIAS_PB`, `numerosHastaPB`, `parNombradoPB` y `filaControlPB`. No había en el código otra lista de las nueve frecuencias que se pudiera reutilizar.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **El objetivo en Comparar.** Cada entrada de `comparar` trae el objetivo como `{ id, numero, texto }`, igual que en las filas.
+- **Filtro que no es un texto.** Un `filtro` ausente o de otro tipo se trata como `null`.
+- **Pares que no sirven.** Un elemento de `tablero.pares` que no es un objeto o no nombra un objetivo y un indicador con sus identificadores no da fila.
+- **Par sin línea.** `consolidarTablero` no lo produce. Si llegara, la fila sale con el número del objetivo en `null` y los dos textos vacíos.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, en la carpeta del repositorio, con Node 24.18.0 en Windows. Antes de tocar nada la suite daba "380 de 381 comprobaciones correctas." con una sola falla, X.1. Con las doce pruebas nuevas escritas y sin código daba "380 de 393", con trece fallas: X.1 y las doce nuevas. X.259 a X.269 fallaban porque los métodos no eran funciones y X.270 porque todavía no existía la función que quita el bloque. Con el código y los cambios de pruebas da "392 de 393 comprobaciones correctas.", con una sola falla, X.1, y dos corridas seguidas dan una salida idéntica. X.1 queda en rojo porque faltan `armarSerie` del Motor de Cálculo y `dibujarMapa` y `dibujarGrafico` del Motor de Gráficos; los tres métodos de este bloque están en el orden del diagrama de clases y con su cantidad de parámetros.
+
+También se cambiaron a propósito, en una copia temporal, diecisiete comportamientos del código, sobre los bordes de los colores, los dos avisos, lo que filtra el Control y lo que copia. Catorce hacían fallar alguna prueba además de X.1. Los otros tres (el rojo que incluye la precaución, en los dos tipos, y el amarillo decreciente que incluye la meta) no cambian ningún resultado, porque una condición posterior también se cumple y gana: se compararon con el código original en 4802 combinaciones de tipo, umbrales y resultado, sin diferencias.
+
+Cambiaron estos ayudantes y pruebas existentes. Se agregó `sinBloque6PB` y su línea en `sinPosterioresPB`. X.252 suma el caso de una meta vacía que "borrarTodo" conserva vacía, y el comentario inicial del archivo nombra las pruebas nuevas.
+
+Lo que no se comprobó: no se abrió la aplicación en un navegador, porque nada de este bloque se ve en pantalla, y no se corrió fuera de Windows.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos nuevos siguen la numeración y empiezan en el 46.
+
+46. **Forma del objetivo en `comparar`.** CD310 dice `{ objetivo, indicadores }` y no dice si `objetivo` es el identificador o el objeto; la tabla "Formas de los resultados" dice que los objetivos y los indicadores van por `id`. Se entrega el objeto, que trae el `id` y el texto; el bloque de la Vista debe confirmarlo.
+47. **Filtro que no es un texto.** CD310 dice qué pasa con `null`, con `""` y con otro texto. Lo demás muestra todas las filas.
