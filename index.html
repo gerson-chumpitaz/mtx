@@ -124,6 +124,37 @@
     .pb-grafico .g-grafico-linea-resultado, .pb-grafico .g-grafico-leyenda-linea-resultado { fill: none; stroke: #1f2933; stroke-width: 1.5; }
     .pb-grafico .g-grafico-leyenda-resultado { fill: #52606d; stroke: #1f2933; stroke-width: 1; }
     /* PE, Parte B, decimotercer bloque: fin del estilo. */
+    /* PE, Parte B, decimocuarto bloque: inicio del estilo de las vistas del gráfico y de Comparar (CD366 a CD375). */
+    .pb-vista { min-width: 0; overflow-anchor: none; }
+    .pb-vista h3, .pb-vista p, .pb-cuadro h4 { overflow-wrap: anywhere; }
+    .pb-vista p { margin: 0.25rem 0; }
+    .pb-forma { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pb-forma button[data-pb-forma][aria-pressed="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+    .pb-vista .pb-control-barra select { width: 6rem; }
+    .pb-cuadros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; align-content: start; }
+    .pb-cuadro { min-width: 0; padding: 0.5rem 0.75rem; border: 1px solid #d9e0e7; border-radius: 6px; }
+    .pb-cuadro h4 { margin: 0 0 0.5rem; color: #1f4e79; }
+    .pb-cuadro .pb-campo-mapa select { width: 100%; }
+    .pb-cuadro .pb-campo-mapa { margin-bottom: 0.4rem; }
+    .pb-cuadro .pb-control-barra { margin: 0; }
+    .pb-cuadro .pb-control-barra .pb-campo-mapa select { width: 6rem; }
+    .pb-caja-grafico { max-width: 100%; margin: 0.5rem 0; overflow-x: auto; border: 1px solid #d9e0e7; border-radius: 6px; background: #fff; }
+    .pb-caja-tabla-grafico { width: fit-content; max-width: 100%; max-height: 60vh; overflow: auto; border: 1px solid #d9e0e7; border-radius: 6px; background: #fff; }
+    .pb-cuadro .pb-caja-tabla-grafico { max-height: 40vh; }
+    .pb-tabla-grafico { margin: 0; border-collapse: separate; border-spacing: 0; }
+    .pb-tabla-grafico th, .pb-tabla-grafico td { vertical-align: top; border-width: 0 1px 1px 0; }
+    .pb-tabla-grafico thead th { position: sticky; top: 0; z-index: 1; }
+    .pb-tabla-grafico td[colspan] p { width: 0; min-width: 100%; overflow-wrap: anywhere; }
+    .pb-aviso-rango { margin: 0.5rem 0; }
+    /* En pantalla angosta la tabla es más ancha que su caja: el aviso del período se queda a la vista y se ajusta al ancho visible (CD369, CD370). */
+    @media (max-width: 40rem) {
+      .pb-tabla-grafico td[colspan] p { position: sticky; left: 0.5rem; width: calc(100vw - 8.5rem); min-width: 0; }
+    }
+    @media (min-width: 75rem) {
+      .pb-cuadros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      main:has(#matriz-pe:not([hidden]) [data-pb-pantalla="comparar"]) { max-width: 92rem; }
+    }
+    /* PE, Parte B, decimocuarto bloque: fin del estilo de las vistas. */
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #f5f7fa; line-height: 1.4; }
     header { background: #fff; border-bottom: 1px solid #d9e0e7; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -5767,6 +5798,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (activa === 6) cuerpo = pantallaControl(datos, controlActualPB(datos));
       else salirControlPB();
       // PE, Parte B, undécimo bloque: fin de la pantalla de B6.
+      // PE, Parte B, decimocuarto bloque: inicio de las vistas de B6 en el lugar del Control (CD366).
+      if (activa === 6 && vistaB6PB !== null) cuerpo = cuerpoVistaPB(datos);
+      // PE, Parte B, decimocuarto bloque: fin de las vistas de B6.
       return [recorridoPB(estadoEtapasPB({ datos: { PE: datos } }), activa), el('div', { clase: 'etapa-pe-cuerpo', 'data-pb-activa': activa }, [cuerpo])];
     }
 
@@ -5830,8 +5864,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Recibe el número de una etapa de B1 a B6, lo guarda como etapa activa de la Parte B junto con las copias de texto al día y redibuja (CD313, CD316).
     function elegirEtapaPB(numero) {
       if (!Number.isInteger(numero) || numero < 1 || numero > NOMBRES_ETAPAS_PB.length) return;
+      // PE, Parte B, decimocuarto bloque: inicio del cierre de la vista al pulsar "Control y Gráficos" (CD373).
+      const regresoPB = numero === 6 ? cerrarVistaPB() : null;
+      // PE, Parte B, decimocuarto bloque: fin del cierre de la vista.
       guardarParteBPB(Object.assign({}, parteBRenovadaPB(estado.datos.PE), { etapaActiva: numero }));
       redibujarPB();
+      // PE, Parte B, decimocuarto bloque: inicio del regreso al Control desde el recorrido (CD373).
+      if (regresoPB !== null) restaurarControlPB(regresoPB);
+      // PE, Parte B, decimocuarto bloque: fin del regreso al Control.
     }
 
     // "+" en B1: con 10 perspectivas solo avisa; si no, agrega una vacía con el identificador de siguienteId, guarda y redibuja (CD315, BS.2).
@@ -6933,7 +6973,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       titulo: 'Control',
       sinFrecuencia: 'Ningún indicador tiene esa frecuencia.',
       sinPeriodo: 'No estableció el Periodo',
-      sinGrafico: 'El gráfico todavía no está disponible.',
+      // PE, Parte B, decimocuarto bloque: inicio del texto provisional que se quita (CD367).
+      // PE, Parte B, decimocuarto bloque: fin del texto provisional que se quita.
       fueraDeOrden: 'Los umbrales no están en orden. El color se calcula igual, pero revise la precaución, la meta y el ideal.',
       faltanDatos: 'Faltan datos para el semáforo (precaución, meta o ideal). No se muestra ningún color.',
       metasSinCumplir: 'Hay metas que no cumplen la línea base.',
@@ -6979,6 +7020,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       descartarBorradorControlPB();
       vaciadasControlPB.clear();
       globalControlPB = null;
+      // PE, Parte B, decimocuarto bloque: inicio de la salida de las vistas (CD373).
+      vistaB6PB = null;
+      // PE, Parte B, decimocuarto bloque: fin de la salida de las vistas.
     }
 
     // Lo que muestra "Periodo" deja de regir cuando cambia algún período, se guarda o se borra (CD337).
@@ -7123,6 +7167,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           el('button', { type: 'button', 'data-accion': 'borrarEscalasPB', texto: 'Borrar escalas' }),
           el('button', { type: 'button', 'data-accion': 'borrarControlPB', texto: 'Borrar todo' })
         ]));
+        // PE, Parte B, decimocuarto bloque: inicio del botón "Comparar" (CD367).
+        partes[partes.length - 1].append(el('button', { type: 'button', 'data-accion': 'compararPB', texto: 'Comparar' }));
+        // PE, Parte B, decimocuarto bloque: fin del botón "Comparar".
         partes.push(el('div', { 'data-pb-tabla-control': true }, [tablaControlPB(datos, control)]));
         partes.push(el('div', { 'data-pb-ventana-fecha': true }));
       }
@@ -7395,11 +7442,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       }
     }
 
-    // "Graficar": sin períodos avisa; con ellos dice que el gráfico todavía no está disponible (CD343; el segundo texto es provisional).
+    // PE, Parte B, decimocuarto bloque: inicio de "Graficar" (CD367).
+    // "Graficar": recibe la clave de una fila. Sin períodos avisa; con ellos abre su gráfico en barras, con Desde y Hasta sin elegir (CD367, CD368).
     function graficarPB(clave) {
       const fila = filaDeControlPB(clave);
-      if (fila !== null) avisarPB('fila:' + clave, fila.periodos === 0 ? TEXTOS_CONTROL_PB.sinPeriodo : TEXTOS_CONTROL_PB.sinGrafico);
+      if (fila === null) return;
+      if (fila.periodos === 0) {
+        avisarPB('fila:' + clave, TEXTOS_CONTROL_PB.sinPeriodo);
+        return;
+      }
+      abrirVistaPB({ tipo: 'grafico', par: parDeControlPB(clave), forma: 'barras', desde: null, hasta: null, regreso: anotarRegresoPB('graficarPB', clave) });
     }
+    // PE, Parte B, decimocuarto bloque: fin de "Graficar".
 
     // Recibe la acción de un botón del Control y sus atributos y la ejecuta. Las que no son de la ventana la cierran sin guardar (CD341).
     function ejecutarAccionControlPB(accion, datos) {
@@ -7417,12 +7471,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const rechazadaPB = rechazoEnPulsacionPB(accion, datos);
       if (rechazadaPB && (accion === 'guardarControlPB' || accion === 'graficarPB')) return;
       // PE, Parte B, duodécimo bloque: fin del botón de la pulsación que provocó el rechazo.
+      // PE, Parte B, decimocuarto bloque: inicio de la pulsación del rechazo sobre "Comparar" (CD367).
+      if (rechazadaPB && accion === 'compararPB') return;
+      // PE, Parte B, decimocuarto bloque: fin de la pulsación del rechazo sobre "Comparar".
       if (!rechazadaPB) mostrarMensajeMapaPB('', '');
       if (accion === 'guardarControlPB') abrirFechaControlPB(datos.pbPar);
       else if (accion === 'graficarPB') graficarPB(datos.pbPar);
       else if (accion === 'borrarEscalasPB') borrarEscalasPB();
       else if (accion === 'borrarControlPB') borrarControlPB();
       else if (accion === 'verFichaPB' || accion === 'definirMetasPB') abrirDesdeControlPB(accion, datos.pbPar);
+      // PE, Parte B, decimocuarto bloque: inicio de la acción "Comparar" (CD367).
+      else if (accion === 'compararPB') compararPB();
+      // PE, Parte B, decimocuarto bloque: fin de la acción "Comparar".
     }
     // PE, Parte B, undécimo bloque: fin de la Vista del Control.
 
@@ -7629,6 +7689,337 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return primero + ' ' + MENSAJES_EXPORTAR_PB.avisos + unidas + MENSAJES_EXPORTAR_PB.cierre;
     }
     // PE, Parte B, duodécimo bloque: fin de la exportación de la Parte B y de la pulsación.
+
+    // PE, Parte B, decimocuarto bloque: inicio de la Vista del gráfico y de Comparar (Construction II, decimocuarto bloque; CD366 a CD376).
+    // Dos vistas de B6 que ocupan el lugar del Control. Son funciones sueltas. Todo sale de estas variables y de lo guardado: no se copia ningún texto ni
+    // ninguna serie, y nada de esto cambia el estado ni llega a la Persistencia (CD374).
+
+    // Los textos de las dos pantallas. El título del gráfico es el del libro; los demás son los de la tabla "Mensajes nuevos" y de CD369 y CD371.
+    const TEXTOS_VISTAS_PB = Object.freeze({
+      tituloGrafico: 'GRAFICO META VS LOGROS',
+      tituloComparar: 'Comparar',
+      volver: 'Volver al Control',
+      rangoTitulo: 'Rango de períodos',
+      rangoTexto: 'El período inicial no puede ser mayor que el final.',
+      sinPeriodos: 'Este indicador no tiene períodos. Defina sus metas en la hoja de Metas.'
+    });
+    const FORMAS_PB = Object.freeze([['barras', 'Barras'], ['lineas', 'Líneas']].map((forma) => Object.freeze(forma)));
+    const COLUMNAS_GRAFICO_PB = Object.freeze(['Período', 'Fecha', 'Meta', 'Resultado', 'Color']);
+    const CANTIDAD_CUADROS_PB = 6;
+
+    // La vista abierta en B6, o null: { tipo: "grafico" o "comparar", par, forma, desde, hasta, regreso }. par, desde y hasta son del gráfico (CD368).
+    let vistaB6PB = null;
+    // Lo que recuerda cada cuadro de Comparar mientras la página está abierta: identificadores y los números elegidos, o null (CD372).
+    const cuadrosPB = Array.from({ length: CANTIDAD_CUADROS_PB }, () => cuadroVacioPB());
+
+    // No recibe nada y devuelve un cuadro sin elecciones (CD372).
+    function cuadroVacioPB() {
+      return { objetivo: null, indicador: null, desde: null, hasta: null };
+    }
+
+    // Recibe datos.PE, un { objetivo, indicador } y los números elegidos o null, y devuelve { fila, serie }: la fila de armarControl sin filtro y lo que
+    // devuelve armarSerie con los períodos guardados de ese par; o null si el par no se ve (CD368).
+    function serieDeParPB(datos, par, desde, hasta) {
+      const fila = filaDeParPB(filasMetasPB(datos), par);
+      if (fila === null) return null;
+      const pares = listaPE(objetoPE(objetoPE(datos).parteB).pares);
+      const guardado = objetoPE(pares[posicionParPB(pares, par)]);
+      return { fila, serie: MotorCalculo.armarSerie({ tipo: fila.tipo, periodos: guardado.periodos }, desde, hasta) };
+    }
+
+    // Recibe datos.PE, el par y su serie y devuelve las advertencias de "grafico" para el rango que armarSerie usó (CD369).
+    function advertenciasVistaPB(datos, par, serie) {
+      return Validador.listarAdvertencias('grafico', { parteB: objetoPE(datos).parteB, objetivo: par.objetivo, indicador: par.indicador,
+        desde: serie.rango.desde, hasta: serie.rango.hasta }).advertencias;
+    }
+
+    // No recibe nada y devuelve el botón para volver (CD366).
+    function botonVolverPB() {
+      return el('button', { type: 'button', 'data-accion': 'volverControlPB', texto: TEXTOS_VISTAS_PB.volver });
+    }
+
+    // Recibe la forma elegida y devuelve el par de botones "Barras" y "Líneas", con la elegida marcada (CD368, CD371).
+    function botonesFormaPB(forma) {
+      return el('div', { clase: 'pb-forma', role: 'group', 'aria-label': 'Forma del gráfico' }, FORMAS_PB.map(([valor, texto]) =>
+        el('button', { type: 'button', 'data-accion': 'formaPB', 'data-pb-forma': valor, 'aria-pressed': valor === forma ? 'true' : 'false', texto })));
+    }
+
+    // Recibe la serie de un par y el número de su cuadro, o null en el gráfico, y devuelve las listas "Desde" y "Hasta" con los períodos que existen y lo
+    // que rige marcado. Sin períodos no devuelve ninguna (CD368, CD371).
+    function listasRangoPB(serie, cuadro) {
+      if (serie.rango.maximo === null) return [];
+      const numeros = Array.from({ length: serie.rango.maximo }, (x, i) => i + serie.rango.minimo);
+      return [['desde', 'Desde'], ['hasta', 'Hasta']].map(([cual, rotulo]) => {
+        const lista = el('select', { 'data-pb-grafico': cual, 'data-pb-en': cuadro, 'aria-label': cuadro === null ? rotulo : rotulo + ', cuadro ' + cuadro },
+          numeros.map((numero) => el('option', { value: numero, texto: String(numero) })));
+        lista.value = String(serie.rango[cual]);
+        return campoMapaPB(rotulo, lista);
+      });
+    }
+
+    // Recibe la tabla de datos de una serie y sus advertencias y devuelve la tabla en su caja: una fila por período y, debajo del período afectado, una
+    // fila de todo el ancho por cada advertencia, con los textos del Control (CD368, CD369).
+    function tablaGraficoPB(serie, advertencias, nombre) {
+      const textos = { faltanDatosSemaforo: TEXTOS_CONTROL_PB.faltanDatos, umbralesFueraDeOrden: TEXTOS_CONTROL_PB.fueraDeOrden };
+      const filas = [];
+      serie.filas.forEach((fila) => {
+        const celdas = [String(fila.periodo), fechaPantallaPB(fila.fecha), decimalDosCifras(fila.meta), decimalDosCifras(fila.resultado), fila.nombreColor || ''];
+        filas.push(el('tr', { 'data-pb-fila-grafico': fila.periodo }, celdas.map((texto) => el('td', { texto }))));
+        advertencias.filter((aviso) => aviso.participante === fila.periodo - 1 && textos[aviso.codigo] !== undefined).forEach((aviso) => {
+          filas.push(el('tr', { 'data-pb-aviso-periodo': fila.periodo }, [el('td', { colspan: COLUMNAS_GRAFICO_PB.length }, [
+            el('p', { clase: 'pe-aviso', 'data-nivel': 'advertencia', texto: textos[aviso.codigo] })
+          ])]));
+        });
+      });
+      return el('div', { clase: 'pb-caja-tabla-grafico', 'data-pb-tabla-grafico': true, role: 'group', 'aria-label': 'Datos de ' + nombre, tabindex: '0' }, [
+        el('table', { clase: 'pb-tabla-grafico' }, [
+          el('thead', {}, [el('tr', {}, COLUMNAS_GRAFICO_PB.map((columna) => el('th', { scope: 'col', texto: columna })))]),
+          el('tbody', {}, filas)
+        ])
+      ]);
+    }
+
+    // Recibe datos.PE, el par, lo que devuelve serieDeParPB y la forma y devuelve el aviso de rango invertido, si lo hay, el dibujo en su caja con
+    // desplazamiento propio, que no existe sin filas, y la tabla (CD369, CD370).
+    function resultadoGraficoPB(datos, par, dada, forma) {
+      const nombre = dada.fila.indicador.texto;
+      const advertencias = advertenciasVistaPB(datos, par, dada.serie);
+      const partes = [];
+      if (advertencias.some((aviso) => aviso.codigo === 'rangoInvertido')) {
+        partes.push(el('div', { clase: 'pb-aviso-rango pendiente', role: 'alert' }, [
+          el('strong', { texto: TEXTOS_VISTAS_PB.rangoTitulo }),
+          el('p', { texto: TEXTOS_VISTAS_PB.rangoTexto })
+        ]));
+      }
+      if (!dada.serie.vacia) {
+        partes.push(el('div', { clase: 'pb-caja-grafico', 'data-pb-caja-grafico': true, role: 'group', 'aria-label': 'Gráfico de ' + nombre, tabindex: '0' },
+          [MotorGraficos.dibujarGrafico(dada.serie, forma)]));
+      }
+      partes.push(tablaGraficoPB(dada.serie, advertencias, nombre));
+      return partes;
+    }
+
+    // El gráfico de un indicador. Recibe datos.PE y lo que devuelve serieDeParPB para la vista abierta y devuelve la pantalla (CD273, CD368).
+    function pantallaGrafico(datos, serie) {
+      return el('div', { clase: 'pe-pantalla pb-vista', 'data-pb-pantalla': 'grafico' }, [
+        el('h3', { 'data-pb-titulo-vista': true, texto: TEXTOS_VISTAS_PB.tituloGrafico }),
+        botonVolverPB(),
+        el('p', { texto: 'Objetivo: ' + textoObjetivoPB(serie.fila.objetivo) }),
+        el('p', { texto: 'Indicador: ' + serie.fila.indicador.texto }),
+        el('div', { clase: 'pb-control-barra' }, [botonesFormaPB(vistaB6PB.forma)].concat(listasRangoPB(serie.serie, null))),
+        el('div', { 'data-pb-resultado-grafico': true }, resultadoGraficoPB(datos, vistaB6PB.par, serie, vistaB6PB.forma))
+      ]);
+    }
+
+    // Recibe la lista de Comparar de armarControl y el número de un cuadro y deja sin elegir lo que ya no se ofrece: sin el objetivo se vacía el cuadro
+    // y sin el indicador, el indicador con su rango. Devuelve lo que recuerda el cuadro (CD372).
+    function cuadroVigentePB(comparar, numero) {
+      const cuadro = cuadrosPB[numero - 1];
+      const objetivo = comparar.find((dado) => dado.objetivo.id === cuadro.objetivo);
+      if (objetivo === undefined) cuadrosPB[numero - 1] = cuadroVacioPB();
+      else if (!objetivo.indicadores.some((dado) => dado.id === cuadro.indicador)) cuadrosPB[numero - 1] = Object.assign(cuadroVacioPB(), { objetivo: cuadro.objetivo });
+      return cuadrosPB[numero - 1];
+    }
+
+    // Recibe la lista de indicadores de un cuadro, la lista de Comparar y lo que recuerda el cuadro y le pone la opción vacía y los de su objetivo (CD371).
+    function llenarIndicadoresPB(lista, comparar, cuadro) {
+      const objetivo = comparar.find((dado) => dado.objetivo.id === cuadro.objetivo);
+      const indicadores = objetivo === undefined ? [] : objetivo.indicadores;
+      lista.replaceChildren(el('option', { value: '', texto: '' }), ...indicadores.map((dado) => el('option', { value: dado.id, texto: dado.texto })));
+      lista.value = cuadro.indicador === null ? '' : String(cuadro.indicador);
+    }
+
+    // Recibe datos.PE y el número de un cuadro y devuelve lo que devuelve serieDeParPB para lo que elige, o null sin indicador. Un Desde o un Hasta que
+    // ya no existe queda sin elegir (CD372).
+    function serieDeCuadroPB(datos, numero) {
+      const cuadro = cuadrosPB[numero - 1];
+      if (cuadro.indicador === null) return null;
+      const dada = serieDeParPB(datos, cuadro, cuadro.desde, cuadro.hasta);
+      if (dada === null) return null;
+      const maximo = dada.serie.rango.maximo;
+      const vigente = (elegido) => (elegido !== null && maximo !== null && elegido <= maximo ? elegido : null);
+      cuadrosPB[numero - 1] = Object.assign({}, cuadro, { desde: vigente(cuadro.desde), hasta: vigente(cuadro.hasta) });
+      return dada;
+    }
+
+    // Recibe datos.PE, el nodo de un cuadro, su número y si hay que rehacer las listas "Desde" y "Hasta", y pinta lo que depende del indicador: el
+    // rango, y el aviso, el dibujo y la tabla. Un indicador sin períodos deja solo su nota y sin indicador no queda nada (CD371).
+    function pintarCuadroPB(datos, nodo, numero, conRango) {
+      const dada = serieDeCuadroPB(datos, numero);
+      const rango = nodo.querySelector('[data-pb-rango]');
+      const resultado = nodo.querySelector('[data-pb-resultado-grafico]');
+      if (dada === null || dada.serie.motivo === 'sinPeriodos') {
+        rango.replaceChildren();
+        resultado.replaceChildren(...(dada === null ? [] : [el('p', { clase: 'pb-nota', texto: TEXTOS_VISTAS_PB.sinPeriodos })]));
+        return;
+      }
+      if (conRango) rango.replaceChildren(...listasRangoPB(dada.serie, numero));
+      resultado.replaceChildren(...resultadoGraficoPB(datos, cuadrosPB[numero - 1], dada, vistaB6PB.forma));
+    }
+
+    // Recibe datos.PE, la lista de Comparar de armarControl y un número y devuelve ese cuadro con sus listas "Objetivo" e "Indicador" (CD371).
+    function cuadroCompararPB(datos, comparar, numero) {
+      const cuadro = cuadroVigentePB(comparar, numero);
+      const objetivo = listaMapaPB({ 'data-pb-grafico': 'objetivo', 'data-pb-en': numero, 'aria-label': 'Objetivo del cuadro ' + numero }, '',
+        comparar.map((dado) => [dado.objetivo.id, textoObjetivoPB(dado.objetivo)]));
+      objetivo.value = cuadro.objetivo === null ? '' : String(cuadro.objetivo);
+      const indicador = el('select', { 'data-pb-grafico': 'indicador', 'data-pb-en': numero, 'aria-label': 'Indicador del cuadro ' + numero });
+      llenarIndicadoresPB(indicador, comparar, cuadro);
+      const nodo = el('div', { clase: 'pb-cuadro', 'data-pb-cuadro': numero, role: 'group', 'aria-label': 'Cuadro ' + numero }, [
+        el('h4', { texto: 'Cuadro ' + numero }),
+        campoMapaPB('Objetivo', objetivo),
+        campoMapaPB('Indicador', indicador),
+        el('div', { clase: 'pb-control-barra', 'data-pb-rango': true }),
+        el('div', { 'data-pb-resultado-grafico': true })
+      ]);
+      pintarCuadroPB(datos, nodo, numero, true);
+      return nodo;
+    }
+
+    // Comparar. Recibe datos.PE y lo que devuelve armarControl y devuelve la pantalla con sus seis cuadros y un solo par de botones (CD273, CD371).
+    function pantallaComparar(datos, control) {
+      return el('div', { clase: 'pe-pantalla pb-vista', 'data-pb-pantalla': 'comparar' }, [
+        el('h3', { 'data-pb-titulo-vista': true, texto: TEXTOS_VISTAS_PB.tituloComparar }),
+        botonVolverPB(),
+        el('div', { clase: 'pb-control-barra' }, [botonesFormaPB(vistaB6PB.forma)]),
+        el('div', { clase: 'pb-cuadros', 'data-pb-cuadros': true }, cuadrosPB.map((cuadro, i) => cuadroCompararPB(datos, control.comparar, i + 1)))
+      ]);
+    }
+
+    // Recibe datos.PE y devuelve la pantalla de la vista abierta. Si el par del gráfico ya no se ve, la cierra y devuelve el Control (CD366).
+    function cuerpoVistaPB(datos) {
+      if (vistaB6PB.tipo === 'comparar') return pantallaComparar(datos, controlActualPB(datos));
+      const dada = serieDeParPB(datos, vistaB6PB.par, vistaB6PB.desde, vistaB6PB.hasta);
+      if (dada !== null && dada.serie.rango.maximo !== null) return pantallaGrafico(datos, dada);
+      vistaB6PB = null;
+      return pantallaControl(datos, controlActualPB(datos));
+    }
+
+    // Recibe la acción del botón que abre una vista y la clave de su fila, o null, y devuelve con qué volver: el botón, el desplazamiento de la caja
+    // de la tabla y el de la página (CD373).
+    function anotarRegresoPB(accion, clave) {
+      const caja = controlMapaPB('data-pb-caja-control');
+      const pagina = document.scrollingElement;
+      return { accion, clave, arriba: caja ? caja.scrollTop || 0 : 0, izquierda: caja ? caja.scrollLeft || 0 : 0,
+        paginaArriba: pagina ? pagina.scrollTop : 0, paginaIzquierda: pagina ? pagina.scrollLeft : 0 };
+    }
+
+    // Recibe una vista nueva, la dibuja en el lugar del Control, deja su título a la vista y da el foco a "Volver al Control" (CD366, CD375).
+    function abrirVistaPB(vista) {
+      const cuerpo = controlMapaPB('data-pb-activa');
+      if (!cuerpo) return;
+      vistaB6PB = vista;
+      cuerpo.replaceChildren(cuerpoVistaPB(estado.datos.PE));
+      const titulo = controlMapaPB('data-pb-titulo-vista');
+      if (titulo) asomarAvisoPB(titulo);
+      enfocarPB('data-accion', 'volverControlPB');
+    }
+
+    // "Comparar": abre la vista de los seis cuadros en barras (CD367, CD371).
+    function compararPB() {
+      abrirVistaPB({ tipo: 'comparar', forma: 'barras', regreso: anotarRegresoPB('compararPB', null) });
+    }
+
+    // Cierra la vista abierta, sin dibujar nada, y devuelve con qué volver, o null si no había (CD373).
+    function cerrarVistaPB() {
+      if (vistaB6PB === null) return null;
+      const regreso = vistaB6PB.regreso;
+      vistaB6PB = null;
+      return regreso;
+    }
+
+    // Recibe lo anotado al abrir y deja el Control, ya dibujado, como estaba: la caja de la tabla, el foco en el botón que abrió la vista y la página (CD373).
+    function restaurarControlPB(regreso) {
+      const caja = controlMapaPB('data-pb-caja-control');
+      if (caja) {
+        caja.scrollTop = regreso.arriba;
+        caja.scrollLeft = regreso.izquierda;
+      }
+      const boton = Array.from(seccionDe('PE').querySelectorAll('[data-accion]'))
+        .find((nodo) => nodo.getAttribute('data-accion') === regreso.accion && nodo.getAttribute('data-pb-par') === regreso.clave);
+      if (boton && typeof boton.focus === 'function') boton.focus({ preventScroll: true });
+      const pagina = document.scrollingElement;
+      if (pagina) {
+        pagina.scrollTop = regreso.paginaArriba;
+        pagina.scrollLeft = regreso.paginaIzquierda;
+      }
+    }
+
+    // "Volver al Control": redibuja el Control desde sus variables y desde lo guardado, sin guardar nada (CD373, CD374).
+    function volverControlPB() {
+      const cuerpo = controlMapaPB('data-pb-activa');
+      const regreso = cerrarVistaPB();
+      if (!cuerpo || regreso === null) return;
+      cuerpo.replaceChildren(pantallaControl(estado.datos.PE, controlActualPB(estado.datos.PE)));
+      restaurarControlPB(regreso);
+    }
+
+    // Recibe "barras" o "lineas", marca el botón y redibuja solo los dibujos que haya, sin tocar las listas ni las tablas (CD368, CD371).
+    function formaPB(forma) {
+      if (vistaB6PB === null || !FORMAS_PB.some(([valor]) => valor === forma)) return;
+      vistaB6PB = Object.assign({}, vistaB6PB, { forma });
+      seccionDe('PE').querySelectorAll('[data-pb-forma]').forEach((boton) => {
+        boton.setAttribute('aria-pressed', boton.getAttribute('data-pb-forma') === forma ? 'true' : 'false');
+      });
+      const redibujar = (zona, dada) => {
+        const caja = zona.querySelector('[data-pb-caja-grafico]');
+        if (caja && dada !== null) caja.replaceChildren(MotorGraficos.dibujarGrafico(dada.serie, forma));
+      };
+      if (vistaB6PB.tipo === 'grafico') {
+        redibujar(controlMapaPB('data-pb-resultado-grafico'), serieDeParPB(estado.datos.PE, vistaB6PB.par, vistaB6PB.desde, vistaB6PB.hasta));
+        return;
+      }
+      cuadrosPB.forEach((cuadro, i) => redibujar(controlMapaPB('data-pb-cuadro', String(i + 1)), serieDeCuadroPB(estado.datos.PE, i + 1)));
+    }
+
+    // Recibe la acción de un botón de una vista y sus atributos y la ejecuta (CD366, CD368).
+    function ejecutarAccionVistaPB(accion, datos) {
+      if (accion === 'volverControlPB') volverControlPB();
+      else if (accion === 'formaPB') formaPB(datos.pbForma);
+    }
+
+    // Recibe la rejilla de Comparar y le fija como alto mínimo el que tiene, para que un cuadro que se acorta no mueva la página (CD375).
+    function sostenerAltoPB(rejilla) {
+      if (rejilla && rejilla.style && rejilla.offsetHeight > 0) rejilla.style.minHeight = rejilla.offsetHeight + 'px';
+    }
+
+    // Recibe una zona con su resultado y deja a la vista el aviso de rango invertido, si lo hay (CD375).
+    function asomarRangoPB(zona) {
+      const aviso = zona.querySelector('.pb-aviso-rango');
+      if (aviso) asomarAvisoPB(aviso);
+    }
+
+    // Recibe una lista de una vista al elegir. Guarda lo elegido en las variables de la vista y redibuja solo lo que depende de ella: en el gráfico, el
+    // resultado; en Comparar, el de su cuadro, sin tocar los otros cinco ni la lista usada (CD371, CD372).
+    function cambiarListaVistaPB(lista) {
+      if (vistaB6PB === null) return;
+      const cual = lista.dataset.pbGrafico;
+      const valor = lista.value === '' ? null : Number(lista.value);
+      const datos = estado.datos.PE;
+      if (lista.dataset.pbEn === undefined) {
+        vistaB6PB = Object.assign({}, vistaB6PB, { [cual]: valor });
+        const resultado = controlMapaPB('data-pb-resultado-grafico');
+        const dada = serieDeParPB(datos, vistaB6PB.par, vistaB6PB.desde, vistaB6PB.hasta);
+        if (!resultado || dada === null) return;
+        resultado.replaceChildren(...resultadoGraficoPB(datos, vistaB6PB.par, dada, vistaB6PB.forma));
+        asomarRangoPB(resultado);
+        return;
+      }
+      const numero = Number(lista.dataset.pbEn);
+      const nodo = controlMapaPB('data-pb-cuadro', String(numero));
+      if (!nodo) return;
+      sostenerAltoPB(controlMapaPB('data-pb-cuadros'));
+      if (cual === 'objetivo') cuadrosPB[numero - 1] = Object.assign(cuadroVacioPB(), { objetivo: valor });
+      else if (cual === 'indicador') cuadrosPB[numero - 1] = Object.assign(cuadroVacioPB(), { objetivo: cuadrosPB[numero - 1].objetivo, indicador: valor });
+      else cuadrosPB[numero - 1] = Object.assign({}, cuadrosPB[numero - 1], { [cual]: valor });
+      if (cual === 'objetivo') {
+        const indicadores = Array.from(nodo.querySelectorAll('[data-pb-grafico]')).find((dada) => dada.getAttribute('data-pb-grafico') === 'indicador');
+        llenarIndicadoresPB(indicadores, controlActualPB(datos).comparar, cuadrosPB[numero - 1]);
+      }
+      pintarCuadroPB(datos, nodo, numero, cual === 'objetivo' || cual === 'indicador');
+      asomarRangoPB(nodo);
+    }
+    // PE, Parte B, decimocuarto bloque: fin de la Vista del gráfico y de Comparar.
 
     function el(etiqueta, propiedades, hijos) {
       const nodo = document.createElement(etiqueta);
@@ -13411,6 +13802,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             return;
           }
           // PE, Parte B, undécimo bloque: fin de los campos del Control.
+          // PE, Parte B, decimocuarto bloque: inicio de las listas del gráfico y de Comparar (CD368 y CD371).
+          if (objetivo.dataset.pbGrafico !== undefined) {
+            if (evento.type === 'change') cambiarListaVistaPB(objetivo);
+            return;
+          }
+          // PE, Parte B, decimocuarto bloque: fin de las listas del gráfico y de Comparar.
           if (evento.type === 'change' && objetivo.dataset.fichaLista) {
             elegirFichaPI(objetivo.dataset.fichaLista, objetivo.value);
             return;
@@ -13572,6 +13969,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             ejecutarAccionControlPB(boton.dataset.accion, boton.dataset);
             break;
           // PE, Parte B, undécimo bloque: fin de las acciones del Control.
+          // PE, Parte B, decimocuarto bloque: inicio de las acciones de las vistas (CD366 a CD371).
+          case 'compararPB':
+            ejecutarAccionControlPB(boton.dataset.accion, boton.dataset);
+            break;
+          case 'volverControlPB':
+          case 'formaPB':
+            ejecutarAccionVistaPB(boton.dataset.accion, boton.dataset);
+            break;
+          // PE, Parte B, decimocuarto bloque: fin de las acciones de las vistas.
           case 'navegar':
             mostrarMatriz(boton.dataset.matriz);
             break;

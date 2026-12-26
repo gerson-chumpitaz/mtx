@@ -19284,3 +19284,59 @@ Los puntos nuevos siguen la numeración y empiezan en el 70.
 70. **Una fecha guardada con otra forma.** La aplicación solo guarda fechas reales, pero un estado editado a mano podría traer otro texto, y saldría tal cual en el rótulo y en el texto de la marca, como en el Control y en el Excel, aunque CD358 pide que el SVG no lleve texto del estudiante. Va como texto y nunca como código. Por confirmar.
 71. **Números enormes en el eje.** Como las marcas no usan exponente, un valor de cientos de cifras ensancha el margen izquierdo y el dibujo. Por confirmar.
 72. **El ancho con muchos períodos.** Con 365 períodos el dibujo mide casi 6000 de ancho; el desplazamiento horizontal lo pone la pantalla del bloque 14.
+
+### Decisiones del juez al preparar el decimocuarto bloque (CD366 a CD376)
+
+El decimocuarto bloque pone las dos pantallas que faltan, el gráfico de un indicador y Comparar (BS.54 a BS.61). Los métodos ya existen y no cambian. CD273, CD339, CD341, CD346, EB23 a EB25, EDB12, PB32, el escenario BS-9 y los mensajes 3 a 6 fijan qué muestran; lo que no fijaban se decide aquí. Las tomó el juez y el estudiante las revisa aquí.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Dónde viven las dos pantallas? | **CD366.** Son vistas de B6 que ocupan el lugar del Control. No son ventanas sobre la pantalla ni etapas nuevas: el recorrido sigue marcando "Control y Gráficos" y abrirlas no guarda nada. Cada una tiene el botón "Volver al Control". |
+| ¿Desde dónde se abren? | **CD367.** "Graficar", en una fila con al menos un período, abre el gráfico, y el texto provisional desaparece; sin períodos sigue diciendo "No estableció el Periodo". "Comparar" es un botón nuevo en la barra de B6, después de "Borrar todo", y no depende del filtro. Los dos cierran la ventana de fecha sin guardar (CD341). La pulsación que provocó un rechazo en un campo no abre ninguna de las dos vistas y deja el aviso (CD346). |
+| ¿Qué muestra el gráfico? | **CD368.** El título "GRAFICO META VS LOGROS", el objetivo, el indicador, los botones "Barras" y "Líneas" con la forma elegida marcada, las listas "Desde" y "Hasta" con los números de los períodos que existen, el dibujo y la tabla "Período, Fecha, Meta, Resultado, Color". Meta y resultado llevan dos decimales, la fecha va como dd/mm/aaaa y lo que falta queda vacío. Usa lo guardado y no lo escrito sin guardar en el Control. Cada vez que se abre empieza en barras, con Desde en 1 y Hasta en el último período. |
+| ¿Qué avisos muestra? | **CD369.** Los de `listarAdvertencias` de `"grafico"` para el rango elegido. Con Desde mayor que Hasta se muestra "Rango de períodos" y "El período inicial no puede ser mayor que el final.", no hay dibujo y la tabla queda sin filas. `faltanDatosSemaforo` y `umbralesFueraDeOrden` usan los mismos textos del Control (CD340) y van en la tabla, en una fila propia de todo el ancho debajo del período afectado. |
+| ¿De qué tamaño es el dibujo? | **CD370.** Del tamaño que entrega `dibujarGrafico`, sin encogerlo ni estirarlo, dentro de una caja con desplazamiento horizontal propio que se puede enfocar con el teclado. La página no se desplaza en horizontal. La tabla tiene su propia caja con encabezado fijo, de hasta 60 por ciento del alto de la ventana en el gráfico y 40 en un cuadro de Comparar. En Comparar esto reemplaza el "tamaño menor" de EDB12: cada cuadro conserva el tamaño legible y se desplaza. |
+| ¿Cómo es Comparar? | **CD371.** El título "Comparar", "Volver al Control", un solo par de botones "Barras" y "Líneas" y seis cuadros, "Cuadro 1" a "Cuadro 6". Cada uno tiene la lista "Objetivo" y la lista "Indicador", las dos con una opción vacía. Con un indicador con períodos muestra además "Desde", "Hasta", el dibujo y la tabla, con los avisos de CD369 para ese cuadro. Un indicador sin períodos muestra "Este indicador no tiene períodos. Defina sus metas en la hoja de Metas." Sin indicador, el cuadro queda vacío. Cambiar una lista redibuja solo su cuadro. Comparar se abre siempre en barras. |
+| ¿Qué recuerdan los cuadros? | **CD372.** Su objetivo y su indicador, por identificador, y los números de Desde y Hasta que el estudiante haya elegido, mientras la página siga abierta: se conservan al volver al Control y al salir de B6, y se pierden al recargar (BS.62). Un Desde o un Hasta no elegido sigue al primero y al último período aunque su cantidad cambie, y uno que ya no existe vale como no elegido. Si el objetivo ya no se ofrece, el cuadro se vacía; si solo deja de ofrecerse el indicador, se vacía el indicador. Cambiar el indicador deja Desde y Hasta sin elegir. No se guarda ninguna copia de textos (BS.63). |
+| ¿Qué pasa al volver y al salir? | **CD373.** "Volver al Control", o pulsar "Control y Gráficos" en el recorrido, deja el Control como estaba: el borrador, lo vaciado, el filtro, "Periodo", el desplazamiento de la tabla y el de la página, con el foco en el botón que abrió la vista. Salir de B6 por cualquier vía cierra la vista y aplica lo de CD339, y al volver a B6 se ve el Control. Exportar desde una vista no la cambia (CD352). |
+| ¿Se guarda algo? | **CD374.** Nada. Ni abrir, ni cambiar la forma, el rango o los cuadros llama a la Persistencia ni cambia el estado (EB25). |
+| ¿Disposición y foco? | **CD375.** Comparar muestra tres cuadros por fila en ventanas de 1366 y 1920 de ancho y uno por fila en 390; para que entren, la columna principal se ensancha hasta 92rem solo mientras Comparar está a la vista, como ya hace el Radar. Al abrir una vista su título queda a la vista y el foco va a "Volver al Control". Cambiar una lista o la forma deja el foco en el control usado. El aviso de rango invertido queda a la vista sin desplazar. |
+| ¿Qué código y qué pruebas anteriores cambian? | **CD376.** Solo la Vista y el estilo: `pantallaGrafico` y `pantallaComparar` como funciones sueltas (CD273) y sus apoyos. El Validador, el Motor de Cálculo, el Motor de Gráficos, la Persistencia y el Exportador no cambian. Los atributos estables son `data-pb-pantalla` con `grafico` o `comparar`; `data-accion` con `compararPB`, `volverControlPB` y `formaPB`, este con `data-pb-forma`; `data-pb-grafico` con `desde`, `hasta`, `objetivo` o `indicador`; `data-pb-cuadro` de 1 a 6; `data-pb-caja-grafico`, `data-pb-tabla-grafico`, `data-pb-fila-grafico` y `data-pb-aviso-periodo`. Las pruebas X.326, X.337 y X.342 cambian porque el gráfico ocupa el lugar del Control. |
+
+### Decimocuarto bloque: el gráfico y Comparar
+
+#### 1. Qué se implementó
+
+"Graficar" abre el gráfico del indicador en el lugar del Control, con el objetivo, el indicador, las formas "Barras" y "Líneas", "Desde", "Hasta", el dibujo y la tabla de datos (CD366 a CD370). "Comparar", después de "Borrar todo", abre seis cuadros que eligen cada uno su objetivo y su indicador y comparten la forma (CD371 y CD372). "Volver al Control" y "Control y Gráficos" dejan el Control como estaba, con lo escrito sin guardar, el filtro, "Periodo", los desplazamientos y el foco (CD373). Las dos pantallas leen lo guardado y no guardan nada (CD374).
+
+El código nuevo de `index.html` son trece fragmentos entre comentarios de apertura y de cierre, con las funciones sueltas `pantallaGrafico`, `pantallaComparar` y sus ayudas, los eventos de las listas y de los botones y el estilo. La Vista y los motores no suman métodos, y el Validador, la Persistencia y el Exportador no cambian. Se quitaron tres líneas existentes: el texto provisional de "Graficar" y, en `graficarPB`, su comentario y la condición que lo mostraba.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **Desde y Hasta que ya no existen.** Se olvidan en el momento de dibujar Comparar, así que no vuelven si el indicador recupera esos períodos.
+- **Rango invertido.** No se crea la caja del dibujo, solo el aviso y la tabla sin filas.
+- **Teclado.** La caja de la tabla también recibe el foco, como la del dibujo, para poder desplazarla.
+- **Alto de Comparar.** Al elegir en un cuadro, la rejilla conserva como mínimo el alto que tenía. Sin eso, un cuadro que se acorta movía la página cuando estaba desplazada hasta el final.
+- **Pantalla angosta.** Hasta 40rem de ancho, el aviso de un período se ajusta a lo que se ve de la tabla y no se corta al desplazarla.
+- **Textos propios.** Los rótulos "Objetivo:" e "Indicador:" del gráfico y los nombres accesibles de los grupos y de las listas. Los demás textos son los que fijan CD340, CD367, CD369 y CD371.
+- **Atributos.** Además de los de CD376, las listas de un cuadro llevan `data-pb-en` con su número, y hay `data-pb-cuadros`, `data-pb-rango`, `data-pb-resultado-grafico` y `data-pb-titulo-vista`.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, en la carpeta del repositorio, con Node 24.18.0 en Windows. Antes de tocar nada la suite daba "497 de 497 comprobaciones correctas." Con las doce pruebas nuevas, X.375 a X.386, escritas y sin código daba "497 de 509", y fallaban las doce. Con el código da "509 de 509 comprobaciones correctas.", sin ninguna falla, y el resultado es el mismo en las zonas America/New_York, Europe/Madrid, Pacific/Auckland y America/Lima.
+
+Cambiaron estos ayudantes y pruebas existentes. Se agregó `sinBloque14PB` y su línea en `sinPosterioresPB`. El comentario inicial del archivo nombra las pruebas nuevas. X.326 espera que "Graficar" con períodos abra el gráfico, y X.337 y X.342 vuelven al Control antes de seguir.
+
+En una copia temporal se cambiaron a propósito ocho comportamientos: el gráfico con lo escrito sin guardar, recordar la forma, recordar el rango, no cerrar la vista al salir de B6, guardar al elegir en un cuadro, no pintar los avisos de un período, no restaurar el desplazamiento de la tabla y que un cambio redibuje los seis cuadros. Cada uno hacía fallar alguna prueba.
+
+También se abrió la aplicación en Microsoft Edge sin ventana, con un perfil temporal, la red bloqueada y datos de prueba, en 1366 por 650, 1920 por 1080 y 390 por 700 píxeles. En ninguna vista la página se desplaza en horizontal, cada dibujo se ve con su ancho declarado y con 40 períodos su caja llega hasta el último rótulo. Hay tres cuadros por fila en los dos tamaños anchos y uno en el angosto. El aviso del rango invertido se ve sin desplazar, el foco sigue en el control usado y al volver el Control queda donde estaba. Con seis cuadros de 365 períodos, Comparar abrió en menos de 0.3 segundos y cambiar de forma tardó menos de 0.1. La primera revisión encontró dos cosas que se corrigieron: la página se movía al acortarse un cuadro y, en 390 de ancho, los avisos de la tabla quedaban cortados.
+
+Lo que no se comprobó: no se exportó a Excel desde una de las vistas en el navegador, y no se miró en Firefox, con lector de pantalla, en un dispositivo táctil ni fuera de Windows.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos nuevos siguen la numeración y empiezan en el 73. El punto 72 queda atendido por la caja con desplazamiento horizontal propio (CD370).
+
+73. **Espacio al pie de Comparar.** Por conservar el alto, al vaciar o acortar cuadros puede quedar un espacio en blanco al final hasta abrir Comparar otra vez. Por confirmar.
+74. **La tabla en pantalla angosta.** En 390 de ancho las columnas "Resultado" y "Color" se ven desplazando la tabla dentro de su caja. Por confirmar.
+75. **Un rango que deja de existir.** CD372 dice que vale como no elegido; se entendió que se olvida y no vuelve si los períodos reaparecen. Por confirmar.
