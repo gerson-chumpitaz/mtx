@@ -73,6 +73,44 @@
     .pb-marca-meta[hidden] { display: none; }
     .pb-mensaje { scroll-margin: 3rem 0 1rem; }
     /* PE, Parte B, décimo bloque: fin del estilo. */
+    /* PE, Parte B, undécimo bloque: inicio del estilo del Control (CD336 a CD344). */
+    .pb-control-barra { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; min-width: 0; margin: 0.5rem 0 0.75rem; }
+    .pb-control-barra select { width: 11rem; }
+    .pb-caja-control { max-width: 100%; max-height: 60vh; overflow: auto; scroll-padding: 3.5rem 0 0 8.5rem; border: 1px solid #d9e0e7; border-radius: 6px; background: #fff; }
+    .pb-tabla-control { table-layout: fixed; width: 92rem; margin: 0; border-collapse: separate; border-spacing: 0; }
+    .pb-tabla-control th, .pb-tabla-control td { vertical-align: top; text-align: left; border-width: 0 1px 1px 0; padding: 0.3rem 0.4rem; overflow-wrap: anywhere; }
+    .pb-tabla-control thead th { position: sticky; top: 0; z-index: 2; }
+    .pb-tabla-control td { background: #fff; }
+    .pb-tabla-control [data-pb-columna="indicador"] { position: sticky; left: 0; z-index: 1; }
+    .pb-tabla-control thead [data-pb-columna="indicador"] { z-index: 3; }
+    .pb-col-perspectiva { width: 7rem; }
+    .pb-col-objetivo { width: 11rem; }
+    .pb-col-indicador { width: 8rem; }
+    .pb-col-tipo, .pb-col-precaucion, .pb-col-ideal { width: 6.5rem; }
+    .pb-col-peligro { width: 12rem; }
+    .pb-col-meta, .pb-col-periodos { width: 5.5rem; }
+    .pb-col-resultado, .pb-col-actual { width: 7rem; }
+    .pb-col-acciones { width: 13.5rem; }
+    .pb-tabla-control input[type="text"], .pb-tabla-control select { width: 100%; }
+    .pb-tabla-control [data-pb-tono="rojo"] input { background: #f6c4c1; }
+    .pb-tabla-control [data-pb-tono="amarillo"] input { background: #ffec99; }
+    .pb-tabla-control [data-pb-tono="verde"] input { background: #bfe5c4; }
+    .pb-tabla-control [data-pb-tono="azul"] input { background: #bfd8f2; }
+    .pb-color { display: block; font-weight: 600; }
+    .pb-color[hidden] { display: none; }
+    .pb-acciones-fila { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .pb-acciones-fila button { font-size: 0.85rem; white-space: nowrap; }
+    .pb-ventana.pb-ventana-fecha { position: fixed; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(22rem, calc(100vw - 1rem)); max-height: calc(100vh - 1rem); overflow: auto; margin: 0; box-shadow: 0 4px 24px rgba(31, 41, 51, 0.35); }
+    .pb-ventana-fecha p { margin: 0.25rem 0; overflow-wrap: anywhere; }
+    [data-pb-pantalla="perspectivas"] .pe-mensaje { scroll-margin-bottom: 1rem; }
+    @media (min-width: 900px) {
+      .pb-caja-control { scroll-padding-left: 26.5rem; }
+      .pb-tabla-control [data-pb-columna="perspectiva"] { position: sticky; left: 0; z-index: 1; }
+      .pb-tabla-control [data-pb-columna="objetivo"] { position: sticky; left: 7rem; z-index: 1; }
+      .pb-tabla-control [data-pb-columna="indicador"] { left: 18rem; }
+      .pb-tabla-control thead [data-pb-columna="perspectiva"], .pb-tabla-control thead [data-pb-columna="objetivo"] { z-index: 3; }
+    }
+    /* PE, Parte B, undécimo bloque: fin del estilo. */
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #f5f7fa; line-height: 1.4; }
     header { background: #fff; border-bottom: 1px solid #d9e0e7; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -5513,6 +5551,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (activa === 4) cuerpo = conHojasB4PB(datos, cuerpo);
       if (activa === 5) cuerpo = pantallaMetas(datos, parElegidoPB);
       // PE, Parte B, décimo bloque: fin de las hojas de B4 y de la pantalla de B5.
+      // PE, Parte B, undécimo bloque: inicio de la pantalla de B6 (CD336 y CD339).
+      // Cualquier otra etapa que se dibuje es salir de B6, y con eso se descarta lo que el Control no guarda.
+      if (activa === 6) cuerpo = pantallaControl(datos, controlActualPB(datos));
+      else salirControlPB();
+      // PE, Parte B, undécimo bloque: fin de la pantalla de B6.
       return [recorridoPB(estadoEtapasPB({ datos: { PE: datos } }), activa), el('div', { clase: 'etapa-pe-cuerpo', 'data-pb-activa': activa }, [cuerpo])];
     }
 
@@ -5553,6 +5596,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Recibe 'A' o 'B' y cambia de pestaña. Al abrir la Parte B renueva las copias de texto y guarda si alguna cambió (CD313, CD316).
     function elegirPartePB(parte) {
       if ((parte !== 'A' && parte !== 'B') || parte === parteActivaPB) return;
+      // PE, Parte B, undécimo bloque: inicio de la salida del Control al cambiar de pestaña (CD339).
+      salirControlPB();
+      // PE, Parte B, undécimo bloque: fin de la salida del Control al cambiar de pestaña.
       parteActivaPB = parte;
       marcarPestanasPB();
       if (parte === 'B') {
@@ -5582,6 +5628,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const parteB = estado.datos.PE.parteB;
       if (parteB.perspectivas.length >= MAXIMO_PERSPECTIVAS_PB) {
         mostrarMensajePE(TEXTOS_VISTA_PB.maximoPerspectivas);
+        // PE, Parte B, undécimo bloque: inicio del aviso de B1 a la vista (CD344).
+        const aviso = seccionDe('PE').querySelector('.pe-mensaje');
+        if (aviso) asomarAvisoPB(aviso);
+        // PE, Parte B, undécimo bloque: fin del aviso de B1 a la vista.
         return;
       }
       const tomado = tomarId(parteB.siguienteId);
@@ -6660,6 +6710,502 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       }
     }
     // PE, Parte B, décimo bloque: fin de la Vista de las fichas, las metas y los avisos.
+
+    // PE, Parte B, undécimo bloque: inicio de la Vista del Control (Construction II, undécimo bloque; CD336 a CD343).
+    // La etapa B6: una fila por par, el período actual, lo que se escribe, el semáforo, "Guardar" con su fecha y los dos borrados. Como en las pantallas
+    // anteriores de la Parte B, lo que escribe el estudiante llega al DOM solo como texto o como valor, todo atributo empieza por data-pb- (salvo
+    // data-accion) y la Parte A solo se lee. Al escribir, elegir un período o guardar, las filas se pintan en su lugar; solo el filtro rehace la tabla. Lo que
+    // no se guarda vive solo en estas variables y nunca llega a la Persistencia (CD276, EB25).
+
+    // Los textos de B6. "No estableció el Periodo" y el borrado de datos son los del libro; los demás, redacción de Mtx (CD336, CD340, CD342, CD343).
+    const TEXTOS_CONTROL_PB = Object.freeze({
+      titulo: 'Control',
+      sinFrecuencia: 'Ningún indicador tiene esa frecuencia.',
+      sinPeriodo: 'No estableció el Periodo',
+      sinGrafico: 'El gráfico todavía no está disponible.',
+      fueraDeOrden: 'Los umbrales no están en orden. El color se calcula igual, pero revise la precaución, la meta y el ideal.',
+      faltanDatos: 'Faltan datos para el semáforo (precaución, meta o ideal). No se muestra ningún color.',
+      metasSinCumplir: 'Hay metas que no cumplen la línea base.',
+      borrarEscalas: 'BORRADO DE SEMÁFOROS\nSe vaciarán en pantalla la precaución, el ideal y el resultado de todas las filas. Lo guardado no se borra y vuelve al elegir otra vez el período. ¿Desea continuar?',
+      borrarTodo: 'BORRADO DE DATOS\nLA INFORMACION DE LOS INDICADORES SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN SER RECUPERADOS\n¿DESEA CONTINUAR CON LA ACCION?'
+    });
+    const NOMBRES_COLOR_PB = Object.freeze({ rojo: 'Rojo', amarillo: 'Amarillo', verde: 'Verde', azul: 'Azul' });
+    const COLUMNAS_CONTROL_PB = Object.freeze([
+      ['perspectiva', 'Perspectiva'], ['objetivo', 'Objetivo'], ['indicador', 'Indicador'], ['tipo', 'Tipo'], ['peligro', 'Peligro'], ['precaucion', 'Precaución'],
+      ['meta', 'Meta'], ['ideal', 'Ideal'], ['resultado', 'Resultado final'], ['actual', 'Período actual'], ['periodos', 'Períodos'], ['acciones', 'Acciones']
+    ].map((columna) => Object.freeze(columna)));
+
+    // El borrador de la única fila que se está editando: { objetivo, indicador, periodo, precaucion, ideal, resultado } o null (CD276, CD339).
+    let borradorControl = null;
+    // El filtro por frecuencia, que se conserva mientras la página está abierta (CD337).
+    let filtroControlPB = '';
+    // Lo que eligió el estudiante en "Periodo", { periodo, rige }, o null. rige es falso cuando ese número ya no vale para la pantalla (CD337).
+    let globalControlPB = null;
+    // Las filas que "Borrar escalas" dejó vacías, por su clave, hasta que se elige su período o se sale de B6 (CD342).
+    const vaciadasControlPB = new Set();
+    // El campo en edición, { clave, campo, valor, texto }: el número que tenía al entrar y lo último escrito (CD338).
+    let edicionControlPB = null;
+
+    // Recibe los identificadores de un par y devuelve su clave "objetivo:indicador", que llevan las filas y sus controles (CD336).
+    function claveControlPB(objetivo, indicador) {
+      return objetivo + ':' + indicador;
+    }
+
+    // Recibe una clave y devuelve { objetivo, indicador } (CD336).
+    function parDeControlPB(clave) {
+      const [objetivo, indicador] = String(clave).split(':').map(Number);
+      return { objetivo, indicador };
+    }
+
+    // Descarta lo escrito sin guardar (CD339).
+    function descartarBorradorControlPB() {
+      borradorControl = null;
+      edicionControlPB = null;
+    }
+
+    // Al salir de B6 por cualquier vía se descarta lo escrito, lo vaciado vuelve y "Periodo" queda vacío; el filtro se conserva (CD339, CD342, CD337).
+    function salirControlPB() {
+      descartarBorradorControlPB();
+      vaciadasControlPB.clear();
+      globalControlPB = null;
+    }
+
+    // Lo que muestra "Periodo" deja de regir cuando cambia algún período, se guarda o se borra (CD337).
+    function dejarDeRegirGlobalPB() {
+      if (globalControlPB !== null) globalControlPB = { periodo: globalControlPB.periodo, rige: false };
+    }
+
+    // Recibe datos.PE y devuelve lo que entrega armarControl con el filtro elegido (CD336, CD337).
+    function controlActualPB(datos) {
+      return MotorCalculo.armarControl(tableroPB(datos), objetoPE(objetoPE(datos).parteB).pares, filtroControlPB);
+    }
+
+    // Recibe una clave y devuelve la fila que se ve de ese par, o null (CD336).
+    function filaDeControlPB(clave) {
+      return filaDeParPB(controlActualPB(estado.datos.PE).filas, parDeControlPB(clave));
+    }
+
+    // Recibe una fila de armarControl y devuelve la precaución, el ideal y el resultado que se ven en ella, como número o null: los del borrador si es el
+    // suyo, nada si "Borrar escalas" la vació, y si no lo guardado en su período actual (CD338, CD339, CD342).
+    function valoresControlPB(fila) {
+      const clave = claveControlPB(fila.objetivo.id, fila.indicador.id);
+      if (borradorControl !== null && claveControlPB(borradorControl.objetivo, borradorControl.indicador) === clave && borradorControl.periodo === fila.actual) {
+        return { precaucion: borradorControl.precaucion, ideal: borradorControl.ideal, resultado: borradorControl.resultado };
+      }
+      const guardado = vaciadasControlPB.has(clave) ? [] : listaPE(fila.guardado);
+      return { precaucion: guardado[1] ?? null, ideal: guardado[2] ?? null, resultado: guardado[3] ?? null };
+    }
+
+    // Recibe la parteB y devuelve las posiciones de los pares con alguna meta que no cumple la línea base (CD340).
+    function sinCumplirControlPB(parteB) {
+      return new Set(Validador.listarAdvertencias('metas', parteB).advertencias.map((aviso) => aviso.indice));
+    }
+
+    // Recibe una lista de períodos, sus números, el elegido (o null) y si rige. Llena la lista con la opción vacía y los números. Si lo que muestra ya no
+    // rige, lo muestra con otra opción, oculta y no elegible, para que elegir ese mismo número produzca el evento (CD337).
+    function llenarPeriodosPB(lista, numeros, elegido, rige) {
+      const opciones = [el('option', { value: '', texto: '' })].concat(numeros.map((numero) => el('option', { value: numero, texto: String(numero) })));
+      if (!rige) {
+        const suplente = el('option', { value: 'rige', disabled: true, hidden: true, texto: elegido === null ? '' : String(elegido) });
+        opciones.splice(elegido === null ? 1 : numeros.indexOf(elegido) + 1, 0, suplente);
+      }
+      lista.replaceChildren(...opciones);
+      lista.value = rige ? (elegido === null ? '' : String(elegido)) : 'rige';
+    }
+
+    // Recibe la lista "Periodo" y lo que devuelve armarControl y la deja como corresponde.
+    function pintarGlobalPB(lista, control) {
+      llenarPeriodosPB(lista, control.global, globalControlPB === null ? null : globalControlPB.periodo, globalControlPB !== null && globalControlPB.rige);
+    }
+
+    // Recibe el nodo de una fila, su fila de armarControl y si tiene metas que no cumplen, y pinta lo que se deriva de lo que hay en pantalla: Peligro,
+    // meta, color con su nombre y avisos. No toca los campos (CD338, CD340).
+    function pintarDerivadosControlPB(nodo, fila, sinCumplir) {
+      const valores = valoresControlPB(fila);
+      const meta = listaPE(fila.guardado)[0] ?? null;
+      const dado = MotorCalculo.calcularColorMeta(fila.tipo, valores.precaucion, meta, valores.ideal, valores.resultado);
+      nodo.querySelector('[data-pb-peligro]').textContent = MotorCalculo.textoPeligro(fila.tipo, valores.precaucion);
+      nodo.querySelector('[data-pb-meta-control]').textContent = decimalDosCifras(meta);
+      nodo.querySelector('[data-pb-tono]').setAttribute('data-pb-tono', dado.color || '');
+      const color = nodo.querySelector('[data-pb-color]');
+      color.textContent = dado.color === null ? '' : NOMBRES_COLOR_PB[dado.color];
+      color.hidden = dado.color === null;
+      const avisos = [];
+      if (dado.fueraDeOrden) avisos.push(TEXTOS_CONTROL_PB.fueraDeOrden);
+      if (dado.datosFaltantes) avisos.push(TEXTOS_CONTROL_PB.faltanDatos);
+      if (sinCumplir) avisos.push(TEXTOS_CONTROL_PB.metasSinCumplir);
+      nodo.querySelector('[data-pb-avisos-fila]').replaceChildren(...avisos.map((texto) => el('p', { clase: 'pe-aviso', 'data-nivel': 'advertencia', texto })));
+    }
+
+    // Como pintarDerivadosControlPB, y además la lista del período actual y los tres campos, con dos decimales y editables solo con período (CD337, CD338).
+    function pintarFilaControlPB(nodo, fila, sinCumplir) {
+      const lista = nodo.querySelector('[data-pb-control]');
+      llenarPeriodosPB(lista, fila.opciones, fila.actual, fila.actual === null || !vaciadasControlPB.has(claveControlPB(fila.objetivo.id, fila.indicador.id)));
+      lista.disabled = fila.periodos === 0;
+      const valores = valoresControlPB(fila);
+      nodo.querySelectorAll('[data-pb-valor]').forEach((campo) => {
+        campo.value = decimalDosCifras(valores[campo.getAttribute('data-pb-valor')]);
+        campo.disabled = fila.actual === null;
+      });
+      pintarDerivadosControlPB(nodo, fila, sinCumplir);
+    }
+
+    // Recibe una fila de armarControl, las perspectivas y si tiene metas que no cumplen y devuelve su fila de la tabla ya pintada (CD336, CD343).
+    function nodoFilaControlPB(fila, perspectivas, sinCumplir) {
+      const clave = claveControlPB(fila.objetivo.id, fila.indicador.id);
+      const rotulo = fila.indicador.texto + ' (' + textoObjetivoPB(fila.objetivo) + ')';
+      const celda = (columna, hijos, propiedades) => el('td', Object.assign({ 'data-pb-columna': columna }, propiedades), hijos);
+      const texto = (columna, dado) => celda(columna, [el('span', { texto: dado })]);
+      const campo = (columna, nombre) => el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-pb-valor': columna, 'data-pb-par': clave,
+        'aria-label': nombre + ' de ' + rotulo });
+      const botones = [['verFichaPB', 'Ver ficha'], ['definirMetasPB', 'Definir metas'], ['guardarControlPB', 'Guardar'], ['graficarPB', 'Graficar']]
+        .map(([accion, nombre]) => el('button', { type: 'button', 'data-accion': accion, 'data-pb-par': clave, 'aria-label': nombre + ': ' + rotulo, texto: nombre }));
+      const nodo = el('tr', { 'data-pb-control-fila': clave }, [
+        texto('perspectiva', nombrePerspectivaPB(perspectivas, fila.perspectiva)),
+        texto('objetivo', textoObjetivoPB(fila.objetivo)),
+        texto('indicador', fila.indicador.texto),
+        texto('tipo', fila.tipo === 'decreciente' ? 'Decreciente' : 'Creciente'),
+        celda('peligro', [el('span', { 'data-pb-peligro': true }), el('div', { 'data-pb-avisos-fila': true })]),
+        celda('precaucion', [campo('precaucion', 'Precaución'), lugarAvisoPB('precaucion:' + clave)]),
+        celda('meta', [el('span', { 'data-pb-meta-control': true })]),
+        celda('ideal', [campo('ideal', 'Ideal'), lugarAvisoPB('ideal:' + clave)]),
+        celda('resultado', [campo('resultado', 'Resultado final'), el('span', { clase: 'pb-color', 'data-pb-color': true }), lugarAvisoPB('resultado:' + clave)],
+          { 'data-pb-tono': '' }),
+        celda('actual', [el('select', { 'data-pb-control': 'actual', 'data-pb-par': clave, 'aria-label': 'Período actual de ' + rotulo })]),
+        texto('periodos', String(fila.periodos)),
+        celda('acciones', [el('div', { clase: 'pb-acciones-fila' }, botones), lugarAvisoPB('fila:' + clave)])
+      ]);
+      pintarFilaControlPB(nodo, fila, sinCumplir);
+      return nodo;
+    }
+
+    // Recibe datos.PE y lo que devuelve armarControl y devuelve la tabla en su caja, o el texto de que el filtro no deja filas (CD336).
+    function tablaControlPB(datos, control) {
+      if (control.filas.length === 0) return el('p', { texto: TEXTOS_CONTROL_PB.sinFrecuencia });
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      const sinCumplir = sinCumplirControlPB(parteB);
+      const filas = control.filas.map((fila) => nodoFilaControlPB(fila, parteB.perspectivas,
+        sinCumplir.has(posicionParPB(parteB.pares, { objetivo: fila.objetivo.id, indicador: fila.indicador.id }))));
+      return el('div', { clase: 'pb-caja-control', 'data-pb-caja-control': true, role: 'group', 'aria-label': 'Filas del Control', tabindex: '0' }, [
+        el('table', { clase: 'pb-tabla-control' }, [
+          el('colgroup', {}, COLUMNAS_CONTROL_PB.map(([columna]) => el('col', { clase: 'pb-col-' + columna }))),
+          el('thead', {}, [el('tr', {}, COLUMNAS_CONTROL_PB.map(([columna, nombre]) => el('th', { scope: 'col', 'data-pb-columna': columna, texto: nombre })))]),
+          el('tbody', {}, filas)
+        ])
+      ]);
+    }
+
+    // B6. Recibe datos.PE y lo que devuelve armarControl y devuelve la pantalla: el título, las listas "Frecuencia" y "Periodo", los dos borrados, la
+    // tabla y el lugar de la ventana de fecha. Sin pares, solo el título y el texto que lo dice (CD336).
+    function pantallaControl(datos, control) {
+      const partes = [el('h3', { texto: TEXTOS_CONTROL_PB.titulo })];
+      if (control.comparar.length === 0) {
+        partes.push(el('p', { clase: 'pendiente', texto: TEXTOS_METAS_PB.sinPares }));
+      } else {
+        const frecuencia = listaMapaPB({ 'data-pb-control': 'frecuencia', 'aria-label': 'Frecuencia' }, '', control.frecuencias.map((nombre) => [nombre, nombre]));
+        frecuencia.value = filtroControlPB;
+        const periodo = el('select', { 'data-pb-control': 'periodo', 'aria-label': 'Periodo' });
+        pintarGlobalPB(periodo, control);
+        partes.push(el('div', { clase: 'pb-control-barra' }, [
+          campoMapaPB('Frecuencia', frecuencia),
+          campoMapaPB('Periodo', periodo),
+          el('button', { type: 'button', 'data-accion': 'borrarEscalasPB', texto: 'Borrar escalas' }),
+          el('button', { type: 'button', 'data-accion': 'borrarControlPB', texto: 'Borrar todo' })
+        ]));
+        partes.push(el('div', { 'data-pb-tabla-control': true }, [tablaControlPB(datos, control)]));
+        partes.push(el('div', { 'data-pb-ventana-fecha': true }));
+      }
+      return el('div', { clase: 'pe-pantalla', 'data-pb-pantalla': 'control' }, partes);
+    }
+
+    // Pinta en su lugar todas las filas que se ven, la lista "Periodo" y el recorrido, sin redibujar la tabla (CD338).
+    function refrescarControlPB() {
+      const parteB = estado.datos.PE.parteB;
+      const control = controlActualPB(estado.datos.PE);
+      const sinCumplir = sinCumplirControlPB(parteB);
+      control.filas.forEach((fila) => {
+        const par = { objetivo: fila.objetivo.id, indicador: fila.indicador.id };
+        const nodo = controlMapaPB('data-pb-control-fila', claveControlPB(par.objetivo, par.indicador));
+        if (nodo) pintarFilaControlPB(nodo, fila, sinCumplir.has(posicionParPB(parteB.pares, par)));
+      });
+      const periodo = controlMapaPB('data-pb-control', 'periodo');
+      if (periodo) pintarGlobalPB(periodo, control);
+      sincronizarRecorridoPB(seccionDe('PE'), estadoEtapasPB(estado));
+    }
+
+    // Recibe una clave y pinta solo lo derivado de esa fila, que no toca sus campos (CD338).
+    function repintarDerivadosControlPB(clave) {
+      const parteB = estado.datos.PE.parteB;
+      const fila = filaDeControlPB(clave);
+      const nodo = controlMapaPB('data-pb-control-fila', clave);
+      if (fila !== null && nodo) pintarDerivadosControlPB(nodo, fila, sinCumplirControlPB(parteB).has(posicionParPB(parteB.pares, parDeControlPB(clave))));
+    }
+
+    // Recibe la clave de la fila a la que pasa el borrador y devuelve a lo guardado la fila anterior, si era otra (CD339).
+    function soltarBorradorControlPB(clave) {
+      if (borradorControl === null) return;
+      const anterior = claveControlPB(borradorControl.objetivo, borradorControl.indicador);
+      if (anterior === clave) return;
+      borradorControl = null;
+      const fila = filaDeControlPB(anterior);
+      const nodo = controlMapaPB('data-pb-control-fila', anterior);
+      const parteB = estado.datos.PE.parteB;
+      if (fila !== null && nodo) pintarFilaControlPB(nodo, fila, sinCumplirControlPB(parteB).has(posicionParPB(parteB.pares, parDeControlPB(anterior))));
+    }
+
+    // Cierra la ventana de fecha sin guardar, si está abierta (CD341).
+    function cerrarFechaControlPB() {
+      const lugar = controlMapaPB('data-pb-ventana-fecha');
+      if (lugar) lugar.replaceChildren();
+    }
+
+    // Recibe el campo de una fila en cada pulsación. Lo que acepta el Validador entra al borrador y deja al día la fila; lo demás todavía no cambia nada.
+    // No redibuja ni guarda (CD338, CD339).
+    function escribirValorControlPB(campo) {
+      cerrarFechaControlPB();
+      const clave = campo.dataset.pbPar;
+      const nombre = campo.dataset.pbValor;
+      const fila = filaDeControlPB(clave);
+      if (fila === null || fila.actual === null) return;
+      if (edicionControlPB === null || edicionControlPB.clave !== clave || edicionControlPB.campo !== nombre) {
+        edicionControlPB = { clave, campo: nombre, valor: valoresControlPB(fila)[nombre], texto: '' };
+      }
+      edicionControlPB.texto = campo.value;
+      if (!Validador.validarEntrada('valorControl', campo.value).valido) return;
+      limpiarAvisoPB(nombre + ':' + clave);
+      soltarBorradorControlPB(clave);
+      borradorControl = Object.assign(parDeControlPB(clave), { periodo: fila.actual }, valoresControlPB(fila), { [nombre]: numeroPE(campo.value) });
+      repintarDerivadosControlPB(clave);
+    }
+
+    // Recibe el campo y un número o null y lo pone en el borrador de su fila, en el campo y en lo derivado (CD338).
+    function ponerValorControlPB(campo, valor) {
+      const clave = campo.dataset.pbPar;
+      if (borradorControl !== null && claveControlPB(borradorControl.objetivo, borradorControl.indicador) === clave) {
+        borradorControl = Object.assign({}, borradorControl, { [campo.dataset.pbValor]: valor });
+      }
+      campo.value = decimalDosCifras(valor);
+      repintarDerivadosControlPB(clave);
+    }
+
+    // Recibe un campo. Si lo último escrito es lo mismo que mostraba al entrar, vuelve el número que tenía, no el redondeado, y devuelve true (CD338).
+    function sinCambioControlPB(campo) {
+      const edicion = edicionControlPB;
+      if (edicion === null || edicion.clave !== campo.dataset.pbPar || edicion.campo !== campo.dataset.pbValor || edicion.texto !== decimalDosCifras(edicion.valor)) return false;
+      ponerValorControlPB(campo, edicion.valor);
+      return true;
+    }
+
+    // Recibe el campo al confirmar lo escrito. Lo no aceptado avisa junto al campo y repone el valor que tenía al entrar; lo aceptado queda con dos
+    // decimales. No quita avisos, para no mover los controles bajo el clic que saca del campo (CD338).
+    function salirValorControlPB(campo) {
+      const clave = campo.dataset.pbPar;
+      const nombre = campo.dataset.pbValor;
+      const fila = filaDeControlPB(clave);
+      if (fila === null || fila.actual === null) return;
+      const respuesta = Validador.validarEntrada('valorControl', campo.value);
+      const edicion = edicionControlPB;
+      if (!respuesta.valido) {
+        const mismo = edicion !== null && edicion.clave === clave && edicion.campo === nombre;
+        ponerValorControlPB(campo, mismo ? edicion.valor : valoresControlPB(fila)[nombre]);
+        avisarPB(nombre + ':' + clave, respuesta.mensaje);
+      } else if (!sinCambioControlPB(campo)) {
+        ponerValorControlPB(campo, valoresControlPB(fila)[nombre]);
+      }
+      edicionControlPB = null;
+    }
+
+    // Recibe el campo al perder el foco y termina su edición. Una edición que acaba como empezó no cambia el número (CD338).
+    function cerrarEdicionControlPB(campo) {
+      sinCambioControlPB(campo);
+      edicionControlPB = null;
+    }
+
+    // Recibe una frecuencia o un texto vacío. Descarta lo escrito y rehace las filas con armarControl; el filtro no se guarda (CD337, CD339).
+    function filtrarControlPB(valor) {
+      filtroControlPB = FRECUENCIAS_PB.includes(valor) ? valor : '';
+      descartarBorradorControlPB();
+      globalControlPB = null;
+      const control = controlActualPB(estado.datos.PE);
+      const lugar = controlMapaPB('data-pb-tabla-control');
+      if (lugar) lugar.replaceChildren(tablaControlPB(estado.datos.PE, control));
+      const periodo = controlMapaPB('data-pb-control', 'periodo');
+      if (periodo) pintarGlobalPB(periodo, control);
+    }
+
+    // Recibe lo elegido en "Periodo", un número o un texto vacío, y lo aplica a las filas que se ven, que vuelven a cargar lo guardado (CD337, CD308).
+    function elegirPeriodoGlobalPB(valor) {
+      const parteB = estado.datos.PE.parteB;
+      const periodo = valor === '' ? null : Number(valor);
+      const filas = controlActualPB(estado.datos.PE).filas.map((fila) => ({ objetivo: fila.objetivo.id, indicador: fila.indicador.id }));
+      descartarBorradorControlPB();
+      const cambio = MotorCalculo.resolverPeriodoActual(parteB.pares, 'global', { periodo, filas });
+      if (cambio.pares !== null) {
+        guardarParteBPB(Object.assign({}, parteB, { pares: cambio.pares }));
+        filas.forEach((par) => vaciadasControlPB.delete(claveControlPB(par.objetivo, par.indicador)));
+      }
+      globalControlPB = { periodo, rige: true };
+      refrescarControlPB();
+    }
+
+    // Recibe la clave de una fila y lo elegido en su lista, lo guarda como período actual y muestra lo guardado de ese período (CD337, BS.37).
+    function elegirPeriodoFilaPB(clave, valor) {
+      const parteB = estado.datos.PE.parteB;
+      descartarBorradorControlPB();
+      const cambio = MotorCalculo.resolverPeriodoActual(parteB.pares, 'elegir', Object.assign(parDeControlPB(clave), { periodo: valor === '' ? null : Number(valor) }));
+      if (cambio.pares !== null) {
+        guardarParteBPB(Object.assign({}, parteB, { pares: cambio.pares }));
+        vaciadasControlPB.delete(clave);
+      }
+      dejarDeRegirGlobalPB();
+      refrescarControlPB();
+    }
+
+    // Recibe una lista del Control, cierra la ventana y los avisos y aplica lo elegido (CD337, CD341).
+    function elegirControlPB(lista) {
+      cerrarFechaControlPB();
+      mostrarMensajeMapaPB('', '');
+      const cual = lista.dataset.pbControl;
+      if (cual === 'frecuencia') filtrarControlPB(lista.value);
+      else if (cual === 'periodo') elegirPeriodoGlobalPB(lista.value);
+      else if (cual === 'actual') elegirPeriodoFilaPB(lista.dataset.pbPar, lista.value);
+    }
+
+    // Recibe la clave de una fila y da el foco a su botón "Guardar", sin mover el desplazamiento de la tabla (CD341).
+    function enfocarGuardarPB(clave) {
+      const boton = Array.from(seccionDe('PE').querySelectorAll('[data-pb-par]'))
+        .find((nodo) => nodo.getAttribute('data-accion') === 'guardarControlPB' && nodo.getAttribute('data-pb-par') === clave);
+      if (boton && typeof boton.focus === 'function') boton.focus({ preventScroll: true });
+    }
+
+    // "Guardar" de una fila: el borrador pasa a ella. Sin período actual solo avisa; con él abre la ventana de fecha, que propone la guardada del
+    // período o la de hoy. No guarda nada todavía (CD341, CD339, BS.47, BS.48).
+    function abrirFechaControlPB(clave) {
+      const fila = filaDeControlPB(clave);
+      if (fila === null) return;
+      soltarBorradorControlPB(clave);
+      if (fila.actual === null) {
+        avisarPB('fila:' + clave, TEXTOS_CONTROL_PB.sinPeriodo);
+        return;
+      }
+      const lugar = controlMapaPB('data-pb-ventana-fecha');
+      if (!lugar) return;
+      const guardada = textoRecibidoPB(listaPE(fila.guardado)[4]);
+      const titulo = 'Fecha del período ' + fila.actual;
+      const campo = el('input', { type: 'text', autocomplete: 'off', 'data-pb-fecha-campo': true, placeholder: 'dd/mm/aaaa', 'aria-label': titulo + ' (dd/mm/aaaa)' });
+      campo.value = fechaPantallaPB(guardada !== '' ? guardada : fechaDeHoy());
+      const botones = [['aceptarFechaPB', 'Aceptar'], ['cancelarFechaPB', 'Cancelar']].map(([accion, texto]) => el('button', { type: 'button', 'data-accion': accion, texto }));
+      lugar.replaceChildren(el('div', { clase: 'pb-ventana pb-ventana-fecha', role: 'dialog', 'aria-label': titulo, 'data-pb-panel-fecha': true, 'data-pb-par': clave,
+        'data-pb-periodo-fecha': fila.actual }, [
+        el('h4', { texto: titulo }),
+        el('p', { texto: 'Indicador: ' + fila.indicador.texto }),
+        el('p', { texto: 'Objetivo: ' + textoObjetivoPB(fila.objetivo) }),
+        el('div', { clase: 'pb-ventana-campos' }, [campoMapaPB('Fecha', campo)].concat(botones)),
+        lugarAvisoPB('fecha')
+      ]));
+      if (typeof campo.focus === 'function') campo.focus();
+    }
+
+    // "Aceptar" de la ventana: un rechazo del Validador avisa dentro y la deja abierta. Si pasa, guarda lo que devuelve resolverPeriodos con los tres
+    // números de la pantalla, pinta las filas en su lugar y devuelve el foco a "Guardar" (CD341, BS.46, BS.48).
+    function aceptarFechaPB() {
+      const panel = controlMapaPB('data-pb-panel-fecha');
+      if (!panel) return;
+      const clave = panel.dataset.pbPar;
+      const escrita = valorMapaPB('data-pb-fecha-campo');
+      const respuesta = Validador.validarEntrada('fechaControl', escrita);
+      if (!respuesta.valido) {
+        avisarPB('fecha', respuesta.mensaje);
+        return;
+      }
+      const fila = filaDeControlPB(clave);
+      const periodo = Number(panel.dataset.pbPeriodoFecha);
+      if (fila === null || fila.actual !== periodo) return;
+      const parteB = estado.datos.PE.parteB;
+      const datos = Object.assign(parDeControlPB(clave), { periodo }, valoresControlPB(fila), { fecha: fechaEscritaAIsoPB(escrita) });
+      const cambio = MotorCalculo.resolverPeriodos(parteB.pares, 'guardar', datos);
+      if (cambio.pares === null) return;
+      descartarBorradorControlPB();
+      vaciadasControlPB.delete(clave);
+      guardarParteBPB(Object.assign({}, parteB, { pares: cambio.pares }));
+      cerrarFechaControlPB();
+      dejarDeRegirGlobalPB();
+      refrescarControlPB();
+      enfocarGuardarPB(clave);
+    }
+
+    // "Cancelar" de la ventana: la cierra sin guardar y deja lo escrito (CD341).
+    function cancelarFechaPB() {
+      const panel = controlMapaPB('data-pb-panel-fecha');
+      if (!panel) return;
+      cerrarFechaControlPB();
+      enfocarGuardarPB(panel.dataset.pbPar);
+    }
+
+    // "Borrar escalas": sin ninguna fila con período actual no hace nada. Si se confirma, vacía en pantalla todas las filas, también las que el filtro
+    // no muestra, sin guardar nada (CD342, BS.50).
+    function borrarEscalasPB() {
+      const filas = filasMetasPB(estado.datos.PE);
+      if (!filas.some((fila) => fila.actual !== null) || !confirmarAccion(TEXTOS_CONTROL_PB.borrarEscalas)) return;
+      descartarBorradorControlPB();
+      filas.forEach((fila) => vaciadasControlPB.add(claveControlPB(fila.objetivo.id, fila.indicador.id)));
+      dejarDeRegirGlobalPB();
+      refrescarControlPB();
+    }
+
+    // "Borrar todo": sin datos ni períodos actuales no pregunta. Si se confirma, guarda lo que devuelve resolverPeriodos, que alcanza a todos los pares,
+    // también a los que hoy no se ven (CD342, BS.51, EB21).
+    function borrarControlPB() {
+      const parteB = estado.datos.PE.parteB;
+      const cambio = MotorCalculo.resolverPeriodos(parteB.pares, 'borrarTodo');
+      if (cambio.pares === null) return;
+      const hayActual = parteB.pares.some((par) => Number.isInteger(objetoPE(par).actual));
+      if ((cambio.descartado.valores === 0 && !hayActual) || !confirmarAccion(TEXTOS_CONTROL_PB.borrarTodo)) return;
+      descartarBorradorControlPB();
+      vaciadasControlPB.clear();
+      guardarParteBPB(Object.assign({}, parteB, { pares: cambio.pares }));
+      dejarDeRegirGlobalPB();
+      refrescarControlPB();
+    }
+
+    // "Ver ficha" y "Definir metas": abren la ficha del indicador o las metas del par y guardan la etapa como al elegirla en el recorrido (CD343).
+    function abrirDesdeControlPB(accion, clave) {
+      const par = parDeControlPB(clave);
+      if (accion === 'verFichaPB') {
+        hojaB4PB = 'indicador';
+        elegidoFichaPB.indicador = par.indicador;
+        elegirEtapaPB(4);
+      } else {
+        parElegidoPB = par;
+        elegirEtapaPB(5);
+      }
+    }
+
+    // "Graficar": sin períodos avisa; con ellos dice que el gráfico todavía no está disponible (CD343; el segundo texto es provisional).
+    function graficarPB(clave) {
+      const fila = filaDeControlPB(clave);
+      if (fila !== null) avisarPB('fila:' + clave, fila.periodos === 0 ? TEXTOS_CONTROL_PB.sinPeriodo : TEXTOS_CONTROL_PB.sinGrafico);
+    }
+
+    // Recibe la acción de un botón del Control y sus atributos y la ejecuta. Las que no son de la ventana la cierran sin guardar (CD341).
+    function ejecutarAccionControlPB(accion, datos) {
+      if (accion === 'aceptarFechaPB') {
+        aceptarFechaPB();
+        return;
+      }
+      if (accion === 'cancelarFechaPB') {
+        cancelarFechaPB();
+        return;
+      }
+      cerrarFechaControlPB();
+      mostrarMensajeMapaPB('', '');
+      if (accion === 'guardarControlPB') abrirFechaControlPB(datos.pbPar);
+      else if (accion === 'graficarPB') graficarPB(datos.pbPar);
+      else if (accion === 'borrarEscalasPB') borrarEscalasPB();
+      else if (accion === 'borrarControlPB') borrarControlPB();
+      else if (accion === 'verFichaPB' || accion === 'definirMetasPB') abrirDesdeControlPB(accion, datos.pbPar);
+    }
+    // PE, Parte B, undécimo bloque: fin de la Vista del Control.
 
     function el(etiqueta, propiedades, hijos) {
       const nodo = document.createElement(etiqueta);
@@ -7987,6 +8533,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // PE, Parte B, séptimo bloque: inicio del regreso a la Parte A (CD313).
       if (matriz === 'PE' && estado.matrizActiva !== 'PE') regresarParteAPB();
       // PE, Parte B, séptimo bloque: fin del regreso a la Parte A.
+      // PE, Parte B, undécimo bloque: inicio de la salida del Control al cambiar de módulo (CD339).
+      if (matriz !== 'PE') salirControlPB();
+      // PE, Parte B, undécimo bloque: fin de la salida del Control al cambiar de módulo.
       estado.matrizActiva = matriz;
       MATRICES.forEach((sigla) => { seccionDe(sigla).hidden = sigla !== matriz; });
       document.querySelectorAll('#navegacion [data-matriz]').forEach((boton) => {
@@ -12375,6 +12924,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       despacharEvento(evento) {
         const objetivo = evento.target;
         if (!objetivo || !objetivo.closest) return;
+        // PE, Parte B, undécimo bloque: inicio de la salida de un campo del Control (CD338).
+        if (evento.type === 'focusout' && objetivo.dataset && objetivo.dataset.pbValor !== undefined) {
+          cerrarEdicionControlPB(objetivo);
+          return;
+        }
+        // PE, Parte B, undécimo bloque: fin de la salida de un campo del Control.
         if (evento.type === 'focusout') {
           restaurarFechaAvancePI(objetivo);
           return;
@@ -12416,6 +12971,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             return;
           }
           // PE, Parte B, décimo bloque: fin de los campos de las fichas y de las metas.
+          // PE, Parte B, undécimo bloque: inicio de los campos del Control (CD337 y CD338).
+          if (objetivo.dataset.pbValor !== undefined) {
+            if (evento.type === 'input') escribirValorControlPB(objetivo);
+            else salirValorControlPB(objetivo);
+            return;
+          }
+          if (objetivo.dataset.pbControl !== undefined) {
+            if (evento.type === 'change') elegirControlPB(objetivo);
+            return;
+          }
+          // PE, Parte B, undécimo bloque: fin de los campos del Control.
           if (evento.type === 'change' && objetivo.dataset.fichaLista) {
             elegirFichaPI(objetivo.dataset.fichaLista, objetivo.value);
             return;
@@ -12565,6 +13131,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             ejecutarAccionFichasPB(boton.dataset.accion, boton.dataset);
             break;
           // PE, Parte B, décimo bloque: fin de las acciones de las fichas y de las metas.
+          // PE, Parte B, undécimo bloque: inicio de las acciones del Control (CD341 a CD343).
+          case 'verFichaPB':
+          case 'definirMetasPB':
+          case 'guardarControlPB':
+          case 'graficarPB':
+          case 'borrarEscalasPB':
+          case 'borrarControlPB':
+          case 'aceptarFechaPB':
+          case 'cancelarFechaPB':
+            ejecutarAccionControlPB(boton.dataset.accion, boton.dataset);
+            break;
+          // PE, Parte B, undécimo bloque: fin de las acciones del Control.
           case 'navegar':
             mostrarMatriz(boton.dataset.matriz);
             break;

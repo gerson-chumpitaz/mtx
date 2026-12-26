@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código); Módulo 5, Parte B, Control: pruebas X.325 a X.346 (las filas, los períodos, el semáforo, Guardar, los borrados, el borrador, el aviso de B1 y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -19684,9 +19684,32 @@ function sinBloque10PB(texto) {
   ].forEach(([nuevo, viejo]) => { t = t.split(nuevo).join(viejo); });
   return t;
 }
+// Quita de index.html lo que insertó el undécimo bloque de la Construction II de la Parte B: sus nueve fragmentos, cada uno de líneas completas entre su comentario de apertura y
+// su cierre (la región de la Vista, con su línea en blanco). El bloque no cambió ninguna línea existente (CD345). Es una declaración de función y todas sus cadenas están
+// dentro de su cuerpo, como las anteriores.
+function sinBloque11PB(texto) {
+  let t = texto;
+  [
+    ['    /* PE, Parte B, undécimo bloque: inicio del estilo del Control (CD336 a CD344). */', '    /* PE, Parte B, undécimo bloque: fin del estilo. */', 1],
+    ['      // PE, Parte B, undécimo bloque: inicio de la pantalla de B6 (CD336 y CD339).', '      // PE, Parte B, undécimo bloque: fin de la pantalla de B6.', 1],
+    ['      // PE, Parte B, undécimo bloque: inicio de la salida del Control al cambiar de pestaña (CD339).', '      // PE, Parte B, undécimo bloque: fin de la salida del Control al cambiar de pestaña.', 1],
+    ['        // PE, Parte B, undécimo bloque: inicio del aviso de B1 a la vista (CD344).', '        // PE, Parte B, undécimo bloque: fin del aviso de B1 a la vista.', 1],
+    ['    // PE, Parte B, undécimo bloque: inicio de la Vista del Control (Construction II, undécimo bloque; CD336 a CD343).', '    // PE, Parte B, undécimo bloque: fin de la Vista del Control.', 2],
+    ['      // PE, Parte B, undécimo bloque: inicio de la salida del Control al cambiar de módulo (CD339).', '      // PE, Parte B, undécimo bloque: fin de la salida del Control al cambiar de módulo.', 1],
+    ['        // PE, Parte B, undécimo bloque: inicio de la salida de un campo del Control (CD338).', '        // PE, Parte B, undécimo bloque: fin de la salida de un campo del Control.', 1],
+    ['          // PE, Parte B, undécimo bloque: inicio de los campos del Control (CD337 y CD338).', '          // PE, Parte B, undécimo bloque: fin de los campos del Control.', 1],
+    ['          // PE, Parte B, undécimo bloque: inicio de las acciones del Control (CD341 a CD343).', '          // PE, Parte B, undécimo bloque: fin de las acciones del Control.', 1]
+  ].forEach(([apertura, cierre, saltos]) => {
+    const ini = t.indexOf(apertura + '\n');
+    const fin = t.indexOf(cierre + '\n', ini);
+    if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + saltos);
+  });
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 11) t = sinBloque11PB(t);
   if (n < 10) t = sinBloque10PB(t);
   if (n < 9) t = sinBloque9PB(t);
   if (n < 8) t = sinBloque8PB(t);
@@ -23159,7 +23182,7 @@ prueba('X.271', 'Las dos pestañas de PE y el recorrido de B1 a B6: textos, marc
   m.etapa(3);
   exactoPI(esperar, [m.pb().etapaActiva, m.pa().etapaActiva, m.almacenado().datos.PE.parteB.etapaActiva], [3, 2, 3], 'elegir B3 guarda su etapa y no la de la A');
   exactoPI(esperar, recorridoBPB7(m).map((e) => e.marca), [false, false, true, false, false, false], 'la marca pasa a B3');
-  [6].forEach((n) => {
+  [].forEach((n) => {
     m.etapa(n);
     esperar(m.texto().includes('Esta etapa todavía no tiene pantalla en esta versión.'), 'B' + n + ' no tiene pantalla');
   });
@@ -23677,7 +23700,7 @@ const enMapaPB8 = (parteA, parteB) => {
   return m;
 };
 
-prueba('X.282', 'B3 muestra en orden el título, los formularios, los botones, el dibujo y la lectura, con sus avisos y notas; B6 sigue sin pantalla (CD318)', (esperar) => {
+prueba('X.282', 'B3 muestra en orden el título, los formularios, los botones, el dibujo y la lectura, con sus avisos y notas (CD318)', (esperar) => {
   const m = enMapaPB8(parteAPB7(), bs8PB8());
   const orden = arbolPB7(m.form());
   const pantalla = orden.find((n) => n.atributos['data-pb-pantalla'] === 'mapa');
@@ -23722,7 +23745,7 @@ prueba('X.282', 'B3 muestra en orden el título, los formularios, los botones, e
   esperar(todoTexto.includes('Final 1') && !todoTexto.includes('Final 71') && muchos.texto().includes(NOTA_UNA_OCULTA_PB8), 'el final 71 no aparece en el mapa');
   exactoPI(esperar, cajasPB8(muchos.form()).map((c) => c.caja), ['objetivo:100'], 'solo la caja del primero');
 
-  [6].forEach((n) => {
+  [].forEach((n) => {
     m.etapa(n);
     esperar(m.texto().includes('Esta etapa todavía no tiene pantalla en esta versión.') && m.uno('data-pb-lectura') === undefined, 'B' + n + ' sigue sin pantalla');
   });
@@ -25403,6 +25426,727 @@ prueba('X.324', 'Anclas del código: solo el décimo bloque sobre el index.html 
   const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
   esperar(nuevas.includes('pantallaMetas') && nuevas.includes('formularioFicha') && nuevas.every((nombre) => nombre.endsWith('PB') || nombre === 'pantallaMetas' || nombre === 'formularioFicha'), 'los nombres nuevos son de CD273 o terminan en PB: ' + nuevas.join());
   esperar(html.indexOf(MARCAS_PB10[1][1]) < html.indexOf('    function el(') && html.indexOf(MARCAS_PB10[1][0]) > html.indexOf('    // PE, Parte B, noveno bloque: fin de la Vista del tablero.'), 'la región de la Vista en su lugar');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, undécimo bloque: Control (pruebas X.325 a X.346). Los valores esperados se transcriben de BS.36 a BS.53, de las reglas EB13 y EB16 a
+// EB22 y de CD336 a CD345 de VUP.md. Las pantallas se manejan con Vista.despacharEvento y se comprueba lo dibujado y lo guardado.
+// ---------------------------------------------------------------------------
+const ESCALAS_PB11 = 'BORRADO DE SEMÁFOROS\nSe vaciarán en pantalla la precaución, el ideal y el resultado de todas las filas. Lo guardado no se borra y vuelve al elegir otra vez el período. ¿Desea continuar?';
+const BORRAR_DATOS_PB11 = 'BORRADO DE DATOS\nLA INFORMACION DE LOS INDICADORES SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN SER RECUPERADOS\n¿DESEA CONTINUAR CON LA ACCION?';
+const SIN_PERIODO_PB11 = 'No estableció el Periodo';
+const SIN_GRAFICO_PB11 = 'El gráfico todavía no está disponible.';
+const SIN_FRECUENCIA_PB11 = 'Ningún indicador tiene esa frecuencia.';
+const FUERA_DE_ORDEN_PB11 = 'Los umbrales no están en orden. El color se calcula igual, pero revise la precaución, la meta y el ideal.';
+const FALTAN_DATOS_PB11 = 'Faltan datos para el semáforo (precaución, meta o ideal). No se muestra ningún color.';
+const METAS_SIN_CUMPLIR_PB11 = 'Hay metas que no cumplen la línea base.';
+const FECHA_NO_VALIDA_PB11 = 'Escriba una fecha real entre 01/01/1900 y 31/12/2100.';
+const COLUMNAS_PB11 = ['Perspectiva', 'Objetivo', 'Indicador', 'Tipo', 'Peligro', 'Precaución', 'Meta', 'Ideal', 'Resultado final', 'Período actual', 'Períodos', 'Acciones'];
+// Las cuatro filas del estado base H2, por identificadores de objetivo e indicador: Satisfacción, Reclamos, Participación y Liquidez.
+const S_PB11 = '14:7';
+const R_PB11 = '14:10';
+const P_PB11 = '13:11';
+const L_PB11 = '16:14';
+const FILAS_PB11 = [S_PB11, R_PB11, P_PB11, L_PB11];
+const VACIA_PB11 = ['', '', '', '', '', ''];
+
+const enB6PB11 = (parteB, parteA) => {
+  const m = montarPB7(parteA || parteAPB7(), parteB);
+  m.abrirB(6);
+  return m;
+};
+const listaPB11 = (m, cual, par) => {
+  emularPB8(m);
+  return m.todos('data-pb-control').find((n) => n.atributos['data-pb-control'] === cual && (par === undefined || n.atributos['data-pb-par'] === par));
+};
+// Lo que la lista muestra elegido: su texto y si es una opción que se ofrece.
+const mostradaPB11 = (lista) => {
+  const opcion = hijosPB7(lista).find((o) => o.atributos.value === lista.value);
+  return opcion ? [opcion.textContent, opcion.atributos.disabled === undefined] : null;
+};
+const ofrecidasPB11 = (lista) => hijosPB7(lista).filter((o) => o.atributos.disabled === undefined).map((o) => o.textContent);
+// Como en un navegador, elegir la opción que ya se muestra no produce ningún evento. Devuelve si hubo evento.
+const elegirPB11 = (m, lista, texto) => {
+  if (!lista) throw new Error('falta la lista');
+  if (lista.disabled) throw new Error('la lista está deshabilitada');
+  const opcion = hijosPB7(lista).find((o) => o.textContent === texto && o.atributos.disabled === undefined);
+  if (!opcion) throw new Error('falta la opción ' + texto);
+  if (lista.value === opcion.atributos.value) return false;
+  cambiarPB8(m, lista, opcion.atributos.value);
+  return true;
+};
+const frecuenciaPB11 = (m, texto) => elegirPB11(m, listaPB11(m, 'frecuencia'), texto);
+const globalPB11 = (m, texto) => elegirPB11(m, listaPB11(m, 'periodo'), texto);
+const periodoActualPB11 = (m, par, texto) => elegirPB11(m, listaPB11(m, 'actual', par), texto);
+const filasPB11 = (m) => m.todos('data-pb-control-fila').map((f) => f.atributos['data-pb-control-fila']);
+const filaPB11 = (m, par) => m.todos('data-pb-control-fila').find((f) => f.atributos['data-pb-control-fila'] === par);
+const celdaPB11 = (m, par, columna) => filaPB11(m, par).querySelectorAll('[data-pb-columna]').find((c) => c.atributos['data-pb-columna'] === columna);
+const textoCeldaPB11 = (m, par, columna) => textoPB7(celdaPB11(m, par, columna));
+const campoPB11 = (m, par, campo) => {
+  emularPB8(m);
+  return filaPB11(m, par).querySelectorAll('[data-pb-valor]').find((c) => c.atributos['data-pb-valor'] === campo);
+};
+const valoresPB11 = (m, par) => ['precaucion', 'ideal', 'resultado'].map((campo) => campoPB11(m, par, campo).value);
+const inactivosPB11 = (m, par) => ['precaucion', 'ideal', 'resultado'].map((campo) => campoPB11(m, par, campo).disabled);
+const peligroPB11 = (m, par) => filaPB11(m, par).querySelector('[data-pb-peligro]').textContent;
+const metaVistaPB11 = (m, par) => filaPB11(m, par).querySelector('[data-pb-meta-control]').textContent;
+const colorPB11 = (m, par) => textoPB7(filaPB11(m, par).querySelector('[data-pb-color]'));
+const avisosFilaPB11 = (m, par) => filaPB11(m, par).querySelector('[data-pb-avisos-fila]').hijos.map((n) => n.textContent);
+// Lo que muestra la fila: Peligro, precaución, meta, ideal, resultado y nombre del color.
+const vistaPB11 = (m, par) => {
+  const v = valoresPB11(m, par);
+  return [peligroPB11(m, par), v[0], metaVistaPB11(m, par), v[1], v[2], colorPB11(m, par)];
+};
+// Una pulsación por cada texto, sin salir del campo.
+const teclearValorPB11 = (m, par, campo, texto) => teclearPB10(m, campoPB11(m, par, campo), texto, 'input');
+// Escribe en un campo y sale de él con los eventos en el orden del navegador: input por cada pulsación, change si el texto cambió y focusout.
+const escribirValorPB11 = (m, par, campo, ...textos) => {
+  const nodo = campoPB11(m, par, campo);
+  if (nodo.disabled) throw new Error('el campo está deshabilitado');
+  const antes = nodo.value;
+  textos.forEach((texto) => teclearPB10(m, nodo, texto, 'input'));
+  if (nodo.value !== antes) teclearPB10(m, nodo, nodo.value, 'change');
+  teclearPB10(m, nodo, nodo.value, 'focusout');
+};
+const llenarFilaPB11 = (m, par, precaucion, ideal, resultado) => {
+  escribirValorPB11(m, par, 'precaucion', precaucion);
+  escribirValorPB11(m, par, 'ideal', ideal);
+  escribirValorPB11(m, par, 'resultado', resultado);
+};
+const accionPB11 = (m, accion, par) => pulsarPB8(m, accion, par === undefined ? undefined : { 'data-pb-par': par });
+const ventanasPB11 = (m) => m.todos('data-pb-panel-fecha');
+const fechaCampoPB11 = (m) => {
+  emularPB8(m);
+  return m.uno('data-pb-fecha-campo');
+};
+const aceptarFechaPB11 = (m, fecha) => {
+  if (fecha !== undefined) fechaCampoPB11(m).value = fecha;
+  accionPB11(m, 'aceptarFechaPB');
+};
+const guardarPB11 = (m, par) => accionPB11(m, 'guardarControlPB', par);
+const guardarConFechaPB11 = (m, par, fecha) => {
+  guardarPB11(m, par);
+  aceptarFechaPB11(m, fecha);
+};
+const parGuardadoPB11 = (m, par) => m.pb().pares.find((p) => p.objetivo + ':' + p.indicador === par);
+const actualesPB11 = (m) => m.pb().pares.map((par) => par.actual);
+const estadoB6PB11 = (m) => recorridoBPB7(m)[5].estado;
+// Un solo aviso a la vista, con ese texto y dentro del nodo dado.
+const avisoEnPB11 = (esperar, m, nodo, texto, detalle) => {
+  exactoPI(esperar, avisosPB10(m), [[texto]], detalle + ': el aviso');
+  esperar(alertasPB10(m).every((aviso) => arbolPB7(nodo).includes(aviso)), detalle + ': junto a su control');
+};
+const conLiquidezPB11 = (ficha, periodos) => {
+  const parteB = m4PB10();
+  parteB.indicadores[3].ficha = fichaIndicadorPB7(ficha);
+  parteB.pares[3] = parPB7(16, 14, periodos);
+  return parteB;
+};
+
+prueba('X.325', 'BS.36: el Control muestra el título, las listas, los botones y una fila por par con sus columnas, vacías sin período (CD336)', (esperar) => {
+  const m = enB6PB11(m4PB10());
+  const nodos = arbolPB7(m.form());
+  const lugar = (filtro) => nodos.findIndex(filtro);
+  const orden = [lugar((n) => n.etiqueta === 'h3' && n.textContent === 'Control'), lugar((n) => n.atributos['data-pb-control'] === 'frecuencia'),
+    lugar((n) => n.atributos['data-pb-control'] === 'periodo'), lugar((n) => n.atributos['data-accion'] === 'borrarEscalasPB'),
+    lugar((n) => n.atributos['data-accion'] === 'borrarControlPB'), lugar((n) => n.etiqueta === 'table')];
+  esperar(orden.every((p, i) => p >= 0 && (i === 0 || p > orden[i - 1])), 'el orden de arriba abajo: ' + orden.join());
+  exactoPI(esperar, [m.botones('borrarEscalasPB')[0].textContent, m.botones('borrarControlPB')[0].textContent], ['Borrar escalas', 'Borrar todo'], 'los dos botones');
+  exactoPI(esperar, nodos.filter((n) => n.etiqueta === 'th' && n.atributos.scope === 'col').map((n) => n.textContent), COLUMNAS_PB11, 'las columnas');
+  exactoPI(esperar, filasPB11(m), FILAS_PB11, 'cuatro filas en su orden');
+  exactoPI(esperar, FILAS_PB11.map((par) => ['perspectiva', 'objetivo', 'indicador', 'tipo', 'periodos'].map((c) => textoCeldaPB11(m, par, c))), [
+    ['Clientes', O2_PB10, 'Satisfacción de clientes', 'Creciente', '3'], ['Clientes', O2_PB10, 'Reclamos por mes', 'Decreciente', '3'],
+    ['Financiera', O1_PB10, 'Participación de mercado', 'Creciente', '1'], ['Financiera', O3_PB10, 'Índice de liquidez', 'Creciente', '0']
+  ], 'los valores de cada fila');
+  FILAS_PB11.forEach((par) => exactoPI(esperar, [vistaPB11(m, par), mostradaPB11(listaPB11(m, 'actual', par))[0], inactivosPB11(m, par), avisosFilaPB11(m, par)],
+    [VACIA_PB11, '', [true, true, true], []], par + ': sin período, vacía y sin edición'));
+  const botones = celdaPB11(m, S_PB11, 'acciones').querySelectorAll('[data-accion]');
+  exactoPI(esperar, botones.map((b) => [b.atributos['data-accion'], b.textContent]),
+    [['verFichaPB', 'Ver ficha'], ['definirMetasPB', 'Definir metas'], ['guardarControlPB', 'Guardar'], ['graficarPB', 'Graficar']], 'las cuatro acciones');
+  esperar(botones.length === 4 && botones.every((b) => b.etiqueta === 'button' && b.atributos.type === 'button' && (b.atributos['aria-label'] || '').includes('Satisfacción de clientes') && b.atributos['aria-label'].includes(O2_PB10)),
+    'cada botón nombra el indicador y el objetivo');
+  const controles = nodos.filter((n) => n.etiqueta === 'select' || n.etiqueta === 'input');
+  esperar(controles.length === 2 + 4 * 4 && controles.every((n) => (n.atributos['aria-label'] || '') !== ''), 'cada lista y cada campo tiene etiqueta: ' + controles.length);
+  const conE = m4PB10();
+  conLineaEPB9(conE);
+  exactoPI(esperar, filasPB11(enB6PB11(conE)), FILAS_PB11, 'la línea E no agrega fila');
+  const sinLineas = m4PB10();
+  sinLineas.lineas = [];
+  const vacio = enB6PB11(sinLineas);
+  esperar(vacio.texto().includes(SIN_PARES_PB10) && filasPB11(vacio).length === 0, 'sin líneas dice que no hay indicadores');
+  frecuenciaPB11(m, 'ANUAL');
+  exactoPI(esperar, [filasPB11(m), m.texto().includes(SIN_FRECUENCIA_PB11), m.todos('data-pb-control').length, m.botones('borrarEscalasPB').length, m.botones('borrarControlPB').length],
+    [[], true, 2, 1, 1], 'el filtro sin filas deja las listas y los botones');
+});
+
+prueba('X.326', '"Ver ficha", "Definir metas" y "Graficar" de una fila (CD343)', (esperar) => {
+  const m = enB6PB11(s5PB10());
+  accionPB11(m, 'verFichaPB', R_PB11);
+  exactoPI(esperar, [m.pb().etapaActiva, m.almacenado().datos.PE.parteB.etapaActiva, hojasPB10(m).map((h) => h[1])], [4, 4, ['false', 'false', 'true', 'false']], 'abre la ficha del indicador en B4');
+  exactoPI(esperar, [mostradaPB11(selectorPB10(m, 'indicador'))[0], campoFichaPB10(m, 'unidad').value], ['Reclamos por mes', 'reclamos'], 'con ese indicador');
+  m.etapa(6);
+  accionPB11(m, 'definirMetasPB', S_PB11);
+  exactoPI(esperar, [m.pb().etapaActiva, m.almacenado().datos.PE.parteB.etapaActiva, mostradaPB11(selectorPB10(m, 'par'))[0], vistasPB10(m)],
+    [5, 5, PARES_PB10[0], ['80.00', '85.00', '90.00']], 'abre B5 con ese par');
+  m.etapa(6);
+  const antes = foto(m);
+  accionPB11(m, 'graficarPB', L_PB11);
+  avisoEnPB11(esperar, m, celdaPB11(m, L_PB11, 'acciones'), SIN_PERIODO_PB11, 'sin períodos');
+  accionPB11(m, 'graficarPB', S_PB11);
+  avisoEnPB11(esperar, m, celdaPB11(m, S_PB11, 'acciones'), SIN_GRAFICO_PB11, 'con períodos');
+  exactoPI(esperar, foto(m), antes, 'graficar no guarda nada');
+});
+
+prueba('X.327', 'BS.37: el período actual de una fila carga lo guardado, se guarda y sin períodos no se puede elegir (CD337)', (esperar) => {
+  const m = enB6PB11(s5PB10());
+  exactoPI(esperar, ofrecidasPB11(listaPB11(m, 'actual', S_PB11)), ['', '1', '2', '3'], 'la opción vacía y los números');
+  exactoPI(esperar, periodoActualPB11(m, S_PB11, '2'), true, 'elegir 2');
+  exactoPI(esperar, [vistaPB11(m, S_PB11), textoCeldaPB11(m, S_PB11, 'periodos'), parGuardadoPB11(m, S_PB11).actual, m.almacenado().datos.PE.parteB.pares[0].actual],
+    [['< 80.00', '80.00', '85.00', '95.00', '88.00', 'Verde'], '3', 2, 2], 'el período 2, guardado');
+  periodoActualPB11(m, S_PB11, '3');
+  exactoPI(esperar, vistaPB11(m, S_PB11), ['< 85.00', '85.00', '90.00', '100.00', '84.00', 'Rojo'], 'el período 3');
+  periodoActualPB11(m, S_PB11, '');
+  exactoPI(esperar, [vistaPB11(m, S_PB11), inactivosPB11(m, S_PB11), parGuardadoPB11(m, S_PB11).actual], [VACIA_PB11, [true, true, true], null], 'la opción vacía');
+  exactoPI(esperar, [listaPB11(m, 'actual', L_PB11).disabled, ofrecidasPB11(listaPB11(m, 'actual', L_PB11))], [true, ['']], 'sin períodos no se puede elegir');
+  const base = enB6PB11(m4PB10());
+  periodoActualPB11(base, S_PB11, '1');
+  exactoPI(esperar, [vistaPB11(base, S_PB11), inactivosPB11(base, S_PB11), filaPB11(base, S_PB11).querySelectorAll('[data-pb-valor]').length],
+    [['', '', '80.00', '', '', ''], [false, false, false], 3], 'sin nada guardado, solo la meta, que no se edita');
+  const otra = enB6PB11(base.pb());
+  exactoPI(esperar, [mostradaPB11(listaPB11(otra, 'actual', S_PB11))[0], metaVistaPB11(otra, S_PB11)], ['1', '80.00'], 'el período actual queda guardado');
+});
+
+prueba('X.328', 'BS.38: el campo "Periodo" fija el período de las filas, no se guarda y vuelve a actuar con el mismo número (CD337)', (esperar) => {
+  const m = enB6PB11(s5PB10());
+  exactoPI(esperar, [mostradaPB11(listaPB11(m, 'periodo'))[0], ofrecidasPB11(listaPB11(m, 'periodo'))], ['', ['', '1', '2', '3']], 'empieza vacío y ofrece de 1 a 3');
+  globalPB11(m, '2');
+  exactoPI(esperar, [actualesPB11(m), vistaPB11(m, S_PB11), vistaPB11(m, R_PB11), vistaPB11(m, P_PB11), vistaPB11(m, L_PB11)], [[2, 2, 1, null],
+    ['< 80.00', '80.00', '85.00', '95.00', '88.00', 'Verde'], ['> 12.00', '12.00', '10.00', '6.00', '6.00', 'Azul'], ['< 40.00', '40.00', '50.00', '60.00', '55.00', 'Verde'], VACIA_PB11], 'con 2');
+  globalPB11(m, '3');
+  exactoPI(esperar, actualesPB11(m), [3, 3, 1, null], 'con 3');
+  globalPB11(m, '1');
+  exactoPI(esperar, actualesPB11(m), [1, 1, 1, null], 'con 1');
+  globalPB11(m, '');
+  exactoPI(esperar, [actualesPB11(m), FILAS_PB11.map((par) => vistaPB11(m, par))], [[null, null, null, null], [VACIA_PB11, VACIA_PB11, VACIA_PB11, VACIA_PB11]], 'vaciarlo');
+  globalPB11(m, '3');
+  const otra = enB6PB11(m.pb());
+  exactoPI(esperar, [actualesPB11(otra), FILAS_PB11.map((par) => mostradaPB11(listaPB11(otra, 'actual', par))[0]), mostradaPB11(listaPB11(otra, 'periodo'))[0]],
+    [[3, 3, 1, null], ['3', '3', '1', ''], ''], 'tras recargar, cada fila conserva el suyo y "Periodo" aparece vacío');
+  globalPB11(otra, '');
+  exactoPI(esperar, actualesPB11(otra), [null, null, null, null], 'recién abierto, la opción vacía también actúa');
+  globalPB11(m, '2');
+  periodoActualPB11(m, S_PB11, '3');
+  exactoPI(esperar, mostradaPB11(listaPB11(m, 'periodo')), ['2', false], 'el número que ya no rige no es la opción que se ofrece');
+  exactoPI(esperar, globalPB11(m, '2'), true, 'elegir el mismo número produce el evento');
+  exactoPI(esperar, [actualesPB11(m), mostradaPB11(listaPB11(m, 'periodo'))], [[2, 2, 1, null], ['2', true]], 'y vuelve a actuar');
+  guardarConFechaPB11(m, S_PB11, '30/06/2027');
+  exactoPI(esperar, [mostradaPB11(listaPB11(m, 'periodo')), globalPB11(m, '2'), actualesPB11(m)], [['2', false], true, [2, 2, 1, null]], 'también después de "Guardar"');
+});
+
+prueba('X.329', 'BS.39: el filtro por frecuencia, que no se guarda, descarta lo no guardado, se conserva y limita a "Periodo" (CD337)', (esperar) => {
+  const m = enB6PB11(s5PB10());
+  exactoPI(esperar, ofrecidasPB11(listaPB11(m, 'frecuencia')), [''].concat(FRECUENCIAS_PB10), 'la opción vacía y las nueve');
+  periodoActualPB11(m, S_PB11, '2');
+  teclearValorPB11(m, S_PB11, 'resultado', '99');
+  exactoPI(esperar, colorPB11(m, S_PB11), 'Azul', 'lo escrito manda en la fila');
+  const antes = foto(m);
+  frecuenciaPB11(m, 'TRIMESTRAL');
+  exactoPI(esperar, [filasPB11(m), mostradaPB11(listaPB11(m, 'actual', S_PB11))[0], vistaPB11(m, S_PB11)],
+    [[S_PB11], '2', ['< 80.00', '80.00', '85.00', '95.00', '88.00', 'Verde']], 'solo Satisfacción, sin el 99');
+  frecuenciaPB11(m, 'MENSUAL');
+  exactoPI(esperar, filasPB11(m), [R_PB11], 'solo Reclamos');
+  frecuenciaPB11(m, 'ANUAL');
+  exactoPI(esperar, filasPB11(m), [], 'ninguna fila');
+  frecuenciaPB11(m, '');
+  exactoPI(esperar, [filasPB11(m), foto(m)], [FILAS_PB11, antes], 'las cuatro, y filtrar no guarda nada');
+  frecuenciaPB11(m, 'MENSUAL');
+  accionPB11(m, 'verFichaPB', R_PB11);
+  m.etapa(6);
+  exactoPI(esperar, [filasPB11(m), mostradaPB11(listaPB11(m, 'frecuencia'))[0]], [[R_PB11], 'MENSUAL'], 'se conserva al ir a la ficha y volver');
+  m.pestana('A');
+  m.pestana('B');
+  exactoPI(esperar, filasPB11(m), [R_PB11], 'y al cambiar de pestaña');
+  exactoPI(esperar, ofrecidasPB11(listaPB11(m, 'periodo')), ['', '1', '2', '3'], 'los números de las filas que se ven');
+  globalPB11(m, '1');
+  exactoPI(esperar, actualesPB11(m), [2, 1, 1, null], '"Periodo" actúa solo en las filas que se ven');
+  globalPB11(m, '');
+  exactoPI(esperar, actualesPB11(m), [2, null, 1, null], 'también al vaciarlo');
+});
+
+prueba('X.330', 'BS.40: la columna Peligro en creciente y en decreciente, con lo que hay en pantalla (EB20)', (esperar) => {
+  const m = enB6PB11(m4PB10());
+  [S_PB11, R_PB11, P_PB11].forEach((par) => periodoActualPB11(m, par, '1'));
+  escribirValorPB11(m, S_PB11, 'precaucion', '60');
+  exactoPI(esperar, peligroPB11(m, S_PB11), '< 60.00', 'Satisfacción');
+  escribirValorPB11(m, R_PB11, 'precaucion', '10');
+  exactoPI(esperar, peligroPB11(m, R_PB11), '> 10.00', 'Reclamos');
+  escribirValorPB11(m, P_PB11, 'precaucion', '40');
+  exactoPI(esperar, peligroPB11(m, P_PB11), '< 40.00', 'Participación, con el tipo vacío');
+  const antes = foto(m);
+  [['60.5', '60.50'], ['1234.5', '1234.50'], ['1.005', '1.01'], ['2.675', '2.68'], ['59.995', '60.00'], ['-1.005', '-1.01'], ['0', '0.00'], ['', '']].forEach(([escrito, n]) => {
+    teclearValorPB11(m, S_PB11, 'precaucion', escrito);
+    exactoPI(esperar, peligroPB11(m, S_PB11), n === '' ? '' : '< ' + n, 'creciente con ' + escrito);
+    teclearValorPB11(m, R_PB11, 'precaucion', escrito);
+    exactoPI(esperar, peligroPB11(m, R_PB11), n === '' ? '' : '> ' + n, 'decreciente con ' + escrito);
+  });
+  exactoPI(esperar, foto(m), antes, 'escribir no guarda nada');
+});
+
+prueba('X.331', 'BS.41 y BS.42: el semáforo de un creciente y de un decreciente, con el nombre del color escrito (EB19)', (esperar) => {
+  const m = enB6PB11(m4PB10());
+  periodoActualPB11(m, S_PB11, '1');
+  escribirValorPB11(m, S_PB11, 'precaucion', '60');
+  escribirValorPB11(m, S_PB11, 'ideal', '100');
+  [['59.99', 'Rojo'], ['60', 'Amarillo'], ['79.99', 'Amarillo'], ['80', 'Verde'], ['99.99', 'Verde'], ['100', 'Azul'], ['120', 'Azul']].forEach(([resultado, color]) => {
+    teclearValorPB11(m, S_PB11, 'resultado', resultado);
+    exactoPI(esperar, colorPB11(m, S_PB11), color, 'creciente con ' + resultado);
+  });
+  const d = enB6PB11(conLiquidezPB11({ tipo: 'decreciente', lineaBase: 20 }, soloMetasPB10([5])));
+  periodoActualPB11(d, L_PB11, '1');
+  escribirValorPB11(d, L_PB11, 'precaucion', '10');
+  escribirValorPB11(d, L_PB11, 'ideal', '2');
+  exactoPI(esperar, peligroPB11(d, L_PB11), '> 10.00', 'el Peligro del decreciente');
+  [['11', 'Rojo'], ['10', 'Amarillo'], ['5.01', 'Amarillo'], ['5', 'Verde'], ['2.01', 'Verde'], ['2', 'Azul'], ['1', 'Azul']].forEach(([resultado, color]) => {
+    teclearValorPB11(d, L_PB11, 'resultado', resultado);
+    exactoPI(esperar, colorPB11(d, L_PB11), color, 'decreciente con ' + resultado);
+  });
+});
+
+prueba('X.332', 'BS.43: umbrales fuera de orden, la advertencia, su desaparición y "Guardar" sin bloquear (CD340)', (esperar) => {
+  const probar = (m, pares, detalle) => pares.forEach(([resultado, color, avisos]) => {
+    teclearValorPB11(m, L_PB11, 'resultado', resultado);
+    exactoPI(esperar, [colorPB11(m, L_PB11), avisosFilaPB11(m, L_PB11)], [color, avisos], detalle + ' con ' + resultado);
+  });
+  const abrir = (ficha, meta, precaucion, ideal) => {
+    const m = enB6PB11(conLiquidezPB11(ficha, soloMetasPB10([meta])));
+    periodoActualPB11(m, L_PB11, '1');
+    escribirValorPB11(m, L_PB11, 'precaucion', precaucion);
+    escribirValorPB11(m, L_PB11, 'ideal', ideal);
+    return m;
+  };
+  const m = abrir({}, 60, '80', '100');
+  const fuera = [FUERA_DE_ORDEN_PB11];
+  probar(m, [['50', 'Rojo', fuera], ['70', 'Verde', fuera], ['90', 'Verde', fuera], ['100', 'Azul', fuera]], 'creciente');
+  escribirValorPB11(m, L_PB11, 'precaucion', '50');
+  exactoPI(esperar, avisosFilaPB11(m, L_PB11), [], 'la advertencia desaparece al volver al orden');
+  probar(abrir({}, 70, '70', '70'), [['69.99', 'Rojo', []], ['70', 'Azul', []]], 'los tres iguales');
+  const d = abrir({ tipo: 'decreciente', lineaBase: 20 }, 15, '10', '2');
+  probar(d, [['20', 'Rojo', fuera], ['12', 'Verde', fuera], ['5', 'Verde', fuera], ['2', 'Azul', fuera], ['1', 'Azul', fuera]], 'decreciente');
+  guardarConFechaPB11(d, L_PB11, '15/03/2027');
+  exactoPI(esperar, [parGuardadoPB11(d, L_PB11).periodos[0], estadoB6PB11(d), avisosFilaPB11(d, L_PB11)], [[15, 10, 2, 1, '2027-03-15'], 'Con avisos', fuera], '"Guardar" no se bloquea');
+});
+
+prueba('X.333', 'BS.44: valores ausentes, cero, negativo y no numéricos, con el mensaje junto al campo y el valor repuesto (CD338, CD340)', (esperar) => {
+  const m = enB6PB11(m4PB10());
+  periodoActualPB11(m, S_PB11, '1');
+  escribirValorPB11(m, S_PB11, 'precaucion', '75');
+  escribirValorPB11(m, S_PB11, 'ideal', '90');
+  exactoPI(esperar, [colorPB11(m, S_PB11), avisosFilaPB11(m, S_PB11)], ['', []], 'sin resultado no hay color ni aviso');
+  escribirValorPB11(m, S_PB11, 'resultado', '78');
+  escribirValorPB11(m, S_PB11, 'precaucion', '');
+  exactoPI(esperar, [colorPB11(m, S_PB11), avisosFilaPB11(m, S_PB11)], ['', [FALTAN_DATOS_PB11]], 'sin precaución');
+  escribirValorPB11(m, S_PB11, 'precaucion', '75');
+  escribirValorPB11(m, S_PB11, 'ideal', '');
+  exactoPI(esperar, [colorPB11(m, S_PB11), avisosFilaPB11(m, S_PB11)], ['', [FALTAN_DATOS_PB11]], 'sin ideal');
+  const sinMeta = m4PB10();
+  sinMeta.pares[0] = parPB7(14, 7, [[null, null, null, null, null]], 1);
+  const s = enB6PB11(sinMeta);
+  llenarFilaPB11(s, S_PB11, '75', '90', '78');
+  exactoPI(esperar, [metaVistaPB11(s, S_PB11), colorPB11(s, S_PB11), avisosFilaPB11(s, S_PB11)], ['', '', [FALTAN_DATOS_PB11]], 'un período sin meta');
+  llenarFilaPB11(m, S_PB11, '10', '100', '0');
+  exactoPI(esperar, colorPB11(m, S_PB11), 'Rojo', 'el cero es un valor');
+  escribirValorPB11(m, S_PB11, 'resultado', '-5');
+  exactoPI(esperar, [valoresPB11(m, S_PB11)[2], colorPB11(m, S_PB11)], ['-5.00', 'Rojo'], 'un negativo se acepta');
+  escribirValorPB11(m, S_PB11, 'resultado', '12');
+  teclearValorPB11(m, S_PB11, 'resultado', 'ab');
+  exactoPI(esperar, [avisosPB10(m), colorPB11(m, S_PB11)], [[], 'Amarillo'], 'mientras se escribe, lo no aceptado no cambia nada');
+  teclearValorPB11(m, S_PB11, 'resultado', '12.00');
+  [['abc'], ['7', '7x']].forEach((textos) => {
+    escribirValorPB11(m, S_PB11, 'resultado', ...textos);
+    avisoEnPB11(esperar, m, celdaPB11(m, S_PB11, 'resultado'), NUMERO_NO_VALIDO_PB10, textos.join());
+    exactoPI(esperar, [valoresPB11(m, S_PB11)[2], colorPB11(m, S_PB11)], ['12.00', 'Amarillo'], textos.join() + ': vuelve el valor anterior');
+  });
+  guardarConFechaPB11(m, S_PB11, '31/03/2027');
+  exactoPI(esperar, parGuardadoPB11(m, S_PB11).periodos[0], [80, 10, 100, 12, '2027-03-31'], 'y ese es el que se guarda');
+});
+
+prueba('X.334', 'BS.45: un tipo vacío vale Creciente, sigue a la ficha y la fila nunca lo escribe en ella', (esperar) => {
+  const m = enB6PB11(m4PB10());
+  periodoActualPB11(m, P_PB11, '1');
+  exactoPI(esperar, textoCeldaPB11(m, P_PB11, 'tipo'), 'Creciente', 'el tipo vacío');
+  llenarFilaPB11(m, P_PB11, '40', '60', '35');
+  exactoPI(esperar, [colorPB11(m, P_PB11), peligroPB11(m, P_PB11)], ['Rojo', '< 40.00'], 'con 35');
+  escribirValorPB11(m, P_PB11, 'resultado', '55');
+  exactoPI(esperar, colorPB11(m, P_PB11), 'Verde', 'con 55');
+  guardarConFechaPB11(m, P_PB11, '15/02/2027');
+  exactoPI(esperar, fichaDePB10(m, 'indicadores', 11).tipo, null, 'la ficha sigue sin tipo');
+  const conTipo = (texto) => {
+    accionPB11(m, 'verFichaPB', P_PB11);
+    elegirTextoPB8(m, campoFichaPB10(m, 'tipo'), texto);
+    m.etapa(6);
+  };
+  conTipo('Decreciente');
+  exactoPI(esperar, [textoCeldaPB11(m, P_PB11, 'tipo'), vistaPB11(m, P_PB11), avisosFilaPB11(m, P_PB11)],
+    ['Decreciente', ['> 40.00', '40.00', '50.00', '60.00', '55.00', 'Azul'], [FUERA_DE_ORDEN_PB11, METAS_SIN_CUMPLIR_PB11]], 'como decreciente');
+  conTipo('');
+  exactoPI(esperar, [textoCeldaPB11(m, P_PB11, 'tipo'), peligroPB11(m, P_PB11), colorPB11(m, P_PB11), avisosFilaPB11(m, P_PB11)], ['Creciente', '< 40.00', 'Verde', []], 'otra vez vacío');
+});
+
+prueba('X.335', 'BS.46: el caso completo de tres indicadores, hecho desde la pantalla, deja el estado S5 (CD341)', (esperar) => {
+  const m = enB6PB11(m4PB10());
+  const casos = [
+    [S_PB11, '1', '31/03/2027', '80.00', '75', '90', '78', 'Amarillo', '< 75.00'], [S_PB11, '2', '30/06/2027', '85.00', '80', '95', '88', 'Verde', '< 80.00'],
+    [S_PB11, '3', '30/09/2027', '90.00', '85', '100', '84', 'Rojo', '< 85.00'], [R_PB11, '1', '31/01/2027', '12.00', '15', '8', '14', 'Amarillo', '> 15.00'],
+    [R_PB11, '2', '28/02/2027', '10.00', '12', '6', '6', 'Azul', '> 12.00'], [R_PB11, '3', '31/03/2027', '8.00', '10', '4', '9', 'Amarillo', '> 10.00'],
+    [P_PB11, '1', '15/02/2027', '50.00', '40', '60', '55', 'Verde', '< 40.00']
+  ];
+  periodoActualPB11(m, S_PB11, '1');
+  periodoActualPB11(m, R_PB11, '1');
+  periodoActualPB11(m, P_PB11, '1');
+  casos.forEach(([par, periodo, fecha, meta, precaucion, ideal, resultado]) => {
+    exactoPI(esperar, [mostradaPB11(listaPB11(m, 'actual', par))[0], valoresPB11(m, par), metaVistaPB11(m, par)], [periodo, ['', '', ''], meta], par + ' período ' + periodo + ': antes de escribir');
+    llenarFilaPB11(m, par, precaucion, ideal, resultado);
+    guardarConFechaPB11(m, par, fecha);
+  });
+  exactoPI(esperar, [mostradaPB11(listaPB11(m, 'actual', S_PB11))[0], valoresPB11(m, S_PB11), actualesPB11(m)], ['3', ['85.00', '100.00', '84.00'], [3, 3, 1, null]], 'al guardar el último no avanza');
+  exactoPI(esperar, [m.pb().pares, m.almacenado().datos.PE.parteB.pares], [s5PB10().pares, s5PB10().pares], 'el estado S5, guardado');
+  casos.forEach(([par, periodo, , meta, precaucion, ideal, resultado, color, peligro]) => {
+    periodoActualPB11(m, par, '');
+    periodoActualPB11(m, par, periodo);
+    exactoPI(esperar, vistaPB11(m, par), [peligro, precaucion + '.00', meta, ideal + '.00', resultado + '.00', color], par + ' período ' + periodo + ': al volver a elegirlo');
+  });
+});
+
+prueba('X.336', 'BS.47: "Guardar" sin período y con "Cancelar", y lo escrito se pierde al cambiar de período (CD341)', (esperar) => {
+  const m = enB6PB11(m4PB10());
+  const antes = foto(m);
+  [S_PB11, L_PB11].forEach((par) => {
+    guardarPB11(m, par);
+    avisoEnPB11(esperar, m, celdaPB11(m, par, 'acciones'), SIN_PERIODO_PB11, par);
+    exactoPI(esperar, ventanasPB11(m).length, 0, par + ': sin ventana');
+  });
+  exactoPI(esperar, foto(m), antes, 'sin período no se guarda nada');
+  periodoActualPB11(m, S_PB11, '1');
+  llenarFilaPB11(m, S_PB11, '75', '90', '78');
+  const conPeriodo = foto(m);
+  guardarPB11(m, S_PB11);
+  exactoPI(esperar, ventanasPB11(m).length, 1, 'se abre la ventana');
+  accionPB11(m, 'cancelarFechaPB');
+  exactoPI(esperar, [ventanasPB11(m).length, foto(m), parGuardadoPB11(m, S_PB11).actual, valoresPB11(m, S_PB11)], [0, conPeriodo, 1, ['75.00', '90.00', '78.00']], '"Cancelar" no guarda y deja lo escrito');
+  guardarPB11(m, S_PB11);
+  exactoPI(esperar, ventanasPB11(m).length, 1, 'se puede volver a pulsar "Guardar"');
+  periodoActualPB11(m, S_PB11, '2');
+  periodoActualPB11(m, S_PB11, '1');
+  exactoPI(esperar, [valoresPB11(m, S_PB11), ventanasPB11(m).length], [['', '', ''], 0], 'el período 1 está vacío');
+});
+
+prueba('X.337', 'BS.48: la ventana de fecha propone la guardada o la de hoy en cada zona, rechaza las no válidas y no mueve la tabla (CD341)', (esperar) => {
+  const m = enB6PB11(s5PB10());
+  periodoActualPB11(m, S_PB11, '2');
+  escribirValorPB11(m, S_PB11, 'precaucion', '82');
+  escribirValorPB11(m, S_PB11, 'resultado', '90');
+  const caja = m.uno('data-pb-caja-control');
+  caja.scrollTop = 120;
+  const focos = [];
+  arbolPB7(m.form()).forEach((n) => { n.focus = () => focos.push(n); });
+  const boton = m.botones('guardarControlPB', { 'data-pb-par': S_PB11 })[0];
+  guardarPB11(m, S_PB11);
+  const ventana = ventanasPB11(m)[0];
+  esperar(ventana !== undefined && ventana.atributos.role === 'dialog', 'una ventana con role="dialog"');
+  exactoPI(esperar, [arbolPB7(ventana).filter((n) => n.etiqueta === 'h4').map((n) => n.textContent), fechaCampoPB11(m).value, fechaCampoPB11(m).atributos.placeholder],
+    [['Fecha del período 2'], '30/06/2027', 'dd/mm/aaaa'], 'el título y la fecha guardada');
+  esperar(textoPB7(ventana).includes('Satisfacción de clientes') && textoPB7(ventana).includes(O2_PB10), 'con el indicador y el objetivo');
+  exactoPI(esperar, ventana.querySelectorAll('[data-accion]').map((b) => b.textContent), ['Aceptar', 'Cancelar'], 'los dos botones');
+  aceptarFechaPB11(m, '05/07/2027');
+  exactoPI(esperar, [parGuardadoPB11(m, S_PB11).periodos[1], parGuardadoPB11(m, S_PB11).actual, ventanasPB11(m).length], [[85, 82, 95, 90, '2027-07-05'], 3, 0], 'se guarda y avanza');
+  esperar(m.uno('data-pb-caja-control') === caja && caja.scrollTop === 120, 'la tabla conserva su desplazamiento');
+  esperar(focos[focos.length - 1] === boton, 'el foco vuelve al "Guardar" de la fila');
+  periodoActualPB11(m, S_PB11, '2');
+  exactoPI(esperar, colorPB11(m, S_PB11), 'Verde', 'el período 2 queda Verde');
+  escribirValorPB11(m, S_PB11, 'resultado', '50');
+  periodoActualPB11(m, S_PB11, '1');
+  periodoActualPB11(m, S_PB11, '2');
+  exactoPI(esperar, valoresPB11(m, S_PB11)[2], '90.00', 'lo no guardado se pierde');
+  periodoActualPB11(m, S_PB11, '1');
+  guardarPB11(m, S_PB11);
+  const antes = foto(m);
+  ['31/02/2027', '31/12/1899', '01/01/2101', ''].forEach((fecha) => {
+    aceptarFechaPB11(m, fecha);
+    exactoPI(esperar, [ventanasPB11(m).length, foto(m)], [1, antes], '"' + fecha + '": sigue abierta y no guarda');
+    avisoEnPB11(esperar, m, ventanasPB11(m)[0], FECHA_NO_VALIDA_PB11, '"' + fecha + '"');
+  });
+  aceptarFechaPB11(m, '01/01/1900');
+  exactoPI(esperar, [parGuardadoPB11(m, S_PB11).periodos[0][4], ventanasPB11(m).length], ['1900-01-01', 0], 'el primer día se acepta');
+  periodoActualPB11(m, S_PB11, '1');
+  guardarPB11(m, S_PB11);
+  exactoPI(esperar, fechaCampoPB11(m).value, '01/01/1900', 'propone la guardada');
+  aceptarFechaPB11(m, '31/12/2100');
+  exactoPI(esperar, parGuardadoPB11(m, S_PB11).periodos[0][4], '2100-12-31', 'el último día se acepta');
+  guardarPB11(m, S_PB11);
+  guardarPB11(m, R_PB11);
+  exactoPI(esperar, [ventanasPB11(m).length, textoPB7(ventanasPB11(m)[0]).includes('Reclamos por mes')], [1, true], 'solo hay una ventana');
+  m.registro.respuesta = false;
+  const otras = {
+    'elegir un período': () => periodoActualPB11(m, P_PB11, ''), 'el filtro': () => frecuenciaPB11(m, 'MENSUAL'), '"Periodo"': () => globalPB11(m, '1'),
+    '"Borrar escalas"': () => accionPB11(m, 'borrarEscalasPB'), '"Borrar todo"': () => accionPB11(m, 'borrarControlPB'), '"Graficar"': () => accionPB11(m, 'graficarPB', R_PB11),
+    'escribir': () => teclearValorPB11(m, R_PB11, 'resultado', '7')
+  };
+  Object.entries(otras).forEach(([nombre, hacer]) => {
+    guardarPB11(m, R_PB11);
+    const guardado = JSON.stringify(parGuardadoPB11(m, R_PB11).periodos);
+    hacer();
+    exactoPI(esperar, [ventanasPB11(m).length, JSON.stringify(parGuardadoPB11(m, R_PB11).periodos)], [0, guardado], nombre + ' cierra la ventana sin guardar');
+  });
+  const zonaPrevia = process.env.TZ;
+  try {
+    [['America/New_York', '2026-01-14'], ['Europe/Madrid', '2026-01-15'], ['Pacific/Auckland', '2026-01-15'], ['America/Lima', '2026-01-14']].forEach(([zona, dia]) => {
+      process.env.TZ = zona;
+      const z = enB6PB11(conLiquidezPB11({}, soloMetasPB10([5])));
+      vm.runInContext('(() => { const Real = Date; globalThis.Date = class extends Real { constructor(...a) { if (a.length === 0) super(Real.parse("2026-01-15T03:30:00Z")); else super(...a); } }; })()', z.app.contexto);
+      periodoActualPB11(z, L_PB11, '1');
+      guardarPB11(z, L_PB11);
+      exactoPI(esperar, fechaCampoPB11(z).value, dia.split('-').reverse().join('/'), 'la fecha propuesta en ' + zona);
+      aceptarFechaPB11(z);
+      exactoPI(esperar, parGuardadoPB11(z, L_PB11).periodos[0][4], dia, 'la fecha guardada en ' + zona);
+    });
+  } finally {
+    if (zonaPrevia === undefined) delete process.env.TZ;
+    else process.env.TZ = zonaPrevia;
+  }
+});
+
+prueba('X.338', 'BS.49: cambiar una meta cambia el color y no lo guardado, y una meta que no cumple la línea base se avisa en la fila (CD340)', (esperar) => {
+  const m = enB6PB11(s5PB10([2, 2, 1]));
+  const cambiarMeta = (par, meta) => {
+    accionPB11(m, 'definirMetasPB', par);
+    escribirMetaPB10(m, 2, meta);
+    m.etapa(6);
+  };
+  cambiarMeta(S_PB11, '90');
+  exactoPI(esperar, [vistaPB11(m, S_PB11), avisosFilaPB11(m, S_PB11), parGuardadoPB11(m, S_PB11).periodos[1]],
+    [['< 80.00', '80.00', '90.00', '95.00', '88.00', 'Amarillo'], [], [90, 80, 95, 88, '2027-06-30']], 'Satisfacción pasa a Amarillo');
+  cambiarMeta(R_PB11, '14');
+  exactoPI(esperar, [vistaPB11(m, R_PB11), avisosFilaPB11(m, R_PB11), parGuardadoPB11(m, R_PB11).periodos[1]],
+    [['> 12.00', '12.00', '14.00', '6.00', '6.00', 'Azul'], [FUERA_DE_ORDEN_PB11], [14, 12, 6, 6, '2027-02-28']], 'Reclamos queda fuera de orden y sigue Azul');
+  accionPB11(m, 'verFichaPB', S_PB11);
+  salirPB10(m, campoFichaPB10(m, 'lineaBase'), '100');
+  m.etapa(6);
+  exactoPI(esperar, avisosFilaPB11(m, S_PB11), [METAS_SIN_CUMPLIR_PB11], 'la fila lo dice');
+  periodoActualPB11(m, S_PB11, '');
+  exactoPI(esperar, avisosFilaPB11(m, S_PB11), [METAS_SIN_CUMPLIR_PB11], 'también sin período actual');
+});
+
+prueba('X.339', 'BS.50: "Borrar escalas" vacía la pantalla sin tocar lo guardado, y elegir otra vez el mismo número recarga (CD342)', (esperar) => {
+  const m = enB6PB11(s5PB10([2, 2, 1]));
+  const vistas = () => FILAS_PB11.map((par) => vistaPB11(m, par));
+  const antesVistas = vistas();
+  const antes = foto(m);
+  m.registro.respuesta = false;
+  accionPB11(m, 'borrarEscalasPB');
+  exactoPI(esperar, [m.registro.mensajes, vistas(), foto(m)], [[ESCALAS_PB11], antesVistas, antes], 'al cancelar no cambia nada');
+  m.registro.respuesta = true;
+  accionPB11(m, 'borrarEscalasPB');
+  exactoPI(esperar, vistas(), [['', '', '85.00', '', '', ''], ['', '', '10.00', '', '', ''], ['', '', '50.00', '', '', ''], VACIA_PB11], 'se vacía y la meta sigue');
+  exactoPI(esperar, [foto(m), mostradaPB11(listaPB11(m, 'actual', S_PB11))], [antes, ['2', false]], 'sin guardar, y el número mostrado no es la opción "2"');
+  frecuenciaPB11(m, 'TRIMESTRAL');
+  frecuenciaPB11(m, '');
+  exactoPI(esperar, valoresPB11(m, S_PB11), ['', '', ''], 'cambiar de filtro no lo repone');
+  exactoPI(esperar, periodoActualPB11(m, S_PB11, '2'), true, 'elegir el mismo número produce el evento');
+  exactoPI(esperar, [vistaPB11(m, S_PB11), mostradaPB11(listaPB11(m, 'actual', S_PB11)), vistaPB11(m, R_PB11)],
+    [['< 80.00', '80.00', '85.00', '95.00', '88.00', 'Verde'], ['2', true], ['', '', '10.00', '', '', '']], 'solo reaparece esa fila');
+  escribirValorPB11(m, R_PB11, 'precaucion', '5');
+  exactoPI(esperar, [peligroPB11(m, R_PB11), mostradaPB11(listaPB11(m, 'actual', R_PB11))], ['> 5.00', ['2', false]], 'se puede escribir en una fila vaciada');
+  guardarConFechaPB11(m, R_PB11, '01/03/2027');
+  exactoPI(esperar, [parGuardadoPB11(m, R_PB11).periodos[1], mostradaPB11(listaPB11(m, 'actual', R_PB11))], [[10, 5, null, null, '2027-03-01'], ['3', true]], '"Guardar" guarda lo que se ve');
+  globalPB11(m, '2');
+  accionPB11(m, 'borrarEscalasPB');
+  exactoPI(esperar, [globalPB11(m, '2'), valoresPB11(m, S_PB11)], [true, ['80.00', '95.00', '88.00']], '"Periodo" vuelve a actuar con el mismo número');
+  accionPB11(m, 'borrarEscalasPB');
+  m.etapa(5);
+  m.etapa(6);
+  exactoPI(esperar, valoresPB11(m, S_PB11), ['80.00', '95.00', '88.00'], 'salir de B6 repone lo guardado');
+  const sin = enB6PB11(m4PB10());
+  accionPB11(sin, 'borrarEscalasPB');
+  exactoPI(esperar, sin.registro.mensajes, [], 'sin ningún período actual no pregunta');
+});
+
+prueba('X.340', 'BS.51: "Borrar todo" borra lo de todos los pares, también los ocultos, y conserva las metas y lo demás (CD342)', (esperar) => {
+  const parteB = s5PB10([2, 2, 1]);
+  parteB.pares[3] = parPB7(16, 14, [[5, 10, 2, 3, '2027-04-30']], 1);
+  parteB.seguimientos = parteB.seguimientos.filter((s) => s.id !== 16);
+  const m = enB6PB11(parteB);
+  exactoPI(esperar, filasPB11(m), [S_PB11, R_PB11, P_PB11], 'el par del objetivo sin perspectiva no se ve');
+  const resto = () => JSON.stringify([m.pa(), Object.assign({}, m.pb(), { pares: null })]);
+  const antesResto = resto();
+  const antes = foto(m);
+  m.registro.respuesta = false;
+  accionPB11(m, 'borrarControlPB');
+  exactoPI(esperar, [m.registro.mensajes, foto(m), valoresPB11(m, S_PB11)], [[BORRAR_DATOS_PB11], antes, ['80.00', '95.00', '88.00']], 'al cancelar no cambia nada');
+  m.registro.respuesta = true;
+  accionPB11(m, 'borrarControlPB');
+  const limpios = [parPB7(14, 7, soloMetasPB10([80, 85, 90])), parPB7(14, 10, soloMetasPB10([12, 10, 8])), parPB7(13, 11, soloMetasPB10([50])), parPB7(16, 14, soloMetasPB10([5]))];
+  exactoPI(esperar, [m.pb().pares, m.almacenado().datos.PE.parteB.pares], [limpios, limpios], 'sin datos ni períodos actuales, con las metas');
+  exactoPI(esperar, [vistaPB11(m, S_PB11), mostradaPB11(listaPB11(m, 'actual', S_PB11))[0], textoCeldaPB11(m, S_PB11, 'periodos')], [VACIA_PB11, '', '3'], 'la fila vacía');
+  exactoPI(esperar, resto(), antesResto, 'la Parte A, el tablero, las fichas y el mapa no cambian');
+  accionPB11(m, 'borrarControlPB');
+  exactoPI(esperar, m.registro.mensajes.length, 2, 'sin nada que borrar no pregunta');
+  const sin = enB6PB11(m4PB10());
+  accionPB11(sin, 'borrarControlPB');
+  exactoPI(esperar, sin.registro.mensajes, [], 'solo metas: no pregunta');
+  periodoActualPB11(sin, S_PB11, '1');
+  accionPB11(sin, 'borrarControlPB');
+  exactoPI(esperar, [sin.registro.mensajes, actualesPB11(sin)], [[BORRAR_DATOS_PB11], [null, null, null, null]], 'con solo un período actual sí pregunta');
+});
+
+prueba('X.341', 'BS.53: las filas de un objetivo que sale del mapa desaparecen y reaparecen con todo lo suyo (EB22)', (esperar) => {
+  const m = enB6PB11(s5PB10([2, 3, 1]));
+  const pares = JSON.stringify(m.pb().pares);
+  m.etapa(2);
+  m.elegir(m.lista(14), '');
+  m.etapa(6);
+  exactoPI(esperar, [filasPB11(m), JSON.stringify(m.pb().pares)], [[P_PB11, L_PB11], pares], 'quedan 2 filas y no se borra nada');
+  m.etapa(2);
+  m.elegir(m.lista(14), '2');
+  m.etapa(6);
+  exactoPI(esperar, [filasPB11(m), vistaPB11(m, S_PB11), vistaPB11(m, R_PB11)],
+    [FILAS_PB11, ['< 80.00', '80.00', '85.00', '95.00', '88.00', 'Verde'], ['> 10.00', '10.00', '8.00', '4.00', '9.00', 'Amarillo']], 'reaparecen con sus períodos y valores');
+});
+
+prueba('X.342', 'El borrador del Control: qué lo descarta, qué no, que solo hay uno y que nunca llega al almacenamiento (CD339)', (esperar) => {
+  const conBorrador = () => {
+    const m = enB6PB11(s5PB10([1, 1, 1]));
+    escribirValorPB11(m, S_PB11, 'resultado', '99');
+    exactoPI(esperar, [valoresPB11(m, S_PB11)[2], colorPB11(m, S_PB11)], ['99.00', 'Azul'], 'con lo escrito en pantalla');
+    return m;
+  };
+  const causas = [
+    ['elegir el período de la misma fila', (m) => { periodoActualPB11(m, S_PB11, '2'); periodoActualPB11(m, S_PB11, '1'); }, '78.00'],
+    ['elegir el período de otra fila', (m) => periodoActualPB11(m, R_PB11, '2'), '78.00'],
+    ['cambiar el filtro', (m) => { frecuenciaPB11(m, 'TRIMESTRAL'); }, '78.00'],
+    ['"Periodo"', (m) => globalPB11(m, '1'), '78.00'],
+    ['"Ver ficha"', (m) => { accionPB11(m, 'verFichaPB', R_PB11); m.etapa(6); }, '78.00'],
+    ['"Definir metas"', (m) => { accionPB11(m, 'definirMetasPB', R_PB11); m.etapa(6); }, '78.00'],
+    ['otra etapa', (m) => { m.etapa(3); m.etapa(6); }, '78.00'],
+    ['otra pestaña', (m) => { m.pestana('A'); m.pestana('B'); }, '78.00'],
+    ['otro módulo', (m) => { m.navegar('BCG'); m.navegar('PE'); m.pestana('B'); }, '78.00'],
+    ['"Borrar escalas"', (m) => accionPB11(m, 'borrarEscalasPB'), ''],
+    ['"Borrar todo"', (m) => accionPB11(m, 'borrarControlPB'), ''],
+    ['"Aceptar" de "Guardar" en otra fila', (m) => guardarConFechaPB11(m, R_PB11, '31/01/2027'), '78.00'],
+    ['escribir en otra fila', (m) => teclearValorPB11(m, R_PB11, 'resultado', '1'), '78.00']
+  ];
+  causas.forEach(([nombre, hacer, esperado]) => {
+    const m = conBorrador();
+    hacer(m);
+    exactoPI(esperar, valoresPB11(m, S_PB11)[2], esperado, nombre + ' lo descarta');
+  });
+  const recargada = enB6PB11(conBorrador().pb());
+  exactoPI(esperar, valoresPB11(recargada, S_PB11)[2], '78.00', 'recargar lo descarta');
+  const m = conBorrador();
+  guardarPB11(m, S_PB11);
+  accionPB11(m, 'cancelarFechaPB');
+  accionPB11(m, 'graficarPB', S_PB11);
+  exactoPI(esperar, valoresPB11(m, S_PB11)[2], '99.00', '"Cancelar" y "Graficar" no lo descartan');
+  const antes = m.guardados;
+  m.etapa(6);
+  exactoPI(esperar, [m.guardados > antes, valoresPB11(m, S_PB11)[2]], [true, '99.00'], 'pulsar la etapa actual guarda y no es salir de B6');
+  exactoPI(esperar, [m.pb().pares[0].periodos[0][3], m.almacenado().datos.PE.parteB.pares[0].periodos[0][3]], [78, 78], 'lo escrito no llega al almacenamiento');
+  esperar(!/borrador/i.test(JSON.stringify(m.almacenado())), 'el borrador no está en lo guardado');
+});
+
+prueba('X.343', 'Guardar usa el número y no el texto, escribir no redibuja, el texto del estudiante es texto y B6 se actualiza (CD338)', (esperar) => {
+  const parteB = s5PB10([1, 1, 1]);
+  parteB.pares[0].periodos[0] = [80, 75, 1.005, 78, '2027-03-31'];
+  parteB.indicadores[3].texto = '<img src=x onerror=alert(1)>';
+  const m = enB6PB11(parteB);
+  const parteA = JSON.stringify(m.pa());
+  exactoPI(esperar, [valoresPB11(m, S_PB11)[1], textoCeldaPB11(m, L_PB11, 'indicador')], ['1.01', '<img src=x onerror=alert(1)>'], 'dos decimales y el texto tal cual');
+  esperar(arbolPB7(m.form()).every((n) => n.etiqueta !== 'img'), 'sin ningún elemento creado desde el texto');
+  const nodos = () => [filaPB11(m, S_PB11), campoPB11(m, S_PB11, 'ideal'), campoPB11(m, S_PB11, 'resultado'), listaPB11(m, 'actual', S_PB11)];
+  const antes = nodos();
+  escribirValorPB11(m, S_PB11, 'resultado', '79');
+  esperar(nodos().every((n, i) => n === antes[i]), 'escribir no redibuja la tabla');
+  escribirValorPB11(m, S_PB11, 'ideal', 'abc');
+  escribirValorPB11(m, S_PB11, 'ideal', '1.01x', '1.01');
+  exactoPI(esperar, valoresPB11(m, S_PB11)[1], '1.01', 'el ideal se sigue viendo igual');
+  guardarConFechaPB11(m, S_PB11, '31/03/2027');
+  exactoPI(esperar, parGuardadoPB11(m, S_PB11).periodos[0], [80, 75, 1.005, 79, '2027-03-31'], 'el número exacto se conserva');
+  exactoPI(esperar, estadoB6PB11(m), 'Con datos', 'antes de los umbrales fuera de orden');
+  llenarFilaPB11(m, P_PB11, '90', '1', '5');
+  guardarConFechaPB11(m, P_PB11, '15/02/2027');
+  exactoPI(esperar, estadoB6PB11(m), 'Con avisos', '"Guardar" deja al día el recorrido');
+  periodoActualPB11(m, P_PB11, '');
+  exactoPI(esperar, estadoB6PB11(m), 'Con datos', 'y elegir un período también');
+  exactoPI(esperar, JSON.stringify(m.pa()), parteA, 'la Parte A no cambia');
+});
+
+prueba('X.344', 'El aviso del máximo de perspectivas queda a la vista sin mover el foco (CD344)', (esperar) => {
+  const perspectivas = Array.from({ length: 10 }, (x, i) => ({ id: i + 1, texto: 'Perspectiva ' + (i + 1) }));
+  const m = montarPB7(parteAPB7(), parteBPB7({ perspectivas, siguienteId: 11 }));
+  m.abrirB(1);
+  const aviso = m.form().querySelector('.pe-mensaje');
+  const asomos = [];
+  aviso.scrollIntoView = (opciones) => asomos.push(opciones && opciones.block);
+  let focos = 0;
+  arbolPB7(m.form()).forEach((n) => { n.focus = () => { focos++; }; });
+  const antes = foto(m);
+  pulsarPB8(m, 'agregarPerspectivaPB');
+  exactoPI(esperar, [aviso.textContent, aviso.hidden, asomos, focos], [MENSAJE_MAXIMO_PERSPECTIVA_PB7, false, ['nearest'], 0], 'el aviso a la vista, sin mover el foco');
+  exactoPI(esperar, [foto(m), renglonesPB7(m).length], [antes, 10], 'no agrega');
+});
+
+prueba('X.345', 'Huecos del décimo bloque: una ficha cuyo elemento se borró del tablero queda sin elegir, y B5 conserva el par elegido (CD329, CD331)', (esperar) => {
+  [['indicador', 'Satisfacción de clientes', 1, 9], ['objetivo', O2_PB10, 2, 3], ['iniciativa', 'Programa de fidelización', 2, 6]].forEach(([ficha, texto, lineas, campos]) => {
+    const m = enB4PB10(h3PB10(), ficha);
+    elegirFichaPB10(m, ficha, texto);
+    exactoPI(esperar, inactivosFichaPB10(m), new Array(campos).fill(false), ficha + ': con el elemento elegido');
+    hojaPB10(m, 'tablero');
+    for (let i = 0; i < lineas; i++) eliminarPB9(m, 0);
+    hojaPB10(m, ficha);
+    exactoPI(esperar, [selectorPB10(m, ficha).value, inactivosFichaPB10(m), valoresFichaPB10(m)], ['', new Array(campos).fill(true), new Array(campos).fill('')],
+      ficha + ': la lista vacía y los campos deshabilitados y vacíos');
+  });
+  const m = enB5PB10(m4PB10(), 1);
+  m.etapa(3);
+  m.etapa(5);
+  exactoPI(esperar, [mostradaPB11(selectorPB10(m, 'par'))[0], vistasPB10(m)], [PARES_PB10[1], ['12.00', '10.00', '8.00']], 'al volver a B5 la lista muestra el par elegido');
+});
+
+const MARCAS_PB11 = [
+  ['    /* PE, Parte B, undécimo bloque: inicio del estilo del Control (CD336 a CD344). */', '    /* PE, Parte B, undécimo bloque: fin del estilo. */'],
+  ['      // PE, Parte B, undécimo bloque: inicio de la pantalla de B6 (CD336 y CD339).', '      // PE, Parte B, undécimo bloque: fin de la pantalla de B6.'],
+  ['      // PE, Parte B, undécimo bloque: inicio de la salida del Control al cambiar de pestaña (CD339).', '      // PE, Parte B, undécimo bloque: fin de la salida del Control al cambiar de pestaña.'],
+  ['        // PE, Parte B, undécimo bloque: inicio del aviso de B1 a la vista (CD344).', '        // PE, Parte B, undécimo bloque: fin del aviso de B1 a la vista.'],
+  ['    // PE, Parte B, undécimo bloque: inicio de la Vista del Control (Construction II, undécimo bloque; CD336 a CD343).', '    // PE, Parte B, undécimo bloque: fin de la Vista del Control.'],
+  ['      // PE, Parte B, undécimo bloque: inicio de la salida del Control al cambiar de módulo (CD339).', '      // PE, Parte B, undécimo bloque: fin de la salida del Control al cambiar de módulo.'],
+  ['        // PE, Parte B, undécimo bloque: inicio de la salida de un campo del Control (CD338).', '        // PE, Parte B, undécimo bloque: fin de la salida de un campo del Control.'],
+  ['          // PE, Parte B, undécimo bloque: inicio de los campos del Control (CD337 y CD338).', '          // PE, Parte B, undécimo bloque: fin de los campos del Control.'],
+  ['          // PE, Parte B, undécimo bloque: inicio de las acciones del Control (CD341 a CD343).', '          // PE, Parte B, undécimo bloque: fin de las acciones del Control.']
+];
+
+prueba('X.346', 'Anclas del código: solo el undécimo bloque sobre el index.html de e9154a1, con sus marcas y sin caracteres prohibidos (CD345)', (esperar) => {
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const viejo = sinBloque11PB(sinPosterioresPB(11, html));
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8')], ['a3bebaa9fb51ea2b5ff738a9e00364aa11ec36c1dd1606a8464c98cad4a65093', 1212653], 'sin lo nuevo es el index.html de e9154a1');
+  const fragmentos = MARCAS_PB11.map(([apertura, cierre]) => {
+    exactoPI(esperar, [cuenta(html, apertura + '\n'), cuenta(html, cierre + '\n')], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 90));
+    const ini = html.indexOf(apertura);
+    const fin = html.indexOf(cierre, ini);
+    return ini >= 0 && fin > ini ? html.slice(ini, fin + cierre.length) : '';
+  });
+  exactoPI(esperar, [cuenta(html, 'PE, Parte B, undécimo bloque: inicio'), cuenta(html, 'PE, Parte B, undécimo bloque: fin')], [9, 9], 'nueve aperturas y nueve cierres');
+  const antiguas = new Set(viejo.split('\n'));
+  const agregado = fragmentos.join('\n') + '\n' + html.split('\n').filter((linea) => !antiguas.has(linea)).join('\n');
+  esperar(fragmentos.every((texto) => texto.length > 0), 'los nueve fragmentos existen');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida, sin espacios al final ni emojis');
+  esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b|toISOString|\bIntl\b|toLocale/.test(agregado), 'lo agregado no escribe HTML ni lee el reloj por su cuenta');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const fuera = declaraciones(sinBloque11PB(scriptPorId('app')));
+  const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
+  esperar(nuevas.includes('pantallaControl') && nuevas.includes('borradorControl') && nuevas.every((nombre) => nombre.endsWith('PB') || nombre === 'pantallaControl' || nombre === 'borradorControl'),
+    'los nombres nuevos son de CD273 y CD276 o terminan en PB: ' + nuevas.join());
+  esperar(html.indexOf(MARCAS_PB11[4][0]) > html.indexOf('    // PE, Parte B, décimo bloque: fin de la Vista de las fichas, las metas y los avisos.') && html.indexOf(MARCAS_PB11[4][1]) < html.indexOf('    function el('), 'la región de la Vista en su lugar');
 });
 
 // ---------------------------------------------------------------------------
