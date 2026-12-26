@@ -19061,3 +19061,60 @@ Los puntos nuevos siguen la numeración y empiezan en el 55.
 56. **Aviso de la ventana en pantallas chicas.** El lugar de los mensajes está arriba del formulario (CD323), así que en una pantalla de 390 por 700 píxeles un rechazo de la ventana queda fuera de la vista. La ventana sigue abierta y el aviso se anuncia a los lectores de pantalla.
 57. **Números de objetivo repetidos.** Como el número es el de la lista de origen, un objetivo estratégico y un ADN pueden mostrar el mismo. El texto los distingue.
 58. **Foco después de agregar o eliminar.** Agregar una línea, eliminarla y "Borrar todo" redibujan la pantalla y no reponen el foco del teclado, como en el punto 54.
+
+### Decisiones del juez al preparar el décimo bloque (CD328 a CD335)
+
+El décimo bloque pone en pantalla las tres fichas de B4 y la etapa B5, las metas. CD273, CD276, CD295 a CD297, CD307, las reglas EB11, EB12, EB14, EB15 y EDB8 y las pruebas BS.23 a BS.26 y BS.29 a BS.35 fijan el comportamiento. Además corrige dos defectos hallados al verificar el noveno bloque, que venían de decisiones del juez: avisos que quedan fuera de la vista (CD323, y también en B3 desde CD318) y números de objetivo repetidos (CD323). Las tomó el juez y el estudiante las revisa aquí.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Dónde están las fichas? | **CD328.** B4 tiene cuatro hojas, con un botón para cada una: "Tablero", "Ficha del objetivo", "Ficha del indicador" y "Ficha de la iniciativa". La hoja actual lleva `aria-current` y el texto "hoja actual". Se abre en "Tablero"; la hoja abierta y el elemento elegido no se guardan (EB12). Las fichas las dibuja `formularioFicha(datos, tablero, ficha)`. |
+| ¿Cómo se llena una ficha? | **CD329.** Una lista con la opción vacía ofrece los objetivos con línea, los indicadores o las iniciativas que entrega `consolidarTablero`; sin elemento elegido los campos están deshabilitados y vacíos. El objetivo tiene "Definición del objetivo" (¿qué quiero realmente conseguir?), "Conceptualizar la medición" (¿qué necesito asegurar?) y "Responsables"; su registro en `fichasObjetivo` se crea al primer dato. El indicador tiene los nueve campos de BS.24 en ese orden: el tipo es una lista (vacío, "Creciente", "Decreciente") con la nota "Vacío significa Creciente."; la frecuencia, una lista con la opción vacía y las nueve. La iniciativa tiene los seis de BS.25. Los textos libres se guardan en cada pulsación, tal como se escriben. La línea base y la fecha se guardan al salir del campo, después de `validarEntrada` de `"lineaBase"` y `"fechaLineaBase"`: un rechazo avisa, conserva el valor anterior y lo repone en el campo. La línea base se guarda como número o `null`; la fecha, como AAAA-MM-DD o `null`, y se muestra dd/mm/aaaa. Escribir no redibuja la pantalla. |
+| ¿Cómo se vacía una ficha? | **CD330.** Cada ficha tiene "Eliminar". Sin elemento elegido no hace nada. Con uno pide "Borrar" y, en otra línea, "Está seguro que desea eliminar todos los datos", y vacía solo los campos de esa ficha; el elemento y sus líneas no cambian. |
+| ¿Qué muestra B5? | **CD331.** `pantallaMetas(datos, par)` muestra el título "Metas"; una lista con la opción vacía de los pares que hoy se ven, "indicador (objetivo)", en el orden de `armarControl`; y, con un par elegido, su objetivo, indicador, tipo (el vacío es "Creciente"), frecuencia, unidad, línea base (la vacía es 0) y fecha, tomados de la ficha; los botones "+", "-" y "Borrar metas"; y una lista vertical de períodos, con el encabezado fijo, cada uno con su número y el campo de la meta. Sin pares dice "El tablero no muestra ningún indicador. Agregue líneas en B4, Tablero." [redacción de Mtx]. El par elegido no se guarda. Desde el bloque 11, "Definir metas" del Control elegirá el par. |
+| ¿Cómo se escriben y se quitan las metas? | **CD332.** La meta se guarda al salir del campo: `validarEntrada` de `"meta"` con el tipo y la línea base del indicador; un rechazo avisa con el texto del Validador, conserva la anterior y la repone; si pasa, se guarda lo que devuelve `resolverPeriodos` con `"meta"` y se muestra con dos decimales, sin redibujar la lista. Una meta que no cumple la ficha actual queda marcada "por debajo de la línea base" o "por encima de la línea base" [redacción de Mtx], según `listarAdvertencias` de `"metas"`. "+" usa `"agregar"` y con 365 avisa "Número máximo de Periodos". "-" y "Borrar metas" no hacen nada sin períodos; "-" pide "¿Está seguro que desea borrar la Meta?" y "Borrar metas" pide "BORRADO DE METAS" y, en otra línea, "LAS METAS ALMACENADAS SERAN BORRADAS PERMANENTEMENTE, ¿DESEA CONTINUAR?". El foco queda en el botón pulsado. |
+| ¿Dónde salen los avisos? | **CD333.** Todo aviso de rechazo aparece junto al control que lo causó y queda a la vista, sin que el estudiante tenga que desplazarse para verlo: en B4, debajo del formulario "Agregar una línea" o dentro de la ventana de cambio; en B3, junto al grupo de controles del botón pulsado; en las fichas y en Metas, junto al campo o botón. El aviso conserva `role="alert"` y mostrarlo no mueve el foco. Vale para 390 por 700 y para 1366 por 650 píxeles. |
+| ¿Cómo se muestra un objetivo en B4 y B5? | **CD334.** Solo con su texto, sin número, en la tabla, en las listas, en la ventana de cambio, en las fichas y en Metas. El número es el de la lista de origen y se repetía. B2 y B3 no cambian. |
+| ¿Qué código y qué pruebas anteriores cambian? | **CD335.** Lo nuevo va entre comentarios de apertura y de cierre. Pueden cambiar líneas existentes de los bloques séptimo, octavo y noveno de la Parte B solo si CD328, CD333 o CD334 lo exigen; cada una se reporta y `sinBloque10PB` la repone. No cambian el Motor de Cálculo, el Motor de Gráficos, el Validador, la Persistencia ni el Exportador, y la Vista no suma métodos. X.1 sigue en rojo, por `armarSerie` y `dibujarGrafico`. |
+
+### Décimo bloque: las fichas y las metas
+
+#### 1. Qué se implementó
+
+La etapa B4 tiene cuatro hojas: el tablero y las fichas del objetivo, del indicador y de la iniciativa (CD328 a CD330). La etapa B5 ya tiene pantalla: se elige un indicador con su objetivo, se ven los datos de su ficha y se agregan, escriben y quitan las metas por período (CD331 y CD332). Ningún campo redibuja la pantalla al escribir.
+
+Se corrigieron dos defectos de las pantallas anteriores. Cada aviso de rechazo sale ahora junto al control que lo causó y queda a la vista (CD333), lo que resuelve el punto 56; el aviso fuera de la vista también ocurría en B3. Los objetivos se muestran en B4 y B5 solo con su texto (CD334), lo que resuelve el punto 57.
+
+El código nuevo son nueve fragmentos entre comentarios de apertura y de cierre: el estilo, la Vista (funciones sueltas, con `formularioFicha` y `pantallaMetas` de CD273), la llamada desde el formulario de la Parte B, el aviso a la vista, los tres lugares de aviso de B3 y B4, los eventos de los campos y las acciones de los botones. Fuera de ellos cambiaron líneas de los bloques octavo y noveno, solo por CD333 y CD334: las del lugar de los mensajes en B3 y en B4, la que elige dónde escribir el mensaje y las que escriben el nombre del objetivo. `sinBloque10PB` las repone. Los demás componentes quedan igual.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **Textos nuevos [redacción de Mtx].** Las opciones vacías "Elija un objetivo", "Elija un indicador" y "Elija una iniciativa"; la lista "Indicador (objetivo)", los encabezados "Período" y "Meta", la indicación "dd/mm/aaaa" y las etiquetas accesibles "Hojas del tablero", "Eliminar los datos de la ficha del objetivo" y sus dos parecidas, "Agregar un período", "Quitar el último período", "Borrar metas de este indicador", "Meta del período 1" y "Períodos".
+- **Un lugar de aviso por sitio.** Cada lugar existe desde que se dibuja la pantalla y solo uno tiene texto a la vez. Si queda fuera de la vista, la pantalla se desplaza lo mínimo y el foco no se mueve. Elegir otro elemento u otro par quita el aviso.
+- **En B3.** El lugar va debajo de cada grupo: Agrupar, Grupos y Causa y efecto.
+- **Lista de períodos.** "+" agrega una fila al final y "-" quita la última, sin rehacer la lista, para no borrar el aviso de un campo rechazado. La lista no pasa del 60 por ciento del alto de la ventana, su encabezado queda fijo y "+" la desplaza hasta el final.
+- **Lo elegido.** La hoja, el elemento de cada ficha y el par se conservan al pasar de una etapa a otra mientras la página está abierta.
+- **Campos.** Los textos libres van en áreas de varias líneas y la unidad en una caja de una línea.
+- **Línea base.** En la ficha se escribe como número, por ejemplo 70. En el encabezado de Metas sale con dos decimales, como las metas.
+- **Marca de una meta.** El campo queda asociado a su marca, para que un lector de pantalla la lea con él.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, en la carpeta del repositorio, con Node 24.18.0 en Windows. Antes de tocar nada la suite daba "428 de 429 comprobaciones correctas." con una sola falla, X.1. Con las dieciocho pruebas nuevas, X.307 a X.324, escritas y sin código daba "429 de 447": fallaban X.1 y diecisiete de las nuevas, y pasaba X.322, que cubre huecos del noveno bloque. Con el código da "446 de 447", dos corridas seguidas, y la única falla es X.1, por `armarSerie` y `dibujarGrafico`.
+
+Cambiaron estos ayudantes y pruebas existentes. Se agregó `sinBloque10PB` y su línea en `sinPosterioresPB`. El comentario inicial del archivo nombra las pruebas nuevas. X.271 y X.282 ya no esperan B5 sin pantalla. Las constantes de los objetivos del tablero y X.304 esperan el texto sin número. El ayudante de los mensajes lee todos los lugares de aviso, y X.282 y X.293 esperan cada lugar en su sitio nuevo. En X.314 y X.315, que son nuevas, se corrigió la etapa activa que esperaban, después de la corrida sin código.
+
+Siete cambios hechos a propósito en una copia del código hicieron fallar la suite: guardar una meta sin compararla con la línea base, quitar un período sin confirmar, vaciar con "Eliminar" las fichas de otros elementos, ofrecer en B4 más de 70 objetivos, recortar lo escrito en la ventana de cambio, dejar elegida la lista "Elegir existente" y redibujar al escribir en una ficha. Los de los 70, el recorte y la lista son los huecos del noveno bloque que cubre X.322.
+
+También se abrió la aplicación en Microsoft Edge sin ventana, con un perfil temporal, la red bloqueada y datos de prueba con 40 líneas y 35 períodos. En 390 por 700 y en 1366 por 650 píxeles quedaron a la vista los avisos de "Agregar", de "Aceptar" con la ventana abierta en la línea 30, de "Aplicar" en B3, de una meta rechazada en el período 30 y de la línea base de la ficha, y la página no se desbordó a lo ancho. En 390 píxeles se comprobó además que el foco queda en el botón pulsado y que escribir en una ficha no lo quita.
+
+Lo que no se comprobó: no se miró en Firefox, con lector de pantalla, en un dispositivo táctil ni fuera de Windows.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos nuevos siguen la numeración y empiezan en el 59.
+
+59. **Línea base en Metas.** CD331 y BS.29 escriben "0" y "70" y Mtx muestra "0.00" y "70.00", como las metas. Por confirmar.
+60. **Vaciar una meta.** Vaciar el campo de una meta borra también la precaución, el ideal, el resultado y su fecha, sin confirmación, como dice BS.34. El estudiante no ve esos datos en B5.
+61. **Aviso y cambio de pantalla.** Si el rechazo ocurre porque el estudiante salió del campo pulsando una hoja u otra etapa, el aviso desaparece con la pantalla. El valor anterior se conserva.
+62. **Aviso del máximo de perspectivas.** El aviso de B1 no entra en CD333 y, con diez perspectivas, queda por debajo de la vista en 390 por 700 y en 1366 por 650 píxeles.

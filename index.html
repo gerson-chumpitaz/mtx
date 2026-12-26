@@ -54,6 +54,25 @@
     .pb-tabla-lineas td span { display: block; margin-bottom: 0.25rem; }
     .pb-tabla-lineas td button { font-size: 0.85rem; white-space: nowrap; }
     /* PE, Parte B, noveno bloque: fin del estilo. */
+    /* PE, Parte B, décimo bloque: inicio del estilo de las fichas, las metas y los avisos (CD328 a CD335). */
+    .pb-hojas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+    .pb-hojas button[data-pb-hoja][aria-current="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+    .pb-hoja-marca { font-size: 0.8rem; font-style: italic; margin-left: 0.35rem; }
+    .pb-ficha { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; max-width: 40rem; margin: 0.75rem 0; }
+    .pb-campo-ficha { min-width: 0; }
+    .pb-ficha textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #9aa5b1; border-radius: 3px; resize: vertical; }
+    .pb-nota { font-size: 0.85rem; color: #4a5560; }
+    .pb-datos-metas { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.2rem 0.75rem; margin: 0.75rem 0; }
+    .pb-datos-metas dt { font-weight: 600; }
+    .pb-datos-metas dd { margin: 0; min-height: 1.4em; overflow-wrap: anywhere; }
+    .pb-lista-periodos { max-width: 30rem; max-height: 60vh; overflow: auto; scroll-padding-top: 2.5rem; border: 1px solid #d9e0e7; border-radius: 6px; background: #fff; }
+    .pb-tabla-periodos { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; }
+    .pb-tabla-periodos thead th { position: sticky; top: 0; z-index: 1; background: #eef2f6; }
+    .pb-tabla-periodos th, .pb-tabla-periodos td { text-align: left; vertical-align: top; padding: 0.25rem 0.5rem; }
+    .pb-tabla-periodos input { width: 9rem; max-width: 100%; font: inherit; }
+    .pb-marca-meta[hidden] { display: none; }
+    .pb-mensaje { scroll-margin: 3rem 0 1rem; }
+    /* PE, Parte B, décimo bloque: fin del estilo. */
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #f5f7fa; line-height: 1.4; }
     header { background: #fff; border-bottom: 1px solid #d9e0e7; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -5490,6 +5509,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // PE, Parte B, noveno bloque: inicio de la pantalla del tablero (CD323).
       if (activa === 4) cuerpo = pantallaTablero(datos, tableroPB(datos));
       // PE, Parte B, noveno bloque: fin de la pantalla del tablero.
+      // PE, Parte B, décimo bloque: inicio de las hojas de B4 y de la pantalla de B5 (CD328 y CD331).
+      if (activa === 4) cuerpo = conHojasB4PB(datos, cuerpo);
+      if (activa === 5) cuerpo = pantallaMetas(datos, parElegidoPB);
+      // PE, Parte B, décimo bloque: fin de las hojas de B4 y de la pantalla de B5.
       return [recorridoPB(estadoEtapasPB({ datos: { PE: datos } }), activa), el('div', { clase: 'etapa-pe-cuerpo', 'data-pb-activa': activa }, [cuerpo])];
     }
 
@@ -5763,8 +5786,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const partes = [el('h3', { texto: TEXTOS_MAPA_PB.titulo })];
       if (listaPE(parteB.perspectivas).length === 0) partes.push(el('p', { clase: 'pendiente', texto: MENSAJES_PB.sinPerspectivas }));
       if (lectura.ocultas.length > 0) partes.push(el('p', { clase: 'aviso', 'data-pb-ocultas': true, texto: notaOcultasPB(lectura.ocultas.length) }));
-      partes.push(el('div', { clase: 'pb-mensaje', role: 'alert', 'data-pb-mensaje': true }));
-      partes.push(...formulariosMapaPB(datos, lectura));
+      formulariosMapaPB(datos, lectura).forEach((grupo, i) => partes.push(grupo, lugarAvisoPB(['agrupar', 'grupos', 'relacion'][i])));
       partes.push(el('div', { clase: 'pe-acciones' }, [['borrarRelacionesPB', 'Borrar relaciones'], ['borrarGruposPB', 'Borrar grupos'], ['borrarMapaPB', 'Borrar todo']]
         .map(([accion, texto]) => el('button', { type: 'button', 'data-accion': accion, texto }))));
       if (!lectura.vacio) partes.push(el('div', { clase: 'pb-mapa-dibujo', 'data-pb-dibujo': true, role: 'group', 'aria-label': 'Dibujo del mapa', tabindex: '0' }, [MotorGraficos.dibujarMapa(lectura)]));
@@ -5785,12 +5807,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     // Muestra un mensaje, con su título si lo tiene, en su lugar de B3 sin redibujar la pantalla, así que lo escrito se conserva (CD319).
     function mostrarMensajeMapaPB(titulo, mensaje) {
-      const lugar = controlMapaPB('data-pb-mensaje');
+      const lugar = lugarDelAvisoPB();
       if (!lugar) return;
       const partes = [];
       if (titulo) partes.push(el('strong', { texto: titulo }));
       if (mensaje) partes.push(el('p', { texto: mensaje }));
       lugar.replaceChildren(...partes);
+      // PE, Parte B, décimo bloque: inicio del aviso a la vista (CD333).
+      if (partes.length > 0) asomarAvisoPB(lugar);
+      // PE, Parte B, décimo bloque: fin del aviso a la vista.
     }
 
     // Recibe el nombre escrito de un grupo y la parteB. Devuelve true si el Validador lo acepta; si no, muestra su aviso y devuelve false (CD319).
@@ -5911,6 +5936,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Recibe la acción de un botón del mapa y sus atributos y la ejecuta, sin el mensaje anterior. Una acción desconocida no hace nada.
     function ejecutarAccionMapaPB(accion, datos) {
       mostrarMensajeMapaPB('', '');
+      // PE, Parte B, décimo bloque: inicio del lugar del aviso en B3 (CD333).
+      destinoAvisoPB = DESTINOS_AVISO_PB[accion] || null;
+      // PE, Parte B, décimo bloque: fin del lugar del aviso en B3.
       if (accion === 'agruparPB') agruparPB();
       else if (accion === 'modificarGrupoPB') modificarGrupoPB();
       else if (accion === 'borrarGrupoPB') borrarGrupoPB();
@@ -5975,9 +6003,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return periodos > 1 ? '\nSe borrarán también ' + periodos + ' períodos con sus metas y resultados' : '';
     }
 
-    // Recibe un objetivo de consolidarTablero y devuelve cómo se escribe: su número y su texto (CD323).
+    // Recibe un objetivo de consolidarTablero y devuelve cómo se escribe: solo su texto, porque el número es el de su lista de origen y se repetía (CD334).
     function textoObjetivoPB(objetivo) {
-      return objetivo.numero === null ? objetivo.texto : objetivo.numero + '. ' + objetivo.texto;
+      return objetivo.texto;
     }
 
     // Recibe las perspectivas y el identificador de una y devuelve su nombre, o "<Perspectiva n>" si no lo tiene, como en el mapa (CD323).
@@ -6048,8 +6076,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const partes = [el('h3', { texto: TEXTOS_TABLERO_PB.titulo })];
       if (tablero.listas.objetivos.length === 0) partes.push(el('p', { clase: 'pendiente', texto: TEXTOS_TABLERO_PB.sinObjetivos }));
       if (tablero.ocultas > 0) partes.push(el('p', { clase: 'aviso', 'data-pb-ocultas': true, texto: notaLineasOcultasPB(tablero.ocultas) }));
-      partes.push(el('div', { clase: 'pb-mensaje', role: 'alert', 'data-pb-mensaje': true }));
-      partes.push(formularioLineaPB(tablero));
+      partes.push(formularioLineaPB(tablero), lugarAvisoPB('alta'));
       partes.push(el('div', { 'data-pb-ventana': true }));
       partes.push(tablero.lineas.length === 0 ? el('p', { texto: TEXTOS_TABLERO_PB.vacio }) : tablaLineasPB(datos, tablero));
       partes.push(el('div', { clase: 'pe-acciones' }, [el('button', { type: 'button', 'data-accion': 'borrarTableroPB', 'aria-label': 'Borrar todo el tablero', texto: 'Borrar todo' })]));
@@ -6084,6 +6111,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         el('button', { type: 'button', 'data-accion': accion, 'aria-label': texto + ' el cambio: ' + deQue, texto }));
       const panel = el('div', { clase: 'pb-ventana', role: 'dialog', 'aria-label': titulo, tabindex: '-1', 'data-pb-panel': true, 'data-pb-linea': posicion, 'data-pb-pieza': campo },
         [el('h4', { texto: titulo }), el('div', { clase: 'pb-ventana-campos' }, controles.concat(botones))]);
+      // PE, Parte B, décimo bloque: inicio del aviso de la ventana (CD333).
+      panel.append(lugarAvisoPB('ventana'));
+      // PE, Parte B, décimo bloque: fin del aviso de la ventana.
       mostrarMensajeMapaPB('', '');
       lugar.replaceChildren(panel);
       if (typeof panel.focus === 'function') panel.focus();
@@ -6193,6 +6223,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Recibe la acción de un botón del tablero y sus atributos y la ejecuta, sin el mensaje anterior. Una acción desconocida no hace nada.
     function ejecutarAccionTableroPB(accion, datos) {
       mostrarMensajeMapaPB('', '');
+      // PE, Parte B, décimo bloque: inicio del lugar del aviso en B4 (CD333).
+      destinoAvisoPB = DESTINOS_AVISO_PB[accion] || null;
+      // PE, Parte B, décimo bloque: fin del lugar del aviso en B4.
       if (accion === 'agregarLineaPB') agregarLineaPB();
       else if (accion === 'cambiarCeldaPB') abrirVentanaPB(Number(datos.pbLinea), datos.pbPieza);
       else if (accion === 'aceptarCambioPB') aceptarCambioPB();
@@ -6201,6 +6234,432 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       else if (accion === 'borrarTableroPB') borrarTableroPB();
     }
     // PE, Parte B, noveno bloque: fin de la Vista del tablero.
+
+    // PE, Parte B, décimo bloque: inicio de la Vista de las fichas, las metas y los avisos (Construction II, décimo bloque; CD328 a CD333).
+    // Las cuatro hojas de B4, las tres fichas, la etapa B5 y el lugar de los avisos de la Parte B. Como en las pantallas anteriores, lo que escribe el
+    // estudiante llega al DOM solo como texto o como valor, todo atributo empieza por data-pb- (salvo data-accion) y la Parte A solo se lee. Ningún evento
+    // input ni change de una ficha o de una meta redibuja la pantalla: los campos se llenan en su lugar.
+
+    // Las hojas de B4 (CD328), los textos de las fichas y de B5 y el lugar del aviso de cada botón de B3 y de B4 (CD333). El texto del máximo de períodos y
+    // las confirmaciones son los del libro; "sinPares", las marcas y la nota del tipo son redacción de Mtx.
+    const HOJAS_B4_PB = Object.freeze([
+      Object.freeze({ hoja: 'tablero', nombre: 'Tablero' }),
+      Object.freeze({ hoja: 'objetivo', nombre: 'Ficha del objetivo' }),
+      Object.freeze({ hoja: 'indicador', nombre: 'Ficha del indicador' }),
+      Object.freeze({ hoja: 'iniciativa', nombre: 'Ficha de la iniciativa' })
+    ]);
+    const TEXTOS_METAS_PB = Object.freeze({
+      titulo: 'Metas',
+      sinPares: 'El tablero no muestra ningún indicador. Agregue líneas en B4, Tablero.',
+      eliminarFicha: 'Borrar\nEstá seguro que desea eliminar todos los datos',
+      maximo: 'Número máximo de Periodos',
+      quitar: '¿Está seguro que desea borrar la Meta?',
+      borrar: 'BORRADO DE METAS\nLAS METAS ALMACENADAS SERAN BORRADAS PERMANENTEMENTE, ¿DESEA CONTINUAR?',
+      metaPorDebajoDeLineaBase: 'por debajo de la línea base',
+      metaPorEncimaDeLineaBase: 'por encima de la línea base'
+    });
+    const DESTINOS_AVISO_PB = Object.freeze({
+      agruparPB: 'agrupar', modificarGrupoPB: 'grupos', borrarGrupoPB: 'grupos', aplicarRelacionPB: 'relacion', agregarLineaPB: 'alta', aceptarCambioPB: 'ventana'
+    });
+
+    // Los campos de cada ficha en su orden (BS.23 a BS.25). control: 'area', 'texto', 'numero', 'fecha' o 'lista', con sus opciones [valor, texto].
+    const FICHAS_PB = Object.freeze({
+      objetivo: Object.freeze({ lista: 'objetivosConLinea', rotulo: 'Objetivo', sinElegir: 'Elija un objetivo', campos: Object.freeze([
+        { campo: 'definicion', rotulo: 'Definición del objetivo', nota: '¿qué quiero realmente conseguir?', control: 'area' },
+        { campo: 'conceptualizacion', rotulo: 'Conceptualizar la medición', nota: '¿qué necesito asegurar?', control: 'area' },
+        { campo: 'responsables', rotulo: 'Responsables', control: 'area' }
+      ]) }),
+      indicador: Object.freeze({ lista: 'indicadores', rotulo: 'Indicador', sinElegir: 'Elija un indicador', campos: Object.freeze([
+        { campo: 'definicion', rotulo: 'Definición', control: 'area' },
+        { campo: 'tipo', rotulo: 'Tipo', nota: 'Vacío significa Creciente.', control: 'lista', opciones: [['', ''], ['creciente', 'Creciente'], ['decreciente', 'Decreciente']] },
+        { campo: 'responsable', rotulo: 'Responsable', control: 'area' },
+        { campo: 'formula', rotulo: 'Fórmula de cálculo', control: 'area' },
+        { campo: 'fuente', rotulo: 'Fuente de verificación', control: 'area' },
+        { campo: 'frecuencia', rotulo: 'Frecuencia de medición', control: 'lista', opciones: [['', '']].concat(FRECUENCIAS_PB.map((f) => [f, f])) },
+        { campo: 'unidad', rotulo: 'Unidad de medición', control: 'texto' },
+        { campo: 'lineaBase', rotulo: 'Línea base', control: 'numero' },
+        { campo: 'fechaLineaBase', rotulo: 'Fecha de la línea base', control: 'fecha' }
+      ]) }),
+      iniciativa: Object.freeze({ lista: 'iniciativas', rotulo: 'Iniciativa', sinElegir: 'Elija una iniciativa', campos: Object.freeze([
+        { campo: 'porQue', rotulo: 'Por qué', control: 'area' },
+        { campo: 'donde', rotulo: 'Dónde', control: 'area' },
+        { campo: 'cuando', rotulo: 'Cuándo', control: 'area' },
+        { campo: 'quien', rotulo: 'Quién', control: 'area' },
+        { campo: 'como', rotulo: 'Cómo', control: 'area' },
+        { campo: 'costo', rotulo: 'Cuánto va a costar', control: 'area' }
+      ]) })
+    });
+
+    // Lo que es de la Vista y no se guarda (EB12): la hoja abierta de B4, el elemento elegido en cada ficha, el par elegido en Metas y el lugar donde sale
+    // el próximo aviso. Al recargar empiezan así.
+    let hojaB4PB = 'tablero';
+    const elegidoFichaPB = { objetivo: null, indicador: null, iniciativa: null };
+    let parElegidoPB = null;
+    let destinoAvisoPB = null;
+
+    // Recibe el nombre de un lugar y devuelve un lugar de aviso vacío, con role="alert" (CD333).
+    function lugarAvisoPB(nombre) {
+      return el('div', { clase: 'pb-mensaje', role: 'alert', 'data-pb-mensaje': nombre });
+    }
+
+    // Vacía todos los lugares de aviso de la pantalla, para que no queden dos, y devuelve el del destino actual, o el primero si no está (CD333).
+    function lugarDelAvisoPB() {
+      const lugares = Array.from(seccionDe('PE').querySelectorAll('[data-pb-mensaje]'));
+      lugares.forEach((lugar) => lugar.replaceChildren());
+      return lugares.find((lugar) => lugar.getAttribute('data-pb-mensaje') === destinoAvisoPB) || lugares[0];
+    }
+
+    // Recibe un lugar con un aviso y, si quedó fuera de la vista, desplaza lo mínimo para que se vea; no mueve el foco (CD333).
+    function asomarAvisoPB(lugar) {
+      if (typeof lugar.scrollIntoView === 'function') lugar.scrollIntoView({ block: 'nearest' });
+    }
+
+    // Recibe el nombre de un lugar y un mensaje y lo muestra allí, en una ficha o en Metas.
+    function avisarPB(destino, mensaje) {
+      destinoAvisoPB = destino;
+      mostrarMensajeMapaPB('', mensaje);
+    }
+
+    // Recibe el nombre de un lugar y vacía solo su aviso.
+    function limpiarAvisoPB(destino) {
+      const lugar = controlMapaPB('data-pb-mensaje', destino);
+      if (lugar) lugar.replaceChildren();
+    }
+
+    // Recibe un atributo y su valor y da el foco al primer control que los tiene.
+    function enfocarPB(atributo, valor) {
+      const control = controlMapaPB(atributo, valor);
+      if (control && typeof control.focus === 'function') control.focus();
+    }
+
+    // Recibe una fecha AAAA-MM-DD y la devuelve como dd/mm/aaaa; otro texto sale igual y lo que no es texto, vacío (CD329).
+    function fechaPantallaPB(fecha) {
+      const texto = textoRecibidoPB(fecha);
+      const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(texto);
+      return partes === null ? texto : partes[3] + '/' + partes[2] + '/' + partes[1];
+    }
+
+    // Recibe datos.PE y el contenido de la hoja "Tablero" y devuelve B4: los cuatro botones de hoja, con la marca en la actual, y la hoja abierta (CD328).
+    function conHojasB4PB(datos, hojaTablero) {
+      const botones = HOJAS_B4_PB.map(({ hoja, nombre }) => {
+        const actual = hoja === hojaB4PB;
+        const marca = el('span', { clase: 'pb-hoja-marca', texto: 'hoja actual' });
+        marca.hidden = !actual;
+        return el('button', { type: 'button', 'data-accion': 'hojaPB', 'data-pb-hoja': hoja, 'aria-current': actual ? 'true' : 'false' }, [el('span', { texto: nombre }), marca]);
+      });
+      return el('div', {}, [
+        el('div', { clase: 'pb-hojas', role: 'group', 'aria-label': 'Hojas del tablero' }, botones),
+        hojaB4PB === 'tablero' ? hojaTablero : formularioFicha(datos, tableroPB(datos), hojaB4PB)
+      ]);
+    }
+
+    // Recibe la parteB, la ficha y el identificador del elemento elegido y devuelve lo guardado en su ficha, o un objeto vacío.
+    function datosFichaPB(parteB, ficha, id) {
+      if (ficha === 'objetivo') return objetoPE(listaPE(parteB.fichasObjetivo).find((dada) => objetoPE(dada).objetivo === id));
+      return objetoPE(objetoPE(buscarPorIdPB(parteB[FICHAS_PB[ficha].lista], id)).ficha);
+    }
+
+    // Recibe el campo de una ficha y su valor guardado y devuelve cómo se escribe en el control: la línea base como número y la fecha dd/mm/aaaa (CD329).
+    function textoCampoFichaPB(campo, valor) {
+      if (campo === 'tipo') return valor === 'creciente' || valor === 'decreciente' ? valor : '';
+      if (campo === 'lineaBase') return Number.isFinite(valor) ? String(valor) : '';
+      if (campo === 'fechaLineaBase') return fechaPantallaPB(valor);
+      return textoRecibidoPB(valor);
+    }
+
+    // Recibe los controles de una ficha, lo guardado y si hay un elemento elegido: llena cada control y lo deshabilita sin elemento (CD329).
+    function llenarFichaPB(controles, guardado, hayElegido) {
+      controles.forEach((control) => {
+        const campo = control.getAttribute('data-pb-ficha');
+        control.value = textoCampoFichaPB(campo, guardado[campo]);
+        control.disabled = !hayElegido;
+      });
+    }
+
+    // Recibe la descripción de un campo y devuelve su control con su etiqueta; la línea base y la fecha llevan además el lugar de su aviso (CD329, CD333).
+    function campoFichaPB(dado) {
+      const atributos = { 'data-pb-ficha': dado.campo, 'aria-label': dado.rotulo + (dado.nota ? ': ' + dado.nota : '') };
+      let control;
+      if (dado.control === 'lista') control = el('select', atributos, dado.opciones.map(([value, texto]) => el('option', { value, texto })));
+      else if (dado.control === 'area') control = el('textarea', Object.assign({ rows: 2 }, atributos));
+      else {
+        control = el('input', Object.assign({ type: 'text', autocomplete: 'off', inputmode: dado.control === 'numero' ? 'decimal' : null,
+          placeholder: dado.control === 'fecha' ? 'dd/mm/aaaa' : null }, atributos));
+      }
+      const etiqueta = el('label', { clase: 'pb-campo-mapa' }, [el('span', { texto: dado.rotulo }), dado.nota ? el('span', { clase: 'pb-nota', texto: dado.nota }) : null, control]);
+      const conAviso = dado.control === 'numero' || dado.control === 'fecha';
+      return { control, nodo: el('div', { clase: 'pb-campo-ficha' }, [etiqueta, conAviso ? lugarAvisoPB(dado.campo) : null]) };
+    }
+
+    // B4. Recibe datos.PE, lo que devuelve consolidarTablero y 'objetivo', 'indicador' o 'iniciativa' y devuelve la ficha: la lista de elementos con su
+    // opción vacía, sus campos y "Eliminar" (CD328 a CD330, BS.23 a BS.26).
+    function formularioFicha(datos, tablero, ficha) {
+      const dada = FICHAS_PB[ficha];
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      const elementos = tablero.listas[dada.lista];
+      if (!elementos.some((elemento) => elemento.id === elegidoFichaPB[ficha])) elegidoFichaPB[ficha] = null;
+      const elegido = elegidoFichaPB[ficha];
+      const nombre = HOJAS_B4_PB.find((hoja) => hoja.hoja === ficha).nombre;
+      const lista = listaMapaPB({ 'data-pb-elegir': ficha, 'aria-label': dada.rotulo }, dada.sinElegir,
+        elementos.map((elemento) => [elemento.id, ficha === 'objetivo' ? textoObjetivoPB(elemento) : elemento.texto]));
+      lista.value = elegido === null ? '' : String(elegido);
+      const campos = dada.campos.map(campoFichaPB);
+      llenarFichaPB(campos.map((campo) => campo.control), elegido === null ? {} : datosFichaPB(parteB, ficha, elegido), elegido !== null);
+      return el('div', { clase: 'pe-pantalla', 'data-pb-pantalla': 'ficha-' + ficha }, [
+        el('h3', { texto: nombre }),
+        campoMapaPB(dada.rotulo, lista),
+        el('div', { clase: 'pb-ficha' }, campos.map((campo) => campo.nodo)),
+        el('div', { clase: 'pe-acciones' }, [el('button', { type: 'button', 'data-accion': 'eliminarFichaPB', 'aria-label': 'Eliminar los datos de la ' + nombre.toLowerCase(), texto: 'Eliminar' })])
+      ]);
+    }
+
+    // Deja los campos de la ficha abierta como lo guardado del elemento elegido, sin redibujar la pantalla.
+    function refrescarFichaPB() {
+      const id = elegidoFichaPB[hojaB4PB];
+      const guardado = id === null ? {} : datosFichaPB(estado.datos.PE.parteB, hojaB4PB, id);
+      llenarFichaPB(Array.from(seccionDe('PE').querySelectorAll('[data-pb-ficha]')), guardado, id !== null);
+    }
+
+    // Recibe la ficha, el identificador del elemento, el campo y su valor ya interpretado y lo guarda si cambia. La ficha del objetivo se crea con su
+    // primer dato (CD329).
+    function guardarCampoFichaPB(ficha, id, campo, valor) {
+      const parteB = estado.datos.PE.parteB;
+      if (ficha === 'objetivo') {
+        const actual = parteB.fichasObjetivo.find((dada) => dada.objetivo === id);
+        if (actual === undefined ? valor === '' : actual[campo] === valor) return;
+        const nueva = Object.assign({ objetivo: id, definicion: '', conceptualizacion: '', responsables: '' }, actual, { [campo]: valor });
+        const fichasObjetivo = actual === undefined ? parteB.fichasObjetivo.concat([nueva]) : parteB.fichasObjetivo.map((dada) => (dada === actual ? nueva : dada));
+        guardarParteBPB(Object.assign({}, parteB, { fichasObjetivo }));
+        return;
+      }
+      const lista = FICHAS_PB[ficha].lista;
+      const elemento = parteB[lista].find((dado) => dado.id === id);
+      if (elemento === undefined || elemento.ficha[campo] === valor) return;
+      const cambiado = Object.assign({}, elemento, { ficha: Object.assign({}, elemento.ficha, { [campo]: valor }) });
+      guardarParteBPB(Object.assign({}, parteB, { [lista]: parteB[lista].map((dado) => (dado === elemento ? cambiado : dado)) }));
+    }
+
+    // Recibe el control de una ficha y el tipo de evento. Los textos y las listas se guardan en cada evento, tal como están. La línea base y la fecha, solo
+    // al salir del campo y si el Validador las acepta; un rechazo avisa, conserva lo anterior y lo repone (CD329, BS.24).
+    function escribirFichaPB(control, tipo) {
+      const ficha = hojaB4PB;
+      const campo = control.dataset.pbFicha;
+      const id = ficha === 'tablero' ? null : elegidoFichaPB[ficha];
+      if (id === null) return;
+      const alSalir = campo === 'lineaBase' || campo === 'fechaLineaBase';
+      if (alSalir && tipo !== 'change') return;
+      let valor = control.value;
+      if (alSalir) {
+        const respuesta = Validador.validarEntrada(campo, control.value);
+        if (!respuesta.valido) {
+          control.value = textoCampoFichaPB(campo, datosFichaPB(estado.datos.PE.parteB, ficha, id)[campo]);
+          avisarPB(campo, respuesta.mensaje);
+          return;
+        }
+        valor = campo === 'lineaBase' ? numeroPE(control.value) : fechaEscritaAIsoPB(control.value);
+      } else if (campo === 'tipo' && valor !== 'creciente' && valor !== 'decreciente') {
+        valor = null;
+      }
+      guardarCampoFichaPB(ficha, id, campo, valor);
+      if (alSalir) {
+        control.value = textoCampoFichaPB(campo, valor);
+        limpiarAvisoPB(campo);
+      }
+      sincronizarRecorridoPB(seccionDe('PE'), estadoEtapasPB(estado));
+    }
+
+    // "Eliminar" de la ficha abierta: sin elemento no hace nada; con uno pide confirmación y vacía solo los campos de esa ficha (CD330, BS.26).
+    function eliminarFichaPB() {
+      const ficha = hojaB4PB;
+      const id = ficha === 'tablero' ? null : elegidoFichaPB[ficha];
+      if (id === null || !confirmarAccion(TEXTOS_METAS_PB.eliminarFicha)) return;
+      const vacia = ficha === 'objetivo' ? { definicion: '', conceptualizacion: '', responsables: '' } : elementoNuevoPB(ficha, id, '').ficha;
+      const parteB = estado.datos.PE.parteB;
+      const clave = ficha === 'objetivo' ? 'fichasObjetivo' : FICHAS_PB[ficha].lista;
+      const vaciada = parteB[clave].map((dada) => {
+        if (ficha === 'objetivo') return dada.objetivo === id ? Object.assign({}, dada, vacia) : dada;
+        return dada.id === id ? Object.assign({}, dada, { ficha: Object.assign({}, dada.ficha, vacia) }) : dada;
+      });
+      guardarParteBPB(Object.assign({}, parteB, { [clave]: vaciada }));
+      refrescarFichaPB();
+      mostrarMensajeMapaPB('', '');
+      sincronizarRecorridoPB(seccionDe('PE'), estadoEtapasPB(estado));
+    }
+
+    // Recibe datos.PE y devuelve las filas de armarControl sin filtro: los pares que hoy se ven, en su orden (CD331).
+    function filasMetasPB(datos) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      return MotorCalculo.armarControl(tableroPB(datos), parteB.pares, null).filas;
+    }
+
+    // Recibe las filas de armarControl y un { objetivo, indicador } o null y devuelve la fila de ese par, o null.
+    function filaDeParPB(filas, par) {
+      return filas.find((fila) => par !== null && par !== undefined && fila.objetivo.id === par.objetivo && fila.indicador.id === par.indicador) || null;
+    }
+
+    // Recibe la parteB y un par y devuelve, por posición de período desde 0, el texto de la marca de las metas que no cumplen la ficha actual (CD332, BS.31).
+    function marcasMetasPB(parteB, par) {
+      const posicion = posicionParPB(parteB.pares, par);
+      const marcas = new Map();
+      Validador.listarAdvertencias('metas', parteB).advertencias.forEach((aviso) => {
+        if (aviso.indice === posicion) marcas.set(aviso.participante, TEXTOS_METAS_PB[aviso.codigo]);
+      });
+      return marcas;
+    }
+
+    // Recibe el número de un período, su meta y su marca y devuelve su fila: el número, el campo de la meta, la marca y el lugar de su aviso (CD332, CD333).
+    function filaPeriodoPB(numero, meta, marca) {
+      const campo = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-pb-meta': numero,
+        'aria-label': 'Meta del período ' + numero, 'aria-describedby': 'pb-marca-meta-' + numero });
+      campo.value = decimalDosCifras(meta);
+      const nota = el('p', { clase: 'pe-aviso pb-marca-meta', id: 'pb-marca-meta-' + numero, 'data-nivel': 'advertencia', 'data-pb-marca-meta': true, texto: marca || '' });
+      nota.hidden = !marca;
+      return el('tr', { 'data-pb-periodo': numero }, [el('th', { scope: 'row', texto: String(numero) }), el('td', {}, [campo, nota, lugarAvisoPB('periodo-' + numero)])]);
+    }
+
+    // Recibe datos.PE y la fila de armarControl del par elegido, o null, y devuelve lo que va bajo la lista de Metas: los datos del indicador tomados de su
+    // ficha, los tres botones y la lista de períodos (CD331).
+    function cuerpoMetasPB(datos, fila) {
+      if (fila === null) return [];
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      const ficha = objetoPE(objetoPE(buscarPorIdPB(parteB.indicadores, fila.indicador.id)).ficha);
+      const lineaBase = numeroPE(ficha.lineaBase);
+      const dados = [['Objetivo', fila.objetivo.texto], ['Indicador', fila.indicador.texto], ['Tipo', ficha.tipo === 'decreciente' ? 'Decreciente' : 'Creciente'],
+        ['Frecuencia', textoRecibidoPB(ficha.frecuencia)], ['Unidad', textoRecibidoPB(ficha.unidad)], ['Línea base', decimalDosCifras(lineaBase === null ? 0 : lineaBase)],
+        ['Fecha de la línea base', fechaPantallaPB(ficha.fechaLineaBase)]];
+      const par = { objetivo: fila.objetivo.id, indicador: fila.indicador.id };
+      const marcas = marcasMetasPB(parteB, par);
+      const periodos = listaPE(objetoPE(listaPE(parteB.pares)[posicionParPB(parteB.pares, par)]).periodos);
+      const botones = [['agregarPeriodoPB', '+', 'Agregar un período'], ['quitarPeriodoPB', '-', 'Quitar el último período'], ['borrarMetasPB', 'Borrar metas', 'Borrar metas de este indicador']]
+        .map(([accion, texto, rotulo]) => el('button', { type: 'button', 'data-accion': accion, 'aria-label': rotulo, texto }));
+      const tabla = el('table', { clase: 'pb-tabla-periodos' }, [
+        el('thead', {}, [el('tr', {}, ['Período', 'Meta'].map((texto) => el('th', { scope: 'col', texto })))]),
+        el('tbody', { 'data-pb-periodos': true }, periodos.map((periodo, k) => filaPeriodoPB(k + 1, listaPE(periodo)[0], marcas.get(k))))
+      ]);
+      return [
+        el('dl', { clase: 'pb-datos-metas' }, [].concat(...dados.map(([rotulo, valor]) => [el('dt', { texto: rotulo }), el('dd', { texto: valor })]))),
+        el('div', { clase: 'pe-acciones' }, botones),
+        lugarAvisoPB('periodos'),
+        el('div', { clase: 'pb-lista-periodos', 'data-pb-lista': true, role: 'group', 'aria-label': 'Períodos', tabindex: '0' }, [tabla])
+      ];
+    }
+
+    // B5. Recibe datos.PE y el par elegido, { objetivo, indicador } o null, y devuelve la pantalla de Metas: la lista de pares, "indicador (objetivo)", y lo
+    // del par elegido (CD331, BS.29).
+    function pantallaMetas(datos, par) {
+      const filas = filasMetasPB(datos);
+      const partes = [el('h3', { texto: TEXTOS_METAS_PB.titulo })];
+      if (filas.length === 0) {
+        partes.push(el('p', { clase: 'pendiente', texto: TEXTOS_METAS_PB.sinPares }));
+      } else {
+        const elegida = filaDeParPB(filas, par);
+        const lista = listaMapaPB({ 'data-pb-elegir': 'par', 'aria-label': 'Indicador (objetivo)' }, 'Elija un indicador',
+          filas.map((fila) => [fila.objetivo.id + ':' + fila.indicador.id, fila.indicador.texto + ' (' + fila.objetivo.texto + ')']));
+        lista.value = elegida === null ? '' : elegida.objetivo.id + ':' + elegida.indicador.id;
+        partes.push(campoMapaPB('Indicador (objetivo)', lista), el('div', { 'data-pb-metas': true }, cuerpoMetasPB(datos, elegida)));
+      }
+      return el('div', { clase: 'pe-pantalla', 'data-pb-pantalla': 'metas' }, partes);
+    }
+
+    // Recibe la lista de elementos de una ficha o la de pares de Metas y muestra lo del elegido, sin redibujar la pantalla y sin avisos anteriores.
+    function elegirEnListaPB(lista) {
+      const cual = lista.dataset.pbElegir;
+      if (cual === 'par') {
+        const [objetivo, indicador] = lista.value.split(':').map(Number);
+        parElegidoPB = lista.value === '' ? null : { objetivo, indicador };
+        const cuerpo = controlMapaPB('data-pb-metas');
+        if (cuerpo) cuerpo.replaceChildren(...cuerpoMetasPB(estado.datos.PE, filaDeParPB(filasMetasPB(estado.datos.PE), parElegidoPB)));
+      } else if (cual === hojaB4PB && FICHAS_PB[cual] !== undefined) {
+        elegidoFichaPB[cual] = lista.value === '' ? null : Number(lista.value);
+        refrescarFichaPB();
+      }
+      mostrarMensajeMapaPB('', '');
+    }
+
+    // Deja al día las marcas de todas las filas de Metas, sin redibujarlas.
+    function sincronizarMarcasPB() {
+      const marcas = marcasMetasPB(estado.datos.PE.parteB, parElegidoPB);
+      Array.from(seccionDe('PE').querySelectorAll('[data-pb-periodo]')).forEach((fila, k) => {
+        const nota = fila.querySelector('[data-pb-marca-meta]');
+        if (!nota) return;
+        nota.textContent = marcas.get(k) || '';
+        nota.hidden = !marcas.has(k);
+      });
+    }
+
+    // Recibe el campo de la meta de un período, al salir de él. La valida contra el tipo y la línea base del indicador: un rechazo avisa, conserva la
+    // anterior y la repone; si pasa, guarda lo que devuelve resolverPeriodos y la muestra con dos decimales. Vacía borra los datos del período (CD332).
+    function escribirMetaPB(campo) {
+      const par = parElegidoPB;
+      if (par === null) return;
+      const parteB = estado.datos.PE.parteB;
+      const numero = Number(campo.dataset.pbMeta);
+      const periodos = listaPE(objetoPE(listaPE(parteB.pares)[posicionParPB(parteB.pares, par)]).periodos);
+      if (!Number.isInteger(numero) || numero < 1 || numero > periodos.length) return;
+      const ficha = objetoPE(objetoPE(buscarPorIdPB(parteB.indicadores, par.indicador)).ficha);
+      const respuesta = Validador.validarEntrada('meta', campo.value, { tipo: ficha.tipo, lineaBase: ficha.lineaBase });
+      if (!respuesta.valido) {
+        campo.value = decimalDosCifras(periodos[numero - 1][0]);
+        avisarPB('periodo-' + numero, respuesta.mensaje);
+        return;
+      }
+      const valor = numeroPE(campo.value);
+      const cambio = MotorCalculo.resolverPeriodos(parteB.pares, 'meta', { objetivo: par.objetivo, indicador: par.indicador, periodo: numero, valor });
+      if (cambio.pares === null) return;
+      guardarParteBPB(Object.assign({}, parteB, { pares: cambio.pares }));
+      campo.value = decimalDosCifras(valor);
+      limpiarAvisoPB('periodo-' + numero);
+      sincronizarMarcasPB();
+      sincronizarRecorridoPB(seccionDe('PE'), estadoEtapasPB(estado));
+    }
+
+    // "+", "-" y "Borrar metas". La lista de períodos cambia en su lugar, sin reemplazar los botones ni las filas que quedan, y el foco queda en el botón
+    // pulsado. "-" y "Borrar metas" no hacen nada sin períodos y piden confirmación; "+" con 365 avisa (CD332, BS.32, BS.33 y BS.35).
+    function cambiarPeriodosPB(accion) {
+      const par = parElegidoPB;
+      if (par === null) return;
+      enfocarPB('data-accion', accion);
+      const parteB = estado.datos.PE.parteB;
+      const posicion = posicionParPB(parteB.pares, par);
+      if (posicion < 0) return;
+      const cantidad = listaPE(parteB.pares[posicion].periodos).length;
+      limpiarAvisoPB('periodos');
+      if (accion !== 'agregarPeriodoPB' && (cantidad === 0 || !confirmarAccion(accion === 'quitarPeriodoPB' ? TEXTOS_METAS_PB.quitar : TEXTOS_METAS_PB.borrar))) return;
+      const operacion = accion === 'agregarPeriodoPB' ? 'agregar' : (accion === 'quitarPeriodoPB' ? 'quitar' : 'borrarMetas');
+      const cambio = MotorCalculo.resolverPeriodos(parteB.pares, operacion, { objetivo: par.objetivo, indicador: par.indicador });
+      if (cambio.rechazo === 'maximo') avisarPB('periodos', TEXTOS_METAS_PB.maximo);
+      if (cambio.pares === null) return;
+      guardarParteBPB(Object.assign({}, parteB, { pares: cambio.pares }));
+      const cuerpo = controlMapaPB('data-pb-periodos');
+      const filas = Array.from(cuerpo.querySelectorAll('[data-pb-periodo]'));
+      if (operacion === 'agregar') {
+        cuerpo.append(filaPeriodoPB(cantidad + 1, null, ''));
+        const lista = controlMapaPB('data-pb-lista');
+        if (lista) lista.scrollTop = lista.scrollHeight;
+      } else if (operacion === 'quitar') {
+        cuerpo.replaceChildren(...filas.slice(0, -1));
+      } else {
+        filas.forEach((fila) => { fila.querySelector('[data-pb-meta]').value = ''; });
+        mostrarMensajeMapaPB('', '');
+        sincronizarMarcasPB();
+      }
+      sincronizarRecorridoPB(seccionDe('PE'), estadoEtapasPB(estado));
+    }
+
+    // Recibe la acción de un botón de las fichas o de Metas y sus atributos y la ejecuta. Cambiar de hoja redibuja y deja el foco en su botón (CD328).
+    function ejecutarAccionFichasPB(accion, datos) {
+      if (accion === 'hojaPB') {
+        if (!HOJAS_B4_PB.some((dada) => dada.hoja === datos.pbHoja)) return;
+        hojaB4PB = datos.pbHoja;
+        redibujarPB();
+        enfocarPB('data-pb-hoja', hojaB4PB);
+      } else if (accion === 'eliminarFichaPB') {
+        eliminarFichaPB();
+      } else {
+        cambiarPeriodosPB(accion);
+      }
+    }
+    // PE, Parte B, décimo bloque: fin de la Vista de las fichas, las metas y los avisos.
 
     function el(etiqueta, propiedades, hijos) {
       const nodo = document.createElement(etiqueta);
@@ -11943,6 +12402,20 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             return;
           }
           // PE, Parte B, noveno bloque: fin de las listas "Elegir existente".
+          // PE, Parte B, décimo bloque: inicio de los campos de las fichas y de las metas (CD329 y CD332).
+          if (objetivo.dataset.pbElegir !== undefined) {
+            if (evento.type === 'change') elegirEnListaPB(objetivo);
+            return;
+          }
+          if (objetivo.dataset.pbFicha !== undefined) {
+            escribirFichaPB(objetivo, evento.type);
+            return;
+          }
+          if (objetivo.dataset.pbMeta !== undefined) {
+            if (evento.type === 'change') escribirMetaPB(objetivo);
+            return;
+          }
+          // PE, Parte B, décimo bloque: fin de los campos de las fichas y de las metas.
           if (evento.type === 'change' && objetivo.dataset.fichaLista) {
             elegirFichaPI(objetivo.dataset.fichaLista, objetivo.value);
             return;
@@ -12083,6 +12556,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             ejecutarAccionTableroPB(boton.dataset.accion, boton.dataset);
             break;
           // PE, Parte B, noveno bloque: fin de las acciones del tablero.
+          // PE, Parte B, décimo bloque: inicio de las acciones de las fichas y de las metas (CD328, CD330 y CD332).
+          case 'hojaPB':
+          case 'eliminarFichaPB':
+          case 'agregarPeriodoPB':
+          case 'quitarPeriodoPB':
+          case 'borrarMetasPB':
+            ejecutarAccionFichasPB(boton.dataset.accion, boton.dataset);
+            break;
+          // PE, Parte B, décimo bloque: fin de las acciones de las fichas y de las metas.
           case 'navegar':
             mostrarMatriz(boton.dataset.matriz);
             break;
