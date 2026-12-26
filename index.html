@@ -4808,6 +4808,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         aplicarEstilos(hojaResultados, estilos.Resultados);
         XLSX.utils.book_append_sheet(libro, hojaDatos, 'Datos');
         XLSX.utils.book_append_sheet(libro, hojaResultados, 'Resultados');
+        // PE, Parte B, duodécimo bloque: inicio de las hojas que llegan en el resultado (CD348 y CD355).
+        // Recibe en resultado.hojasPB las hojas ya armadas por la Vista, como { nombre, filas }, y las agrega en su orden. No decide qué llevan.
+        listaPE(objetoPE(resultado).hojasPB).forEach(({ nombre, filas }) => {
+          const hoja = XLSX.utils.aoa_to_sheet(filas);
+          aplicarEstilos(hoja, mapaHojaPB(filas, filas.bloques));
+          XLSX.utils.book_append_sheet(libro, hoja, nombre);
+        });
+        // PE, Parte B, duodécimo bloque: fin de las hojas que llegan en el resultado.
         const nombreArchivo = 'Mtx-' + matriz + '.xlsx';
         XLSX.writeFile(libro, nombreArchivo);
         return nombreArchivo;
@@ -5321,6 +5329,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const caja = seccionDe('PE').querySelector('.errores');
       if (caja === null || caja === undefined) return;
       caja.replaceChildren(el('p', { clase: 'pe-aviso-archivo', role: 'status', texto }));
+      // PE, Parte B, duodécimo bloque: inicio del párrafo a la vista con la pestaña B (CD354).
+      if (parteActivaPB === 'B') asomarAvisoPB(caja);
+      // PE, Parte B, duodécimo bloque: fin del párrafo a la vista con la pestaña B.
     }
 
     // PE: exporta la Parte A en cualquier situación menos vacía (CD154). Con avisos exporta igual y los nombra; un fallo al escribir el archivo se dice en el mismo lugar.
@@ -5330,12 +5341,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       try {
         const parteA = parteADeEstadoPE(estado);
         const exportacion = evaluarExportacionPE(parteA, evaluarPE(estado));
+        // PE, Parte B, duodécimo bloque: inicio de los datos de la Parte B (CD347 y CD348).
+        const avisadasPB = sumarParteBPB(exportacion, estado);
+        // PE, Parte B, duodécimo bloque: fin de los datos de la Parte B.
         if (exportacion.vacio) {
           mostrarAvisoExportarPE(MENSAJES_EXPORTAR_PE.vacio);
           return;
         }
         Exportador.exportarXLSX('PE', parteA, exportacion);
         if (exportacion.etapasConAvisos.length > 0) mostrarAvisoExportarPE(mensajeExportarConAvisosPE(exportacion.etapasConAvisos));
+        // PE, Parte B, duodécimo bloque: inicio de los avisos de la Parte B (CD354).
+        if (avisadasPB.length > 0) mostrarAvisoExportarPE(textoAvisosExportarPB(exportacion.etapasConAvisos, avisadasPB));
+        // PE, Parte B, duodécimo bloque: fin de los avisos de la Parte B.
       } catch (error) {
         mostrarAvisoExportarPE(MENSAJES_EXPORTAR_PE.fallo + (error !== null && typeof error === 'object' && typeof error.message === 'string' ? error.message : ''));
       }
@@ -7009,6 +7026,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         const mismo = edicion !== null && edicion.clave === clave && edicion.campo === nombre;
         ponerValorControlPB(campo, mismo ? edicion.valor : valoresControlPB(fila)[nombre]);
         avisarPB(nombre + ':' + clave, respuesta.mensaje);
+        // PE, Parte B, duodécimo bloque: inicio de la marca del rechazo en la pulsación (CD346).
+        if (pulsacionPB !== null) pulsacionPB.rechazo = true;
+        // PE, Parte B, duodécimo bloque: fin de la marca del rechazo en la pulsación.
       } else if (!sinCambioControlPB(campo)) {
         ponerValorControlPB(campo, valoresControlPB(fila)[nombre]);
       }
@@ -7198,7 +7218,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         return;
       }
       cerrarFechaControlPB();
-      mostrarMensajeMapaPB('', '');
+      // PE, Parte B, duodécimo bloque: inicio del botón de la pulsación que provocó el rechazo (CD346).
+      // "Guardar" no abre la ventana y "Graficar" no dice nada, porque los dos taparían el aviso. Los demás botones actúan y lo dejan.
+      const rechazadaPB = rechazoEnPulsacionPB(accion, datos);
+      if (rechazadaPB && (accion === 'guardarControlPB' || accion === 'graficarPB')) return;
+      // PE, Parte B, duodécimo bloque: fin del botón de la pulsación que provocó el rechazo.
+      if (!rechazadaPB) mostrarMensajeMapaPB('', '');
       if (accion === 'guardarControlPB') abrirFechaControlPB(datos.pbPar);
       else if (accion === 'graficarPB') graficarPB(datos.pbPar);
       else if (accion === 'borrarEscalasPB') borrarEscalasPB();
@@ -7206,6 +7231,210 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       else if (accion === 'verFichaPB' || accion === 'definirMetasPB') abrirDesdeControlPB(accion, datos.pbPar);
     }
     // PE, Parte B, undécimo bloque: fin de la Vista del Control.
+
+    // PE, Parte B, duodécimo bloque: inicio de la exportación de la Parte B y de la pulsación (Construction II, duodécimo bloque; CD346 a CD354).
+    // Funciones sueltas. La Vista arma las hojas de la Parte B con lo mismo que usa para dibujar cada pantalla y el Exportador solo las escribe. Exportar no
+    // guarda ni cambia el estado, el borrador del Control, el filtro ni la pantalla (CD352).
+
+    // La pulsación de ratón o de toque en curso sobre un botón, { accion, par, rechazo }, o null. No se guarda (CD346).
+    let pulsacionPB = null;
+
+    // El color propio de las cinco hojas de la Parte B (CD353, provisional).
+    const ESTILOS_EXPORTACION_PB = Object.freeze({ oscuro: '1F6F78', claro: 'DDF0F2' });
+    // Lo que dice el párrafo del archivo sobre la Parte B (CD354; redacción de Mtx).
+    const MENSAJES_EXPORTAR_PB = Object.freeze({
+      exportado: 'El archivo se exportó.',
+      avisos: 'En la Parte B hay avisos en: ',
+      cierre: '. Revíselos en esas etapas; el archivo no los lista.'
+    });
+    // Las listas de parteB que, con algún elemento, hacen que el archivo lleve la Parte B (CD347).
+    const LISTAS_EXPORTAR_PB = Object.freeze(['perspectivas', 'seguimientos', 'grupos', 'relaciones', 'lineas', 'indicadores', 'inductores', 'iniciativas', 'fichasObjetivo', 'pares']);
+
+    // Recibe el elemento pulsado, o null si fue una tecla, y anota sobre qué botón está la pulsación. Cada pulsación o tecla olvida la anterior (CD346).
+    function anotarPulsacionPB(objetivo) {
+      const boton = objetivo === null ? null : objetivo.closest('[data-accion]');
+      pulsacionPB = boton ? { accion: boton.dataset.accion, par: boton.dataset.pbPar, rechazo: false } : null;
+    }
+
+    // Recibe la acción y los atributos del botón que se ejecuta y devuelve true si su misma pulsación provocó un rechazo. La pulsación se gasta (CD346).
+    function rechazoEnPulsacionPB(accion, datos) {
+      const pulsada = pulsacionPB;
+      pulsacionPB = null;
+      return pulsada !== null && pulsada.rechazo && pulsada.accion === accion && pulsada.par === datos.pbPar;
+    }
+
+    // Recibe la parteB y devuelve true si alguna de sus listas tiene algún elemento (CD347).
+    function hayDatosParteBPB(parteB) {
+      return LISTAS_EXPORTAR_PB.some((lista) => listaPE(objetoPE(parteB)[lista]).length > 0);
+    }
+
+    // Recibe los bloques de una hoja, cada uno [título, encabezado, filas], y devuelve sus filas como apilarBloquesPI, que omite los vacíos. Si todos lo
+    // están, quedan el título y el encabezado del primero, para que se vea que no hay nada (CD348, BS.10).
+    function apilarBloquesPB(bloques) {
+      if (bloques.some((bloque) => bloque[2].length > 0)) return apilarBloquesPI(bloques);
+      const [titulo, encabezado] = bloques[0];
+      const filas = [[titulo], encabezado];
+      filas.bloques = [{ titulo, filaTitulo: 1, filaEncabezado: 2, primeraFila: 3, ultimaFila: 2, columnas: encabezado.length, encabezado: encabezado.slice() }];
+      return filas;
+    }
+
+    // Recibe un valor y devuelve la celda numérica: el número si es finito y null si no, que no se escribe (CD352).
+    function numeroCeldaPB(valor) {
+      return Number.isFinite(valor) ? valor : null;
+    }
+
+    // Recibe una fecha guardada y devuelve su celda de texto dd/mm/aaaa, o null si no hay (CD352).
+    function fechaCeldaPB(valor) {
+      return textoCeldaPE(fechaPantallaPB(valor));
+    }
+
+    // Recibe datos.PE y devuelve las filas de "Perspectivas": su número y su texto, en su orden (CD349).
+    function filasPerspectivasPB(datos) {
+      return listaPE(objetoPE(objetoPE(datos).parteB).perspectivas).map((perspectiva, i) => [i + 1, textoCeldaPE(objetoPE(perspectiva).texto)]);
+    }
+
+    // Recibe la lectura del mapa y devuelve las filas de "Grupos y objetivos": por perspectiva, los grupos y después los objetivos (CD349).
+    function filasElementosMapaPB(lectura) {
+      const filas = [];
+      lectura.bandas.forEach((banda) => [['Grupo', banda.grupos], ['Objetivo', banda.objetivos]].forEach(([tipo, elementos]) => {
+        elementos.forEach((elemento) => filas.push([textoCeldaPE(banda.texto), tipo, textoCeldaPE(elemento.texto)]));
+      }));
+      return filas;
+    }
+
+    // Recibe la lectura del mapa y devuelve las filas de las relaciones que B3 muestra, con su número (CD349).
+    function filasRelacionesMapaPB(lectura) {
+      return lectura.relaciones.map((relacion) => [relacion.numero, textoCeldaPE(relacion.causa.texto), numeroCeldaPB(relacion.causa.punto),
+        textoCeldaPE(relacion.efecto.texto), numeroCeldaPB(relacion.efecto.punto)]);
+    }
+
+    // Recibe datos.PE y lo que devuelve consolidarTablero y devuelve una fila por línea que B4 muestra, nombrada como en su tabla (CD350).
+    function filasTableroPB(datos, tablero) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      const avisos = Validador.listarAdvertencias('tablero', parteB).advertencias;
+      return tablero.lineas.map((linea) => {
+        const faltan = avisos.filter((aviso) => aviso.indice === linea.posicion).map((aviso) => aviso.campo);
+        const celdas = COLUMNAS_TABLERO_PB.map(({ campo }) => {
+          if (faltan.includes(campo)) return TEXTOS_TABLERO_PB.sinElemento;
+          return textoCeldaPE(campo === 'objetivo' ? textoObjetivoPB(linea.objetivo) : linea[campo].texto);
+        });
+        return [textoCeldaPE(nombrePerspectivaPB(parteB.perspectivas, linea.perspectiva))].concat(celdas);
+      });
+    }
+
+    // Recibe el campo de una ficha y su valor guardado y devuelve su celda (CD350).
+    function celdaFichaPB(campo, valor) {
+      if (campo === 'tipo') return valor === 'creciente' ? 'Creciente' : (valor === 'decreciente' ? 'Decreciente' : null);
+      if (campo === 'lineaBase') return numeroCeldaPB(valor);
+      if (campo === 'fechaLineaBase') return fechaCeldaPB(valor);
+      return textoCeldaPE(valor);
+    }
+
+    // Recibe datos.PE, lo que devuelve consolidarTablero y 'objetivo', 'indicador' o 'iniciativa' y devuelve el bloque de esa ficha: una fila por cada
+    // elemento que ofrece su lista en B4, aunque la ficha esté vacía (CD350).
+    function bloqueFichaPB(datos, tablero, ficha) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      const dada = FICHAS_PB[ficha];
+      const filas = tablero.listas[dada.lista].map((elemento) => {
+        const guardado = datosFichaPB(parteB, ficha, elemento.id);
+        const nombre = ficha === 'objetivo' ? textoObjetivoPB(elemento) : elemento.texto;
+        return [textoCeldaPE(nombre)].concat(dada.campos.map(({ campo }) => celdaFichaPB(campo, guardado[campo])));
+      });
+      return ['Fichas de ' + ficha, [dada.rotulo].concat(dada.campos.map((campo) => campo.rotulo)), filas];
+    }
+
+    // Recibe datos.PE y devuelve una fila por cada período de cada fila que el Control muestra sin filtro, tenga o no datos. El color y el Peligro salen
+    // de lo guardado, con los mismos métodos que usa B6 (CD351).
+    function filasPeriodosPB(datos) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      const filas = [];
+      filasMetasPB(datos).forEach((fila) => {
+        const posicion = posicionParPB(parteB.pares, { objetivo: fila.objetivo.id, indicador: fila.indicador.id });
+        listaPE(objetoPE(listaPE(parteB.pares)[posicion]).periodos).forEach((periodo, k) => {
+          const [meta, precaucion, ideal, resultado, fecha] = listaPE(periodo);
+          const color = MotorCalculo.calcularColorMeta(fila.tipo, precaucion, meta, ideal, resultado).color;
+          filas.push([
+            textoCeldaPE(nombrePerspectivaPB(parteB.perspectivas, fila.perspectiva)), textoCeldaPE(textoObjetivoPB(fila.objetivo)), textoCeldaPE(fila.indicador.texto),
+            k + 1, fechaCeldaPB(fecha), numeroCeldaPB(meta), numeroCeldaPB(precaucion), numeroCeldaPB(ideal), numeroCeldaPB(resultado),
+            color === null ? null : NOMBRES_COLOR_PB[color], textoCeldaPE(MotorCalculo.textoPeligro(fila.tipo, precaucion))
+          ]);
+        });
+      });
+      return filas;
+    }
+
+    // Recibe datos.PE y devuelve las cinco hojas de la Parte B, en su orden, como { nombre, filas } (CD348 a CD351).
+    function hojasExportacionPB(datos) {
+      const lectura = lecturaMapaPB(datos);
+      const tablero = tableroPB(datos);
+      const hoja = (nombre, bloques) => ({ nombre, filas: apilarBloquesPB(bloques) });
+      return [
+        hoja('Perspectivas', [['Perspectivas', ['N.º', 'Perspectiva'], filasPerspectivasPB(datos)]]),
+        hoja('Mapa', [
+          ['Grupos y objetivos', ['Perspectiva', 'Tipo', 'Elemento'], filasElementosMapaPB(lectura)],
+          ['Relaciones de causa y efecto', ['N.º', 'Causa', 'Punto de la causa', 'Efecto', 'Punto del efecto'], filasRelacionesMapaPB(lectura)]
+        ]),
+        hoja('Tablero', [['Tablero', ['Perspectiva'].concat(COLUMNAS_TABLERO_PB.map((columna) => columna.rotulo)), filasTableroPB(datos, tablero)]]),
+        hoja('Fichas', ['objetivo', 'indicador', 'iniciativa'].map((ficha) => bloqueFichaPB(datos, tablero, ficha))),
+        hoja('Períodos', [['Períodos', ['Perspectiva', 'Objetivo', 'Indicador', 'Período', 'Fecha', 'Meta', 'Precaución', 'Ideal', 'Resultado final', 'Color', 'Peligro'],
+          filasPeriodosPB(datos)]])
+      ];
+    }
+
+    // Recibe las filas de una hoja de la Parte B y la descripción de sus bloques y devuelve su mapa de estilos, con la forma del de la Parte A: banda
+    // combinada, encabezados en negrita, bordes, texto ajustado, decimales por columna y, en "Color", el relleno y la letra del semáforo (CD353).
+    function mapaHojaPB(filas, bloques) {
+      const K = ESTILOS_EXPORTACION_PB;
+      // Los anchos salen de mapaHojaPE, que a una hoja sin partes no le pone ningún estilo.
+      const mapa = mapaHojaPE('', filas, bloques);
+      const conFormato = celdasConFormatoDecimal(filas, bloques);
+      const direccion = (fila, columna) => letraDeColumnaExcel(columna) + fila;
+      bloques.forEach((bloque) => {
+        mapa.celdas[direccion(bloque.filaTitulo, 0)] = { relleno: K.oscuro, texto: ESTILOS_EXPORTACION.textoBanda, negrita: true, vertical: 'center' };
+        mapa.filas[bloque.filaTitulo] = ESTILOS_EXPORTACION.altoBanda;
+        if (bloque.columnas > 1) mapa.combinadas.push(direccion(bloque.filaTitulo, 0) + ':' + direccion(bloque.filaTitulo, bloque.columnas - 1));
+        for (let fila = bloque.filaEncabezado; fila <= bloque.ultimaFila; fila++) {
+          for (let columna = 0; columna < bloque.columnas; columna++) {
+            const valor = filas[fila - 1][columna];
+            if (valor === null || valor === undefined) continue;
+            let estilo;
+            if (fila === bloque.filaEncabezado) {
+              estilo = { relleno: K.claro, negrita: true, ajustar: true, bordes: { abajo: { estilo: 'thick', color: K.oscuro } } };
+            } else {
+              estilo = { ajustar: true, vertical: 'top', bordes: bordesFinosExportacion() };
+              if (bloque.encabezado[columna] === 'Color') {
+                const color = Object.keys(NOMBRES_COLOR_PB).find((clave) => NOMBRES_COLOR_PB[clave] === valor);
+                Object.assign(estilo, ESTILOS_EXPORTACION_PE.colores[color]);
+              }
+              if (conFormato[direccion(fila, columna)]) estilo.formato = ESTILOS_EXPORTACION.formatoDecimal;
+            }
+            if (ESTILOS_EXPORTACION.columnasCentradas.includes(bloque.encabezado[columna])) estilo.horizontal = 'center';
+            mapa.celdas[direccion(fila, columna)] = estilo;
+          }
+        }
+      });
+      return mapa;
+    }
+
+    // Recibe la exportación de la Parte A y el estado. Con datos en la Parte B le agrega sus hojas, que también permiten exportar, y devuelve las etapas
+    // de B1 a B6 que están "Con avisos" en el recorrido; sin datos no la toca y devuelve una lista vacía (CD347, CD348 y CD354).
+    function sumarParteBPB(exportacion, actual) {
+      const datos = objetoPE(objetoPE(objetoPE(actual).datos).PE);
+      if (!hayDatosParteBPB(datos.parteB)) return [];
+      exportacion.vacio = false;
+      exportacion.hojasPB = hojasExportacionPB(datos);
+      return estadoEtapasPB(actual)
+        .map((etapa, i) => (etapa.estado === 'conAvisos' ? 'B' + (i + 1) + ' ' + NOMBRES_ETAPAS_PB[i] : null))
+        .filter((etapa) => etapa !== null);
+    }
+
+    // Recibe las etapas con avisos de la Parte A y las de la Parte B, que no vienen vacías, y devuelve el párrafo entero (CD354).
+    function textoAvisosExportarPB(etapasParteA, etapasParteB) {
+      const primero = etapasParteA.length > 0 ? mensajeExportarConAvisosPE(etapasParteA) : MENSAJES_EXPORTAR_PB.exportado;
+      const unidas = etapasParteB.length === 1 ? etapasParteB[0] : etapasParteB.slice(0, -1).join(', ') + ' y ' + etapasParteB[etapasParteB.length - 1];
+      return primero + ' ' + MENSAJES_EXPORTAR_PB.avisos + unidas + MENSAJES_EXPORTAR_PB.cierre;
+    }
+    // PE, Parte B, duodécimo bloque: fin de la exportación de la Parte B y de la pulsación.
 
     function el(etiqueta, propiedades, hijos) {
       const nodo = document.createElement(etiqueta);
@@ -12924,6 +13153,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       despacharEvento(evento) {
         const objetivo = evento.target;
         if (!objetivo || !objetivo.closest) return;
+        // PE, Parte B, duodécimo bloque: inicio de la pulsación y de la tecla (CD346).
+        if (evento.type === 'pointerdown' || evento.type === 'keydown') {
+          anotarPulsacionPB(evento.type === 'pointerdown' ? objetivo : null);
+          return;
+        }
+        // PE, Parte B, duodécimo bloque: fin de la pulsación y de la tecla.
         // PE, Parte B, undécimo bloque: inicio de la salida de un campo del Control (CD338).
         if (evento.type === 'focusout' && objetivo.dataset && objetivo.dataset.pbValor !== undefined) {
           cerrarEdicionControlPB(objetivo);
@@ -13281,6 +13516,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // PE, Parte B, noveno bloque: inicio de la escucha del doble clic (CD325).
       document.addEventListener('dblclick', (evento) => Vista.despacharEvento(evento));
       // PE, Parte B, noveno bloque: fin de la escucha del doble clic.
+      // PE, Parte B, duodécimo bloque: inicio de la escucha de la pulsación y de la tecla (CD346).
+      ['pointerdown', 'keydown'].forEach((tipo) => document.addEventListener(tipo, (evento) => Vista.despacharEvento(evento)));
+      // PE, Parte B, duodécimo bloque: fin de la escucha de la pulsación y de la tecla.
       mostrarMatriz(estado.matrizActiva);
       MATRICES.forEach(actualizarMatriz);
     }

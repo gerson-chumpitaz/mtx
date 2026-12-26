@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código); Módulo 5, Parte B, Control: pruebas X.325 a X.346 (las filas, los períodos, el semáforo, Guardar, los borrados, el borrador, el aviso de B1 y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código); Módulo 5, Parte B, Control: pruebas X.325 a X.346 (las filas, los períodos, el semáforo, Guardar, los borrados, el borrador, el aviso de B1 y las anclas del código); Módulo 5, Parte B, la exportación: pruebas X.347 a X.362 (las hojas de la Parte B, su formato, sus avisos, Guardar tras un rechazo, dos huecos del Control y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -19706,9 +19706,31 @@ function sinBloque11PB(texto) {
   });
   return t;
 }
+// Quita de index.html lo que insertó el duodécimo bloque de la Construction II de la Parte B (sus nueve fragmentos, la región con su línea en blanco) y repone la
+// única línea que cambió, la que quita los avisos anteriores al pulsar un botón del Control (CD346 y CD355). Es una declaración de función, como las anteriores.
+function sinBloque12PB(texto) {
+  let t = texto;
+  [
+    ['        // PE, Parte B, duodécimo bloque: inicio de las hojas que llegan en el resultado (CD348 y CD355).', '        // PE, Parte B, duodécimo bloque: fin de las hojas que llegan en el resultado.', 1],
+    ['      // PE, Parte B, duodécimo bloque: inicio del párrafo a la vista con la pestaña B (CD354).', '      // PE, Parte B, duodécimo bloque: fin del párrafo a la vista con la pestaña B.', 1],
+    ['        // PE, Parte B, duodécimo bloque: inicio de los datos de la Parte B (CD347 y CD348).', '        // PE, Parte B, duodécimo bloque: fin de los datos de la Parte B.', 1],
+    ['        // PE, Parte B, duodécimo bloque: inicio de los avisos de la Parte B (CD354).', '        // PE, Parte B, duodécimo bloque: fin de los avisos de la Parte B.', 1],
+    ['        // PE, Parte B, duodécimo bloque: inicio de la marca del rechazo en la pulsación (CD346).', '        // PE, Parte B, duodécimo bloque: fin de la marca del rechazo en la pulsación.', 1],
+    ['      // PE, Parte B, duodécimo bloque: inicio del botón de la pulsación que provocó el rechazo (CD346).', '      // PE, Parte B, duodécimo bloque: fin del botón de la pulsación que provocó el rechazo.', 1],
+    ['    // PE, Parte B, duodécimo bloque: inicio de la exportación de la Parte B y de la pulsación (Construction II, duodécimo bloque; CD346 a CD354).', '    // PE, Parte B, duodécimo bloque: fin de la exportación de la Parte B y de la pulsación.', 2],
+    ['        // PE, Parte B, duodécimo bloque: inicio de la pulsación y de la tecla (CD346).', '        // PE, Parte B, duodécimo bloque: fin de la pulsación y de la tecla.', 1],
+    ['      // PE, Parte B, duodécimo bloque: inicio de la escucha de la pulsación y de la tecla (CD346).', '      // PE, Parte B, duodécimo bloque: fin de la escucha de la pulsación y de la tecla.', 1]
+  ].forEach(([apertura, cierre, saltos]) => {
+    const ini = t.indexOf(apertura + '\n');
+    const fin = t.indexOf(cierre + '\n', ini);
+    if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + saltos);
+  });
+  return t.split("      if (!rechazadaPB) mostrarMensajeMapaPB('', '');\n").join("      mostrarMensajeMapaPB('', '');\n");
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 12) t = sinBloque12PB(t);
   if (n < 11) t = sinBloque11PB(t);
   if (n < 10) t = sinBloque10PB(t);
   if (n < 9) t = sinBloque9PB(t);
@@ -20380,7 +20402,8 @@ prueba('X.192', 'Anclas del código y del CSS del Exportador de la Parte A, solo
   exactoPI(esperar, [cuenta(marcaPuro14), cuenta(marcaVista14), cuenta(marcaCierre)], [1, 1, 1], '(a) los dos comentarios del bloque y el del orquestador, una vez cada uno');
   esperar(pos('    const Exportador = {') < pos(marcaPuro14) && pos(marcaPuro14) < pos(marcaVista14) && pos(marcaVista14) < pos(marcaCierre), '(a) el bloque va después del Exportador y antes del orquestador');
   // (b) El Exportador y sus funciones de estilo no cambiaron.
-  const exportador = html.slice(pos('    const Exportador = {'), pos(marcaPuro14));
+  const anterior = sinPosterioresPB(11, html);
+  const exportador = anterior.slice(anterior.indexOf('    const Exportador = {'), anterior.indexOf(marcaPuro14));
   exactoPI(esperar, [exportador.split('\n').length, sha(exportador)], [23, '45dd498c6399b04e578692ad9cd557ae1db762ecbf8b75d93bb6e6c42a1adb3e'], '(b) el objeto Exportador es el del bloque anterior, byte por byte');
   // (c) Solo esas inserciones: quitándolas el código es el del bloque anterior, byte por byte.
   const viejo = sinBloque14PE(html);
@@ -26147,6 +26170,507 @@ prueba('X.346', 'Anclas del código: solo el undécimo bloque sobre el index.htm
   esperar(nuevas.includes('pantallaControl') && nuevas.includes('borradorControl') && nuevas.every((nombre) => nombre.endsWith('PB') || nombre === 'pantallaControl' || nombre === 'borradorControl'),
     'los nombres nuevos son de CD273 y CD276 o terminan en PB: ' + nuevas.join());
   esperar(html.indexOf(MARCAS_PB11[4][0]) > html.indexOf('    // PE, Parte B, décimo bloque: fin de la Vista de las fichas, las metas y los avisos.') && html.indexOf(MARCAS_PB11[4][1]) < html.indexOf('    function el('), 'la región de la Vista en su lugar');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, duodécimo bloque: la exportación (pruebas X.347 a X.362). Los valores esperados se transcriben de CD346 a CD355, de CD243, CD289 y
+// BS-10 de VUP.md y se calculan a mano. Las pantallas se manejan con Vista.despacharEvento y se comprueba lo dibujado, lo guardado y el libro escrito.
+// ---------------------------------------------------------------------------
+const HOJAS_PB12 = ['Datos', 'Resultados', 'Perspectivas', 'Mapa', 'Tablero', 'Fichas', 'Períodos'];
+const SIN_DATOS_PB12 = 'Escriba algún dato de la Parte A antes de exportar.';
+const AVISOS_A_PB12 = 'El archivo se exportó, pero hay avisos en: A11 Objetivos Finales. La hoja Resultados los reúne.';
+const avisosBPB12 = (etapas) => 'En la Parte B hay avisos en: ' + etapas + '. Revíselos en esas etapas; el archivo no los lista.';
+const PERSPECTIVAS_PB12 = ['N.º', 'Perspectiva'];
+const ELEMENTOS_PB12 = ['Perspectiva', 'Tipo', 'Elemento'];
+const RELACIONES_PB12 = ['N.º', 'Causa', 'Punto de la causa', 'Efecto', 'Punto del efecto'];
+const TABLERO_PB12 = ['Perspectiva', 'Objetivo', 'Indicador', 'Inductor', 'Iniciativa'];
+const FICHA_OBJETIVO_PB12 = ['Objetivo', 'Definición del objetivo', 'Conceptualizar la medición', 'Responsables'];
+const FICHA_INDICADOR_PB12 = ['Indicador', 'Definición', 'Tipo', 'Responsable', 'Fórmula de cálculo', 'Fuente de verificación', 'Frecuencia de medición', 'Unidad de medición', 'Línea base', 'Fecha de la línea base'];
+const FICHA_INICIATIVA_PB12 = ['Iniciativa', 'Por qué', 'Dónde', 'Cuándo', 'Quién', 'Cómo', 'Cuánto va a costar'];
+const PERIODOS_PB12 = ['Perspectiva', 'Objetivo', 'Indicador', 'Período', 'Fecha', 'Meta', 'Precaución', 'Ideal', 'Resultado final', 'Color', 'Peligro'];
+
+const montarPB12 = (parteA, parteB) => {
+  const m = montarPB7(parteA || parteAPB7(), parteB);
+  vm.runInContext(scriptPorId('sheetjs'), m.app.contexto);
+  m.libros = [];
+  m.app.contexto.XLSX.writeFile = (libro, nombre) => { m.libros.push({ libro, nombre }); };
+  m.exportar = () => { m.clic(nodoPB7('button', { 'data-accion': 'exportar' }, 'Exportar a Excel')); return m.libros[m.libros.length - 1]; };
+  m.caja = () => m.seccion.querySelector('.errores');
+  m.parrafos = () => m.caja().hijos.map((n) => n.textContent);
+  return m;
+};
+// El último libro, escrito como archivo y vuelto a leer: nombres de hoja, filas, celdas y el XML de cada hoja y de los estilos.
+const abrirPB12 = (m) => {
+  if (m.libros.length === 0) throw new Error('no se escribió ningún archivo');
+  const XLSX = m.app.contexto.XLSX;
+  const binario = XLSX.write(m.libros[m.libros.length - 1].libro, { bookType: 'xlsx', type: 'binary' });
+  const leido = XLSX.read(binario, { type: 'binary' });
+  const zip = XLSX.CFB.read(binario, { type: 'binary' });
+  const xml = (ruta) => {
+    const i = zip.FullPaths.findIndex((nombre) => nombre.endsWith(ruta));
+    return i < 0 ? '' : Buffer.from(zip.FileIndex[i].content).toString('utf8');
+  };
+  const nombres = JSON.parse(JSON.stringify(leido.SheetNames));
+  const hoja = (nombre) => leido.Sheets[nombre] || {};
+  const filas = (nombre) => (leido.Sheets[nombre] === undefined ? [] : sinNulosAlFinal(JSON.parse(JSON.stringify(
+    XLSX.utils.sheet_to_json(leido.Sheets[nombre], { header: 1, defval: null })))));
+  const xmlHoja = (nombre) => xml('xl/worksheets/sheet' + (nombres.indexOf(nombre) + 1) + '.xml');
+  return { nombres, hoja, filas, xml, xmlHoja };
+};
+// El estilo escrito de cada celda de una hoja, leído del XML: relleno, negrita, color de letra, bordes, ajuste, alineación y formato numérico.
+const estilosPB12 = (libro, nombre) => {
+  const estilos = libro.xml('xl/styles.xml');
+  const grupo = (etiqueta) => (estilos.match(new RegExp('<' + etiqueta + 's[^>]*>([\\s\\S]*?)</' + etiqueta + 's>')) || ['', ''])[1];
+  const items = (etiqueta) => grupo(etiqueta).match(new RegExp('<' + etiqueta + '(?:\\s[^>]*)?/>|<' + etiqueta + '(?:\\s[^>]*)?>[\\s\\S]*?</' + etiqueta + '>', 'g')) || [];
+  const atributo = (texto, clave) => (texto.match(new RegExp('\\s' + clave + '="([^"]*)"')) || [null, null])[1];
+  const fuentes = items('font');
+  const rellenos = items('fill');
+  const bordes = items('border');
+  const formatos = items('cellXf').length ? items('cellXf') : (grupo('cellXf').match(/<xf(?:\s[^>]*)?\/>|<xf(?:\s[^>]*)?>[\s\S]*?<\/xf>/g) || []);
+  const lado = (borde, clave) => {
+    const dado = borde.match(new RegExp('<' + clave + ' style="([a-z]+)"[^>]*>\\s*<color rgb="([0-9A-F]+)"'));
+    return dado ? dado[1] + ' ' + dado[2] : '';
+  };
+  const celdas = {};
+  Array.from(libro.xmlHoja(nombre).matchAll(/<c r="([A-Z]+\d+)"(?: s="(\d+)")?/g)).forEach(([, direccion, indice]) => {
+    const formato = formatos[Number(indice || 0)] || '';
+    const fuente = fuentes[Number(atributo(formato, 'fontId'))] || '';
+    const relleno = rellenos[Number(atributo(formato, 'fillId'))] || '';
+    const borde = bordes[Number(atributo(formato, 'borderId'))] || '';
+    celdas[direccion] = {
+      relleno: (relleno.match(/<fgColor rgb="([0-9A-F]+)"/) || [null, ''])[1], negrita: /<b\/>/.test(fuente), color: (fuente.match(/<color rgb="([0-9A-F]+)"/) || [null, ''])[1],
+      bordes: ['top', 'bottom', 'left', 'right'].map((clave) => lado(borde, clave)), ajustar: /wrapText="(1|true)"/.test(formato),
+      vertical: atributo(formato, 'vertical') || '', horizontal: atributo(formato, 'horizontal') || '', formato: atributo(formato, 'numFmtId')
+    };
+  });
+  return celdas;
+};
+const combinadasPB12 = (libro, nombre) => Array.from(libro.xmlHoja(nombre).matchAll(/<mergeCell ref="([^"]+)"/g), (m) => m[1]);
+const anchosPB12 = (libro, nombre) => Array.from(libro.xmlHoja(nombre).matchAll(/<col [^>]*width="([\d.]+)"/g), (m) => Number(m[1]));
+
+// Eventos en el orden del navegador para CD346: pulsación, escritura, salida del campo y clic.
+const botonPB12 = (m, accion, par) => m.botones(accion, par === undefined ? undefined : { 'data-pb-par': par })[0];
+const pulsacionPB12 = (m, nodo) => { emularPB8(m); m.app.Vista.despacharEvento({ type: 'pointerdown', target: { closest: (selector) => (selector === '[data-accion]' && nodo.atributos['data-accion'] ? nodo : null), dataset: nodo.dataset } }); };
+const teclaPB12 = (m, nodo, tecla) => m.app.Vista.despacharEvento({ type: 'keydown', key: tecla, target: { closest: () => null, dataset: nodo.dataset } });
+const escribirSinSalirPB12 = (m, par, campo, texto) => {
+  const nodo = campoPB11(m, par, campo);
+  Array.from({ length: texto.length }, (x, i) => texto.slice(0, i + 1)).forEach((parcial) => teclearPB10(m, nodo, parcial, 'input'));
+  return nodo;
+};
+const salirCampoPB12 = (m, nodo) => { teclearPB10(m, nodo, nodo.value, 'change'); teclearPB10(m, nodo, nodo.value, 'focusout'); };
+// La pulsación que saca del campo: sobre el botón, sale el campo y llega el clic (o no, si el botón se movió).
+const pulsarDesdeCampoPB12 = (m, campo, accion, par, conClic) => {
+  const boton = botonPB12(m, accion, par);
+  pulsacionPB12(m, boton);
+  salirCampoPB12(m, campo);
+  if (conClic !== false) m.clic(boton);
+};
+const clicPB12 = (m, accion, par) => {
+  const boton = botonPB12(m, accion, par);
+  pulsacionPB12(m, boton);
+  m.clic(boton);
+};
+const conPeriodoPB12 = () => {
+  const m = montarPB12(parteAPB7(), s5PB10([1, 1, 1]));
+  m.abrirB(6);
+  return m;
+};
+
+prueba('X.347', 'La pulsación que provoca el rechazo no abre la ventana de "Guardar" ni borra el aviso; la siguiente abre con lo que se ve, y con Tab y Enter abre a la primera (CD346)', (esperar) => {
+  [[S_PB11, 'la misma fila'], [R_PB11, 'otra fila']].forEach(([par, detalle]) => {
+    const m = conPeriodoPB12();
+    const antes = foto(m);
+    const campo = escribirSinSalirPB12(m, S_PB11, 'resultado', '85%');
+    pulsarDesdeCampoPB12(m, campo, 'guardarControlPB', par);
+    exactoPI(esperar, [ventanasPB11(m).length, valoresPB11(m, S_PB11)[2], foto(m)], [0, '78.00', antes], detalle + ': sin ventana, el valor anterior y sin guardar');
+    avisoEnPB11(esperar, m, celdaPB11(m, S_PB11, 'resultado'), NUMERO_NO_VALIDO_PB10, detalle);
+    clicPB12(m, 'guardarControlPB', par);
+    exactoPI(esperar, ventanasPB11(m).length, 1, detalle + ': la segunda pulsación abre');
+    exactoPI(esperar, [avisosPB10(m), valoresPB11(m, S_PB11)[2]], [[], '78.00'], detalle + ': sin el aviso y con lo que se ve');
+    aceptarFechaPB11(m);
+    exactoPI(esperar, parGuardadoPB11(m, par).periodos[0][3], par === S_PB11 ? 78 : 14, detalle + ': guarda lo que se veía');
+  });
+  const t = conPeriodoPB12();
+  const campo = escribirSinSalirPB12(t, S_PB11, 'resultado', '85%');
+  pulsacionPB12(t, campo);
+  teclaPB12(t, campo, 'Tab');
+  salirCampoPB12(t, campo);
+  const boton = botonPB12(t, 'guardarControlPB', S_PB11);
+  teclaPB12(t, boton, 'Enter');
+  t.clic(boton);
+  exactoPI(esperar, ventanasPB11(t).length, 1, 'con Tab y Enter abre a la primera');
+});
+
+prueba('X.348', 'La misma pulsación sobre "Graficar" o "Borrar escalas" deja el aviso; tras una pulsación perdida el clic siguiente abre, y con un valor aceptado basta un clic (CD346)', (esperar) => {
+  ['graficarPB', 'borrarEscalasPB'].forEach((accion) => {
+    const m = conPeriodoPB12();
+    m.registro.respuesta = false;
+    const campo = escribirSinSalirPB12(m, S_PB11, 'resultado', '85%');
+    pulsarDesdeCampoPB12(m, campo, accion, accion === 'graficarPB' ? S_PB11 : undefined);
+    avisoEnPB11(esperar, m, celdaPB11(m, S_PB11, 'resultado'), NUMERO_NO_VALIDO_PB10, accion);
+  });
+  const perdida = conPeriodoPB12();
+  const campo = escribirSinSalirPB12(perdida, S_PB11, 'resultado', '85%');
+  pulsarDesdeCampoPB12(perdida, campo, 'guardarControlPB', S_PB11, false);
+  avisoEnPB11(esperar, perdida, celdaPB11(perdida, S_PB11, 'resultado'), NUMERO_NO_VALIDO_PB10, 'sin clic');
+  clicPB12(perdida, 'guardarControlPB', S_PB11);
+  exactoPI(esperar, ventanasPB11(perdida).length, 1, 'después de una pulsación perdida el clic siguiente abre');
+  const bien = conPeriodoPB12();
+  const otro = escribirSinSalirPB12(bien, S_PB11, 'resultado', '85');
+  pulsarDesdeCampoPB12(bien, otro, 'guardarControlPB', S_PB11);
+  exactoPI(esperar, [ventanasPB11(bien).length, valoresPB11(bien, S_PB11)[2], avisosPB10(bien)], [1, '85.00', []], 'con un valor aceptado un solo clic abre');
+});
+
+prueba('X.349', 'Al salir de B6 por cualquier vía y volver, "Periodo" se muestra vacío (CD337; hueco del undécimo bloque)', (esperar) => {
+  const salidas = {
+    'otra etapa': (m) => { m.etapa(3); m.etapa(6); },
+    'otra pestaña': (m) => { m.pestana('A'); m.pestana('B'); },
+    'otro módulo': (m) => { m.navegar('BCG'); m.navegar('PE'); m.pestana('B'); },
+    '"Ver ficha"': (m) => { accionPB11(m, 'verFichaPB', S_PB11); m.etapa(6); },
+    '"Definir metas"': (m) => { accionPB11(m, 'definirMetasPB', S_PB11); m.etapa(6); }
+  };
+  Object.entries(salidas).forEach(([nombre, hacer]) => {
+    const m = enB6PB11(s5PB10([1, 1, 1]));
+    globalPB11(m, '2');
+    exactoPI(esperar, mostradaPB11(listaPB11(m, 'periodo')), ['2', true], nombre + ': antes de salir muestra el elegido');
+    hacer(m);
+    exactoPI(esperar, mostradaPB11(listaPB11(m, 'periodo'))[0], '', nombre + ': al volver está vacío');
+  });
+});
+
+prueba('X.350', 'Con un filtro puesto, "Borrar escalas" vacía también las filas que el filtro no muestra (CD342; hueco del undécimo bloque)', (esperar) => {
+  const m = enB6PB11(s5PB10([2, 2, 1]));
+  frecuenciaPB11(m, 'TRIMESTRAL');
+  exactoPI(esperar, filasPB11(m), [S_PB11], 'el filtro deja una sola fila');
+  accionPB11(m, 'borrarEscalasPB');
+  frecuenciaPB11(m, '');
+  exactoPI(esperar, FILAS_PB11.map((par) => valoresPB11(m, par)), [['', '', ''], ['', '', ''], ['', '', ''], ['', '', '']], 'todas quedan vacías');
+});
+
+prueba('X.351', 'Con la Parte B vacía el libro tiene solo "Datos" y "Resultados", con las celdas y los estilos de antes (CD347)', (esperar) => {
+  const parteA = estadoExportarPE().datos.PE.parteA;
+  [parteBPB7(), parteBPB7({ etapaActiva: 6, siguienteId: 40 })].forEach((parteB) => {
+    const m = montarPB12(parteA, parteB);
+    m.exportar();
+    const libro = abrirPB12(m);
+    exactoPI(esperar, [libro.nombres, m.libros[0].nombre], [['Datos', 'Resultados'], 'Mtx-PE.xlsx'], 'solo las dos hojas');
+    const huella = require('crypto').createHash('sha256').update(libro.xmlHoja('Datos') + libro.xmlHoja('Resultados') + libro.xml('xl/styles.xml'), 'utf8').digest('hex');
+    exactoPI(esperar, huella, '2ddde6a97c238001d605fb23fc9f62a9bf6d17057ceda92499b711e9370276ef', 'el XML de las dos hojas y de los estilos es el de antes');
+  });
+});
+
+prueba('X.352', 'Se exporta con datos solo en la Parte B, con cualquiera de sus diez listas, y sin datos en ninguna parte sale el aviso de hoy (CD347)', (esperar) => {
+  const vacia = appPB7.peVacio().parteA;
+  const nada = montarPB12(vacia, parteBPB7());
+  nada.exportar();
+  exactoPI(esperar, [nada.libros.length, nada.parrafos()], [0, [SIN_DATOS_PB12]], 'sin datos: el aviso y ningún archivo');
+  const listas = {
+    perspectivas: { id: 1, texto: '' }, seguimientos: { origen: 'objetivo', id: 13, perspectiva: 1, texto: 'X' }, grupos: { id: 5, texto: 'Alianzas', perspectiva: 1 },
+    relaciones: relacionPB7('grupo', 5, 'objetivo', 13), lineas: { objetivo: 13, indicador: 7, inductor: 8, iniciativa: 9 }, indicadores: elementoPB7(7, 'Uno', fichaIndicadorPB7()),
+    inductores: elementoPB7(8, 'Dos'), iniciativas: elementoPB7(9, 'Tres', fichaIniciativaPB7()), fichasObjetivo: { objetivo: 13, definicion: 'x', conceptualizacion: '', responsables: '' },
+    pares: parPB7(13, 7)
+  };
+  Object.entries(listas).forEach(([lista, elemento]) => {
+    const m = montarPB12(vacia, parteBPB7({ [lista]: [elemento], siguienteId: 40 }));
+    m.exportar();
+    exactoPI(esperar, [m.libros.length, m.libros.length === 0 ? [] : abrirPB12(m).nombres], [1, HOJAS_PB12], 'solo con ' + lista);
+  });
+});
+
+prueba('X.353', 'Las siete hojas en orden y la hoja "Perspectivas", con su número y su texto o la celda vacía (CD348, CD349)', (esperar) => {
+  const parteB = s5PB10();
+  parteB.perspectivas.push({ id: 30, texto: '   ' });
+  const m = montarPB12(parteAPB7(), parteB);
+  m.exportar();
+  const libro = abrirPB12(m);
+  exactoPI(esperar, libro.nombres, HOJAS_PB12, 'las siete hojas');
+  exactoPI(esperar, libro.filas('Perspectivas'), [['Perspectivas'], PERSPECTIVAS_PB12, [1, 'Financiera'], [2, 'Clientes'], [3, 'Procesos internos'], [4, 'Aprendizaje y crecimiento'], [5]], 'la hoja Perspectivas');
+  exactoPI(esperar, [libro.hoja('Perspectivas').A3 && libro.hoja('Perspectivas').A3.t, libro.hoja('Perspectivas').B7], ['n', undefined], 'el número es número y la celda sin texto no se escribe');
+});
+
+// S5 con puntos distintos, una relación oculta entre las dos visibles y la cuarta perspectiva sin texto.
+const parteBMapaPB12 = () => {
+  const parteB = s5PB10();
+  parteB.relaciones = [
+    { causa: { tipo: 'grupo', id: 5, punto: 2 }, efecto: { tipo: 'objetivo', id: 13, punto: 3 } },
+    { causa: { tipo: 'objetivo', id: 19, punto: 1 }, efecto: { tipo: 'objetivo', id: 13, punto: 1 } },
+    { causa: { tipo: 'objetivo', id: 17, punto: 1 }, efecto: { tipo: 'objetivo', id: 14, punto: 4 } }
+  ];
+  parteB.perspectivas[3].texto = '';
+  return parteB;
+};
+
+prueba('X.354', 'La hoja "Mapa": por perspectiva los grupos antes que los objetivos, una perspectiva sin elementos sin fila y solo las relaciones visibles con su número (CD349)', (esperar) => {
+  const m = montarPB12(parteAPB7(), parteBMapaPB12());
+  m.exportar();
+  const libro = abrirPB12(m);
+  exactoPI(esperar, libro.filas('Mapa'), [
+    ['Grupos y objetivos'], ELEMENTOS_PB12,
+    ['Financiera', 'Grupo', 'Posicionamiento'], ['Financiera', 'Objetivo', O1_PB10], ['Financiera', 'Objetivo', O3_PB10],
+    ['Clientes', 'Grupo', 'Alianzas'], ['Clientes', 'Objetivo', O2_PB10],
+    ['<Perspectiva 4>', 'Objetivo', 'Formación de calidad'], ['<Perspectiva 4>', 'Objetivo', 'Excelencia académica'],
+    [], ['Relaciones de causa y efecto'], RELACIONES_PB12,
+    [1, 'Alianzas', 2, O1_PB10, 3], [2, 'Formación de calidad', 1, O2_PB10, 4]
+  ], 'la hoja Mapa');
+  exactoPI(esperar, ['A13', 'C13', 'E14'].map((c) => libro.hoja('Mapa')[c] && libro.hoja('Mapa')[c].t), ['n', 'n', 'n'], 'los números salen como números');
+});
+
+prueba('X.355', 'La hoja "Tablero": una fila por línea que B4 muestra, en su orden, con "(sin elemento)" como en la pantalla (CD350)', (esperar) => {
+  const parteB = s5PB10();
+  parteB.lineas.splice(1, 0, { objetivo: 19, indicador: 7, inductor: 8, iniciativa: 9 });
+  parteB.lineas.push({ objetivo: 13, indicador: 99, inductor: 12, iniciativa: 13 });
+  const m = montarPB12(parteAPB7(), parteB);
+  m.exportar();
+  exactoPI(esperar, abrirPB12(m).filas('Tablero'), [
+    ['Tablero'], TABLERO_PB12,
+    ['Clientes', O2_PB10, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'],
+    ['Clientes', O2_PB10, 'Reclamos por mes', 'Atención postventa', 'Programa de fidelización'],
+    ['Financiera', O1_PB10, 'Participación de mercado', 'Campañas de captación', 'Plan comercial 2027'],
+    ['Financiera', O3_PB10, 'Índice de liquidez', 'Gestión de caja', 'Política de tesorería'],
+    ['Financiera', O1_PB10, '(sin elemento)', 'Campañas de captación', 'Plan comercial 2027']
+  ], 'la hoja Tablero');
+});
+
+// H3 con fichas llenas y vacías y un indicador sin ninguna línea.
+const parteBFichasPB12 = () => {
+  const parteB = s5PB10();
+  parteB.fichasObjetivo = [{ objetivo: 14, definicion: 'Clientes contentos', conceptualizacion: '', responsables: 'Gerencia' }];
+  parteB.indicadores.push(elementoPB7(30, 'Indicador suelto', fichaIndicadorPB7({ lineaBase: 0 })));
+  parteB.iniciativas[0].ficha = { porQue: 'Retener clientes', donde: '', cuando: '2027', quien: '', como: '', costo: '5000' };
+  return parteB;
+};
+
+prueba('X.356', 'Los tres bloques de "Fichas", con una fila por cada elemento que ofrece la lista de B4, con la ficha llena o vacía (CD350)', (esperar) => {
+  const m = montarPB12(parteAPB7(), parteBFichasPB12());
+  m.exportar();
+  const libro = abrirPB12(m);
+  exactoPI(esperar, libro.filas('Fichas'), [
+    ['Fichas de objetivo'], FICHA_OBJETIVO_PB12, [O1_PB10], [O2_PB10, 'Clientes contentos', null, 'Gerencia'], [O3_PB10],
+    [], ['Fichas de indicador'], FICHA_INDICADOR_PB12,
+    ['Satisfacción de clientes', 'Porcentaje de clientes que califican el servicio con 4 o 5', 'Creciente', 'Gerente comercial', 'Clientes satisfechos entre clientes encuestados, por 100',
+      'Encuesta trimestral', 'TRIMESTRAL', '%', 70, '31/12/2026'],
+    ['Reclamos por mes', null, 'Decreciente', null, null, null, 'MENSUAL', 'reclamos', 20, '31/12/2026'],
+    ['Participación de mercado'], ['Índice de liquidez'], ['Indicador suelto', null, null, null, null, null, null, null, 0],
+    [], ['Fichas de iniciativa'], FICHA_INICIATIVA_PB12,
+    ['Programa de fidelización', 'Retener clientes', null, '2027', null, null, '5000'], ['Plan comercial 2027'], ['Política de tesorería']
+  ], 'la hoja Fichas');
+  const h = libro.hoja('Fichas');
+  exactoPI(esperar, [h.I9 && h.I9.t, h.J9 && h.J9.t, h.G17 && h.G17.t], ['n', 's', 's'], 'la línea base es número, la fecha y lo escrito son texto');
+});
+
+const parteBPeriodosPB12 = () => {
+  const parteB = s5PB10([1, 1, 1]);
+  parteB.pares = [
+    parPB7(14, 7, [[80, 75, 90, 78, '2027-03-31'], [85, 80, 95, 88, '2027-06-30'], [90, 85, 100, 84, '2027-09-30']], 1),
+    parPB7(14, 10, [[12, 15, 8, 14, '2027-01-31'], [10, 12, 6, 6, '2027-02-28'], [8, 10, 4, 11, '2027-03-31'], [8, 10, 4, 6, '2027-04-30']], 1),
+    parPB7(13, 11, [[50, 40, 60, 55, '2027-02-15'], [50, 40, 60, 61.5, '2027-03-15']], 1),
+    parPB7(16, 14, [[null, null, null, null, null], [5, null, null, null, null], [5, 10, null, 3, '2027-04-30'], [null, 2, 9, 4, null]])
+  ];
+  return parteB;
+};
+const FILAS_PERIODOS_PB12 = (() => {
+  const S = ['Clientes', O2_PB10, 'Satisfacción de clientes'];
+  const R = ['Clientes', O2_PB10, 'Reclamos por mes'];
+  const P = ['Financiera', O1_PB10, 'Participación de mercado'];
+  const L = ['Financiera', O3_PB10, 'Índice de liquidez'];
+  return [
+    S.concat([1, '31/03/2027', 80, 75, 90, 78, 'Amarillo', '< 75.00']), S.concat([2, '30/06/2027', 85, 80, 95, 88, 'Verde', '< 80.00']),
+    S.concat([3, '30/09/2027', 90, 85, 100, 84, 'Rojo', '< 85.00']),
+    R.concat([1, '31/01/2027', 12, 15, 8, 14, 'Amarillo', '> 15.00']), R.concat([2, '28/02/2027', 10, 12, 6, 6, 'Azul', '> 12.00']),
+    R.concat([3, '31/03/2027', 8, 10, 4, 11, 'Rojo', '> 10.00']), R.concat([4, '30/04/2027', 8, 10, 4, 6, 'Verde', '> 10.00']),
+    P.concat([1, '15/02/2027', 50, 40, 60, 55, 'Verde', '< 40.00']), P.concat([2, '15/03/2027', 50, 40, 60, 61.5, 'Azul', '< 40.00']),
+    L.concat([1]), L.concat([2, null, 5]), L.concat([3, '30/04/2027', 5, 10, null, 3, null, '< 10.00']), L.concat([4, null, null, 2, 9, 4, null, '< 2.00'])
+  ];
+})();
+
+prueba('X.357', 'La hoja "Períodos": una fila por período, con el color de cada tipo de indicador, los períodos sin datos, los umbrales que faltan y el Peligro (CD351)', (esperar) => {
+  const m = montarPB12(parteAPB7(), parteBPeriodosPB12());
+  m.exportar();
+  const libro = abrirPB12(m);
+  exactoPI(esperar, libro.filas('Períodos'), [['Períodos'], PERIODOS_PB12].concat(FILAS_PERIODOS_PB12), 'la hoja Períodos');
+  const h = libro.hoja('Períodos');
+  exactoPI(esperar, ['D3', 'E3', 'F3', 'I3', 'J3', 'K3'].map((c) => h[c] && h[c].t), ['n', 's', 'n', 'n', 's', 's'], 'números como números y fechas como texto');
+});
+
+prueba('X.358', 'No sale nada oculto, huérfano ni sin guardar; un texto que parece fórmula o etiqueta sale como texto; exportar no guarda ni cambia la pantalla (CD352)', (esperar) => {
+  const parteB = s5PB10([1, 1, 1]);
+  parteB.perspectivas[0].texto = '=1+1';
+  parteB.indicadores[3].texto = '<img src=x onerror=alert(1)>';
+  parteB.indicadores.push(elementoPB7(31, 'Indicador oculto', fichaIndicadorPB7()));
+  parteB.lineas.push({ objetivo: 19, indicador: 31, inductor: 8, iniciativa: 9 }, { objetivo: 99, indicador: 7, inductor: 8, iniciativa: 9 });
+  parteB.relaciones.push(relacionPB7('objetivo', 19, 'objetivo', 13));
+  parteB.seguimientos.push({ origen: 'objetivo', id: 99, perspectiva: 1, texto: 'Objetivo borrado' });
+  parteB.fichasObjetivo.push({ objetivo: 99, definicion: 'Ficha huérfana', conceptualizacion: '', responsables: '' });
+  parteB.pares.push(parPB7(19, 31, [[111, 111, 111, 111, '2027-01-01']]), parPB7(99, 7, [[555, 555, 555, 555, '2027-01-01']]), parPB7(14, 11, [[777, 777, 777, 777, '2027-01-01']]));
+  const m = montarPB12(parteAPB7(), parteB);
+  m.abrirB(6);
+  frecuenciaPB11(m, 'TRIMESTRAL');
+  escribirValorPB11(m, S_PB11, 'resultado', '66');
+  const pantalla = () => JSON.stringify([textoPB7(m.form()), filasPB11(m), valoresPB11(m, S_PB11), listaPB11(m, 'frecuencia').value, foto(m), m.almacenado(), m.estado()]);
+  const antes = pantalla();
+  m.exportar();
+  exactoPI(esperar, pantalla(), antes, 'exportar no guarda ni cambia el estado, el borrador, el filtro ni la pantalla');
+  exactoPI(esperar, valoresPB11(m, S_PB11)[2], '66.00', 'lo escrito sigue en la pantalla');
+  const libro = abrirPB12(m);
+  const todo = (nombre) => JSON.stringify(libro.filas(nombre));
+  const periodos = libro.filas('Períodos').slice(2);
+  exactoPI(esperar, periodos.filter((f) => f[2] === 'Satisfacción de clientes').map((f) => f[8]), [78, 88, 84], 'sale lo guardado, no lo escrito');
+  exactoPI(esperar, periodos.map((f) => f[2] + ' ' + f[3]), ['Satisfacción de clientes 1', 'Satisfacción de clientes 2', 'Satisfacción de clientes 3', 'Reclamos por mes 1', 'Reclamos por mes 2',
+    'Reclamos por mes 3', 'Participación de mercado 1'], 'todas las filas del Control sin filtro');
+  HOJAS_PB12.slice(2).forEach((nombre) => ['Objetivo borrado', 'Ficha huérfana', '111', '555', '777'].forEach((texto) => esperar(!todo(nombre).includes(texto), nombre + ' no lleva ' + texto)));
+  ['Mapa', 'Tablero', 'Períodos'].forEach((nombre) => esperar(!todo(nombre).includes('Indicador oculto') && !todo(nombre).includes('Innovación'), nombre + ' no lleva lo oculto'));
+  esperar(todo('Fichas').includes('Indicador oculto'), 'la ficha del indicador lista lo que ofrece B4, también el de una línea oculta');
+  const celdas = HOJAS_PB12.slice(2).flatMap((nombre) => Object.keys(libro.hoja(nombre)).filter((c) => c[0] !== '!').map((c) => libro.hoja(nombre)[c]));
+  esperar(celdas.length > 50 && celdas.every((c) => c.f === undefined && (c.t === 's' || c.t === 'n')), 'ninguna fórmula y solo texto o número');
+  esperar(celdas.some((c) => c.t === 's' && c.v === '=1+1') && celdas.some((c) => c.t === 's' && c.v === '<img src=x onerror=alert(1)>'), 'los dos textos salen tal cual');
+  esperar(HOJAS_PB12.slice(2).every((nombre) => !/<f>|<img/.test(libro.xmlHoja(nombre))), 'en el XML no hay fórmulas ni etiquetas sin escapar');
+});
+
+prueba('X.359', 'Un bloque sin filas se omite y una hoja sin ningún bloque lleva el título y el encabezado de su primer bloque (CD348)', (esperar) => {
+  const solo = montarPB12(parteAPB7(), parteBPB7({ perspectivas: [{ id: 1, texto: 'Financiera' }], siguienteId: 2 }));
+  solo.exportar();
+  const libro = abrirPB12(solo);
+  exactoPI(esperar, HOJAS_PB12.slice(2).map((nombre) => libro.filas(nombre)), [
+    [['Perspectivas'], PERSPECTIVAS_PB12, [1, 'Financiera']], [['Grupos y objetivos'], ELEMENTOS_PB12], [['Tablero'], TABLERO_PB12],
+    [['Fichas de objetivo'], FICHA_OBJETIVO_PB12], [['Períodos'], PERIODOS_PB12]
+  ], 'las cuatro hojas sin datos llevan su primer bloque');
+  exactoPI(esperar, HOJAS_PB12.slice(2).map((nombre) => combinadasPB12(libro, nombre)), [['A1:B1'], ['A1:C1'], ['A1:E1'], ['A1:D1'], ['A1:K1']], 'cada título en su banda');
+  const sinPerspectivas = montarPB12(parteAPB7(), parteBPB7({ pares: [parPB7(13, 7)] }));
+  sinPerspectivas.exportar();
+  exactoPI(esperar, abrirPB12(sinPerspectivas).filas('Perspectivas'), [['Perspectivas'], PERSPECTIVAS_PB12], 'también Perspectivas');
+  const sinRelaciones = s5PB10();
+  sinRelaciones.relaciones = [];
+  const uno = montarPB12(parteAPB7(), sinRelaciones);
+  uno.exportar();
+  esperar(!JSON.stringify(abrirPB12(uno).filas('Mapa')).includes('Relaciones de causa y efecto'), 'sin relaciones el bloque se omite');
+  const ocultas = s5PB10();
+  ocultas.lineas = ocultas.lineas.map((linea) => Object.assign({}, linea, { objetivo: 19 }));
+  const dos = montarPB12(parteAPB7(), ocultas);
+  dos.exportar();
+  const fichas = abrirPB12(dos).filas('Fichas');
+  exactoPI(esperar, [fichas[0], fichas.some((f) => f[0] === 'Fichas de objetivo'), abrirPB12(dos).filas('Tablero')], [['Fichas de indicador'], false, [['Tablero'], TABLERO_PB12]],
+    'sin objetivos con línea se omite su bloque');
+});
+
+prueba('X.360', 'El formato del libro escrito: banda, negrita, color propio, relleno del color, decimales, anchos, combinadas y sin paneles (CD353)', (esperar) => {
+  const parteB = parteBPeriodosPB12();
+  parteB.indicadores[0].ficha.lineaBase = 70.25;
+  const m = montarPB12(parteAPB7(), parteB);
+  m.exportar();
+  const libro = abrirPB12(m);
+  const banda = (c) => c && [c.relleno, c.negrita, c.color, c.vertical];
+  const encabezado = (c) => c && [c.relleno, c.negrita, c.ajustar, c.bordes[1]];
+  const cuerpo = ['thin FFBFBFBF', 'thin FFBFBFBF', 'thin FFBFBFBF', 'thin FFBFBFBF'];
+  const semaforo = { Amarillo: ['FFFFEB9C', 'FF9C5700'], Verde: ['FFC6EFCE', 'FF006100'], Rojo: ['FFFFC7CE', 'FF9C0006'], Azul: ['FFBDD7EE', 'FF1F4E79'] };
+  HOJAS_PB12.slice(2).forEach((nombre) => {
+    const celdas = estilosPB12(libro, nombre);
+    const filas = libro.filas(nombre);
+    const titulos = filas.map((f, i) => i).filter((i) => i === 0 || filas[i - 1].length === 0);
+    titulos.forEach((i) => {
+      const columnas = filas[i + 1].length;
+      const ultima = String.fromCharCode(64 + columnas);
+      exactoPI(esperar, banda(celdas['A' + (i + 1)]), ['FF1F6F78', true, 'FFFFFFFF', 'center'], nombre + ': la banda de la fila ' + (i + 1));
+      esperar(combinadasPB12(libro, nombre).includes('A' + (i + 1) + ':' + ultima + (i + 1)), nombre + ': banda combinada hasta ' + ultima);
+      esperar(new RegExp('<row r="' + (i + 1) + '"[^>]*ht="22"').test(libro.xmlHoja(nombre)), nombre + ': la banda mide 22');
+      for (let c = 0; c < columnas; c++) {
+        exactoPI(esperar, encabezado(celdas[String.fromCharCode(65 + c) + (i + 2)]), ['FFDDF0F2', true, true, 'thick FF1F6F78'], nombre + ': encabezado ' + String.fromCharCode(65 + c) + (i + 2));
+      }
+    });
+    Object.entries(celdas).forEach(([direccion, c]) => {
+      const fila = Number(direccion.replace(/[A-Z]/g, '')) - 1;
+      if (titulos.includes(fila) || titulos.includes(fila - 1)) return;
+      const valor = filas[fila][direccion.charCodeAt(0) - 65];
+      const color = nombre === 'Períodos' && direccion.startsWith('J') ? semaforo[valor] : undefined;
+      exactoPI(esperar, [c.bordes, c.ajustar, c.vertical, c.negrita, c.relleno, c.color === 'FF000000' ? '' : c.color], [cuerpo, true, 'top', false].concat(color || ['', '']), nombre + '!' + direccion);
+    });
+    esperar(!libro.xmlHoja(nombre).includes('<pane'), nombre + ': sin paneles inmovilizados');
+  });
+  const periodos = estilosPB12(libro, 'Períodos');
+  // Resultado final tiene un 61.5: toda su columna lleva dos decimales, también los enteros; las demás columnas de enteros no.
+  exactoPI(esperar, ['D3', 'F3', 'G3', 'H3', 'I3', 'I11'].map((c) => periodos[c] && periodos[c].formato), ['0', '0', '0', '0', '2', '2'], 'decimales por columna en Períodos');
+  const fichas = estilosPB12(libro, 'Fichas');
+  exactoPI(esperar, ['I9', 'I10'].map((c) => fichas[c] && fichas[c].formato), ['2', '2'], 'la línea base con decimales en su bloque');
+  exactoPI(esperar, [estilosPB12(libro, 'Perspectivas').A3.horizontal, estilosPB12(libro, 'Mapa').A3.horizontal], ['center', ''], '"N.º" va centrado');
+  // wch más el margen de la librería: entre 10 y 46, con 3 más que el texto más largo de la columna.
+  exactoPI(esperar, anchosPB12(libro, 'Perspectivas'), [10, 28].map((wch) => wch + 0.83203125), 'los anchos de Perspectivas');
+  exactoPI(esperar, anchosPB12(libro, 'Períodos'), [14, 43, 27, 10, 13, 10, 13, 10, 18, 11, 10].map((wch) => wch + 0.83203125), 'los anchos de Períodos');
+});
+
+prueba('X.361', 'El párrafo al exportar: los avisos de la Parte B nombrados, solo Parte B y ambas partes, sin avisos de B nada más, y con la pestaña B queda a la vista (CD354)', (esperar) => {
+  const conAvisos = (cuantos) => {
+    const parteB = m4PB10();
+    parteB.pares[0].periodos[0][0] = 60;
+    parteB.relaciones.push(relacionPB7('objetivo', 19, 'objetivo', 13));
+    if (cuantos === 3) parteB.perspectivas.push({ id: 40, texto: '' });
+    parteB.siguienteId = 41;
+    return parteB;
+  };
+  [[2, 'B3 Mapa y B5 Metas'], [3, 'B1 Perspectivas, B3 Mapa y B5 Metas']].forEach(([cuantos, etapas]) => {
+    const m = montarPB12(parteAPB7(), conAvisos(cuantos));
+    m.exportar();
+    exactoPI(esperar, [m.libros.length, m.parrafos()], [1, [AVISOS_A_PB12 + ' ' + avisosBPB12(etapas)]], 'ambas partes con avisos: ' + etapas);
+    exactoPI(esperar, m.caja().hijos.map((n) => [n.etiqueta, n.className, n.atributos.role]), [['p', 'pe-aviso-archivo', 'status']], 'un solo párrafo con role status');
+    m.abrirB();
+    exactoPI(esperar, recorridoBPB7(m).map((r, i) => (r.estado === 'Con avisos' ? 'B' + (i + 1) : '')).filter((t) => t !== ''), etapas.match(/B\d/g), 'las del recorrido');
+  });
+  const sinA = montarPB12(appPB7.peVacio().parteA, parteBPB7({ perspectivas: [{ id: 1, texto: '' }], siguienteId: 2 }));
+  sinA.exportar();
+  exactoPI(esperar, sinA.parrafos(), ['El archivo se exportó. ' + avisosBPB12('B1 Perspectivas')], 'solo Parte B');
+  const soloA = montarPB12(parteAPB7(), h3PB10());
+  soloA.exportar();
+  exactoPI(esperar, [abrirPB12(soloA).nombres.length, soloA.parrafos()], [7, [AVISOS_A_PB12]], 'sin avisos de B no agrega nada');
+  const limpio = montarPB12(estadoSinAvisosE14().datos.PE.parteA, parteBPB7({ perspectivas: [{ id: 1, texto: 'Financiera' }], siguienteId: 2 }));
+  limpio.exportar();
+  exactoPI(esperar, [abrirPB12(limpio).nombres.length, limpio.parrafos()], [7, []], 'sin avisos no hay párrafo');
+  [['A', []], ['B', [['nearest', AVISOS_A_PB12 + ' ' + avisosBPB12('B3 Mapa y B5 Metas')]]]].forEach(([pestana, esperado]) => {
+    const m = montarPB12(parteAPB7(), conAvisos(2));
+    if (pestana === 'B') m.abrirB(6);
+    const asomos = [];
+    m.caja().scrollIntoView = (opciones) => asomos.push([opciones && opciones.block, m.parrafos().join()]);
+    m.exportar();
+    exactoPI(esperar, asomos.slice(-1), esperado, 'pestaña ' + pestana);
+  });
+  const falla = montarPB12(parteAPB7(), h3PB10());
+  falla.app.contexto.XLSX.writeFile = () => { throw new Error('disco lleno'); };
+  falla.abrirB(6);
+  falla.exportar();
+  exactoPI(esperar, falla.parrafos(), ['No se pudo exportar la Parte A: disco lleno'], 'un fallo al escribir se dice como antes');
+});
+
+const MARCAS_PB12 = [
+  ['        // PE, Parte B, duodécimo bloque: inicio de las hojas que llegan en el resultado (CD348 y CD355).', '        // PE, Parte B, duodécimo bloque: fin de las hojas que llegan en el resultado.'],
+  ['      // PE, Parte B, duodécimo bloque: inicio del párrafo a la vista con la pestaña B (CD354).', '      // PE, Parte B, duodécimo bloque: fin del párrafo a la vista con la pestaña B.'],
+  ['        // PE, Parte B, duodécimo bloque: inicio de los datos de la Parte B (CD347 y CD348).', '        // PE, Parte B, duodécimo bloque: fin de los datos de la Parte B.'],
+  ['        // PE, Parte B, duodécimo bloque: inicio de los avisos de la Parte B (CD354).', '        // PE, Parte B, duodécimo bloque: fin de los avisos de la Parte B.'],
+  ['        // PE, Parte B, duodécimo bloque: inicio de la marca del rechazo en la pulsación (CD346).', '        // PE, Parte B, duodécimo bloque: fin de la marca del rechazo en la pulsación.'],
+  ['      // PE, Parte B, duodécimo bloque: inicio del botón de la pulsación que provocó el rechazo (CD346).', '      // PE, Parte B, duodécimo bloque: fin del botón de la pulsación que provocó el rechazo.'],
+  ['    // PE, Parte B, duodécimo bloque: inicio de la exportación de la Parte B y de la pulsación (Construction II, duodécimo bloque; CD346 a CD354).', '    // PE, Parte B, duodécimo bloque: fin de la exportación de la Parte B y de la pulsación.'],
+  ['        // PE, Parte B, duodécimo bloque: inicio de la pulsación y de la tecla (CD346).', '        // PE, Parte B, duodécimo bloque: fin de la pulsación y de la tecla.'],
+  ['      // PE, Parte B, duodécimo bloque: inicio de la escucha de la pulsación y de la tecla (CD346).', '      // PE, Parte B, duodécimo bloque: fin de la escucha de la pulsación y de la tecla.']
+];
+
+prueba('X.362', 'Anclas del código: solo el duodécimo bloque sobre el index.html de 892ae30, con sus marcas y sin caracteres prohibidos (CD355)', (esperar) => {
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const viejo = sinBloque12PB(sinPosterioresPB(12, html));
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8')], ['a810a903ae103c7a69799af5e40ccb94e769f3958e6ccaca8e4503665d562d5f', 1247916], 'sin lo nuevo es el index.html de 892ae30');
+  const fragmentos = MARCAS_PB12.map(([apertura, cierre]) => {
+    exactoPI(esperar, [cuenta(html, apertura + '\n'), cuenta(html, cierre + '\n')], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 100));
+    const ini = html.indexOf(apertura);
+    const fin = html.indexOf(cierre, ini);
+    return ini >= 0 && fin > ini ? html.slice(ini, fin + cierre.length) : '';
+  });
+  exactoPI(esperar, [cuenta(html, 'PE, Parte B, duodécimo bloque: inicio'), cuenta(html, 'PE, Parte B, duodécimo bloque: fin')], [9, 9], 'nueve aperturas y nueve cierres');
+  const antiguas = new Set(viejo.split('\n'));
+  const agregado = fragmentos.join('\n') + '\n' + html.split('\n').filter((linea) => !antiguas.has(linea)).join('\n');
+  esperar(fragmentos.every((texto) => texto.length > 0), 'los nueve fragmentos existen');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|\.\.\.\.|\u2026|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida, sin espacios al final ni emojis');
+  esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b|toISOString|\bIntl\b|toLocale/.test(agregado), 'lo agregado no escribe HTML ni lee el reloj');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const fuera = declaraciones(sinBloque12PB(scriptPorId('app')));
+  const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
+  esperar(nuevas.length > 0 && nuevas.every((nombre) => nombre.endsWith('PB')), 'los nombres nuevos terminan en PB: ' + nuevas.join());
 });
 
 // ---------------------------------------------------------------------------
