@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código); Módulo 5, Parte B, Control: pruebas X.325 a X.346 (las filas, los períodos, el semáforo, Guardar, los borrados, el borrador, el aviso de B1 y las anclas del código); Módulo 5, Parte B, la exportación: pruebas X.347 a X.362 (las hojas de la Parte B, su formato, sus avisos, Guardar tras un rechazo, dos huecos del Control y las anclas del código); Módulo 5, Parte B, la serie y el gráfico: pruebas X.363 a X.374 (armarSerie, dibujarGrafico, sus escalas y rótulos, un hueco de Guardar y las anclas del código); Módulo 5, Parte B, el gráfico y Comparar: pruebas X.375 a X.386 (la vista del gráfico, sus avisos, el regreso al Control, los seis cuadros y las anclas del código); Módulo 5, Parte B, el cierre: pruebas X.387 a X.394 (BS.28, BS.62, BS.63, la cadena completa, los cuadros de Comparar y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código); Módulo 5, Parte B, Control: pruebas X.325 a X.346 (las filas, los períodos, el semáforo, Guardar, los borrados, el borrador, el aviso de B1 y las anclas del código); Módulo 5, Parte B, la exportación: pruebas X.347 a X.362 (las hojas de la Parte B, su formato, sus avisos, Guardar tras un rechazo, dos huecos del Control y las anclas del código); Módulo 5, Parte B, la serie y el gráfico: pruebas X.363 a X.374 (armarSerie, dibujarGrafico, sus escalas y rótulos, un hueco de Guardar y las anclas del código); Módulo 5, Parte B, el gráfico y Comparar: pruebas X.375 a X.386 (la vista del gráfico, sus avisos, el regreso al Control, los seis cuadros y las anclas del código); Módulo 5, Parte B, el cierre: pruebas X.387 a X.394 (BS.28, BS.62, BS.63, la cadena completa, los cuadros de Comparar y las anclas del código); Módulo 5, Parte B, Construction III, primer bloque: pruebas X.395 a X.400 (el clic que provoca un rechazo, el botón activo con el puntero encima, exportar sin alterar el estado y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -19793,9 +19793,27 @@ function sinBloque15PB(texto) {
   });
   return t;
 }
+// Quita de index.html lo que insertó el primer bloque de la Construction III de la Parte B, el número 16 de la cadena (sus cinco fragmentos, la región de las dos funciones con su línea en
+// blanco). No cambió ni borró ninguna línea existente (CD393). Es una declaración de función, como las anteriores, y sus cadenas van dentro del cuerpo.
+function sinBloque16PB(texto) {
+  let t = texto;
+  [
+    ['    /* PE, Parte B, Construction III, primer bloque: inicio del botón activo con el puntero encima (CD391). */', '    /* PE, Parte B, Construction III, primer bloque: fin del botón activo con el puntero encima. */', 1],
+    ['          // PE, Parte B, Construction III, primer bloque: inicio de la marca del rechazo de la línea base o de su fecha (CD389).', '          // PE, Parte B, Construction III, primer bloque: fin de la marca del rechazo de la línea base o de su fecha.', 1],
+    ['        // PE, Parte B, Construction III, primer bloque: inicio de la marca del rechazo de una meta (CD389).', '        // PE, Parte B, Construction III, primer bloque: fin de la marca del rechazo de una meta.', 1],
+    ['    // PE, Parte B, Construction III, primer bloque: inicio del clic de la pulsación que provocó el rechazo de una ficha o de una meta (CD389 y CD390).', '    // PE, Parte B, Construction III, primer bloque: fin del clic de la pulsación que provocó el rechazo de una ficha o de una meta.', 2],
+    ['        // PE, Parte B, Construction III, primer bloque: inicio del clic que provocó un rechazo (CD389).', '        // PE, Parte B, Construction III, primer bloque: fin del clic que provocó un rechazo.', 1]
+  ].forEach(([apertura, cierre, saltos]) => {
+    const ini = t.indexOf(apertura + '\n');
+    const fin = t.indexOf(cierre + '\n', ini);
+    if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + saltos);
+  });
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 16) t = sinBloque16PB(t);
   if (n < 15) t = sinBloque15PB(t);
   if (n < 14) t = sinBloque14PB(t);
   if (n < 13) t = sinBloque13PB(t);
@@ -28185,6 +28203,290 @@ prueba('X.394', 'Anclas del código: solo el decimoquinto bloque sobre el index.
   esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b|toISOString|\bIntl\b|toLocale|setTimeout|Observer|localStorage|fetch\(/.test(agregado), 'lo agregado no escribe HTML, no lee el reloj, no usa temporizadores, observadores, red ni almacenamiento');
   const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
   const fuera = declaraciones(sinBloque15PB(scriptPorId('app')));
+  const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
+  esperar(nuevas.length > 0 && nuevas.every((nombre) => nombre.endsWith('PB')), 'las funciones nuevas terminan en PB: ' + nuevas.join());
+});
+
+// Módulo 5, Parte B, Construction III, primer bloque: las correcciones conocidas (pruebas X.395 a X.400). Los valores esperados se transcriben de CD386 a
+// CD393 y de CD284, CD346 y CD352 de VUP.md. La aplicación se maneja por eventos en el orden de una pulsación de ratón: pointerdown sobre el botón, change del
+// campo y click sobre el mismo botón.
+// ---------------------------------------------------------------------------
+const botonEtapaB16 = (m, n) => m.botones('etapaPB', { 'data-pb-etapa': String(n) })[0];
+const pantallaB16 = (m) => m.uno('data-pb-pantalla').atributos['data-pb-pantalla'];
+// Lo que no debe cambiar: la pantalla (el mismo nodo, sus textos sin el aviso y sus valores), la pestaña, las etapas, las hojas, lo guardado y las confirmaciones.
+const fotoB16 = (m, aviso) => {
+  emularPB8(m);
+  return [pantallaB16(m), m.texto().split(' ' + aviso).join(''), arbolPB7(m.form()).filter((n) => n.etiqueta === 'input' || n.etiqueta === 'select').map((n) => n.value),
+    activaPB7(m), m.botones('etapaPB').map((b) => b.atributos['aria-current']), m.botones('hojaPB').map((b) => b.atributos['aria-current']),
+    foto(m), JSON.stringify(m.almacenado()), m.registro.mensajes.length];
+};
+// El estudiante escribe en el campo con el teclado, sin salir de él.
+const teclearSinSalirB16 = (m, campo, texto) => {
+  teclaPB12(m, campo, texto.slice(-1) || 'Backspace');
+  teclearPB10(m, campo, texto, 'input');
+};
+// La pulsación que saca del campo: pointerdown sobre el botón, change del campo y click sobre el mismo botón.
+const pulsarConCambioB16 = (m, campo, boton) => {
+  pulsacionPB12(m, boton);
+  teclearPB10(m, campo, campo.value, 'change');
+  m.clic(boton);
+};
+// Una pulsación sin ningún campo que cambie: pointerdown y click.
+const pulsarB16 = (m, boton) => {
+  pulsacionPB12(m, boton);
+  m.clic(boton);
+};
+// Con lo escrito no aceptado: la primera pulsación sobre el botón no hace nada más que avisar y la siguiente sobre el mismo botón actúa.
+const rechazoYSiguienteB16 = (esperar, m, caso) => {
+  const campo = caso.campo(m);
+  teclearSinSalirB16(m, campo, caso.texto);
+  campo.value = caso.anterior;
+  const antes = fotoB16(m, caso.aviso);
+  const nodo = m.uno('data-pb-pantalla');
+  campo.value = caso.texto;
+  const boton = caso.boton(m);
+  pulsarConCambioB16(m, campo, boton);
+  exactoPI(esperar, fotoB16(m, caso.aviso), antes, caso.nombre + ': la pantalla, los períodos y lo guardado quedan como estaban y sin confirmación');
+  esperar(m.uno('data-pb-pantalla') === nodo, caso.nombre + ': no se redibuja');
+  exactoPI(esperar, [avisosPB10(m), campo.value], [[[caso.aviso]], caso.anterior], caso.nombre + ': el aviso a la vista y el valor anterior en el campo');
+  pulsarB16(m, boton);
+  caso.actuo(esperar, m, caso.nombre + ': la pulsación siguiente actúa');
+};
+const enOtraEtapaB16 = (pantalla) => (esperar, m, detalle) => exactoPI(esperar, pantallaB16(m), pantalla, detalle);
+const enParteAB16 = (esperar, m, detalle) => exactoPI(esperar, [activaPB7(m).map((dada) => dada[0]), m.botones('etapaPB').length], [['true', 'false'], 0], detalle);
+
+prueba('X.395', 'Construction III, primer bloque: con una meta no aceptada, la pulsación sobre otra etapa, la pestaña, agregar, quitar o borrar metas no actúa y la siguiente sí (CD389)', (esperar) => {
+  const periodos = (m) => metasPB10(m)[0];
+  [
+    { nombre: 'otra etapa', boton: (m) => botonEtapaB16(m, 3), actuo: enOtraEtapaB16('mapa') },
+    { nombre: 'la pestaña de la Parte A', boton: (m) => m.pestanas[0], actuo: enParteAB16 },
+    { nombre: 'agregar período', boton: (m) => m.botones('agregarPeriodoPB')[0], actuo: (e, m, d) => exactoPI(e, periodos(m), [80, 85, 90, null], d) },
+    { nombre: 'quitar período', boton: (m) => m.botones('quitarPeriodoPB')[0], actuo: (e, m, d) => exactoPI(e, [periodos(m), m.registro.mensajes.length], [[80, 85], 1], d) },
+    { nombre: 'borrar metas', boton: (m) => m.botones('borrarMetasPB')[0], actuo: (e, m, d) => exactoPI(e, [periodos(m), m.registro.mensajes.length], [[null, null, null], 1], d) }
+  ].forEach((caso) => {
+    const m = enB5PB10(s5PB10(), 0);
+    rechazoYSiguienteB16(esperar, m, Object.assign({ campo: (x) => metaPB10(x, 1), texto: '8o', anterior: '80.00', aviso: NUMERO_NO_VALIDO_PB10 }, caso));
+  });
+});
+
+prueba('X.396', 'Construction III, primer bloque: con una línea base o su fecha no aceptadas, la pulsación sobre otra etapa, la pestaña, otra hoja o "Eliminar" no actúa y la siguiente sí (CD389)', (esperar) => {
+  [
+    { rotulo: 'línea base', campo: 'lineaBase', texto: '7o', anterior: '70', aviso: LINEA_BASE_NO_VALIDA_PB10 },
+    { rotulo: 'fecha de la línea base', campo: 'fechaLineaBase', texto: '31/02/2027', anterior: '31/12/2026', aviso: FECHA_NO_VALIDA_PB10 }
+  ].forEach((dado) => {
+    [
+      { nombre: 'otra etapa', boton: (m) => botonEtapaB16(m, 5), actuo: enOtraEtapaB16('metas') },
+      { nombre: 'la pestaña de la Parte A', boton: (m) => m.pestanas[0], actuo: enParteAB16 },
+      { nombre: 'otra hoja', boton: (m) => m.botones('hojaPB', { 'data-pb-hoja': 'tablero' })[0],
+        actuo: (e, m, d) => exactoPI(e, hojasPB10(m).map((hoja) => hoja[1]), ['true', 'false', 'false', 'false'], d) },
+      { nombre: '"Eliminar"', boton: (m) => m.botones('eliminarFichaPB')[0],
+        actuo: (e, m, d) => exactoPI(e, [fichaDePB10(m, 'indicadores', 7).lineaBase, fichaDePB10(m, 'indicadores', 7).definicion, m.registro.mensajes.length], [null, '', 1], d) }
+    ].forEach((caso) => {
+      const m = enB4PB10(h3PB10(), 'indicador');
+      elegirFichaPB10(m, 'indicador', 'Satisfacción de clientes');
+      rechazoYSiguienteB16(esperar, m, Object.assign({ campo: (x) => campoFichaPB10(x, dado.campo), texto: dado.texto, anterior: dado.anterior, aviso: dado.aviso }, caso,
+        { nombre: dado.rotulo + ', ' + caso.nombre }));
+    });
+  });
+});
+
+const enMetasB16 = (parteA) => {
+  const m = montarPB12(parteA || parteAPB7(), s5PB10());
+  m.abrirB(5);
+  elegirParPB10(m, 0);
+  return m;
+};
+
+prueba('X.397', 'Construction III, primer bloque: con un valor aceptado, con teclado, en el menú y "Exportar", en el Control y tras un clic perdido todo actúa como antes (CD390)', (esperar) => {
+  // Con un valor aceptado el clic actúa a la primera, con los tres campos.
+  const meta = enMetasB16();
+  const campoMeta = metaPB10(meta, 1);
+  teclearSinSalirB16(meta, campoMeta, '82');
+  pulsarConCambioB16(meta, campoMeta, meta.botones('agregarPeriodoPB')[0]);
+  exactoPI(esperar, [metasPB10(meta)[0], avisosPB10(meta)], [[82, 85, 90, null], []], 'meta aceptada: agrega a la primera');
+  [['lineaBase', '75', 75], ['fechaLineaBase', '01/02/2027', '2027-02-01']].forEach(([campo, texto, guardado]) => {
+    const m = enB4PB10(h3PB10(), 'indicador');
+    elegirFichaPB10(m, 'indicador', 'Satisfacción de clientes');
+    const nodo = campoFichaPB10(m, campo);
+    teclearSinSalirB16(m, nodo, texto);
+    pulsarConCambioB16(m, nodo, botonEtapaB16(m, 5));
+    exactoPI(esperar, [pantallaB16(m), fichaDePB10(m, 'indicadores', 7)[campo]], ['metas', guardado], campo + ' aceptado: cambia de etapa a la primera');
+  });
+  // Con teclado, tras el rechazo, el botón actúa: con Tab y con Enter en el campo, aunque antes se hubiera pulsado el propio campo.
+  ['Tab', 'Enter'].forEach((tecla) => {
+    const m = enMetasB16();
+    const campo = metaPB10(m, 1);
+    pulsacionPB12(m, campo);
+    teclearSinSalirB16(m, campo, '8o');
+    teclaPB12(m, campo, tecla);
+    teclearPB10(m, campo, '8o', 'change');
+    const boton = m.botones('agregarPeriodoPB')[0];
+    teclaPB12(m, boton, 'Enter');
+    m.clic(boton);
+    exactoPI(esperar, metasPB10(m)[0], [80, 85, 90, null], 'con ' + tecla + ' y Enter actúa');
+  });
+  // Los botones de arriba no son parte de la pantalla de PE: el menú de matrices y "Exportar a Excel" actúan.
+  [['navegar', { 'data-matriz': 'BCG' }, (m) => m.estado().matrizActiva, 'BCG'], ['exportar', {}, (m) => m.libros.length, 1]].forEach(([accion, extra, leer, esperado]) => {
+    const m = enMetasB16();
+    const campo = metaPB10(m, 1);
+    teclearSinSalirB16(m, campo, '8o');
+    const boton = nodoPB7('button', Object.assign({ 'data-accion': accion }, extra), accion);
+    boton.closest = () => null;
+    pulsacionPB12(m, boton);
+    teclearPB10(m, campo, '8o', 'change');
+    m.app.Vista.despacharEvento({ type: 'click', target: { closest: (selector) => (selector === '[data-accion]' ? boton : null) } });
+    exactoPI(esperar, leer(m), esperado, accion + ': actúa a la primera tras el rechazo');
+  });
+  // El Control sigue como fija CD346: "Guardar" no abre con la pulsación del rechazo y sí con la siguiente; los demás botones actúan y dejan el aviso.
+  const control = conPeriodoPB12();
+  const resultado = escribirSinSalirPB12(control, S_PB11, 'resultado', '85%');
+  pulsarDesdeCampoPB12(control, resultado, 'guardarControlPB', S_PB11);
+  exactoPI(esperar, ventanasPB11(control).length, 0, '"Guardar" con la pulsación del rechazo no abre');
+  clicPB12(control, 'guardarControlPB', S_PB11);
+  exactoPI(esperar, ventanasPB11(control).length, 1, '"Guardar" con la siguiente abre');
+  const borrar = conPeriodoPB12();
+  borrar.registro.respuesta = false;
+  pulsarDesdeCampoPB12(borrar, escribirSinSalirPB12(borrar, S_PB11, 'resultado', '85%'), 'borrarEscalasPB');
+  exactoPI(esperar, [borrar.registro.mensajes.length, avisosPB10(borrar)], [1, [[NUMERO_NO_VALIDO_PB10]]], '"Borrar escalas" actúa y deja el aviso');
+  const etapa = conPeriodoPB12();
+  const escrito = escribirSinSalirPB12(etapa, S_PB11, 'resultado', '85%');
+  pulsacionPB12(etapa, botonEtapaB16(etapa, 3));
+  salirCampoPB12(etapa, escrito);
+  etapa.clic(botonEtapaB16(etapa, 3));
+  exactoPI(esperar, pantallaB16(etapa), 'mapa', 'un rechazo del Control no detiene un botón que no es del Control');
+  // Una pulsación cuyo clic se pierde no bloquea la siguiente: con ratón, con teclado y con un clic que llega sin pulsación ni tecla.
+  [
+    ['la pulsación siguiente', (m, boton) => pulsarB16(m, boton)],
+    ['Enter', (m, boton) => { teclaPB12(m, boton, 'Enter'); m.clic(boton); }],
+    ['un clic caído fuera de todo botón y después otro sin pulsación', (m, boton) => {
+      m.app.Vista.despacharEvento({ type: 'click', target: { closest: () => null } });
+      m.clic(boton);
+    }]
+  ].forEach(([nombre, despues]) => {
+    const m = enMetasB16();
+    const campo = metaPB10(m, 1);
+    teclearSinSalirB16(m, campo, '8o');
+    const boton = m.botones('agregarPeriodoPB')[0];
+    pulsacionPB12(m, boton);
+    teclearPB10(m, campo, '8o', 'change');
+    despues(m, boton);
+    exactoPI(esperar, metasPB10(m)[0], [80, 85, 90, null], 'tras un clic perdido, ' + nombre + ' actúa');
+  });
+  const otro = enMetasB16();
+  const campoOtro = metaPB10(otro, 1);
+  teclearSinSalirB16(otro, campoOtro, '8o');
+  pulsacionPB12(otro, otro.botones('agregarPeriodoPB')[0]);
+  teclearPB10(otro, campoOtro, '8o', 'change');
+  otro.clic(botonEtapaB16(otro, 3));
+  exactoPI(esperar, pantallaB16(otro), 'mapa', 'tras un clic perdido, otro botón sin pulsación actúa');
+});
+
+// Las reglas de estilo, resueltas para el último nodo del camino por especificidad y orden: [fondo, letra]. Admite etiquetas, clases, atributos, ":hover",
+// ":disabled", ":not()" y el combinador de descendiente, que son los que usan las reglas que alcanzan a estos botones.
+const compuestoB16 = (compuesto) => compuesto.match(/^[a-z0-9*]+|\.[\w-]+|\[[^\]]*\]|:not\([^()]*(\[[^\]]*\])?[^()]*\)|:[\w-]+(\([^()]*\))?/gi) || [];
+const valeB16 = (nodo, simple) => {
+  if (simple === '*') return true;
+  if (simple.startsWith('.')) return (nodo.clases || []).includes(simple.slice(1));
+  if (simple.startsWith('[')) {
+    const [, nombre, valor] = simple.match(/^\[([\w-]+)(?:="([^"]*)")?\]$/) || [];
+    return nombre !== undefined && Object.prototype.hasOwnProperty.call(nodo.atributos || {}, nombre) && (valor === undefined || nodo.atributos[nombre] === valor);
+  }
+  if (simple.startsWith(':not(')) return !compuestoB16(simple.slice(5, -1)).every((dentro) => valeB16(nodo, dentro));
+  if (simple === ':hover') return nodo.hover === true;
+  if (simple === ':disabled') return nodo.disabled === true;
+  if (simple.startsWith(':')) return false;
+  return nodo.etiqueta === simple;
+};
+const especificidadB16 = (selector) => selector.split(/\s+/).reduce((total, compuesto) => compuestoB16(compuesto).reduce((suma, simple) => {
+  if (simple === '*') return suma;
+  if (simple.startsWith(':not(')) return suma + especificidadB16(simple.slice(5, -1));
+  return suma + (simple.startsWith('.') || simple.startsWith('[') || simple.startsWith(':') ? 100 : 1);
+}, total), 0);
+const alcanzaB16 = (selector, camino) => {
+  if (/[>~]| \+ /.test(selector)) return false;
+  const partes = selector.split(/\s+/);
+  const vale = (nodo, parte) => compuestoB16(parte).join('') === parte && compuestoB16(parte).every((simple) => valeB16(nodo, simple));
+  if (!vale(camino[camino.length - 1], partes[partes.length - 1])) return false;
+  let i = camino.length - 2;
+  return partes.slice(0, -1).reverse().every((parte) => {
+    while (i >= 0 && !vale(camino[i], parte)) i--;
+    return i-- >= 0;
+  });
+};
+const estiloResueltoB16 = (reglas, camino) => [/^background(-color)?:/, /^color:/].map((propiedad) => {
+  let gana = null;
+  reglas.forEach(([selectores, declaraciones], orden) => {
+    const dada = declaraciones.filter((d) => propiedad.test(d)).pop();
+    if (dada === undefined) return;
+    selectores.filter((selector) => alcanzaB16(selector, camino)).forEach((selector) => {
+      const peso = especificidadB16(selector);
+      if (gana === null || peso > gana.peso || (peso === gana.peso && orden >= gana.orden)) gana = { peso, orden, valor: dada.slice(dada.indexOf(':') + 1).trim() };
+    });
+  });
+  return gana === null ? null : gana.valor;
+});
+
+prueba('X.398', 'Construction III, primer bloque: el botón activo del menú y la etapa activa de la Parte A conservan fondo y letra con el puntero encima (CD391)', (esperar) => {
+  const reglas = reglasCssPB15(estiloPB15());
+  const nodo = (etiqueta, clases, atributos) => ({ etiqueta, clases: clases || [], atributos: atributos || {} });
+  const boton = (clases, atributos) => nodo('button', clases, Object.assign({ type: 'button' }, atributos));
+  const vistas = (camino) => [false, true].map((hover) => estiloResueltoB16(reglas, camino.slice(0, -1).concat([Object.assign({}, camino[camino.length - 1], { hover })])));
+  const menu = (actual) => [nodo('header'), nodo('nav'), boton([], { 'data-accion': 'navegar', 'data-matriz': 'PE', 'aria-current': actual })];
+  const etapaA = (actual) => [nodo('section', ['matriz']), nodo('div', ['formulario']), nodo('div', ['recorrido-pe']), nodo('div', ['grupo-pe']),
+    boton(['etapa-pe'], { 'data-accion': 'etapaPE', 'data-estado': 'conDatos', 'aria-current': actual })];
+  const OSCURO = ['#1f4e79', '#fff'];
+  exactoPI(esperar, vistas(menu('true')), [OSCURO, OSCURO], 'el botón activo del menú, sin y con el puntero');
+  exactoPI(esperar, vistas(etapaA('true')), [OSCURO, OSCURO], 'la etapa activa de la Parte A, sin y con el puntero');
+  exactoPI(esperar, vistas(menu('false')), [['#fff', null], ['#eef2f6', null]], 'un botón del menú que no está activo se sigue aclarando');
+  exactoPI(esperar, vistas(etapaA('false')), [['#fff', null], ['#eef2f6', null]], 'una etapa que no está activa se sigue aclarando');
+  [
+    ['pestaña', [nodo('div', ['pestanas-pe']), boton([], { 'data-pb-parte': 'B', 'aria-current': 'true' })]],
+    ['etapa de la Parte B', [nodo('div', ['recorrido-pe', 'pb-recorrido']), boton(['etapa-pe'], { 'data-pb-estado': 'conDatos', 'aria-current': 'true' })]],
+    ['hoja de B4', [nodo('div', ['pb-hojas']), boton([], { 'data-pb-hoja': 'tablero', 'aria-current': 'true' })]],
+    ['forma del gráfico', [nodo('div', ['pb-forma']), boton([], { 'data-pb-forma': 'barras', 'aria-pressed': 'true' })]],
+    ['pantalla de Priorización', [nodo('div', ['subnav-pi']), boton([], { 'data-pantalla': 'casa', 'aria-current': 'true' })]]
+  ].forEach(([nombre, camino]) => exactoPI(esperar, vistas(camino), [OSCURO, OSCURO], 'como antes, ' + nombre));
+});
+
+prueba('X.399', 'Construction III, primer bloque: con datos en la Parte A y en la Parte B, exportar no cambia el estado en memoria ni el texto guardado (CD352, CD392)', (esperar) => {
+  const m = paginaPB15(almacenPB15(parteAPB7(), s5PB10()));
+  [['B', 6], ['B', 5], ['A', null]].forEach(([pestana, etapa], k) => {
+    m.pestana(pestana);
+    if (etapa) m.etapa(etapa);
+    const antes = [JSON.stringify(m.estado()), m.almacen[CLAVE_PB15], m.guardados];
+    m.exportar();
+    const nombres = m.libros.length === k + 1 ? Array.from(m.libros[k].libro.SheetNames) : [];
+    esperar(nombres.includes('Datos') && nombres.includes('Períodos'), 'el archivo lleva las dos partes: ' + nombres.join());
+    exactoPI(esperar, [JSON.stringify(m.estado()), m.almacen[CLAVE_PB15], m.guardados], antes, 'desde la pestaña ' + pestana + ', etapa ' + etapa);
+  });
+});
+
+prueba('X.400', 'Construction III, primer bloque: anclas, solo este bloque sobre el index.html de 2f9a305, con sus marcas y sin caracteres prohibidos (CD393)', (esperar) => {
+  const lineas = html.split('\n');
+  const fragmentos = [];
+  let abierta = -1;
+  let sueltas = 0;
+  lineas.forEach((linea, i) => {
+    if (linea.includes('PE, Parte B, Construction III, primer bloque: inicio')) {
+      if (abierta >= 0) sueltas++;
+      abierta = i;
+    } else if (linea.includes('PE, Parte B, Construction III, primer bloque: fin')) {
+      if (abierta < 0) sueltas++;
+      else fragmentos.push(lineas.slice(abierta, i + 1).join('\n'));
+      abierta = -1;
+    }
+  });
+  esperar(fragmentos.length > 0 && sueltas === 0 && abierta < 0, 'cada apertura tiene su cierre: ' + [fragmentos.length, sueltas, abierta].join(' '));
+  const viejo = sinBloque16PB(sinPosterioresPB(16, html));
+  const bytes = Buffer.from(viejo, 'utf8');
+  exactoPI(esperar, [bytes.length, require('crypto').createHash('sha256').update(bytes).digest('hex')], [1305729, '65b0a42f4f5a18da4ada47b7646b0987a2cc41d91568350299f849da31dc54dd'], 'sin el bloque queda el index.html de 2f9a305');
+  const antiguas = new Set(viejo.split('\n'));
+  const agregado = fragmentos.join('\n') + '\n' + lineas.filter((linea) => !antiguas.has(linea)).join('\n');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida, sin espacios al final ni emojis');
+  esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b|toISOString|\bIntl\b|toLocale|setTimeout|Observer|preventDefault|localStorage|fetch\(/.test(agregado), 'lo agregado no escribe HTML, no lee el reloj, no usa temporizadores, observadores, red ni almacenamiento y no frena la pulsación');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const fuera = declaraciones(sinBloque16PB(scriptPorId('app')));
   const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
   esperar(nuevas.length > 0 && nuevas.every((nombre) => nombre.endsWith('PB')), 'las funciones nuevas terminan en PB: ' + nuevas.join());
 });

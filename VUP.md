@@ -19457,3 +19457,52 @@ Con este commit cierra la Construction II de la Parte B. El estudiante puede hac
 - **Exportación.** Llevar la Parte B al mismo `Mtx-PE.xlsx`, con sus hojas después de las de la Parte A.
 
 Son 15 commits locales de la Construction II de la Parte B, sin publicar (CD281). Faltan la Construction III de la Parte B, la Transition y la publicación, así que la Parte B no está terminada. Siguen abiertos los puntos marcados [VERIFICAR] y los puntos PB1 a PB36; este cierre no los da por resueltos.
+
+## Construction III del Módulo 5, Parte B: Balanced Scorecard (PE-BSC)
+
+Objetivo de la fase: dejar la Parte B verificada en un navegador real y en Excel de escritorio, lista para la Transition. No agrega funciones: corrige lo que la verificación encuentre. Parte de la Construction II, cerrada con 15 commits locales sin publicar.
+
+### Decisiones de la fase y del primer bloque (CD386 a CD393)
+
+El estudiante aprobó el plan de la fase; aquí se registra con las decisiones del primer bloque, que aprueba al entregar este archivo.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Cuántos bloques tiene la fase? | **CD386.** Tres, más un commit por cada corrección que aparezca al probar. El primero corrige los defectos ya conocidos y cambia la aplicación y las pruebas; el segundo escribe el plan de pruebas manual, desde CP-264, y solo cambia este documento; el tercero registra la ejecución del plan y sus correcciones. No hay un bloque aparte de cobertura, porque cada bloque de la Construction II se verificó con mutaciones. Nada se publica hasta la Transition (CD281). |
+| ¿Quién prueba? | **CD387.** El juez escribe el plan con los resultados esperados que mide, lo ejecuta en Chromium y en el Excel de escritorio de la computadora del estudiante, pidiéndole permiso cuando llegue el momento. El estudiante marca Sí o No; Edge y el teléfono quedan para él, si quiere probarlos. Firefox sigue como límite conocido. |
+| ¿Qué pasa con los puntos abiertos? | **CD388.** Los puntos 54 y 58, sobre el foco del teclado, se deciden después de probarlos en el tercer bloque. El punto 77 no se toca, porque comprimir cambiaría la exportación de todos los módulos. Los demás quedan como límites conocidos o para la profesora y se consolidan en la Transition. La capacidad no se vuelve a medir (CD288). |
+| ¿Qué hace el clic que provoca un rechazo? | **CD389.** Vale para los tres campos de la Parte B que rechazan al salir: la línea base y su fecha en la ficha del indicador, y la meta en B5. Si la misma pulsación de ratón o de toque sobre un botón de la pantalla de PE saca del campo y provoca el rechazo, ese clic no hace nada más: no cambia de etapa, de pestaña ni de hoja, no agrega ni quita períodos, no borra ni abre una confirmación, y el aviso queda a la vista. El siguiente clic actúa como siempre. Vale igual si el botón se movió o no. Con esto deja de darse lo que describe el punto 61. |
+| ¿Qué no cambia? | **CD390.** Con teclado todo sigue igual: el aviso ya está a la vista al pulsar. Con un valor aceptado, el clic actúa a la primera. El Control conserva CD346 tal como está. Los botones de arriba, que no son parte de la pantalla que se mueve (el menú de matrices y "Exportar a Excel"), siguen como hoy. |
+| ¿Cómo se ve el botón activo con el puntero encima? | **CD391.** En el menú principal y en el recorrido de la Parte A, el botón activo conserva su fondo oscuro y su letra blanca. Los botones que no están activos se siguen aclarando. Las demás pestañas y recorridos no cambian, porque ya se ven bien. Resuelve el punto 79. |
+| ¿Qué prueba de cobertura se agrega? | **CD392.** Exportar no altera el estado, ni el que está en memoria ni el guardado, con datos en las dos partes (CD352). No cambia el código. |
+| ¿Qué dice el comentario de estos cambios? | **CD393.** Los marcadores de `index.html` y los nombres de las pruebas dicen "Construction III, primer bloque". En la cadena de anclas es el número 16. |
+
+#### Puntos que agrega el juez, marcados [VERIFICAR]
+
+82. **Otros campos que rechazan al salir en la Parte A.** CD389 cubre solo la Parte B. No se comprobó si la Parte A, ya publicada, pierde clics de la misma forma. Por decidir después de probarlo.
+
+### Primer bloque: las correcciones conocidas
+
+#### 1. Qué se implementó
+
+- **El clic del rechazo (CD389).** Cuando la línea base, su fecha o una meta se rechazan durante una pulsación de ratón o de toque, esa pulsación queda marcada y el clic que llega sobre el mismo botón de la pantalla de PE no hace nada. Se apoya en la pulsación que ya se anota para el Control (CD346), con una marca aparte, en las funciones nuevas `marcarRechazoCampoPB` y `clicDeRechazoCampoPB`.
+- **El botón activo (CD391).** Dos reglas nuevas con `:hover` reponen el fondo oscuro en el menú principal y en las etapas de la Parte A.
+- **Pruebas.** X.395 a X.400, y `sinBloque16PB` en la cadena de anclas. En `index.html` no se cambió ni se borró ninguna línea existente, y la exportación no cambia.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- Son botones de la pantalla de PE los que están dentro de la sección del módulo: las pestañas, las etapas, las hojas, "Eliminar" y los de Metas.
+- El clic solo se detiene sobre el botón en el que empezó la pulsación. Cualquier clic gasta la marca, también el que cae fuera de todo botón porque la pantalla se movió.
+
+#### 3. Verificación
+
+- La suite pasó de 517 a 523 comprobaciones, sin fallas, también en las cuatro zonas horarias de CD284. Antes del código daba 519 de 523, con fallas en X.395, X.396, X.398 y X.400.
+- Los 13 mutantes probados en copias temporales fallan cada uno en alguna prueba de este bloque.
+- En Chrome sin ventana, con un perfil temporal y sin red, se probaron cinco casos (una meta no aceptada con otra etapa y con agregar período; una línea base no aceptada con la hoja "Tablero", con B5 y con "Eliminar") en 1366 por 650, 1366 por 900 y 390 por 700 con ratón, y en 390 por 700 con toque emulado.
+- Antes del arreglo, el primer clic se perdía en 18 de las 20 combinaciones y actuaba en las otras dos, ambas en 1366 por 900; al cambiar de etapa, además, el aviso desaparecía. Después, en las 20 el primer clic no hace nada y el aviso queda dentro de la ventana, el segundo actúa y con un valor aceptado actúa el primero.
+- Con el puntero encima, el botón activo de las once matrices del menú y las once etapas de la Parte A conservan el fondo oscuro y la letra blanca. Antes quedaban con fondo gris claro.
+- No se probó en Edge, en Firefox ni en un teléfono.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+83. **El Control sigue con lo que describe el punto 61.** CD389 cubre la línea base, su fecha y la meta, y CD390 conserva CD346, que solo alcanza a los botones del Control. En B6, si se escribe un resultado no aceptado y se pulsa la etapa B3, en 1366 por 650 y en 1366 por 900 cambia de etapa y el aviso desaparece, y en 390 por 700 ese clic se pierde y el aviso se queda. Por eso lo que dice CD389 sobre el punto 61 no vale para el Control. Por decidir.

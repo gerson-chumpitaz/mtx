@@ -167,6 +167,11 @@
     button:hover:not(:disabled) { background: #eef2f6; }
     button:disabled { cursor: not-allowed; opacity: 0.5; }
     nav button[aria-current="true"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+    /* PE, Parte B, Construction III, primer bloque: inicio del botón activo con el puntero encima (CD391). */
+    /* La regla general de ":hover" pesa más que estas dos reglas de estado activo y les cambiaba el fondo; aquí se repone. La letra no cambiaba. */
+    nav button[aria-current="true"]:hover { background: #1f4e79; }
+    .etapa-pe[aria-current="true"]:hover { background: #1f4e79; }
+    /* PE, Parte B, Construction III, primer bloque: fin del botón activo con el puntero encima. */
     main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
     .matriz { background: #fff; border: 1px solid #d9e0e7; border-radius: 6px; padding: 1rem; }
     .matriz[hidden] { display: none; }
@@ -6758,6 +6763,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (!respuesta.valido) {
           control.value = textoCampoFichaPB(campo, datosFichaPB(estado.datos.PE.parteB, ficha, id)[campo]);
           avisarPB(campo, respuesta.mensaje);
+          // PE, Parte B, Construction III, primer bloque: inicio de la marca del rechazo de la línea base o de su fecha (CD389).
+          marcarRechazoCampoPB();
+          // PE, Parte B, Construction III, primer bloque: fin de la marca del rechazo de la línea base o de su fecha.
           return;
         }
         valor = campo === 'lineaBase' ? numeroPE(control.value) : fechaEscritaAIsoPB(control.value);
@@ -6905,6 +6913,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (!respuesta.valido) {
         campo.value = decimalDosCifras(periodos[numero - 1][0]);
         avisarPB('periodo-' + numero, respuesta.mensaje);
+        // PE, Parte B, Construction III, primer bloque: inicio de la marca del rechazo de una meta (CD389).
+        marcarRechazoCampoPB();
+        // PE, Parte B, Construction III, primer bloque: fin de la marca del rechazo de una meta.
         return;
       }
       const valor = numeroPE(campo.value);
@@ -7692,6 +7703,24 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return primero + ' ' + MENSAJES_EXPORTAR_PB.avisos + unidas + MENSAJES_EXPORTAR_PB.cierre;
     }
     // PE, Parte B, duodécimo bloque: fin de la exportación de la Parte B y de la pulsación.
+
+    // PE, Parte B, Construction III, primer bloque: inicio del clic de la pulsación que provocó el rechazo de una ficha o de una meta (CD389 y CD390).
+    // Marca la pulsación en curso cuando se rechaza la línea base, su fecha o una meta. No recibe ni devuelve nada; con teclado no hay pulsación y no marca.
+    // La marca es aparte de "rechazo", la del Control, que sigue como la fija CD346 (CD389).
+    function marcarRechazoCampoPB() {
+      if (pulsacionPB !== null) pulsacionPB.rechazoCampo = true;
+    }
+
+    // Recibe el botón del clic, o null si el clic cayó fuera de uno. Devuelve true si es un botón de la pantalla de PE y la pulsación sobre él provocó ese
+    // rechazo: el clic no hace nada más. Cualquier clic gasta la marca, también el que se pierde porque el botón se movió (CD389 y CD390).
+    function clicDeRechazoCampoPB(boton) {
+      if (pulsacionPB === null || !pulsacionPB.rechazoCampo) return false;
+      pulsacionPB.rechazoCampo = false;
+      if (boton === null || boton.dataset.accion !== pulsacionPB.accion || boton.dataset.pbPar !== pulsacionPB.par) return false;
+      const seccion = boton.closest('.matriz');
+      return seccion !== null && seccion.dataset.matriz === 'PE';
+    }
+    // PE, Parte B, Construction III, primer bloque: fin del clic de la pulsación que provocó el rechazo de una ficha o de una meta.
 
     // PE, Parte B, decimocuarto bloque: inicio de la Vista del gráfico y de Comparar (Construction II, decimocuarto bloque; CD366 a CD376).
     // Dos vistas de B6 que ocupan el lugar del Control. Son funciones sueltas. Todo sale de estas variables y de lo guardado: no se copia ningún texto ni
@@ -13937,6 +13966,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         // PE, Parte B, noveno bloque: fin del doble clic en las celdas.
         if (evento.type !== 'click') return;
         const boton = objetivo.closest('[data-accion]');
+        // PE, Parte B, Construction III, primer bloque: inicio del clic que provocó un rechazo (CD389).
+        if (clicDeRechazoCampoPB(boton)) return;
+        // PE, Parte B, Construction III, primer bloque: fin del clic que provocó un rechazo.
         if (!boton) return;
         const seccion = boton.closest('.matriz');
         const matriz = seccion ? seccion.dataset.matriz : estado.matrizActiva;
