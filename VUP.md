@@ -19012,3 +19012,52 @@ Los puntos nuevos siguen la numeración y empiezan en el 50.
 52. **Ancho estimado del texto.** Con otra fuente del sistema una línea podría tocar o pasar el borde de la caja. El texto completo sigue en el título y en la lectura.
 53. **Corregir solo las mayúsculas de un grupo.** "Modificar" rechaza el nombre actual sin distinguir mayúsculas (EB5 y CD319), así que "alianzas" no puede pasar a "Alianzas" en un solo paso.
 54. **Foco después de una acción.** Las acciones que cambian el mapa redibujan la pantalla y no reponen el foco del teclado.
+
+### Decisiones del juez al preparar el noveno bloque (CD323 a CD327)
+
+El noveno bloque pone en pantalla la etapa B4, el tablero: las líneas de objetivo, indicador, inductor e iniciativa, con sus altas, cambios y bajas. CD264, CD273, CD276, CD295, CD302 a CD305, las reglas EB9, EB10, EB12 y EB13 y las pruebas BS.13 a BS.22, BS.27, BS.52 y BS.64 fijan el comportamiento. Las tres fichas quedan para el décimo bloque. Estas cinco decisiones fijan lo que faltaba. Las tomó el juez y el estudiante las revisa aquí.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué muestra B4 y en qué orden? | **CD323.** `pantallaTablero(datos, tablero)` recibe lo que devuelve `consolidarTablero` con las primeras 70 filas de `resolverFinales` (CD276) y muestra, de arriba abajo: el título "Tablero"; si no se ofrece ningún objetivo, "Ningún objetivo tiene perspectiva todavía. Asígnelas en B2, Objetivos BSC." [redacción de Mtx]; si hay líneas ocultas, "Hay 1 línea que no se muestra porque su objetivo no está en el tablero. Se conserva." o "Hay n líneas que no se muestran porque su objetivo no está en el tablero. Se conservan." [redacción de Mtx]; el lugar de los mensajes; el formulario "Agregar una línea"; el lugar de la ventana de cambio, vacío; la tabla de líneas, en un contenedor que se desplaza en horizontal, o "El tablero no muestra ninguna línea." [redacción de Mtx]; y el botón "Borrar todo". La tabla tiene las columnas Perspectiva, Objetivo, Indicador, Inductor, Iniciativa y la de acciones, con las líneas en el orden guardado. La perspectiva sin nombre se muestra "<Perspectiva n>", como en el mapa; el objetivo, con su número y su texto. Un elemento que no existe se muestra "(sin elemento)" y su línea dice "Esta línea apunta a un elemento que no existe." [redacción de Mtx]; ese aviso se asocia a la línea por su posición guardada y no por su fila en pantalla. |
+| ¿Cómo se agrega una línea? | **CD324.** El formulario tiene una lista de objetivos (con la opción vacía) y, para indicador, inductor e iniciativa, un campo de texto y, al lado, una lista "Elegir existente" con todos los elementos, que al elegir copia su texto en el campo. "Agregar" sigue este orden: valida con `validarEntrada` de `"linea"` (una pieza que falta avisa con el título "Falta dato..."; la combinación repetida, sin título); si `parteB.lineas` tiene 100 o más, contando las ocultas, avisa "Se llegó al número máximo de líneas del tablero" [redacción de Mtx]; y si no, guarda lo que devuelve `resolverLinea`. El texto se guarda tal como se escribió (PB18). Un rechazo no redibuja, así que lo elegido y lo escrito se conservan; un alta redibuja y deja los campos vacíos. |
+| ¿Cómo se cambia una línea? | **CD325.** Cada una de las cuatro celdas abre la ventana de cambio con doble clic (BS.18 a BS.20) y con un botón "Cambiar", que sirve con teclado y en pantallas táctiles. La ventana es un panel dentro de la página, encima de la tabla, que se llena sin redibujar la pantalla y recibe el foco; hay una sola a la vez. Para el objetivo tiene una lista con los objetivos que se ven y la opción vacía, con el actual elegido; para las otras tres piezas, un campo con el texto actual y la lista "Elegir existente"; y los botones "Aceptar" y "Cancelar". "Aceptar" valida con `validarEntrada` de `"elemento"` (un rechazo avisa y deja la ventana abierta) y pide el resultado a `resolverCambioDeElemento`. Sin cambios, cierra la ventana. Si el cambio descarta períodos, pide "Cambiar", en otra línea "¿Está seguro que desea cambiar la línea?" y en otra la cuenta de períodos [redacción de Mtx]; al cancelar no cambia nada y la ventana sigue como estaba. El doble clic se escucha con una línea nueva en el arranque, sin cambiar la existente. |
+| ¿Cómo se elimina una línea y se borra el tablero? | **CD326.** Cada línea tiene su botón "Eliminar", que es la forma de Mtx de seleccionar la línea (BS.21). Pide "Eliminar" y, en otra línea, "¿Está seguro que desea eliminar?", y guarda lo que devuelve `calcularDescarte` con `"linea"` y la posición guardada. "Borrar todo" no pregunta ni hace nada si no hay ninguna línea, ni visible ni oculta; si hay, pide "Borrar" y "¿Está seguro que desea borrar todos los datos?", agrega "Incluye 1 línea oculta." o "Incluye n líneas ocultas." [redacción de Mtx] si las hay, y usa `calcularDescarte` con `"tablero"`. Las dos confirmaciones, y la de CD325, agregan al final, solo si la cuenta de períodos es mayor que cero, "Se borrará también 1 período con su meta y sus resultados" o "Se borrarán también N períodos con sus metas y resultados" [redacción de Mtx]. El "por defecto No" queda como en los puntos 48 y 51. |
+| ¿Cómo se organiza el código y qué pruebas anteriores cambian? | **CD327.** Cada fragmento nuevo va entre comentarios de apertura y de cierre, como en CD317, y no cambia ni se borra ninguna línea existente. No cambian el Motor de Cálculo, el Motor de Gráficos, el Validador, la Persistencia ni el Exportador, y la Vista no suma métodos. X.271 y X.282 dejan de esperar B4 sin pantalla. X.1 sigue en rojo, por `armarSerie` y `dibujarGrafico`. |
+
+### Noveno bloque: el tablero
+
+#### 1. Qué se implementó
+
+La etapa B4 ya tiene pantalla. De arriba abajo muestra el título, las notas, el lugar de los mensajes, el formulario "Agregar una línea", el lugar de la ventana de cambio, la tabla de líneas y "Borrar todo" (CD323). Las líneas se agregan escribiendo o eligiendo sus piezas (CD324), cada celda se cambia con doble clic o con "Cambiar" (CD325) y cada línea se elimina con su botón (CD326). Antes de descartar períodos, metas y resultados, la confirmación dice cuántos son y cancelar no cambia nada.
+
+El código son siete fragmentos entre comentarios de apertura y de cierre: el estilo, la Vista del tablero (funciones sueltas, con `pantallaTablero` de CD273), la llamada desde el formulario de la Parte B, las listas "Elegir existente", el doble clic, las acciones de los botones y la escucha del doble clic en el arranque. No se cambió ni se borró ninguna línea existente, y los demás componentes quedan igual. Las tres fichas son el décimo bloque.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **Textos nuevos [redacción de Mtx].** El encabezado "Acciones", la opción "Elija un objetivo", los títulos de la ventana ("Cambiar el indicador de la línea 2" y sus tres parecidos) y las etiquetas accesibles de campos, listas, botones y tabla.
+- **Qué número lleva una línea.** En las etiquetas y en los títulos de la ventana es el de la fila que se ve, contando desde 1. La posición guardada viaja aparte y es la que usan las acciones.
+- **Número del objetivo.** Es el que entrega `consolidarTablero`, el número dentro de su lista de origen en la Parte A, seguido de un punto.
+- **Elegir existente.** Después de copiar el texto, la lista vuelve a quedar sin elegir, para poder elegir otra vez el mismo.
+- **Mensajes.** B4 usa el lugar de mensajes que tiene B3 y cada botón quita el anterior. La pieza que falta lleva el título "Falta dato..."; la combinación repetida, el máximo y los avisos de la ventana van sin título.
+- **Elemento que no existe.** "(sin elemento)" sale en cada pieza que falta y el aviso sale una sola vez por línea, en la columna de acciones.
+- **Foco del teclado.** La ventana recibe el foco al abrirse. Al aceptar un cambio o cancelar, el foco vuelve al botón "Cambiar" de la celda. Abrir otra celda reemplaza la ventana.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, en la carpeta del repositorio, con Node 24.18.0 en Windows. Antes de tocar nada la suite daba "414 de 415 comprobaciones correctas." con una sola falla, X.1. Con las catorce pruebas nuevas, X.293 a X.306, escritas y sin código daba "415 de 429": fallaban X.1 y trece de las nuevas, y pasaba X.305, que refuerza una advertencia del octavo bloque. Con el código da "428 de 429", dos corridas seguidas, y la única falla es X.1, por `armarSerie` y `dibujarGrafico`.
+
+Cambiaron estos ayudantes y pruebas existentes. Se agregó `sinBloque9PB` y su línea en `sinPosterioresPB`. El comentario inicial del archivo nombra las pruebas nuevas. X.271 y X.282 ya no esperan B4 sin pantalla.
+
+También se abrió la aplicación en Microsoft Edge sin ventana, con un perfil temporal, la red bloqueada y datos de prueba: altas, "Elegir existente", el doble clic, un cambio hecho solo con el teclado, las confirmaciones con un período, la recarga y B4 en 1280 y en 390 píxeles de ancho, donde la tabla se desplaza y la página no se desborda. De esa mirada salieron dos ajustes de estilo, en el botón "Eliminar" y en la alineación del formulario.
+
+Lo que no se comprobó: no se miró en Firefox, con lector de pantalla, en un dispositivo táctil ni fuera de Windows.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos nuevos siguen la numeración y empiezan en el 55.
+
+55. **Doble clic y línea seleccionada.** El libro cambia con doble clic y elimina la línea seleccionada. Mtx suma un botón "Cambiar" por celda y un "Eliminar" por línea, por confirmar con el profesor.
+56. **Aviso de la ventana en pantallas chicas.** El lugar de los mensajes está arriba del formulario (CD323), así que en una pantalla de 390 por 700 píxeles un rechazo de la ventana queda fuera de la vista. La ventana sigue abierta y el aviso se anuncia a los lectores de pantalla.
+57. **Números de objetivo repetidos.** Como el número es el de la lista de origen, un objetivo estratégico y un ADN pueden mostrar el mismo. El texto los distingue.
+58. **Foco después de agregar o eliminar.** Agregar una línea, eliminarla y "Borrar todo" redibujan la pantalla y no reponen el foco del teclado, como en el punto 54.

@@ -42,6 +42,18 @@
     .pb-lectura li { overflow-wrap: anywhere; margin: 0.25rem 0; }
     .pb-lectura li button { margin-left: 0.5rem; }
     /* PE, Parte B, octavo bloque: fin del estilo. */
+    /* PE, Parte B, noveno bloque: inicio del estilo del tablero (CD323 a CD327). */
+    .pb-grupo-mapa.pb-alta { align-items: flex-start; }
+    .pb-alta > button { align-self: flex-end; }
+    .pb-alta-pieza { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; max-width: 100%; }
+    .pb-ventana { margin: 0.75rem 0; padding: 0.5rem 0.75rem; border: 2px solid #1f4e79; border-radius: 6px; background: #fff; }
+    .pb-ventana h4 { margin: 0 0 0.5rem; color: #1f4e79; }
+    .pb-ventana-campos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; min-width: 0; }
+    .pb-tabla-lineas { width: 100%; min-width: 52rem; background: #fff; }
+    .pb-tabla-lineas td { vertical-align: top; overflow-wrap: anywhere; }
+    .pb-tabla-lineas td span { display: block; margin-bottom: 0.25rem; }
+    .pb-tabla-lineas td button { font-size: 0.85rem; white-space: nowrap; }
+    /* PE, Parte B, noveno bloque: fin del estilo. */
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #f5f7fa; line-height: 1.4; }
     header { background: #fff; border-bottom: 1px solid #d9e0e7; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -5475,6 +5487,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // PE, Parte B, octavo bloque: inicio de la pantalla del mapa (CD318).
       if (activa === 3) cuerpo = formularioMapa(datos, lecturaMapaPB(datos));
       // PE, Parte B, octavo bloque: fin de la pantalla del mapa.
+      // PE, Parte B, noveno bloque: inicio de la pantalla del tablero (CD323).
+      if (activa === 4) cuerpo = pantallaTablero(datos, tableroPB(datos));
+      // PE, Parte B, noveno bloque: fin de la pantalla del tablero.
       return [recorridoPB(estadoEtapasPB({ datos: { PE: datos } }), activa), el('div', { clase: 'etapa-pe-cuerpo', 'data-pb-activa': activa }, [cuerpo])];
     }
 
@@ -5906,6 +5921,286 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       else if (accion === 'borrarMapaPB') borrarDelMapaPB('mapa');
     }
     // PE, Parte B, octavo bloque: fin de la Vista del mapa estratégico.
+
+    // PE, Parte B, noveno bloque: inicio de la Vista del tablero (Construction II, noveno bloque; CD323 a CD327).
+    // La etapa B4: la tabla de líneas, el formulario para agregar, la ventana de cambio y los borrados. Como en las pantallas anteriores de la Parte B, lo que
+    // escribe el estudiante llega al DOM solo como texto o como valor de un atributo, todo atributo empieza por data-pb- (salvo data-accion) y la Parte A solo
+    // se lee. La posición de cada línea viaja en data-pb-linea y es la guardada, no la de su fila en pantalla. De B3 usa campoMapaPB, listaMapaPB,
+    // controlMapaPB, valorMapaPB y mostrarMensajeMapaPB, que sirven igual en cualquier pantalla de la Parte B.
+
+    // El máximo de líneas, contando las ocultas (BS.27), y los textos de B4. Los del libro van tal cual y los demás son redacción de Mtx.
+    const MAXIMO_LINEAS_PB = 100;
+    const TEXTOS_TABLERO_PB = Object.freeze({
+      titulo: 'Tablero',
+      sinObjetivos: 'Ningún objetivo tiene perspectiva todavía. Asígnelas en B2, Objetivos BSC.',
+      vacio: 'El tablero no muestra ninguna línea.',
+      sinElemento: '(sin elemento)',
+      referenciaInexistente: 'Esta línea apunta a un elemento que no existe.',
+      faltaDato: 'Falta dato...',
+      maximo: 'Se llegó al número máximo de líneas del tablero',
+      eliminar: 'Eliminar\n¿Está seguro que desea eliminar?',
+      borrar: 'Borrar\n¿Está seguro que desea borrar todos los datos?',
+      cambiar: 'Cambiar\n¿Está seguro que desea cambiar la línea?'
+    });
+
+    // Las cuatro piezas de una línea en el orden de las columnas: su campo, su rótulo y cómo se nombra dentro de una frase.
+    const COLUMNAS_TABLERO_PB = Object.freeze([
+      Object.freeze({ campo: 'objetivo', rotulo: 'Objetivo', frase: 'el objetivo' }),
+      Object.freeze({ campo: 'indicador', rotulo: 'Indicador', frase: 'el indicador' }),
+      Object.freeze({ campo: 'inductor', rotulo: 'Inductor', frase: 'el inductor' }),
+      Object.freeze({ campo: 'iniciativa', rotulo: 'Iniciativa', frase: 'la iniciativa' })
+    ]);
+
+    // Recibe datos.PE y devuelve el tablero: consolidarTablero con las primeras 70 filas de resolverFinales (CD276, CD323).
+    function tableroPB(datos) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      return MotorCalculo.consolidarTablero(parteB.lineas, parteB, resolverFinalesPB(datos).filas.slice(0, MAXIMO_FINALES_PB));
+    }
+
+    // Recibe cuántas líneas están ocultas y devuelve la nota de la pantalla (CD323).
+    function notaLineasOcultasPB(cantidad) {
+      if (cantidad === 1) return 'Hay 1 línea que no se muestra porque su objetivo no está en el tablero. Se conserva.';
+      return 'Hay ' + cantidad + ' líneas que no se muestran porque su objetivo no está en el tablero. Se conservan.';
+    }
+
+    // Recibe cuántas líneas ocultas se borrarían y devuelve su renglón de la confirmación, o nada si no hay ninguna (CD326).
+    function incluyeOcultasPB(cantidad) {
+      if (cantidad === 0) return '';
+      return cantidad === 1 ? '\nIncluye 1 línea oculta.' : '\nIncluye ' + cantidad + ' líneas ocultas.';
+    }
+
+    // Recibe cuántos períodos se descartarían y devuelve el último renglón de la confirmación, o nada si no hay ninguno (CD325, CD326, BS.52).
+    function lineaPeriodosPB(periodos) {
+      if (periodos === 1) return '\nSe borrará también 1 período con su meta y sus resultados';
+      return periodos > 1 ? '\nSe borrarán también ' + periodos + ' períodos con sus metas y resultados' : '';
+    }
+
+    // Recibe un objetivo de consolidarTablero y devuelve cómo se escribe: su número y su texto (CD323).
+    function textoObjetivoPB(objetivo) {
+      return objetivo.numero === null ? objetivo.texto : objetivo.numero + '. ' + objetivo.texto;
+    }
+
+    // Recibe las perspectivas y el identificador de una y devuelve su nombre, o "<Perspectiva n>" si no lo tiene, como en el mapa (CD323).
+    function nombrePerspectivaPB(perspectivas, id) {
+      const posicion = listaPE(perspectivas).findIndex((perspectiva) => objetoPE(perspectiva).id === id);
+      if (posicion < 0) return '';
+      const texto = perspectivas[posicion].texto;
+      return tieneDescripcion(texto) ? texto : '<Perspectiva ' + (posicion + 1) + '>';
+    }
+
+    // Recibe 'alta' o 'ventana', el campo, los elementos { id, texto } y de qué línea es y devuelve la lista "Elegir existente" (CD324, CD325).
+    function listaExistentePB(lugar, campo, elementos, deQue) {
+      const lista = listaMapaPB({ 'data-pb-existente': lugar + ':' + campo, 'aria-label': 'Elegir existente: ' + deQue }, 'Elegir existente',
+        elementos.map((elemento) => [elemento.id, elemento.texto]));
+      return campoMapaPB('Elegir existente', lista);
+    }
+
+    // Recibe lo que devuelve consolidarTablero y devuelve el formulario "Agregar una línea": la lista de objetivos y, por cada otra pieza, su campo de texto
+    // y su lista de elementos que existen (CD324).
+    function formularioLineaPB(tablero) {
+      const objetivos = listaMapaPB({ 'data-pb-alta': 'objetivo', 'aria-label': 'Objetivo de la línea nueva' }, 'Elija un objetivo',
+        tablero.listas.objetivos.map((objetivo) => [objetivo.id, textoObjetivoPB(objetivo)]));
+      const piezas = PIEZAS_PB.map(({ campo, lista }) => {
+        const columna = COLUMNAS_TABLERO_PB.find((dada) => dada.campo === campo);
+        const deQue = campo + ' de la línea nueva';
+        return el('div', { clase: 'pb-alta-pieza' }, [
+          campoMapaPB(columna.rotulo, el('input', { type: 'text', autocomplete: 'off', 'data-pb-alta': campo, 'aria-label': columna.rotulo + ' de la línea nueva' })),
+          listaExistentePB('alta', campo, tablero.listas[lista], deQue)
+        ]);
+      });
+      return el('fieldset', { clase: 'pb-grupo-mapa pb-alta' }, [el('legend', { texto: 'Agregar una línea' }), campoMapaPB('Objetivo', objetivos)].concat(piezas, [
+        el('button', { type: 'button', 'data-accion': 'agregarLineaPB', 'aria-label': 'Agregar una línea', texto: 'Agregar' })
+      ]));
+    }
+
+    // Recibe datos.PE y lo que devuelve consolidarTablero y devuelve la tabla de las líneas que se ven, en el orden guardado, con "Cambiar" en cada celda
+    // y "Eliminar" en cada línea. El aviso de un elemento que no existe se asocia a su línea por la posición guardada (CD323, CD325, CD326).
+    function tablaLineasPB(datos, tablero) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      const avisos = Validador.listarAdvertencias('tablero', parteB).advertencias;
+      const filas = tablero.lineas.map((linea, i) => {
+        const numero = i + 1;
+        const faltan = avisos.filter((aviso) => aviso.indice === linea.posicion).map((aviso) => aviso.campo);
+        const celdas = COLUMNAS_TABLERO_PB.map(({ campo, frase }) => {
+          let texto = campo === 'objetivo' ? textoObjetivoPB(linea.objetivo) : linea[campo].texto;
+          if (faltan.includes(campo)) texto = TEXTOS_TABLERO_PB.sinElemento;
+          return el('td', { 'data-pb-linea': linea.posicion, 'data-pb-celda': campo }, [
+            el('span', { texto }),
+            el('button', { type: 'button', 'data-accion': 'cambiarCeldaPB', 'data-pb-linea': linea.posicion, 'data-pb-pieza': campo,
+              'aria-label': 'Cambiar ' + frase + ' de la línea ' + numero, texto: 'Cambiar' })
+          ]);
+        });
+        const acciones = [el('button', { type: 'button', 'data-accion': 'eliminarLineaPB', 'data-pb-linea': linea.posicion, 'aria-label': 'Eliminar la línea ' + numero, texto: 'Eliminar' })];
+        if (faltan.length > 0) acciones.push(el('p', { clase: 'pe-aviso', 'data-nivel': 'advertencia', texto: TEXTOS_TABLERO_PB.referenciaInexistente }));
+        return el('tr', { 'data-pb-linea': linea.posicion }, [el('td', {}, [el('span', { texto: nombrePerspectivaPB(parteB.perspectivas, linea.perspectiva) })])]
+          .concat(celdas, [el('td', {}, acciones)]));
+      });
+      const encabezados = ['Perspectiva'].concat(COLUMNAS_TABLERO_PB.map((columna) => columna.rotulo), ['Acciones']);
+      return el('div', { clase: 'contenedor-tabla', role: 'group', 'aria-label': 'Líneas del tablero', tabindex: '0' }, [el('table', { clase: 'pb-tabla-lineas' }, [
+        el('thead', {}, [el('tr', {}, encabezados.map((texto) => el('th', { scope: 'col', texto })))]),
+        el('tbody', {}, filas)
+      ])]);
+    }
+
+    // B4. Recibe datos.PE y lo que devuelve consolidarTablero y devuelve la pantalla: el título, las notas, el lugar de los mensajes, el formulario, el lugar
+    // de la ventana de cambio, la tabla (o el texto de que no hay líneas) y "Borrar todo" (CD323).
+    function pantallaTablero(datos, tablero) {
+      const partes = [el('h3', { texto: TEXTOS_TABLERO_PB.titulo })];
+      if (tablero.listas.objetivos.length === 0) partes.push(el('p', { clase: 'pendiente', texto: TEXTOS_TABLERO_PB.sinObjetivos }));
+      if (tablero.ocultas > 0) partes.push(el('p', { clase: 'aviso', 'data-pb-ocultas': true, texto: notaLineasOcultasPB(tablero.ocultas) }));
+      partes.push(el('div', { clase: 'pb-mensaje', role: 'alert', 'data-pb-mensaje': true }));
+      partes.push(formularioLineaPB(tablero));
+      partes.push(el('div', { 'data-pb-ventana': true }));
+      partes.push(tablero.lineas.length === 0 ? el('p', { texto: TEXTOS_TABLERO_PB.vacio }) : tablaLineasPB(datos, tablero));
+      partes.push(el('div', { clase: 'pe-acciones' }, [el('button', { type: 'button', 'data-accion': 'borrarTableroPB', 'aria-label': 'Borrar todo el tablero', texto: 'Borrar todo' })]));
+      return el('div', { clase: 'pe-pantalla', 'data-pb-pantalla': 'tablero' }, partes);
+    }
+
+    // Recibe la posición guardada de una línea que se ve y el campo de una celda y llena el lugar de la ventana de cambio, sin redibujar la pantalla, y le
+    // da el foco. Reemplaza la que estuviera abierta. No cambia nada guardado (CD325, BS.18 a BS.20).
+    function abrirVentanaPB(posicion, campo) {
+      const tablero = tableroPB(estado.datos.PE);
+      const indice = tablero.lineas.findIndex((linea) => linea.posicion === posicion);
+      const columna = COLUMNAS_TABLERO_PB.find((dada) => dada.campo === campo);
+      const lugar = controlMapaPB('data-pb-ventana');
+      if (indice < 0 || columna === undefined || !lugar) return;
+      const linea = tablero.lineas[indice];
+      const titulo = 'Cambiar ' + columna.frase + ' de la línea ' + (indice + 1);
+      const deQue = campo + ' de la línea ' + (indice + 1);
+      const rotulo = columna.rotulo + ' de la línea ' + (indice + 1);
+      let controles;
+      if (campo === 'objetivo') {
+        const opciones = [el('option', { value: '', texto: 'Elija un objetivo' })].concat(tablero.listas.objetivos.map((objetivo) =>
+          el('option', { value: objetivo.id, selected: objetivo.id === linea.objetivo.id, texto: textoObjetivoPB(objetivo) })));
+        controles = [campoMapaPB(columna.rotulo, el('select', { 'data-pb-nuevo': campo, 'aria-label': rotulo }, opciones))];
+      } else {
+        const elementos = tablero.listas[PIEZAS_PB.find((pieza) => pieza.campo === campo).lista];
+        controles = [
+          campoMapaPB(columna.rotulo, el('input', { type: 'text', autocomplete: 'off', 'data-pb-nuevo': campo, 'aria-label': rotulo, value: linea[campo].texto })),
+          listaExistentePB('ventana', campo, elementos, deQue)
+        ];
+      }
+      const botones = [['aceptarCambioPB', 'Aceptar'], ['cancelarCambioPB', 'Cancelar']].map(([accion, texto]) =>
+        el('button', { type: 'button', 'data-accion': accion, 'aria-label': texto + ' el cambio: ' + deQue, texto }));
+      const panel = el('div', { clase: 'pb-ventana', role: 'dialog', 'aria-label': titulo, tabindex: '-1', 'data-pb-panel': true, 'data-pb-linea': posicion, 'data-pb-pieza': campo },
+        [el('h4', { texto: titulo }), el('div', { clase: 'pb-ventana-campos' }, controles.concat(botones))]);
+      mostrarMensajeMapaPB('', '');
+      lugar.replaceChildren(panel);
+      if (typeof panel.focus === 'function') panel.focus();
+    }
+
+    // Recibe la posición guardada y el campo y devuelve el foco del teclado al botón "Cambiar" de esa celda, si está (CD325).
+    function enfocarCambiarPB(posicion, campo) {
+      const boton = Array.from(seccionDe('PE').querySelectorAll('[data-pb-pieza]'))
+        .find((nodo) => nodo.dataset.accion === 'cambiarCeldaPB' && nodo.dataset.pbLinea === String(posicion) && nodo.dataset.pbPieza === campo);
+      if (boton && typeof boton.focus === 'function') boton.focus();
+    }
+
+    // Vacía el lugar de la ventana de cambio y devuelve el foco al botón de la celda. No recibe nada ni cambia nada guardado (CD325).
+    function cerrarVentanaPB() {
+      const panel = controlMapaPB('data-pb-panel');
+      const lugar = controlMapaPB('data-pb-ventana');
+      if (!panel || !lugar) return;
+      const posicion = Number(panel.dataset.pbLinea);
+      const campo = panel.dataset.pbPieza;
+      lugar.replaceChildren();
+      enfocarCambiarPB(posicion, campo);
+    }
+
+    // Recibe una lista "Elegir existente" y copia el texto del elemento elegido en el campo que le corresponde; la lista vuelve a quedar sin elegir, para
+    // poder elegir otra vez el mismo (CD324, CD325).
+    function copiarExistentePB(lista) {
+      const [lugar, campo] = lista.dataset.pbExistente.split(':');
+      const pieza = PIEZAS_PB.find((dada) => dada.campo === campo);
+      if (pieza === undefined || lista.value === '') return;
+      const elemento = buscarPorIdPB(estado.datos.PE.parteB[pieza.lista], Number(lista.value));
+      const destino = controlMapaPB(lugar === 'alta' ? 'data-pb-alta' : 'data-pb-nuevo', campo);
+      if (elemento === null || !destino) return;
+      destino.value = elemento.texto;
+      lista.value = '';
+    }
+
+    // "Agregar": valida las cuatro piezas, después el máximo de líneas y, si pasa, guarda lo que devuelve resolverLinea y redibuja. Un rechazo avisa sin
+    // redibujar, así que lo elegido y lo escrito se conservan (CD324, BS.14 a BS.17 y BS.27).
+    function agregarLineaPB() {
+      const parteB = estado.datos.PE.parteB;
+      const elegido = valorMapaPB('data-pb-alta', 'objetivo');
+      const piezas = { objetivo: elegido === '' ? null : Number(elegido) };
+      PIEZAS_PB.forEach(({ campo }) => { piezas[campo] = valorMapaPB('data-pb-alta', campo); });
+      const respuesta = Validador.validarEntrada('linea', piezas, parteB);
+      if (!respuesta.valido) {
+        mostrarMensajeMapaPB(respuesta.mensaje === MENSAJES_PB.combinacionRepetida ? '' : TEXTOS_TABLERO_PB.faltaDato, respuesta.mensaje);
+        return;
+      }
+      if (parteB.lineas.length >= MAXIMO_LINEAS_PB) {
+        mostrarMensajeMapaPB('', TEXTOS_TABLERO_PB.maximo);
+        return;
+      }
+      const alta = MotorCalculo.resolverLinea(piezas, parteB);
+      if (alta.tablero === null) return;
+      guardarParteBPB(alta.tablero);
+      redibujarPB();
+    }
+
+    // "Aceptar" de la ventana: valida el valor nuevo y pide el resultado a resolverCambioDeElemento. Sin cambios, cierra. Si el cambio descarta períodos,
+    // pide confirmación y al cancelar la ventana sigue como estaba. Un rechazo avisa y la deja abierta (CD325, BS.18 a BS.20 y BS.52).
+    function aceptarCambioPB() {
+      const panel = controlMapaPB('data-pb-panel');
+      if (!panel) return;
+      const posicion = Number(panel.dataset.pbLinea);
+      const campo = panel.dataset.pbPieza;
+      const escrito = valorMapaPB('data-pb-nuevo', campo);
+      const valor = campo !== 'objetivo' ? escrito : (escrito === '' ? null : Number(escrito));
+      const parteB = estado.datos.PE.parteB;
+      const respuesta = Validador.validarEntrada('elemento', valor, Object.assign({}, parteB, { tipo: campo, linea: posicion }));
+      if (!respuesta.valido) {
+        mostrarMensajeMapaPB('', respuesta.mensaje);
+        return;
+      }
+      const cambio = MotorCalculo.resolverCambioDeElemento(posicion, campo, valor, parteB);
+      if (cambio.tablero === null) {
+        cerrarVentanaPB();
+        return;
+      }
+      const periodos = cambio.cuentas.periodos;
+      if (periodos > 0 && !confirmarAccion(TEXTOS_TABLERO_PB.cambiar + lineaPeriodosPB(periodos))) return;
+      guardarParteBPB(cambio.tablero);
+      redibujarPB();
+      enfocarCambiarPB(posicion, campo);
+    }
+
+    // Recibe la posición guardada de una línea, pide confirmación y, si se acepta, guarda lo que devuelve calcularDescarte (CD326, BS.21).
+    function eliminarLineaPB(posicion) {
+      const descarte = MotorCalculo.calcularDescarte(estado.datos.PE.parteB, { tipo: 'linea', posicion });
+      if (descarte.estado === null || !confirmarAccion(TEXTOS_TABLERO_PB.eliminar + lineaPeriodosPB(descarte.cuentas.periodos))) return;
+      guardarParteBPB(descarte.estado);
+      redibujarPB();
+    }
+
+    // "Borrar todo": sin ninguna línea, visible ni oculta, no hace nada. Si hay, pide confirmación, con las ocultas y los períodos que se perderían, y guarda
+    // lo que devuelve calcularDescarte (CD326, BS.22 y BS.52).
+    function borrarTableroPB() {
+      const parteB = estado.datos.PE.parteB;
+      if (parteB.lineas.length === 0) return;
+      const descarte = MotorCalculo.calcularDescarte(parteB, { tipo: 'tablero' });
+      if (descarte.estado === null) return;
+      const ocultas = tableroPB(estado.datos.PE).ocultas;
+      if (!confirmarAccion(TEXTOS_TABLERO_PB.borrar + incluyeOcultasPB(ocultas) + lineaPeriodosPB(descarte.cuentas.periodos))) return;
+      guardarParteBPB(descarte.estado);
+      redibujarPB();
+    }
+
+    // Recibe la acción de un botón del tablero y sus atributos y la ejecuta, sin el mensaje anterior. Una acción desconocida no hace nada.
+    function ejecutarAccionTableroPB(accion, datos) {
+      mostrarMensajeMapaPB('', '');
+      if (accion === 'agregarLineaPB') agregarLineaPB();
+      else if (accion === 'cambiarCeldaPB') abrirVentanaPB(Number(datos.pbLinea), datos.pbPieza);
+      else if (accion === 'aceptarCambioPB') aceptarCambioPB();
+      else if (accion === 'cancelarCambioPB') cerrarVentanaPB();
+      else if (accion === 'eliminarLineaPB') eliminarLineaPB(Number(datos.pbLinea));
+      else if (accion === 'borrarTableroPB') borrarTableroPB();
+    }
+    // PE, Parte B, noveno bloque: fin de la Vista del tablero.
 
     function el(etiqueta, propiedades, hijos) {
       const nodo = document.createElement(etiqueta);
@@ -11642,6 +11937,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             return;
           }
           // PE, Parte B, octavo bloque: fin de las listas de causa y efecto.
+          // PE, Parte B, noveno bloque: inicio de las listas "Elegir existente" (CD324 y CD325).
+          if (objetivo.dataset.pbExistente !== undefined) {
+            if (evento.type === 'change') copiarExistentePB(objetivo);
+            return;
+          }
+          // PE, Parte B, noveno bloque: fin de las listas "Elegir existente".
           if (evento.type === 'change' && objetivo.dataset.fichaLista) {
             elegirFichaPI(objetivo.dataset.fichaLista, objetivo.value);
             return;
@@ -11738,6 +12039,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           actualizarMatriz(matriz);
           return;
         }
+        // PE, Parte B, noveno bloque: inicio del doble clic en las celdas (CD325).
+        if (evento.type === 'dblclick') {
+          const celda = objetivo.closest('[data-pb-celda]');
+          if (celda) abrirVentanaPB(Number(celda.dataset.pbLinea), celda.dataset.pbCelda);
+          return;
+        }
+        // PE, Parte B, noveno bloque: fin del doble clic en las celdas.
         if (evento.type !== 'click') return;
         const boton = objetivo.closest('[data-accion]');
         if (!boton) return;
@@ -11765,6 +12073,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             ejecutarAccionMapaPB(boton.dataset.accion, boton.dataset);
             break;
           // PE, Parte B, octavo bloque: fin de las acciones del mapa.
+          // PE, Parte B, noveno bloque: inicio de las acciones del tablero (CD324 a CD326).
+          case 'agregarLineaPB':
+          case 'cambiarCeldaPB':
+          case 'aceptarCambioPB':
+          case 'cancelarCambioPB':
+          case 'eliminarLineaPB':
+          case 'borrarTableroPB':
+            ejecutarAccionTableroPB(boton.dataset.accion, boton.dataset);
+            break;
+          // PE, Parte B, noveno bloque: fin de las acciones del tablero.
           case 'navegar':
             mostrarMatriz(boton.dataset.matriz);
             break;
@@ -11900,6 +12218,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       estado = Persistencia.cargar();
       MATRICES.forEach((sigla) => Vista.renderFormulario(sigla));
       ['click', 'input', 'change', 'focusout'].forEach((tipo) => document.addEventListener(tipo, (evento) => Vista.despacharEvento(evento)));
+      // PE, Parte B, noveno bloque: inicio de la escucha del doble clic (CD325).
+      document.addEventListener('dblclick', (evento) => Vista.despacharEvento(evento));
+      // PE, Parte B, noveno bloque: fin de la escucha del doble clic.
       mostrarMatriz(estado.matrizActiva);
       MATRICES.forEach(actualizarMatriz);
     }

@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -19636,9 +19636,29 @@ function sinBloque8PB(texto) {
   });
   return t;
 }
+// Quita de index.html lo que insertó el noveno bloque de la Construction II de la Parte B: sus siete fragmentos, cada uno de líneas completas entre su comentario de apertura y su
+// cierre (la región de la Vista, con su línea en blanco) (CD327). Es una declaración de función y todas sus cadenas están dentro de su cuerpo, como las anteriores.
+function sinBloque9PB(texto) {
+  let t = texto;
+  [
+    ['    /* PE, Parte B, noveno bloque: inicio del estilo del tablero (CD323 a CD327). */', '    /* PE, Parte B, noveno bloque: fin del estilo. */', 1],
+    ['    // PE, Parte B, noveno bloque: inicio de la Vista del tablero (Construction II, noveno bloque; CD323 a CD327).', '    // PE, Parte B, noveno bloque: fin de la Vista del tablero.', 2],
+    ['      // PE, Parte B, noveno bloque: inicio de la pantalla del tablero (CD323).', '      // PE, Parte B, noveno bloque: fin de la pantalla del tablero.', 1],
+    ['          // PE, Parte B, noveno bloque: inicio de las listas "Elegir existente" (CD324 y CD325).', '          // PE, Parte B, noveno bloque: fin de las listas "Elegir existente".', 1],
+    ['        // PE, Parte B, noveno bloque: inicio del doble clic en las celdas (CD325).', '        // PE, Parte B, noveno bloque: fin del doble clic en las celdas.', 1],
+    ['          // PE, Parte B, noveno bloque: inicio de las acciones del tablero (CD324 a CD326).', '          // PE, Parte B, noveno bloque: fin de las acciones del tablero.', 1],
+    ['      // PE, Parte B, noveno bloque: inicio de la escucha del doble clic (CD325).', '      // PE, Parte B, noveno bloque: fin de la escucha del doble clic.', 1]
+  ].forEach(([apertura, cierre, saltos]) => {
+    const ini = t.indexOf(apertura + '\n');
+    const fin = t.indexOf(cierre + '\n', ini);
+    if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + saltos);
+  });
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 9) t = sinBloque9PB(t);
   if (n < 8) t = sinBloque8PB(t);
   if (n < 7) t = sinBloque7PB(t);
   if (n < 6) t = sinBloque6PB(t);
@@ -23109,7 +23129,7 @@ prueba('X.271', 'Las dos pestañas de PE y el recorrido de B1 a B6: textos, marc
   m.etapa(3);
   exactoPI(esperar, [m.pb().etapaActiva, m.pa().etapaActiva, m.almacenado().datos.PE.parteB.etapaActiva], [3, 2, 3], 'elegir B3 guarda su etapa y no la de la A');
   exactoPI(esperar, recorridoBPB7(m).map((e) => e.marca), [false, false, true, false, false, false], 'la marca pasa a B3');
-  [4, 5, 6].forEach((n) => {
+  [5, 6].forEach((n) => {
     m.etapa(n);
     esperar(m.texto().includes('Esta etapa todavía no tiene pantalla en esta versión.'), 'B' + n + ' no tiene pantalla');
   });
@@ -23627,7 +23647,7 @@ const enMapaPB8 = (parteA, parteB) => {
   return m;
 };
 
-prueba('X.282', 'B3 muestra en orden el título, los formularios, los botones, el dibujo y la lectura, con sus avisos y notas; B4 a B6 siguen sin pantalla (CD318)', (esperar) => {
+prueba('X.282', 'B3 muestra en orden el título, los formularios, los botones, el dibujo y la lectura, con sus avisos y notas; B5 y B6 siguen sin pantalla (CD318)', (esperar) => {
   const m = enMapaPB8(parteAPB7(), bs8PB8());
   const orden = arbolPB7(m.form());
   const pantalla = orden.find((n) => n.atributos['data-pb-pantalla'] === 'mapa');
@@ -23672,7 +23692,7 @@ prueba('X.282', 'B3 muestra en orden el título, los formularios, los botones, e
   esperar(todoTexto.includes('Final 1') && !todoTexto.includes('Final 71') && muchos.texto().includes(NOTA_UNA_OCULTA_PB8), 'el final 71 no aparece en el mapa');
   exactoPI(esperar, cajasPB8(muchos.form()).map((c) => c.caja), ['objetivo:100'], 'solo la caja del primero');
 
-  [4, 5, 6].forEach((n) => {
+  [5, 6].forEach((n) => {
     m.etapa(n);
     esperar(m.texto().includes('Esta etapa todavía no tiene pantalla en esta versión.') && m.uno('data-pb-lectura') === undefined, 'B' + n + ' sigue sin pantalla');
   });
@@ -24040,6 +24060,628 @@ prueba('X.292', 'Anclas del código: solo las inserciones del octavo bloque y un
   const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
   esperar(nuevas.includes('formularioMapa') && nuevas.every((nombre) => nombre.endsWith('PB') || nombre === 'formularioMapa'), 'los nombres nuevos son de CD273 o terminan en PB: ' + nuevas.join());
   esperar(html.indexOf(MARCAS_PB8[1][1]) < html.indexOf('    function el(') && html.indexOf(MARCAS_PB8[5][1]) < html.indexOf('    const MotorGraficos = {') && html.indexOf('      dibujarSemaforo(resultado) {') < html.indexOf(MARCAS_PB8[6][0]), 'cada región en su lugar');
+});
+
+// Módulo 5, Parte B, noveno bloque: el tablero (pruebas X.293 a X.306). Sin cargador propio: usan montarPB7 y los ayudantes de pantalla del séptimo y del octavo bloque.
+// Los valores esperados se transcriben de CD323 a CD327, del prompt del bloque y de VUP.md (BS.13 a BS.22, BS.27, BS.52, BS.64 y los estados base), no se derivan de
+// index.html. Las pruebas de pantalla actúan solo con Vista.despacharEvento (clic, input, change y dblclick) y leen lo dibujado y lo guardado.
+// ---------------------------------------------------------------------------
+const SIN_OBJETIVOS_PB9 = 'Ningún objetivo tiene perspectiva todavía. Asígnelas en B2, Objetivos BSC.';
+const UNA_OCULTA_PB9 = 'Hay 1 línea que no se muestra porque su objetivo no está en el tablero. Se conserva.';
+const notaOcultasPB9 = (n) => 'Hay ' + n + ' líneas que no se muestran porque su objetivo no está en el tablero. Se conservan.';
+const TABLERO_VACIO_PB9 = 'El tablero no muestra ninguna línea.';
+const AVISO_REFERENCIA_PB9 = 'Esta línea apunta a un elemento que no existe.';
+const MAXIMO_LINEAS_PB9 = 'Se llegó al número máximo de líneas del tablero';
+const REPETIDA_PB9 = 'No se pueden repetir los elementos del tablero';
+const CONFIRMAR_ELIMINAR_PB9 = 'Eliminar\n¿Está seguro que desea eliminar?';
+const CONFIRMAR_BORRAR_PB9 = 'Borrar\n¿Está seguro que desea borrar todos los datos?';
+const CONFIRMAR_CAMBIAR_PB9 = 'Cambiar\n¿Está seguro que desea cambiar la línea?';
+const UN_PERIODO_PB9 = '\nSe borrará también 1 período con su meta y sus resultados';
+const periodosPB9 = (n) => '\nSe borrarán también ' + n + ' períodos con sus metas y resultados';
+
+// Los finales que se pueden usar, con su número de origen y su texto.
+const F1_PB9 = '1. Aumentar la participación de mercado';
+const F2_PB9 = '2. Mejorar la satisfacción de los clientes';
+const F3_PB9 = '4. Fortalecer la liquidez de la institución';
+const F4_PB9 = '1. Formación de calidad';
+const F6_PB9 = '2. Excelencia académica';
+const OBJETIVOS_B1_PB9 = [F1_PB9, F2_PB9, F3_PB9, F4_PB9, F6_PB9];
+
+// Las cuatro líneas del estado base H2 como se ven: posición guardada, perspectiva, objetivo y las tres piezas.
+const LINEA_A_PB9 = ['Clientes', F2_PB9, 'Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'];
+const LINEA_B_PB9 = ['Clientes', F2_PB9, 'Reclamos por mes', 'Atención postventa', 'Programa de fidelización'];
+const LINEA_C_PB9 = ['Financiera', F1_PB9, 'Participación de mercado', 'Campañas de captación', 'Plan comercial 2027'];
+const LINEA_D_PB9 = ['Financiera', F3_PB9, 'Índice de liquidez', 'Gestión de caja', 'Política de tesorería'];
+const filasH2PB9 = () => [['0'].concat(LINEA_A_PB9), ['1'].concat(LINEA_B_PB9), ['2'].concat(LINEA_C_PB9), ['3'].concat(LINEA_D_PB9)];
+const INDICADORES_H2_PB9 = ['Satisfacción de clientes', 'Reclamos por mes', 'Participación de mercado', 'Índice de liquidez'];
+const INDUCTORES_H2_PB9 = ['Atención postventa', 'Campañas de captación', 'Gestión de caja'];
+const INICIATIVAS_H2_PB9 = ['Programa de fidelización', 'Plan comercial 2027', 'Política de tesorería'];
+
+// El estado base S5 en lo que toca a los períodos: 3 de "Satisfacción de clientes", 3 de "Reclamos por mes", 1 de "Participación de mercado" y ninguno de "Índice de liquidez".
+const periodosDadosPB9 = (n) => Array.from({ length: n }, (x, i) => [80 + i, 75, 90, 78, '2027-03-31']);
+const s5PB9 = (mutar) => {
+  const parteB = h2PB7();
+  parteB.pares = [parPB7(14, 7, periodosDadosPB9(3), 1), parPB7(14, 10, periodosDadosPB9(3), 2), parPB7(13, 11, periodosDadosPB9(1), 1), parPB7(16, 14)];
+  if (mutar) mutar(parteB);
+  return parteB;
+};
+// BS.52: la línea E, que comparte el par (Final 2, "Satisfacción de clientes") con la línea A.
+const conLineaEPB9 = (parteB) => {
+  parteB.inductores.push(elementoPB7(17, 'Soporte en línea'));
+  parteB.iniciativas.push(elementoPB7(18, 'Encuesta de salida', fichaIniciativaPB7()));
+  parteB.lineas.push({ objetivo: 14, indicador: 7, inductor: 17, iniciativa: 18 });
+  parteB.siguienteId = 19;
+};
+
+const enTableroPB9 = (parteA, parteB, opciones) => {
+  const m = montarPB7(parteA, parteB, opciones);
+  m.abrirB(4);
+  return m;
+};
+const h2EnTableroPB9 = (mutar) => {
+  const parteB = h2PB7();
+  if (mutar) mutar(parteB);
+  return enTableroPB9(parteAPB7(), parteB);
+};
+const tieneAtributoPB9 = (nodo, atributo) => Object.prototype.hasOwnProperty.call(nodo.atributos, atributo);
+const filasNodoPB9 = (m) => m.todos('data-pb-linea').filter((n) => n.etiqueta === 'tr');
+const celdaPB9 = (m, posicion, pieza) => m.todos('data-pb-celda').find((n) => n.atributos['data-pb-linea'] === String(posicion) && n.atributos['data-pb-celda'] === pieza);
+// Lo que se ve en cada fila: posición guardada, perspectiva, objetivo, indicador, inductor e iniciativa.
+const tablaPB9 = (m) => filasNodoPB9(m).map((tr) => {
+  const celdas = hijosPB7(tr);
+  return [tr.atributos['data-pb-linea']].concat(celdas.slice(0, 5).map((td) => hijosPB7(td)[0].textContent));
+});
+const avisosFilasPB9 = (m) => filasNodoPB9(m).map((tr) => [tr.atributos['data-pb-linea'], tr.querySelectorAll('.pe-aviso').map((n) => n.textContent)]);
+const altaPB9 = (m, pieza) => controlPB8(m, 'data-pb-alta', pieza);
+const existentePB9 = (m, lugar, pieza) => controlPB8(m, 'data-pb-existente', lugar + ':' + pieza);
+const ofrecidosPB9 = (m, lugar, pieza) => opcionesVisiblesPB8(existentePB9(m, lugar, pieza));
+const listasAltaPB9 = (m) => ['indicador', 'inductor', 'iniciativa'].map((pieza) => ofrecidosPB9(m, 'alta', pieza));
+const objetivosAltaPB9 = (m) => opcionesVisiblesPB8(altaPB9(m, 'objetivo'));
+const valoresAltaPB9 = (m) => ['objetivo', 'indicador', 'inductor', 'iniciativa'].map((pieza) => altaPB9(m, pieza).value);
+// Llena el formulario: el objetivo y lo que venga como texto se escriben; lo que venga como { elegir } se elige de "Elegir existente".
+const llenarPB9 = (m, datos) => {
+  if (datos.objetivo !== undefined) elegirTextoPB8(m, altaPB9(m, 'objetivo'), datos.objetivo);
+  ['indicador', 'inductor', 'iniciativa'].forEach((pieza) => {
+    const dado = datos[pieza];
+    if (dado === undefined) return;
+    if (typeof dado === 'string') cambiarPB8(m, altaPB9(m, pieza), dado);
+    else elegirTextoPB8(m, existentePB9(m, 'alta', pieza), dado.elegir);
+  });
+};
+const agregarPB9 = (m, datos) => { llenarPB9(m, datos || {}); pulsarPB8(m, 'agregarLineaPB'); };
+const lugarVentanaPB9 = (m) => m.uno('data-pb-ventana');
+const ventanasPB9 = (m) => (lugarVentanaPB9(m) ? hijosPB7(lugarVentanaPB9(m)).filter((n) => n.atributos.role === 'dialog') : []);
+const tituloVentanaPB9 = (m) => arbolPB7(lugarVentanaPB9(m)).filter((n) => n.etiqueta === 'h4').map((n) => n.textContent);
+const nuevoPB9 = (m, pieza) => controlPB8(m, 'data-pb-nuevo', pieza);
+const cambiarCeldaPB9 = (m, posicion, pieza) => pulsarPB8(m, 'cambiarCeldaPB', { 'data-pb-linea': String(posicion), 'data-pb-pieza': pieza });
+const aceptarPB9 = (m) => pulsarPB8(m, 'aceptarCambioPB');
+const cancelarPB9 = (m) => pulsarPB8(m, 'cancelarCambioPB');
+const eliminarPB9 = (m, posicion) => pulsarPB8(m, 'eliminarLineaPB', { 'data-pb-linea': String(posicion) });
+const borrarTodoPB9 = (m) => pulsarPB8(m, 'borrarTableroPB');
+// El doble clic llega desde el texto de la celda y sube por sus antecesores, como closest en el navegador.
+const dobleClicPB9 = (m, posicion, pieza) => {
+  const celda = celdaPB9(m, posicion, pieza);
+  if (!celda) throw new Error('falta la celda ' + posicion + ' ' + pieza);
+  const rutaA = (nodo, camino) => {
+    if (nodo === celda) return [nodo].concat(camino);
+    for (const hijo of hijosPB7(nodo)) {
+      const ruta = rutaA(hijo, [nodo].concat(camino));
+      if (ruta) return ruta;
+    }
+    return null;
+  };
+  const dentro = hijosPB7(celda)[0];
+  const camino = [dentro].concat(rutaA(m.form(), []));
+  const coincide = (nodo, selector) => selector.split(',').some((parte) => {
+    const s = parte.trim();
+    if (s.startsWith('[')) return tieneAtributoPB9(nodo, s.slice(1, -1));
+    if (s.startsWith('.')) return nodo.className.split(' ').includes(s.slice(1));
+    return nodo.etiqueta === s;
+  });
+  m.app.Vista.despacharEvento({ type: 'dblclick', target: { closest: (selector) => camino.find((nodo) => coincide(nodo, selector)) || null, dataset: dentro.dataset } });
+};
+const foto = (m) => [JSON.stringify(m.pb()), m.guardados];
+const sinCambiosPB9 = (esperar, m, antes, detalle) => exactoPI(esperar, foto(m), antes, detalle + ', no cambia ni guarda nada');
+const elementosPB9 = (m, lista) => m.pb()[lista].map((e) => e.texto);
+
+prueba('X.293', 'B4 muestra en orden el título, los mensajes, el formulario, la ventana, la tabla y "Borrar todo", con sus avisos, notas y lista de objetivos (CD323, BS.13)', (esperar) => {
+  const m = h2EnTableroPB9();
+  const orden = arbolPB7(m.form());
+  esperar(orden.some((n) => n.atributos['data-pb-pantalla'] === 'tablero'), 'B4 tiene pantalla');
+  const titulo = orden.find((n) => n.etiqueta === 'h3');
+  exactoPI(esperar, titulo && titulo.textContent, 'Tablero', 'el título');
+  const leyenda = orden.find((n) => n.etiqueta === 'legend');
+  exactoPI(esperar, leyenda && leyenda.textContent, 'Agregar una línea', 'el formulario');
+  const tabla = orden.find((n) => n.etiqueta === 'table');
+  const borrar = m.botones('borrarTableroPB')[0];
+  exactoPI(esperar, borrar && borrar.textContent, 'Borrar todo', 'el botón de borrar');
+  const puestos = [titulo, m.uno('data-pb-mensaje'), leyenda, lugarVentanaPB9(m), tabla, borrar].map((n) => orden.indexOf(n));
+  esperar(puestos.every((p, i) => p >= 0 && (i === 0 || puestos[i - 1] < p)), 'el orden de arriba abajo: ' + puestos.join());
+  exactoPI(esperar, [m.uno('data-pb-mensaje') && m.uno('data-pb-mensaje').atributos.role, mensajePB8(m), ventanasPB9(m).length], ['alert', [], 0], 'mensajes y ventana vacíos');
+  const contenedor = orden.find((n) => hijosPB7(n).includes(tabla));
+  esperar(Boolean(contenedor) && contenedor.className.split(' ').includes('contenedor-tabla') && /\.contenedor-tabla \{ overflow-x: auto; \}/.test(html), 'la tabla se desplaza en horizontal');
+  exactoPI(esperar, orden.filter((n) => n.etiqueta === 'th').map((n) => n.textContent), ['Perspectiva', 'Objetivo', 'Indicador', 'Inductor', 'Iniciativa', 'Acciones'], 'las columnas');
+  exactoPI(esperar, tablaPB9(m), filasH2PB9(), 'las líneas en el orden guardado');
+  exactoPI(esperar, objetivosAltaPB9(m), OBJETIVOS_B1_PB9, 'los cinco objetivos en el orden de la Parte A, sin Innovación');
+  exactoPI(esperar, hijosPB7(altaPB9(m, 'objetivo'))[0].atributos.value, '', 'con la opción vacía');
+  esperar(!m.texto().includes('no se muestra') && !m.texto().includes(SIN_OBJETIVOS_PB9) && !m.texto().includes(TABLERO_VACIO_PB9) && !m.texto().includes('todavía no tiene pantalla'), 'sin notas ni avisos');
+  const controles = orden.filter((n) => n.etiqueta === 'select' || n.etiqueta === 'input');
+  esperar(controles.length === 7 && controles.every((n) => Boolean(n.atributos['aria-label'])), 'los siete campos y listas llevan etiqueta accesible: ' + controles.length);
+  const deFila = filasNodoPB9(m).map((tr) => arbolPB7(tr).filter((n) => n.etiqueta === 'button'));
+  esperar(deFila.length === 4 && deFila.every((botones, i) => botones.length === 5 && botones.every((b) => String(b.atributos['aria-label']).includes('línea ' + (i + 1)) && b.atributos.type === 'button')), 'cada botón dice de qué línea es');
+
+  const b1 = enTableroPB9(parteAPB7(), b1PB8());
+  exactoPI(esperar, [objetivosAltaPB9(b1), b1.texto().includes(TABLERO_VACIO_PB9), b1.texto().includes(SIN_OBJETIVOS_PB9), arbolPB7(b1.form()).filter((n) => n.etiqueta === 'table').length], [OBJETIVOS_B1_PB9, true, false, 0], 'B1 sin líneas');
+  exactoPI(esperar, b1.botones('borrarTableroPB').length, 1, '"Borrar todo" está aunque no haya líneas');
+
+  const nada = enTableroPB9(parteAPB7(), conPerspectivasPB7());
+  const arbolNada = arbolPB7(nada.form());
+  const aviso = arbolNada.find((n) => n.textContent === SIN_OBJETIVOS_PB9);
+  esperar(aviso !== undefined && arbolNada.indexOf(aviso) < arbolNada.indexOf(nada.uno('data-pb-mensaje')), 'sin objetivos con perspectiva, el aviso va arriba');
+  exactoPI(esperar, [objetivosAltaPB9(nada), nada.texto().includes(TABLERO_VACIO_PB9)], [[], true], 'con la lista vacía');
+
+  const una = h2EnTableroPB9((pb) => { pb.seguimientos = pb.seguimientos.filter((s) => s.id !== 16); });
+  esperar(una.texto().includes(UNA_OCULTA_PB9), 'la nota en singular');
+  const dos = h2EnTableroPB9((pb) => { pb.seguimientos = pb.seguimientos.filter((s) => s.id !== 14); });
+  const arbolDos = arbolPB7(dos.form());
+  const nota = arbolDos.find((n) => n.textContent === notaOcultasPB9(2));
+  esperar(nota !== undefined && arbolDos.indexOf(nota) < arbolDos.indexOf(dos.uno('data-pb-mensaje')), 'la nota en plural, antes de los mensajes');
+  exactoPI(esperar, tablaPB9(dos), [['2'].concat(LINEA_C_PB9), ['3'].concat(LINEA_D_PB9)], 'las visibles conservan su posición guardada');
+  const todas = h2EnTableroPB9((pb) => { pb.seguimientos = [seguimientoPB7(17, 4)]; });
+  exactoPI(esperar, [todas.texto().includes(notaOcultasPB9(4)), todas.texto().includes(TABLERO_VACIO_PB9), tablaPB9(todas)], [true, true, []], 'con todas ocultas');
+
+  const sinNombre = h2EnTableroPB9((pb) => { pb.perspectivas[1].texto = ''; });
+  exactoPI(esperar, tablaPB9(sinNombre).map((f) => f[1]), ['<Perspectiva 2>', '<Perspectiva 2>', 'Financiera', 'Financiera'], 'la perspectiva sin nombre');
+});
+
+prueba('X.294', 'BS.14: las líneas A a D con texto escrito y con "Elegir existente", las listas, los campos vacíos, el estado de B4 y la recarga (CD324)', (esperar) => {
+  const m = enTableroPB9(parteAPB7(), b1PB8());
+  exactoPI(esperar, recorridoBPB7(m)[3].estado, 'Vacía', 'B4 empieza vacía');
+  agregarPB9(m, { objetivo: F2_PB9, indicador: 'Satisfacción de clientes', inductor: 'Atención postventa', iniciativa: 'Programa de fidelización' });
+  exactoPI(esperar, tablaPB9(m), [['0'].concat(LINEA_A_PB9)], 'la línea A');
+  exactoPI(esperar, listasAltaPB9(m), [['Satisfacción de clientes'], ['Atención postventa'], ['Programa de fidelización']], 'los textos nuevos quedan disponibles');
+  exactoPI(esperar, valoresAltaPB9(m), ['', '', '', ''], 'los cuatro campos quedan vacíos');
+  llenarPB9(m, { objetivo: F2_PB9, indicador: 'Reclamos por mes', inductor: { elegir: 'Atención postventa' }, iniciativa: { elegir: 'Programa de fidelización' } });
+  exactoPI(esperar, [altaPB9(m, 'inductor').value, altaPB9(m, 'iniciativa').value], ['Atención postventa', 'Programa de fidelización'], 'elegir copia el texto en el campo');
+  agregarPB9(m);
+  agregarPB9(m, { objetivo: F1_PB9, indicador: 'Participación de mercado', inductor: 'Campañas de captación', iniciativa: 'Plan comercial 2027' });
+  agregarPB9(m, { objetivo: F3_PB9, indicador: 'Índice de liquidez', inductor: 'Gestión de caja', iniciativa: 'Política de tesorería' });
+  exactoPI(esperar, tablaPB9(m), filasH2PB9(), 'las cuatro líneas en orden, con su perspectiva');
+  exactoPI(esperar, listasAltaPB9(m), [INDICADORES_H2_PB9, INDUCTORES_H2_PB9, INICIATIVAS_H2_PB9], '4 indicadores, 3 inductores y 3 iniciativas');
+  exactoPI(esperar, m.pb().lineas.map((l) => [l.objetivo, l.indicador, l.inductor, l.iniciativa]), [[14, 5, 6, 7], [14, 8, 6, 7], [13, 9, 10, 11], [16, 12, 13, 14]], 'lo guardado');
+  exactoPI(esperar, m.almacenado().datos.PE.parteB.lineas, m.pb().lineas, 'en el almacenamiento');
+  exactoPI(esperar, [recorridoBPB7(m)[3].estado, mensajePB8(m)], ['Con datos', []], 'B4 queda con datos');
+  const otra = montarPB7(parteAPB7(), m.almacenado().datos.PE.parteB);
+  otra.pestana('B');
+  exactoPI(esperar, tablaPB9(otra), filasH2PB9(), 'reaparece al recargar');
+});
+
+prueba('X.295', 'BS.15: cada pieza que falta, con su mensaje literal y "Falta dato...", solo la primera, sin crear elementos ni borrar lo escrito (CD324)', (esperar) => {
+  const m = enTableroPB9(parteAPB7(), b1PB8());
+  const intentar = (datos, mensaje, detalle) => {
+    const antes = foto(m);
+    llenarPB9(m, datos);
+    const escrito = valoresAltaPB9(m);
+    const campo = altaPB9(m, 'indicador');
+    pulsarPB8(m, 'agregarLineaPB');
+    exactoPI(esperar, mensajePB8(m), ['Falta dato...', mensaje], detalle + ', título y mensaje');
+    sinCambiosPB9(esperar, m, antes, detalle);
+    esperar(altaPB9(m, 'indicador') === campo, detalle + ', sin redibujar');
+    exactoPI(esperar, valoresAltaPB9(m), escrito, detalle + ', lo escrito se conserva');
+  };
+  intentar({}, 'Ud no completo el Objetivo respectivo , complete por favor', 'sin nada');
+  intentar({ inductor: 'Atención postventa', iniciativa: 'Programa' }, 'Ud no completo el Objetivo respectivo , complete por favor', 'sin objetivo ni indicador');
+  intentar({ objetivo: F2_PB9 }, 'Ud no completo el Indicador respectivo , complete por favor', 'sin indicador');
+  intentar({ indicador: '   ' }, 'Ud no completo el Indicador respectivo , complete por favor', 'indicador con solo espacios');
+  intentar({ indicador: 'Satisfacción', inductor: '' }, 'Ud no completo el Inductor respectivo , complete por favor', 'sin inductor');
+  intentar({ inductor: 'Atención', iniciativa: '' }, 'Ud no completo la Iniciativa respectiva , complete por favor', 'sin iniciativa');
+  exactoPI(esperar, [m.pb().indicadores, m.pb().inductores, m.pb().iniciativas, m.pb().siguienteId], [[], [], [], 5], 'ningún elemento nuevo');
+});
+
+prueba('X.296', 'BS.16 y BS.17: la combinación repetida no se agrega, con otra iniciativa sí, y un texto igual reutiliza el elemento (CD324)', (esperar) => {
+  const m = h2EnTableroPB9();
+  const antes = foto(m);
+  agregarPB9(m, { objetivo: F2_PB9, indicador: 'Satisfacción de clientes', inductor: 'Atención postventa', iniciativa: 'Programa de fidelización' });
+  exactoPI(esperar, mensajePB8(m), [REPETIDA_PB9], 'la repetida avisa sin título');
+  sinCambiosPB9(esperar, m, antes, 'la repetida');
+  exactoPI(esperar, valoresAltaPB9(m).slice(1), ['Satisfacción de clientes', 'Atención postventa', 'Programa de fidelización'], 'lo escrito se conserva');
+  agregarPB9(m, { iniciativa: 'Encuesta de salida' });
+  exactoPI(esperar, [m.pb().lineas.length, mensajePB8(m), tablaPB9(m)[4]], [5, [], ['4', 'Clientes', F2_PB9, 'Satisfacción de clientes', 'Atención postventa', 'Encuesta de salida']], 'con otra iniciativa sí');
+  agregarPB9(m, { objetivo: F1_PB9, indicador: ' satisfacción de clientes ', inductor: 'Atención postventa', iniciativa: 'Plan comercial 2027' });
+  exactoPI(esperar, [m.pb().lineas[5], elementosPB9(m, 'indicadores')], [{ objetivo: 13, indicador: 7, inductor: 8, iniciativa: 13 }, INDICADORES_H2_PB9], 'reutiliza "Satisfacción de clientes"');
+  exactoPI(esperar, listasAltaPB9(m)[0], INDICADORES_H2_PB9, 'la lista sigue con 4');
+  agregarPB9(m, { objetivo: F1_PB9, indicador: 'Satisfacción de clientes (anual)', inductor: 'Atención postventa', iniciativa: 'Plan comercial 2027' });
+  exactoPI(esperar, listasAltaPB9(m)[0], INDICADORES_H2_PB9.concat(['Satisfacción de clientes (anual)']), '5 indicadores');
+  agregarPB9(m, { objetivo: F1_PB9, indicador: ' Retención ', inductor: 'Atención postventa', iniciativa: 'Plan comercial 2027' });
+  exactoPI(esperar, elementosPB9(m, 'indicadores')[5], ' Retención ', 'el texto se guarda tal como se escribió');
+});
+
+prueba('X.297', 'BS.27: con 100 líneas, contando las ocultas, no agrega y avisa; con 99 sí (CD324)', (esperar) => {
+  const lleno = (visibles, ocultas) => {
+    const parteB = h2PB7();
+    parteB.indicadores = Array.from({ length: visibles + ocultas }, (x, i) => elementoPB7(1000 + i, 'Indicador ' + i, fichaIndicadorPB7()));
+    parteB.lineas = parteB.indicadores.map((e, i) => ({ objetivo: i < visibles ? 13 : 19, indicador: e.id, inductor: 8, iniciativa: 9 }));
+    parteB.pares = [];
+    parteB.siguienteId = 2000;
+    return enTableroPB9(parteAPB7(), parteB);
+  };
+  const nueva = { objetivo: F1_PB9, indicador: 'Uno más', inductor: 'Atención postventa', iniciativa: 'Programa de fidelización' };
+  [[100, 0], [99, 1], [0, 100]].forEach(([visibles, ocultas]) => {
+    const m = lleno(visibles, ocultas);
+    const antes = foto(m);
+    agregarPB9(m, nueva);
+    exactoPI(esperar, mensajePB8(m), [MAXIMO_LINEAS_PB9], visibles + ' y ' + ocultas + ', el aviso');
+    sinCambiosPB9(esperar, m, antes, visibles + ' y ' + ocultas);
+    exactoPI(esperar, altaPB9(m, 'indicador').value, 'Uno más', visibles + ' y ' + ocultas + ', lo escrito se conserva');
+  });
+  const m = lleno(98, 1);
+  agregarPB9(m, nueva);
+  exactoPI(esperar, [m.pb().lineas.length, mensajePB8(m), filasNodoPB9(m).length], [100, [], 99], 'con 99 sí agrega');
+});
+
+prueba('X.298', 'BS.18: la ventana abre con doble clic y con "Cambiar", crea o renombra, rechaza el vacío y la repetida, y hay una sola (CD325)', (esperar) => {
+  exactoPI(esperar, html.split("document.addEventListener('dblclick', (evento) => Vista.despacharEvento(evento));").length - 1, 1, 'el arranque escucha el doble clic');
+  const m = h2EnTableroPB9();
+  esperar(['objetivo', 'indicador', 'inductor', 'iniciativa'].every((pieza) => celdaPB9(m, 0, pieza) && m.botones('cambiarCeldaPB', { 'data-pb-linea': '0', 'data-pb-pieza': pieza }).length === 1), 'cada celda tiene su botón "Cambiar"');
+  const fila = filasNodoPB9(m)[0];
+  dobleClicPB9(m, 0, 'inductor');
+  exactoPI(esperar, [ventanasPB9(m).length, tituloVentanaPB9(m), nuevoPB9(m, 'inductor').value], [1, ['Cambiar el inductor de la línea 1'], 'Atención postventa'], 'el doble clic abre la ventana con el texto actual');
+  esperar(filasNodoPB9(m)[0] === fila, 'abrir la ventana no redibuja');
+  exactoPI(esperar, ofrecidosPB9(m, 'ventana', 'inductor'), INDUCTORES_H2_PB9, 'con "Elegir existente"');
+  exactoPI(esperar, [m.botones('aceptarCambioPB').map((b) => b.textContent), m.botones('cancelarCambioPB').map((b) => b.textContent)], [['Aceptar'], ['Cancelar']], 'los dos botones');
+  cambiarPB8(m, nuevoPB9(m, 'inductor'), 'Servicio al cliente');
+  aceptarPB9(m);
+  exactoPI(esperar, [ventanasPB9(m).length, m.pb().lineas[0].inductor, m.pb().lineas[1].inductor, listasAltaPB9(m)[1].length, m.pb().siguienteId], [0, 17, 8, 4, 18], 'se crea solo para la línea A');
+  exactoPI(esperar, [tablaPB9(m)[0][4], tablaPB9(m)[1][4]], ['Servicio al cliente', 'Atención postventa'], 'lo dibujado');
+
+  const d = h2EnTableroPB9();
+  cambiarCeldaPB9(d, 3, 'inductor');
+  cambiarPB8(d, nuevoPB9(d, 'inductor'), 'Control de caja');
+  aceptarPB9(d);
+  exactoPI(esperar, [d.pb().lineas[3].inductor, elementosPB9(d, 'inductores')], [15, ['Atención postventa', 'Campañas de captación', 'Control de caja']], '"Cambiar" renombra el que solo usa una línea');
+
+  [['indicador', 11, 'indicadores', { definicion: 'Cuota' }], ['iniciativa', 13, 'iniciativas', { porQue: 'Vender' }]].forEach(([pieza, id, lista, ficha]) => {
+    const r = h2EnTableroPB9((pb) => { Object.assign(pb[lista].find((e) => e.id === id).ficha, ficha); });
+    const fichaAntes = JSON.stringify(r.pb()[lista].find((e) => e.id === id).ficha);
+    dobleClicPB9(r, 2, pieza);
+    cambiarPB8(r, nuevoPB9(r, pieza), 'Renombrado');
+    aceptarPB9(r);
+    const renombrado = r.pb()[lista].find((e) => e.id === id);
+    exactoPI(esperar, [renombrado && renombrado.texto, renombrado && JSON.stringify(renombrado.ficha)], ['Renombrado', fichaAntes], pieza + ': el renombrado mantiene la ficha');
+  });
+
+  [['indicador', 'Ingrese el Indicador'], ['inductor', 'Ingrese el Inductor'], ['iniciativa', 'Ingrese la Iniciativa']].forEach(([pieza, mensaje]) => {
+    const r = h2EnTableroPB9();
+    const antes = foto(r);
+    dobleClicPB9(r, 0, pieza);
+    cambiarPB8(r, nuevoPB9(r, pieza), '  ');
+    aceptarPB9(r);
+    exactoPI(esperar, [mensajePB8(r), ventanasPB9(r).length, nuevoPB9(r, pieza).value], [[mensaje], 1, '  '], pieza + ' vacío: avisa y deja la ventana abierta');
+    sinCambiosPB9(esperar, r, antes, pieza + ' vacío');
+  });
+
+  const s = h2EnTableroPB9();
+  const antes = foto(s);
+  dobleClicPB9(s, 0, 'inductor');
+  aceptarPB9(s);
+  exactoPI(esperar, [ventanasPB9(s).length, mensajePB8(s)], [0, []], 'con el mismo texto cierra');
+  cambiarCeldaPB9(s, 0, 'inductor');
+  cambiarPB8(s, nuevoPB9(s, 'inductor'), ' ATENCIÓN POSTVENTA ');
+  aceptarPB9(s);
+  exactoPI(esperar, ventanasPB9(s).length, 0, 'con el mismo texto en mayúsculas y con bordes cierra');
+  cambiarCeldaPB9(s, 0, 'inductor');
+  cambiarPB8(s, nuevoPB9(s, 'inductor'), 'Otro');
+  cancelarPB9(s);
+  exactoPI(esperar, ventanasPB9(s).length, 0, '"Cancelar" cierra');
+  cambiarCeldaPB9(s, 1, 'indicador');
+  elegirTextoPB8(s, existentePB9(s, 'ventana', 'indicador'), 'Satisfacción de clientes');
+  exactoPI(esperar, nuevoPB9(s, 'indicador').value, 'Satisfacción de clientes', 'elegir copia el texto en el campo de la ventana');
+  aceptarPB9(s);
+  exactoPI(esperar, [mensajePB8(s), ventanasPB9(s).length], [[REPETIDA_PB9], 1], 'la repetida avisa y la ventana sigue');
+  cancelarPB9(s);
+  sinCambiosPB9(esperar, s, antes, 'mismo texto, "Cancelar" y repetida');
+  exactoPI(esperar, mensajePB8(s), [], '"Cancelar" quita el aviso');
+  esperar(s.registro.mensajes.length === 0, 'sin períodos no pregunta nada');
+
+  cambiarCeldaPB9(s, 0, 'inductor');
+  dobleClicPB9(s, 2, 'iniciativa');
+  exactoPI(esperar, [ventanasPB9(s).length, tituloVentanaPB9(s), s.todos('data-pb-nuevo').length], [1, ['Cambiar la iniciativa de la línea 3'], 1], 'una sola ventana a la vez');
+});
+
+prueba('X.299', 'BS.19 y BS.20: pasar a un elemento existente y cambiar el objetivo, con lo que se descarta y lo que sigue (CD325)', (esperar) => {
+  const conFicha = (pb) => { pb.iniciativas[1].ficha.porQue = 'Aumentar las ventas'; };
+  const m = h2EnTableroPB9(conFicha);
+  dobleClicPB9(m, 2, 'iniciativa');
+  elegirTextoPB8(m, existentePB9(m, 'ventana', 'iniciativa'), 'Programa de fidelización');
+  aceptarPB9(m);
+  exactoPI(esperar, [m.pb().lineas[2].iniciativa, listasAltaPB9(m)[2]], [9, ['Programa de fidelización', 'Política de tesorería']], 'se descarta "Plan comercial 2027" con su ficha');
+  exactoPI(esperar, JSON.stringify(m.pb()).includes('Aumentar las ventas'), false, 'sin su ficha');
+
+  const n = h2EnTableroPB9((pb) => { conFicha(pb); pb.lineas[3].iniciativa = 13; });
+  dobleClicPB9(n, 2, 'iniciativa');
+  elegirTextoPB8(n, existentePB9(n, 'ventana', 'iniciativa'), 'Programa de fidelización');
+  aceptarPB9(n);
+  exactoPI(esperar, n.pb().iniciativas.filter((e) => e.id === 13).map((e) => e.ficha.porQue), ['Aumentar las ventas'], 'si otra línea la usa, se conserva con su ficha');
+
+  const fichaF1 = () => ({ objetivo: 13, definicion: 'Crecer en ventas', conceptualizacion: '', responsables: '' });
+  const o = h2EnTableroPB9((pb) => { pb.fichasObjetivo.push(fichaF1()); });
+  dobleClicPB9(o, 2, 'objetivo');
+  const lista = nuevoPB9(o, 'objetivo');
+  exactoPI(esperar, [tituloVentanaPB9(o), lista.etiqueta, opcionesVisiblesPB8(lista), hijosPB7(lista)[0].atributos.value], [['Cambiar el objetivo de la línea 3'], 'select', OBJETIVOS_B1_PB9, ''], 'solo los objetivos visibles y la opción vacía');
+  exactoPI(esperar, lista.value, '13', 'con el actual elegido');
+  esperar(existentePB9(o, 'ventana', 'objetivo') === undefined, 'el objetivo no tiene "Elegir existente"');
+  elegirTextoPB8(o, lista, F6_PB9);
+  aceptarPB9(o);
+  exactoPI(esperar, tablaPB9(o)[2], ['2', 'Aprendizaje y crecimiento', F6_PB9].concat(LINEA_C_PB9.slice(2)), 'la línea C pasa al Final 6');
+  exactoPI(esperar, o.pb().fichasObjetivo.map((f) => f.objetivo), [14], 'la ficha del Final 1 se descarta');
+  o.etapa(3);
+  esperar(lecturaPB8(o).bandas[0][1].includes('Objetivo: Aumentar la participación de mercado'), 'el Final 1 sigue en el mapa');
+
+  const v = h2EnTableroPB9();
+  const antes = foto(v);
+  cambiarCeldaPB9(v, 2, 'objetivo');
+  cambiarPB8(v, nuevoPB9(v, 'objetivo'), '');
+  aceptarPB9(v);
+  exactoPI(esperar, [mensajePB8(v), ventanasPB9(v).length], [['Ingrese el Objetivo'], 1], 'con el objetivo vacío avisa');
+  sinCambiosPB9(esperar, v, antes, 'objetivo vacío');
+
+  const r = h2EnTableroPB9((pb) => { pb.lineas.push({ objetivo: 21, indicador: 11, inductor: 12, iniciativa: 13 }); });
+  const antesR = foto(r);
+  cambiarCeldaPB9(r, 2, 'objetivo');
+  elegirTextoPB8(r, nuevoPB9(r, 'objetivo'), F6_PB9);
+  aceptarPB9(r);
+  exactoPI(esperar, [mensajePB8(r), ventanasPB9(r).length], [[REPETIDA_PB9], 1], 'el objetivo que deja una repetida avisa');
+  sinCambiosPB9(esperar, r, antesR, 'objetivo repetido');
+});
+
+prueba('X.300', 'BS.21 y BS.22: las confirmaciones literales, cancelar, lo que se descarta, las líneas ocultas y lo que no cambia (CD326)', (esperar) => {
+  const conFichas = (pb) => {
+    pb.fichasObjetivo.push({ objetivo: 13, definicion: 'Crecer en ventas', conceptualizacion: '', responsables: '' });
+    pb.indicadores[2].ficha.definicion = 'Cuota sobre el total del mercado';
+  };
+  const m = h2EnTableroPB9(conFichas);
+  const antes = foto(m);
+  m.registro.respuesta = false;
+  eliminarPB9(m, 2);
+  exactoPI(esperar, m.registro.mensajes, [CONFIRMAR_ELIMINAR_PB9], 'la confirmación literal');
+  sinCambiosPB9(esperar, m, antes, 'cancelar');
+  m.registro.respuesta = true;
+  eliminarPB9(m, 2);
+  exactoPI(esperar, tablaPB9(m), [['0'].concat(LINEA_A_PB9), ['1'].concat(LINEA_B_PB9), ['2'].concat(LINEA_D_PB9)], 'quedan A, B y D');
+  exactoPI(esperar, listasAltaPB9(m), [['Satisfacción de clientes', 'Reclamos por mes', 'Índice de liquidez'], ['Atención postventa', 'Gestión de caja'], ['Programa de fidelización', 'Política de tesorería']], 'lo que solo usaba C ya no está');
+  exactoPI(esperar, [m.pb().fichasObjetivo.map((f) => f.objetivo), JSON.stringify(m.pb()).includes('Cuota sobre el total')], [[14], false], 'sus fichas se descartan');
+  exactoPI(esperar, m.almacenado().datos.PE.parteB, m.pb(), 'guardado');
+  m.etapa(3);
+  esperar(lecturaPB8(m).bandas[0][1].includes('Objetivo: Aumentar la participación de mercado'), 'el Final 1 sigue en el mapa');
+
+  const b = h2EnTableroPB9();
+  eliminarPB9(b, 1);
+  exactoPI(esperar, [elementosPB9(b, 'indicadores'), elementosPB9(b, 'inductores'), elementosPB9(b, 'iniciativas')],
+    [['Satisfacción de clientes', 'Participación de mercado', 'Índice de liquidez'], INDUCTORES_H2_PB9, INICIATIVAS_H2_PB9], 'al eliminar B solo se va "Reclamos por mes"');
+
+  const t = h2EnTableroPB9(conFichas);
+  const antesT = foto(t);
+  const conservado = () => JSON.stringify([t.pa(), t.pb().perspectivas, t.pb().grupos, t.pb().relaciones, t.pb().seguimientos]);
+  const otros = conservado();
+  t.registro.respuesta = false;
+  borrarTodoPB9(t);
+  exactoPI(esperar, t.registro.mensajes, [CONFIRMAR_BORRAR_PB9], 'la confirmación literal de "Borrar todo"');
+  sinCambiosPB9(esperar, t, antesT, 'cancelar "Borrar todo"');
+  t.registro.respuesta = true;
+  borrarTodoPB9(t);
+  exactoPI(esperar, [t.pb().lineas, t.pb().indicadores, t.pb().inductores, t.pb().iniciativas, t.pb().fichasObjetivo, t.pb().pares], [[], [], [], [], [], []], 'sin líneas, elementos ni fichas');
+  exactoPI(esperar, conservado(), otros, 'la Parte A, las perspectivas, los grupos, las relaciones y las asignaciones no cambian');
+  exactoPI(esperar, [t.texto().includes(TABLERO_VACIO_PB9), listasAltaPB9(t), recorridoBPB7(t)[3].estado], [true, [[], [], []], 'Vacía'], 'el tablero queda vacío');
+  const preguntas = t.registro.mensajes.length;
+  const vacio = foto(t);
+  borrarTodoPB9(t);
+  exactoPI(esperar, t.registro.mensajes.length, preguntas, 'sin ninguna línea no pregunta');
+  sinCambiosPB9(esperar, t, vacio, '"Borrar todo" sin líneas');
+
+  [[[16], '\nIncluye 1 línea oculta.'], [[14], '\nIncluye 2 líneas ocultas.'], [[13, 14, 16], '\nIncluye 4 líneas ocultas.']].forEach(([fuera, linea]) => {
+    const o = h2EnTableroPB9((pb) => { pb.seguimientos = pb.seguimientos.filter((s) => !fuera.includes(s.id)); });
+    borrarTodoPB9(o);
+    exactoPI(esperar, o.registro.mensajes, [CONFIRMAR_BORRAR_PB9 + linea], 'con ocultas');
+    exactoPI(esperar, o.pb().lineas, [], 'borra también las ocultas');
+  });
+});
+
+prueba('X.301', 'BS.52: la cuenta de períodos en las tres confirmaciones, solo cuando el par deja de usarse, y cancelar no cambia nada (CD325, CD326)', (esperar) => {
+  const sinPeriodos = enTableroPB9(parteAPB7(), s5PB9());
+  eliminarPB9(sinPeriodos, 3);
+  exactoPI(esperar, sinPeriodos.registro.mensajes, [CONFIRMAR_ELIMINAR_PB9], 'un par sin períodos no agrega línea');
+
+  const m = enTableroPB9(parteAPB7(), s5PB9(conLineaEPB9));
+  eliminarPB9(m, 0);
+  exactoPI(esperar, m.registro.mensajes, [CONFIRMAR_ELIMINAR_PB9], 'el par sigue en la línea E');
+  exactoPI(esperar, m.pb().pares.find((p) => p.indicador === 7).periodos.length, 3, 'con sus 3 períodos');
+  const antes = foto(m);
+  m.registro.respuesta = false;
+  eliminarPB9(m, 3);
+  exactoPI(esperar, m.registro.mensajes[1], CONFIRMAR_ELIMINAR_PB9 + periodosPB9(3), 'al eliminar E, 3 períodos');
+  sinCambiosPB9(esperar, m, antes, 'cancelar');
+  m.registro.respuesta = true;
+  eliminarPB9(m, 3);
+  exactoPI(esperar, [m.pb().pares.map((p) => [p.indicador, p.periodos.length]), elementosPB9(m, 'indicadores').includes('Satisfacción de clientes')], [[[10, 3], [11, 1], [14, 0]], false], 'se descartan el par y el indicador');
+
+  const uno = enTableroPB9(parteAPB7(), s5PB9());
+  uno.registro.respuesta = false;
+  eliminarPB9(uno, 2);
+  exactoPI(esperar, uno.registro.mensajes, [CONFIRMAR_ELIMINAR_PB9 + UN_PERIODO_PB9], '1 período en singular');
+
+  const c = enTableroPB9(parteAPB7(), s5PB9());
+  const antesC = foto(c);
+  c.registro.respuesta = false;
+  cambiarCeldaPB9(c, 2, 'objetivo');
+  elegirTextoPB8(c, nuevoPB9(c, 'objetivo'), F6_PB9);
+  const lista = nuevoPB9(c, 'objetivo');
+  aceptarPB9(c);
+  exactoPI(esperar, c.registro.mensajes, [CONFIRMAR_CAMBIAR_PB9 + UN_PERIODO_PB9], 'al cambiar el objetivo');
+  sinCambiosPB9(esperar, c, antesC, 'cancelar el cambio');
+  esperar(ventanasPB9(c).length === 1 && nuevoPB9(c, 'objetivo') === lista && lista.value === '21', 'la ventana sigue como estaba');
+  c.registro.respuesta = true;
+  aceptarPB9(c);
+  exactoPI(esperar, [c.pb().pares.find((p) => p.objetivo === 21), c.pb().pares.some((p) => p.objetivo === 13), tablaPB9(c)[2].slice(1, 4)],
+    [{ objetivo: 21, indicador: 11, actual: null, periodos: [] }, false, ['Aprendizaje y crecimiento', F6_PB9, 'Participación de mercado']], 'el par nuevo empieza sin períodos');
+
+  const r = enTableroPB9(parteAPB7(), s5PB9());
+  cambiarCeldaPB9(r, 2, 'indicador');
+  cambiarPB8(r, nuevoPB9(r, 'indicador'), 'Cuota de mercado');
+  aceptarPB9(r);
+  exactoPI(esperar, [r.registro.mensajes, r.pb().pares.find((p) => p.indicador === 11).periodos.length], [[], 1], 'renombrar conserva el par y no pregunta');
+  cambiarCeldaPB9(r, 0, 'indicador');
+  elegirTextoPB8(r, existentePB9(r, 'ventana', 'indicador'), 'Índice de liquidez');
+  const antesR = foto(r);
+  r.registro.respuesta = false;
+  aceptarPB9(r);
+  exactoPI(esperar, r.registro.mensajes, [CONFIRMAR_CAMBIAR_PB9 + periodosPB9(3)], 'pasar a otro indicador deja el par sin líneas y pregunta');
+  sinCambiosPB9(esperar, r, antesR, 'cancelar el cambio de indicador');
+
+  const dos = enTableroPB9(parteAPB7(), s5PB9(conLineaEPB9));
+  cambiarCeldaPB9(dos, 0, 'indicador');
+  cambiarPB8(dos, nuevoPB9(dos, 'indicador'), 'Quejas');
+  aceptarPB9(dos);
+  exactoPI(esperar, [dos.registro.mensajes, dos.pb().pares.find((p) => p.indicador === 19).periodos, dos.pb().pares.find((p) => p.indicador === 7).periodos.length], [[], [], 3], 'el elemento nuevo empieza sin períodos y el par original conserva los suyos');
+
+  [[undefined, periodosPB9(7)], [(pb) => { pb.pares = [parPB7(13, 11, periodosDadosPB9(1), 1)]; }, UN_PERIODO_PB9], [(pb) => { pb.seguimientos = pb.seguimientos.filter((s) => s.id !== 14); }, '\nIncluye 2 líneas ocultas.' + periodosPB9(7)], [(pb) => { pb.pares = []; }, '']].forEach(([mutar, cola]) => {
+    const t = enTableroPB9(parteAPB7(), s5PB9(mutar));
+    const antesT = foto(t);
+    t.registro.respuesta = false;
+    borrarTodoPB9(t);
+    exactoPI(esperar, t.registro.mensajes, [CONFIRMAR_BORRAR_PB9 + cola], '"Borrar todo" con su cuenta');
+    sinCambiosPB9(esperar, t, antesT, 'cancelar "Borrar todo"');
+  });
+});
+
+prueba('X.302', 'BS.64: líneas ocultas, listas con todo elemento, cambios de la iniciativa de la línea D y "Quitar datos huérfanos" (CD323, CD325)', (esperar) => {
+  const m = montarPB7(parteAPB7(), s5PB9());
+  m.abrirB(2);
+  m.elegir(m.lista(14), '');
+  m.etapa(4);
+  exactoPI(esperar, tablaPB9(m), [['2'].concat(LINEA_C_PB9), ['3'].concat(LINEA_D_PB9)], 'se ven C y D');
+  exactoPI(esperar, objetivosAltaPB9(m), [F1_PB9, F3_PB9, F4_PB9, F6_PB9], 'cuatro objetivos');
+  exactoPI(esperar, listasAltaPB9(m), [INDICADORES_H2_PB9, INDUCTORES_H2_PB9, INICIATIVAS_H2_PB9], 'las listas ofrecen todo elemento');
+  cambiarCeldaPB9(m, 3, 'indicador');
+  exactoPI(esperar, ofrecidosPB9(m, 'ventana', 'indicador'), INDICADORES_H2_PB9, 'también en la ventana');
+  cancelarPB9(m);
+  dobleClicPB9(m, 3, 'iniciativa');
+  elegirTextoPB8(m, existentePB9(m, 'ventana', 'iniciativa'), 'Programa de fidelización');
+  aceptarPB9(m);
+  exactoPI(esperar, [tablaPB9(m)[1][5], listasAltaPB9(m)[2]], ['Programa de fidelización', ['Programa de fidelización', 'Plan comercial 2027']], '"Política de tesorería" se descarta');
+  dobleClicPB9(m, 3, 'iniciativa');
+  elegirTextoPB8(m, existentePB9(m, 'ventana', 'iniciativa'), 'Plan comercial 2027');
+  aceptarPB9(m);
+  exactoPI(esperar, [tablaPB9(m)[1][5], listasAltaPB9(m)[2]], ['Plan comercial 2027', ['Programa de fidelización', 'Plan comercial 2027']], 'la de las líneas ocultas se conserva');
+
+  const sinF2 = parteAPB7((pa) => { pa.objetivosEstrategicos = pa.objetivosEstrategicos.filter((o) => o.id !== 14); });
+  const h = montarPB7(sinF2, m.pb());
+  h.pestana('B');
+  h.etapa(2);
+  pulsarPB8(h, 'quitarHuerfanosPB');
+  esperar(h.registro.mensajes.length === 1 && h.registro.mensajes[0].endsWith(periodosPB9(6)), 'la confirmación agrega 6 períodos');
+  h.etapa(4);
+  exactoPI(esperar, listasAltaPB9(h), [['Participación de mercado', 'Índice de liquidez'], ['Campañas de captación', 'Gestión de caja'], ['Plan comercial 2027']], 'las listas que quedan');
+  exactoPI(esperar, [tablaPB9(h).map((f) => f[0]), h.texto().includes('no se muestra')], [['0', '1'], false], 'quedan C y D, sin ocultas');
+});
+
+prueba('X.303', 'Con líneas ocultas antes, "Eliminar", "Cambiar" y el doble clic actúan sobre la línea que se ve, y el aviso de referencia sale en la suya (CD323)', (esperar) => {
+  const mezclado = () => {
+    const parteB = h2PB7();
+    const oculta = (indicador) => ({ objetivo: 19, indicador, inductor: 8, iniciativa: 9 });
+    const a = parteB.lineas;
+    parteB.lineas = [oculta(7), a[0], oculta(10), a[2], a[3]];
+    return parteB;
+  };
+  const e = enTableroPB9(parteAPB7(), mezclado());
+  exactoPI(esperar, tablaPB9(e), [['1'].concat(LINEA_A_PB9), ['3'].concat(LINEA_C_PB9), ['4'].concat(LINEA_D_PB9)], 'las posiciones son las guardadas');
+  eliminarPB9(e, 3);
+  exactoPI(esperar, e.pb().lineas.map((l) => [l.objetivo, l.indicador]), [[19, 7], [14, 7], [19, 10], [16, 14]], 'elimina la C, que es la segunda que se ve');
+
+  const c = enTableroPB9(parteAPB7(), mezclado());
+  cambiarCeldaPB9(c, 3, 'inductor');
+  exactoPI(esperar, [tituloVentanaPB9(c), nuevoPB9(c, 'inductor').value], [['Cambiar el inductor de la línea 2'], 'Campañas de captación'], '"Cambiar" abre la de la fila');
+  cambiarPB8(c, nuevoPB9(c, 'inductor'), 'Publicidad');
+  aceptarPB9(c);
+  exactoPI(esperar, tablaPB9(c).map((f) => f[4]), ['Atención postventa', 'Publicidad', 'Gestión de caja'], 'cambia la fila que se ve');
+
+  const d = enTableroPB9(parteAPB7(), mezclado());
+  dobleClicPB9(d, 4, 'indicador');
+  exactoPI(esperar, nuevoPB9(d, 'indicador').value, 'Índice de liquidez', 'el doble clic abre la de la fila');
+  cambiarPB8(d, nuevoPB9(d, 'indicador'), 'Liquidez corriente');
+  aceptarPB9(d);
+  exactoPI(esperar, tablaPB9(d).map((f) => f[3]), ['Satisfacción de clientes', 'Participación de mercado', 'Liquidez corriente'], 'cambia la fila que se ve');
+
+  const rota = mezclado();
+  rota.lineas[0] = { objetivo: 19, indicador: 999, inductor: 8, iniciativa: 9 };
+  rota.lineas[3] = { objetivo: 13, indicador: 999, inductor: 998, iniciativa: 13 };
+  const r = enTableroPB9(parteAPB7(), rota);
+  exactoPI(esperar, avisosFilasPB9(r), [['1', []], ['3', [AVISO_REFERENCIA_PB9]], ['4', []]], 'el aviso sale una vez, en su línea');
+  exactoPI(esperar, tablaPB9(r)[1].slice(3), ['(sin elemento)', '(sin elemento)', 'Plan comercial 2027'], 'lo que no existe se muestra "(sin elemento)"');
+  dobleClicPB9(r, 3, 'indicador');
+  exactoPI(esperar, nuevoPB9(r, 'indicador').value, '', 'sin elemento, el campo de la ventana está vacío');
+});
+
+prueba('X.304', 'Un texto con etiquetas HTML queda como texto en la tabla, las listas y la ventana, y B4 no cambia la Parte A (CD327)', (esperar) => {
+  const malo = '<img src=x onerror="alert(1)">';
+  const parteA = parteAPB7((pa) => { pa.objetivosEstrategicos[0].texto = malo; });
+  const m = enTableroPB9(parteA, b1PB8({ seguimientos: [seguimientoPB7(13, 1, malo)] }));
+  const antes = JSON.stringify(m.pa());
+  const sinEtiquetas = () => arbolPB7(m.form()).every((n) => n.etiqueta !== 'img');
+  agregarPB9(m, { objetivo: '1. ' + malo, indicador: malo, inductor: 'Uno', iniciativa: 'Dos' });
+  exactoPI(esperar, tablaPB9(m)[0], ['0', 'Financiera', '1. ' + malo, malo, 'Uno', 'Dos'], 'en la tabla');
+  exactoPI(esperar, [objetivosAltaPB9(m), listasAltaPB9(m)[0]], [['1. ' + malo], [malo]], 'en las listas');
+  dobleClicPB9(m, 0, 'indicador');
+  exactoPI(esperar, [nuevoPB9(m, 'indicador').atributos.value, ofrecidosPB9(m, 'ventana', 'indicador')], [malo, [malo]], 'en la ventana');
+  esperar(sinEtiquetas(), 'no se crea ninguna etiqueta');
+  cambiarPB8(m, nuevoPB9(m, 'indicador'), malo + ' 2');
+  aceptarPB9(m);
+  dobleClicPB9(m, 0, 'objetivo');
+  cancelarPB9(m);
+  eliminarPB9(m, 0);
+  agregarPB9(m, { objetivo: '1. ' + malo, indicador: malo, inductor: 'Uno', iniciativa: 'Dos' });
+  borrarTodoPB9(m);
+  esperar(sinEtiquetas() && m.pb().lineas.length === 0, 'las acciones siguen sin crear etiquetas');
+  exactoPI(esperar, JSON.stringify(m.pa()), antes, 'la Parte A no cambia');
+});
+
+prueba('X.305', 'B3: con una relación oculta guardada antes de dos repetidas, la advertencia sale en esas dos y no en otra (refuerzo de CD320)', (esperar) => {
+  const repetida = () => relPB8('objetivo', 17, 3, 'objetivo', 14, 1);
+  const m = enMapaPB8(parteAPB7(), b2PB8({ relaciones: [relPB8('objetivo', 19, 1, 'objetivo', 13, 1), repetida(), repetida(), relPB8('objetivo', 14, 1, 'objetivo', 13, 5)] }));
+  exactoPI(esperar, avisosRelacionPB8(m), [['Esta relación está repetida.'], ['Esta relación está repetida.'], []], 'solo las dos repetidas');
+});
+
+const MARCAS_PB9 = [
+  ['    /* PE, Parte B, noveno bloque: inicio del estilo del tablero (CD323 a CD327). */', '    /* PE, Parte B, noveno bloque: fin del estilo. */'],
+  ['    // PE, Parte B, noveno bloque: inicio de la Vista del tablero (Construction II, noveno bloque; CD323 a CD327).', '    // PE, Parte B, noveno bloque: fin de la Vista del tablero.'],
+  ['      // PE, Parte B, noveno bloque: inicio de la pantalla del tablero (CD323).', '      // PE, Parte B, noveno bloque: fin de la pantalla del tablero.'],
+  ['          // PE, Parte B, noveno bloque: inicio de las listas "Elegir existente" (CD324 y CD325).', '          // PE, Parte B, noveno bloque: fin de las listas "Elegir existente".'],
+  ['        // PE, Parte B, noveno bloque: inicio del doble clic en las celdas (CD325).', '        // PE, Parte B, noveno bloque: fin del doble clic en las celdas.'],
+  ['          // PE, Parte B, noveno bloque: inicio de las acciones del tablero (CD324 a CD326).', '          // PE, Parte B, noveno bloque: fin de las acciones del tablero.'],
+  ['      // PE, Parte B, noveno bloque: inicio de la escucha del doble clic (CD325).', '      // PE, Parte B, noveno bloque: fin de la escucha del doble clic.']
+];
+
+prueba('X.306', 'Anclas del código: solo las inserciones del noveno bloque sobre el index.html de ad02b27, marcadas y sin caracteres prohibidos (CD327)', (esperar) => {
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const viejo = sinBloque9PB(sinPosterioresPB(9, html));
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8')], ['f3c89163d75d58a8ffdb13c9c86c1f8d6141486f01f4e470366e440992d74665', 1161164], 'sin lo nuevo es el index.html de ad02b27');
+  const fragmentos = MARCAS_PB9.map(([apertura, cierre]) => {
+    exactoPI(esperar, [cuenta(html, apertura + '\n'), cuenta(html, cierre + '\n')], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 90));
+    const ini = html.indexOf(apertura);
+    const fin = html.indexOf(cierre, ini);
+    return ini >= 0 && fin > ini ? html.slice(ini, fin + cierre.length) : '';
+  });
+  exactoPI(esperar, [cuenta(html, 'PE, Parte B, noveno bloque: inicio'), cuenta(html, 'PE, Parte B, noveno bloque: fin')], [7, 7], 'siete aperturas y siete cierres');
+  const agregado = fragmentos.join('\n');
+  esperar(fragmentos.every((texto) => texto.length > 0), 'los siete fragmentos existen');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b/.test(agregado), 'lo agregado no escribe HTML ni nombra el reloj');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const fuera = declaraciones(sinBloque9PB(scriptPorId('app')));
+  const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
+  esperar(nuevas.includes('pantallaTablero') && nuevas.every((nombre) => nombre.endsWith('PB') || nombre === 'pantallaTablero'), 'los nombres nuevos son de CD273 o terminan en PB: ' + nuevas.join());
+  esperar(html.indexOf(MARCAS_PB9[1][1]) < html.indexOf('    function el(') && html.indexOf(MARCAS_PB9[1][0]) > html.indexOf('    // PE, Parte B, octavo bloque: fin de la Vista del mapa estratégico.'), 'la región de la Vista en su lugar');
 });
 
 // ---------------------------------------------------------------------------
