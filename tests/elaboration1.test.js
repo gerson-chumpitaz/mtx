@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -13490,9 +13490,10 @@ prueba('X.134', 'Anclas del código y del CSS de A3 y A4, líneas existentes cam
   const iAlEscribir = pos('    function alEscribirPE(');
   esperar(pos(marcaVista7) < iAlEscribir && iAlEscribir < pos(marcaPuro8) && html.slice(0, pos(marcaPuro8)).endsWith('    }\n\n') && pos(marcaPuro8) < pos(marcaVista8) && pos(marcaVista8) < pos(marcaQuitar) && pos(marcaQuitar) < pos('    // La Vista es el único orquestador'), '(c) el orden: la Vista del séptimo bloque, el cierre de alEscribirPE, el bloque puro, el bloque de la Vista, quitarElemento y la Vista');
   esperar(pos('function formularioPE(') < pos(marcaPuro7), '(c) formularioPE antes del bloque puro de A1 y A2');
-  const iSemaforo = pos('      dibujarSemaforo(resultado) {');
-  const restoSemaforo = html.slice(iSemaforo);
-  esperar(pos('      dibujarCronograma(') < iSemaforo && restoSemaforo.indexOf('\n    };') === restoSemaforo.indexOf('\n      }\n    };') + 8, '(c) dibujarCronograma antes de dibujarSemaforo y este antes de la línea que cierra MotorGraficos');
+  const sinOctavo = sinBloque8PB(html);
+  const iSemaforo = sinOctavo.indexOf('      dibujarSemaforo(resultado) {');
+  const restoSemaforo = sinOctavo.slice(iSemaforo);
+  esperar(sinOctavo.indexOf('      dibujarCronograma(') < iSemaforo && restoSemaforo.indexOf('\n    };') === restoSemaforo.indexOf('\n      }\n    };') + 8, '(c) dibujarCronograma antes de dibujarSemaforo y este antes de la línea que cierra MotorGraficos');
   esperar(pos('if (objetivo.dataset.peHoja) {') < pos('if (objetivo.dataset.peCampo) {') && pos('if (objetivo.dataset.peCampo) {') < pos('const campo = objetivo.dataset.campo;'), '(c) en despacharEvento, la rama de peHoja antes de la de peCampo y esta antes de const campo');
   esperar(pos("case 'agregarHojaPE':") < pos("case 'agregarPE':") && pos("case 'agregarPE':") < pos("case 'etapaPE':") && pos("case 'etapaPE':") < pos("case 'exportar':"), '(c) los casos de A3 y A4 antes de agregarPE, este antes de etapaPE y este antes de exportar');
   esperar(pos('.seguimiento-dato { margin: 0.2rem 0; }') < pos(reglasCss8[0]) && pos(reglasCss8[23]) < pos(comentarioCss7) && pos(comentarioCss7) < pos('</style>'), '(c) el CSS nuevo va después de .seguimiento-dato y antes del comentario del CSS de A1 y A2, y este antes de </style>');
@@ -19612,9 +19613,33 @@ function sinBloque7PB(texto) {
   });
   return t;
 }
+// Quita de index.html lo que insertó el octavo bloque de la Construction II de la Parte B: sus siete fragmentos, cada uno de líneas completas entre su comentario de apertura y su
+// cierre (las dos regiones de funciones sueltas, con su línea en blanco), y la coma que sumó la llave de dibujarSemaforo (CD322). Es una declaración de función y todas sus cadenas
+// están dentro de su cuerpo, como las anteriores.
+function sinBloque8PB(texto) {
+  let t = texto;
+  [
+    ['    /* PE, Parte B, octavo bloque: inicio del estilo del mapa estratégico (CD318 a CD321). */', '    /* PE, Parte B, octavo bloque: fin del estilo. */', 1],
+    ['    // PE, Parte B, octavo bloque: inicio de la Vista del mapa estratégico (Construction II, octavo bloque; CD318 a CD320).', '    // PE, Parte B, octavo bloque: fin de la Vista del mapa estratégico.', 2],
+    ['      // PE, Parte B, octavo bloque: inicio de la pantalla del mapa (CD318).', '      // PE, Parte B, octavo bloque: fin de la pantalla del mapa.', 1],
+    ['          // PE, Parte B, octavo bloque: inicio de las listas de causa y efecto (CD320).', '          // PE, Parte B, octavo bloque: fin de las listas de causa y efecto.', 1],
+    ['          // PE, Parte B, octavo bloque: inicio de las acciones del mapa (CD319 y CD320).', '          // PE, Parte B, octavo bloque: fin de las acciones del mapa.', 1],
+    ['    // PE, Parte B, octavo bloque: inicio de las ayudas del dibujo del mapa (Construction II, octavo bloque; CD321).', '    // PE, Parte B, octavo bloque: fin de las ayudas del dibujo del mapa.', 2],
+    ['      // PE, Parte B, octavo bloque: inicio de dibujarMapa (CD321 y CD322).', '      // PE, Parte B, octavo bloque: fin de dibujarMapa.', 1]
+  ].forEach(([apertura, cierre, saltos]) => {
+    const ini = t.indexOf(apertura + '\n');
+    const fin = t.indexOf(cierre + '\n', ini);
+    if (ini < 0 || fin <= ini) return;
+    let antes = t.slice(0, ini);
+    if (apertura.includes('inicio de dibujarMapa') && antes.endsWith('      },\n')) antes = antes.slice(0, -2) + '\n';
+    t = antes + t.slice(fin + cierre.length + saltos);
+  });
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 8) t = sinBloque8PB(t);
   if (n < 7) t = sinBloque7PB(t);
   if (n < 6) t = sinBloque6PB(t);
   if (n < 5) t = sinBloque5PB(t);
@@ -23084,7 +23109,7 @@ prueba('X.271', 'Las dos pestañas de PE y el recorrido de B1 a B6: textos, marc
   m.etapa(3);
   exactoPI(esperar, [m.pb().etapaActiva, m.pa().etapaActiva, m.almacenado().datos.PE.parteB.etapaActiva], [3, 2, 3], 'elegir B3 guarda su etapa y no la de la A');
   exactoPI(esperar, recorridoBPB7(m).map((e) => e.marca), [false, false, true, false, false, false], 'la marca pasa a B3');
-  [3, 4, 5, 6].forEach((n) => {
+  [4, 5, 6].forEach((n) => {
     m.etapa(n);
     esperar(m.texto().includes('Esta etapa todavía no tiene pantalla en esta versión.'), 'B' + n + ' no tiene pantalla');
   });
@@ -23448,6 +23473,573 @@ prueba('X.281', 'Anclas del código: solo las inserciones del séptimo bloque so
   const fuera = declaraciones(sinBloque7PB(guion));
   exactoPI(esperar, declaraciones(guion).filter((nombre) => !fuera.includes(nombre)), propias, 'lo nuevo de nivel superior es solo lo de la región');
   esperar(hasta7.indexOf(MARCAS_PB7[3][0]) > 0 && hasta7.indexOf(MARCAS_PB7[3][1]) < hasta7.indexOf('    const Vista = {'), 'la región va antes de "const Vista"');
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, octavo bloque: mapa estratégico (pruebas X.282 a X.292). Cargador propio: los anteriores no cambian.
+// Los valores esperados se transcriben de CD318 a CD322, del prompt del bloque y de VUP.md (BS.6 a BS.12, los estados base B1 y B2, EDB7 y la maquetación del mapa),
+// no se derivan de index.html. Las pruebas de pantalla usan el DOM simulado de PE, actúan solo con Vista.despacharEvento (clic y change) y leen lo dibujado y lo guardado.
+// ---------------------------------------------------------------------------
+function cargarAppPB8(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  const interfaz = vm.runInContext(scriptPorId('app') + '\n;({ MotorGraficos });', contexto);
+  return Object.assign({ contexto }, interfaz);
+}
+const appPB8 = cargarAppPB8();
+
+// El estado base B1 de VUP.md: Final 1 y Final 3 en "Financiera", Final 2 en "Clientes", Final 4 y Final 6 en "Aprendizaje y crecimiento" y Final 5 sin perspectiva.
+const seguimientosB1PB8 = () => [seguimientoPB7(13, 1), seguimientoPB7(16, 1), seguimientoPB7(14, 2), seguimientoPB7(17, 4), seguimientoPB7(21, 4)];
+const b1PB8 = (cambios) => conPerspectivasPB7(Object.assign({ seguimientos: seguimientosB1PB8() }, cambios || {}));
+// El estado base B2: B1 más "Alianzas" en "Clientes" y "Posicionamiento" en "Financiera".
+const gruposB2PB8 = () => [{ id: 5, texto: 'Alianzas', perspectiva: 2 }, { id: 6, texto: 'Posicionamiento', perspectiva: 1 }];
+const b2PB8 = (cambios) => b1PB8(Object.assign({ grupos: gruposB2PB8(), siguienteId: 7 }, cambios || {}));
+const relPB8 = (tipoCausa, causa, puntoCausa, tipoEfecto, efecto, puntoEfecto) => ({ causa: { tipo: tipoCausa, id: causa, punto: puntoCausa }, efecto: { tipo: tipoEfecto, id: efecto, punto: puntoEfecto } });
+// Las tres relaciones de BS.8.
+const relacionesBS8PB8 = () => [relPB8('objetivo', 17, 3, 'objetivo', 14, 1), relPB8('objetivo', 14, 1, 'objetivo', 13, 5), relPB8('grupo', 5, 2, 'objetivo', 14, 4)];
+const bs8PB8 = (cambios) => b2PB8(Object.assign({ relaciones: relacionesBS8PB8() }, cambios || {}));
+
+const FRASES_BS8_PB8 = [
+  'Formación de calidad (punto 3) es causa de Mejorar la satisfacción de los clientes (punto 1)',
+  'Mejorar la satisfacción de los clientes (punto 1) es causa de Aumentar la participación de mercado (punto 5)',
+  'Alianzas (punto 2) es causa de Mejorar la satisfacción de los clientes (punto 4)'
+];
+const BANDAS_BS10_PB8 = [
+  ['Financiera', ['Grupo: Posicionamiento', 'Objetivo: Aumentar la participación de mercado', 'Objetivo: Fortalecer la liquidez de la institución']],
+  ['Clientes', ['Grupo: Alianzas', 'Objetivo: Mejorar la satisfacción de los clientes']],
+  ['Procesos internos', ['sin elementos']],
+  ['Aprendizaje y crecimiento', ['Objetivo: Formación de calidad', 'Objetivo: Excelencia académica']]
+];
+const CONFIRMAR_RELACIONES_PB8 = 'BORRAR RELACIONES\nLAS RELACIONES CAUSALES SERÁN BORRADOS Y NO PODRAN SER RECUPERADAS, ¿DESEA CONTINUAR?';
+const CONFIRMAR_GRUPOS_PB8 = 'BORRAR GRUPOS\nLOS GRUPOS SERÁN BORRADOS Y NO PODRAN SER RECUPERADOS, ¿DESEA CONTINUAR?';
+const CONFIRMAR_TODO_PB8 = 'BORRAR TODO\nTODOS LOS ELEMENTOS DEL MAPA SERÁN BORRADOS Y NO PODRAN SER RECUPERADOS, ¿DESEA CONTINUAR?';
+const CONFIRMAR_GRUPO_PB8 = 'El Grupo será borrado del Mapa\n¿Está seguro de continuar?';
+const NOTA_UNA_OCULTA_PB8 = 'Hay 1 relación que no se muestra porque un extremo no está en el mapa. Se conserva.';
+const notaOcultasPB8 = (n) => 'Hay ' + n + ' relaciones que no se muestran porque un extremo no está en el mapa. Se conservan.';
+const NOMBRES_PUNTOS_OBJETIVO_PB8 = ['1 Arriba', '2 Esquina superior derecha', '3 Derecha', '4 Esquina inferior derecha', '5 Abajo', '6 Esquina inferior izquierda', '7 Izquierda', '8 Esquina superior izquierda'];
+const NOMBRES_PUNTOS_GRUPO_PB8 = ['1 Arriba', '2 Derecha', '3 Abajo', '4 Izquierda'];
+
+// Como en el navegador: una lista sin valor escrito tiene el de su opción marcada o el de la primera, y un campo sin valor escrito está vacío.
+const emularPB8 = (m) => arbolPB7(m.form()).forEach((n) => {
+  if (n.value !== undefined) return;
+  if (n.etiqueta === 'input') n.value = n.atributos.value || '';
+  if (n.etiqueta === 'select') {
+    const opciones = hijosPB7(n);
+    const marcada = opciones.find((o) => Object.prototype.hasOwnProperty.call(o.atributos, 'selected')) || opciones[0];
+    n.value = marcada ? marcada.atributos.value : '';
+  }
+});
+const controlPB8 = (m, atributo, valor) => {
+  emularPB8(m);
+  return m.todos(atributo).filter((n) => valor === undefined || n.atributos[atributo] === valor)[0];
+};
+const cambiarPB8 = (m, nodo, valor) => {
+  if (!nodo) throw new Error('falta el control');
+  nodo.value = valor;
+  nodo.closest = () => null;
+  m.app.Vista.despacharEvento({ type: 'change', target: nodo });
+};
+// Elige en una lista la opción que se ve con ese texto.
+const elegirTextoPB8 = (m, nodo, texto) => {
+  if (!nodo) throw new Error('falta la lista');
+  const opcion = hijosPB7(nodo).find((o) => o.textContent === texto);
+  if (!opcion) throw new Error('falta la opción ' + texto);
+  cambiarPB8(m, nodo, opcion.atributos.value);
+};
+const pulsarPB8 = (m, accion, extra) => { emularPB8(m); m.clic(m.botones(accion, extra)[0]); };
+const agruparPB8 = (m, perspectiva, nombre) => {
+  if (perspectiva !== null) elegirTextoPB8(m, controlPB8(m, 'data-pb-agrupar', 'perspectiva'), perspectiva);
+  cambiarPB8(m, controlPB8(m, 'data-pb-agrupar', 'nombre'), nombre);
+  pulsarPB8(m, 'agruparPB');
+};
+const extremoPB8 = (m, lado, texto, punto) => {
+  elegirTextoPB8(m, controlPB8(m, lado === 'causa' ? 'data-pb-causa' : 'data-pb-efecto'), texto);
+  cambiarPB8(m, controlPB8(m, 'data-pb-punto', lado), String(punto));
+};
+const relacionarPB8 = (m, causa, puntoCausa, efecto, puntoEfecto) => {
+  if (causa !== null) extremoPB8(m, 'causa', causa, puntoCausa);
+  if (efecto !== null) extremoPB8(m, 'efecto', efecto, puntoEfecto);
+  pulsarPB8(m, 'aplicarRelacionPB');
+};
+const mensajePB8 = (m) => (m.uno('data-pb-mensaje') ? arbolPB7(m.uno('data-pb-mensaje')).map((n) => n.textContent).filter((t) => t !== '') : null);
+const lecturaPB8 = (m) => {
+  const lugar = m.uno('data-pb-lectura');
+  if (!lugar) return null;
+  return {
+    bandas: lugar.querySelectorAll('[data-pb-lectura-banda]').map((b) => [arbolPB7(b).filter((n) => n.etiqueta === 'h5').map((n) => n.textContent).join(), arbolPB7(b).filter((n) => n.etiqueta === 'li' || n.etiqueta === 'p').map((n) => n.textContent)]),
+    relaciones: lugar.querySelectorAll('[data-pb-relacion]').map((r) => r.querySelector('[data-pb-frase]').textContent)
+  };
+};
+const avisosRelacionPB8 = (m) => m.todos('data-pb-relacion').map((r) => r.querySelectorAll('.pe-aviso').map((n) => n.textContent));
+const opcionesVisiblesPB8 = (lista) => hijosPB7(lista).filter((o) => o.atributos.value !== '').map((o) => o.textContent);
+// Lo dibujado: el texto de un nodo SVG es el que se le agregó como hijo.
+const textoNodoPB8 = (n) => (n ? n.hijos.filter((h) => typeof h === 'string').join('') + n.textContent : null);
+const svgPB8 = (raiz) => arbolPB7(raiz).filter((n) => n.etiqueta === 'svg');
+const conPB8 = (raiz, atributo) => arbolPB7(raiz).filter((n) => Object.prototype.hasOwnProperty.call(n.atributos, atributo));
+const rectPB8 = (nodo) => {
+  const rect = hijosPB7(nodo).find((h) => h.etiqueta === 'rect');
+  return { x: Number(rect.atributos.x), y: Number(rect.atributos.y), ancho: Number(rect.atributos.width), alto: Number(rect.atributos.height), rx: rect.atributos.rx, trazos: rect.atributos['stroke-dasharray'] };
+};
+const cajasPB8 = (raiz) => conPB8(raiz, 'data-pb-caja').map((g) => {
+  const textos = hijosPB7(g).filter((h) => h.etiqueta === 'text');
+  return Object.assign(rectPB8(g), {
+    caja: g.atributos['data-pb-caja'],
+    titulo: textoNodoPB8(hijosPB7(g).find((h) => h.etiqueta === 'title')),
+    marca: textos.filter((t) => t.atributos['data-pb-tipo'] !== undefined).map(textoNodoPB8).join(),
+    lineas: textos.filter((t) => t.atributos['data-pb-tipo'] === undefined).map(textoNodoPB8)
+  });
+});
+const bandasPB8 = (raiz) => conPB8(raiz, 'data-pb-banda').map((g) => Object.assign(rectPB8(g), {
+  id: g.atributos['data-pb-banda'], nombre: textoNodoPB8(hijosPB7(g).find((h) => h.etiqueta === 'text'))
+}));
+const flechasPB8 = (raiz) => conPB8(raiz, 'data-pb-flecha').map((g) => {
+  const linea = arbolPB7(g).find((n) => n.etiqueta === 'line');
+  const lazo = arbolPB7(g).find((n) => n.etiqueta === 'path');
+  const punta = arbolPB7(g).find((n) => n.etiqueta === 'polygon');
+  const numeros = lazo ? lazo.atributos.d.match(/-?\d+(\.\d+)?/g).map(Number) : [];
+  return {
+    posicion: g.atributos['data-pb-flecha'],
+    recta: Boolean(linea),
+    desde: linea ? [Number(linea.atributos.x1), Number(linea.atributos.y1)] : numeros.slice(0, 2),
+    hasta: linea ? [Number(linea.atributos.x2), Number(linea.atributos.y2)] : numeros.slice(-2),
+    controles: lazo ? [numeros.slice(2, 4), numeros.slice(4, 6)] : [],
+    punta: punta ? punta.atributos.points.trim().split(/[ ,]+/).slice(0, 2).map(Number) : null
+  };
+});
+// EDB7: los puntos van en el sentido de las agujas del reloj desde el centro del lado superior.
+const puntoPB8 = (caja, punto) => {
+  const { x, y, ancho, alto } = caja;
+  const ocho = [[x + ancho/2, y], [x + ancho, y], [x + ancho, y + alto/2], [x + ancho, y + alto], [x + ancho/2, y + alto], [x, y + alto], [x, y + alto/2], [x, y]];
+  return caja.caja.startsWith('grupo:') ? ocho[(punto - 1) * 2] : ocho[punto - 1];
+};
+const lecturaDibujoPB8 = (bandas, relaciones) => ({
+  vacio: bandas.every((b) => b.grupos.length === 0 && b.objetivos.length === 0), bandas,
+  relaciones: (relaciones || []).map((r, i) => ({ numero: i + 1, posicion: i, causa: r.causa, efecto: r.efecto })), elementos: { objetivos: [], grupos: [] }, ocultas: []
+});
+const bandaPB8 = (id, texto, grupos, objetivos) => ({ id, numero: id, texto, grupos, objetivos });
+const objetivosDibujoPB8 = (cantidad) => Array.from({ length: cantidad }, (x, i) => ({ id: 100 + i, numero: i + 1, texto: 'Objetivo número ' + (i + 1) }));
+const dibujarPB8 = (lectura) => {
+  appPB8.contexto.document = documentoDOMPE();
+  return appPB8.MotorGraficos.dibujarMapa(lectura);
+};
+const enMapaPB8 = (parteA, parteB) => {
+  const m = montarPB7(parteA, parteB);
+  m.abrirB(3);
+  return m;
+};
+
+prueba('X.282', 'B3 muestra en orden el título, los formularios, los botones, el dibujo y la lectura, con sus avisos y notas; B4 a B6 siguen sin pantalla (CD318)', (esperar) => {
+  const m = enMapaPB8(parteAPB7(), bs8PB8());
+  const orden = arbolPB7(m.form());
+  const pantalla = orden.find((n) => n.atributos['data-pb-pantalla'] === 'mapa');
+  esperar(pantalla !== undefined, 'B3 tiene pantalla');
+  const lugarDe = (nodo) => orden.indexOf(nodo);
+  const titulo = orden.find((n) => n.etiqueta === 'h3');
+  exactoPI(esperar, titulo && titulo.textContent, 'Mapa Estratégico', 'el título');
+  const leyendas = orden.filter((n) => n.etiqueta === 'legend');
+  exactoPI(esperar, leyendas.map((n) => n.textContent), ['Agrupar', 'Grupos', 'Causa y efecto'], 'los tres formularios');
+  const borrar = ['borrarRelacionesPB', 'borrarGruposPB', 'borrarMapaPB'].map((accion) => m.botones(accion)[0]);
+  exactoPI(esperar, borrar.map((b) => b && b.textContent), ['Borrar relaciones', 'Borrar grupos', 'Borrar todo'], 'los tres botones de borrar');
+  const puestos = [titulo, m.uno('data-pb-mensaje')].concat(leyendas, borrar, [m.uno('data-pb-dibujo'), m.uno('data-pb-lectura')]).map(lugarDe);
+  esperar(puestos.every((p, i) => p >= 0 && (i === 0 || puestos[i - 1] < p)), 'el orden de arriba abajo: ' + puestos.join());
+  exactoPI(esperar, [m.uno('data-pb-mensaje') && m.uno('data-pb-mensaje').atributos.role, mensajePB8(m)], ['alert', []], 'el lugar de los mensajes, vacío');
+  const controles = orden.filter((n) => n.etiqueta === 'select' || n.etiqueta === 'input');
+  esperar(controles.length === 8 && controles.every((n) => Boolean(n.atributos['aria-label'])), 'los ocho campos y listas llevan etiqueta accesible: ' + controles.length);
+  const dibujo = m.uno('data-pb-dibujo');
+  esperar(dibujo !== undefined && svgPB8(dibujo).length === 1 && /\.pb-mapa-dibujo \{[^}]*overflow-x: auto/.test(html), 'el dibujo, en un contenedor que se desplaza en horizontal');
+  esperar(!m.texto().includes('no se muestra') && !m.texto().includes('Primero defina sus Perspectivas') && !m.texto().includes('El mapa está vacío.'), 'sin notas');
+
+  const sin = enMapaPB8(parteAPB7(), parteBPB7());
+  const arbolSin = arbolPB7(sin.form());
+  const nota = arbolSin.find((n) => n.textContent === 'Primero defina sus Perspectivas');
+  esperar(nota !== undefined && arbolSin.indexOf(nota) < arbolSin.indexOf(sin.uno('data-pb-mensaje')), 'sin perspectivas, el aviso va arriba');
+  exactoPI(esperar, [svgPB8(sin.form()).length, sin.texto().includes('El mapa está vacío.'), arbolSin.filter((n) => n.etiqueta === 'legend').length], [0, true, 3], 'y el mapa está vacío');
+  const vacio = enMapaPB8(parteAPB7(), conPerspectivasPB7());
+  exactoPI(esperar, [svgPB8(vacio.form()).length, vacio.uno('data-pb-dibujo'), lecturaPB8(vacio), textoPB7(vacio.uno('data-pb-lectura') || nodoDOMPE('div')).includes('El mapa está vacío.')], [0, undefined, { bandas: [], relaciones: [] }, true], 'con perspectivas y sin elementos no hay dibujo');
+
+  const una = enMapaPB8(parteAPB7(), bs8PB8({ relaciones: relacionesBS8PB8().concat([relPB8('objetivo', 19, 1, 'objetivo', 13, 1)]) }));
+  esperar(una.texto().includes(NOTA_UNA_OCULTA_PB8), 'la nota en singular');
+  const dos = enMapaPB8(parteAPB7(), bs8PB8({ relaciones: relacionesBS8PB8().concat([relPB8('objetivo', 19, 1, 'objetivo', 13, 1), relPB8('grupo', 5, 1, 'objetivo', 19, 1)]) }));
+  esperar(dos.texto().includes(notaOcultasPB8(2)), 'la nota en plural');
+  const arbolDos = arbolPB7(dos.form());
+  const notaDos = arbolDos.find((n) => n.textContent === notaOcultasPB8(2));
+  esperar(notaDos !== undefined && arbolDos.indexOf(notaDos) < arbolDos.indexOf(dos.uno('data-pb-mensaje')), 'la nota va antes del lugar de los mensajes');
+
+  const muchos = enMapaPB8(muchosPB7(71), conPerspectivasPB7({
+    siguienteId: 10, seguimientos: [{ origen: 'adnMision', id: 100, perspectiva: 1, texto: 'Final 1' }, { origen: 'adnMision', id: 170, perspectiva: 1, texto: 'Final 71' }],
+    relaciones: [relPB8('objetivo', 170, 1, 'objetivo', 100, 1)]
+  }));
+  const todoTexto = arbolPB7(muchos.form()).map(textoNodoPB8).join('\n');
+  esperar(todoTexto.includes('Final 1') && !todoTexto.includes('Final 71') && muchos.texto().includes(NOTA_UNA_OCULTA_PB8), 'el final 71 no aparece en el mapa');
+  exactoPI(esperar, cajasPB8(muchos.form()).map((c) => c.caja), ['objetivo:100'], 'solo la caja del primero');
+
+  [4, 5, 6].forEach((n) => {
+    m.etapa(n);
+    esperar(m.texto().includes('Esta etapa todavía no tiene pantalla en esta versión.') && m.uno('data-pb-lectura') === undefined, 'B' + n + ' sigue sin pantalla');
+  });
+});
+
+prueba('X.283', 'BS.6: crear grupos con la perspectiva y el nombre, sus cuatro rechazos y lo escrito conservado (CD319)', (esperar) => {
+  const m = enMapaPB8(parteAPB7(), b1PB8());
+  agruparPB8(m, '2. Clientes', 'Alianzas');
+  exactoPI(esperar, [m.pb().grupos, m.pb().siguienteId], [[{ id: 5, texto: 'Alianzas', perspectiva: 2 }], 6], 'el grupo toma su id de siguienteId');
+  exactoPI(esperar, m.almacenado().datos.PE.parteB.grupos, m.pb().grupos, 'guardado');
+  exactoPI(esperar, (lecturaPB8(m).bandas[1] || [])[1], ['Grupo: Alianzas', 'Objetivo: Mejorar la satisfacción de los clientes'], 'antes del Final 2');
+  exactoPI(esperar, cajasPB8(m.form()).map((c) => c.caja), ['objetivo:13', 'objetivo:16', 'grupo:5', 'objetivo:14', 'objetivo:17', 'objetivo:21'], 'en el dibujo, también antes');
+  exactoPI(esperar, recorridoBPB7(m)[2].estado, 'Con datos', 'el estado de B3');
+  agruparPB8(m, '1. Financiera', 'Posicionamiento');
+  exactoPI(esperar, [m.pb().grupos, m.pb().siguienteId], [gruposB2PB8(), 7], 'el estado base B2');
+  exactoPI(esperar, lecturaPB8(m).bandas, BANDAS_BS10_PB8, 'cada grupo antes de sus objetivos');
+
+  const rechazo = (detalle, parteB, perspectiva, nombre, mensaje) => {
+    const n = enMapaPB8(parteAPB7(), parteB);
+    const antes = JSON.stringify(n.pb());
+    const guardados = n.guardados;
+    const campo = controlPB8(n, 'data-pb-agrupar', 'nombre');
+    agruparPB8(n, perspectiva, nombre);
+    exactoPI(esperar, mensajePB8(n), mensaje, detalle + ', el mensaje');
+    exactoPI(esperar, [JSON.stringify(n.pb()), n.guardados - guardados], [antes, 0], detalle + ', no crea nada');
+    esperar(controlPB8(n, 'data-pb-agrupar', 'nombre') === campo && campo.value === nombre, detalle + ', lo escrito se conserva');
+  };
+  rechazo('sin perspectiva', b1PB8(), null, 'Alianzas', ['Seleccion una Perspectiva']);
+  rechazo('sin perspectiva ni nombre', b1PB8(), null, '', ['Seleccion una Perspectiva']);
+  rechazo('sin nombre', b1PB8(), '2. Clientes', '', ['Ingrese el Grupo']);
+  rechazo('sin perspectivas', parteBPB7(), null, 'Alianzas', ['Primero defina sus Perspectivas']);
+  rechazo('repetido en minúsculas', b2PB8(), '1. Financiera', 'alianzas', ['GRUPO EXISTENTE', 'EL GRUPO "ALIANZAS" YA EXISTE']);
+  rechazo('repetido con espacios', b2PB8(), '1. Financiera', ' Alianzas ', ['GRUPO EXISTENTE', 'EL GRUPO "ALIANZAS" YA EXISTE']);
+
+  const literal = enMapaPB8(parteAPB7(), b1PB8());
+  agruparPB8(literal, '3. Procesos internos', ' Mejora continua ');
+  exactoPI(esperar, literal.pb().grupos, [{ id: 5, texto: ' Mejora continua ', perspectiva: 3 }], 'el nombre se guarda como se escribió');
+});
+
+prueba('X.284', 'BS.7: modificar un grupo conserva sus relaciones y borrarlo pide confirmación (CD319)', (esperar) => {
+  const relaciones = () => relacionesBS8PB8().concat([relPB8('objetivo', 13, 1, 'grupo', 6, 3)]);
+  const m = enMapaPB8(parteAPB7(), bs8PB8({ relaciones: relaciones() }));
+  const intentar = (detalle, grupo, nombre, accion, mensaje) => {
+    m.etapa(3);
+    const antes = JSON.stringify(m.pb());
+    const guardados = m.guardados;
+    if (grupo !== null) elegirTextoPB8(m, controlPB8(m, 'data-pb-grupos', 'grupo'), grupo);
+    if (nombre !== null) cambiarPB8(m, controlPB8(m, 'data-pb-grupos', 'nombre'), nombre);
+    const campo = controlPB8(m, 'data-pb-grupos', 'nombre');
+    pulsarPB8(m, accion);
+    exactoPI(esperar, mensajePB8(m), mensaje, detalle + ', el mensaje');
+    exactoPI(esperar, [JSON.stringify(m.pb()), m.guardados - guardados, m.registro.mensajes.length], [antes, 0, 0], detalle + ', no cambia nada ni pregunta');
+    esperar(controlPB8(m, 'data-pb-grupos', 'nombre') === campo, detalle + ', sin redibujar');
+  };
+  intentar('modificar sin grupo', null, 'Otro', 'modificarGrupoPB', ['Seleccione un Grupo para poder modificarlo']);
+  intentar('modificar sin nombre', 'Alianzas', '', 'modificarGrupoPB', ['Ingrese el Grupo']);
+  intentar('modificar con el nombre de otro', 'Alianzas', 'Posicionamiento', 'modificarGrupoPB', ['GRUPO EXISTENTE', 'EL GRUPO "POSICIONAMIENTO" YA EXISTE']);
+  intentar('modificar con el nombre actual', 'Alianzas', 'Alianzas', 'modificarGrupoPB', ['GRUPO EXISTENTE', 'EL GRUPO "ALIANZAS" YA EXISTE']);
+  intentar('borrar sin grupo', null, null, 'borrarGrupoPB', ['Seleccione un Grupo para poder borrarlo']);
+
+  m.etapa(3);
+  elegirTextoPB8(m, controlPB8(m, 'data-pb-grupos', 'grupo'), 'Alianzas');
+  cambiarPB8(m, controlPB8(m, 'data-pb-grupos', 'nombre'), 'Alianzas estratégicas');
+  pulsarPB8(m, 'modificarGrupoPB');
+  exactoPI(esperar, m.pb().grupos, [{ id: 5, texto: 'Alianzas estratégicas', perspectiva: 2 }, { id: 6, texto: 'Posicionamiento', perspectiva: 1 }], 'cambia solo el nombre');
+  exactoPI(esperar, [m.pb().relaciones, m.pb().siguienteId], [relaciones(), 7], 'las relaciones siguen');
+  exactoPI(esperar, [lecturaPB8(m).bandas[1][1][0], lecturaPB8(m).relaciones[2]], ['Grupo: Alianzas estratégicas', 'Alianzas estratégicas (punto 2) es causa de Mejorar la satisfacción de los clientes (punto 4)'], 'se ve en la lectura');
+
+  const antes = JSON.stringify(m.pb());
+  const guardados = m.guardados;
+  m.registro.respuesta = false;
+  elegirTextoPB8(m, controlPB8(m, 'data-pb-grupos', 'grupo'), 'Posicionamiento');
+  pulsarPB8(m, 'borrarGrupoPB');
+  exactoPI(esperar, [m.registro.mensajes, JSON.stringify(m.pb()), m.guardados - guardados], [[CONFIRMAR_GRUPO_PB8], antes, 0], 'cancelar no cambia nada');
+  m.registro.respuesta = true;
+  pulsarPB8(m, 'borrarGrupoPB');
+  exactoPI(esperar, m.pb().grupos, [{ id: 5, texto: 'Alianzas estratégicas', perspectiva: 2 }], 'aceptar quita el grupo');
+  exactoPI(esperar, [m.pb().relaciones, m.almacenado().datos.PE.parteB.relaciones], [relacionesBS8PB8(), relacionesBS8PB8()], 'y las relaciones que lo tocaban');
+  exactoPI(esperar, m.pb().seguimientos, seguimientosB1PB8(), 'el resto no cambia');
+});
+
+prueba('X.285', 'BS.8: las listas de causa y efecto, sus puntos, los rechazos, las tres relaciones y las advertencias (CD320, CD274)', (esperar) => {
+  const m = enMapaPB8(parteAPB7(), b2PB8());
+  const opciones = ['Objetivo: Aumentar la participación de mercado', 'Objetivo: Mejorar la satisfacción de los clientes', 'Objetivo: Fortalecer la liquidez de la institución', 'Objetivo: Formación de calidad', 'Objetivo: Excelencia académica', 'Grupo: Alianzas', 'Grupo: Posicionamiento'];
+  ['data-pb-causa', 'data-pb-efecto'].forEach((atributo) => {
+    const lista = controlPB8(m, atributo);
+    exactoPI(esperar, [opcionesVisiblesPB8(lista), lista.value], [opciones, ''], 'las opciones de ' + atributo + ', sin ninguna elegida');
+  });
+  const lugarDePunto = (lado) => arbolPB7(m.form()).find((n) => n.etiqueta === 'label' && hijosPB7(n).includes(controlPB8(m, 'data-pb-punto', lado)));
+  exactoPI(esperar, ['causa', 'efecto'].map((lado) => lugarDePunto(lado).hidden), [true, true], 'los puntos no se ven antes de elegir');
+  elegirTextoPB8(m, controlPB8(m, 'data-pb-causa'), 'Objetivo: Formación de calidad');
+  let punto = controlPB8(m, 'data-pb-punto', 'causa');
+  exactoPI(esperar, [lugarDePunto('causa').hidden, lugarDePunto('efecto').hidden, hijosPB7(punto).map((o) => o.textContent), hijosPB7(punto).map((o) => o.atributos.value), punto.value], [false, true, NOMBRES_PUNTOS_OBJETIVO_PB8, ['1', '2', '3', '4', '5', '6', '7', '8'], '1'], 'los ocho puntos de un objetivo, con el 1 por defecto');
+  cambiarPB8(m, punto, '7');
+  elegirTextoPB8(m, controlPB8(m, 'data-pb-causa'), 'Grupo: Alianzas');
+  punto = controlPB8(m, 'data-pb-punto', 'causa');
+  exactoPI(esperar, [hijosPB7(punto).map((o) => o.textContent), punto.value], [NOMBRES_PUNTOS_GRUPO_PB8, '1'], 'los cuatro puntos de un grupo');
+  cambiarPB8(m, controlPB8(m, 'data-pb-causa'), '');
+  exactoPI(esperar, lugarDePunto('causa').hidden, true, 'al quitar la elección se esconden');
+
+  const rechazo = (detalle, causa, efecto, mensaje) => {
+    m.etapa(3);
+    const antes = JSON.stringify(m.pb());
+    const guardados = m.guardados;
+    relacionarPB8(m, causa, 1, efecto, 1);
+    exactoPI(esperar, [mensajePB8(m), JSON.stringify(m.pb()), m.guardados - guardados], [mensaje, antes, 0], detalle);
+  };
+  rechazo('sin causa ni efecto', null, null, ['Seleccion una Causa']);
+  rechazo('sin causa', null, 'Objetivo: Formación de calidad', ['Seleccion una Causa']);
+  rechazo('sin efecto', 'Objetivo: Formación de calidad', null, ['Seleccion un Efecto']);
+
+  m.etapa(3);
+  relacionarPB8(m, 'Objetivo: Formación de calidad', 3, 'Objetivo: Mejorar la satisfacción de los clientes', 1);
+  exactoPI(esperar, m.pb().relaciones, relacionesBS8PB8().slice(0, 1), 'la primera');
+  relacionarPB8(m, 'Objetivo: Mejorar la satisfacción de los clientes', 1, 'Objetivo: Aumentar la participación de mercado', 5);
+  relacionarPB8(m, 'Grupo: Alianzas', 2, 'Objetivo: Mejorar la satisfacción de los clientes', 4);
+  exactoPI(esperar, [m.pb().relaciones, m.almacenado().datos.PE.parteB.relaciones], [relacionesBS8PB8(), relacionesBS8PB8()], 'las tres, en el orden en que se crearon');
+  exactoPI(esperar, [lecturaPB8(m).relaciones, avisosRelacionPB8(m), mensajePB8(m)], [FRASES_BS8_PB8, [[], [], []], []], 'sin advertencias');
+  relacionarPB8(m, 'Grupo: Alianzas', 1, 'Grupo: Alianzas', 3);
+  relacionarPB8(m, 'Objetivo: Formación de calidad', 3, 'Objetivo: Mejorar la satisfacción de los clientes', 1);
+  exactoPI(esperar, m.pb().relaciones.length, 5, 'las dos se aceptan');
+  exactoPI(esperar, avisosRelacionPB8(m), [['Esta relación está repetida.'], [], [], ['La causa y el efecto son el mismo elemento.'], ['Esta relación está repetida.']], 'cada una con su advertencia');
+  exactoPI(esperar, m.pb().seguimientos, seguimientosB1PB8(), 'las asignaciones no cambian');
+});
+
+prueba('X.286', 'BS.8 (v): "Quitar" quita solo la relación elegida, sin preguntar, y descarta el seguimiento del que ya no depende nada (CD320, CD264)', (esperar) => {
+  const relaciones = [relPB8('objetivo', 21, 1, 'objetivo', 13, 1), relPB8('objetivo', 17, 3, 'objetivo', 14, 1), relPB8('objetivo', 14, 1, 'objetivo', 13, 5)];
+  const seguimientos = () => [seguimientoPB7(13, 1), seguimientoPB7(16, 1), seguimientoPB7(14, 2), seguimientoPB7(17, 4), seguimientoPB7(21, null), seguimientoPB7(19, null)];
+  const m = enMapaPB8(parteAPB7(), conPerspectivasPB7({ seguimientos: seguimientos(), relaciones }));
+  const botones = m.botones('quitarRelacionPB');
+  exactoPI(esperar, [botones.map((b) => b.textContent), botones.every((b) => Boolean(b.atributos['aria-label']))], [['Quitar', 'Quitar'], true], 'cada relación que se ve ofrece "Quitar"');
+  const guardados = m.guardados;
+  pulsarPB8(m, 'quitarRelacionPB', { 'data-pb-posicion': botones[1] && botones[1].atributos['data-pb-posicion'] });
+  exactoPI(esperar, m.pb().relaciones, [relaciones[0], relaciones[1]], 'quita solo la elegida, con una oculta antes');
+  exactoPI(esperar, [m.registro.mensajes, m.guardados - guardados], [[], 1], 'sin preguntar');
+  exactoPI(esperar, m.pb().seguimientos, seguimientos().slice(0, 5), 'se descarta el que no tiene dependientes y queda el que sostiene la oculta');
+  exactoPI(esperar, [m.almacenado().datos.PE.parteB.relaciones, m.almacenado().datos.PE.parteB.seguimientos], [m.pb().relaciones, m.pb().seguimientos], 'guardado');
+  exactoPI(esperar, [lecturaPB8(m).relaciones, m.texto().includes(NOTA_UNA_OCULTA_PB8), flechasPB8(m.form()).map((f) => f.posicion)], [FRASES_BS8_PB8.slice(0, 1), true, ['1']], 'la lectura y el dibujo quedan al día');
+});
+
+prueba('X.287', 'BS.9: borrar relaciones, grupos y todo, con las confirmaciones literales y la línea de las ocultas (CD320)', (esperar) => {
+  const tablero = () => {
+    const base = h2PB7();
+    return { lineas: base.lineas, indicadores: base.indicadores, inductores: base.inductores, iniciativas: base.iniciativas, fichasObjetivo: base.fichasObjetivo, pares: base.pares, siguienteId: 17 };
+  };
+  const inicial = (cambios) => bs8PB8(Object.assign(tablero(), cambios || {}));
+  const intacto = (m, detalle) => ['perspectivas', 'seguimientos', 'lineas', 'indicadores', 'inductores', 'iniciativas', 'fichasObjetivo', 'pares', 'siguienteId'].forEach((clave) => exactoPI(esperar, m.pb()[clave], inicial()[clave], detalle + ' no cambia ' + clave));
+  const borrar = (detalle, accion, mensaje, grupos, relaciones) => {
+    const m = enMapaPB8(parteAPB7(), inicial());
+    const antes = JSON.stringify(m.pb());
+    const guardados = m.guardados;
+    m.registro.respuesta = false;
+    pulsarPB8(m, accion);
+    exactoPI(esperar, [m.registro.mensajes, JSON.stringify(m.pb()), m.guardados - guardados], [[mensaje], antes, 0], detalle + ', cancelar no cambia nada');
+    m.registro.respuesta = true;
+    pulsarPB8(m, accion);
+    exactoPI(esperar, [m.pb().grupos, m.pb().relaciones], [grupos, relaciones], detalle + ', al aceptar');
+    exactoPI(esperar, [m.almacenado().datos.PE.parteB.grupos, m.almacenado().datos.PE.parteB.relaciones], [grupos, relaciones], detalle + ', guardado');
+    exactoPI(esperar, cajasPB8(m.form()).filter((c) => c.caja.startsWith('objetivo:')).length, 5, detalle + ', siguen los cinco objetivos');
+    exactoPI(esperar, [cajasPB8(m.form()).filter((c) => c.caja.startsWith('grupo:')).length, flechasPB8(m.form()).length], [grupos.length, relaciones.length], detalle + ', el dibujo');
+    intacto(m, detalle);
+  };
+  borrar('relaciones', 'borrarRelacionesPB', CONFIRMAR_RELACIONES_PB8, gruposB2PB8(), []);
+  borrar('grupos', 'borrarGruposPB', CONFIRMAR_GRUPOS_PB8, [], relacionesBS8PB8().slice(0, 2));
+  borrar('todo', 'borrarMapaPB', CONFIRMAR_TODO_PB8, [], []);
+
+  const conOcultas = () => relacionesBS8PB8().concat([relPB8('objetivo', 19, 1, 'objetivo', 13, 1), relPB8('grupo', 5, 1, 'objetivo', 19, 1)]);
+  const lineaDe = (accion, parteB) => {
+    const m = enMapaPB8(parteAPB7(), parteB);
+    m.registro.respuesta = false;
+    pulsarPB8(m, accion);
+    return m.registro.mensajes;
+  };
+  exactoPI(esperar, lineaDe('borrarRelacionesPB', inicial({ relaciones: conOcultas() })), [CONFIRMAR_RELACIONES_PB8 + '\nIncluye 2 relaciones ocultas.'], 'relaciones con dos ocultas');
+  exactoPI(esperar, lineaDe('borrarGruposPB', inicial({ relaciones: conOcultas() })), [CONFIRMAR_GRUPOS_PB8 + '\nIncluye 1 relación oculta.'], 'grupos: solo la oculta que toca un grupo');
+  exactoPI(esperar, lineaDe('borrarMapaPB', inicial({ relaciones: conOcultas() })), [CONFIRMAR_TODO_PB8 + '\nIncluye 2 relaciones ocultas.'], 'todo con dos ocultas');
+  exactoPI(esperar, lineaDe('borrarGruposPB', inicial({ relaciones: conOcultas().slice(0, 4) })), [CONFIRMAR_GRUPOS_PB8], 'grupos sin ocultas que borrar');
+
+  // Una relación oculta con un seguimiento en null: al borrarla, su seguimiento se descarta.
+  const colgado = enMapaPB8(parteAPB7(), b1PB8({ seguimientos: seguimientosB1PB8().concat([seguimientoPB7(19, null)]), relaciones: [relPB8('objetivo', 19, 1, 'objetivo', 13, 1)] }));
+  pulsarPB8(colgado, 'borrarRelacionesPB');
+  exactoPI(esperar, [colgado.pb().relaciones, colgado.pb().seguimientos], [[], seguimientosB1PB8()], 'se descarta el seguimiento');
+
+  const nada = (detalle, accion, parteB) => {
+    const m = enMapaPB8(parteAPB7(), parteB);
+    const antes = JSON.stringify(m.pb());
+    const guardados = m.guardados;
+    pulsarPB8(m, accion);
+    exactoPI(esperar, [m.registro.mensajes, JSON.stringify(m.pb()), m.guardados - guardados], [[], antes, 0], detalle);
+  };
+  nada('sin relaciones no pregunta', 'borrarRelacionesPB', b2PB8());
+  nada('sin grupos no pregunta', 'borrarGruposPB', b1PB8({ relaciones: relacionesBS8PB8().slice(0, 2) }));
+  nada('sin nada en el mapa no pregunta', 'borrarMapaPB', b1PB8());
+});
+
+prueba('X.288', 'BS.10: la lectura en texto, por banda y con la lista de relaciones (CD318, EB7)', (esperar) => {
+  const m = enMapaPB8(parteAPB7(), bs8PB8());
+  exactoPI(esperar, lecturaPB8(m), { bandas: BANDAS_BS10_PB8, relaciones: FRASES_BS8_PB8 }, 'contenido y orden');
+  const lista = m.uno('data-pb-lectura') ? arbolPB7(m.uno('data-pb-lectura')).filter((n) => n.etiqueta === 'ol') : [];
+  exactoPI(esperar, lista.length === 1 ? hijosPB7(lista[0]).map((n) => n.etiqueta) : lista.length, ['li', 'li', 'li'], 'la lista va numerada');
+});
+
+prueba('X.289', 'BS.11 y BS.12 en el mapa: el texto nuevo, el final que deja de serlo y vuelve y el que cambia de número', (esperar) => {
+  const m = enMapaPB8(parteAPB7(), bs8PB8());
+  m.pa().adnMision[0].texto = 'Formación de excelencia';
+  m.etapa(3);
+  const caja = () => cajasPB8(m.form()).filter((c) => c.caja === 'objetivo:17')[0];
+  exactoPI(esperar, caja() && caja().titulo, 'Formación de excelencia', 'en la caja');
+  exactoPI(esperar, [lecturaPB8(m).bandas[3][1][0], lecturaPB8(m).relaciones[0]], ['Objetivo: Formación de excelencia', 'Formación de excelencia (punto 3) es causa de Mejorar la satisfacción de los clientes (punto 1)'], 'en la lectura');
+  esperar(['data-pb-causa', 'data-pb-efecto'].every((a) => opcionesVisiblesPB8(controlPB8(m, a)).includes('Objetivo: Formación de excelencia')), 'en las listas');
+  m.pa().adnMision[0].respuesta = 'NO';
+  m.etapa(3);
+  exactoPI(esperar, [caja(), lecturaPB8(m).bandas[3][1], lecturaPB8(m).relaciones, flechasPB8(m.form()).map((f) => f.posicion)], [undefined, ['Objetivo: Excelencia académica'], FRASES_BS8_PB8.slice(1), ['1', '2']], 'desaparece con su relación');
+  exactoPI(esperar, [m.pb().relaciones, m.texto().includes(NOTA_UNA_OCULTA_PB8)], [relacionesBS8PB8(), true], 'que se conserva');
+  m.pa().adnMision[0].respuesta = 'SÍ';
+  m.etapa(3);
+  exactoPI(esperar, [caja() && caja().titulo, lecturaPB8(m).relaciones.length, m.texto().includes(NOTA_UNA_OCULTA_PB8)], ['Formación de excelencia', 3, false], 'y reaparece');
+
+  const n = enMapaPB8(parteAPB7(), bs8PB8({ relaciones: relacionesBS8PB8().concat([relPB8('objetivo', 16, 3, 'objetivo', 13, 7)]) }));
+  n.pa().objetivosEstrategicos.splice(1, 1);
+  n.etapa(3);
+  exactoPI(esperar, cajasPB8(n.form()).map((c) => c.caja), ['grupo:6', 'objetivo:13', 'objetivo:16', 'grupo:5', 'objetivo:17', 'objetivo:21'], 'el Final 3 conserva su caja y el eliminado sale');
+  exactoPI(esperar, [lecturaPB8(n).relaciones, flechasPB8(n.form()).map((f) => f.posicion)], [['Fortalecer la liquidez de la institución (punto 3) es causa de Aumentar la participación de mercado (punto 7)'], ['3']], 'y su relación');
+  esperar(n.texto().includes(notaOcultasPB8(3)) && n.pb().relaciones.length === 4, 'las otras tres quedan guardadas y ocultas');
+});
+
+prueba('X.290', '"dibujarMapa": nodo sin insertar, bandas, cajas, texto, acomodo de 70 objetivos y flechas de punto a punto (CD321, CD274, EDB7)', (esperar) => {
+  esperar(typeof appPB8.MotorGraficos.dibujarMapa === 'function', 'dibujarMapa no es una función');
+  const largo = 'Fortalecer de manera sostenida la capacidad de la institución para atender a sus estudiantes con programas de calidad reconocida en toda la región';
+  const palabra = 'Supercalifragilisticoespialidoso'.repeat(4);
+  const bandas = [
+    bandaPB8(1, 'Financiera', [{ id: 5, texto: 'Alianzas' }], [{ id: 13, numero: 1, texto: largo }, { id: 14, numero: 2, texto: palabra }, { id: 16, numero: 3, texto: 'MEJORAR LA LIQUIDEZ DE LA COMPAÑÍA Y SU RENTABILIDAD TOTAL' }, { id: 17, numero: 4, texto: '<img src=x>' }]),
+    bandaPB8(2, 'Clientes', [], [])
+  ];
+  const lectura = lecturaDibujoPB8(bandas, []);
+  const antes = JSON.stringify(lectura);
+  appPB8.contexto.document = documentoDOMPE();
+  const documento = appPB8.contexto.document;
+  documento.querySelector = () => { throw new Error('dibujarMapa no debe buscar en el documento'); };
+  documento.getElementById = documento.querySelector;
+  const suelta = appPB8.MotorGraficos.dibujarMapa;
+  const dibujo = suelta(lectura);
+  exactoPI(esperar, [dibujo.etiqueta, JSON.stringify(lectura) === antes, /\bthis\b/.test(String(suelta))], ['svg', true, false], 'devuelve un SVG, no modifica la lectura y no usa this');
+  exactoPI(esperar, [dibujo.atributos.role, textoNodoPB8(hijosPB7(dibujo).find((h) => h.etiqueta === 'title')), dibujo.atributos.width], ['img', 'Mapa Estratégico', '800'], 'role, título general y ancho');
+  const altoTotal = Number(dibujo.atributos.height);
+  exactoPI(esperar, dibujo.atributos.viewBox, '0 0 800 ' + altoTotal, 'viewBox');
+  const trazadas = bandasPB8(dibujo);
+  exactoPI(esperar, trazadas.map((b) => [b.id, b.nombre]), [['1', 'Financiera'], ['2', 'Clientes']], 'las bandas en orden, con su nombre');
+  esperar(trazadas.length === 2 && trazadas[0].alto > 0 && trazadas[1].alto > 0 && trazadas[0].y + trazadas[0].alto <= trazadas[1].y && trazadas[1].y + trazadas[1].alto <= altoTotal, 'apiladas sin solaparse y la vacía tiene altura');
+  const cajas = cajasPB8(dibujo);
+  exactoPI(esperar, cajas.map((c) => [c.caja, c.marca, c.ancho, c.alto]), [['grupo:5', 'Grupo', 168, 56], ['objetivo:13', 'Objetivo', 168, 56], ['objetivo:14', 'Objetivo', 168, 56], ['objetivo:16', 'Objetivo', 168, 56], ['objetivo:17', 'Objetivo', 168, 56]], 'primero el grupo y luego los objetivos, con su marca y su medida');
+  esperar(Number(cajas[0].rx) > 0 && Boolean(cajas[0].trazos), 'el grupo, redondeado y discontinuo');
+  esperar(cajas.slice(1).every((c) => !c.rx && !c.trazos), 'los objetivos, rectos y continuos');
+  exactoPI(esperar, cajas.map((c) => c.titulo), ['Alianzas', largo, palabra, 'MEJORAR LA LIQUIDEZ DE LA COMPAÑÍA Y SU RENTABILIDAD TOTAL', '<img src=x>'], 'cada caja lleva su texto completo en un título');
+  exactoPI(esperar, [cajas[0].lineas, cajas[4].lineas], [['Alianzas'], ['<img src=x>']], 'un texto corto va entero');
+  [1, 2].forEach((k) => {
+    const lineas = cajas[k].lineas;
+    esperar(lineas.length === 3 && lineas[2].endsWith('...') && lineas.every((l) => l.length <= 32), 'tres líneas y puntos suspensivos: ' + JSON.stringify(lineas));
+  });
+  esperar(largo.startsWith(cajas[1].lineas.join(' ').slice(0, -3)) && /\s/.test(largo[cajas[1].lineas.join(' ').length - 3]), 'corta por palabras: ' + JSON.stringify(cajas[1].lineas));
+  esperar(cajas[3].lineas.length <= 3 && cajas[3].lineas.every((l) => l.length <= 22), 'las mayúsculas ocupan más: ' + JSON.stringify(cajas[3].lineas));
+  exactoPI(esperar, cajas.slice(0, 4).map((c) => c.x - cajas[0].x), [0, 200, 400, 600], 'cuatro por fila con 32 entre cajas');
+  exactoPI(esperar, [cajas[4].x - cajas[0].x, cajas[4].y - cajas[0].y], [0, 96], 'la quinta pasa a otra fila con 40 entre filas');
+
+  const setenta = dibujarPB8(lecturaDibujoPB8([bandaPB8(1, 'Financiera', [], objetivosDibujoPB8(70)), bandaPB8(2, 'Clientes', [{ id: 5, texto: 'Alianzas' }], [])], []));
+  const muchas = cajasPB8(setenta);
+  const dos = bandasPB8(setenta);
+  const dentro = (caja, banda) => caja.x >= banda.x && caja.x + caja.ancho <= banda.x + banda.ancho && caja.y >= banda.y && caja.y + caja.alto <= banda.y + banda.alto;
+  exactoPI(esperar, [muchas.length, muchas.slice(0, 70).every((c) => dentro(c, dos[0])), dentro(muchas[70], dos[1])], [71, true, true], 'ninguna sale de su banda');
+  esperar(muchas.every((a, i) => muchas.every((b, j) => i === j || a.x + a.ancho <= b.x || b.x + b.ancho <= a.x || a.y + a.alto <= b.y || b.y + b.alto <= a.y)), 'ninguna se solapa');
+  esperar(muchas.slice(0, 70).every((c, i) => c.x === muchas[i % 4].x && c.y === muchas[0].y + Math.floor(i/4) * 96), 'cuatro por fila, en dieciocho filas');
+  esperar(muchas.every((c) => c.x >= 0 && c.x + c.ancho <= 800 && c.y + c.alto <= Number(setenta.atributos.height)), 'todo cabe en el dibujo');
+
+  // Cada uno de los 8 puntos de un objetivo y de los 4 de un grupo, como causa y como efecto.
+  const extremo = (tipo, id, punto) => ({ tipo, id, punto, texto: 'x' });
+  const relaciones = [];
+  for (let p = 1; p <= 8; p++) relaciones.push({ causa: extremo('objetivo', 100, p), efecto: extremo('objetivo', 105, (p + 3) % 8 + 1) });
+  for (let p = 1; p <= 4; p++) relaciones.push({ causa: extremo('grupo', 5, p), efecto: extremo('grupo', 6, (p + 1) % 4 + 1) });
+  relaciones.push({ causa: extremo('objetivo', 100, 1), efecto: extremo('objetivo', 100, 5) });
+  for (let p = 1; p <= 8; p++) relaciones.push({ causa: extremo('objetivo', 101, p), efecto: extremo('objetivo', 101, p) });
+  for (let p = 1; p <= 4; p++) relaciones.push({ causa: extremo('grupo', 5, p), efecto: extremo('grupo', 5, p) });
+  const conFlechas = dibujarPB8(lecturaDibujoPB8([bandaPB8(1, 'Financiera', [{ id: 5, texto: 'Alianzas' }, { id: 6, texto: 'Posicionamiento' }], objetivosDibujoPB8(6))], relaciones));
+  const porClave = new Map(cajasPB8(conFlechas).map((c) => [c.caja, c]));
+  const flechas = flechasPB8(conFlechas);
+  exactoPI(esperar, flechas.map((f) => f.posicion), relaciones.map((r, i) => String(i)), 'una flecha por relación, con su posición');
+  relaciones.forEach((r, i) => {
+    const flecha = flechas[i];
+    if (!flecha) return;
+    const causa = porClave.get(r.causa.tipo + ':' + r.causa.id);
+    const efecto = porClave.get(r.efecto.tipo + ':' + r.efecto.id);
+    const desde = puntoPB8(causa, r.causa.punto);
+    const hasta = puntoPB8(efecto, r.efecto.punto);
+    const mismo = desde[0] === hasta[0] && desde[1] === hasta[1];
+    exactoPI(esperar, [flecha.recta, flecha.desde, flecha.hasta, flecha.punta], [!mismo, desde, hasta, hasta], 'relación ' + i + ', de su punto a su punto y con la punta en el efecto');
+    if (mismo) {
+      const curva = Array.from({ length: 19 }, (x, k) => (k + 1)/20).map((s) => [0, 1].map((e) => (1 - s) ** 3 * desde[e] + 3 * (1 - s) ** 2 * s * (flecha.controles[0] || desde)[e] + 3 * (1 - s) * s ** 2 * (flecha.controles[1] || desde)[e] + s ** 3 * hasta[e]));
+      esperar(flecha.controles.length === 2 && curva.every(([x, y]) => Math.hypot(x - desde[0], y - desde[1]) <= 20 && !(x >= causa.x && x <= causa.x + causa.ancho && y >= causa.y && y <= causa.y + causa.alto) && x >= 0 && x <= 800 && y >= 0 && y <= Number(conFlechas.atributos.height)), 'relación ' + i + ', lazo pequeño hacia fuera');
+      esperar(curva.some(([x, y]) => Math.hypot(x - desde[0], y - desde[1]) >= 8), 'relación ' + i + ', el lazo se ve');
+    }
+  });
+
+  const oculta = lecturaDibujoPB8([bandaPB8(1, 'Financiera', [], objetivosDibujoPB8(2))], []);
+  oculta.ocultas = [{ posicion: 0, causa: { tipo: 'objetivo', id: 100, punto: 1 }, efecto: { tipo: 'objetivo', id: 999, punto: 1 } }];
+  exactoPI(esperar, flechasPB8(dibujarPB8(oculta)), [], 'las ocultas no se dibujan');
+  exactoPI(esperar, dibujarPB8(lecturaDibujoPB8([], [])), null, 'sin perspectivas no dibuja nada');
+});
+
+prueba('X.291', '"dibujarMapa" en el Motor de Gráficos, la Parte A intacta tras las acciones de B3 y lo escrito como texto (CD321, CD322)', (esperar) => {
+  const metodos = Object.keys(appPB8.MotorGraficos);
+  exactoPI(esperar, [metodos.indexOf('dibujarMapa') - metodos.indexOf('dibujarSemaforo'), metodos[metodos.length - 1], (appPB8.MotorGraficos.dibujarMapa || { length: -1 }).length], [1, 'dibujarMapa', 1], 'va después de dibujarSemaforo y tiene un parámetro');
+  const malo = '<img src=x onerror=alert(1)>';
+  const parteA = parteAPB7((pa) => { pa.objetivosEstrategicos[0].texto = malo; });
+  const m = enMapaPB8(parteA, b1PB8());
+  const antesA = JSON.stringify(m.pa());
+  agruparPB8(m, '1. Financiera', malo);
+  agruparPB8(m, '2. Clientes', 'Alianzas');
+  relacionarPB8(m, 'Objetivo: ' + malo, 2, 'Grupo: ' + malo, 3);
+  esperar(!arbolPB7(m.form()).some((n) => n.etiqueta === 'img'), 'no nace ningún elemento');
+  exactoPI(esperar, lecturaPB8(m).relaciones, [malo + ' (punto 2) es causa de ' + malo + ' (punto 3)'], 'en la lista queda como texto');
+  exactoPI(esperar, cajasPB8(m.form()).filter((c) => c.titulo === malo).map((c) => c.lineas.join('').replace(/\s/g, '').startsWith('<imgsrc')), [true, true], 'y en el SVG');
+  elegirTextoPB8(m, controlPB8(m, 'data-pb-grupos', 'grupo'), 'Alianzas');
+  cambiarPB8(m, controlPB8(m, 'data-pb-grupos', 'nombre'), 'Socios');
+  pulsarPB8(m, 'modificarGrupoPB');
+  elegirTextoPB8(m, controlPB8(m, 'data-pb-grupos', 'grupo'), 'Socios');
+  pulsarPB8(m, 'borrarGrupoPB');
+  pulsarPB8(m, 'quitarRelacionPB');
+  relacionarPB8(m, 'Grupo: ' + malo, 1, 'Objetivo: ' + malo, 1);
+  pulsarPB8(m, 'borrarRelacionesPB');
+  pulsarPB8(m, 'borrarGruposPB');
+  agruparPB8(m, '1. Financiera', 'Otro');
+  pulsarPB8(m, 'borrarMapaPB');
+  exactoPI(esperar, [m.pb().grupos, m.pb().relaciones, m.pb().siguienteId], [[], [], 8], 'todas las acciones se ejecutaron');
+  exactoPI(esperar, [JSON.stringify(m.pa()), JSON.stringify(m.almacenado().datos.PE.parteA)], [antesA, antesA], 'datos.PE.parteA no cambió');
+});
+
+const MARCAS_PB8 = [
+  ['    /* PE, Parte B, octavo bloque: inicio del estilo del mapa estratégico (CD318 a CD321). */', '    /* PE, Parte B, octavo bloque: fin del estilo. */'],
+  ['    // PE, Parte B, octavo bloque: inicio de la Vista del mapa estratégico (Construction II, octavo bloque; CD318 a CD320).', '    // PE, Parte B, octavo bloque: fin de la Vista del mapa estratégico.'],
+  ['      // PE, Parte B, octavo bloque: inicio de la pantalla del mapa (CD318).', '      // PE, Parte B, octavo bloque: fin de la pantalla del mapa.'],
+  ['          // PE, Parte B, octavo bloque: inicio de las listas de causa y efecto (CD320).', '          // PE, Parte B, octavo bloque: fin de las listas de causa y efecto.'],
+  ['          // PE, Parte B, octavo bloque: inicio de las acciones del mapa (CD319 y CD320).', '          // PE, Parte B, octavo bloque: fin de las acciones del mapa.'],
+  ['    // PE, Parte B, octavo bloque: inicio de las ayudas del dibujo del mapa (Construction II, octavo bloque; CD321).', '    // PE, Parte B, octavo bloque: fin de las ayudas del dibujo del mapa.'],
+  ['      // PE, Parte B, octavo bloque: inicio de dibujarMapa (CD321 y CD322).', '      // PE, Parte B, octavo bloque: fin de dibujarMapa.']
+];
+
+prueba('X.292', 'Anclas del código: solo las inserciones del octavo bloque y una coma sobre el index.html de 85e342d, marcadas y sin caracteres prohibidos (CD322)', (esperar) => {
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const viejo = sinBloque8PB(sinPosterioresPB(8, html));
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8')], ['7dc587a95ba79c17cf7e1ce01224265be2ab26596bb4a0e7421aa8784eb008e8', 1131059], 'sin lo nuevo es el index.html de 85e342d');
+  const fragmentos = MARCAS_PB8.map(([apertura, cierre]) => {
+    exactoPI(esperar, [cuenta(html, apertura + '\n'), cuenta(html, cierre + '\n')], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 90));
+    const ini = html.indexOf(apertura);
+    const fin = html.indexOf(cierre, ini);
+    return ini >= 0 && fin > ini ? html.slice(ini, fin + cierre.length) : '';
+  });
+  exactoPI(esperar, [cuenta(html, 'PE, Parte B, octavo bloque: inicio'), cuenta(html, 'PE, Parte B, octavo bloque: fin')], [7, 7], 'siete aperturas y siete cierres');
+  const agregado = fragmentos.join('\n');
+  esperar(fragmentos.every((texto) => texto.length > 0), 'los siete fragmentos existen');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida de la letra y y la letra o, sin espacios al final ni emojis');
+  esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b/.test(agregado), 'lo agregado no escribe HTML ni nombra el reloj');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const fuera = declaraciones(sinBloque8PB(scriptPorId('app')));
+  const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
+  esperar(nuevas.includes('formularioMapa') && nuevas.every((nombre) => nombre.endsWith('PB') || nombre === 'formularioMapa'), 'los nombres nuevos son de CD273 o terminan en PB: ' + nuevas.join());
+  esperar(html.indexOf(MARCAS_PB8[1][1]) < html.indexOf('    function el(') && html.indexOf(MARCAS_PB8[5][1]) < html.indexOf('    const MotorGraficos = {') && html.indexOf('      dibujarSemaforo(resultado) {') < html.indexOf(MARCAS_PB8[6][0]), 'cada región en su lugar');
 });
 
 // ---------------------------------------------------------------------------

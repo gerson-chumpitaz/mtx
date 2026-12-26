@@ -18961,3 +18961,54 @@ Los puntos nuevos siguen la numeración y empiezan en el 48.
 
 48. **"No" por defecto en las confirmaciones.** BS.3, BS.11 y EB21 lo piden. CD315 manda usar el diálogo de la Parte A, que es el `confirm` del navegador, y este no permite elegir el botón enfocado, que suele ser "Aceptar". Vale para eliminar una perspectiva y para quitar datos huérfanos.
 49. **Costo de cada tecla en B1.** Cada evento vuelve a calcular el estado de las seis etapas, con las metas y el Control incluidos. No se midió con el máximo de períodos.
+
+### Decisiones del juez al preparar el octavo bloque (CD318 a CD322)
+
+El octavo bloque pone en pantalla la etapa B3, el mapa estratégico: grupos, relaciones de causa y efecto, el dibujo y su lectura en texto. CD217, CD240, CD267, CD273, CD274, CD276, CD300, las reglas EB4 a EB8, EDB7 y las pruebas BS.6 a BS.12 fijan el comportamiento. Estas cinco decisiones fijan lo que faltaba. Las tomó el juez y el estudiante las revisa aquí.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué muestra B3 y en qué orden? | **CD318.** `formularioMapa` muestra, de arriba abajo: el título "Mapa Estratégico"; si no hay perspectivas, "Primero defina sus Perspectivas"; si hay relaciones ocultas, "Hay 1 relación que no se muestra porque un extremo no está en el mapa. Se conserva." o "Hay n relaciones que no se muestran porque un extremo no está en el mapa. Se conservan." [redacción de Mtx]; el lugar de los mensajes; los tres formularios, "Agrupar", "Grupos" y "Causa y efecto"; los botones "Borrar relaciones", "Borrar grupos" y "Borrar todo"; el dibujo, en un contenedor que se desplaza en horizontal; y la lectura en texto, que está siempre: por banda, sus grupos y sus objetivos (o "sin elementos") y la lista numerada de relaciones. Con la lectura vacía no hay dibujo y el texto dice "El mapa está vacío." [redacción de Mtx]. La lectura es la de `armarMapa` con las primeras 70 filas de `resolverFinales` (CD276). |
+| ¿Cómo se crean, cambian y borran los grupos? | **CD319.** "Agrupar" tiene una lista de perspectivas, un campo de nombre y su botón. Valida primero la perspectiva y después el nombre, con `validarEntrada` de `"perspectiva"` y de `"grupo"`; el grupo nuevo toma su identificador de `siguienteId` y guarda el nombre tal como se escribió. "Grupos" tiene una lista de grupos, un campo para el nombre nuevo y los botones "Modificar" y "Borrar". "Modificar" sin grupo avisa "Seleccione un Grupo para poder modificarlo" y valida el nombre contra todos los grupos, incluido el elegido. "Borrar" sin grupo avisa "Seleccione un Grupo para poder borrarlo"; con grupo pide "El Grupo será borrado del Mapa" y, en otra línea, "¿Está seguro de continuar?", y guarda lo que devuelve `calcularDescarte` con `"grupos"` y su identificador. El aviso de nombre repetido lleva el título "GRUPO EXISTENTE". Un rechazo no redibuja la pantalla, así que lo escrito se conserva. |
+| ¿Cómo se crean, quitan y borran las relaciones? | **CD320.** "Causa y efecto" tiene, para cada extremo, una lista con "Objetivo: ..." y "Grupo: ..." tomados de `elementos`, y una lista de puntos que aparece al elegir, con los nombres de CD274 (punto 6) y el 1 por defecto, y el botón "Aplicar". Valida con `validarEntrada` de `"relacion"` y agrega al final. Cada relación de la lectura dice "Causa (punto n) es causa de Efecto (punto m)", tiene "Quitar", que la quita sin preguntar (se rehace en segundos), y muestra sus advertencias: "La causa y el efecto son el mismo elemento." y "Esta relación está repetida." [redacción de Mtx]. "Borrar relaciones", "Borrar grupos" y "Borrar todo" piden su título en la primera línea y su texto literal en la segunda, los de BS.9; si hay relaciones ocultas y la acción las borraría, una tercera línea dice "Incluye 1 relación oculta." o "Incluye n relaciones ocultas." [redacción de Mtx]. Sin nada que borrar no preguntan ni hacen nada. Después de quitar o borrar relaciones se descartan los seguimientos sin perspectiva de los que ya no depende nada (CD264). |
+| ¿Cómo se dibuja el mapa? | **CD321.** `MotorGraficos.dibujarMapa(lectura)` devuelve un SVG sin insertarlo, con las reglas de CD274 (punto 7) y estas medidas: ancho fijo de 800, cajas de 168 por 56, cuatro por fila, 32 entre cajas de una fila y 40 entre filas, para que las flechas se lean. El texto se corta por palabras en hasta tres líneas y termina en "..." si no cabe. El grupo tiene las esquinas redondeadas y el borde discontinuo y dice "Grupo"; el objetivo tiene esquinas rectas y borde continuo y dice "Objetivo". Cada flecha es una línea recta con su punta, del punto elegido de la causa al punto elegido del efecto; si los dos caen en el mismo punto, se dibuja un lazo pequeño hacia fuera de la caja. Las bandas, las cajas y las flechas llevan `data-pb-banda`, `data-pb-caja` (tipo, dos puntos e identificador) y `data-pb-flecha` (posición guardada). |
+| ¿Cómo se organiza el código y qué pruebas anteriores cambian? | **CD322.** Como en CD301 y CD317, cada fragmento nuevo va entre comentarios de apertura y de cierre. Cambia una sola línea existente, la llave que cierra `dibujarSemaforo`, que suma una coma, porque `dibujarMapa` va después, en el orden del diagrama de clases. X.134, que exige `dibujarSemaforo` como último método, se comprueba sin el bloque, y X.271 deja de esperar B3 sin pantalla. X.1 sigue en rojo, ya solo por `armarSerie` y `dibujarGrafico`. |
+
+### Octavo bloque: el mapa estratégico
+
+#### 1. Qué se implementó
+
+La etapa B3 ya tiene pantalla, según CD318 a CD322. El estudiante agrupa dentro de una perspectiva, cambia el nombre de un grupo o lo borra, relaciona una causa con un efecto eligiendo el elemento y su punto de conexión, quita una relación sola y usa "Borrar relaciones", "Borrar grupos" y "Borrar todo". Debajo ve el dibujo y la lectura en texto, que salen de la misma lectura de `armarMapa`. B4 a B6 siguen sin pantalla y la Parte A solo se lee.
+
+El Motor de Gráficos suma `dibujarMapa(lectura)`, que devuelve el SVG sin insertarlo. El código son siete fragmentos nuevos de `index.html`, cada uno entre su comentario de apertura y su cierre, y la única línea existente que cambia es la llave que cierra `dibujarSemaforo`, que suma una coma. La Vista no suma métodos. El texto del estudiante llega a la pantalla y al SVG solo como texto o como valor de un atributo.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **Textos nuevos [redacción de Mtx].** Los títulos "El mapa en texto" y "Relaciones de causa y efecto"; "sin relaciones", cuando hay elementos y ninguna relación a la vista; los rótulos "Perspectiva del grupo", "Nombre del grupo", "Grupo", "Nombre nuevo del grupo", "Causa", "Efecto" y "Punto de conexión"; las opciones sin elegir "Elija una perspectiva", "Elija un grupo" y "Elija un elemento"; y las etiquetas de accesibilidad "Punto de conexión de causa", "Punto de conexión de efecto", "Dibujo del mapa" y "Quitar la relación n".
+- **Lectura en texto.** Cada elemento se escribe con "Grupo: " u "Objetivo: ", como en las listas. Con la lectura vacía, "El mapa está vacío." reemplaza la enumeración de bandas.
+- **Nada que borrar.** Los tres botones actúan solo si quitarían al menos un grupo o una relación.
+- **Puntos de conexión.** Cambiar el elemento de la lista vuelve el punto a 1. Un punto que no existe, que solo puede venir de datos dañados, se dibuja como 1 y la lectura muestra el número guardado.
+- **Maquetación.** Margen lateral de 16, 36 sobre la primera fila de cada banda, 20 bajo la última y 56 de alto para una banda sin elementos. El nombre de la banda va en una línea. El contenedor del dibujo puede recibir el foco del teclado.
+- **Corte del texto.** El SVG se arma sin medir las letras: el ancho se estima por clase de letra, y las mayúsculas cuentan más que las minúsculas.
+- **Sin perspectivas.** `dibujarMapa` devuelve `null` si no hay ninguna banda, y la Vista no lo llama si la lectura está vacía.
+- **Orden de dibujo.** Las flechas se dibujan encima de las bandas y de las cajas.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, en la carpeta del repositorio, con Node 24.18.0 en Windows. Antes de tocar nada la suite daba "403 de 404 comprobaciones correctas." con una sola falla, X.1. Con las once pruebas nuevas escritas y sin código daba "403 de 415", con doce fallas: X.1 y las once nuevas. Con el código y los cambios de pruebas da "414 de 415 comprobaciones correctas.", con una sola falla, X.1, que ahora se debe solo a `armarSerie` y `dibujarGrafico`, y dos corridas seguidas dan una salida idéntica.
+
+Cambiaron estos ayudantes y pruebas existentes. Se agregó `sinBloque8PB` y su línea en `sinPosterioresPB`. El comentario inicial del archivo nombra las pruebas nuevas. X.134 comprueba el orden de los métodos del Motor de Gráficos sobre el texto sin el bloque, y X.271 ya no espera B3 sin pantalla.
+
+También se abrió la aplicación en Microsoft Edge sin ventana, con un perfil temporal, la red bloqueada y datos de prueba: B3 en 1280 y en 390 píxeles de ancho, una banda con 70 objetivos, los lazos, los puntos que aparecen al elegir, el aviso de grupo repetido con lo escrito conservado y los tres diálogos de borrado, cancelándolos. No hubo errores de consola.
+
+Lo que no se comprobó: no se miró en Firefox, con lector de pantalla ni fuera de Windows, y no se recorrió la pantalla solo con el teclado.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos nuevos siguen la numeración y empiezan en el 50.
+
+50. **Flechas que cruzan cajas.** Una flecha recta entre dos bandas puede pasar por encima de otra caja y de su texto. EDB7 no minimiza cruces en v1; la lectura en texto dice lo mismo sin ambigüedad.
+51. **"No" por defecto en el mapa.** BS.7 y BS.9 lo piden y el diálogo `confirm` del navegador no permite elegir el botón enfocado, como en el punto 48.
+52. **Ancho estimado del texto.** Con otra fuente del sistema una línea podría tocar o pasar el borde de la caja. El texto completo sigue en el título y en la lectura.
+53. **Corregir solo las mayúsculas de un grupo.** "Modificar" rechaza el nombre actual sin distinguir mayúsculas (EB5 y CD319), así que "alianzas" no puede pasar a "Alianzas" en un solo paso.
+54. **Foco después de una acción.** Las acciones que cambian el mapa redibujan la pantalla y no reponen el foco del teclado.

@@ -22,6 +22,26 @@
     .pb-fila select { flex: 0 1 13rem; max-width: 100%; margin-left: auto; }
     .pb-marca { color: #7c5e10; font-weight: 600; }
     /* PE, Parte B, séptimo bloque: fin del estilo. */
+    /* PE, Parte B, octavo bloque: inicio del estilo del mapa estratégico (CD318 a CD321). */
+    .pb-grupo-mapa { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; min-width: 0; margin: 0.75rem 0; padding: 0.5rem 0.75rem; border: 1px solid #d9e0e7; border-radius: 6px; }
+    .pb-grupo-mapa legend { font-weight: 600; color: #1f4e79; }
+    .pb-campo-mapa { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; max-width: 100%; font-size: 0.9rem; }
+    .pb-campo-mapa[hidden] { display: none; }
+    .pb-campo-mapa select, .pb-campo-mapa input[type="text"] { width: 17rem; max-width: 100%; font: inherit; }
+    .pb-mensaje { color: #7c5e10; }
+    .pb-mensaje p { margin: 0.25rem 0; }
+    .pb-mapa-dibujo { overflow-x: auto; margin: 0.75rem 0; }
+    .pb-mapa { display: block; }
+    .g-mapa-banda { fill: #f5f7fa; stroke: #9aa5b1; }
+    .g-mapa-titulo { font-size: 13px; font-weight: 600; fill: #1f4e79; }
+    .g-mapa-caja { fill: #fff; stroke: #1f4e79; stroke-width: 1.5; }
+    .g-mapa-marca { font-size: 9px; font-style: italic; fill: #52606d; }
+    .g-mapa-texto { font-size: 11px; fill: #1f2933; }
+    .g-mapa-flecha { fill: none; stroke: #8a3b00; stroke-width: 1.5; }
+    .g-mapa-punta { fill: #8a3b00; }
+    .pb-lectura li { overflow-wrap: anywhere; margin: 0.25rem 0; }
+    .pb-lectura li button { margin-left: 0.5rem; }
+    /* PE, Parte B, octavo bloque: fin del estilo. */
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #f5f7fa; line-height: 1.4; }
     header { background: #fff; border-bottom: 1px solid #d9e0e7; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -3172,6 +3192,135 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return contenedor;
     }
 
+    // PE, Parte B, octavo bloque: inicio de las ayudas del dibujo del mapa (Construction II, octavo bloque; CD321).
+    // Constantes y funciones sueltas de dibujarMapa. No buscan nada en el documento, no guardan nada y no modifican la lectura que reciben.
+
+    // Las medidas de CD321: ancho fijo de 800, cajas de 168 por 56, cuatro por fila, 32 entre cajas de una fila y 40 entre filas. El resto es de la maquetación.
+    const MEDIDAS_MAPA_PB = Object.freeze({ ancho: 800, margen: 16, anchoCaja: 168, altoCaja: 56, porFila: 4, separacion: 32, entreFilas: 40, cabecera: 36, pie: 20, bandaVacia: 56, lazo: 20, punta: 9 });
+
+    // Los puntos de conexión de EDB7, en el sentido de las agujas del reloj: fracción del ancho, fracción del alto y dirección hacia fuera de la caja.
+    const PUNTOS_MAPA_PB = Object.freeze({
+      objetivo: Object.freeze([[0.5, 0, 0, -1], [1, 0, 1, -1], [1, 0.5, 1, 0], [1, 1, 1, 1], [0.5, 1, 0, 1], [0, 1, -1, 1], [0, 0.5, -1, 0], [0, 0, -1, -1]]),
+      grupo: Object.freeze([[0.5, 0, 0, -1], [1, 0.5, 1, 0], [0.5, 1, 0, 1], [0, 0.5, -1, 0]])
+    });
+
+    // Recibe una letra y devuelve su ancho aproximado en píxeles a 11 de tamaño: el SVG se arma sin poder medir el texto, así que se estima por clase de letra.
+    function anchoLetraPB(letra) {
+      if (letra === ' ' || /[ijlIíÍ.,:;!|\']/.test(letra)) return 3.2;
+      if (/[MW@%]/.test(letra)) return 10.2;
+      if (/[mw]/.test(letra)) return 9.2;
+      return letra !== letra.toLowerCase() ? 7.6 : 6;
+    }
+
+    // Recibe un texto, un ancho y un máximo de líneas y lo reparte por palabras. Una palabra más ancha que la línea se parte, y si el texto no cabe la última
+    // línea termina en "..." (CD321).
+    function lineasMapaPB(contenido, ancho, maximo) {
+      const anchoDe = (linea) => Array.from(linea).reduce((suma, letra) => suma + anchoLetraPB(letra), 0);
+      const trozos = [];
+      String(contenido).split(/\s+/).filter((palabra) => palabra !== '').forEach((palabra) => {
+        let letras = Array.from(palabra);
+        while (anchoDe(letras.join('')) > ancho) {
+          let n = 1;
+          while (anchoDe(letras.slice(0, n + 1).join('')) <= ancho) n++;
+          trozos.push(letras.slice(0, n).join(''));
+          letras = letras.slice(n);
+        }
+        trozos.push(letras.join(''));
+      });
+      const lineas = [];
+      trozos.forEach((trozo) => {
+        const ultima = lineas.length - 1;
+        if (ultima >= 0 && anchoDe(lineas[ultima] + ' ' + trozo) <= ancho) lineas[ultima] += ' ' + trozo;
+        else lineas.push(trozo);
+      });
+      if (lineas.length <= maximo) return lineas;
+      let final = lineas[maximo - 1];
+      while (anchoDe(final + '...') > ancho && final.includes(' ')) final = final.slice(0, final.lastIndexOf(' '));
+      while (anchoDe(final + '...') > ancho) final = Array.from(final).slice(0, -1).join('');
+      return lineas.slice(0, maximo - 1).concat([final + '...']);
+    }
+
+    // Recibe la lectura y devuelve { bandas, cajas, alto }: las bandas apiladas en su orden y, en cada una, primero los grupos y luego los objetivos, de cuatro
+    // en cuatro (EDB7, CD321). Una banda sin elementos tiene una altura mínima.
+    function acomodarMapaPB(lectura) {
+      const medidas = MEDIDAS_MAPA_PB;
+      const bandas = [];
+      const cajas = [];
+      let y = 0;
+      listaPE(objetoPE(lectura).bandas).forEach((banda) => {
+        const elementos = listaPE(banda.grupos).map((g) => ({ tipo: 'grupo', id: g.id, texto: g.texto }))
+          .concat(listaPE(banda.objetivos).map((o) => ({ tipo: 'objetivo', id: o.id, texto: o.texto })));
+        const filas = Math.ceil(elementos.length/medidas.porFila);
+        const alto = filas === 0 ? medidas.bandaVacia : medidas.cabecera + filas * medidas.altoCaja + (filas - 1) * medidas.entreFilas + medidas.pie;
+        bandas.push({ id: banda.id, texto: banda.texto, y, alto });
+        elementos.forEach((elemento, i) => cajas.push(Object.assign(elemento, {
+          x: medidas.margen + (i % medidas.porFila) * (medidas.anchoCaja + medidas.separacion),
+          y: y + medidas.cabecera + Math.floor(i/medidas.porFila) * (medidas.altoCaja + medidas.entreFilas)
+        })));
+        y += alto;
+      });
+      return { bandas, cajas, alto: y };
+    }
+
+    // Recibe una banda acomodada y devuelve su fondo y su nombre, en el borde superior izquierdo.
+    function bandaMapaPB(banda) {
+      return svg('g', { 'data-pb-banda': banda.id }, [
+        svg('rect', { x: 0.5, y: banda.y, width: MEDIDAS_MAPA_PB.ancho - 1, height: banda.alto, class: 'g-mapa-banda' }),
+        texto(8, banda.y + 18, lineasMapaPB(banda.texto, 620, 1)[0] || '', 'g-mapa-titulo')
+      ]);
+    }
+
+    // Recibe una caja acomodada y la dibuja con su marca y su texto en hasta tres líneas; el texto completo va en el título. El grupo tiene las esquinas
+    // redondeadas y el borde discontinuo; el objetivo, esquinas rectas y borde continuo (CD321).
+    function cajaMapaPB(caja) {
+      const medidas = MEDIDAS_MAPA_PB;
+      const esGrupo = caja.tipo === 'grupo';
+      const centro = caja.x + medidas.anchoCaja/2;
+      const marco = { x: caja.x, y: caja.y, width: medidas.anchoCaja, height: medidas.altoCaja, class: 'g-mapa-caja' };
+      if (esGrupo) Object.assign(marco, { rx: 12, 'stroke-dasharray': '6 3' });
+      return svg('g', { 'data-pb-caja': caja.tipo + ':' + caja.id }, [
+        svg('title', {}, [String(caja.texto)]),
+        svg('rect', marco),
+        texto(centro, caja.y + 11, esGrupo ? 'Grupo' : 'Objetivo', 'g-mapa-marca', { 'text-anchor': 'middle', 'data-pb-tipo': caja.tipo })
+      ].concat(lineasMapaPB(caja.texto, medidas.anchoCaja - 14, 3).map((linea, i) => texto(centro, caja.y + 24 + i * 13, linea, 'g-mapa-texto', { 'text-anchor': 'middle' }))));
+    }
+
+    // Recibe una caja y el número de un punto y devuelve { x, y, dx, dy }: dónde está y hacia dónde queda fuera. Un punto que no existe vale 1.
+    function puntoMapaPB(caja, punto) {
+      const puntos = PUNTOS_MAPA_PB[caja.tipo];
+      const [fraccionX, fraccionY, dx, dy] = puntos[punto - 1] || puntos[0];
+      const largo = Math.hypot(dx, dy);
+      return { x: caja.x + fraccionX * MEDIDAS_MAPA_PB.anchoCaja, y: caja.y + fraccionY * MEDIDAS_MAPA_PB.altoCaja, dx: dx/largo, dy: dy/largo };
+    }
+
+    // Recibe la posición guardada de una relación y los dos puntos y devuelve su flecha: una recta de la causa al efecto o, si los dos caen en el mismo punto,
+    // un lazo pequeño hacia fuera de la caja; en los dos casos la punta está en el efecto (CD321).
+    function flechaMapaPB(posicion, desde, hasta) {
+      const redondo = (valor) => redondear(valor, 2);
+      const lazo = desde.x === hasta.x && desde.y === hasta.y;
+      let trazo;
+      let rumbo;
+      if (lazo) {
+        const largo = MEDIDAS_MAPA_PB.lazo;
+        const ida = [redondo(desde.x + (desde.dx - desde.dy) * largo), redondo(desde.y + (desde.dy + desde.dx) * largo)];
+        const vuelta = [redondo(desde.x + (desde.dx + desde.dy) * largo), redondo(desde.y + (desde.dy - desde.dx) * largo)];
+        trazo = svg('path', { d: 'M ' + desde.x + ' ' + desde.y + ' C ' + ida.join(' ') + ' ' + vuelta.join(' ') + ' ' + hasta.x + ' ' + hasta.y, class: 'g-mapa-flecha' });
+        rumbo = [hasta.x - vuelta[0], hasta.y - vuelta[1]];
+      } else {
+        trazo = svg('line', { x1: desde.x, y1: desde.y, x2: hasta.x, y2: hasta.y, class: 'g-mapa-flecha' });
+        rumbo = [hasta.x - desde.x, hasta.y - desde.y];
+      }
+      const norma = Math.hypot(rumbo[0], rumbo[1]);
+      const ux = rumbo[0]/norma;
+      const uy = rumbo[1]/norma;
+      const punta = MEDIDAS_MAPA_PB.punta;
+      const baseX = hasta.x - ux * punta;
+      const baseY = hasta.y - uy * punta;
+      const vertices = [[hasta.x, hasta.y], [baseX - uy * punta * 0.5, baseY + ux * punta * 0.5], [baseX + uy * punta * 0.5, baseY - ux * punta * 0.5]];
+      return svg('g', { 'data-pb-flecha': posicion }, [trazo, svg('polygon', { points: vertices.map(([x, y]) => redondo(x) + ',' + redondo(y)).join(' '), class: 'g-mapa-punta' })]);
+    }
+    // PE, Parte B, octavo bloque: fin de las ayudas del dibujo del mapa.
+
     const MotorGraficos = {
       dibujarBCG(resultado) {
         const contenedor = contenedorGrafico('BCG');
@@ -3601,7 +3750,25 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           width: 400, height: 64, viewBox: '0 0 400 64', class: 'semaforo', role: 'img',
           'aria-label': 'Semáforo, ' + (COLORES.indexOf(resultado.color) !== -1 ? resultado.color + ', ' : '') + 'marcador en ' + dosDecimales(marcador)
         }, nodos));
-      }
+      },
+      // PE, Parte B, octavo bloque: inicio de dibujarMapa (CD321 y CD322).
+      // PE. lectura: lo que devuelve armarMapa. Devuelve el SVG del mapa sin insertarlo, o null si no hay ninguna banda. No modifica la lectura (CD267, CD321).
+      dibujarMapa(lectura) {
+        const plano = acomodarMapaPB(lectura);
+        if (plano.bandas.length === 0) return null;
+        const porClave = new Map(plano.cajas.map((caja) => [caja.tipo + ':' + caja.id, caja]));
+        const flechas = [];
+        listaPE(objetoPE(lectura).relaciones).forEach((relacion) => {
+          const causa = porClave.get(relacion.causa.tipo + ':' + relacion.causa.id);
+          const efecto = porClave.get(relacion.efecto.tipo + ':' + relacion.efecto.id);
+          if (causa === undefined || efecto === undefined) return;
+          flechas.push(flechaMapaPB(relacion.posicion, puntoMapaPB(causa, relacion.causa.punto), puntoMapaPB(efecto, relacion.efecto.punto)));
+        });
+        const ancho = MEDIDAS_MAPA_PB.ancho;
+        return svg('svg', { width: ancho, height: plano.alto, viewBox: '0 0 ' + ancho + ' ' + plano.alto, class: 'pb-mapa', role: 'img' },
+          [svg('title', {}, ['Mapa Estratégico'])].concat(plano.bandas.map(bandaMapaPB), plano.cajas.map(cajaMapaPB), flechas));
+      },
+      // PE, Parte B, octavo bloque: fin de dibujarMapa.
     };
 
     // ---------------------------------------------------------------------------
@@ -5305,6 +5472,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (activa === 1) cuerpo = formularioPerspectivas(datos);
       else if (activa === 2) cuerpo = hojaObjetivosBSC(datos, resolverFinalesPB(datos));
       else cuerpo = el('p', { clase: 'pendiente', texto: TEXTO_ETAPA_SIN_PANTALLA_PE });
+      // PE, Parte B, octavo bloque: inicio de la pantalla del mapa (CD318).
+      if (activa === 3) cuerpo = formularioMapa(datos, lecturaMapaPB(datos));
+      // PE, Parte B, octavo bloque: fin de la pantalla del mapa.
       return [recorridoPB(estadoEtapasPB({ datos: { PE: datos } }), activa), el('div', { clase: 'etapa-pe-cuerpo', 'data-pb-activa': activa }, [cuerpo])];
     }
 
@@ -5446,6 +5616,296 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       else if (accion === 'quitarHuerfanosPB') quitarHuerfanosPB();
     }
     // PE, Parte B, séptimo bloque: fin de la Vista de las pestañas, las perspectivas y los objetivos del BSC.
+
+    // PE, Parte B, octavo bloque: inicio de la Vista del mapa estratégico (Construction II, octavo bloque; CD318 a CD320).
+    // La etapa B3: grupos, relaciones de causa y efecto, el dibujo y su lectura en texto. Como en las pantallas anteriores de la Parte B, lo que escribe el
+    // estudiante llega al DOM solo como texto o como valor de un atributo, todo atributo empieza por data-pb- (salvo data-accion) y la Parte A solo se lee.
+
+    // Los textos de B3. Los del libro van tal cual, con sus erratas (BS.7 y BS.9); los demás son redacción de Mtx.
+    const TEXTOS_MAPA_PB = Object.freeze({
+      titulo: 'Mapa Estratégico',
+      grupoExistente: 'GRUPO EXISTENTE',
+      elijaModificar: 'Seleccione un Grupo para poder modificarlo',
+      elijaBorrar: 'Seleccione un Grupo para poder borrarlo',
+      confirmarGrupo: 'El Grupo será borrado del Mapa\n¿Está seguro de continuar?',
+      relaciones: 'BORRAR RELACIONES\nLAS RELACIONES CAUSALES SERÁN BORRADOS Y NO PODRAN SER RECUPERADAS, ¿DESEA CONTINUAR?',
+      grupos: 'BORRAR GRUPOS\nLOS GRUPOS SERÁN BORRADOS Y NO PODRAN SER RECUPERADOS, ¿DESEA CONTINUAR?',
+      mapa: 'BORRAR TODO\nTODOS LOS ELEMENTOS DEL MAPA SERÁN BORRADOS Y NO PODRAN SER RECUPERADOS, ¿DESEA CONTINUAR?',
+      mapaVacio: 'El mapa está vacío.',
+      sinElementos: 'sin elementos',
+      sinRelaciones: 'sin relaciones',
+      mismoElemento: 'La causa y el efecto son el mismo elemento.',
+      relacionRepetida: 'Esta relación está repetida.'
+    });
+
+    // Los nombres de los puntos de conexión de un objetivo y de un grupo, en el orden de EDB7 (CD274, punto 6).
+    const NOMBRES_PUNTOS_PB = Object.freeze({
+      objetivo: Object.freeze(['Arriba', 'Esquina superior derecha', 'Derecha', 'Esquina inferior derecha', 'Abajo', 'Esquina inferior izquierda', 'Izquierda', 'Esquina superior izquierda']),
+      grupo: Object.freeze(['Arriba', 'Derecha', 'Abajo', 'Izquierda'])
+    });
+
+    // Recibe datos.PE y devuelve la lectura del mapa: armarMapa con las primeras 70 filas de resolverFinales (CD276, CD318).
+    function lecturaMapaPB(datos) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      return MotorCalculo.armarMapa(resolverFinalesPB(datos).filas.slice(0, MAXIMO_FINALES_PB), parteB.perspectivas, parteB.grupos, parteB.relaciones);
+    }
+
+    // Recibe cuántas relaciones están ocultas y devuelve la nota de la pantalla (CD318).
+    function notaOcultasPB(cantidad) {
+      if (cantidad === 1) return 'Hay 1 relación que no se muestra porque un extremo no está en el mapa. Se conserva.';
+      return 'Hay ' + cantidad + ' relaciones que no se muestran porque un extremo no está en el mapa. Se conservan.';
+    }
+
+    // Recibe cuántas relaciones ocultas se borrarían y devuelve la tercera línea de la confirmación, o nada si no hay ninguna (CD320).
+    function lineaOcultasPB(cantidad) {
+      if (cantidad === 0) return '';
+      return cantidad === 1 ? '\nIncluye 1 relación oculta.' : '\nIncluye ' + cantidad + ' relaciones ocultas.';
+    }
+
+    // Recibe 'objetivo' o 'grupo' y un texto y devuelve cómo se escribe el elemento en las listas y en la lectura.
+    function elementoMapaPB(tipo, texto) {
+      return (tipo === 'grupo' ? 'Grupo: ' : 'Objetivo: ') + texto;
+    }
+
+    // Recibe el rótulo visible y un control y devuelve el control dentro de su etiqueta.
+    function campoMapaPB(rotulo, control, atributos) {
+      return el('label', Object.assign({ clase: 'pb-campo-mapa' }, atributos || {}), [el('span', { texto: rotulo }), control]);
+    }
+
+    // Recibe los atributos de una lista, el texto de "sin elegir" y las opciones como [valor, texto] y devuelve la lista.
+    function listaMapaPB(atributos, sinElegir, opciones) {
+      return el('select', atributos, [['', sinElegir]].concat(opciones).map(([value, texto]) => el('option', { value, texto })));
+    }
+
+    // Recibe 'causa' o 'efecto' y los elementos de la lectura y devuelve la lista del extremo y la de su punto, que está oculta hasta elegir (CD320).
+    function camposExtremoPB(lado, rotulo, elementos) {
+      const opciones = elementos.objetivos.map((o) => ['objetivo:' + o.id, elementoMapaPB('objetivo', o.texto)])
+        .concat(elementos.grupos.map((g) => ['grupo:' + g.id, elementoMapaPB('grupo', g.texto)]));
+      const lista = listaMapaPB({ ['data-pb-' + lado]: true, 'aria-label': rotulo }, 'Elija un elemento', opciones);
+      const punto = el('select', { 'data-pb-punto': lado, 'aria-label': 'Punto de conexión de ' + rotulo.toLowerCase() });
+      const lugar = campoMapaPB('Punto de conexión', punto, { 'data-pb-lugar': lado });
+      lugar.hidden = true;
+      return [campoMapaPB(rotulo, lista), lugar];
+    }
+
+    // Recibe datos.PE y la lectura y devuelve los tres formularios: "Agrupar", "Grupos" y "Causa y efecto" (CD319, CD320).
+    function formulariosMapaPB(datos, lectura) {
+      const perspectivas = listaPE(objetoPE(objetoPE(datos).parteB).perspectivas).map((valor, i) => {
+        const perspectiva = objetoPE(valor);
+        return [perspectiva.id, (i + 1) + '. ' + (tieneDescripcion(perspectiva.texto) ? perspectiva.texto : '<Perspectiva ' + (i + 1) + '>')];
+      });
+      const boton = (accion, texto) => el('button', { type: 'button', 'data-accion': accion, texto });
+      const nombre = (atributo, rotulo) => campoMapaPB(rotulo, el('input', { type: 'text', autocomplete: 'off', [atributo]: 'nombre', 'aria-label': rotulo }));
+      const conjunto = (leyenda, hijos) => el('fieldset', { clase: 'pb-grupo-mapa' }, [el('legend', { texto: leyenda })].concat(hijos));
+      return [
+        conjunto('Agrupar', [
+          campoMapaPB('Perspectiva del grupo', listaMapaPB({ 'data-pb-agrupar': 'perspectiva', 'aria-label': 'Perspectiva del grupo' }, 'Elija una perspectiva', perspectivas)),
+          nombre('data-pb-agrupar', 'Nombre del grupo'),
+          boton('agruparPB', 'Agrupar')
+        ]),
+        conjunto('Grupos', [
+          campoMapaPB('Grupo', listaMapaPB({ 'data-pb-grupos': 'grupo', 'aria-label': 'Grupo' }, 'Elija un grupo', lectura.elementos.grupos.map((g) => [g.id, g.texto]))),
+          nombre('data-pb-grupos', 'Nombre nuevo del grupo'),
+          boton('modificarGrupoPB', 'Modificar'),
+          boton('borrarGrupoPB', 'Borrar')
+        ]),
+        conjunto('Causa y efecto', camposExtremoPB('causa', 'Causa', lectura.elementos)
+          .concat(camposExtremoPB('efecto', 'Efecto', lectura.elementos), [boton('aplicarRelacionPB', 'Aplicar')]))
+      ];
+    }
+
+    // Recibe la lectura y la parteB y devuelve la lectura en texto: por banda, sus grupos y sus objetivos, y la lista numerada de relaciones, cada una con
+    // "Quitar" y sus advertencias (CD318, CD320, EB7, BS.10).
+    function textoMapaPB(lectura, parteB) {
+      const partes = [el('h4', { texto: 'El mapa en texto' })];
+      if (lectura.vacio) {
+        partes.push(el('p', { texto: TEXTOS_MAPA_PB.mapaVacio }));
+      } else {
+        lectura.bandas.forEach((banda) => {
+          const renglones = banda.grupos.map((g) => elementoMapaPB('grupo', g.texto)).concat(banda.objetivos.map((o) => elementoMapaPB('objetivo', o.texto)));
+          partes.push(el('div', { 'data-pb-lectura-banda': banda.id }, [
+            el('h5', { texto: banda.texto }),
+            renglones.length === 0 ? el('p', { texto: TEXTOS_MAPA_PB.sinElementos }) : el('ul', {}, renglones.map((texto) => el('li', { texto })))
+          ]));
+        });
+        const avisos = Validador.listarAdvertencias('mapa', parteB).advertencias;
+        partes.push(el('h5', { texto: 'Relaciones de causa y efecto' }));
+        partes.push(lectura.relaciones.length === 0 ? el('p', { texto: TEXTOS_MAPA_PB.sinRelaciones }) : el('ol', {}, lectura.relaciones.map((relacion) => {
+          const frase = relacion.causa.texto + ' (punto ' + relacion.causa.punto + ') es causa de ' + relacion.efecto.texto + ' (punto ' + relacion.efecto.punto + ')';
+          return el('li', { 'data-pb-relacion': relacion.posicion }, [
+            el('span', { 'data-pb-frase': true, texto: frase }),
+            el('button', { type: 'button', 'data-accion': 'quitarRelacionPB', 'data-pb-posicion': relacion.posicion, 'aria-label': 'Quitar la relación ' + relacion.numero, texto: 'Quitar' })
+          ].concat(avisos.filter((aviso) => aviso.indice === relacion.posicion).map((aviso) => el('p', { clase: 'pe-aviso', 'data-nivel': aviso.nivel, texto: TEXTOS_MAPA_PB[aviso.codigo] }))));
+        })));
+      }
+      return el('div', { clase: 'pb-lectura', 'data-pb-lectura': true }, partes);
+    }
+
+    // B3. Recibe datos.PE y la lectura del mapa y devuelve la pantalla: el título, las notas, el lugar de los mensajes, los tres formularios, los botones de
+    // borrar, el dibujo (si la lectura no está vacía) y la lectura en texto, que está siempre (CD318).
+    function formularioMapa(datos, lectura) {
+      const parteB = objetoPE(objetoPE(datos).parteB);
+      const partes = [el('h3', { texto: TEXTOS_MAPA_PB.titulo })];
+      if (listaPE(parteB.perspectivas).length === 0) partes.push(el('p', { clase: 'pendiente', texto: MENSAJES_PB.sinPerspectivas }));
+      if (lectura.ocultas.length > 0) partes.push(el('p', { clase: 'aviso', 'data-pb-ocultas': true, texto: notaOcultasPB(lectura.ocultas.length) }));
+      partes.push(el('div', { clase: 'pb-mensaje', role: 'alert', 'data-pb-mensaje': true }));
+      partes.push(...formulariosMapaPB(datos, lectura));
+      partes.push(el('div', { clase: 'pe-acciones' }, [['borrarRelacionesPB', 'Borrar relaciones'], ['borrarGruposPB', 'Borrar grupos'], ['borrarMapaPB', 'Borrar todo']]
+        .map(([accion, texto]) => el('button', { type: 'button', 'data-accion': accion, texto }))));
+      if (!lectura.vacio) partes.push(el('div', { clase: 'pb-mapa-dibujo', 'data-pb-dibujo': true, role: 'group', 'aria-label': 'Dibujo del mapa', tabindex: '0' }, [MotorGraficos.dibujarMapa(lectura)]));
+      partes.push(textoMapaPB(lectura, parteB));
+      return el('div', { clase: 'pe-pantalla', 'data-pb-pantalla': 'mapa' }, partes);
+    }
+
+    // Recibe un atributo de B3 y, si hace falta, su valor, y devuelve el primer control de la sección de PE que los tiene, o undefined.
+    function controlMapaPB(atributo, valor) {
+      return Array.from(seccionDe('PE').querySelectorAll('[' + atributo + ']')).find((nodo) => valor === undefined || nodo.getAttribute(atributo) === valor);
+    }
+
+    // Como controlMapaPB, pero devuelve lo escrito o elegido en el control, o un texto vacío.
+    function valorMapaPB(atributo, valor) {
+      const control = controlMapaPB(atributo, valor);
+      return control && control.value ? control.value : '';
+    }
+
+    // Muestra un mensaje, con su título si lo tiene, en su lugar de B3 sin redibujar la pantalla, así que lo escrito se conserva (CD319).
+    function mostrarMensajeMapaPB(titulo, mensaje) {
+      const lugar = controlMapaPB('data-pb-mensaje');
+      if (!lugar) return;
+      const partes = [];
+      if (titulo) partes.push(el('strong', { texto: titulo }));
+      if (mensaje) partes.push(el('p', { texto: mensaje }));
+      lugar.replaceChildren(...partes);
+    }
+
+    // Recibe el nombre escrito de un grupo y la parteB. Devuelve true si el Validador lo acepta; si no, muestra su aviso y devuelve false (CD319).
+    function nombreGrupoValidoPB(nombre, parteB) {
+      const respuesta = Validador.validarEntrada('grupo', nombre, parteB);
+      if (respuesta.valido) return true;
+      mostrarMensajeMapaPB(respuesta.mensaje === MENSAJES_PB.ingreseGrupo ? '' : TEXTOS_MAPA_PB.grupoExistente, respuesta.mensaje);
+      return false;
+    }
+
+    // "Agrupar": valida primero la perspectiva y después el nombre y crea el grupo con el identificador de siguienteId y el nombre tal como se escribió (CD319).
+    function agruparPB() {
+      const parteB = estado.datos.PE.parteB;
+      const elegida = valorMapaPB('data-pb-agrupar', 'perspectiva');
+      const perspectiva = elegida === '' ? null : Number(elegida);
+      const respuesta = Validador.validarEntrada('perspectiva', perspectiva, parteB);
+      if (!respuesta.valido) {
+        mostrarMensajeMapaPB('', respuesta.mensaje);
+        return;
+      }
+      const nombre = valorMapaPB('data-pb-agrupar', 'nombre');
+      if (!nombreGrupoValidoPB(nombre, parteB)) return;
+      const tomado = tomarId(parteB.siguienteId);
+      if (tomado === null) return;
+      guardarParteBPB(Object.assign({}, parteB, { siguienteId: tomado.siguienteId, grupos: parteB.grupos.concat([{ id: tomado.id, texto: nombre, perspectiva }]) }));
+      redibujarPB();
+    }
+
+    // "Modificar": cambia solo el nombre del grupo elegido, que no puede ser uno que ya existe, incluido el suyo (CD319, BS.7).
+    function modificarGrupoPB() {
+      const parteB = estado.datos.PE.parteB;
+      const elegido = buscarPorIdPB(parteB.grupos, Number(valorMapaPB('data-pb-grupos', 'grupo')));
+      if (elegido === null) {
+        mostrarMensajeMapaPB('', TEXTOS_MAPA_PB.elijaModificar);
+        return;
+      }
+      const nombre = valorMapaPB('data-pb-grupos', 'nombre');
+      if (!nombreGrupoValidoPB(nombre, parteB)) return;
+      guardarParteBPB(Object.assign({}, parteB, { grupos: parteB.grupos.map((grupo) => (grupo === elegido ? Object.assign({}, grupo, { texto: nombre }) : grupo)) }));
+      redibujarPB();
+    }
+
+    // "Borrar" un grupo: pide confirmación y guarda lo que devuelve calcularDescarte, que quita también las relaciones que lo tocan (CD319, BS.7).
+    function borrarGrupoPB() {
+      const parteB = estado.datos.PE.parteB;
+      const elegido = buscarPorIdPB(parteB.grupos, Number(valorMapaPB('data-pb-grupos', 'grupo')));
+      if (elegido === null) {
+        mostrarMensajeMapaPB('', TEXTOS_MAPA_PB.elijaBorrar);
+        return;
+      }
+      const descarte = MotorCalculo.calcularDescarte(parteB, { tipo: 'grupos', id: elegido.id });
+      if (descarte.estado === null || !confirmarAccion(TEXTOS_MAPA_PB.confirmarGrupo)) return;
+      guardarParteBPB(descarte.estado);
+      redibujarPB();
+    }
+
+    // Recibe 'causa' o 'efecto' y devuelve el extremo elegido como { tipo, id, punto }, o null si no se eligió.
+    function extremoElegidoPB(lado) {
+      const elegido = valorMapaPB('data-pb-' + lado);
+      if (elegido === '') return null;
+      const [tipo, id] = elegido.split(':');
+      return { tipo, id: Number(id), punto: Number(valorMapaPB('data-pb-punto', lado) || 1) };
+    }
+
+    // "Aplicar": valida la causa y el efecto y agrega la relación al final (CD320, BS.8).
+    function aplicarRelacionPB() {
+      const parteB = estado.datos.PE.parteB;
+      const relacion = { causa: extremoElegidoPB('causa'), efecto: extremoElegidoPB('efecto') };
+      const respuesta = Validador.validarEntrada('relacion', relacion, parteB);
+      if (!respuesta.valido) {
+        mostrarMensajeMapaPB('', respuesta.mensaje);
+        return;
+      }
+      guardarParteBPB(Object.assign({}, parteB, { relaciones: parteB.relaciones.concat([relacion]) }));
+      redibujarPB();
+    }
+
+    // Recibe la posición guardada de una relación y la quita sin preguntar; descarta el seguimiento sin perspectiva del que ya no depende nada (CD320, CD264).
+    function quitarRelacionPB(posicion) {
+      const parteB = estado.datos.PE.parteB;
+      if (!Number.isInteger(posicion) || posicion < 0 || posicion >= parteB.relaciones.length) return;
+      const cambiada = Object.assign({}, parteB, { relaciones: parteB.relaciones.filter((relacion, i) => i !== posicion) });
+      descartarSeguimientosPB(cambiada);
+      guardarParteBPB(cambiada);
+      redibujarPB();
+    }
+
+    // "Borrar relaciones", "Borrar grupos" y "Borrar todo". tipo: 'relaciones', 'grupos' o 'mapa'. Sin nada que borrar no pregunta. La confirmación lleva el
+    // título, el texto del libro y, si se borrarían relaciones ocultas, cuántas son (CD320, BS.9).
+    function borrarDelMapaPB(tipo) {
+      const parteB = estado.datos.PE.parteB;
+      let nueva;
+      if (tipo === 'relaciones') {
+        nueva = Object.assign({}, parteB, { relaciones: [] });
+        descartarSeguimientosPB(nueva);
+      } else {
+        nueva = MotorCalculo.calcularDescarte(parteB, { tipo }).estado;
+      }
+      if (nueva.grupos.length === parteB.grupos.length && nueva.relaciones.length === parteB.relaciones.length) return;
+      const ocultas = lecturaMapaPB(estado.datos.PE).ocultas.filter((oculta) => tipo !== 'grupos' || tocaRelacionPB(oculta, 'grupo', null));
+      if (!confirmarAccion(TEXTOS_MAPA_PB[tipo] + lineaOcultasPB(ocultas.length))) return;
+      guardarParteBPB(nueva);
+      redibujarPB();
+    }
+
+    // Recibe la lista de la causa o la del efecto y muestra sus puntos de conexión, con el 1 elegido, o los esconde si no hay elección (CD320, CD274).
+    function elegirExtremoPB(lista) {
+      const lado = lista.dataset.pbCausa !== undefined ? 'causa' : 'efecto';
+      const punto = controlMapaPB('data-pb-punto', lado);
+      const lugar = controlMapaPB('data-pb-lugar', lado);
+      if (!punto || !lugar) return;
+      const nombres = NOMBRES_PUNTOS_PB[lista.value.split(':')[0]];
+      punto.replaceChildren(...(nombres || []).map((nombre, i) => el('option', { value: i + 1, selected: i === 0, texto: (i + 1) + ' ' + nombre })));
+      punto.value = '1';
+      lugar.hidden = !nombres;
+    }
+
+    // Recibe la acción de un botón del mapa y sus atributos y la ejecuta, sin el mensaje anterior. Una acción desconocida no hace nada.
+    function ejecutarAccionMapaPB(accion, datos) {
+      mostrarMensajeMapaPB('', '');
+      if (accion === 'agruparPB') agruparPB();
+      else if (accion === 'modificarGrupoPB') modificarGrupoPB();
+      else if (accion === 'borrarGrupoPB') borrarGrupoPB();
+      else if (accion === 'aplicarRelacionPB') aplicarRelacionPB();
+      else if (accion === 'quitarRelacionPB') quitarRelacionPB(Number(datos.pbPosicion));
+      else if (accion === 'borrarRelacionesPB') borrarDelMapaPB('relaciones');
+      else if (accion === 'borrarGruposPB') borrarDelMapaPB('grupos');
+      else if (accion === 'borrarMapaPB') borrarDelMapaPB('mapa');
+    }
+    // PE, Parte B, octavo bloque: fin de la Vista del mapa estratégico.
 
     function el(etiqueta, propiedades, hijos) {
       const nodo = document.createElement(etiqueta);
@@ -11176,6 +11636,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             return;
           }
           // PE, Parte B, séptimo bloque: fin de los campos de la Parte B.
+          // PE, Parte B, octavo bloque: inicio de las listas de causa y efecto (CD320).
+          if (objetivo.dataset.pbCausa !== undefined || objetivo.dataset.pbEfecto !== undefined) {
+            if (evento.type === 'change') elegirExtremoPB(objetivo);
+            return;
+          }
+          // PE, Parte B, octavo bloque: fin de las listas de causa y efecto.
           if (evento.type === 'change' && objetivo.dataset.fichaLista) {
             elegirFichaPI(objetivo.dataset.fichaLista, objetivo.value);
             return;
@@ -11287,6 +11753,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             ejecutarAccionPB(boton.dataset.accion, boton.dataset);
             break;
           // PE, Parte B, séptimo bloque: fin de las acciones de la Parte B.
+          // PE, Parte B, octavo bloque: inicio de las acciones del mapa (CD319 y CD320).
+          case 'agruparPB':
+          case 'modificarGrupoPB':
+          case 'borrarGrupoPB':
+          case 'aplicarRelacionPB':
+          case 'quitarRelacionPB':
+          case 'borrarRelacionesPB':
+          case 'borrarGruposPB':
+          case 'borrarMapaPB':
+            ejecutarAccionMapaPB(boton.dataset.accion, boton.dataset);
+            break;
+          // PE, Parte B, octavo bloque: fin de las acciones del mapa.
           case 'navegar':
             mostrarMatriz(boton.dataset.matriz);
             break;
