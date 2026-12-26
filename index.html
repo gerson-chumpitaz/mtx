@@ -111,6 +111,19 @@
       .pb-tabla-control thead [data-pb-columna="perspectiva"], .pb-tabla-control thead [data-pb-columna="objetivo"] { z-index: 3; }
     }
     /* PE, Parte B, undécimo bloque: fin del estilo. */
+    /* PE, Parte B, decimotercer bloque: inicio del estilo del gráfico (CD358 a CD363). */
+    svg.pb-grafico[role="img"] { display: block; max-width: none; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; letter-spacing: normal; }
+    .pb-grafico text { fill: #1f2933; }
+    .pb-grafico .g-grafico-rejilla { stroke: #d9e0e7; stroke-width: 1; }
+    .pb-grafico .g-grafico-cero { stroke: #52606d; stroke-width: 1; }
+    .pb-grafico rect.g-grafico-meta, .pb-grafico rect.g-grafico-leyenda-meta { fill: transparent; stroke: #2e8b57; stroke-width: 1.5; stroke-dasharray: 4 2; }
+    .pb-grafico circle.g-grafico-meta, .pb-grafico circle.g-grafico-leyenda-meta { fill: #fff; stroke: #2e8b57; stroke-width: 2; }
+    .pb-grafico .g-grafico-resultado { stroke: #1f2933; stroke-width: 1; }
+    .pb-grafico .g-grafico-sincolor { fill: #9aa5b1; }
+    .pb-grafico .g-grafico-linea-meta, .pb-grafico .g-grafico-leyenda-linea-meta { fill: none; stroke: #2e8b57; stroke-width: 2; stroke-dasharray: 6 4; }
+    .pb-grafico .g-grafico-linea-resultado, .pb-grafico .g-grafico-leyenda-linea-resultado { fill: none; stroke: #1f2933; stroke-width: 1.5; }
+    .pb-grafico .g-grafico-leyenda-resultado { fill: #52606d; stroke: #1f2933; stroke-width: 1; }
+    /* PE, Parte B, decimotercer bloque: fin del estilo. */
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #f5f7fa; line-height: 1.4; }
     header { background: #fff; border-bottom: 1px solid #d9e0e7; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -3175,6 +3188,33 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       },
       // PE, Parte B, sexto bloque: fin de armarControl, calcularColorMeta y textoPeligro.
 
+      // PE, Parte B, decimotercer bloque: inicio de armarSerie (CD356 y CD357).
+      // PE. par: { tipo, periodos }, cada período como [meta, precaucion, ideal, resultado, fecha]. desde y hasta son números de período: lo que no es un entero
+      // entre 1 y la cantidad de períodos vale como null, y entonces desde es 1 y hasta el último. Devuelve un ResultadoSerie: { vacia, motivo, rango, filas }
+      // (CD356), con una fila { periodo, fecha, etiqueta, meta, resultado, color, nombreColor } por período del rango (CD357). El color sale de calcularColorMeta
+      // con lo guardado hoy. No modifica nada.
+      armarSerie(par, desde, hasta) {
+        const origen = objetoPE(par);
+        const periodos = listaPE(origen.periodos);
+        const total = periodos.length;
+        if (total === 0) return { vacia: true, motivo: 'sinPeriodos', rango: { minimo: null, maximo: null, desde: null, hasta: null }, filas: [] };
+        const elegido = (numero, porDefecto) => (Number.isInteger(numero) && numero >= 1 && numero <= total ? numero : porDefecto);
+        const rango = { minimo: 1, maximo: total, desde: elegido(desde, 1), hasta: elegido(hasta, total) };
+        if (rango.desde > rango.hasta) return { vacia: true, motivo: 'desdeMayor', rango, filas: [] };
+        const filas = periodos.slice(rango.desde - 1, rango.hasta).map((periodo, k) => {
+          const [meta, precaucion, ideal, resultado, guardada] = listaPE(periodo);
+          const numero = rango.desde + k;
+          const fecha = tieneDescripcion(guardada) ? guardada : null;
+          const color = MotorCalculo.calcularColorMeta(origen.tipo, precaucion, meta, ideal, resultado).color;
+          return {
+            periodo: numero, fecha, etiqueta: fecha === null ? 'Período ' + numero : fechaPantallaPB(fecha),
+            meta: numeroCeldaPB(meta), resultado: numeroCeldaPB(resultado), color, nombreColor: color === null ? null : NOMBRES_COLOR_PB[color]
+          };
+        });
+        return { vacia: false, motivo: null, rango, filas };
+      },
+      // PE, Parte B, decimotercer bloque: fin de armarSerie.
+
       // PE, Parte B, cuarto bloque: inicio de calcularDescarte (CD305).
       // PE. estado: la parteB. accion: { tipo } y, según el tipo, id, ids o posicion. Devuelve un ResultadoDescarte: { estado, cuentas } (CD305), con estado
       // null si la acción no tiene efecto posible. La Vista confirma con las cuentas y guarda el estado. No modifica nada.
@@ -3389,6 +3429,129 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return svg('g', { 'data-pb-flecha': posicion }, [trazo, svg('polygon', { points: vertices.map(([x, y]) => redondo(x) + ',' + redondo(y)).join(' '), class: 'g-mapa-punta' })]);
     }
     // PE, Parte B, octavo bloque: fin de las ayudas del dibujo del mapa.
+
+    // PE, Parte B, decimotercer bloque: inicio de las ayudas del gráfico (Construction II, decimotercer bloque; CD359 a CD363).
+    // Constantes y funciones sueltas de dibujarGrafico. No buscan nada en el documento, no leen el reloj y no modifican la serie que reciben.
+
+    // Las medidas del dibujo, que fija este bloque (CD290): 220 de alto para el trazado, con la leyenda arriba y los rótulos abajo. Hasta 12 períodos, cada uno
+    // ocupa 80 de ancho; desde el 13, son 960 más 14 por cada período de más, para que el ancho crezca siempre y los rótulos no se junten (CD363).
+    const MEDIDAS_GRAFICO_PB = Object.freeze({
+      arriba: 36, alto: 220, abajo: 34, derecha: 44, anchoMinimo: 320, porPeriodo: 80, rotulos: 12, desdeTrece: 960, porPeriodoDeMas: 14,
+      barra: 24, separacion: 2, minimo: 2, radio: 5, lado: 7
+    });
+
+    // Los pasos de la escala, 1, 2, 2.5, 5 y 10, cada uno como entero y corrimiento de la potencia de diez (CD359).
+    const PASOS_GRAFICO_PB = Object.freeze([[1, 0], [2, 0], [25, -1], [5, 0], [1, 1]]);
+
+    // Recibe los valores de meta y de resultado y devuelve { primero, ultimo, entero, exponente, paso }: las marcas del eje son k * paso, con k de primero a
+    // ultimo y paso = entero por diez elevado a exponente. Siempre incluye el cero, y sin ningún valor distinto de cero va de 0 a 1 (CD359). Las posiciones se
+    // miden en pasos, de modo que dos valores enormes de signo contrario no desbordan.
+    function escalaGraficoPB(valores) {
+      const menor = valores.reduce((minimo, valor) => Math.min(minimo, valor), 0);
+      let mayor = valores.reduce((maximo, valor) => Math.max(maximo, valor), 0);
+      if (menor === 0 && mayor === 0) mayor = 1;
+      const buscado = Math.max(mayor/5 - menor/5, 1e-300);
+      const potencia = Math.floor(Math.log10(buscado));
+      const fraccion = buscado/Number('1e' + potencia);
+      const [entero, corrimiento] = PASOS_GRAFICO_PB.find(([base, c]) => fraccion <= base * Math.pow(10, c) * (1 + 1e-9)) || PASOS_GRAFICO_PB[PASOS_GRAFICO_PB.length - 1];
+      const exponente = potencia + corrimiento;
+      const paso = Number(entero + 'e' + exponente);
+      const primero = Math.floor(menor/paso * (1 - 1e-9));
+      const ultimo = Math.max(Math.ceil(mayor/paso * (1 - 1e-9)), primero + 2);
+      return { primero, ultimo, entero, exponente, paso };
+    }
+
+    // Recibe un entero y un exponente de diez y devuelve su producto escrito con punto decimal, sin exponente ni separador de miles (CD359).
+    function marcaEjePB(entero, exponente) {
+      const signo = entero < 0 ? '-' : '';
+      const cifras = String(Math.abs(entero));
+      if (exponente >= 0) return entero === 0 ? '0' : signo + cifras + '0'.repeat(exponente);
+      const completas = cifras.padStart(1 - exponente, '0');
+      return signo + completas.slice(0, exponente) + '.' + completas.slice(exponente);
+    }
+
+    // Recibe la cantidad de filas y devuelve las posiciones que se rotulan en el eje horizontal (CD363).
+    function posicionesRotuloPB(n) {
+      const tope = MEDIDAS_GRAFICO_PB.rotulos;
+      if (n <= tope) return Array.from({ length: n }, (x, i) => i);
+      const cada = Math.ceil((n - 1)/(tope - 1));
+      const posiciones = [];
+      for (let i = 0; i <= n - 1 - cada; i += cada) posiciones.push(i);
+      posiciones.push(n - 1);
+      return posiciones;
+    }
+
+    // Recibe una fila de la serie, el nombre de la marca, su valor y lo que sigue y devuelve la marca con su período y su texto (CD362).
+    function marcaGraficoPB(etiqueta, atributos, fila, nombre, valor, color) {
+      const contenido = 'Período ' + fila.periodo + (fila.fecha === null ? '' : ', ' + fila.etiqueta) + '. ' + nombre + ': ' + decimalDosCifras(valor) + color;
+      return svg(etiqueta, Object.assign(atributos, { 'data-periodo': fila.periodo }), [svg('title', {}, [contenido])]);
+    }
+
+    // Recibe las filas y devuelve las marcas de meta y las de resultado, cada una con la forma que le da quien llama (CD361, CD362).
+    function marcasGraficoPB(filas, etiquetaMeta, formaMeta, formaResultado) {
+      const metas = [];
+      const resultados = [];
+      filas.forEach((fila, i) => {
+        if (fila.meta !== null) metas.push(marcaGraficoPB(etiquetaMeta, Object.assign(formaMeta(i, fila.meta), { class: 'g-grafico-meta' }), fila, 'Meta', fila.meta, ''));
+        if (fila.resultado === null) return;
+        const clase = 'g-grafico-resultado ' + (fila.color === null ? 'g-grafico-sincolor' : 'g-semaforo-' + fila.color);
+        resultados.push(marcaGraficoPB('rect', Object.assign(formaResultado(i, fila.resultado), { class: clase }), fila, 'Resultado', fila.resultado,
+          ', ' + (fila.color === null ? 'sin color' : fila.nombreColor)));
+      });
+      return metas.concat(resultados);
+    }
+
+    // Recibe las filas, el centro de cada período, la altura de cada valor y el ancho de un período y devuelve las barras: la meta a la izquierda y el resultado
+    // a la derecha, desde el cero, y ninguna con menos de 2 de alto (CD360).
+    function barrasGraficoPB(filas, centro, altura, ranura) {
+      const medidas = MEDIDAS_GRAFICO_PB;
+      const ancho = Math.min(medidas.barra, ranura/2 - 3);
+      const barra = (desplazamiento) => (i, valor) => {
+        const alto = Math.max(medidas.minimo, Math.abs(altura(0) - altura(valor)));
+        return {
+          x: redondear(centro(i) + desplazamiento, 2), y: redondear(valor < 0 ? altura(0) : altura(0) - alto, 2),
+          width: redondear(ancho, 2), height: redondear(alto, 2)
+        };
+      };
+      return marcasGraficoPB(filas, 'rect', barra(-medidas.separacion/2 - ancho), barra(medidas.separacion/2));
+    }
+
+    // Recibe las filas, el centro de cada período y la altura de cada valor y devuelve las dos líneas, cortadas donde falta su valor, y encima sus marcadores:
+    // círculos para la meta y cuadrados para el resultado (CD360).
+    function lineasGraficoPB(filas, centro, altura) {
+      const medidas = MEDIDAS_GRAFICO_PB;
+      const tramos = (clave, clase) => {
+        const seguidos = [[]];
+        filas.forEach((fila, i) => {
+          if (fila[clave] === null) seguidos.push([]);
+          else seguidos[seguidos.length - 1].push(redondear(centro(i), 2) + ',' + redondear(altura(fila[clave]), 2));
+        });
+        return seguidos.filter((puntos) => puntos.length > 1).map((puntos) => svg('polyline', { points: puntos.join(' '), class: clase }));
+      };
+      const circulo = (i, valor) => ({ cx: redondear(centro(i), 2), cy: redondear(altura(valor), 2), r: medidas.radio });
+      const cuadrado = (i, valor) => ({
+        x: redondear(centro(i) - medidas.lado/2, 2), y: redondear(altura(valor) - medidas.lado/2, 2), width: medidas.lado, height: medidas.lado
+      });
+      return tramos('meta', 'g-grafico-linea-meta').concat(tramos('resultado', 'g-grafico-linea-resultado'), marcasGraficoPB(filas, 'circle', circulo, cuadrado));
+    }
+
+    // Recibe si el dibujo es de líneas y dónde empieza y devuelve la leyenda, con clases propias: sus muestras no son marcas de ningún período (CD360, CD362).
+    function leyendaGraficoPB(enLineas, x) {
+      const nombre = (desde, contenido) => texto(desde, 18, contenido, 'g-grafico-leyenda');
+      if (!enLineas) {
+        return [
+          svg('rect', { x, y: 8, width: 12, height: 12, class: 'g-grafico-leyenda-meta' }), nombre(x + 18, 'Meta'),
+          svg('rect', { x: x + 66, y: 8, width: 12, height: 12, class: 'g-grafico-leyenda-resultado' }), nombre(x + 84, 'Resultado')
+        ];
+      }
+      return [
+        svg('line', { x1: x, y1: 14, x2: x + 24, y2: 14, class: 'g-grafico-leyenda-linea-meta' }),
+        svg('circle', { cx: x + 12, cy: 14, r: 4, class: 'g-grafico-leyenda-meta' }), nombre(x + 30, 'Meta'),
+        svg('line', { x1: x + 78, y1: 14, x2: x + 102, y2: 14, class: 'g-grafico-leyenda-linea-resultado' }),
+        svg('rect', { x: x + 86.5, y: 10.5, width: 7, height: 7, class: 'g-grafico-leyenda-resultado' }), nombre(x + 108, 'Resultado')
+      ];
+    }
+    // PE, Parte B, decimotercer bloque: fin de las ayudas del gráfico.
 
     const MotorGraficos = {
       dibujarBCG(resultado) {
@@ -3838,6 +4001,37 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           [svg('title', {}, ['Mapa Estratégico'])].concat(plano.bandas.map(bandaMapaPB), plano.cajas.map(cajaMapaPB), flechas));
       },
       // PE, Parte B, octavo bloque: fin de dibujarMapa.
+      // PE, Parte B, decimotercer bloque: inicio de dibujarGrafico (CD358 a CD363).
+      // PE. serie: lo que devuelve armarSerie. forma: "lineas" dibuja líneas y cualquier otro valor, barras. Devuelve el SVG del gráfico sin insertarlo, o null si
+      // la serie está vacía. No modifica la serie ni lee el documento, y sus textos salen de los números y las fechas (CD358).
+      dibujarGrafico(serie, forma) {
+        const filas = listaPE(objetoPE(serie).filas);
+        if (filas.length === 0) return null;
+        const medidas = MEDIDAS_GRAFICO_PB;
+        const enLineas = forma === 'lineas';
+        const escala = escalaGraficoPB(filas.flatMap((fila) => [fila.meta, fila.resultado]).filter((valor) => valor !== null));
+        const marcas = [];
+        for (let k = escala.primero; k <= escala.ultimo; k++) marcas.push({ k, rotulo: marcaEjePB(k * escala.entero, escala.exponente) });
+        const izquierda = Math.max(40, 14 + 7 * Math.max(...marcas.map((marca) => marca.rotulo.length)));
+        const n = filas.length;
+        const trazado = n <= medidas.rotulos ? n * medidas.porPeriodo : medidas.desdeTrece + (n - medidas.rotulos) * medidas.porPeriodoDeMas;
+        const ancho = Math.max(medidas.anchoMinimo, izquierda + trazado + medidas.derecha);
+        const alto = medidas.arriba + medidas.alto + medidas.abajo;
+        const ranura = (ancho - izquierda - medidas.derecha)/n;
+        const centro = (i) => izquierda + (i + 0.5) * ranura;
+        const enPasos = (pasos) => medidas.arriba + medidas.alto - (pasos - escala.primero) * medidas.alto/(escala.ultimo - escala.primero);
+        const altura = (valor) => enPasos(valor/escala.paso);
+        const linea = (pasos, clase) => svg('line', { x1: izquierda, y1: redondear(enPasos(pasos), 2), x2: ancho - medidas.derecha, y2: redondear(enPasos(pasos), 2), class: clase });
+        return svg('svg', { width: ancho, height: alto, viewBox: '0 0 ' + ancho + ' ' + alto, class: 'pb-grafico', role: 'img' }, [svg('title', {}, ['GRAFICO META VS LOGROS'])].concat(
+          marcas.map((marca) => linea(marca.k, 'g-grafico-rejilla')),
+          [linea(0, 'g-grafico-cero')],
+          marcas.map((marca) => texto(izquierda - 6, redondear(enPasos(marca.k) + 4, 2), marca.rotulo, 'g-grafico-rotulo-y', { 'text-anchor': 'end' })),
+          enLineas ? lineasGraficoPB(filas, centro, altura) : barrasGraficoPB(filas, centro, altura, ranura),
+          posicionesRotuloPB(n).map((i) => texto(redondear(centro(i), 2), medidas.arriba + medidas.alto + 22, filas[i].etiqueta, 'g-grafico-rotulo-x', { 'text-anchor': 'middle' })),
+          leyendaGraficoPB(enLineas, izquierda)
+        ));
+      },
+      // PE, Parte B, decimotercer bloque: fin de dibujarGrafico.
     };
 
     // ---------------------------------------------------------------------------

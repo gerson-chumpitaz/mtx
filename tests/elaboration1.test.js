@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código); Módulo 5, Parte B, Control: pruebas X.325 a X.346 (las filas, los períodos, el semáforo, Guardar, los borrados, el borrador, el aviso de B1 y las anclas del código); Módulo 5, Parte B, la exportación: pruebas X.347 a X.362 (las hojas de la Parte B, su formato, sus avisos, Guardar tras un rechazo, dos huecos del Control y las anclas del código)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código); Módulo 5, Parte B, Control: pruebas X.325 a X.346 (las filas, los períodos, el semáforo, Guardar, los borrados, el borrador, el aviso de B1 y las anclas del código); Módulo 5, Parte B, la exportación: pruebas X.347 a X.362 (las hojas de la Parte B, su formato, sus avisos, Guardar tras un rechazo, dos huecos del Control y las anclas del código); Módulo 5, Parte B, la serie y el gráfico: pruebas X.363 a X.374 (armarSerie, dibujarGrafico, sus escalas y rótulos, un hueco de Guardar y las anclas del código)).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -13490,7 +13490,7 @@ prueba('X.134', 'Anclas del código y del CSS de A3 y A4, líneas existentes cam
   const iAlEscribir = pos('    function alEscribirPE(');
   esperar(pos(marcaVista7) < iAlEscribir && iAlEscribir < pos(marcaPuro8) && html.slice(0, pos(marcaPuro8)).endsWith('    }\n\n') && pos(marcaPuro8) < pos(marcaVista8) && pos(marcaVista8) < pos(marcaQuitar) && pos(marcaQuitar) < pos('    // La Vista es el único orquestador'), '(c) el orden: la Vista del séptimo bloque, el cierre de alEscribirPE, el bloque puro, el bloque de la Vista, quitarElemento y la Vista');
   esperar(pos('function formularioPE(') < pos(marcaPuro7), '(c) formularioPE antes del bloque puro de A1 y A2');
-  const sinOctavo = sinBloque8PB(html);
+  const sinOctavo = sinPosterioresPB(7, html);
   const iSemaforo = sinOctavo.indexOf('      dibujarSemaforo(resultado) {');
   const restoSemaforo = sinOctavo.slice(iSemaforo);
   esperar(sinOctavo.indexOf('      dibujarCronograma(') < iSemaforo && restoSemaforo.indexOf('\n    };') === restoSemaforo.indexOf('\n      }\n    };') + 8, '(c) dibujarCronograma antes de dibujarSemaforo y este antes de la línea que cierra MotorGraficos');
@@ -19727,9 +19727,26 @@ function sinBloque12PB(texto) {
   });
   return t.split("      if (!rechazadaPB) mostrarMensajeMapaPB('', '');\n").join("      mostrarMensajeMapaPB('', '');\n");
 }
+// Quita de index.html lo que insertó el decimotercer bloque de la Construction II de la Parte B (sus cuatro fragmentos, cada uno con su línea en blanco cuando la lleva). No cambió
+// ninguna línea existente (CD365). Es una declaración de función, como las anteriores, y sus cadenas van dentro del cuerpo.
+function sinBloque13PB(texto) {
+  let t = texto;
+  [
+    ['    /* PE, Parte B, decimotercer bloque: inicio del estilo del gráfico (CD358 a CD363). */', '    /* PE, Parte B, decimotercer bloque: fin del estilo. */', 1],
+    ['      // PE, Parte B, decimotercer bloque: inicio de armarSerie (CD356 y CD357).', '      // PE, Parte B, decimotercer bloque: fin de armarSerie.', 2],
+    ['    // PE, Parte B, decimotercer bloque: inicio de las ayudas del gráfico (Construction II, decimotercer bloque; CD359 a CD363).', '    // PE, Parte B, decimotercer bloque: fin de las ayudas del gráfico.', 2],
+    ['      // PE, Parte B, decimotercer bloque: inicio de dibujarGrafico (CD358 a CD363).', '      // PE, Parte B, decimotercer bloque: fin de dibujarGrafico.', 1]
+  ].forEach(([apertura, cierre, saltos]) => {
+    const ini = t.indexOf(apertura + '\n');
+    const fin = t.indexOf(cierre + '\n', ini);
+    if (ini >= 0 && fin > ini) t = t.slice(0, ini) + t.slice(fin + cierre.length + saltos);
+  });
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 13) t = sinBloque13PB(t);
   if (n < 12) t = sinBloque12PB(t);
   if (n < 11) t = sinBloque11PB(t);
   if (n < 10) t = sinBloque10PB(t);
@@ -24077,7 +24094,7 @@ prueba('X.290', '"dibujarMapa": nodo sin insertar, bandas, cajas, texto, acomodo
 });
 
 prueba('X.291', '"dibujarMapa" en el Motor de Gráficos, la Parte A intacta tras las acciones de B3 y lo escrito como texto (CD321, CD322)', (esperar) => {
-  const metodos = Object.keys(appPB8.MotorGraficos);
+  const metodos = Object.keys(appPB8.MotorGraficos).filter((nombre) => nombre !== 'dibujarGrafico');
   exactoPI(esperar, [metodos.indexOf('dibujarMapa') - metodos.indexOf('dibujarSemaforo'), metodos[metodos.length - 1], (appPB8.MotorGraficos.dibujarMapa || { length: -1 }).length], [1, 'dibujarMapa', 1], 'va después de dibujarSemaforo y tiene un parámetro');
   const malo = '<img src=x onerror=alert(1)>';
   const parteA = parteAPB7((pa) => { pa.objetivosEstrategicos[0].texto = malo; });
@@ -26669,6 +26686,330 @@ prueba('X.362', 'Anclas del código: solo el duodécimo bloque sobre el index.ht
   esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b|toISOString|\bIntl\b|toLocale/.test(agregado), 'lo agregado no escribe HTML ni lee el reloj');
   const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
   const fuera = declaraciones(sinBloque12PB(scriptPorId('app')));
+  const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
+  esperar(nuevas.length > 0 && nuevas.every((nombre) => nombre.endsWith('PB')), 'los nombres nuevos terminan en PB: ' + nuevas.join());
+});
+
+// ---------------------------------------------------------------------------
+// Módulo 5, Parte B, decimotercer bloque: la serie y el gráfico (pruebas X.363 a X.374). Los valores esperados se transcriben de CD346 y CD356 a CD365 y de
+// BS.54 a BS.59 de VUP.md, calculados a mano. Las del dibujo leen el árbol de nodos que devuelve dibujarGrafico, con un documento que solo crea nodos.
+// ---------------------------------------------------------------------------
+const contextoPB13 = vm.createContext({ console });
+const appPB13 = vm.runInContext(scriptPorId('app') + '\n;({ MotorCalculo, MotorGraficos });', contextoPB13);
+contextoPB13.document = { createElementNS: (espacio, etiqueta) => nodoSimulado(etiqueta) };
+// Sin "this": los dos métodos se llaman sueltos.
+const serieDePB13 = (par, desde, hasta) => (0, appPB13.MotorCalculo.armarSerie)(par, desde, hasta);
+const dibujarPB13 = (serie, forma) => (0, appPB13.MotorGraficos.dibujarGrafico)(serie, forma);
+// El par de "Satisfacción de clientes" del estado base S5.
+const parS5PB13 = () => ({ tipo: 'creciente', periodos: s5PB10().pares[0].periodos });
+// Períodos sin fecha a partir de dos listas: metas y resultados.
+const parDePB13 = (metas, resultados) => ({ tipo: 'creciente', periodos: metas.map((meta, k) => [meta, null, null, resultados[k], null]) });
+const corridosPB13 = (n) => parDePB13(Array.from({ length: n }, (x, i) => i + 1), Array.from({ length: n }, (x, i) => i + 1));
+const filaPB13 = (periodo, fecha, etiqueta, meta, resultado, color, nombreColor) => ({ periodo, fecha, etiqueta, meta, resultado, color, nombreColor });
+const FILAS_S5_PB13 = [
+  filaPB13(1, '2027-03-31', '31/03/2027', 80, 78, 'amarillo', 'Amarillo'), filaPB13(2, '2027-06-30', '30/06/2027', 85, 88, 'verde', 'Verde'),
+  filaPB13(3, '2027-09-30', '30/09/2027', 90, 84, 'rojo', 'Rojo')
+];
+const clasesPB13 = (nodo) => String(nodo.atributos.class || '').split(' ');
+const conClasePB13 = (raiz, clase) => aplanarNodos(raiz).filter((nodo) => clasesPB13(nodo).includes(clase));
+const tituloPB13 = (nodo) => { const t = nodo.hijos.find((hijo) => hijo.etiqueta === 'title'); return t ? t.hijos.join('') : null; };
+const contenidoPB13 = (raiz, clase) => conClasePB13(raiz, clase).map((nodo) => nodo.hijos.join(''));
+const numeroPB13 = (nodo, clave) => Number(nodo.atributos[clave]);
+const marcasPB13 = (raiz) => aplanarNodos(raiz).filter((nodo) => clasesPB13(nodo).includes('g-grafico-meta') || clasesPB13(nodo).includes('g-grafico-resultado'));
+const porPeriodoPB13 = (nodos) => nodos.slice().sort((a, b) => numeroPB13(a, 'data-periodo') - numeroPB13(b, 'data-periodo'));
+const metasMarcaPB13 = (raiz) => porPeriodoPB13(conClasePB13(raiz, 'g-grafico-meta'));
+const resultadosMarcaPB13 = (raiz) => porPeriodoPB13(conClasePB13(raiz, 'g-grafico-resultado'));
+const textosMarcaPB13 = (raiz) => metasMarcaPB13(raiz).concat(resultadosMarcaPB13(raiz)).map(tituloPB13);
+// Las declaraciones de las reglas del estilo cuya lista de selectores contiene exactamente el selector dado.
+const reglaPB13 = (selector) => {
+  const estilo = html.slice(html.indexOf('<style>'), html.indexOf('</style>')).replace('<style>', '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const declaraciones = {};
+  Array.from(estilo.matchAll(/([^{}]+)\{([^{}]*)\}/g)).forEach(([, selectores, cuerpo]) => {
+    if (!selectores.split(',').map((s) => s.trim()).includes(selector)) return;
+    cuerpo.split(';').forEach((d) => { const [clave, valor] = d.split(':'); if (valor !== undefined) declaraciones[clave.trim()] = valor.trim(); });
+  });
+  return declaraciones;
+};
+
+prueba('X.363', 'Un rechazo por ratón cuyo clic se pierde no deja "Guardar" bloqueado para el teclado: Enter y su clic abren la ventana de fecha (CD346)', (esperar) => {
+  const m = conPeriodoPB12();
+  const campo = escribirSinSalirPB12(m, S_PB11, 'resultado', '85%');
+  pulsarDesdeCampoPB12(m, campo, 'guardarControlPB', S_PB11, false);
+  exactoPI(esperar, ventanasPB11(m).length, 0, 'sin clic no hay ventana');
+  avisoEnPB11(esperar, m, celdaPB11(m, S_PB11, 'resultado'), NUMERO_NO_VALIDO_PB10, 'sin clic');
+  const boton = botonPB12(m, 'guardarControlPB', S_PB11);
+  teclaPB12(m, boton, 'Enter');
+  m.clic(boton);
+  exactoPI(esperar, ventanasPB11(m).length, 1, 'con Enter y su clic abre la ventana de fecha');
+});
+
+prueba('X.364', 'BS.54: armarSerie con el estado S5, fila por fila, con fechas, etiquetas, colores y rango, sin modificar lo que recibe (CD356, CD357)', (esperar) => {
+  const par = parS5PB13();
+  const antes = JSON.stringify(par);
+  const serie = serieDePB13(par, null, null);
+  exactoPI(esperar, serie, { vacia: false, motivo: null, rango: { minimo: 1, maximo: 3, desde: 1, hasta: 3 }, filas: FILAS_S5_PB13 }, 'la serie de BS.54');
+  exactoPI(esperar, JSON.stringify(par), antes, 'no modifica el par');
+  const otra = serieDePB13(par, null, null);
+  esperar(otra !== serie && otra.rango !== serie.rango && otra.filas !== serie.filas && otra.filas[0] !== serie.filas[0], 'cada llamada devuelve objetos nuevos');
+});
+
+prueba('X.365', 'BS.56: los rangos 2 a 3, 2 a 2, 3 a 1 y 1 a 3, y un desde o hasta que no es un período vale como el extremo (CD356)', (esperar) => {
+  const par = parS5PB13();
+  const ver = (desde, hasta) => {
+    const serie = serieDePB13(par, desde, hasta);
+    return [serie.vacia, serie.motivo, serie.rango.minimo, serie.rango.maximo, serie.rango.desde, serie.rango.hasta, serie.filas.map((f) => f.periodo)];
+  };
+  exactoPI(esperar, ver(2, 3), [false, null, 1, 3, 2, 3, [2, 3]], '2 a 3');
+  exactoPI(esperar, ver(2, 2), [false, null, 1, 3, 2, 2, [2]], '2 a 2');
+  exactoPI(esperar, ver(3, 1), [true, 'desdeMayor', 1, 3, 3, 1, []], '3 a 1');
+  exactoPI(esperar, ver(1, 3), [false, null, 1, 3, 1, 3, [1, 2, 3]], 'de vuelta a 1 a 3');
+  exactoPI(esperar, serieDePB13(par, 2, 3).filas, FILAS_S5_PB13.slice(1), 'las filas 2 y 3 son las mismas');
+  [0, 4, 1.5, '2', null, undefined, NaN, -1].forEach((malo) => {
+    exactoPI(esperar, ver(malo, 2), [false, null, 1, 3, 1, 2, [1, 2]], 'desde ' + String(malo));
+    exactoPI(esperar, ver(2, malo), [false, null, 1, 3, 2, 3, [2, 3]], 'hasta ' + String(malo));
+  });
+});
+
+prueba('X.366', 'BS.57 y BS.58: resultados y fechas que faltan, "Período n", un par sin períodos y un par sin lista (CD356, CD357)', (esperar) => {
+  const par = { tipo: 'creciente', periodos: [[80, 75, 90, 78, '2027-03-31'], [85, null, null, null, null], [90, null, null, null, null]] };
+  exactoPI(esperar, serieDePB13(par, null, null).filas, [
+    filaPB13(1, '2027-03-31', '31/03/2027', 80, 78, 'amarillo', 'Amarillo'), filaPB13(2, null, 'Período 2', 85, null, null, null), filaPB13(3, null, 'Período 3', 90, null, null, null)
+  ], 'BS.57');
+  exactoPI(esperar, serieDePB13({ tipo: 'creciente', periodos: [[85, 80, 95, null, '2027-06-30'], [null, null, null, 5, '']] }, null, null).filas, [
+    filaPB13(1, '2027-06-30', '30/06/2027', 85, null, null, null), filaPB13(2, null, 'Período 2', null, 5, null, null)
+  ], 'un período guardado sin resultado muestra su fecha, y una fecha vacía es ninguna');
+  const sin = { vacia: true, motivo: 'sinPeriodos', rango: { minimo: null, maximo: null, desde: null, hasta: null }, filas: [] };
+  [{ tipo: 'creciente', periodos: [] }, { tipo: null }, {}, null, undefined].forEach((vacio) => exactoPI(esperar, serieDePB13(vacio, 1, 3), sin, 'sin períodos: ' + JSON.stringify(vacio)));
+});
+
+prueba('X.367', 'BS.59: 40 y 365 períodos completos, sin tope de 36, y de 5 a 38 hay 34 filas (CD356)', (esperar) => {
+  const resumen = (serie) => [serie.filas.length, serie.filas[0].periodo, serie.filas[serie.filas.length - 1].periodo, serie.rango.desde, serie.rango.hasta, serie.rango.maximo];
+  exactoPI(esperar, resumen(serieDePB13(corridosPB13(40), null, null)), [40, 1, 40, 1, 40, 40], '40 períodos');
+  exactoPI(esperar, resumen(serieDePB13(corridosPB13(40), 5, 38)), [34, 5, 38, 5, 38, 40], 'de 5 a 38');
+  const todos = serieDePB13(corridosPB13(365), null, null);
+  exactoPI(esperar, resumen(todos), [365, 1, 365, 1, 365, 365], '365 períodos');
+  exactoPI(esperar, todos.filas.map((f) => [f.periodo, f.meta, f.resultado]), Array.from({ length: 365 }, (x, i) => [i + 1, i + 1, i + 1]), 'en orden de período');
+});
+
+prueba('X.368', 'Los cuatro colores en creciente y en decreciente, el tipo vacío como creciente, sin color si falta un umbral, sin cambiar el par y sin leer el reloj (CD357, EB19)', (esperar) => {
+  const colores = (tipo, umbrales, resultados) => serieDePB13({ tipo, periodos: resultados.map((v) => [umbrales[1], umbrales[0], umbrales[2], v, null]) }, null, null)
+    .filas.map((f) => [f.color, f.nombreColor]);
+  const cuatro = [['rojo', 'Rojo'], ['amarillo', 'Amarillo'], ['verde', 'Verde'], ['azul', 'Azul']];
+  exactoPI(esperar, colores('creciente', [75, 80, 90], [74, 78, 85, 90]), cuatro, 'creciente');
+  exactoPI(esperar, colores(null, [75, 80, 90], [74, 78, 85, 90]), cuatro, 'tipo vacío, como creciente');
+  exactoPI(esperar, colores('decreciente', [15, 12, 8], [16, 14, 9, 8]), cuatro, 'decreciente');
+  const faltan = { tipo: 'creciente', periodos: [[80, null, 90, 78, null], [null, 75, 90, 78, null], [80, 75, null, 78, null], [80, 75, 90, null, null]] };
+  const antes = JSON.stringify(faltan);
+  exactoPI(esperar, serieDePB13(faltan, null, null).filas.map((f) => [f.color, f.nombreColor]), [[null, null], [null, null], [null, null], [null, null]], 'sin un umbral o sin resultado no hay color');
+  exactoPI(esperar, JSON.stringify(faltan), antes, 'el par queda igual');
+  const sinReloj = vm.createContext({ console, Date: function () { throw new Error('se leyó el reloj'); } });
+  const app = vm.runInContext(scriptPorId('app') + '\n;({ MotorCalculo, MotorGraficos });', sinReloj);
+  sinReloj.document = contextoPB13.document;
+  esperar((() => { try { vm.runInContext('new Date()', sinReloj); return false; } catch (e) { return true; } })(), 'en este contexto Date lanza');
+  const serie = app.MotorCalculo.armarSerie(parS5PB13(), null, null);
+  exactoPI(esperar, [serie.filas, app.MotorGraficos.dibujarGrafico(serie, 'barras').etiqueta, app.MotorGraficos.dibujarGrafico(serie, 'lineas').etiqueta], [FILAS_S5_PB13, 'svg', 'svg'], 'todo corre sin reloj');
+});
+
+prueba('X.369', 'BS.54 en barras: la raíz, las clases, data-periodo y los textos de las marcas, la leyenda, la meta a la izquierda y sin relleno sólido, null sin serie y una forma desconocida da barras (CD358, CD360 a CD362)', (esperar) => {
+  const serie = serieDePB13(parS5PB13(), null, null);
+  const antes = JSON.stringify(serie);
+  const raiz = dibujarPB13(serie, 'barras');
+  exactoPI(esperar, JSON.stringify(serie), antes, 'no modifica la serie');
+  const { width, height, viewBox, role } = raiz.atributos;
+  exactoPI(esperar, [raiz.etiqueta, raiz.atributos.class, role, viewBox, Number(width) > 0, Number(height) > 0], ['svg', 'pb-grafico', 'img', '0 0 ' + width + ' ' + height, true, true], 'la raíz');
+  exactoPI(esperar, [raiz.hijos[0].etiqueta, raiz.hijos[0].hijos.join('')], ['title', 'GRAFICO META VS LOGROS'], 'el título');
+  const metas = metasMarcaPB13(raiz);
+  const resultados = resultadosMarcaPB13(raiz);
+  exactoPI(esperar, [marcasPB13(raiz).length, metas.map((n) => n.atributos.class), resultados.map((n) => n.atributos.class)], [6, ['g-grafico-meta', 'g-grafico-meta', 'g-grafico-meta'],
+    ['g-grafico-resultado g-semaforo-amarillo', 'g-grafico-resultado g-semaforo-verde', 'g-grafico-resultado g-semaforo-rojo']], 'las clases de las marcas');
+  exactoPI(esperar, [metas, resultados].map((lista) => lista.map((n) => [n.etiqueta, n.atributos['data-periodo']])), [[['rect', '1'], ['rect', '2'], ['rect', '3']], [['rect', '1'], ['rect', '2'], ['rect', '3']]], 'data-periodo');
+  exactoPI(esperar, textosMarcaPB13(raiz), [
+    'Período 1, 31/03/2027. Meta: 80.00', 'Período 2, 30/06/2027. Meta: 85.00', 'Período 3, 30/09/2027. Meta: 90.00',
+    'Período 1, 31/03/2027. Resultado: 78.00, Amarillo', 'Período 2, 30/06/2027. Resultado: 88.00, Verde', 'Período 3, 30/09/2027. Resultado: 84.00, Rojo'
+  ], 'los textos');
+  metas.forEach((meta, k) => esperar(numeroPB13(meta, 'x') + numeroPB13(meta, 'width') < numeroPB13(resultados[k], 'x'), 'la meta queda a la izquierda, sin solaparse, en el período ' + (k + 1)));
+  const rotulos = contenidoPB13(raiz, 'g-grafico-leyenda');
+  exactoPI(esperar, rotulos, ['Meta', 'Resultado'], 'la leyenda');
+  exactoPI(esperar, conClasePB13(raiz, 'g-grafico-rotulo-x').map((n) => n.hijos.join('')), ['31/03/2027', '30/06/2027', '30/09/2027'], 'los rótulos del eje horizontal');
+  const otros = serieDePB13({ tipo: 'creciente', periodos: [[80, 75, 90, 95, null], [85, null, null, 5, null]] }, null, null);
+  const raizOtros = dibujarPB13(otros, 'barras');
+  exactoPI(esperar, [resultadosMarcaPB13(raizOtros).map((n) => n.atributos.class), textosMarcaPB13(raizOtros)], [['g-grafico-resultado g-semaforo-azul', 'g-grafico-resultado g-grafico-sincolor'],
+    ['Período 1. Meta: 80.00', 'Período 2. Meta: 85.00', 'Período 1. Resultado: 95.00, Azul', 'Período 2. Resultado: 5.00, sin color']], 'azul, sin color y sin fecha');
+  const meta = reglaPB13('.pb-grafico rect.g-grafico-meta');
+  exactoPI(esperar, [meta.fill, meta.stroke, /^\d+ \d+$/.test(meta['stroke-dasharray'] || '')], ['transparent', '#2e8b57', true], 'la meta: borde verde discontinuo y sin relleno sólido');
+  const resultado = reglaPB13('.pb-grafico .g-grafico-resultado');
+  exactoPI(esperar, [resultado.fill, resultado.stroke], [undefined, '#1f2933'], 'el resultado toma el relleno del semáforo y lleva borde oscuro');
+  exactoPI(esperar, [reglaPB13('.pb-grafico .g-grafico-sincolor').fill, marcasPB13(raiz).concat(marcasPB13(raizOtros)).some((n) => 'fill' in n.atributos || 'style' in n.atributos)], ['#9aa5b1', false], 'gris sin color y ninguna marca fija su relleno');
+  [serieDePB13(parS5PB13(), 3, 1), serieDePB13({ tipo: null, periodos: [] }, null, null)].forEach((vacia) => {
+    exactoPI(esperar, [dibujarPB13(vacia, 'barras'), dibujarPB13(vacia, 'lineas')], [null, null], 'una serie vacía da null: ' + vacia.motivo);
+  });
+  ['tortas', undefined, 'Lineas'].forEach((forma) => exactoPI(esperar, dibujarPB13(serie, forma), raiz, 'la forma ' + String(forma) + ' da barras'));
+});
+
+prueba('X.370', 'BS.55 y BS.57 en líneas: marcadores, un tramo por cada secuencia de dos o más períodos seguidos con valor, ninguno cruza un hueco y los textos de las barras (CD360)', (esperar) => {
+  const tramos = (raiz, clase) => conClasePB13(raiz, clase).map((n) => [n.etiqueta, n.atributos.points.trim().split(/\s+/).map((p) => p.split(',').map(Number))]);
+  // Los períodos que une cada tramo: cada punto debe ser el centro de una marca de su serie.
+  const unidos = (raiz, clase, marcas) => tramos(raiz, clase).map(([etiqueta, puntos]) => [etiqueta, puntos.map(([x, y]) => {
+    const marca = marcas.find((n) => {
+      const cx = n.etiqueta === 'circle' ? numeroPB13(n, 'cx') : numeroPB13(n, 'x') + numeroPB13(n, 'width')/2;
+      const cy = n.etiqueta === 'circle' ? numeroPB13(n, 'cy') : numeroPB13(n, 'y') + numeroPB13(n, 'height')/2;
+      return Math.abs(cx - x) < 0.02 && Math.abs(cy - y) < 0.02;
+    });
+    return marca ? numeroPB13(marca, 'data-periodo') : null;
+  })]);
+  const verificar = (serie, periodosMeta, periodosResultado, detalle) => {
+    const raiz = dibujarPB13(serie, 'lineas');
+    const barras = dibujarPB13(serie, 'barras');
+    const metas = metasMarcaPB13(raiz);
+    const resultados = resultadosMarcaPB13(raiz);
+    esperar(metas.every((n) => n.etiqueta === 'circle' && numeroPB13(n, 'r') > 0), detalle + ': la meta lleva marcadores circulares');
+    esperar(resultados.every((n) => n.etiqueta === 'rect' && numeroPB13(n, 'width') === numeroPB13(n, 'height')), detalle + ': el resultado lleva marcadores cuadrados');
+    exactoPI(esperar, [unidos(raiz, 'g-grafico-linea-meta', metas), unidos(raiz, 'g-grafico-linea-resultado', resultados)],
+      [periodosMeta.map((p) => ['polyline', p]), periodosResultado.map((p) => ['polyline', p])], detalle + ': los tramos');
+    exactoPI(esperar, textosMarcaPB13(raiz), textosMarcaPB13(barras), detalle + ': los mismos textos que en barras');
+    exactoPI(esperar, resultados.map((n) => n.atributos.class), resultadosMarcaPB13(barras).map((n) => n.atributos.class), detalle + ': cada marcador conserva su color');
+    return raiz;
+  };
+  const bs54 = verificar(serieDePB13(parS5PB13(), null, null), [[1, 2, 3]], [[1, 2, 3]], 'BS.55');
+  exactoPI(esperar, [marcasPB13(bs54).length, contenidoPB13(bs54, 'g-grafico-leyenda')], [6, ['Meta', 'Resultado']], 'seis marcadores y la leyenda');
+  const bs57 = verificar(serieDePB13({ tipo: 'creciente', periodos: [[80, 75, 90, 78, '2027-03-31'], [85, null, null, null, null], [90, null, null, null, null]] }, null, null), [[1, 2, 3]], [], 'BS.57');
+  exactoPI(esperar, [metasMarcaPB13(bs57).length, resultadosMarcaPB13(bs57).length], [3, 1], 'la meta en los tres y el resultado solo en el primero');
+  const huecos = serieDePB13(parDePB13([10, 20, null, 40, 50, null, 70, 80], [1, null, 3, 4, null, 6, 7, 8]), null, null);
+  verificar(huecos, [[1, 2], [4, 5], [7, 8]], [[3, 4], [6, 7, 8]], 'con huecos');
+  verificar(serieDePB13(parDePB13([10, 20, 30, 40], [1, 2, 3, 4]), 2, 3), [[2, 3]], [[2, 3]], 'un rango');
+  const reglas = ['.pb-grafico .g-grafico-linea-meta', '.pb-grafico .g-grafico-linea-resultado', '.pb-grafico circle.g-grafico-meta'].map(reglaPB13);
+  exactoPI(esperar, [reglas[0].fill, reglas[0].stroke, /^\d+ \d+$/.test(reglas[0]['stroke-dasharray'] || ''), reglas[1].fill, reglas[1].stroke, reglas[1]['stroke-dasharray'], reglas[2].stroke],
+    ['none', '#2e8b57', true, 'none', '#1f2933', undefined, '#2e8b57'], 'meta verde discontinua y resultado oscuro continuo');
+});
+
+prueba('X.371', 'La escala: negativos, todos cero, sin resultados, 0.001 y 1e308 con -1e308, sin NaN ni Infinity, con el cero, marcas iguales y barras en proporción (CD359, CD360)', (esperar) => {
+  const eje = (raiz) => conClasePB13(raiz, 'g-grafico-rotulo-y').map((n) => ({ texto: n.hijos.join(''), y: numeroPB13(n, 'y') })).sort((a, b) => b.y - a.y);
+  const casos = {
+    'BS.54': parS5PB13(), negativos: parDePB13([-5, 10], [-20, 3]), 'todos negativos': parDePB13([-5, -10], [-7, null]), 'todos cero': parDePB13([0, 0], [0, null]),
+    'sin ningún valor': parDePB13([null, null], [null, null]), 'sin resultados': parDePB13([80, 85, 90], [null, null, null]), 'muy pequeño': parDePB13([0.001], [0.001]),
+    enormes: parDePB13([1e308, -1e308], [-1e308, 1e308]), 'mil millones': parDePB13([1000000000, 250000000], [-1000000000, 999999999]), 'no redondo': parDePB13([0.3, 7], [2.1, 0.7])
+  };
+  Object.entries(casos).forEach(([nombre, par]) => {
+    ['barras', 'lineas'].forEach((forma) => {
+      const raiz = dibujarPB13(serieDePB13(par, null, null), forma);
+      const escrito = aplanarNodos(raiz).map((n) => Object.values(n.atributos).join(' ') + ' ' + n.hijos.filter((h) => typeof h === 'string').join(' ')).join(' ');
+      esperar(!/NaN|Infinity|undefined|null/.test(escrito), nombre + ' en ' + forma + ': sin NaN ni Infinity');
+      const marcas = eje(raiz);
+      const valores = marcas.map((marca) => Number(marca.texto));
+      const dados = par.periodos.flatMap((p) => [p[0], p[3]]).filter((v) => v !== null);
+      const paso = valores[1] - valores[0];
+      esperar(marcas.every((marca) => /^-?\d+(\.\d+)?$/.test(marca.texto)), nombre + ': números con punto decimal y sin separadores: ' + marcas.map((m) => m.texto.slice(0, 12)).join(' '));
+      esperar(valores.includes(0), nombre + ': incluye el cero');
+      esperar(valores.length >= 3 && valores.length <= 11, nombre + ': de 2 a 10 intervalos, salieron ' + (valores.length - 1));
+      esperar(valores[0] <= Math.min(0, ...dados) && valores[valores.length - 1] >= Math.max(0, ...dados), nombre + ': cubre el mínimo y el máximo');
+      esperar(Math.min(0, ...dados) < 0 || valores[0] === 0, nombre + ': sin negativos arranca en cero');
+      esperar(Math.max(0, ...dados) > 0 || Math.min(0, ...dados) === 0 || valores[valores.length - 1] === 0, nombre + ': todos negativos termina en cero');
+      const base = paso/Math.pow(10, Math.floor(Math.log10(paso) + 1e-9));
+      esperar([1, 2, 2.5, 5].some((b) => Math.abs(base - b) < 1e-6), nombre + ': paso 1, 2, 2.5 o 5, salió ' + paso);
+      esperar(valores.every((v, i) => i === 0 || Math.abs((v - valores[i - 1]) - paso) <= paso * 1e-6), nombre + ': pasos iguales');
+      const alturas = marcas.map((marca) => marca.y);
+      esperar(alturas.every((y, i) => i === 0 || Math.abs((alturas[i - 1] - y) - (alturas[0] - alturas[1])) < 0.02), nombre + ': a igual distancia');
+    });
+  });
+  ['todos cero', 'sin ningún valor'].forEach((nombre) => {
+    const valores = eje(dibujarPB13(serieDePB13(casos[nombre], null, null), 'barras')).map((m) => Number(m.texto));
+    exactoPI(esperar, [valores[0], valores[valores.length - 1]], [0, 1], nombre + ': de 0 a 1');
+  });
+  const barras = (par) => {
+    const raiz = dibujarPB13(serieDePB13(par, null, null), 'barras');
+    return metasMarcaPB13(raiz).concat(resultadosMarcaPB13(raiz)).map((n) => ({ y: numeroPB13(n, 'y'), alto: numeroPB13(n, 'height') }));
+  };
+  const [m10, m40, r20, r0] = barras(parDePB13([10, 40], [20, 0]));
+  cercaDe(esperar, m10.alto/m40.alto, 0.25, 0.001, '10 contra 40');
+  cercaDe(esperar, r20.alto/m40.alto, 0.5, 0.001, '20 contra 40');
+  esperar(r0.alto >= 2, 'una barra en cero mide 2 o más');
+  [m10, m40, r20, r0].forEach((barra) => cercaDe(esperar, barra.y + barra.alto, m40.y + m40.alto, 0.02, 'las barras salen del cero'));
+  const [n5, p10, n20, p3] = barras(casos.negativos);
+  cercaDe(esperar, n5.alto/n20.alto, 0.25, 0.001, '-5 contra -20');
+  cercaDe(esperar, p3.alto/p10.alto, 0.3, 0.001, '3 contra 10');
+  cercaDe(esperar, n5.y, p10.y + p10.alto, 0.02, 'las negativas cuelgan del cero');
+  cercaDe(esperar, n20.y, p3.y + p3.alto, 0.02, 'la otra negativa también');
+  barras(casos['todos cero']).forEach((barra) => esperar(barra.alto >= 2, 'con todo en cero cada barra mide 2 o más'));
+  barras(parDePB13([1000000000], [1])).forEach((barra) => esperar(barra.alto >= 2, 'un valor pequeño junto a uno grande mide 2 o más'));
+});
+
+prueba('X.372', 'Los rótulos del eje horizontal con 1, 12, 13, 14, 40 y 365 filas, por sus períodos, separados y con el ancho que crece (CD363)', (esperar) => {
+  const numeros = (n) => Array.from({ length: n }, (x, i) => i + 1);
+  const casos = [[1, [1]], [12, numeros(12)], [13, [1, 3, 5, 7, 9, 11, 13]], [14, [1, 3, 5, 7, 9, 11, 14]], [40, [1, 5, 9, 13, 17, 21, 25, 29, 33, 40]],
+    [365, [1, 35, 69, 103, 137, 171, 205, 239, 273, 307, 365]]];
+  const anchos = casos.map(([n, esperados]) => {
+    const serie = serieDePB13(corridosPB13(n), null, null);
+    return ['barras', 'lineas'].map((forma) => {
+      const raiz = dibujarPB13(serie, forma);
+      exactoPI(esperar, contenidoPB13(raiz, 'g-grafico-rotulo-x'), esperados.map((p) => 'Período ' + p), n + ' filas en ' + forma);
+      const equis = conClasePB13(raiz, 'g-grafico-rotulo-x').map((t) => numeroPB13(t, 'x'));
+      const metas = metasMarcaPB13(raiz);
+      const resultados = resultadosMarcaPB13(raiz);
+      exactoPI(esperar, [metas.length, resultados.length], [n, n], n + ' filas: una marca por período');
+      esperados.forEach((p, i) => {
+        const centroDe = (marca) => (marca.etiqueta === 'circle' ? numeroPB13(marca, 'cx') : numeroPB13(marca, 'x') + numeroPB13(marca, 'width')/2);
+        cercaDe(esperar, (centroDe(metas[p - 1]) + centroDe(resultados[p - 1]))/2, equis[i], 0.05, n + ' filas: el rótulo del período ' + p + ' queda bajo sus marcas');
+      });
+      esperar(equis.every((x, i) => i === 0 || x - equis[i - 1] >= 79), n + ' filas: los rótulos quedan separados');
+      const bajo = Math.max(...conClasePB13(raiz, 'g-grafico-rotulo-y').map((t) => numeroPB13(t, 'y')));
+      esperar(conClasePB13(raiz, 'g-grafico-rotulo-x').every((t) => numeroPB13(t, 'y') - bajo >= 18), n + ' filas: los rótulos horizontales quedan debajo del último número del eje vertical');
+      esperar(equis[0] >= 40 && equis[equis.length - 1] <= Number(raiz.atributos.width) - 40, n + ' filas: el primero y el último caben');
+      return Number(raiz.atributos.width);
+    })[0];
+  });
+  esperar(anchos.every((ancho, i) => i === 0 || ancho > anchos[i - 1]), 'el ancho crece con las filas: ' + anchos.join(' '));
+  exactoPI(esperar, contenidoPB13(dibujarPB13(serieDePB13(parS5PB13(), 2, 3), 'barras'), 'g-grafico-rotulo-x'), ['30/06/2027', '30/09/2027'], 'con fecha, la etiqueta es la fecha');
+});
+
+prueba('X.373', 'La hoja "Períodos" exportada y armarSerie dan el mismo color y la misma fecha en cada período (CD364)', (esperar) => {
+  const parteB = s5PB10();
+  parteB.pares[0].periodos.push([95, 90, 100, null, '2027-12-31'], [95, 90, 100, 99, null], [95, null, 100, 99, '2028-03-31']);
+  parteB.pares[1].periodos.push([6, 8, 2, 1, null]);
+  const m = montarPB12(parteAPB7(), parteB);
+  m.exportar();
+  const hoja = abrirPB12(m).filas('Períodos').slice(2);
+  const pb = m.pb();
+  const deLaSerie = [];
+  pb.pares.forEach((par) => {
+    const indicador = pb.indicadores.find((i) => i.id === par.indicador);
+    serieDePB13({ tipo: indicador.ficha.tipo, periodos: par.periodos }, null, null).filas.forEach((f) => {
+      deLaSerie.push([indicador.texto, f.periodo, f.fecha === null ? null : f.etiqueta, f.nombreColor]);
+    });
+  });
+  const dato = (valor) => (valor === undefined ? null : valor);
+  const deLaHoja = hoja.map((fila) => [fila[2], fila[3], dato(fila[4]), dato(fila[9])]);
+  const orden = (filas) => filas.slice().sort((a, b) => (a[0] + String(100 + a[1])).localeCompare(b[0] + String(100 + b[1])));
+  exactoPI(esperar, deLaHoja.length, 11, 'once períodos');
+  exactoPI(esperar, orden(deLaSerie), orden(deLaHoja), 'el mismo color y la misma fecha');
+});
+
+const MARCAS_PB13 = [
+  ['    /* PE, Parte B, decimotercer bloque: inicio del estilo del gráfico (CD358 a CD363). */', '    /* PE, Parte B, decimotercer bloque: fin del estilo. */'],
+  ['      // PE, Parte B, decimotercer bloque: inicio de armarSerie (CD356 y CD357).', '      // PE, Parte B, decimotercer bloque: fin de armarSerie.'],
+  ['    // PE, Parte B, decimotercer bloque: inicio de las ayudas del gráfico (Construction II, decimotercer bloque; CD359 a CD363).', '    // PE, Parte B, decimotercer bloque: fin de las ayudas del gráfico.'],
+  ['      // PE, Parte B, decimotercer bloque: inicio de dibujarGrafico (CD358 a CD363).', '      // PE, Parte B, decimotercer bloque: fin de dibujarGrafico.']
+];
+
+prueba('X.374', 'Anclas del código: solo el decimotercer bloque sobre el index.html de f5c54e0, con sus marcas y sin caracteres prohibidos (CD365)', (esperar) => {
+  const cuenta = (texto, parte) => texto.split(parte).length - 1;
+  const sha = (texto) => require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex');
+  const viejo = sinBloque13PB(sinPosterioresPB(13, html));
+  exactoPI(esperar, [sha(viejo), Buffer.byteLength(viejo, 'utf8')], ['448f554f6452be51f1e7dbb9a087a2389a7cf49124a5a591f6b209751990468d', 1263714], 'sin lo nuevo es el index.html de f5c54e0');
+  const fragmentos = MARCAS_PB13.map(([apertura, cierre]) => {
+    exactoPI(esperar, [cuenta(html, apertura + '\n'), cuenta(html, cierre + '\n')], [1, 1], 'cada marcador aparece una vez: ' + apertura.trim().slice(0, 100));
+    const ini = html.indexOf(apertura);
+    const fin = html.indexOf(cierre, ini);
+    return ini >= 0 && fin > ini ? html.slice(ini, fin + cierre.length) : '';
+  });
+  exactoPI(esperar, [cuenta(html, 'PE, Parte B, decimotercer bloque: inicio'), cuenta(html, 'PE, Parte B, decimotercer bloque: fin')], [4, 4], 'cuatro aperturas y cuatro cierres');
+  const antiguas = new Set(viejo.split('\n'));
+  const agregado = fragmentos.join('\n') + '\n' + html.split('\n').filter((linea) => !antiguas.has(linea)).join('\n');
+  esperar(fragmentos.every((texto) => texto.length > 0), 'los cuatro fragmentos existen');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'lo agregado no contiene el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|\.\.\.\.|\u2026|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida, sin espacios al final ni emojis');
+  esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b|toISOString|\bIntl\b|toLocale/.test(agregado), 'lo agregado no escribe HTML ni lee el reloj');
+  const declaraciones = (texto) => (texto.match(/^    (?:function|const|let|var|class) [A-Za-z_$][\w$]*/gm) || []).map((d) => d.split(' ').pop());
+  const fuera = declaraciones(sinBloque13PB(scriptPorId('app')));
   const nuevas = declaraciones(scriptPorId('app')).filter((nombre) => !fuera.includes(nombre));
   esperar(nuevas.length > 0 && nuevas.every((nombre) => nombre.endsWith('PB')), 'los nombres nuevos terminan en PB: ' + nuevas.join());
 });
