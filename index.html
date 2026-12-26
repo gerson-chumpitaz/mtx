@@ -155,6 +155,9 @@
       main:has(#matriz-pe:not([hidden]) [data-pb-pantalla="comparar"]) { max-width: 92rem; }
     }
     /* PE, Parte B, decimocuarto bloque: fin del estilo de las vistas. */
+    /* PE, Parte B, decimoquinto bloque: inicio del estilo de las tablas de los cuadros de Comparar (CD378). */
+    .pb-cuadro .pb-tabla-grafico th, .pb-cuadro .pb-tabla-grafico td { font-size: 0.875rem; padding: 3px 5px; }
+    /* PE, Parte B, decimoquinto bloque: fin del estilo de las tablas de los cuadros. */
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #f5f7fa; line-height: 1.4; }
     header { background: #fff; border-bottom: 1px solid #d9e0e7; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -7981,7 +7984,21 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Recibe la rejilla de Comparar y le fija como alto mínimo el que tiene, para que un cuadro que se acorta no mueva la página (CD375).
     function sostenerAltoPB(rejilla) {
       if (rejilla && rejilla.style && rejilla.offsetHeight > 0) rejilla.style.minHeight = rejilla.offsetHeight + 'px';
+      // PE, Parte B, decimoquinto bloque: inicio del ancho que acompaña al alto (CD379).
+      // Anota en la rejilla el ancho que tiene al fijar el alto, para saber después si cambió.
+      if (rejilla && rejilla.style && rejilla.offsetHeight > 0) rejilla.anchoSostenidoPB = rejilla.offsetWidth;
+      // PE, Parte B, decimoquinto bloque: fin del ancho que acompaña al alto.
     }
+
+    // PE, Parte B, decimoquinto bloque: inicio de la liberación del alto de Comparar (CD379).
+    // Recibe la rejilla de Comparar, o nada si no está dibujada, y le quita el alto mínimo si su ancho ya no es el que tenía al fijarlo. No devuelve nada,
+    // no redibuja, no guarda ni mueve el foco. Con el mismo ancho lo conserva, porque la barra de un teléfono cambia solo el alto de la ventana.
+    function liberarAltoPB(rejilla) {
+      if (!rejilla || !rejilla.style || rejilla.anchoSostenidoPB === undefined || rejilla.offsetWidth === rejilla.anchoSostenidoPB) return;
+      rejilla.style.minHeight = '';
+      delete rejilla.anchoSostenidoPB;
+    }
+    // PE, Parte B, decimoquinto bloque: fin de la liberación del alto de Comparar.
 
     // Recibe una zona con su resultado y deja a la vista el aviso de rango invertido, si lo hay (CD375).
     function asomarRangoPB(zona) {
@@ -13736,6 +13753,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       },
 
       despacharEvento(evento) {
+        // PE, Parte B, decimoquinto bloque: inicio del cambio de tamaño de la ventana (CD379).
+        // Recibe el "resize" de window, que no tiene closest, y por eso se atiende antes de mirar el objetivo.
+        if (evento.type === 'resize') {
+          liberarAltoPB(controlMapaPB('data-pb-cuadros'));
+          return;
+        }
+        // PE, Parte B, decimoquinto bloque: fin del cambio de tamaño de la ventana.
         const objetivo = evento.target;
         if (!objetivo || !objetivo.closest) return;
         // PE, Parte B, duodécimo bloque: inicio de la pulsación y de la tecla (CD346).
@@ -14119,6 +14143,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // PE, Parte B, duodécimo bloque: inicio de la escucha de la pulsación y de la tecla (CD346).
       ['pointerdown', 'keydown'].forEach((tipo) => document.addEventListener(tipo, (evento) => Vista.despacharEvento(evento)));
       // PE, Parte B, duodécimo bloque: fin de la escucha de la pulsación y de la tecla.
+      // PE, Parte B, decimoquinto bloque: inicio de la escucha del cambio de tamaño de la ventana (CD379).
+      if (typeof window !== 'undefined') window.addEventListener('resize', (evento) => Vista.despacharEvento(evento));
+      // PE, Parte B, decimoquinto bloque: fin de la escucha del cambio de tamaño de la ventana.
       mostrarMatriz(estado.matrizActiva);
       MATRICES.forEach(actualizarMatriz);
     }

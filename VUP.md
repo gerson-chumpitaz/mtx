@@ -19340,3 +19340,120 @@ Los puntos nuevos siguen la numeración y empiezan en el 73. El punto 72 queda a
 73. **Espacio al pie de Comparar.** Por conservar el alto, al vaciar o acortar cuadros puede quedar un espacio en blanco al final hasta abrir Comparar otra vez. Por confirmar.
 74. **La tabla en pantalla angosta.** En 390 de ancho las columnas "Resultado" y "Color" se ven desplazando la tabla dentro de su caja. Por confirmar.
 75. **Un rango que deja de existir.** CD372 dice que vale como no elegido; se entendió que se olvida y no vuelve si los períodos reaparecen. Por confirmar.
+
+### Decisiones del juez al preparar el decimoquinto bloque (CD377 a CD385)
+
+Las aprueba el estudiante al entregar este archivo. Cierran la Construction II de la Parte B: completan las pruebas transversales, corrigen dos defectos que el juez encontró al verificar el bloque 14, agregan una prueba que faltaba y registran la medición de la capacidad que CD288 reserva para este bloque.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué entra en el último bloque? | **CD377.** Las pruebas BS.28, BS.62 y BS.63 completas, una prueba de la cadena completa, la corrección de dos defectos de Comparar, la prueba que faltaba de CD372, el registro de la medición de la capacidad, la línea 3 y el estado de la fase. No se agregan funciones. Los demás puntos abiertos, incluido el 79, quedan sin tocar. |
+| ¿Cómo se evita que la tabla de un cuadro recorte la columna "Color"? | **CD378.** Solo en los cuadros de Comparar, las celdas y los encabezados de la tabla usan `font-size: 0.875rem` y `padding: 3px 5px`. La tabla de la vista del gráfico no cambia. El juez lo midió en Chromium con números de cuatro cifras y dos decimales: con la letra del sistema de la máquina de medición y con Liberation Sans, a 1280, 1366, 1536 y 1920 de ancho la tabla no se desplaza en horizontal. A 1200 puede faltar hasta 8 px y a 390 sigue el desplazamiento (punto 74). |
+| ¿Cuándo se libera el alto que Comparar conserva? | **CD379.** El alto mínimo de la rejilla se fija como hasta ahora al cambiar un cuadro (punto 73) y se libera cuando el ancho de la rejilla deja de ser el que tenía al fijarlo. Se revisa al cambiar el tamaño de la ventana. Si el ancho no cambió, el alto se conserva, porque la barra de direcciones de un teléfono cambia solo el alto de la ventana. Liberar no redibuja, no guarda, no mueve el foco y no toca las elecciones de los cuadros. |
+| ¿Qué pasa con el rango al cambiar el indicador de un cuadro? | **CD380.** Se mantiene CD372: cambiar el indicador deja Desde y Hasta sin elegir. El código ya lo hace y se agrega la prueba, porque una versión que conservara el rango pasaba la suite. |
+| ¿Qué significa que BS.28, BS.62 y BS.63 estén completas? | **CD381.** Cada cláusula "Dado", "Cuando" y "Entonces" de las tres pruebas tiene una comprobación a través de la Vista, con sus eventos y lo que queda dibujado. Recargar es crear una aplicación nueva sobre el mismo almacén, con el texto guardado, y dibujarla otra vez; no basta con comparar lo que devuelve `Persistencia.cargar`. Los valores esperados se transcriben a mano desde `VUP.md`. Si una cláusula no se cumple, no se cambia `index.html` ni se ajusta lo esperado: se informa. |
+| ¿Qué recorre la prueba de la cadena completa? | **CD382.** Parte de una Parte A con finales y una Parte B vacía y hace por eventos: agregar perspectivas, asignarlas, agregar un grupo y una relación en el mapa, agregar líneas en el tablero, llenar las tres fichas, agregar períodos y metas, escribir y guardar en el Control, graficar, elegir dos cuadros en Comparar, exportar y comprobar en las hojas de la Parte B los mismos valores, recargar y comprobar que todo sigue. Comprueba además que la Parte A guardada queda idéntica a la inicial. |
+| ¿Cambia la política de capacidad con el estado de la aplicación? | **CD383.** No: se mantiene CD263, sin tope propio, con el aviso de guardado fallido. La medición está abajo. Corrige la tabla de la Construction I: un período completo ocupa cerca de 39 caracteres y no 33. |
+| ¿Qué se hace con los límites que aparecieron al medir? | **CD384.** Se registran como puntos 76 a 80 y no se cambia el código por ellos en este bloque. |
+| ¿Qué dice el estado de la fase? | **CD385.** Con este commit cierra la Construction II de la Parte B, en 15 commits sin publicar (CD281). Siguen la Construction III de la Parte B, la Transition y la publicación. No se declara terminada la Parte B. |
+
+### Medición de la capacidad con el estado de la aplicación (CD288)
+
+La hizo el juez fuera del repositorio, el 26 de diciembre de 2026, con `index.html` del commit a67f38b en Chromium 158.0.8127.88 sin ventana, en una máquina Linux, con un perfil limpio y el valor de la clave `mtx.estado`, cuyo límite es de 5 242 870 caracteres. Los datos son generados y no son de un estudiante. La forma sí es la de la aplicación: cada estado medido en las pantallas se cargó, se recorrió y volvió a guardarse desde la aplicación con la misma longitud, sin perder períodos, líneas, relaciones ni seguimientos.
+
+**Estado.** La Parte B en el máximo del protocolo (10 perspectivas, 70 finales con perspectiva, 50 grupos, 500 relaciones, 100 líneas sobre 100 pares, 100 indicadores, 100 inductores, 100 iniciativas y sus fichas), con textos libres de 0 (F0), 50 (F1) y 200 (F2) caracteres con tildes, y períodos con sus cinco valores. La Parte A tiene 70 finales. Para el caso con PI en su máximo teórico, el resto de la aplicación se llevó a los 4 733 428 caracteres de la Transition de la Parte A con un texto de relleno en la Parte A: reproduce el tamaño y no el contenido.
+
+**Con las demás matrices vacías**, todo cabe:
+
+| Períodos | F0 | F1 | F2 |
+|---|---|---|---|
+| Ninguno | 111 492 | 196 390 | 467 890 |
+| 36 por par (3 600) | 251 592 | 336 490 | 607 990 |
+| 365 por par (36 500) | 1 534 792 | 1 619 690 | 1 891 190 |
+
+El máximo de diseño ocupa entre el 29 % y el 36 % del límite.
+
+**Con PI en su máximo teórico**, el mayor total de períodos que el navegador aceptó, y el primero que rechazó, fueron:
+
+| Textos | Acepta | Longitud | Rechaza | Períodos por par con 100 pares |
+|---|---|---|---|---|
+| F0 | 10 359 | 5 242 845 | 10 360 | 103 |
+| F1 | 8 255 | 5 242 839 | 8 256 | 82 |
+| F2 | 1 563 | 5 242 851 | 1 564 | 15 |
+
+**En qué difiere de la Construction I.** Allí un período se calculó en 33 caracteres y con PI en su máximo cabían 11 786, 9 801 y 3 846. Con la forma que escribe la aplicación, un período con dos cifras enteras, dos decimales y fecha ocupa cerca de 39, y el estado F2 de esta medición llena más texto que el de entonces [VERIFICAR la causa de esa segunda diferencia]. En el caso extremo de PI en su máximo con textos de 200 caracteres no caben ni 36 períodos por par. La razón de CD263 no cambia: ese caso exige llenar PI hasta su máximo teórico.
+
+**Al pasarse del límite.** Con el almacén lleno, agregar un período en Metas lo muestra en pantalla, deja guardado lo anterior y muestra "No se pudo guardar; exporte sus datos antes de cerrar". Al recargar vuelve lo último que se guardó.
+
+**Tiempos con 36 500 períodos y textos F2**, en milisegundos, en la máquina de medición; en la computadora de un estudiante pueden ser mayores [VERIFICAR]:
+
+| Acción | Tiempo |
+|---|---|
+| Recargar la página | 117 |
+| Abrir B6, Control (100 filas) | 415 |
+| Volver del gráfico o de Comparar al Control | 312 |
+| Abrir B2, B3, B4 y B1 | 117, 110, 61 y 38 |
+| Abrir el gráfico de 365 períodos | 74 |
+| Elegir cada cuadro de Comparar, con 365 períodos | 33 a 42 |
+| Cambiar una meta en B5 | 25 a 42 |
+| Escribir en el Control, por evento | 25 a 28 |
+| Escribir en un texto de B1, por evento | 17 a 33 |
+| Exportar a Excel (archivo de 41,7 millones de bytes) | 3 312 |
+
+Con esto queda medido el punto 49.
+
+#### Puntos que agrega el juez, marcados [VERIFICAR]
+
+76. **La letra de Windows en los cuadros.** El ancho de la tabla de CD378 no se midió con Segoe UI. Por confirmar en la computadora del estudiante.
+77. **Tamaño del Excel.** Con el máximo de períodos el archivo pasa de 2,7 millones de bytes (3 600 períodos) a entre 23 y 42 millones (36 500). Se escribe sin comprimir. Por decidir.
+78. **Textos de la Parte A de más de 32 767 caracteres.** Excel no admite una celda más larga: la exportación de la Parte A falla y lo dice con un aviso. Se vio con el texto de relleno de la medición. Por decidir.
+79. **El botón activo al pasar el puntero.** En el menú principal y en el recorrido de la Parte A, el botón activo queda con letra blanca sobre fondo gris claro mientras el puntero está encima. Viene de antes de la Parte B. Por decidir.
+80. **Capacidad con PI en su máximo y textos largos.** Caben 15 períodos por par con 100 pares. Por confirmar que se acepta como límite conocido.
+
+### Decimoquinto bloque: el cierre
+
+#### 1. Qué se implementó
+
+El bloque no agrega funciones para el estudiante. Corrige dos defectos de Comparar: la tabla de un cuadro usa letra más chica y menos margen, para que la columna "Color" entre desde 1280 de ancho (CD378), y el alto que la rejilla conserva se libera cuando cambia su ancho (CD379).
+
+El código nuevo de `index.html` son cinco fragmentos entre comentarios de apertura y de cierre: el estilo de las tablas de los cuadros, el ancho que `sostenerAltoPB` anota junto al alto, la función suelta `liberarAltoPB`, la atención del cambio de tamaño en `despacharEvento` y su escucha en `arrancar`. Ninguna línea existente se cambió ni se borró. El Validador, los dos motores, la Persistencia y el Exportador no cambian.
+
+Las pruebas nuevas son X.387 a X.394. X.387, X.388 y X.389 recorren BS.28, BS.62 y BS.63 en la pantalla (CD381). X.390 hace la cadena completa hasta la exportación y la recarga (CD382). X.391 cubre el rango al cambiar el indicador de un cuadro (CD380), X.392 la regla de estilo (CD378), X.393 el alto (CD379) y X.394 las anclas del código.
+
+#### 2. Criterios aplicados donde las fases anteriores no fijaban un valor
+
+- **Con qué ancho se compara.** Con el que tenía la rejilla la última vez que se fijó el alto, que se renueva cada vez que cambia un cuadro. Se anota en el propio elemento de la rejilla, se olvida al liberar y no se guarda.
+- **Recargar en las pruebas.** Cada recarga arranca la aplicación con su función de inicio sobre el mismo almacén. En el documento simulado, las secciones de los otros módulos usan elementos de prueba que aceptan cualquier pedido.
+- **Copia de texto atrasada.** La aplicación renueva la copia del texto de un objetivo al abrir la Parte B (CD316), así que con los eventos normales siempre está al día. X.389 deja a propósito una copia atrasada para comprobar que el Control, el gráfico y Comparar leen el texto de la Parte A.
+
+#### 3. Verificación
+
+El comando es `node tests/elaboration1.test.js`, en la carpeta del repositorio, con Node 24.18.0 en Windows. Antes de tocar nada la suite daba "509 de 509 comprobaciones correctas." Con las ocho pruebas nuevas escritas y sin código daba "514 de 517", y fallaban X.392, X.393 y X.394. X.387 a X.391 comprueban lo que ya existía y pasaban. Con el código da "517 de 517 comprobaciones correctas.", sin ninguna falla, y el resultado es el mismo en las zonas America/New_York, Europe/Madrid, Pacific/Auckland y America/Lima.
+
+Entre los ayudantes y las pruebas existentes solo cambiaron dos cosas: se agregó `sinBloque15PB` con su línea en `sinPosterioresPB`, y el comentario inicial del archivo nombra las pruebas nuevas. Ningún valor esperado anterior cambió.
+
+En una copia temporal se cambiaron a propósito ocho comportamientos: cargar la Parte B vacía, perder los períodos actuales al recargar, tomar el texto del Control de la copia guardada, conservar Desde y Hasta al cambiar el indicador, no liberar nunca el alto, liberarlo con cualquier cambio de tamaño, aplicar la regla de CD378 también a la vista del gráfico y no escuchar el cambio de tamaño. Cada uno hacía fallar alguna prueba.
+
+También se abrió la aplicación en Microsoft Edge sin ventana, con un perfil temporal, la red bloqueada y datos de prueba con números de cuatro cifras y dos decimales, en 390, 1200, 1280, 1366, 1536 y 1920 de ancho. La letra fue Segoe UI. La tabla de un cuadro midió como máximo 338.1 píxeles de ancho, y 322.2 la de un solo período. Su caja midió 296 en 390, 337 en 1200 y 338 desde 1280. Por eso en 390 se desplaza dentro de la caja (faltan 42 píxeles), en 1200 falta 1 píxel en las tablas más anchas y desde 1280 no hay desplazamiento horizontal. Antes de este bloque la tabla medía 408.5 y se desplazaba en los seis cuadros en 1200 y 1280, y en cuatro en 1366. La página no se desplazó en horizontal en ningún ancho.
+
+Al vaciar tres cuadros en 390 y ensanchar a 1366 no queda espacio en blanco al pie; la versión anterior dejaba 3071 píxeles. Al vaciar tres cuadros en 1366 y cambiar solo el alto de la ventana, nada se movió. Al recargar con datos en las seis etapas, cada una se ve igual y el texto guardado es idéntico. Se miraron las capturas de Comparar en 1280 y 1366, y la columna "Color" se ve entera.
+
+Lo que no se comprobó: los cambios de tamaño se simularon con la emulación del navegador y no arrastrando una ventana ni en un teléfono, no se exportó a Excel desde el navegador, y no se miró en Firefox, con lector de pantalla, en un dispositivo táctil ni fuera de Windows.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Los puntos nuevos siguen la numeración de las decisiones de este bloque y empiezan en el 81.
+
+81. **La pantalla abierta al recargar.** BS.28 y EB12 dicen que la pantalla abierta no se conserva. Al recargar, la aplicación abre la Parte A (CD313), pero la etapa activa de la Parte B sí se guarda (CD259), así que al volver a la Parte B se ve la etapa en la que se estaba. No se cambió. Por confirmar.
+
+### Estado de la fase
+
+Con este commit cierra la Construction II de la Parte B. El estudiante puede hacer esto:
+
+- **B1 a B3.** Definir las perspectivas, repartir en ellas los objetivos finales de la Parte A y armar el mapa con sus grupos y relaciones.
+- **B4 y B5.** Armar el tablero, llenar las fichas de objetivos, indicadores e iniciativas y definir los períodos y las metas de cada indicador.
+- **B6, el Control.** Escribir y guardar resultados, fechas y umbrales, elegir el período actual y ver el color de cada meta, con filtro por frecuencia.
+- **Gráfico y Comparar.** Ver la meta contra los logros de un indicador, en barras o en líneas, y comparar hasta seis indicadores a la vez.
+- **Exportación.** Llevar la Parte B al mismo `Mtx-PE.xlsx`, con sus hojas después de las de la Parte A.
+
+Son 15 commits locales de la Construction II de la Parte B, sin publicar (CD281). Faltan la Construction III de la Parte B, la Transition y la publicación, así que la Parte B no está terminada. Siguen abiertos los puntos marcados [VERIFICAR] y los puntos PB1 a PB36; este cierre no los da por resueltos.
