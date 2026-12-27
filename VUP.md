@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19 y cerró su Elaboration I y II y su Construction I el 2026-12-20, con las decisiones CD205 a CD280, las de comportamiento EB1 a EB25, las de diseño EDB1 a EDB17 y las pruebas BS.1 a BS.64; esa documentación se publicó con el push que llegó a 568148c. Después completó la Construction II, en quince bloques, y la Construction III, con las correcciones de los puntos 82, 83 y 84 y de CP-312, el plan de pruebas manual (CP-264 a CP-330) y su ejecución, en la que CP-264 a CP-328 quedaron en Sí y CP-329 y CP-330 sin ejecutar. Registró su Transition el 2026-12-26, con la lista de sus puntos [VERIFICAR] abiertos. El 2026-12-26 se publicó la Parte B con el push que llegó a 4a831d0, que subió 23 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada, con datos de las dos partes, es idéntica byte a byte a la generada en local. Después de publicar, el juez ejecutó CP-330 solo en emulación, no en un teléfono físico, y su casilla queda sin marcar. El registro de esta publicación se publica con un segundo push (CD416). Ese segundo push llegó a 49cf3aa. El 2026-12-27 se integró en local el diseño visual de estilo XP que propuso el estudiante, como requisito transversal (CD419 a CD422), sin publicar todavía.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19 y cerró su Elaboration I y II y su Construction I el 2026-12-20, con las decisiones CD205 a CD280, las de comportamiento EB1 a EB25, las de diseño EDB1 a EDB17 y las pruebas BS.1 a BS.64; esa documentación se publicó con el push que llegó a 568148c. Después completó la Construction II, en quince bloques, y la Construction III, con las correcciones de los puntos 82, 83 y 84 y de CP-312, el plan de pruebas manual (CP-264 a CP-330) y su ejecución, en la que CP-264 a CP-328 quedaron en Sí y CP-329 y CP-330 sin ejecutar. Registró su Transition el 2026-12-26, con la lista de sus puntos [VERIFICAR] abiertos. El 2026-12-26 se publicó la Parte B con el push que llegó a 4a831d0, que subió 23 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada, con datos de las dos partes, es idéntica byte a byte a la generada en local. Después de publicar, el juez ejecutó CP-330 solo en emulación, no en un teléfono físico, y su casilla queda sin marcar. El registro de esta publicación se publica con un segundo push (CD416). Ese segundo push llegó a 49cf3aa. El 2026-12-27 se integró en local el diseño visual de estilo XP que propuso el estudiante, como requisito transversal (CD419 a CD422), y se publicó ese día con el push que llegó a 77b2337. También el 2026-12-27 se completó la Historia 6 con la definición de la GE del libro del curso (CD423 a CD429), como commit local sin publicar.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -20245,3 +20245,96 @@ Todo lo de esta tabla es relato del juez, hecho antes del commit sobre una copia
 2. El estudiante mira el diseño en Chrome, con `index.html` abierto desde su carpeta, y lo aprueba o pide cambios.
 3. Con su aprobación, el juez autoriza el push, el estudiante lo ejecuta y se verifica el sitio.
 4. Después, un video de instrucciones sobre la versión final, pedido por el estudiante y todavía sin diseñar.
+
+## Requisito: Gran Estrategia (GE), la Historia 6 completada
+
+La GE quedó pendiente en el Módulo 1 porque la especificación inicial no definía el origen de los ejes, su escala ni el punto de corte. El 2026-12-27 el estudiante preguntó si faltaba algo, y el juez encontró que el libro de Matrices de Combinación del curso sí define la GE, en una hoja y sus macros. Esa hoja no se había revisado. El juez la leyó sin modificar el libro, y el estudiante aprobó ese mismo día las decisiones de abajo. Los textos de esta parte los redactó el juez (la IA). La construye Claude Code.
+
+### 1. Decisiones (CD423 a CD429)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué entradas tiene la GE? | **CD423.** La posición competitiva sale de otros módulos. El estudiante solo escribe el crecimiento del mercado, un número de -20 a 20, una sola vez. El libro tiene una casilla por versión, pero se trata del mismo mercado. Se guarda en `datos.GE.crecimiento`; un estado guardado sin ese campo vale como vacío. |
+| ¿Cuántas matrices hay? | **CD424.** Dos, como en el libro. "Con PEYEA": la posición es el promedio de la Ventaja Competitiva (VC), de -6 a -1, con el corte en -3.5. "Con MPC": la posición es el total de "Mi empresa" (la primera), de 1 a 4, con el corte en 2.5. Cada una aparece cuando su módulo de origen está completo y es válido, igual que la MIE con EFI y EFE. |
+| ¿Qué pasa en el corte exacto? | **CD425.** La posición es fuerte si es mayor o igual que el corte. En el libro, un -3.5 exacto en la versión PEYEA no asigna cuadrante y deja el texto anterior. |
+| ¿Y con crecimiento 0? | **CD426.** El crecimiento es rápido si es mayor que 0 y lento si es 0 o menor, como resulta en el libro. |
+| ¿Qué cuadrantes y estrategias? | **CD427.** I: fuerte y rápido. II: débil y rápido. III: débil y lento. IV: fuerte y lento. Las listas son las de las macros del libro (tabla de abajo) y reemplazan a las de la Historia 6. Se corrige una errata del libro en el cuadrante IV. |
+| ¿Qué muestra y exporta? | **CD428.** Por cada versión: la posición, el crecimiento, el cuadrante, las estrategias y un gráfico con el punto y sus líneas a los ejes. "Exportar a Excel" queda habilitado en GE y genera `Mtx-GE.xlsx`. |
+| ¿Cómo entra en el código y en las pruebas? | **CD429.** Lo nuevo va entre marcas, la cadena de anclas suma `sinBloque22PB`, que deshace también las líneas cambiadas, y los textos del diseño visual que daban la GE por pendiente se actualizan. |
+
+| Cuadrante | Estrategias, en este orden |
+|---|---|
+| I | Desarrollo del mercado; Penetración en el mercado; Desarrollo del producto; Integración hacia adelante; Integración hacia atrás; Integración horizontal; Diversificación concéntrica |
+| II | Desarrollo del mercado; Penetración en el mercado; Desarrollo del producto; Integración horizontal; Diversificación; Liquidación |
+| III | Disminución; Diversificación concéntrica; Diversificación horizontal; Diversificación conglomerada; Desinversión; Liquidación |
+| IV | Diversificación concéntrica; Diversificación horizontal; Diversificación conglomerada; Riesgos compartidos |
+
+### 2. Pantalla
+
+Campo: "Crecimiento del mercado (de -20 a 20)". Acepta coma o punto decimal. Debajo del título, un texto de ayuda dice que la posición competitiva sale de la PEYEA y de la MPC.
+
+| Situación | Qué se ve |
+|---|---|
+| El campo está vacío | Sin errores. Pista: "Escriba el crecimiento del mercado para ubicar la empresa en la GE." |
+| El valor no es un número de -20 a 20 | Error: "El crecimiento del mercado debe ser un número de -20 a 20." Sin matrices. |
+| Una fuente no tiene datos | Mensaje: "Complete la matriz PEYEA para ubicar la empresa en la GE." (o MPC). La otra matriz se muestra si su fuente sirve. |
+| Una fuente tiene datos inválidos | Mensaje: "Corrija la matriz PEYEA para ubicar la empresa en la GE: " seguido del primer error de esa matriz (o MPC). |
+| Ninguna fuente sirve | Los dos mensajes, sin matrices y sin exportación. |
+
+Cada matriz lleva el título "GE con PEYEA" o "GE con MPC". Dice la posición ("Fuerte" o "Débil") con su valor con dos decimales, el crecimiento ("Rápido" o "Lento"), "Cuadrante I" (a IV) y la lista numerada de estrategias. El gráfico pone la posición en el eje horizontal, débil a la izquierda y fuerte a la derecha, y el crecimiento en el vertical, rápido arriba. El corte cae en el centro. Los cuadrantes se rotulan I arriba a la derecha, II arriba a la izquierda, III abajo a la izquierda y IV abajo a la derecha.
+
+### 3. Exportación
+
+`Mtx-GE.xlsx`, con el mismo formato de tablas de los demás módulos. Hoja "Datos": columnas "Dato" y "Valor", con "Crecimiento del mercado", "Posición competitiva (PEYEA)" y "Posición competitiva (MPC)"; solo las versiones disponibles. Hoja "Resultados": columna "Resultado" y una columna por versión disponible, "PEYEA" y "MPC", con las filas "Posición", "Crecimiento", "Cuadrante" y "Estrategia 1" en adelante; las listas más cortas dejan celdas vacías.
+
+### 4. Casos de aceptación
+
+PEYEA: los dos valores de VC de cada caso, con el resto de la matriz válido. MPC: dos factores de peso 0.50 y las dos clasificaciones de "Mi empresa".
+
+| Caso | Entrada | Crecimiento | Posición | Cuadrante |
+|---|---|---|---|---|
+| GE-1 | PEYEA, VC -2 y -3 | 5 | -2.5, fuerte | I |
+| GE-2 | PEYEA, VC -5 y -4 | 10 | -4.5, débil | II |
+| GE-3 | PEYEA, VC -5 y -6 | -8 | -5.5, débil | III |
+| GE-4 | PEYEA, VC -1 y -2 | -8 | -1.5, fuerte | IV |
+| GE-5 | PEYEA, VC -3 y -4 | 5 | -3.5, fuerte | I |
+| GE-6 | PEYEA, VC -2 y -3 | 0 | fuerte | IV |
+| GE-7 | PEYEA, VC -5 y -4 | 0 | débil | III |
+| GE-8 | MPC, 3 y 2 | 5 | 2.5, fuerte | I |
+| GE-9 | MPC, 2 y 2 | 5 | 2.0, débil | II |
+| GE-10 | MPC, 1 y 2 | -20 | 1.5, débil | III |
+| GE-11 | MPC, 4 y 4 | 0 | 4.0, fuerte | IV |
+
+Límites del campo: 20, -20 y "5,5" sirven; 20.1, -21 y "abc" dan error.
+
+### 5. Publicación del diseño visual
+
+El estudiante aprobó el diseño y el 2026-12-27 ejecutó el push de 49cf3aa a 77b2337. `git ls-remote` devolvió 77b23372006f6b2eb8abdcad3e09defbaa182e3f, y la compilación de Pages figuraba "building" en la respuesta que pegó. Según el juez, desde el navegador integrado de la aplicación de escritorio y sin caché, el sitio sirvió `index.html` (1367667 bytes), `VUP.md` (3262539 bytes) y los tres archivos de `tests` con los mismos SHA-256 del commit, y la página cargó con el diseño, los once botones de módulo y sin errores en la consola. No se probó en un teléfono físico ni en Edge.
+
+### 6. Pendiente
+
+- [VERIFICAR] 97. CD425 se aparta del libro en el corte exacto de la versión PEYEA. Conviene que el profesor lo confirme.
+- [VERIFICAR] 98. El libro dibuja dos matrices con dos casillas de crecimiento. CD423 usa una sola.
+
+### GE: implementación
+
+#### 1. Qué se implementó
+
+Claude Code construyó la sección anterior. `ubicarGE` recibe la posición, el crecimiento y la fuente. La posición sale del promedio de VC de la PEYEA y del total de la primera empresa de la MPC, cada una solo si su módulo está completo y es válido. La pantalla tiene el campo del crecimiento, un bloque de texto por versión y un dibujo por versión, con el punto y sus líneas a los dos ejes centrales. "Exportar a Excel" queda habilitado y genera `Mtx-GE.xlsx`: en "Resultados", la fila "Posición" dice "Fuerte" o "Débil" y su valor numérico queda en "Datos". En la capa de diseño cambiaron la descripción de la GE, el botón "Ver resultados", que ya aparece, y el texto de la barra de estado.
+
+Cambios en las pruebas existentes: 6.1, X.21, X.41, X.103, X.190 y X.192 afirman lo nuevo; X.412 toma las dos capas de la versión anterior a la GE; X.1 espera tres parámetros en `ubicarGE`, porque el diagrama de clases de Elaboration II es anterior. La cadena de anclas suma `sinBloque22PB`.
+
+#### 2. Verificación
+
+| Comprobación | Resultado |
+|---|---|
+| Suite | 540 de 540 en America/Lima, America/New_York, Europe/Madrid y Pacific/Auckland. |
+| Mutantes | El corte con "mayor que", el crecimiento 0 tratado como rápido y las listas II y IV intercambiadas hacen fallar X.414. |
+| Navegador | Edge sin ventana, con perfil temporal y sin red, en 1366 por 768 y 390 por 700: se ven las dos matrices, el punto cae del lado que corresponde, no hay errores de página ni desborde a lo ancho y exportar descarga `Mtx-GE.xlsx`. |
+| No comprobado | Un teléfono físico, Firefox, el modo oscuro en la GE y la apertura del archivo exportado en Excel. |
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+- [VERIFICAR] 99. La posición se muestra con dos decimales y el corte usa el valor completo. Una MPC con total 2.497 se lee "Débil (2.50)".
+- [VERIFICAR] 100. El diagrama de clases de Elaboration II todavía dice `ubicarGE(ejes)`.
+- [VERIFICAR] 101. El campo del crecimiento pide el teclado decimal, como los de la PEYEA. En algunos teléfonos ese teclado no trae el signo menos.

@@ -1,6 +1,6 @@
 'use strict';
 // Verifica Validador, MotorCalculo y Exportador de index.html contra las pruebas Given-When-Then de Elaboration I
-// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código); Módulo 5, Parte B, Control: pruebas X.325 a X.346 (las filas, los períodos, el semáforo, Guardar, los borrados, el borrador, el aviso de B1 y las anclas del código); Módulo 5, Parte B, la exportación: pruebas X.347 a X.362 (las hojas de la Parte B, su formato, sus avisos, Guardar tras un rechazo, dos huecos del Control y las anclas del código); Módulo 5, Parte B, la serie y el gráfico: pruebas X.363 a X.374 (armarSerie, dibujarGrafico, sus escalas y rótulos, un hueco de Guardar y las anclas del código); Módulo 5, Parte B, el gráfico y Comparar: pruebas X.375 a X.386 (la vista del gráfico, sus avisos, el regreso al Control, los seis cuadros y las anclas del código); Módulo 5, Parte B, el cierre: pruebas X.387 a X.394 (BS.28, BS.62, BS.63, la cadena completa, los cuadros de Comparar y las anclas del código); Módulo 5, Parte B, Construction III, primer bloque: pruebas X.395 a X.400 (el clic que provoca un rechazo, el botón activo con el puntero encima, exportar sin alterar el estado y las anclas del código); Módulo 5, Parte B, Construction III, corrección del punto 83: pruebas X.401 a X.403 (el clic que provoca un rechazo del Control sobre las etapas y las pestañas, y las anclas del código); Módulo 5, Parte B, Construction III, corrección del punto 84: pruebas X.404 a X.406 (el clic que provoca un rechazo del Control sobre Ver ficha y Definir metas, y las anclas del código); Módulo 5, Parte B, Construction III, corrección del punto 82: pruebas X.407 a X.409 (los umbrales de la Parte A: el clic al salir del campo, y las anclas del código); Módulo 5, Parte B, Construction III, corrección de CP-312: pruebas X.410 y X.411 (el foco del teclado en la Parte B y las anclas del código); diseño visual: pruebas X.412 y X.413 (las dos capas, sus anclas y lo que no tocan)).
+// (Módulo 1: pruebas 1.1 a 6.1; Módulo 2, Análisis Estructural: pruebas AE.1 a AE.10; Módulo 3, Radar Estratégico: pruebas RE.1 a RE.13; Módulo 4, Priorización de Iniciativas, Motor de Cálculo: pruebas PI.5 a PI.29 y X.8 y X.9; Validador y Persistencia: pruebas PI.1, PI.8, PI.13, PI.17, PI.21, PI.23, PI.24, PI.26 y PI.30, y X.10 a X.13; ruta de guardado compartida y refuerzo del Validador: X.14 y X.15; Vista de la Casa: X.16 a X.21; fichas: X.22 a X.25; cronograma: X.26 a X.28; vista del cronograma: X.29 a X.34; vista del seguimiento: X.35 a X.39; exportador de PI: X.40 y X.41; cobertura del exportador de PI: X.42; Módulo 5, Parte A, Motor de evaluación: pruebas PA.3 a PA.12, PA.14 a PA.17 y PA.19 a PA.21 (la parte del Motor) y X.80 y X.81; Módulo 5, Parte A, Motor de diagnóstico: pruebas PA.13, PA.23 y PA.24 (la parte del Motor) y X.82; Módulo 5, Parte A, Motor de la Historia 3: pruebas PA.26 a PA.30, PA.32 y PA.33 (la parte del Motor) y X.83; Módulo 5, Parte A, Validador: pruebas X.84 a X.93 (la parte del Validador de PA.2, PA.5 a PA.7, PA.20, PA.22, PA.25, PA.27, PA.28, PA.30 y PA.35); Módulo 5, Parte A, Estado: pruebas X.94 a X.103 (la parte del Estado de PA.18, PA.20, PA.31, PA.34, PA.35 y PA.36 a PA.38); Módulo 5, Parte A, Recorrido y evaluarPE: pruebas X.104 a X.113 (el estado de las etapas de CD8 y el retorno de evaluarPE); Módulo 5, Parte A, Pantallas A1 y A2 y fecha de fundación: pruebas X.114 a X.123 (la parte de la Vista de PA.1 y PA.2, la independencia de la zona horaria y las anclas del código); Módulo 5, Parte A, Pantallas A3 y A4 y semáforo: pruebas X.124 a X.134 (la parte de la Vista de PA.3 a PA.8, PA.21 (a) y PA.36, el método dibujarSemaforo y las anclas del código); Módulo 5, Parte A, Valores, EFI, EFE y Resumen de variables: pruebas X.135 a X.145 (la parte de la Vista de PA.9 a PA.13, PA.37 y PA.38, el cierre de N8-1 y las anclas del código); Módulo 5, Parte A, Votación y "Usar promedios": pruebas X.146 a X.154 (la parte de la Vista de PA.14 a PA.17 y de PA.10 (d), el cierre de N9-1 y N9-2 y las anclas del código); Módulo 5, Parte A, Objetivos estratégicos y Análisis FLOR: pruebas X.155 a X.163 (la parte de la Vista de PA.22 a PA.24 y las anclas del código); Módulo 5, Parte A, ADN, validación, alineamiento y SÍ o NO: pruebas X.164 a X.173 (la parte de la Vista de PA.21 (c) y PA.25 a PA.27 y las anclas del código); Módulo 5, Parte A, Objetivos finales, alineamiento con los generales y hoja final: pruebas X.174 a X.183 (la parte de la Vista de PA.28 a PA.30 y PA.32 a PA.35 y las anclas del código); Módulo 5, Parte A, Exportador: pruebas X.184 a X.192 (las hojas Datos y Resultados de la Parte A, el formato, el libro escrito, la interfaz, los datos dañados y las anclas del código); Módulo 5, Parte A, Construction III, primer bloque: pruebas X.193 y X.194 (los huecos de cobertura de los bloques 13 y 14 y las etiquetas HTML de las pantallas de A11 que dejó X.179); Módulo 5, Parte B, Estado y ayudantes compartidos: pruebas X.195 a X.206 (la forma de la Parte B, su comprobación de forma, su normalización, la carga, la recarga de BS.28 y BS.62 en lo que toca a la Persistencia, los cinco ayudantes compartidos y las anclas del código); Módulo 5, Parte B, Validador: pruebas X.207 a X.225 (los diez campos nuevos de validarEntrada, las siete hojas nuevas de listarAdvertencias, la coincidencia con la Parte A en los números con coma y las anclas del código); Módulo 5, Parte B, Motor de B1 a B3: pruebas X.226 a X.236 (resolverFinales, armarMapa y las anclas del código); Módulo 5, Parte B, Motor de B4: pruebas X.237 a X.248 (resolverLinea, resolverCambioDeElemento, consolidarTablero, calcularDescarte y las anclas del código); Módulo 5, Parte B, Motor de B5: pruebas X.249 a X.258 (resolverPeriodos, resolverPeriodoActual y las anclas del código); Módulo 5, Parte B, Motor de B6: pruebas X.259 a X.270 (armarControl, calcularColorMeta, textoPeligro y las anclas del código); Módulo 5, Parte B, Vista de B1 y B2: pruebas X.271 a X.281 (pestañas, recorrido, perspectivas, objetivos del BSC y las anclas del código); Módulo 5, Parte B, mapa estratégico: pruebas X.282 a X.292 (B3, grupos, relaciones, dibujo, lectura en texto y las anclas del código); Módulo 5, Parte B, tablero: pruebas X.293 a X.306 (B4, altas, cambios y bajas de líneas, períodos que se descartan y las anclas del código); Módulo 5, Parte B, fichas y metas: pruebas X.307 a X.324 (las tres fichas, los períodos y las metas, los avisos junto a su control, los objetivos sin número y las anclas del código); Módulo 5, Parte B, Control: pruebas X.325 a X.346 (las filas, los períodos, el semáforo, Guardar, los borrados, el borrador, el aviso de B1 y las anclas del código); Módulo 5, Parte B, la exportación: pruebas X.347 a X.362 (las hojas de la Parte B, su formato, sus avisos, Guardar tras un rechazo, dos huecos del Control y las anclas del código); Módulo 5, Parte B, la serie y el gráfico: pruebas X.363 a X.374 (armarSerie, dibujarGrafico, sus escalas y rótulos, un hueco de Guardar y las anclas del código); Módulo 5, Parte B, el gráfico y Comparar: pruebas X.375 a X.386 (la vista del gráfico, sus avisos, el regreso al Control, los seis cuadros y las anclas del código); Módulo 5, Parte B, el cierre: pruebas X.387 a X.394 (BS.28, BS.62, BS.63, la cadena completa, los cuadros de Comparar y las anclas del código); Módulo 5, Parte B, Construction III, primer bloque: pruebas X.395 a X.400 (el clic que provoca un rechazo, el botón activo con el puntero encima, exportar sin alterar el estado y las anclas del código); Módulo 5, Parte B, Construction III, corrección del punto 83: pruebas X.401 a X.403 (el clic que provoca un rechazo del Control sobre las etapas y las pestañas, y las anclas del código); Módulo 5, Parte B, Construction III, corrección del punto 84: pruebas X.404 a X.406 (el clic que provoca un rechazo del Control sobre Ver ficha y Definir metas, y las anclas del código); Módulo 5, Parte B, Construction III, corrección del punto 82: pruebas X.407 a X.409 (los umbrales de la Parte A: el clic al salir del campo, y las anclas del código); Módulo 5, Parte B, Construction III, corrección de CP-312: pruebas X.410 y X.411 (el foco del teclado en la Parte B y las anclas del código); diseño visual: pruebas X.412 y X.413 (las dos capas, sus anclas y lo que no tocan); GE (Historia 6): pruebas X.414 a X.417).
 // Uso: node tests/elaboration1.test.js   (sin dependencias; el navegador no interviene)
 
 const fs = require('fs');
@@ -193,15 +193,13 @@ prueba('5.4', 'MIE: valores en el límite de rango (EFE = 3.50)', (esperar, igua
   igual(celdas, ['III', 'II', 'II', 'I'], 'celdas para EFI 1.99, 2.00, 2.99 y 3.00');
 });
 
-// Historia 6: GE (sin implementar por decisión del juez)
-prueba('6.1', 'GE: sin lógica de posicionamiento (falla de forma explícita, sin resultado inventado)', (esperar) => {
-  let lanzoUbicar = false, lanzoDibujar = false;
-  try { MotorCalculo.ubicarGE({}); } catch (error) { lanzoUbicar = /pendiente/i.test(error.message); }
-  try { MotorGraficos.dibujarGE({}); } catch (error) { lanzoDibujar = /pendiente/i.test(error.message); }
-  esperar(lanzoUbicar, 'ubicarGE debía lanzar un error de módulo pendiente');
-  esperar(lanzoDibujar, 'dibujarGE debía lanzar un error de módulo pendiente');
-  const v = Validador.validar('GE', {});
-  esperar(v.valido === false && /pendiente/i.test(v.errores[0]), 'validar("GE") debía indicar que está pendiente');
+// Historia 6: GE, completada con las reglas del libro del curso (CD423 a CD429). Los casos de aceptación están en X.414 a X.416.
+prueba('6.1', 'GE: ubica por posición competitiva y crecimiento, y ya no está pendiente (CD423 a CD427)', (esperar) => {
+  const r = MotorCalculo.ubicarGE(-2.5, 5, 'PEYEA');
+  esperar(r.cuadrante === 'I' && r.estrategias.length === 7, 'ubicarGE debía ubicar en el cuadrante I con sus siete estrategias');
+  esperar(typeof MotorGraficos.dibujarGE === 'function', 'dibujarGE debía existir');
+  const v = Validador.validar('GE', { crecimiento: '5' });
+  esperar(v.valido === true && v.errores.length === 0, 'validar("GE") debía aceptar un crecimiento de 5');
 });
 
 // Historia: Análisis Estructural (Módulo 2). El arnés verifica el cálculo, la validación y la persistencia; el dibujo de dibujarAE,
@@ -1605,6 +1603,8 @@ prueba('X.1', 'Firmas: los seis objetos tienen exactamente los métodos del diag
     const m = linea.match(/^\s*\+(\w+)\(([^)]*)\)/);
     if (m && clase) esperadas[clase][m[1]] = m[2].trim() === '' ? 0 : m[2].split(',').length;
   });
+  // CD424: la Historia 6 completada define ubicarGE(posicion, crecimiento, fuente); el diagrama es anterior y todavía dice ubicarGE(ejes).
+  esperadas.MotorCalculo.ubicarGE = 3;
   const reales = { Vista, Validador, MotorCalculo, MotorGraficos, Persistencia, Exportador };
   Object.keys(esperadas).forEach((nombre) => {
     const obtenidas = {};
@@ -2583,7 +2583,7 @@ prueba('X.21', 'La Vista de la Casa en el código: una sola llamada a confirm, e
     "case 'PI': nodos = resultadosCasa(resultado); break;",
     "if (matriz === 'PI') sincronizarCasaPI(evaluacion);",
     "if (matriz === 'PI') return evaluarPI(estado).casa;",
-    "document.getElementById('btn-exportar').disabled = matriz === 'GE';",
+    "document.getElementById('btn-exportar').disabled = false;",
     'escribirCampoPI(estado.datos.PI, campo, objetivo.value)'
   ].forEach((linea) => exactoPI(esperar, cuenta(linea), 1, 'aparece una vez: ' + linea));
   exactoPI(esperar, cuenta('Provisional: PI todavía no tiene pantallas'), 0, 'la evaluación provisional ya no existe');
@@ -4611,7 +4611,7 @@ prueba('X.41', 'El exportador de PI en el código: botón habilitado, rama de ex
     return resto.slice(0, resto.search(/\n    (function |const )/));
   };
   // 1. El botón y la rama.
-  exactoPI(esperar, [cuenta("document.getElementById('btn-exportar').disabled = matriz === 'GE';"), cuenta('PI todavía no se exporta')], [1, 0], 'el botón solo se deshabilita en GE');
+  exactoPI(esperar, [cuenta("document.getElementById('btn-exportar').disabled = false;"), cuenta('PI todavía no se exporta')], [1, 0], 'el botón ya no se deshabilita en ningún módulo');
   const activa = cuerpoDe('exportarActiva');
   esperar(activa.includes("if (matriz === 'PI') {\n        exportarPI();\n        return;\n      }"), 'exportarActiva debía tener la rama de PI');
   esperar(activa.indexOf("if (matriz === 'PI') {") >= 0 && activa.indexOf("if (matriz === 'PI') {") < activa.indexOf('contextoMatriz = matriz;'), 'la rama de PI va antes de fijar contextoMatriz');
@@ -10187,7 +10187,7 @@ prueba('X.103', 'La puerta mínima de PE: botón, sección, evaluación con eval
     "'PI', 'PE'];",
     '\n          PE: peVacio()\n',
     "      if (matriz === 'PE') return { estado: 'ok', errores: [], resultado: evaluarPE(estado) };",
-    "matriz === 'GE';",
+    "document.getElementById('btn-exportar').disabled = false;",
     'data-matriz="PE" title="Plan Estratégico (PE-BSC)">PE</button>',
     '<section id="matriz-pe" class="matriz" data-matriz="PE" hidden>'
   ].forEach((ancla) => exactoPI(esperar, cuenta(ancla), 1, '(b) aparece una vez: ' + JSON.stringify(ancla)));
@@ -19875,9 +19875,42 @@ function sinBloque21PB(texto) {
   });
   return t;
 }
+// Quita de index.html lo que insertó la GE (Historia 6), el número 22 de la cadena, y restaura cada línea que cambió o borró, también las tres de la capa de
+// diseño (CD429). Cada región con marcas vuelve a lo que había en su sitio. Es una declaración de función, como las anteriores, y sus cadenas van dentro del cuerpo.
+function sinBloque22PB(texto) {
+  let t = texto;
+  [
+    ["constantes", "    const MENSAJE_GE_PENDIENTE = 'Módulo pendiente de definir con el curso: la Gran Estrategia (GE) todavía no tiene definidos el origen de sus dos ejes, su escala ni su punto de corte (Historia 6). Por ahora esta sección no calcula ni dibuja nada.';\n"],
+    ["validador", "        if (matriz === 'GE') {\n          return { valido: false, errores: [MENSAJE_GE_PENDIENTE] };\n        }\n"],
+    ["motor de cálculo", "      ubicarGE(ejes) {\n        // Pendiente: la Historia 6 no define el origen, la escala ni el punto de corte de los ejes.\n        // La interfaz no llama a este método; si alguien lo llama, falla de forma explícita.\n        throw new Error('ubicarGE: ' + MENSAJE_GE_PENDIENTE);\n      },\n"],
+    ["gráfico", "      dibujarGE(resultado) {\n        // Pendiente: depende de la definición de la Historia 6. La interfaz no llama a este método.\n        throw new Error('dibujarGE: ' + MENSAJE_GE_PENDIENTE);\n      },\n"],
+    ["estado guardado", ""],
+    ["exportación", ""],
+    ["formulario y resultados", ""],
+    ["pista", ""],
+    ["evaluación", ""],
+    ["despacho de la evaluación", "      if (matriz === 'GE') return { estado: 'pendiente', errores: [] };\n"],
+    ["dibujo", ""],
+    ["botón de exportar", "      document.getElementById('btn-exportar').disabled = matriz === 'GE';\n"],
+    ["formulario", "          case 'GE': nodos = []; break;\n"],
+    ["retiro del aviso de pendiente", "        if (matriz === 'GE') {\n          contenedor.replaceChildren(el('p', { clase: 'pendiente', texto: MENSAJE_GE_PENDIENTE }));\n          return;\n        }\n"],
+    ["despacho de los resultados", ""]
+  ].forEach(([nombre, viejo]) => {
+    const marca = '^ *// GE, Historia 6: ';
+    const region = new RegExp(marca + 'inicio \\(' + nombre + '\\)\\.\\n[\\s\\S]*?' + marca + 'fin \\(' + nombre + '\\)\\.\\n', 'm');
+    t = t.replace(region, () => viejo);
+  });
+  [
+    ["GE:['Gran estrategia','Ubica la empresa según su posición competitiva y el crecimiento del mercado.'],", "GE:['Gran estrategia','Módulo pendiente de definición.'],"],
+    ["jump.hidden=false;one('span',jump)", "jump.hidden=key==='GE';one('span',jump)"],
+    ["GE:'Con PEYEA y MPC'};", "GE:'Pendiente'};"]
+  ].forEach(([nuevo, viejo]) => { t = t.split(nuevo).join(viejo); });
+  return t;
+}
 // Quita, del más nuevo al más viejo, los bloques de la Parte B posteriores al bloque n. Cada bloque nuevo solo agrega aquí su línea, arriba de las anteriores (CD301).
 function sinPosterioresPB(n, texto) {
   let t = texto;
+  if (n < 22) t = sinBloque22PB(t);
   if (n < 21) t = sinBloque21PB(t);
   if (n < 20) t = sinBloque20PB(t);
   if (n < 19) t = sinBloque19PB(t);
@@ -20425,9 +20458,9 @@ const textoCajaE14 = (m) => m.caja().hijos.map((n) => [n.etiqueta, n.className, 
 
 prueba('X.190', 'Exportador de la Parte A en la interfaz: el botón habilitado, exportarActiva envía a PE, el aviso de la caja de la sección en las once etapas, sin guardar ni cambiar datos, un fallo de escritura y los despachos de hojasExportacion y mapaDeEstilos (CD154, CD159 y CD161)', (esperar) => {
   const AVISO_VACIO = 'Escriba algún dato de la Parte A antes de exportar.';
-  // (a) El botón de exportar está habilitado en PE y deshabilitado solo en GE.
+  // (a) El botón de exportar está habilitado en PE y en las demás, GE incluida (CD428).
   const base = montarExportarPE(estadoExportarPE());
-  [['PE', false], ['GE', true], ['BCG', false], ['PE', false]].forEach(([matriz, esperado]) => {
+  [['PE', false], ['GE', false], ['BCG', false], ['PE', false]].forEach(([matriz, esperado]) => {
     let error = null;
     try { base.app.mostrarMatriz(matriz); } catch (e) { error = e; }
     exactoPI(esperar, [error === null ? null : error.message, base.boton().disabled], [null, esperado], '(a) mostrarMatriz("' + matriz + '") deja el botón con disabled ' + esperado);
@@ -20588,7 +20621,7 @@ prueba('X.192', 'Anclas del código y del CSS del Exportador de la Parte A, solo
     "        case 'PE': {\n          // Decimocuarto bloque de la Construction II del Módulo 5: ver hojasExportacionPE.\n          const hojas = hojasExportacionPE(datos, resultado);\n          entrada = hojas.entrada;\n          salida = hojas.salida;\n          break;\n        }\n        default:",
     "      if (matriz === 'PE') return { Datos: mapaHojaPE('Datos', hojas.entrada, hojas.bloques.entrada), Resultados: mapaHojaPE('Resultados', hojas.salida, hojas.bloques.salida) };",
     "      if (matriz === 'PE') {\n        exportarPE();\n        return;\n      }",
-    "document.getElementById('btn-exportar').disabled = matriz === 'GE';"
+    "document.getElementById('btn-exportar').disabled = false;"
   ];
   exactoPI(esperar, despacho.map(cuenta), [1, 1, 1, 1], '(g) las cuatro líneas de enlace aparecen una vez');
   exactoPI(esperar, [cuenta("matriz === 'GE' || matriz === 'PE';"), cuenta('<button id="btn-exportar" type="button" data-accion="exportar">Exportar a Excel</button>')], [0, 1], '(g) el botón ya no se deshabilita en PE y su HTML no cambió');
@@ -29226,25 +29259,26 @@ prueba('X.411', 'Construction III, corrección de CP-312: anclas, solo esta corr
 // Diseño visual (pruebas X.412 y X.413). La capa de estilos y la de comportamiento son dos bloques con marcas que solo presentan lo que la aplicación ya
 // calcula. Sus resúmenes se transcriben de la sección del diseño visual de VUP.md. La suite no dibuja en un navegador: la apariencia se comprueba a mano.
 // ---------------------------------------------------------------------------
-function capaVisualPB(capa) {
+function capaVisualPB(capa, documento = html) {
   const apertura = '  <!-- Diseño visual: inicio de la capa de ' + capa + ' (CD419). -->\n';
   const cierre = '  <!-- Diseño visual: fin de la capa de ' + capa + '. -->\n';
-  const veces = (parte) => html.split(parte).length - 1;
-  const ini = html.indexOf(apertura);
-  const fin = html.indexOf(cierre, ini);
-  return { veces: [veces(apertura), veces(cierre)], texto: ini >= 0 && fin > ini ? html.slice(ini, fin + cierre.length) : '' };
+  const veces = (parte) => documento.split(parte).length - 1;
+  const ini = documento.indexOf(apertura);
+  const fin = documento.indexOf(cierre, ini);
+  return { veces: [veces(apertura), veces(cierre)], texto: ini >= 0 && fin > ini ? documento.slice(ini, fin + cierre.length) : '' };
 }
 
 prueba('X.412', 'Diseño visual: anclas, solo las dos capas sobre el index.html de 49cf3aa, cada una con sus marcas, en su sitio y con su contenido exacto (CD419)', (esperar) => {
   const resumen = (texto) => [Buffer.byteLength(texto, 'utf8'), require('crypto').createHash('sha256').update(Buffer.from(texto, 'utf8')).digest('hex')];
-  const estilos = capaVisualPB('estilos');
-  const comportamiento = capaVisualPB('comportamiento');
+  const previo = sinPosterioresPB(21, html);
+  const estilos = capaVisualPB('estilos', previo);
+  const comportamiento = capaVisualPB('comportamiento', previo);
   exactoPI(esperar, [estilos.veces, comportamiento.veces], [[1, 1], [1, 1]], 'cada marca aparece una vez');
   exactoPI(esperar, resumen(sinBloque21PB(sinPosterioresPB(21, html))), [1314592, 'd164d2f849147b2f9d1197ae19133e3d784ad4ce2abba8e5482199337447f880'], 'sin las capas es el index.html de 49cf3aa');
   exactoPI(esperar, resumen(estilos.texto), [31010, '7c8d12527ebcd0e4f47c4a60cdd401556f431498cd003d60ce0203eca25f338a'], 'la capa de estilos es la propuesta más la corrección de CD420');
   exactoPI(esperar, resumen(comportamiento.texto), [22065, '51e271c46d32bb637a41130a527e89e96df88acb6841bfa29bd3a3db2ae9c6e1'], 'la capa de comportamiento es la propuesta sin cambios');
-  esperar(html.includes(estilos.texto + '</head>\n<body>\n'), 'los estilos cierran la cabecera');
-  esperar(html.endsWith(comportamiento.texto + '</body>\n</html>\n'), 'el comportamiento cierra el cuerpo, después de la aplicación');
+  esperar(previo.includes(estilos.texto + '</head>\n<body>\n'), 'los estilos cierran la cabecera');
+  esperar(previo.endsWith(comportamiento.texto + '</body>\n</html>\n'), 'el comportamiento cierra el cuerpo, después de la aplicación');
   const agregado = estilos.texto + comportamiento.texto;
   ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), 'las capas no contienen el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
   esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}]/u.test(agregado), 'sin barra inclinada entre espacios, sin la combinación prohibida, sin espacios al final ni emojis');
@@ -29260,6 +29294,287 @@ prueba('X.413', 'Diseño visual: las capas no usan la red ni evalúan texto, no 
   const claves = [...comportamiento.matchAll(/localStorage\.(?:getItem|setItem)\('([^']+)'/g)].map((m) => m[1]);
   exactoPI(esperar, [comportamiento.split('localStorage').length - 1, claves.length, [...new Set(claves)].sort()], [4, 4, ['Mtx.luna.dark', 'Mtx.luna.theme']], 'solo lee y escribe el tema y el modo oscuro');
   exactoPI(esperar, estilos.split('main .contenedor-tabla:not(.pb-caja-control):not(.pb-lista-periodos){scroll-padding-top:6rem}').length - 1, 1, 'la tabla deja espacio para su encabezado fijo');
+});
+
+// ---------------------------------------------------------------------------
+// GE, Historia 6 completada (pruebas X.414 a X.417). Los esperados se transcriben de la sección de la GE de VUP.md (CD423 a CD429), no de index.html.
+// ---------------------------------------------------------------------------
+const ESTRATEGIAS_ESPERADAS_GE = {
+  I: ['Desarrollo del mercado', 'Penetración en el mercado', 'Desarrollo del producto', 'Integración hacia adelante', 'Integración hacia atrás', 'Integración horizontal', 'Diversificación concéntrica'],
+  II: ['Desarrollo del mercado', 'Penetración en el mercado', 'Desarrollo del producto', 'Integración horizontal', 'Diversificación', 'Liquidación'],
+  III: ['Disminución', 'Diversificación concéntrica', 'Diversificación horizontal', 'Diversificación conglomerada', 'Desinversión', 'Liquidación'],
+  IV: ['Diversificación concéntrica', 'Diversificación horizontal', 'Diversificación conglomerada', 'Riesgos compartidos']
+};
+const ERROR_CRECIMIENTO_GE = 'El crecimiento del mercado debe ser un número de -20 a 20.';
+const PISTA_ESPERADA_GE = 'Escriba el crecimiento del mercado para ubicar la empresa en la GE.';
+const FALTA_GE = (sigla) => 'Complete la matriz ' + sigla + ' para ubicar la empresa en la GE.';
+const CORRIJA_GE = (sigla, error) => 'Corrija la matriz ' + sigla + ' para ubicar la empresa en la GE: ' + error;
+
+const valoresGE = (...lista) => lista.map((valor) => ({ nombre: '', valor: String(valor) }));
+const peyeaGE = (vc1, vc2) => (d) => { d.PEYEA = { FF: valoresGE(3, 4), FI: valoresGE(4, 5), VC: valoresGE(vc1, vc2), EE: valoresGE(-3, -2) }; };
+const mpcGE = (a, b) => (d) => {
+  d.MPC = {
+    factores: [{ nombre: '', peso: '0.50' }, { nombre: '', peso: '0.50' }],
+    empresas: [{ nombre: 'Mi empresa', clasificaciones: [String(a), String(b)] }, { nombre: 'Competidor 1', clasificaciones: ['2', '3'] }]
+  };
+};
+const crecimientoGE = (valor) => (d) => { d.GE = { crecimiento: valor }; };
+
+function cargarAppGE(contextoExtra) {
+  const contexto = vm.createContext(Object.assign({ console }, contextoExtra || {}));
+  vm.runInContext(scriptPorId('sheetjs'), contexto);
+  const capturas = [];
+  contexto.XLSX.writeFile = (libro, nombre) => { capturas.push({ libro, nombre }); };
+  const interfaz = vm.runInContext(
+    scriptPorId('app') + '\n;({ Validador, MotorCalculo, Persistencia, Vista, evaluarMatriz, estadoVacio, hojasExportacion, mapaDeEstilos, mostrarMatriz, exportarActiva, fijarEstado: (nuevo) => { estado = nuevo; }, leerEstado: () => estado });',
+    contexto
+  );
+  return Object.assign({ contexto, capturas }, interfaz);
+}
+
+// Evalúa la GE sobre un estado vacío al que se le aplican los preparativos.
+const appEvaluacionGE = cargarAppGE();
+function evaluarGEDe(...preparativos) {
+  const estado = appEvaluacionGE.estadoVacio();
+  preparativos.forEach((preparar) => preparar(estado.datos));
+  appEvaluacionGE.fijarEstado(estado);
+  return appEvaluacionGE.evaluarMatriz('GE');
+}
+
+// La pantalla de la GE sobre el documento simulado. "preparar" modifica los datos cargados antes de mostrar la sección.
+function montarGE(preparar, almacenPrevio) {
+  const almacen = almacenPrevio || crearAlmacenPE();
+  const app = cargarAppGE({ localStorage: almacen });
+  const documento = documentoDOMPE();
+  documento.querySelector = (selector) => (selector === '#matriz-ge .grafico' ? documento.getElementById('matriz-ge').querySelector('.grafico') : null);
+  app.contexto.document = documento;
+  const estado = app.Persistencia.cargar();
+  if (preparar) preparar(estado.datos);
+  app.fijarEstado(estado);
+  app.Vista.renderFormulario('GE');
+  app.mostrarMatriz('GE');
+  const seccion = documento.getElementById('matriz-ge');
+  const parte = (clase) => seccion.querySelector('.' + clase);
+  return { app, almacen, documento, seccion, parte };
+}
+// El documento simulado guarda el texto de cada nodo en textContent y, en los dibujos, como hijo de texto.
+const nodosGE = (nodo) => (typeof nodo === 'string' ? [] : [nodo].concat(...nodo.hijos.map(nodosGE)));
+const textoGE = (nodo) => (typeof nodo === 'string' ? nodo : (nodo.textContent || '') + nodo.hijos.map(textoGE).join(''));
+const deEtiquetaGE = (nodo, etiqueta) => nodosGE(nodo).filter((n) => n.etiqueta === etiqueta);
+const erroresDeGE = (m) => deEtiquetaGE(m.parte('errores'), 'li').map(textoGE);
+const titulosDeGE = (m) => deEtiquetaGE(m.parte('resultados'), 'h3').map(textoGE);
+const pistaDeGE = (m) => m.parte('resultados').querySelectorAll('.pista').map(textoGE);
+const dibujosDeGE = (m) => deEtiquetaGE(m.parte('grafico'), 'svg');
+
+prueba('X.414', 'GE: los casos GE-1 a GE-11, el corte exacto, el crecimiento 0, las estrategias de los cuatro cuadrantes y los límites del campo (CD423 a CD427)', (esperar) => {
+  // (a) Los once casos de aceptación, cada uno con su única fuente.
+  [
+    ['GE-1', 'PEYEA', [-2, -3], '5', -2.5, true, 'I'], ['GE-2', 'PEYEA', [-5, -4], '10', -4.5, false, 'II'],
+    ['GE-3', 'PEYEA', [-5, -6], '-8', -5.5, false, 'III'], ['GE-4', 'PEYEA', [-1, -2], '-8', -1.5, true, 'IV'],
+    ['GE-5', 'PEYEA', [-3, -4], '5', -3.5, true, 'I'], ['GE-6', 'PEYEA', [-2, -3], '0', -2.5, true, 'IV'],
+    ['GE-7', 'PEYEA', [-5, -4], '0', -4.5, false, 'III'], ['GE-8', 'MPC', [3, 2], '5', 2.5, true, 'I'],
+    ['GE-9', 'MPC', [2, 2], '5', 2.0, false, 'II'], ['GE-10', 'MPC', [1, 2], '-20', 1.5, false, 'III'],
+    ['GE-11', 'MPC', [4, 4], '0', 4.0, true, 'IV']
+  ].forEach(([caso, fuente, valores, crecimiento, posicion, fuerte, cuadrante]) => {
+    const otra = fuente === 'PEYEA' ? 'MPC' : 'PEYEA';
+    const evaluacion = evaluarGEDe((fuente === 'PEYEA' ? peyeaGE : mpcGE)(...valores), crecimientoGE(crecimiento));
+    exactoPI(esperar, [evaluacion.estado, evaluacion.errores], ['ok', [FALTA_GE(otra)]], caso + ': se ubica con una fuente y se avisa de la otra');
+    const matrices = evaluacion.resultado ? evaluacion.resultado.matrices : [];
+    exactoPI(esperar, matrices.map((r) => [r.fuente, r.posicion, r.fuerte, r.crecimiento, r.rapido, r.cuadrante, r.estrategias]),
+      [[fuente, posicion, fuerte, Number(crecimiento), Number(crecimiento) > 0, cuadrante, ESTRATEGIAS_ESPERADAS_GE[cuadrante]]], caso);
+  });
+  // (b) A un lado y al otro de cada corte y del crecimiento 0.
+  const ubicar = (posicion, crecimiento, fuente) => appEvaluacionGE.MotorCalculo.ubicarGE(posicion, crecimiento, fuente);
+  exactoPI(esperar, [ubicar(-3.5, 1, 'PEYEA').fuerte, ubicar(-3.500001, 1, 'PEYEA').fuerte, ubicar(2.5, 1, 'MPC').fuerte, ubicar(2.499999, 1, 'MPC').fuerte],
+    [true, false, true, false], '(b) el corte exacto es fuerte en las dos versiones');
+  exactoPI(esperar, [ubicar(3, 0.000001, 'MPC').cuadrante, ubicar(3, 0, 'MPC').cuadrante, ubicar(3, -0.000001, 'MPC').cuadrante, ubicar(2, 0, 'MPC').cuadrante],
+    ['I', 'IV', 'IV', 'III'], '(b) el crecimiento 0 es lento');
+  exactoPI(esperar, [[3, 1], [2, 1], [2, -1], [3, -1]].map(([p, c]) => ubicar(p, c, 'MPC').estrategias),
+    [ESTRATEGIAS_ESPERADAS_GE.I, ESTRATEGIAS_ESPERADAS_GE.II, ESTRATEGIAS_ESPERADAS_GE.III, ESTRATEGIAS_ESPERADAS_GE.IV], '(b) las estrategias de los cuadrantes I a IV, en su orden');
+  // (c) Los límites del campo, con coma o punto decimal.
+  const conFuentes = (crecimiento) => evaluarGEDe(peyeaGE(-2, -3), mpcGE(3, 3), crecimientoGE(crecimiento));
+  [['20', 20], ['-20', -20], ['5,5', 5.5], ['5.5', 5.5], [' 7 ', 7], ['0', 0]].forEach(([escrito, numero]) => {
+    const evaluacion = conFuentes(escrito);
+    exactoPI(esperar, [evaluacion.estado, evaluacion.errores, evaluacion.resultado && evaluacion.resultado.crecimiento], ['ok', [], numero], '(c) sirve ' + JSON.stringify(escrito));
+  });
+  ['20.1', '-20.1', '21', '-21', 'abc', '1e1', '5 5', '--1'].forEach((escrito) => {
+    const evaluacion = conFuentes(escrito);
+    exactoPI(esperar, [evaluacion.estado, evaluacion.errores, evaluacion.resultado === undefined], ['invalida', [ERROR_CRECIMIENTO_GE], true], '(c) da error ' + JSON.stringify(escrito));
+  });
+  // (d) Sin campo está vacía; sin ninguna fuente es inválida y dice las dos cosas.
+  [undefined, '', '   '].forEach((vacio) => {
+    const evaluacion = conFuentes(vacio);
+    exactoPI(esperar, [evaluacion.estado, evaluacion.errores], ['vacia', []], '(d) vacía con ' + String(JSON.stringify(vacio)));
+  });
+  const sinFuentes = evaluarGEDe(crecimientoGE('5'));
+  exactoPI(esperar, [sinFuentes.estado, sinFuentes.errores], ['invalida', [FALTA_GE('PEYEA'), FALTA_GE('MPC')]], '(d) ninguna fuente');
+  // (e) El Validador por sí solo.
+  const validar = (datos) => appEvaluacionGE.Validador.validar('GE', datos);
+  exactoPI(esperar, [validar({ crecimiento: '-4,25' }), validar({}), validar({ crecimiento: '' }), validar(null)].map((v) => [v.valido, v.errores]),
+    [[true, []], [false, [ERROR_CRECIMIENTO_GE]], [false, [ERROR_CRECIMIENTO_GE]], [false, [ERROR_CRECIMIENTO_GE]]], '(e) validar("GE")');
+});
+
+prueba('X.415', 'GE: la pantalla en cada situación, las dos matrices con sus dibujos, el crecimiento guardado y recuperado y un estado sin el campo (CD423, CD424 y CD428)', (esperar) => {
+  const fuentes = (d) => { peyeaGE(-5, -4)(d); mpcGE(3, 3)(d); };
+  // (a) El formulario: la ayuda y el campo.
+  const vacia = montarGE();
+  const formulario = vacia.parte('formulario');
+  const ayuda = formulario.querySelectorAll('.ayuda').map(textoGE).join(' ');
+  esperar(/posición competitiva/.test(ayuda) && ayuda.includes('PEYEA') && ayuda.includes('MPC'), '(a) la ayuda dice de dónde sale la posición: ' + ayuda);
+  exactoPI(esperar, deEtiquetaGE(formulario, 'label').map((n) => textoGE(n).trim()), ['Crecimiento del mercado (de -20 a 20)'], '(a) el rótulo del campo');
+  exactoPI(esperar, formulario.querySelectorAll('[data-campo]').map((n) => [n.etiqueta, n.atributos['data-campo']]), [['input', 'crecimiento']], '(a) un solo campo');
+  exactoPI(esperar, vacia.documento.getElementById('btn-exportar').disabled, false, '(a) exportar queda habilitado en GE');
+  // (b) Campo vacío: sin errores y con la pista, haya fuentes o no.
+  [vacia, montarGE(fuentes)].forEach((m) => {
+    exactoPI(esperar, [erroresDeGE(m), pistaDeGE(m), titulosDeGE(m), dibujosDeGE(m).length], [[], [PISTA_ESPERADA_GE], [], 0], '(b) campo vacío');
+  });
+  // (c) Valor que no es un número de -20 a 20: el error y ninguna matriz.
+  const mala = montarGE((d) => { fuentes(d); crecimientoGE('abc')(d); });
+  exactoPI(esperar, [erroresDeGE(mala), titulosDeGE(mala), dibujosDeGE(mala).length], [[ERROR_CRECIMIENTO_GE], [], 0], '(c) valor inválido');
+  esperar(!textoGE(mala.parte('resultados')).includes(PISTA_ESPERADA_GE), '(c) no pide escribir lo que ya está escrito');
+  // (d) Una fuente sin datos: su mensaje, y la otra matriz se muestra.
+  [['PEYEA', 'MPC', mpcGE(3, 3)], ['MPC', 'PEYEA', peyeaGE(-2, -3)]].forEach(([falta, sirve, preparar]) => {
+    const m = montarGE((d) => { preparar(d); crecimientoGE('5')(d); });
+    exactoPI(esperar, [erroresDeGE(m), titulosDeGE(m), dibujosDeGE(m).length], [[FALTA_GE(falta)], ['GE con ' + sirve], 1], '(d) sin datos de ' + falta);
+  });
+  // (e) Una fuente con datos inválidos: el mensaje con el primer error de esa matriz.
+  [['PEYEA', 'MPC', (d) => { d.PEYEA.VC[0].valor = '9'; }], ['MPC', 'PEYEA', (d) => { d.MPC.factores[0].peso = '0.40'; }]].forEach(([rota, sirve, romper]) => {
+    const m = montarGE((d) => { fuentes(d); romper(d); crecimientoGE('5')(d); });
+    const datos = JSON.parse(JSON.stringify(m.app.leerEstado().datos[rota]));
+    const primero = appEvaluacionGE.Validador.validar(rota, datos).errores[0];
+    esperar(typeof primero === 'string', '(e) la matriz ' + rota + ' quedó inválida');
+    exactoPI(esperar, [erroresDeGE(m), titulosDeGE(m), dibujosDeGE(m).length], [[CORRIJA_GE(rota, primero)], ['GE con ' + sirve], 1], '(e) ' + rota + ' inválida');
+  });
+  // (f) Ninguna fuente sirve: los dos mensajes, sin matrices y sin archivo.
+  const ninguna = montarGE((d) => { mpcGE(9, 9)(d); crecimientoGE('5')(d); });
+  const errorMPC = appEvaluacionGE.Validador.validar('MPC', JSON.parse(JSON.stringify(ninguna.app.leerEstado().datos.MPC))).errores[0];
+  exactoPI(esperar, [erroresDeGE(ninguna), titulosDeGE(ninguna), dibujosDeGE(ninguna).length], [[FALTA_GE('PEYEA'), CORRIJA_GE('MPC', errorMPC)], [], 0], '(f) ninguna fuente');
+  ninguna.app.exportarActiva();
+  exactoPI(esperar, [ninguna.app.capturas.length, erroresDeGE(ninguna)], [0, [FALTA_GE('PEYEA'), CORRIJA_GE('MPC', errorMPC)]], '(f) sin exportación');
+  // (g) Las dos matrices: el texto y los dibujos. PEYEA -4.5 y crecimiento -8 (III); MPC 3.0 (IV).
+  const dos = montarGE((d) => { fuentes(d); crecimientoGE('-8')(d); });
+  exactoPI(esperar, [erroresDeGE(dos), titulosDeGE(dos)], [[], ['GE con PEYEA', 'GE con MPC']], '(g) las dos matrices');
+  exactoPI(esperar, deEtiquetaGE(dos.parte('resultados'), 'p').map(textoGE),
+    ['Posición: Débil (-4.50).', 'Crecimiento: Lento.', 'Cuadrante III', 'Posición: Fuerte (3.00).', 'Crecimiento: Lento.', 'Cuadrante IV'], '(g) posición, crecimiento y cuadrante');
+  exactoPI(esperar, deEtiquetaGE(dos.parte('resultados'), 'ol').map((lista) => lista.hijos.map((li) => [li.etiqueta, textoGE(li)])),
+    [ESTRATEGIAS_ESPERADAS_GE.III.map((t) => ['li', t]), ESTRATEGIAS_ESPERADAS_GE.IV.map((t) => ['li', t])], '(g) las listas numeradas');
+  // (h) El punto y sus líneas: débil a la izquierda, fuerte a la derecha, rápido arriba y lento abajo, con los cortes en el centro.
+  const geometria = (svg) => {
+    const [, , ancho, alto] = svg.atributos.viewBox.split(' ').map(Number);
+    const ejes = deEtiquetaGE(svg, 'line').filter((n) => n.atributos.class === 'g-eje').map((n) => n.atributos);
+    const centroX = Number(ejes.filter((a) => a.x1 === a.x2)[0].x1);
+    const centroY = Number(ejes.filter((a) => a.y1 === a.y2)[0].y1);
+    const puntos = deEtiquetaGE(svg, 'circle');
+    const x = Number(puntos[0].atributos.cx), y = Number(puntos[0].atributos.cy);
+    const guias = deEtiquetaGE(svg, 'line').filter((n) => n.atributos.class === 'linea-proyeccion').map((n) => ['x1', 'y1', 'x2', 'y2'].map((k) => Number(n.atributos[k])));
+    exactoPI(esperar, [puntos.length, guias], [1, [[x, y, x, centroY], [x, y, centroX, y]]], '(h) un punto con sus líneas a los dos ejes');
+    const rotulos = {};
+    deEtiquetaGE(svg, 'text').filter((n) => ['I', 'II', 'III', 'IV'].includes(textoGE(n))).forEach((n) => {
+      rotulos[textoGE(n)] = [Math.sign(Number(n.atributos.x) - centroX), Math.sign(Number(n.atributos.y) - centroY)];
+    });
+    exactoPI(esperar, [rotulos.I, rotulos.II, rotulos.III, rotulos.IV], [[1, -1], [-1, -1], [-1, 1], [1, 1]], '(h) los rótulos de los cuadrantes');
+    esperar(x >= 0 && x <= ancho && y >= 0 && y <= alto, '(h) el punto cae dentro del dibujo');
+    return [Math.sign(x - centroX), Math.sign(y - centroY)];
+  };
+  exactoPI(esperar, dibujosDeGE(dos).map(geometria), [[-1, 1], [1, 1]], '(h) III abajo a la izquierda y IV abajo a la derecha');
+  exactoPI(esperar, dibujosDeGE(montarGE((d) => { fuentes(d); crecimientoGE('12')(d); })).map(geometria), [[-1, -1], [1, -1]], '(h) II arriba a la izquierda y I arriba a la derecha');
+  dibujosDeGE(dos).forEach((svg, k) => esperar(textoGE(svg).includes('GE con ' + ['PEYEA', 'MPC'][k]), '(h) cada dibujo lleva su título'));
+  // (i) El crecimiento se guarda al escribir y se recupera al volver a abrir.
+  const escrito = montarGE(fuentes);
+  const campo = escrito.parte('formulario').querySelector('[data-campo]');
+  const seccionFalsa = { dataset: { matriz: 'GE' } };
+  escrito.app.Vista.despacharEvento({ type: 'input', target: { value: '7,5', dataset: { campo: campo.atributos['data-campo'] }, closest: (s) => (s === '.matriz' ? seccionFalsa : null) } });
+  exactoPI(esperar, JSON.parse(escrito.almacen.datos['mtx.estado']).datos.GE, { crecimiento: '7,5' }, '(i) se guarda en datos.GE.crecimiento');
+  exactoPI(esperar, [titulosDeGE(escrito), JSON.parse(escrito.almacen.datos['mtx.estado']).version], [['GE con PEYEA', 'GE con MPC'], 1], '(i) las matrices salen al escribir, sin cambiar la versión');
+  const reabierto = montarGE(null, escrito.almacen);
+  exactoPI(esperar, [reabierto.parte('formulario').querySelector('[data-campo]').atributos.value, titulosDeGE(reabierto)], ['7,5', ['GE con PEYEA', 'GE con MPC']], '(i) se recupera');
+  // (j) Un estado guardado sin el campo, o sin datos.GE, no falla: la GE está vacía.
+  [(d) => { d.GE = {}; }, (d) => { delete d.GE; }, (d) => { d.GE = null; }, (d) => { d.GE = 'x'; }].forEach((quitar, k) => {
+    const almacen = crearAlmacenPE();
+    const guardado = appEvaluacionGE.estadoVacio();
+    fuentes(guardado.datos);
+    quitar(guardado.datos);
+    almacen.datos['mtx.estado'] = JSON.stringify(guardado);
+    let error = null, m = null;
+    try { m = montarGE(null, almacen); } catch (e) { error = e.message; }
+    exactoPI(esperar, error, null, '(j) caso ' + k + ' sin excepción');
+    if (m === null) return;
+    exactoPI(esperar, [erroresDeGE(m), pistaDeGE(m), m.app.leerEstado().datos.PEYEA.VC.length], [[], [PISTA_ESPERADA_GE], 2], '(j) caso ' + k + ': vacía y sin perder lo demás');
+  });
+});
+
+prueba('X.416', 'GE: la exportación con una y con dos fuentes, y sin fuentes no exporta (CD428)', (esperar) => {
+  const exportar = (preparar) => {
+    const m = montarGE(preparar);
+    m.app.exportarActiva();
+    const evaluacion = m.app.evaluarMatriz('GE');
+    const hojas = evaluacion.estado === 'ok' ? m.app.hojasExportacion('GE', evaluacion.datos, evaluacion.resultado) : null;
+    return { m, hojas };
+  };
+  const filas = (hoja) => hoja.map((fila) => fila.slice());
+  const columna = (lista, largo) => Array.from({ length: largo }, (x, i) => (i < lista.length ? lista[i] : null));
+  // (a) Dos fuentes, con listas de distinto largo: PEYEA -2.5 (I, siete) y MPC 2.0 (II, seis).
+  const dos = exportar((d) => { peyeaGE(-2, -3)(d); mpcGE(2, 2)(d); crecimientoGE('5')(d); });
+  exactoPI(esperar, filas(dos.hojas.entrada), [['Dato', 'Valor'], ['Crecimiento del mercado', 5], ['Posición competitiva (PEYEA)', -2.5], ['Posición competitiva (MPC)', 2]], '(a) la hoja Datos');
+  const I = columna(ESTRATEGIAS_ESPERADAS_GE.I, 7), II = columna(ESTRATEGIAS_ESPERADAS_GE.II, 7);
+  exactoPI(esperar, filas(dos.hojas.salida), [['Resultado', 'PEYEA', 'MPC'], ['Posición', 'Fuerte', 'Débil'], ['Crecimiento', 'Rápido', 'Rápido'], ['Cuadrante', 'I', 'II']]
+    .concat(I.map((t, i) => ['Estrategia ' + (i + 1), t, II[i]])), '(a) la hoja Resultados');
+  exactoPI(esperar, dos.m.app.capturas.map((c) => [c.nombre, c.libro.SheetNames]), [['Mtx-GE.xlsx', ['Datos', 'Resultados']]], '(a) el archivo y sus hojas');
+  const libro = dos.m.app.capturas.length === 1 ? dos.m.app.capturas[0].libro : null;
+  if (libro !== null) {
+    exactoPI(esperar, [libro.Sheets.Resultados.A1.v, libro.Sheets.Resultados.B11.v, libro.Sheets.Resultados.C11 === undefined], ['Resultado', 'Diversificación concéntrica', true], '(a) la celda de la lista más corta');
+  }
+  exactoPI(esperar, [dos.hojas.bloques.entrada, dos.hojas.bloques.salida].map((b) => b.map((t) => [t.filaEncabezado, t.ultimaFila, t.columnas])), [[[1, 4, 2]], [[1, 11, 3]]], '(a) una tabla por hoja');
+  const estilos = dos.m.app.mapaDeEstilos('GE', dos.hojas);
+  exactoPI(esperar, [estilos.Datos.celdas.A1, estilos.Resultados.celdas.C1].map((c) => [c && c.relleno, c && c.negrita]), [['1F4E79', true], ['1F4E79', true]], '(a) el encabezado de los demás módulos');
+  // (b) Una fuente: solo sus filas y su columna.
+  const soloMPC = exportar((d) => { mpcGE(1, 2)(d); crecimientoGE('-20')(d); });
+  exactoPI(esperar, filas(soloMPC.hojas.entrada), [['Dato', 'Valor'], ['Crecimiento del mercado', -20], ['Posición competitiva (MPC)', 1.5]], '(b) la hoja Datos con la MPC');
+  exactoPI(esperar, filas(soloMPC.hojas.salida), [['Resultado', 'MPC'], ['Posición', 'Débil'], ['Crecimiento', 'Lento'], ['Cuadrante', 'III']]
+    .concat(ESTRATEGIAS_ESPERADAS_GE.III.map((t, i) => ['Estrategia ' + (i + 1), t])), '(b) la hoja Resultados con la MPC');
+  const soloPEYEA = exportar((d) => { peyeaGE(-1, -2)(d); crecimientoGE('0')(d); });
+  exactoPI(esperar, filas(soloPEYEA.hojas.entrada), [['Dato', 'Valor'], ['Crecimiento del mercado', 0], ['Posición competitiva (PEYEA)', -1.5]], '(b) la hoja Datos con la PEYEA');
+  exactoPI(esperar, filas(soloPEYEA.hojas.salida), [['Resultado', 'PEYEA'], ['Posición', 'Fuerte'], ['Crecimiento', 'Lento'], ['Cuadrante', 'IV']]
+    .concat(ESTRATEGIAS_ESPERADAS_GE.IV.map((t, i) => ['Estrategia ' + (i + 1), t])), '(b) la hoja Resultados con la PEYEA');
+  exactoPI(esperar, [soloMPC, soloPEYEA].map((c) => c.m.app.capturas.map((x) => x.nombre)), [['Mtx-GE.xlsx'], ['Mtx-GE.xlsx']], '(b) los dos casos exportan');
+  // (c) Sin fuentes, con el campo vacío o con un valor inválido no hay archivo.
+  [
+    [crecimientoGE('5'), [FALTA_GE('PEYEA'), FALTA_GE('MPC')]],
+    [(d) => { mpcGE(3, 3)(d); }, ['Complete los datos antes de exportar.']],
+    [(d) => { mpcGE(3, 3)(d); crecimientoGE('21')(d); }, [ERROR_CRECIMIENTO_GE]]
+  ].forEach(([preparar, mensajes], k) => {
+    const caso = exportar(preparar);
+    exactoPI(esperar, [caso.m.app.capturas.length, erroresDeGE(caso.m)], [0, mensajes], '(c) caso ' + k);
+  });
+});
+
+// La cadena de la GE: las regiones que agrega, por su nombre, en el orden en que aparecen.
+const REGIONES_GE = ['constantes', 'validador', 'motor de cálculo', 'gráfico', 'estado guardado', 'exportación', 'formulario y resultados', 'pista', 'evaluación', 'despacho de la evaluación', 'dibujo', 'botón de exportar', 'formulario', 'retiro del aviso de pendiente', 'despacho de los resultados'];
+
+prueba('X.417', 'GE: anclas, solo la Historia 6 sobre el index.html de 77b2337, con sus marcas y sin caracteres ni usos prohibidos (CD429)', (esperar) => {
+  // (a) Cada marca de apertura tiene su cierre, con el mismo nombre y sin anidarse.
+  const marcas = [...html.matchAll(/^ *\/\/ GE, Historia 6: (inicio|fin) \(([^)]+)\)\.$/gm)].map((m) => [m[1], m[2]]);
+  exactoPI(esperar, html.split('GE, Historia 6:').length - 1, marcas.length, '(a) no hay marcas con otra forma');
+  const aperturas = marcas.filter((m) => m[0] === 'inicio').map((m) => m[1]);
+  exactoPI(esperar, marcas, [].concat(...aperturas.map((nombre) => [['inicio', nombre], ['fin', nombre]])), '(a) cada apertura con su cierre');
+  exactoPI(esperar, aperturas.slice().sort(), REGIONES_GE.slice().sort(), '(a) las regiones');
+  // (b) Sin la GE es exactamente el index.html de 77b2337.
+  const previo = sinBloque22PB(sinPosterioresPB(22, html));
+  exactoPI(esperar, [Buffer.byteLength(previo, 'utf8'), require('crypto').createHash('sha256').update(Buffer.from(previo, 'utf8')).digest('hex')],
+    [1367667, '86b9c4d5c8c891b3f2ee05d52225a2fc8367b0f6213a05d34b06649dca3d1b62'], '(b) el index.html de 77b2337');
+  // (c) Lo agregado son las líneas de ahora que no estaban antes, tantas veces como sobren.
+  const antes = new Map();
+  previo.split('\n').forEach((linea) => antes.set(linea, (antes.get(linea) || 0) + 1));
+  const agregado = html.split('\n').filter((linea) => {
+    const quedan = antes.get(linea) || 0;
+    if (quedan > 0) antes.set(linea, quedan - 1);
+    return quedan === 0;
+  }).join('\n');
+  esperar(agregado.includes('ubicarGE(posicion, crecimiento, fuente) {'), '(c) lo agregado trae el código de la GE');
+  ['\u2014', '\u2013', '\u2212', '\u00a0', '\t', '\r'].forEach((c) => esperar(!agregado.includes(c), '(c) sin el carácter U+' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+  esperar(!/ \/ | y\/o|[ \t]+$/m.test(agregado) && !/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(agregado), '(c) sin barra entre espacios, sin la combinación prohibida, sin espacios al final ni emojis');
+  esperar(!/innerHTML|insertAdjacentHTML|outerHTML|\bDate\b|setTimeout|setInterval|requestAnimationFrame|queueMicrotask|Observer|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|https?:|localStorage|sessionStorage|indexedDB|document\.cookie/.test(agregado),
+    '(c) sin HTML escrito, reloj, temporizadores, observadores, red ni almacenamiento nuevo');
 });
 
 // ---------------------------------------------------------------------------

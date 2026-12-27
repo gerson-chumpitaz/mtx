@@ -901,7 +901,23 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // [VERIFICAR] Elaboration I, Historia 1: los umbrales del BCG (1.0 y 10 %) no están confirmados con el curso.
     const UMBRAL_PARTICIPACION_RELATIVA = 1.0;
     const UMBRAL_CRECIMIENTO = 10;
-    const MENSAJE_GE_PENDIENTE = 'Módulo pendiente de definir con el curso: la Gran Estrategia (GE) todavía no tiene definidos el origen de sus dos ejes, su escala ni su punto de corte (Historia 6). Por ahora esta sección no calcula ni dibuja nada.';
+    // GE, Historia 6: inicio (constantes).
+    // La posición competitiva sale de otros módulos: el corte de cada versión queda en el centro de su escala (CD424 y CD425). Las listas son las de CD427.
+    const MENSAJE_GE_CRECIMIENTO = 'El crecimiento del mercado debe ser un número de -20 a 20.';
+    const PISTA_GE = 'Escriba el crecimiento del mercado para ubicar la empresa en la GE.';
+    const FUENTES_GE = Object.freeze(['PEYEA', 'MPC']);
+    const CORTES_GE = Object.freeze({ PEYEA: -3.5, MPC: 2.5 });
+    const ESCALAS_GE = Object.freeze({ PEYEA: Object.freeze([-6, -1]), MPC: Object.freeze([1, 4]) });
+    const ESTRATEGIAS_GE = Object.freeze({
+      I: Object.freeze(['Desarrollo del mercado', 'Penetración en el mercado', 'Desarrollo del producto', 'Integración hacia adelante',
+        'Integración hacia atrás', 'Integración horizontal', 'Diversificación concéntrica']),
+      II: Object.freeze(['Desarrollo del mercado', 'Penetración en el mercado', 'Desarrollo del producto', 'Integración horizontal', 'Diversificación',
+        'Liquidación']),
+      III: Object.freeze(['Disminución', 'Diversificación concéntrica', 'Diversificación horizontal', 'Diversificación conglomerada', 'Desinversión',
+        'Liquidación']),
+      IV: Object.freeze(['Diversificación concéntrica', 'Diversificación horizontal', 'Diversificación conglomerada', 'Riesgos compartidos'])
+    });
+    // GE, Historia 6: fin (constantes).
 
     // RADAR: estructura fija del modelo (contenido del profesor): 5 etapas, 14 componentes, 56 características. Es la única fuente de la
     // estructura: de aquí salen los rangos de índice plano (0 a 55), el nombre de cada punta del radar ("<Etapa> <posición>") y el
@@ -1885,9 +1901,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (!MATRICES.includes(matriz)) {
           return { valido: false, errores: ['Matriz desconocida: ' + matriz + '.'] };
         }
+        // GE, Historia 6: inicio (validador).
         if (matriz === 'GE') {
-          return { valido: false, errores: [MENSAJE_GE_PENDIENTE] };
+          const valido = datos !== null && typeof datos === 'object' && Validador.validarRango(datos.crecimiento, -20, 20);
+          return { valido, errores: valido ? [] : [MENSAJE_GE_CRECIMIENTO] };
         }
+        // GE, Historia 6: fin (validador).
         if (datos === null || typeof datos !== 'object') {
           return { valido: false, errores: ['No hay datos para validar.'] };
         }
@@ -2771,11 +2790,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         };
       },
 
-      ubicarGE(ejes) {
-        // Pendiente: la Historia 6 no define el origen, la escala ni el punto de corte de los ejes.
-        // La interfaz no llama a este método; si alguien lo llama, falla de forma explícita.
-        throw new Error('ubicarGE: ' + MENSAJE_GE_PENDIENTE);
+      // GE, Historia 6: inicio (motor de cálculo).
+      // fuente es "PEYEA" (posición: promedio de VC) o "MPC" (total de mi empresa). El corte exacto es fuerte y el crecimiento 0 es lento (CD425 y CD426).
+      ubicarGE(posicion, crecimiento, fuente) {
+        const valor = aNumero(posicion);
+        const tasa = aNumero(crecimiento);
+        const fuerte = valor >= CORTES_GE[fuente];
+        const rapido = tasa > 0;
+        const cuadrante = fuerte ? (rapido ? 'I' : 'IV') : (rapido ? 'II' : 'III');
+        return { fuente, posicion: valor, fuerte, crecimiento: tasa, rapido, cuadrante, estrategias: ESTRATEGIAS_GE[cuadrante].slice() };
       },
+      // GE, Historia 6: fin (motor de cálculo).
 
       // variables: lista de nombres o de objetos { nombre, marca } (marca "SI", "NO" o null). matriz[i][j] es cuánto influye la
       // variable i sobre la j; la diagonal se ignora. Devuelve las variables en el mismo orden de entrada (orden de carga),
@@ -4077,10 +4102,49 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         }, nodos));
       },
 
+      // GE, Historia 6: inicio (gráfico).
+      // Un dibujo por versión: la posición en el eje horizontal (débil a la izquierda) y el crecimiento en el vertical (rápido arriba), con los cortes
+      // en el centro, el punto y sus líneas a los dos ejes (CD428).
       dibujarGE(resultado) {
-        // Pendiente: depende de la definición de la Historia 6. La interfaz no llama a este método.
-        throw new Error('dibujarGE: ' + MENSAJE_GE_PENDIENTE);
+        const contenedor = contenedorGrafico('GE');
+        const ancho = 520, alto = 500, izq = 70, arr = 40, lado = 400;
+        const medioX = izq + lado*0.5, medioY = arr + lado*0.5, der = izq + lado, abajo = arr + lado;
+        const centrado = { 'text-anchor': 'middle' };
+        resultado.matrices.forEach((m) => {
+          const [minimo, maximo] = ESCALAS_GE[m.fuente];
+          const x = redondear(izq + (m.posicion - minimo)*lado/(maximo - minimo), 2);
+          const y = redondear(medioY - m.crecimiento*lado/40, 2);
+          const titulo = 'GE con ' + m.fuente;
+          const cuarto = (desdeX, desdeY, clase) => svg('rect', { x: desdeX, y: desdeY, width: lado*0.5, height: lado*0.5, class: clase });
+          contenedor.append(svg('svg', {
+            viewBox: '0 0 ' + ancho + ' ' + alto, role: 'img', 'aria-label': 'Gráfico ' + titulo + ': la empresa en el cuadrante ' + m.cuadrante
+          }, [
+            cuarto(medioX, arr, 'q-estrella'), cuarto(izq, arr, 'q-interrogante'), cuarto(izq, medioY, 'q-perro'), cuarto(medioX, medioY, 'q-vaca'),
+            svg('rect', { x: izq, y: arr, width: lado, height: lado, class: 'g-eje' }),
+            svg('line', { x1: izq, y1: medioY, x2: der, y2: medioY, class: 'g-eje' }),
+            svg('line', { x1: medioX, y1: arr, x2: medioX, y2: abajo, class: 'g-eje' }),
+            texto(der - 10, arr + 22, 'I', 'g-etiqueta-cuadrante', { 'text-anchor': 'end' }),
+            texto(izq + 10, arr + 22, 'II', 'g-etiqueta-cuadrante'),
+            texto(izq + 10, abajo - 10, 'III', 'g-etiqueta-cuadrante'),
+            texto(der - 10, abajo - 10, 'IV', 'g-etiqueta-cuadrante', { 'text-anchor': 'end' }),
+            texto(medioX, arr - 16, titulo, 'g-etiqueta-cuadrante', centrado),
+            texto(izq, abajo + 18, minimo, 'g-texto-tenue', centrado),
+            texto(medioX, abajo + 18, CORTES_GE[m.fuente], 'g-texto-tenue', centrado),
+            texto(der, abajo + 18, maximo, 'g-texto-tenue', centrado),
+            texto(medioX, abajo + 44, 'Posición competitiva (débil a la izquierda, fuerte a la derecha)', 'g-texto-tenue', centrado),
+            texto(izq - 8, arr + 4, '20', 'g-texto-tenue', { 'text-anchor': 'end' }),
+            texto(izq - 8, medioY + 4, '0', 'g-texto-tenue', { 'text-anchor': 'end' }),
+            texto(izq - 8, abajo + 4, '-20', 'g-texto-tenue', { 'text-anchor': 'end' }),
+            texto(18, medioY, 'Crecimiento del mercado (rápido arriba)', 'g-texto-tenue', { 'text-anchor': 'middle', transform: 'rotate(-90 18 ' + medioY + ')' }),
+            svg('line', { x1: x, y1: y, x2: x, y2: medioY, class: 'linea-proyeccion' }),
+            svg('line', { x1: x, y1: y, x2: medioX, y2: y, class: 'linea-proyeccion' }),
+            svg('circle', { cx: x, cy: y, r: 7, class: 'punto-vector' }, [
+              svg('title', {}, ['Posición ' + dosDecimales(m.posicion) + ', crecimiento ' + dosDecimales(m.crecimiento) + ', cuadrante ' + m.cuadrante])
+            ])
+          ]));
+        });
       },
+      // GE, Historia 6: fin (gráfico).
 
       // Plano de AE: eje X = dependencia, eje Y = motricidad, con la misma escala en los dos ejes para que la diagonal de
       // igualdad quede a 45°. Las líneas divisorias van en corteX y corteY. Cada variable se rotula V1, V2, V3... (el nombre
@@ -4871,6 +4935,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           const estado = JSON.parse(guardado);
           if (!esEstadoValido(estado)) return estadoVacio();
           // Un estado guardado antes del módulo AE no trae datos.AE (o lo trae dañado): se completa con AE vacío, sin cambiar la versión.
+          // GE, Historia 6: inicio (estado guardado).
+          // Sin datos.GE, o con algo que no es un objeto, se completa vacío. Sin el campo crecimiento la GE está vacía (CD423).
+          if (estado.datos.GE === null || typeof estado.datos.GE !== 'object' || Array.isArray(estado.datos.GE)) estado.datos.GE = {};
+          // GE, Historia 6: fin (estado guardado).
           if (!aeValido(estado.datos.AE)) estado.datos.AE = aeVacio();
           // Igual para RADAR: un estado guardado antes del módulo no trae datos.RADAR (o lo trae dañado): se completa con 56 null.
           if (!radarValido(estado.datos.RADAR)) estado.datos.RADAR = radarVacio();
@@ -4987,6 +5055,24 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           entrada.bloques = [tabla(1, 2, 2)];
           salida.bloques = [tabla(1, 4, 2, { resumen: [4, 5] })];
           break;
+        // GE, Historia 6: inicio (exportación).
+        case 'GE': {
+          // Solo las versiones disponibles; en Resultados, las listas más cortas dejan celdas vacías (CD428).
+          const versiones = resultado.matrices;
+          entrada = [['Dato', 'Valor'], ['Crecimiento del mercado', resultado.crecimiento]]
+            .concat(versiones.map((m) => ['Posición competitiva (' + m.fuente + ')', m.posicion]));
+          const filaDe = (rotulo, valor) => [rotulo].concat(versiones.map(valor));
+          salida = [
+            filaDe('Resultado', (m) => m.fuente), filaDe('Posición', (m) => (m.fuerte ? 'Fuerte' : 'Débil')),
+            filaDe('Crecimiento', (m) => (m.rapido ? 'Rápido' : 'Lento')), filaDe('Cuadrante', (m) => m.cuadrante)
+          ];
+          const largo = Math.max(...versiones.map((m) => m.estrategias.length));
+          for (let i = 0; i < largo; i++) salida.push(filaDe('Estrategia ' + (i + 1), (m) => (i < m.estrategias.length ? m.estrategias[i] : null)));
+          entrada.bloques = [tabla(1, entrada.length - 1, 2)];
+          salida.bloques = [tabla(1, salida.length - 1, 1 + versiones.length)];
+          break;
+        }
+        // GE, Historia 6: fin (exportación).
         case 'AE': {
           // [VERIFICAR] Elaboration II del Módulo 2, escenario AE-3: estructura provisional, sin poder compararla con el Excel original
           // (la base Access del profesor está protegida con contraseña). Datos = matriz completa con los nombres de variable en la
@@ -8626,6 +8712,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     function pistaResultados(matriz) {
       if (matriz === 'MIE') return 'La MIE se calcula sola a partir de los totales de EFI y EFE.';
+      // GE, Historia 6: inicio (pista).
+      if (matriz === 'GE' && esVacio(estado.datos.GE.crecimiento)) return PISTA_GE;
+      // GE, Historia 6: fin (pista).
       return 'Complete o corrija los datos para ver el resultado.';
     }
 
@@ -8692,6 +8781,26 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       ];
     }
 
+    // GE, Historia 6: inicio (formulario y resultados).
+    function formularioGE(datos) {
+      return [
+        el('p', { clase: 'ayuda', texto: 'La posición competitiva sale de la PEYEA (promedio de la Ventaja Competitiva) y de la MPC (total de mi empresa). Aquí solo se escribe el crecimiento del mercado.' }),
+        el('p', {}, [el('label', {}, ['Crecimiento del mercado (de -20 a 20) ',
+          entrada('crecimiento', datos.crecimiento === undefined || datos.crecimiento === null ? '' : datos.crecimiento, 'Crecimiento del mercado (de -20 a 20)')])])
+      ];
+    }
+
+    function resultadosGE(r) {
+      return r.matrices.map((m) => el('div', { clase: 'grupo' }, [
+        el('h3', { texto: 'GE con ' + m.fuente }),
+        el('p', { texto: 'Posición: ' + (m.fuerte ? 'Fuerte' : 'Débil') + ' (' + dosDecimales(m.posicion) + ').' }),
+        el('p', { texto: 'Crecimiento: ' + (m.rapido ? 'Rápido' : 'Lento') + '.' }),
+        el('p', { clase: 'diagnostico', texto: 'Cuadrante ' + m.cuadrante }),
+        el('ol', {}, m.estrategias.map((estrategia) => el('li', { texto: estrategia })))
+      ]));
+    }
+
+    // GE, Historia 6: fin (formulario y resultados).
     // AE: tabla de ranking (en orden de carga, con la columna SÍ o NO) y hoja Validadas, la lista de solo lectura de las marcadas con SÍ.
     // [VERIFICAR] Elaboration I del Módulo 2, punto 3: el orden real del ranking no se pudo verificar; aquí es el orden de carga.
     function resultadosAE(r) {
@@ -9678,9 +9787,46 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return errores.length > 0 ? { errores } : { errores, datos: { totalEFI: totales.EFI, totalEFE: totales.EFE } };
     }
 
+    // GE, Historia 6: inicio (evaluación).
+    // La posición competitiva de cada versión sale de su módulo de origen cuando está completo y es válido, como en la MIE (CD424).
+    function derivarGE() {
+      const errores = [];
+      const posiciones = [];
+      FUENTES_GE.forEach((sigla) => {
+        const datos = estado.datos[sigla];
+        if (!hayDatosIngresados(datos)) {
+          errores.push('Complete la matriz ' + sigla + ' para ubicar la empresa en la GE.');
+          return;
+        }
+        const validacion = Validador.validar(sigla, datos);
+        if (!validacion.valido) {
+          errores.push('Corrija la matriz ' + sigla + ' para ubicar la empresa en la GE: ' + validacion.errores[0]);
+          return;
+        }
+        const posicion = sigla === 'PEYEA' ? MotorCalculo.calcularPEYEA(datos).promedios.VC : MotorCalculo.calcularMPC(datos.factores, datos.empresas).empresas[0].total;
+        posiciones.push({ sigla, posicion });
+      });
+      return { errores, posiciones };
+    }
+
+    // Sin el crecimiento está vacía; con un valor inválido o sin ninguna fuente es inválida. Con una fuente es "ok" y el mensaje de la otra va en errores.
+    function evaluarGE() {
+      const datos = estado.datos.GE;
+      if (esVacio(datos.crecimiento)) return { estado: 'vacia', errores: [] };
+      const validacion = Validador.validar('GE', datos);
+      if (!validacion.valido) return { estado: 'invalida', errores: validacion.errores, datos };
+      const fuentes = derivarGE();
+      if (fuentes.posiciones.length === 0) return { estado: 'invalida', errores: fuentes.errores, datos };
+      const matrices = fuentes.posiciones.map(({ sigla, posicion }) => MotorCalculo.ubicarGE(posicion, datos.crecimiento, sigla));
+      return { estado: 'ok', errores: fuentes.errores, datos, resultado: { crecimiento: aNumero(datos.crecimiento), matrices } };
+    }
+
+    // GE, Historia 6: fin (evaluación).
     // Valida y calcula una matriz. Devuelve { estado: 'ok' | 'vacia' | 'invalida' | 'pendiente', ... }.
     function evaluarMatriz(matriz) {
-      if (matriz === 'GE') return { estado: 'pendiente', errores: [] };
+      // GE, Historia 6: inicio (despacho de la evaluación).
+      if (matriz === 'GE') return evaluarGE();
+      // GE, Historia 6: fin (despacho de la evaluación).
       // PI se evalúa por unidades independientes; la Casa es la primera (D1).
       if (matriz === 'PI') return evaluarPI(estado).casa;
       // PE: la evaluación de la Parte A la hace evaluarPE (bloque 6).
@@ -9731,6 +9877,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           if (matriz === 'BCG') MotorGraficos.dibujarBCG(evaluacion.resultado);
           else if (matriz === 'PEYEA') MotorGraficos.dibujarPEYEA(evaluacion.resultado);
           else if (matriz === 'MIE') MotorGraficos.dibujarMIE(evaluacion.resultado);
+          // GE, Historia 6: inicio (dibujo).
+          else if (matriz === 'GE') MotorGraficos.dibujarGE(evaluacion.resultado);
+          // GE, Historia 6: fin (dibujo).
           else if (matriz === 'AE') MotorGraficos.dibujarAE(evaluacion.resultado);
           else if (matriz === 'RADAR') MotorGraficos.dibujarRadar(evaluacion.resultado);
           // EFI, EFE y MPC no llevan gráfico en esta fase [VERIFICAR] (Elaboration II, punto 3): solo tabla.
@@ -9770,7 +9919,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       document.querySelectorAll('#navegacion [data-matriz]').forEach((boton) => {
         boton.setAttribute('aria-current', boton.dataset.matriz === matriz ? 'true' : 'false');
       });
-      document.getElementById('btn-exportar').disabled = matriz === 'GE';
+      // GE, Historia 6: inicio (botón de exportar).
+      document.getElementById('btn-exportar').disabled = false;
+      // GE, Historia 6: fin (botón de exportar).
       guardarEstado(estado);
       actualizarMatriz(matriz);
     }
@@ -14128,7 +14279,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'MPC': nodos = formularioMPC(datos); break;
           case 'PEYEA': nodos = formularioPEYEA(datos); break;
           case 'MIE': nodos = [el('p', { clase: 'ayuda', texto: 'Esta matriz no lleva datos propios: usa los totales de EFI y EFE.' })]; break;
-          case 'GE': nodos = []; break;
+          // GE, Historia 6: inicio (formulario).
+          case 'GE': nodos = formularioGE(datos); break;
+          // GE, Historia 6: fin (formulario).
           case 'AE': nodos = formularioAE(datos); break;
           case 'RADAR': nodos = formularioRadar(datos); break;
           case 'PI': nodos = formularioPI(datos); break;
@@ -14139,10 +14292,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
       renderResultados(matriz, resultado) {
         const contenedor = seccionDe(matriz).querySelector('.resultados');
-        if (matriz === 'GE') {
-          contenedor.replaceChildren(el('p', { clase: 'pendiente', texto: MENSAJE_GE_PENDIENTE }));
-          return;
-        }
+        // GE, Historia 6: inicio (retiro del aviso de pendiente).
+        // La GE usa la misma pista y el mismo despacho de resultados que los demás módulos.
+        // GE, Historia 6: fin (retiro del aviso de pendiente).
         if (resultado === null) {
           contenedor.replaceChildren(el('p', { clase: 'pista', texto: pistaResultados(matriz) }));
           return;
@@ -14155,6 +14307,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           case 'MPC': nodos = resultadosMPC(resultado); break;
           case 'PEYEA': nodos = resultadosPEYEA(resultado); break;
           case 'MIE': nodos = resultadosMIE(resultado); break;
+          // GE, Historia 6: inicio (despacho de los resultados).
+          case 'GE': nodos = resultadosGE(resultado); break;
+          // GE, Historia 6: fin (despacho de los resultados).
           case 'AE': nodos = resultadosAE(resultado); break;
           case 'RADAR': nodos = resultadosRadar(resultado); break;
           case 'PI': nodos = resultadosCasa(resultado); break;
@@ -14645,7 +14800,7 @@ const modules={
  MPC:['Matriz de perfil competitivo','Compara empresas según factores críticos de éxito.'],
  PEYEA:['Posición estratégica y evaluación de la acción','Evalúa cuatro ejes para obtener el vector estratégico.'],
  MIE:['Matriz interna y externa','Combina los totales de EFI y EFE.'],
- GE:['Gran estrategia','Módulo pendiente de definición.'],
+ GE:['Gran estrategia','Ubica la empresa según su posición competitiva y el crecimiento del mercado.'],
  AE:['Análisis estructural','Explora la motricidad y la dependencia con MICMAC.'],
  RADAR:['Radar estratégico','Evalúa 56 afirmaciones agrupadas en 14 componentes.'],
  PI:['Priorización de iniciativas','Ordena iniciativas y revisa el cronograma.'],
@@ -14763,7 +14918,7 @@ function sync(){
  const pluses=additions();
  insert.hidden=!pluses.length;
  one('span',insert).textContent=pluses.length===1?(pluses[0].textContent.replace(/^\+\s*/,'')||pluses[0].getAttribute('aria-label')||'Agregar'):'Agregar…';
- jump.hidden=key==='GE';one('span',jump).textContent=key==='PE'?'Ir a la etapa':key==='PI'&&one('[data-pantalla-grupo="cronograma"]:not([hidden])',root)?'Ver cronograma':'Ver resultados';
+ jump.hidden=false;one('span',jump).textContent=key==='PE'?'Ir a la etapa':key==='PI'&&one('[data-pantalla-grupo="cronograma"]:not([hidden])',root)?'Ver cronograma':'Ver resultados';
  const meterBox=one('.mx-meter',root);if(meterBox)meter(meterBox);
  const list=key==='PE'?steps():[],index=list.findIndex(b=>b.getAttribute('aria-current')==='true');
  if(key==='PE'){
@@ -14773,7 +14928,7 @@ function sync(){
   one('i',wizard).style.width=(index+1)/list.length*100+'%';
  }
  const count=(suffix,noun)=>all('input[data-campo$=".'+suffix+'"]',root).length+' '+noun;
- const info={BCG:count('ingresos','divisiones'),EFI:count('peso','factores'),EFE:count('peso','factores'),MPC:count('peso','factores'),RADAR:'14 componentes',PE:'Etapa '+(index+1)+' de '+list.length,GE:'Pendiente'};
+ const info={BCG:count('ingresos','divisiones'),EFI:count('peso','factores'),EFE:count('peso','factores'),MPC:count('peso','factores'),RADAR:'14 componentes',PE:'Etapa '+(index+1)+' de '+list.length,GE:'Con PEYEA y MPC'};
  const errors=all('.errores li',root).filter(visible).length;
  one('#mx-ready').textContent=errors?(errors===1?'1 aviso por revisar':errors+' avisos por revisar'):'Listo';
  one('#mx-count').textContent=key+'   ·   '+(info[key]||name);
