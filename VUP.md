@@ -19506,3 +19506,32 @@ El estudiante aprobó el plan de la fase; aquí se registra con las decisiones d
 #### Puntos nuevos marcados [VERIFICAR]
 
 83. **El Control sigue con lo que describe el punto 61.** CD389 cubre la línea base, su fecha y la meta, y CD390 conserva CD346, que solo alcanza a los botones del Control. En B6, si se escribe un resultado no aceptado y se pulsa la etapa B3, en 1366 por 650 y en 1366 por 900 cambia de etapa y el aviso desaparece, y en 390 por 700 ese clic se pierde y el aviso se queda. Por eso lo que dice CD389 sobre el punto 61 no vale para el Control. Por decidir.
+
+### Corrección del punto 83: el Control y las etapas (CD394 y CD395)
+
+El juez reprodujo el punto 83 en Chromium. En B6, tras un valor no aceptado, pulsar una etapa o la pestaña de la Parte A cambiaba de pantalla y quitaba el aviso en 1366 por 650, 1366 por 900 y 1920 por 1080; en 390 por 700 el clic se perdía. La omisión es del juez: CD389 nombró tres campos y dejó fuera los del Control. El estudiante aprueba corregirlo antes del plan de pruebas manual.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué botones no actúan cuando la pulsación sobre ellos provoca el rechazo de un valor del Control? | **CD394.** Las seis etapas y las dos pestañas de parte, incluidas las actuales, con ratón o con toque: ese clic no hace nada más, el aviso queda a la vista y el clic siguiente actúa como siempre. Vale igual si el botón se movió o no, y también con la ventana de fecha abierta. Completa CD389 y resuelve el punto 83. |
+| ¿Qué no cambia? | **CD395.** Los botones propios del Control siguen como fija CD346: "Guardar", "Graficar" y "Comparar" no actúan con la pulsación del rechazo, y los demás actúan y dejan el aviso. Tampoco cambian los tres campos de CD389, el teclado, un valor aceptado, el menú de matrices ni "Exportar a Excel". La comprobación de X.397 según la cual una etapa actuaba tras un rechazo del Control deja de valer y se quita. |
+
+### Corrección del punto 83: implementación
+
+#### 1. Qué se implementó
+
+- **El Control, las etapas y las pestañas (CD394).** Cuando un valor del Control se rechaza durante una pulsación de ratón o de toque sobre una etapa o una pestaña de parte, esa pulsación recibe además la marca de CD389 y su clic no hace nada. Los botones propios del Control no la reciben y siguen como fija CD346 (CD395).
+- **Pruebas.** X.401 a X.403, y `sinBloque17PB` en la cadena de anclas. De X.397 se quitan las líneas según las cuales una etapa actuaba tras un rechazo del Control. En `index.html` no se cambió ni se borró ninguna línea existente.
+
+#### 2. Verificación
+
+- La suite pasó de 523 a 526 comprobaciones, sin fallas, también en las cuatro zonas horarias de CD284. Antes del código daba 524 de 526, con fallas en X.401 y X.403.
+- Siete mutantes en una copia temporal fallan cada uno en una prueba de esta corrección: no marcar el rechazo (X.401), marcarlo para todos los botones (X.402), marcarlo solo para las etapas (X.401), bloquear también el clic siguiente (X.401 y X.402), bloquear también con teclado (X.402), marcar con un valor aceptado (X.402) y quitar la excepción de "Guardar" (X.402).
+- En Edge sin ventana, con un perfil temporal y sin red, se probó un resultado no aceptado seguido de la etapa B3 o de la pestaña de la Parte A en 1366 por 650, 1366 por 900, 1920 por 1080 y 390 por 700 con ratón, y en 390 por 700 con toque emulado. Antes del arreglo, en las tres medidas grandes el primer clic cambiaba de pantalla y quitaba el aviso, y en 390 por 700 se perdía. Después, en los cinco casos el primer clic no hace nada y el aviso queda dentro de la ventana, el segundo actúa y con un valor aceptado actúa el primero.
+- "Borrar escalas" y "Ver ficha" hacen con la pulsación del rechazo lo mismo antes y después, en los cinco casos.
+- CD394 nombra la ventana de fecha abierta. Teclear en un campo del Control cierra esa ventana (CD341), así que tecleando no se llega a un rechazo con ella abierta. X.401 cubre el caso llevando el valor al campo sin pulsaciones de teclado.
+- No se probó en Firefox ni en un teléfono.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+84. **"Ver ficha" y "Definir metas" pierden el clic del rechazo en 390 por 700.** CD395 dice que actúan y dejan el aviso. En 1366 por 650 cambian de pantalla, y con eso el aviso deja de verse. En 390 por 700, con ratón y con toque, el aviso mueve el botón y ese clic se pierde: no navegan, el aviso queda y el clic siguiente actúa. Era así antes de esta corrección. Por decidir.
