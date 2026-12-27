@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19 y cerró su Elaboration I y II y su Construction I el 2026-12-20, con las decisiones CD205 a CD280, las de comportamiento EB1 a EB25, las de diseño EDB1 a EDB17 y las pruebas BS.1 a BS.64; esa documentación se publicó con el push que llegó a 568148c. Después completó la Construction II, en quince bloques, y la Construction III, con las correcciones de los puntos 82, 83 y 84 y de CP-312, el plan de pruebas manual (CP-264 a CP-330) y su ejecución, en la que CP-264 a CP-328 quedaron en Sí y CP-329 y CP-330 sin ejecutar. Registró su Transition el 2026-12-26, con la lista de sus puntos [VERIFICAR] abiertos. El 2026-12-26 se publicó la Parte B con el push que llegó a 4a831d0, que subió 23 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada, con datos de las dos partes, es idéntica byte a byte a la generada en local. Después de publicar, el juez ejecutó CP-330 solo en emulación, no en un teléfono físico, y su casilla queda sin marcar. El registro de esta publicación se publica con un segundo push (CD416).
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19 y cerró su Elaboration I y II y su Construction I el 2026-12-20, con las decisiones CD205 a CD280, las de comportamiento EB1 a EB25, las de diseño EDB1 a EDB17 y las pruebas BS.1 a BS.64; esa documentación se publicó con el push que llegó a 568148c. Después completó la Construction II, en quince bloques, y la Construction III, con las correcciones de los puntos 82, 83 y 84 y de CP-312, el plan de pruebas manual (CP-264 a CP-330) y su ejecución, en la que CP-264 a CP-328 quedaron en Sí y CP-329 y CP-330 sin ejecutar. Registró su Transition el 2026-12-26, con la lista de sus puntos [VERIFICAR] abiertos. El 2026-12-26 se publicó la Parte B con el push que llegó a 4a831d0, que subió 23 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada, con datos de las dos partes, es idéntica byte a byte a la generada en local. Después de publicar, el juez ejecutó CP-330 solo en emulación, no en un teléfono físico, y su casilla queda sin marcar. El registro de esta publicación se publica con un segundo push (CD416). Ese segundo push llegó a 49cf3aa. El 2026-12-27 se integró en local el diseño visual de estilo XP que propuso el estudiante, como requisito transversal (CD419 a CD422), sin publicar todavía.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -20192,3 +20192,56 @@ El caso, como el juez lo escribió en el plan, está incompleto: con solo agrega
 **Estado al cerrar este registro.** El `VUP.md` publicado es el de 4a831d0 y no contiene esta parte 7. Este registro es un commit local que saldrá con un segundo push (CD416), que autorizará el juez y ejecutará el estudiante.
 
 **Siguiente paso.** Después del segundo push, que el estudiante responda la Reflexión de la parte 5 y decida si corrige alguno de los puntos abiertos.
+
+## Requisito transversal: diseño visual de Mtx (estilo XP)
+
+El 2026-12-27, con la Parte B ya publicada, el estudiante pidió cambiar el diseño visual de Mtx, que veía demasiado simple, sin que dejara de funcionar nada. Entregó una propuesta que creó con otra IA: una copia del `index.html` de 49cf3aa con un estilo de Windows XP y un reporte de cambios. Este registro recoge cómo se integró. Los textos los redactó el juez (la IA). No es una corrida completa de VUP: es un cambio de presentación con su verificación.
+
+### 1. Origen y alcance
+
+La propuesta solo agrega dos bloques al archivo: una capa de estilos, al final de la cabecera, y una capa de comportamiento, al final del cuerpo, después de la aplicación. El juez comprobó que al quitar los dos bloques se recupera byte a byte el `index.html` publicado. La capa de comportamiento reorganiza los controles al abrir la página y usa las acciones que ya existen: no calcula, no valida por su cuenta y no escribe lo guardado. Los módulos, los motores, el Validador, la Persistencia y el Exportador no cambian.
+
+| Capa, con sus marcas | Bytes | SHA-256 |
+|---|---|---|
+| Estilos, con la corrección de CD420 | 31010 | 7c8d12527ebcd0e4f47c4a60cdd401556f431498cd003d60ce0203eca25f338a |
+| Comportamiento | 22065 | 51e271c46d32bb637a41130a527e89e96df88acb6841bfa29bd3a3db2ae9c6e1 |
+
+### 2. Decisiones de este cambio (CD419 a CD422)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Cómo entra el diseño en el programa? | **CD419.** Se adopta la propuesta como dos bloques con marcas de inicio y fin, sin cambiar ni borrar ninguna línea existente. Quitar los bloques devuelve el diseño anterior. |
+| ¿Se corrige algo de la propuesta? | **CD420.** Una sola regla de estilo. En las tablas, el encabezado fijo podía tapar el control que recibía el foco con el teclado. Las cajas de tabla reservan 6rem para el desplazamiento. |
+| ¿Qué se conserva de lo propuesto? | **CD421.** Los tres temas, el modo oscuro, la ayuda, la pantalla completa, la barra de herramientas, el panel de herramientas, el asistente del Plan Estratégico, las barras de peso de EFI, EFE y MPC, la guía de la BCG y la bienvenida breve. El tema y el modo oscuro se guardan en dos claves propias, `Mtx.luna.theme` y `Mtx.luna.dark`, aparte de los datos de las matrices. No se incluyen imágenes, logotipos ni tipografías de Microsoft. |
+| ¿Cómo quedan las pruebas? | **CD422.** La cadena de anclas suma `sinBloque21PB`, que quita las dos capas, y las pruebas X.412 y X.413 fijan su contenido exacto y lo que no tocan. Cinco pruebas anteriores (X.324, X.346, X.362, X.374 y X.386) miran las líneas agregadas después de su ancla y prohíben, entre otras cosas, escribir HTML y usar símbolos como la marca de visto; ahora excluyen las dos capas. La capa de comportamiento sí escribe HTML y la de estilos usa esa marca: el juez revisó esos usos, el HTML son textos fijos del programa y lo que viene de la pantalla entra como texto plano. |
+
+### 3. Qué cambia para quien usa el programa
+
+La ventana, los botones, las pestañas y las tablas tienen otra apariencia. Las herramientas están en un panel lateral que en pantalla angosta se abre con el botón de la carpeta. El Plan Estratégico y el Balanced Scorecard tienen además botones "Atrás" y "Siguiente". Los datos ya guardados en el navegador se siguen leyendo, porque su clave y su formato no cambian.
+
+### 4. Verificación del juez
+
+Todo lo de esta tabla es relato del juez, hecho antes del commit sobre una copia con la integración exacta, en Chromium.
+
+| Comprobación | Resultado |
+|---|---|
+| Suite de la propuesta sin adaptar | 512 de 534: fallaron 22 pruebas de anclas, que comparan el archivo completo. |
+| Suite con las pruebas adaptadas | 536 de 536 en America/Lima, America/New_York, Europe/Madrid y Pacific/Auckland. |
+| Plan de pruebas de la Parte B | Los 67 casos pasan. El guion del juez se ajustó en dos puntos suyos: abrir el panel lateral en pantalla angosta y no contar los iconos como gráficos. CP-329 y CP-330 se ejecutaron en Chromium, no en Edge ni en un teléfono. |
+| Exportaciones de PE | La del caso D-PB1 y la de solo la Parte A son idénticas byte a byte a las de la versión publicada. |
+| Los otros módulos | Con datos de prueba en BCG, EFI, EFE, MPC, PEYEA, MIE, AE, RADAR y PI, los resultados, las exportaciones y lo guardado son idénticos a los de la versión publicada. GE sigue pendiente y sin exportación. |
+| Controles nuevos | En 1366 por 768 y 390 por 700: los tres temas, el modo oscuro, la ayuda, la pantalla completa, "Agregar", ir a los resultados y el asistente funcionan, sin errores de página ni desborde a lo ancho. El tema y el modo oscuro se recuerdan al recargar. |
+| Foco con teclado | Antes de CD420, en B4 con los datos máximos quedaban entre 1 y 10 controles tapados del todo o en parte bajo el encabezado. Después, ninguno en las pantallas de la Parte B. |
+
+### 5. Lo que no se comprobó
+
+- [VERIFICAR] 94. El diseño no se probó en un teléfono físico, en Edge, en Firefox ni al imprimir desde el navegador.
+- [VERIFICAR] 95. A 390 de ancho, el botón para quitar una fila de EFI y EFE queda visible en un 89 % al recibir el foco.
+- [VERIFICAR] 96. El reporte de la propuesta nombra repositorios que usó como referencia visual. El juez no comparó el código con ellos ni revisó sus licencias. Ninguno se instaló.
+
+### 6. Pasos que quedan
+
+1. El juez verifica este commit.
+2. El estudiante mira el diseño en Chrome, con `index.html` abierto desde su carpeta, y lo aprueba o pide cambios.
+3. Con su aprobación, el juez autoriza el push, el estudiante lo ejecuta y se verifica el sitio.
+4. Después, un video de instrucciones sobre la versión final, pedido por el estudiante y todavía sin diseñar.
