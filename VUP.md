@@ -19935,3 +19935,62 @@ Al ejecutar el plan de pruebas manual, CP-312 no pasa. En B6, al llegar con Tab 
 #### Puntos nuevos marcados [VERIFICAR]
 
 Ninguno.
+
+### Tercer bloque: la ejecución del plan de pruebas de la Parte B
+
+Este registro no escribe ni modifica código de la aplicación ni de las pruebas automáticas. Anota que el juez ejecutó CP-264 a CP-328, que CP-312 no pasó, se corrigió y pasó al repetirlo, que el estudiante marcó Sí en CP-264 a CP-328 y que CP-329 y CP-330 quedan sin ejecutar. Las casillas del plan no se editan: el resultado queda aquí.
+
+#### Decisiones de este registro (CD411 y CD412)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Quién marca las casillas "¿Pasó?"? | **CD411.** El estudiante. Leyó el resumen del juez y el 2026-12-26 confirmó Sí en CP-264 a CP-328 y que CP-329 y CP-330 quedan sin ejecutar. Este registro no afirma que haya ejecutado los casos él mismo. |
+| ¿A qué versión corresponden los resultados? | **CD412.** A la del commit 0b3f631. Los casos automatizados se repitieron todos sobre ella. Los archivos que se abrieron en Excel salieron de la versión anterior (d89a9d9) y no se volvieron a abrir: la corrección no toca la exportación y el archivo de D-PB1 exportado con 0b3f631 tiene el mismo contenido y los mismos rellenos en sus siete hojas. |
+
+#### 1. Registro de ejecución
+
+| Dato | Anotar |
+|---|---|
+| Equipo y sistema operativo | Navegador del juez en Linux, sin ventana visible; Excel en la computadora del estudiante, con Windows. |
+| Programa de hojas de cálculo y versión | Excel de escritorio del estudiante. Versión no registrada [VERIFICAR]. |
+| Ruta del archivo `Mtx-PE.xlsx` descargado | No se descargó en el navegador del estudiante: el juez generó los archivos y los copió a una carpeta fuera del repositorio. |
+| Commit del `index.html` probado | d89a9d9 en la primera corrida y 0b3f631 en la repetición. |
+
+| Navegador y versión | Fecha | Casos ejecutados | Casos que no pasan | Observaciones |
+|---|---|---|---|---|
+| Chromium 158.0.8127.88 | 2026-12-26 | CP-264 a CP-328 | En la primera corrida, CP-312; en la repetición, ninguno | CP-322 a CP-326 se miraron en Excel. |
+| Microsoft Edge (opcional) | | Ninguno | | CP-329 sin ejecutar. |
+| Teléfono (opcional) | | Ninguno | | CP-330 sin ejecutar; necesita además la publicación. |
+
+| Caso de rendimiento | Lo que se percibe |
+|---|---|
+| Apertura de las etapas con D-PB2 | De 0.07 a 0.44 segundos cada una en el equipo del juez; el navegador no deja de responder. |
+| Exportación con D-PB2 | 3.4 segundos y 18 153 060 bytes. |
+| Excel al abrir el archivo de D-PB2 (opcional) | Unos 5 segundos, sin aviso de reparación. |
+
+#### 2. CP-312
+
+No pasó en la primera corrida: al llegar con Tab a "Ver ficha" de la primera fila, el botón quedaba casi fuera de la caja de la tabla. La comprobación automática miraba el orden y que hubiera recuadro de foco, no que se viera; el juez lo encontró al revisar capturas. Se corrigió con CD410 (commit 0b3f631). Al repetirlo, los trece pasos muestran el control entero en 1366 por 768 y en 390 por 700.
+
+#### 3. Qué se vio en Excel
+
+| Caso | Qué se vio |
+|---|---|
+| CP-322 | El archivo de D-PB1 abre sin aviso de reparación y con las siete pestañas en el orden del plan. |
+| CP-323 | "Perspectivas" lista las cuatro y "Mapa" trae sus tres columnas, los cuatro objetivos y el grupo "Calidad educativa" en Procesos internos. Encabezados en negrita y con relleno; nada cortado. |
+| CP-324 | "Tablero" con tres líneas y cinco columnas; "Fichas" con tres bloques, la línea base como el número 200 y su fecha 15/01/2026. |
+| CP-325 | "Períodos" con las columnas del plan, los valores como números, "Verde" con relleno verde y "Rojo" con relleno rojo. |
+| CP-326 | El archivo de solo la Parte A tiene las hojas "Datos" y "Resultados". |
+
+#### 4. Observaciones
+
+- El autoguardado de Excel reescribió el archivo de D-PB2 mientras el juez lo recorría, sin que editara ninguna celda: pasó de 18 153 060 a 2 091 831 bytes. La exportación de Mtx no comprime el archivo. El punto 77 sigue como se decidió.
+- CP-329 pide el mismo resultado "que en Chrome", pero el plan se ejecutó en Chromium. No se ejecutó en Chrome de Windows ni en Firefox.
+
+#### 5. Lo que queda por decidir
+
+Los puntos 54 y 58 (el foco del teclado después de una acción), que el estudiante dejó para después de ejecutar el plan; el punto 86 (la ventana de fecha con el teclado) y el punto 88 (el foco oculto en la Parte A). Después siguen la Transition y la publicación.
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+89. **La versión de Excel y de Windows de esta corrida.** No se registraron.
