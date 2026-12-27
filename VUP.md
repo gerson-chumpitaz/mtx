@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19, con las decisiones CD205 a CD213; cerró su Elaboration I el 2026-12-20 en dos corridas, con las decisiones CD214 a CD234, las decisiones de comportamiento EB1 a EB25 y las pruebas BS.1 a BS.63; y cerró su Elaboration II el 2026-12-20 en dos corridas, con las decisiones CD235 a CD246, las decisiones de diseño EDB1 a EDB17 y once escenarios; y cerró su Construction I el 2026-12-20 en dos corridas, con las decisiones CD247 a CD280, la forma del estado guardado, los 14 métodos con la forma de lo que devuelven, la medición de la capacidad, 13 mensajes nuevos y la prueba BS.64. Los siete commits de esas tres fases son locales y saldrán en el próximo push. Siguen la Construction II y la Transition de la Parte B.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19 y cerró su Elaboration I y II y su Construction I el 2026-12-20, con las decisiones CD205 a CD280, las de comportamiento EB1 a EB25, las de diseño EDB1 a EDB17 y las pruebas BS.1 a BS.64; esa documentación se publicó con el push que llegó a 568148c, que es lo que sirve el sitio. Después completó la Construction II, en quince bloques, y la Construction III, con las correcciones de los puntos 82, 83 y 84 y de CP-312, el plan de pruebas manual (CP-264 a CP-330) y su ejecución, en la que CP-264 a CP-328 quedaron en Sí y CP-329 y CP-330 sin ejecutar. Registró su Transition el 2026-12-26, con la lista de sus puntos [VERIFICAR] abiertos. Los 23 commits de la Construction II, la Construction III y esta Transition son locales: el push está pendiente de la autorización del juez.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -19994,3 +19994,150 @@ Los puntos 54 y 58 (el foco del teclado después de una acción), que el estudia
 #### Puntos nuevos marcados [VERIFICAR] en este bloque
 
 89. **La versión de Excel y de Windows de esta corrida.** No se registraron.
+
+## Transition del Módulo 5, Parte B: Balanced Scorecard (PE-BSC)
+
+Objetivo de la fase: dejar la Parte B lista para publicarse, registrar quién verificó qué y con qué límites, reunir en una lista los puntos [VERIFICAR] que siguen abiertos y dejar el documento listo para que el juez autorice el push. Esta sección registra el estado al 2026-12-26. No registra el push ni la verificación del sitio publicado, que ocurren después. La fase no cambia `index.html` ni `tests/`: solo agrega esta sección y actualiza la línea 3. El estudiante aprobó el plan y las decisiones CD413 a CD417 el 2026-12-26.
+
+### Decisiones de esta fase (CD413 a CD417)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué pasa con los puntos de teclado abiertos? | **CD413.** Los puntos 54, 58, 86 y 88 se publican como límites conocidos. Razón: solo afectan al uso con teclado. Se pueden corregir después, según lo que observe el profesor. |
+| ¿Cómo es la lista de pendientes? | **CD414.** Reúne lo abierto de la Parte B y remite a la lista de la Parte A sin rehacerla. Razón: evita releer y copiar lo ya consolidado. |
+| ¿La Reflexión detiene el push? | **CD415.** No. Queda en blanco para que el estudiante la responda a mano. |
+| ¿Cómo se publica el registro de la publicación? | **CD416.** Con un segundo push, a diferencia de la Parte A, donde quedó para el siguiente. Razón: si no hay otra entrega, el repositorio quedaría diciendo que el push está pendiente. |
+| ¿Edge y el teléfono condicionan el cierre? | **CD417.** No. CP-329 y CP-330 son opcionales y van después de publicar; el teléfono necesita la página publicada. |
+
+### 1. Estado de la publicación
+
+Según el juez, `origin/master` local es 568148c, que publicó la documentación de la Parte B hasta la Construction I y es lo que sirve el sitio. Antes del commit de esta sección hay 22 commits sin publicar; el que la agrega es el vigésimo tercero. El push está pendiente de la autorización del juez. De más antiguo a más nuevo:
+
+| N.º | Commit | Asunto |
+|---|---|---|
+| 1 | 1113bcf | Construction II (Modulo 5, Parte B), commit 1 de 15: estado de la Parte B y ayudantes compartidos |
+| 2 | 7f9b2e9 | Construction II (Modulo 5, Parte B), commit 2 de 15: Validador de la Parte B |
+| 3 | e34a594 | Construction II (Modulo 5, Parte B), commit 3 de 15: resolverFinales y armarMapa |
+| 4 | 76606a3 | Construction II (Modulo 5, Parte B), commit 4 de 15: tablero y descartes |
+| 5 | 71954d2 | Construction II (Modulo 5, Parte B), commit 5 de 15: metas y periodo actual |
+| 6 | fc91318 | Construction II (Modulo 5, Parte B), commit 6 de 15: control y semaforo |
+| 7 | 85e342d | Construction II (Modulo 5, Parte B), commit 7 de 15: pestanas, perspectivas y objetivos |
+| 8 | ad02b27 | Construction II (Modulo 5, Parte B), commit 8 de 15: mapa estrategico |
+| 9 | f7ae328 | Construction II (Modulo 5, Parte B), commit 9 de 15: tablero |
+| 10 | e9154a1 | Construction II (Modulo 5, Parte B), commit 10 de 15: fichas y metas |
+| 11 | 892ae30 | Construction II (Modulo 5, Parte B), commit 11 de 15: Control |
+| 12 | f5c54e0 | Construction II (Modulo 5, Parte B), commit 12 de 15: exportar la Parte B |
+| 13 | 8c13124 | Construction II (Modulo 5, Parte B), commit 13 de 15: serie y grafico |
+| 14 | a67f38b | Construction II (Modulo 5, Parte B), commit 14 de 15: grafico y comparar |
+| 15 | 2f9a305 | Construction II (Modulo 5, Parte B), commit 15 de 15: cierre |
+| 16 | dab1630 | Construction III (Modulo 5, Parte B), bloque 1: correcciones conocidas |
+| 17 | 8736076 | Construction III (Modulo 5, Parte B), correccion del punto 83: el Control y las etapas |
+| 18 | 31c8418 | Construction III (Modulo 5, Parte B), correccion del punto 84: Ver ficha y Definir metas |
+| 19 | 0e069be | Construction III (Modulo 5, Parte B), correccion del punto 82: los umbrales de la Parte A |
+| 20 | d89a9d9 | Construction III (Modulo 5, Parte B), bloque 2: el plan de pruebas manual |
+| 21 | 0b3f631 | Construction III (Modulo 5, Parte B), correccion de CP-312: el foco del teclado |
+| 22 | 5653ec9 | Construction III (Modulo 5, Parte B), bloque 3: la ejecucion del plan de pruebas |
+
+### 2. Resultado de la verificación de la Parte B
+
+- **Suite.** 534 de 534 comprobaciones correctas, también en las cuatro zonas horarias de CD284 sobre 0b3f631.
+- **Plan de pruebas manual.** De los 67 casos (CP-264 a CP-330), 65 quedaron en Sí y 2 sin ejecutar (CP-329 y CP-330). El detalle y sus límites están en el Tercer bloque de la Construction III.
+- **Defectos que la verificación encontró y se corrigieron.** El botón activo con el puntero encima, el clic que se perdía tras un valor rechazado (puntos 83 y 84 incluidos), el clic al salir de los umbrales de la Parte A (punto 82) y el foco oculto de CP-312.
+- **Excel.** Cinco casos en el Excel de escritorio del estudiante, sin aviso de reparación.
+- **Quién verificó.** El juez revisó cada commit con hashes, suite y pruebas propias, y ejecutó el plan. El estudiante marcó los resultados (CD411). El profesor todavía no probó la Parte B.
+
+### 3. Resumen del código de la Parte B
+
+La Parte B vive en el mismo `index.html`, sin dependencias de red. Usa el estado guardado `mtx.estado` en su versión 1, con los datos de la Parte B junto a los de la Parte A. Reparte el trabajo entre la Vista, el Validador, el Motor de Cálculo, el Motor de gráficos, la Persistencia y el Exportador.
+
+| Etapa | Qué permite |
+|---|---|
+| B1 a B3 | Perspectivas (hasta 10), reparto de los objetivos finales (hasta 70) y mapa estratégico con grupos y relaciones. |
+| B4 y B5 | Tablero (hasta 100 líneas), fichas, períodos (hasta 365 por indicador) y metas. |
+| B6 | Control con semáforo, gráfico de un indicador y comparación de hasta seis. |
+| Exportación | Las hojas de la Parte B en el mismo `Mtx-PE.xlsx`. |
+
+### 4. Lista consolidada de puntos [VERIFICAR] de la Parte B
+
+Es un listado, no una fase de decisiones. Incluye lo que sigue abierto al 2026-12-26 y lo compiló el juez. El texto de cada punto está en la sección donde se abrió. Los puntos de la Parte A siguen en la lista consolidada de su Transition.
+
+**Excluidos por estar cerrados.** 38, 41 y 43 (los confirmó la Construction II); 49 (se midió); 56 y 57 (CD333 y CD334); 61, 82, 83 y 84 (CD389 y CD394 a CD399); 62 (CD344); 72 (CD370); 73 (CD379); 76 (el ancho se midió con Segoe UI en el bloque 15); y 79 (CD391). Los puntos 1 a 33, de la Elaboration II y de la Construction I, eran de desarrollo y se resolvieron en esas fases o pasaron a la Construction II; esta lista no los revisó uno por uno.
+
+**A. Para llevar al profesor.** Los puntos PB1 a PB36 de la Inception y de la Elaboration I: lo leído del libro no se ejecutó.
+
+| Tema | Puntos |
+|---|---|
+| Perspectivas, objetivos y mapa | PB1, PB3, PB4, PB5, PB6, PB8, PB16, PB17, PB20 y PB22 |
+| Tablero y fichas | PB11, PB14, PB15, PB19, PB21 y 55 (botones "Cambiar" y "Eliminar") |
+| Metas y umbrales | PB2, PB7, PB12, PB23, PB24, PB28, PB29, PB30 y PB34 |
+| Control | PB9, PB27, PB31, PB33 y PB35 |
+| Gráfico y fechas | PB10, PB25, PB26, PB32 y PB36 |
+| Otros | PB13 (autorización para replicar), PB18 (textos al guardar) y 87 (una Parte B dañada se reemplaza sin avisar) |
+
+**B. De diseño, que decide el estudiante.**
+
+| Punto | Qué falta decidir o confirmar |
+|---|---|
+| 59 y 60 | El formato de la línea base en Metas y que vaciar una meta borre sus datos sin confirmar. |
+| 63 a 65 | "Borrar todo" sin filas visibles, el alcance de "Borrar escalas" y el texto no aceptado en otra fila. |
+| 67 y 74 | Columnas que en pantalla angosta se ven al desplazar la tabla. |
+| 68 y 69 | Fichas de elementos que solo usan líneas ocultas y "Graficar" en la pulsación que rechaza. |
+| 70, 71 y 75 | Fechas editadas a mano, números enormes en el eje y un rango que deja de existir. |
+| 81 | La etapa de la Parte B que se recuerda al recargar. |
+
+**C. Límites conocidos.**
+
+| Punto | Límite |
+|---|---|
+| 54, 58, 86 y 88 | Foco y teclado: tras una acción, en la ventana de fecha y en la Parte A (CD413). |
+| 48 y 51 | El diálogo del navegador no deja elegir "No" por defecto. |
+| 50, 52 y 53 | Dibujo del mapa y cambio de mayúsculas de un grupo. |
+| 77, 78 y 80 | Tamaño del Excel, celdas de más de 32 767 caracteres y capacidad con PI en su máximo. |
+| 66 y 85 | Un comentario antiguo del código y un desplazamiento con el dedo que empieza sobre un botón. |
+
+**Criterios de implementación sin efecto visible.** Los puntos 34 a 37, 39, 40, 42 y 44 a 47 registran el criterio aplicado donde una decisión no fijaba un valor; quedan para quien revise el código.
+
+**D. Límites de la verificación.**
+
+| Punto | Límite |
+|---|---|
+| T1 | Edge y teléfono sin ejecutar (CP-329 y CP-330). |
+| T2 | No se probó en Firefox, en Chrome de Windows ni con lector de pantalla. |
+| T3 | El plan se ejecutó en Chromium; los archivos abiertos en Excel salieron de la versión anterior (CD412). |
+| 89 | No se registraron las versiones de Excel y de Windows. |
+| T4 | Sin caso manual quedan BS.12, BS.17, BS.20, BS.45, BS.49, BS.52, BS.53, BS.59 y BS.64; los cubre la suite. |
+
+### 5. Reflexión
+
+Preguntas de VUP para responder a mano. No las respondió la IA.
+
+**1. ¿Qué fue lo más importante de la especificación?**
+
+Respuesta:
+
+**2. ¿Qué harías distinto?**
+
+Respuesta:
+
+**3. ¿Qué te sorprendió de cómo la IA implementó los requisitos?**
+
+Respuesta:
+
+**4. ¿Cómo ayudó tener un plan de pruebas claro?**
+
+Respuesta:
+
+**5. ¿Qué agregarías si siguieras desarrollando el proyecto?**
+
+Respuesta:
+
+### 6. Pasos que quedan
+
+1. Que el juez revise el commit de esta sección.
+2. Que el juez haga la comprobación previa al push: escaneo de palabras reservadas en el rango, autor, archivos, hashes y lectura, con la versión nueva, de datos guardados con la versión publicada.
+3. Que el estudiante pegue la salida de `git rev-parse HEAD` y de `git ls-remote origin refs/heads/master`, y que el juez autorice el push de los 23 commits con una referencia explícita, que el estudiante ejecuta en PowerShell.
+4. Que el juez verifique el sitio publicado y una exportación desde él, y que el estudiante pegue la respuesta de `gh api repos/gerson-chumpitaz/mtx/pages/builds/latest`.
+5. Que un commit propio registre la publicación y se suba con un segundo push (CD416).
+6. Que el estudiante responda la Reflexión y decida si corrige alguno de los puntos.
+
+Ninguno de estos pasos se ha hecho.
