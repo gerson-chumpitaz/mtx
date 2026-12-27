@@ -13843,6 +13843,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         // PE, Parte B, decimoquinto bloque: fin del cambio de tamaño de la ventana.
         const objetivo = evento.target;
         if (!objetivo || !objetivo.closest) return;
+        // PE, Parte B, Construction III, corrección de CP-312: inicio del foco del teclado a la vista (CD410).
+        // Recibe el "keyup" que escucha el arranque. Si la tecla es Tab y el objetivo, que ya tiene el foco, está en una pantalla de la Parte B, desplaza lo mínimo
+        // su caja y la página hasta que se vea entero: el navegador no lo hace cuando el control asoma apenas. Termina aquí para todo keyup, de modo que soltar
+        // una tecla no escribe, no redibuja ni olvida la pulsación anotada.
+        if (evento.type === 'keyup') {
+          if (evento.key === 'Tab' && objetivo.closest('[data-pb-pantalla]') !== null && typeof objetivo.scrollIntoView === 'function') {
+            objetivo.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+          return;
+        }
+        // PE, Parte B, Construction III, corrección de CP-312: fin del foco del teclado a la vista.
         // PE, Parte B, duodécimo bloque: inicio de la pulsación y de la tecla (CD346).
         if (evento.type === 'pointerdown' || evento.type === 'keydown') {
           anotarPulsacionPB(evento.type === 'pointerdown' ? objetivo : null);
@@ -14230,6 +14241,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // PE, Parte B, decimoquinto bloque: inicio de la escucha del cambio de tamaño de la ventana (CD379).
       if (typeof window !== 'undefined') window.addEventListener('resize', (evento) => Vista.despacharEvento(evento));
       // PE, Parte B, decimoquinto bloque: fin de la escucha del cambio de tamaño de la ventana.
+      // PE, Parte B, Construction III, corrección de CP-312: inicio de la escucha de la tecla al soltarla (CD410).
+      document.addEventListener('keyup', (evento) => Vista.despacharEvento(evento));
+      // PE, Parte B, Construction III, corrección de CP-312: fin de la escucha de la tecla al soltarla.
       mostrarMatriz(estado.matrizActiva);
       MATRICES.forEach(actualizarMatriz);
     }

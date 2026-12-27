@@ -19899,3 +19899,39 @@ Todo lo de esta sección se midió en el entorno descrito arriba; en otro equipo
 
 86. **La ventana de fecha con el teclado.** Escape no la cierra y Enter en el campo de la fecha no acepta: hay que llegar a "Aceptar" con Tab. Se registra como comportamiento de hoy; por decidir si se cambia.
 87. **Una Parte B dañada se reemplaza sin avisar.** Es lo que fijó CD270; el caso lo registra para que el profesor lo conozca.
+
+### Corrección de CP-312: el foco del teclado en la Parte B (CD410)
+
+Al ejecutar el plan de pruebas manual, CP-312 no pasa. En B6, al llegar con Tab a "Ver ficha" de la primera fila, el botón queda fuera de la caja de la tabla y no se ve dónde está el foco: el navegador desplaza la caja cuando el control está oculto por completo, pero no cuando asoma apenas. El juez lo midió en Chromium en 1366 por 768, 1920 por 1080, 1536 por 864 y 1280 por 720; "Definir metas" y "Graficar" quedan tapados en parte en otras filas. En 390 por 700 ocurre además en el tablero de B4 con "Cambiar" y en el cuadro de texto de una ficha. El estudiante aprueba corregirlo antes de registrar la ejecución.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué pasa al llegar con Tab o con Shift+Tab a un control de la Parte B que no se ve entero? | **CD410.** La pantalla se desplaza lo mínimo, dentro de su caja y en la página, hasta que el control se ve entero, sin quedar bajo una columna o un encabezado fijos. Ocurre al soltar la tecla; si se deja pulsada, al soltarla. |
+| ¿Qué no cambia? | Con ratón o con toque nada se desplaza bajo el puntero. No cambian las demás teclas, la Parte A, las otras matrices, lo guardado ni la exportación. CP-312 conserva su texto y se ejecuta de nuevo. |
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+88. **El foco oculto en la Parte A.** Medido con Tab en Chromium: en 390 por 700 hay campos que quedan ocultos por completo en A3 a A7, y en 1366 por 768 hay cuadros de texto tapados en parte. CD410 no la cambia; por decidir.
+
+### Corrección de CP-312: implementación
+
+#### 1. Qué se implementó
+
+- **La escucha (CD410).** El arranque escucha además `keyup` en el documento y lo entrega a `despacharEvento`.
+- **El desplazamiento (CD410).** En `despacharEvento`, antes de la rama de la pulsación y de la tecla, un `keyup` de Tab sobre un control de una pantalla de la Parte B llama a su `scrollIntoView` con `block` e `inline` en `"nearest"`. Todo `keyup` termina ahí, de modo que soltar una tecla no escribe, no redibuja ni olvida la pulsación anotada.
+- **Alcance.** Lo nuevo va entre comentarios de apertura y de cierre. No se cambió ni se borró ninguna línea existente de `index.html`, no hay funciones nuevas y no cambian los estilos, la Persistencia ni la exportación.
+- **Pruebas.** X.410 y X.411. A la cadena de anclas se agregó `sinBloque20PB`; ninguna otra prueba cambió.
+
+#### 2. Verificación
+
+- **Suite.** 532 de 532 antes; 532 de 534 antes del código, con fallas solo en X.410 y X.411; 534 de 534 después, también en America/New_York, Europe/Madrid, Pacific/Auckland y America/Lima.
+- **Mutantes.** En una copia temporal se hicieron diez cambios a propósito y cada uno hacía fallar una prueba. Los dos que quitan el `return` del `keyup` solo los detecta X.411, leyendo el texto: hoy un `keyup` que siguiera de largo tampoco haría nada más abajo.
+- **Navegador.** Chrome sin ventana, con perfil temporal y sin red, con D-PB1 y teclas enviadas como las del teclado, en 1366 por 768 y 390 por 700, por todas las pantallas de la Parte B con Tab y con Shift+Tab. Antes había pasos con el control tapado en parte: en 1366 por 768, cinco en B6; en 390 por 700, en B3, B4, una ficha, B5, B6 y el gráfico. Después, ninguno.
+- **CP-312.** En 1366 por 768, "Ver ficha" de la primera fila, a diez veces Tab de la primera lista, se veía apenas y ahora se ve entero.
+- **Ratón y toque.** Sobre un control que asoma a medias, la caja de la tabla no se mueve antes de actuar, igual que antes. El toque fue emulado.
+- **Control.** Al escribir un resultado y salir con Tab, el valor queda en el campo y el foco a la vista; se guarda con "Guardar", como fija CD338.
+- **Sin probar.** Firefox, Edge y un teléfono con su teclado. Falta que el estudiante ejecute de nuevo CP-312.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Ninguno.
