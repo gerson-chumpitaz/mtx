@@ -19594,3 +19594,308 @@ El juez reprodujo el punto 82 en Chromium, en los umbrales de A3, A4, A6 y A7, q
 #### Puntos nuevos marcados [VERIFICAR]
 
 85. **Una pulsación sobre un botón que no llega a terminar.** Si un desplazamiento con el dedo empieza sobre un botón y después el campo pierde el foco sin tecla ni pulsación nueva, el umbral queda guardado y la pantalla muestra el semáforo anterior hasta la pulsación siguiente. Se vio en toque emulado. Falta saber si ocurre en un teléfono real.
+
+
+### Segundo bloque: el plan de pruebas manual de la Parte B (PE-BSC)
+
+Este bloque agrega un plan de pruebas manual para la Parte B del módulo PE, el Balanced Scorecard, pensado para que una persona lo siga con un navegador, el mouse y el teclado. No escribe ni modifica código de la aplicación ni de las pruebas automáticas: solo cambia este documento. Cubre las seis etapas, la relación con la Parte A, el primer clic después de un valor rechazado, el teclado, la recarga, la pantalla angosta, el archivo `Mtx-PE.xlsx` con sus hojas de la Parte B, el máximo de datos, y Edge y teléfono como casos opcionales. Los casos continúan la numeración del plan de la Parte A, que terminó en CP-263, y empiezan en CP-264.
+
+Estado del plan: ningún caso ha sido ejecutado por una persona, por eso todas las casillas "¿Pasó?" están en blanco. Los textos y las cifras de "Resultado esperado" los midió el juez ejecutando los casos sobre el `index.html` del commit 0e069be en un Chromium 158.0.8127.88 controlado por Playwright, sin ventana visible, en un contenedor Linux con configuración regional es-PE y zona horaria America/Lima, con una ventana de 1366 por 768 salvo que un caso diga otra. Los 67 casos se escribieron como una secuencia de acciones con comparaciones contra lo esperado, y los 67 pasan en ese entorno. Esto no reemplaza la ejecución: el recuadro de foco, la comodidad de uso y el aspecto del archivo en Excel los juzga una persona; los casos de Excel se comprobaron con una librería de lectura, y los de Edge y teléfono se midieron en Chromium, de modo que en esos equipos siguen sin comprobar.
+
+#### Decisiones de este bloque (CD400 a CD409)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Cómo se organiza el plan y cómo se numera? | **CD400.** La misma estructura del plan de la Parte A: convenciones propias, datos de prueba, registro de ejecución, casos, resumen de cobertura y mediciones del juez. Los casos empiezan en CP-264. Las casillas "¿Pasó?" quedan en blanco. Razón: es la estructura que el estudiante ya conoce. |
+| ¿Quién escribe el plan y cómo llega a este documento? | **CD401.** El juez escribe esta sección como un archivo de texto con los resultados que él mismo midió; el constructor la copia tal cual al final del documento y dice su SHA-256, su número de líneas y su tamaño en bytes. Razón: quien verifica escribe el valor esperado y el constructor no lo ajusta (CD176). |
+| ¿Qué datos de prueba usa el plan? | **CD402.** La Parte A de D-PE1 (script SC-1 del plan de la Parte A) y sobre ella tres conjuntos de la Parte B con textos genéricos del juez: D-PB1, un tablero pequeño y completo (SC-12); D-PB2, el máximo (SC-13); y D-PB3, una Parte B dañada a mano (SC-14). Razón: ningún texto del libro ni de la clase se publica con el repositorio. |
+| ¿Cuántos casos tiene y cómo se agrupan? | **CD403.** 67 casos, de CP-264 a CP-330, en 16 grupos (A a P). Cada caso parte de cero, salvo que su precondición diga otra cosa. |
+| ¿Cómo se registra la ejecución? | **CD404.** Con la tabla del apartado 2: una fila por navegador y programa de hojas de cálculo, y para los casos de rendimiento lo que la persona percibe, sin umbrales numéricos, porque no se acordó ningún criterio de tiempo. |
+| ¿Quién ejecuta y en qué? | **CD405.** El juez ejecuta los casos en Chromium y abre el archivo en el Excel de la computadora del estudiante, pidiéndole permiso en ese momento; el estudiante marca Sí o No y el constructor registra lo que él reporte. Razón: es la división que aprobó el estudiante para esta fase. |
+| ¿Qué pasa con Edge y el teléfono? | **CD406.** Son dos casos opcionales que ejecuta el estudiante si quiere. El de teléfono necesita la Parte B publicada. Lo que no se ejecute queda como límite conocido. |
+| ¿Qué se mide de rendimiento y capacidad? | **CD407.** Dos casos en el grupo O (apertura de las etapas y exportación con D-PB2) y, con el mismo conjunto, los de los máximos de B4 y B5 y el de la recarga. La capacidad del almacenamiento no se vuelve a medir. Razón: ya se midió en la Construction I de esta parte. |
+| ¿Qué queda fuera del plan? | **CD408.** Lo que la suite automática ya cubre sin pantalla, la Parte A (salvo su efecto en la Parte B y el primer clic al salir de sus umbrales, que fijaron CD398 y CD399), y corregir el foco del teclado (puntos 54 y 58): el plan registra lo que Mtx hace hoy y se decide después de ejecutarlo. El tamaño del archivo de Excel (punto 77) se deja como está. Lo esperado es lo que hace Mtx y no lo que dice el libro. |
+| ¿Qué toca este commit y cómo se verifica? | **CD409.** Solo este documento y solo con inserciones. El juez comprueba que la sección copiada es idéntica a la que entregó, que los números de caso son consecutivos, que cada fila de casos tiene seis columnas y que el asunto del commit es "Construction III (Modulo 5, Parte B), bloque 2: el plan de pruebas manual". |
+
+#### 0. Convenciones propias de la Parte B
+
+Valen las convenciones de la sección 0 del plan de la Parte A (cómo abrir la aplicación, cómo leer los resultados, la casilla "¿Pasó?" y el reinicio de datos). Se agregan o se precisan estas:
+
+- **Reinicio de datos (RD):** F12, pestaña "Consola", escribir `localStorage.removeItem('mtx.estado'); location.reload()` y pulsar Enter. Cada caso parte de un RD, salvo que su precondición diga otra cosa.
+- **Cómo cargar los conjuntos:** "D-PB1" significa: RD, pegar SC-1 (del plan de la Parte A), pegar SC-12 y pulsar la pestaña "Parte B, Balanced Scorecard (6 etapas)". "D-PB2" significa: RD, pegar SC-13 y pulsar la misma pestaña. Cada script guarda y recarga la página solo.
+- **Las dos partes:** la sección PE tiene dos pestañas, "Parte A, Plan Estratégico (11 etapas)" y "Parte B, Balanced Scorecard (6 etapas)". La activa dice "pestaña activa". Al entrar a PE o recargar se abre la Parte A.
+- **La barra de etapas:** B1 Perspectivas, B2 Objetivos BSC, B3 Mapa, B4 Tablero, B5 Metas y B6 Control y Gráficos. Cada una dice "Vacía", "Con datos" o "Con avisos", y la abierta dice además "etapa actual". La Parte B recuerda la etapa en la que estaba.
+- **Cuándo se aplica cada campo:** los nombres de B1 y los textos de las fichas se guardan mientras se escriben; las listas, al elegir; la línea base, su fecha y las metas de B5, al salir del campo (Tab o clic en otra parte). En B6 la precaución, el ideal y el resultado cambian el color mientras se escriben, pero solo se guardan con "Guardar". B3 y B4 actúan con sus botones.
+- **El primer clic después de un valor rechazado:** si un campo con un valor no válido (línea base, su fecha, meta o un campo de B6) pierde el foco porque se hace clic en otro control, aparece el aviso y ese clic puede no hacer nada; el siguiente actúa (grupo J). En B6, "Borrar escalas" y "Borrar todo" sí actúan con el primero. En la Parte A, los umbrales de A3, A4, A6 y A7 siguen la misma regla (CD398) y con un umbral aceptado el primer clic actúa (CD399).
+- **El cursor después de un botón:** al pulsar una etapa o "+" la pantalla se dibuja de nuevo y el cursor del teclado pasa al comienzo de la página (grupo K).
+- **Los diálogos:** son del navegador, con "Aceptar" y "Cancelar". Cada caso que usa uno cita su texto. Cancelar deja todo como estaba.
+- **El resultado esperado de cada caso** es lo que hace Mtx hoy. Los textos entre comillas son los de la aplicación.
+
+#### 1. Datos de prueba
+
+**D-PB1: un tablero pequeño y completo.** Sobre la Parte A de D-PE1, que tiene cinco objetivos finales:
+
+| Elemento | Datos |
+|---|---|
+| Perspectivas | 1 "Financiera", 2 "Clientes", 3 "Procesos internos", 4 "Aprendizaje y crecimiento" |
+| Objetivos y su perspectiva | "Aumentar las matrículas de los programas técnicos" en la 1; "Empleabilidad" en la 2; "Fortalecer la presencia digital" en la 3; "Formación práctica" en la 4; "Referente regional" sin perspectiva |
+| Grupo | "Calidad educativa", en Procesos internos |
+| Líneas del tablero | Matrículas: "Alumnos matriculados", "Campañas realizadas", "Plan de difusión". Empleabilidad: "Egresados con empleo", "Convenios firmados", "Bolsa de trabajo". Formación práctica: "Deserción de alumnos", "Horas de tutoría", "Programa de tutoría" |
+| Fichas de indicador | "Alumnos matriculados": creciente, semestral, alumnos, línea base 200. "Egresados con empleo": creciente, anual, %, línea base 60. "Deserción de alumnos": decreciente, semestral, %, línea base 20. Las tres con fecha 15/01/2026 |
+| Ficha de iniciativa | "Plan de difusión" completa, con costo 5000; las otras dos vacías |
+| Metas y resultados | Matrículas, período 1: meta 250, precaución 230, ideal 280, resultado 260, fecha 30/06/2026; período 2: meta 300, precaución 270, ideal 330, sin resultado. Empleabilidad, período 1: 70, 65, 80, 62, 15/12/2026. Deserción: sin períodos |
+
+**D-PB2: el máximo.** 10 perspectivas, 70 objetivos finales, 50 grupos, 500 relaciones y 100 líneas de tablero con sus fichas; 100 indicadores con 365 períodos cada uno. Guardado ocupa 1 534 792 caracteres. Las perspectivas reciben los objetivos por turnos y los textos son "Objetivo 1", "Indicador 1" y así.
+
+**D-PB3: una Parte B dañada.** D-PB1 y después SC-14, que reemplaza la lista de perspectivas por un texto.
+
+**SC-12.** Carga D-PB1; se pega después de SC-1.
+
+```javascript
+(() => {
+  const g = Persistencia.cargar();
+  g.matrizActiva = 'PE';
+  const b = parteBVaciaPE();
+  b.perspectivas = [{ id: 1, texto: 'Financiera' }, { id: 2, texto: 'Clientes' }, { id: 3, texto: 'Procesos internos' }, { id: 4, texto: 'Aprendizaje y crecimiento' }];
+  b.seguimientos = [
+    { origen: 'objetivo', id: 20, perspectiva: 1, texto: 'Aumentar las matrículas de los programas técnicos' },
+    { origen: 'objetivo', id: 22, perspectiva: 3, texto: 'Fortalecer la presencia digital' },
+    { origen: 'adnMision', id: 24, perspectiva: 4, texto: 'Formación práctica' },
+    { origen: 'adnMision', id: 25, perspectiva: 2, texto: 'Empleabilidad' }
+  ];
+  b.grupos = [{ id: 5, texto: 'Calidad educativa', perspectiva: 3 }];
+  b.indicadores = [
+    { id: 6, texto: 'Alumnos matriculados', ficha: { definicion: 'Alumnos inscritos en el periodo', tipo: 'creciente', responsable: 'Jefa de Admisión', formula: 'Conteo de inscritos', fuente: 'Registro académico', frecuencia: 'SEMESTRAL', unidad: 'alumnos', lineaBase: 200, fechaLineaBase: '2026-01-15' } },
+    { id: 7, texto: 'Egresados con empleo', ficha: { definicion: 'Egresados que trabajan a los seis meses', tipo: 'creciente', responsable: 'Coordinador', formula: 'Con empleo entre egresados', fuente: 'Encuesta', frecuencia: 'ANUAL', unidad: '%', lineaBase: 60, fechaLineaBase: '2026-01-15' } },
+    { id: 8, texto: 'Deserción de alumnos', ficha: { definicion: 'Alumnos que abandonan', tipo: 'decreciente', responsable: 'Tutoría', formula: 'Retirados entre inscritos', fuente: 'Registro académico', frecuencia: 'SEMESTRAL', unidad: '%', lineaBase: 20, fechaLineaBase: '2026-01-15' } }
+  ];
+  b.inductores = [{ id: 9, texto: 'Campañas realizadas' }, { id: 10, texto: 'Convenios firmados' }, { id: 11, texto: 'Horas de tutoría' }];
+  b.iniciativas = [
+    { id: 12, texto: 'Plan de difusión', ficha: { porQue: 'Atraer alumnos', donde: 'Redes sociales', cuando: 'Todo el año', quien: 'Marketing', como: 'Campañas', costo: '5000' } },
+    { id: 13, texto: 'Bolsa de trabajo', ficha: { porQue: '', donde: '', cuando: '', quien: '', como: '', costo: '' } },
+    { id: 14, texto: 'Programa de tutoría', ficha: { porQue: '', donde: '', cuando: '', quien: '', como: '', costo: '' } }
+  ];
+  b.lineas = [
+    { objetivo: 20, indicador: 6, inductor: 9, iniciativa: 12 },
+    { objetivo: 25, indicador: 7, inductor: 10, iniciativa: 13 },
+    { objetivo: 24, indicador: 8, inductor: 11, iniciativa: 14 }
+  ];
+  b.pares = [
+    { objetivo: 20, indicador: 6, actual: 1, periodos: [[250, 230, 280, 260, '2026-06-30'], [300, 270, 330, null, null]] },
+    { objetivo: 25, indicador: 7, actual: 1, periodos: [[70, 65, 80, 62, '2026-12-15']] },
+    { objetivo: 24, indicador: 8, actual: null, periodos: [] }
+  ];
+  b.siguienteId = 15;
+  g.datos.PE.parteB = b;
+  console.log('Guardado:', Persistencia.guardar(g));
+  location.reload();
+})();
+```
+
+**SC-13.** Carga D-PB2.
+
+```javascript
+// Arma un estado con la forma real; corre dentro de la página y usa estadoVacio/peVacio de la app.
+window.armar = function (o) {
+  const txt = (n, i) => n === 0 ? '' : ('Ámbito estratégico número ' + i + ' de la institución, año académico. ').repeat(12).slice(0, n);
+  const L = o.largo;
+  const e = estadoVacio();
+  e.matrizActiva = 'PE';
+  const A = e.datos.PE.parteA, B = e.datos.PE.parteB;
+  let id = 1;
+  const nombre = (p, i) => (L === 0 ? '' : txt(L, i)) || (p + ' ' + i);
+  const mision = [];
+  for (let i = 1; i <= 35; i++) mision.push({ id: id++, texto: nombre('Atributo', i), respuesta: 'SÍ' });
+  const objetivos = [];
+  for (let i = 1; i <= 35; i++) objetivos.push({ id: id++, texto: nombre('Objetivo', i) });
+  A.adnMision = mision; A.objetivosEstrategicos = objetivos;
+  A.alineamientos = {};
+  objetivos.forEach((ob, k) => { A.alineamientos[ob.id] = [mision[k].id]; });
+  A.siguienteId = id;
+  const finales = objetivos.map((x) => ({ origen: 'objetivo', id: x.id, texto: x.texto }))
+    .concat(mision.map((x) => ({ origen: 'adnMision', id: x.id, texto: x.texto })));
+  let b = 1;
+  B.etapaActiva = 1;
+  for (let i = 1; i <= 10; i++) B.perspectivas.push({ id: b++, texto: nombre('Perspectiva', i) });
+  finales.forEach((f, k) => B.seguimientos.push({ origen: f.origen, id: f.id, perspectiva: B.perspectivas[k % 10].id, texto: f.texto }));
+  for (let i = 1; i <= 50; i++) B.grupos.push({ id: b++, texto: nombre('Grupo', i), perspectiva: B.perspectivas[i % 10].id });
+  for (let i = 0; i < 500; i++) B.relaciones.push({ causa: { tipo: 'grupo', id: B.grupos[i % 50].id, punto: 1 + (i % 4) }, efecto: { tipo: 'objetivo', id: finales[i % 70].id, punto: 1 + ((i + 1) % 4) } });
+  for (let i = 1; i <= 100; i++) {
+    const ind = { id: b++, texto: nombre('Indicador', i), ficha: { definicion: txt(L, i), tipo: i % 3 ? 'creciente' : 'decreciente', responsable: txt(L, i), formula: txt(L, i), fuente: txt(L, i), frecuencia: 'MENSUAL', unidad: txt(L, i), lineaBase: 10.25, fechaLineaBase: '2026-01-31' } };
+    const inr = { id: b++, texto: nombre('Inductor', i) };
+    const ini = { id: b++, texto: nombre('Iniciativa', i), ficha: { porQue: txt(L, i), donde: txt(L, i), cuando: txt(L, i), quien: txt(L, i), como: txt(L, i), costo: txt(L, i) } };
+    B.indicadores.push(ind); B.inductores.push(inr); B.iniciativas.push(ini);
+    const obj = finales[(i - 1) % 70].id;
+    B.lineas.push({ objetivo: obj, indicador: ind.id, inductor: inr.id, iniciativa: ini.id });
+    const periodos = [];
+    const n = (i <= (o.pares || 100)) ? o.periodos : 0;
+    const conExtra = (i <= (o.extra || 0)) ? 1 : 0;
+    for (let k = 0; k < n + conExtra; k++) {
+      const d = new Date(Date.UTC(2027, 0, 1 + k)).toISOString().slice(0, 10);
+      periodos.push([10.25 + k % 50, 12.75 + k % 50, 14.25 + k % 50, 11.55 + (k % 7), d]);
+    }
+    B.pares.push({ objetivo: obj, indicador: ind.id, actual: periodos.length ? periodos.length : null, periodos });
+  }
+  for (let i = 0; i < 70; i++) B.fichasObjetivo.push({ objetivo: finales[i].id, definicion: txt(L, i), conceptualizacion: txt(L, i), responsables: txt(L, i) });
+  B.siguienteId = b;
+  // El resto de la aplicación hasta el largo pedido: relleno en un texto de la Parte A sin máximo (reproduce el tamaño, no el contenido).
+  if (o.resto) {
+    const base = estadoVacio(); base.matrizActiva = 'PE';
+    const sinB = Object.assign({}, e, { datos: Object.assign({}, e.datos, { PE: { parteA: A, parteB: base.datos.PE.parteB } }) });
+    const falta = o.resto - JSON.stringify(sinB).length;
+    if (falta > 0) A.identidad.direccion = 'x'.repeat(falta);
+  }
+  return e;
+};
+(() => {
+  const e = window.armar({ largo: 0, periodos: 365, extra: 0, resto: 0 });
+  console.log('Guardado:', Persistencia.guardar(e));
+  location.reload();
+})();
+```
+
+**SC-14.** Daña la Parte B; se pega después de SC-12.
+
+```javascript
+(() => {
+  const e = JSON.parse(localStorage.getItem('mtx.estado'));
+  e.datos.PE.parteB.perspectivas = 'x';
+  localStorage.setItem('mtx.estado', JSON.stringify(e));
+  location.reload();
+})();
+```
+
+#### 2. Registro de ejecución propio
+
+| Dato | Anotar |
+|---|---|
+| Equipo y sistema operativo | |
+| Programa de hojas de cálculo y versión | |
+| Ruta del archivo `Mtx-PE.xlsx` descargado | |
+| Commit del `index.html` probado | |
+
+| Navegador y versión | Fecha | Casos ejecutados | Casos que no pasan | Observaciones |
+|---|---|---|---|---|
+| Chromium | | | | |
+| Microsoft Edge (opcional) | | | | |
+| Teléfono (opcional) | | | | |
+
+| Caso de rendimiento | Lo que se percibe |
+|---|---|
+| Apertura de las etapas con D-PB2 | |
+| Exportación con D-PB2 | |
+| Excel al abrir el archivo de D-PB2 (opcional) | |
+
+#### 3. Casos de prueba (CP-264 a CP-330)
+
+| N.º | Origen | Precondición | Pasos | Resultado esperado | ¿Pasó? |
+|---|---|---|---|---|---|
+| CP-264 | A. BS.1 | RD | 1. Pulsar PE en el menú<br>2. Pulsar la pestaña "Parte B, Balanced Scorecard (6 etapas)" | La barra muestra B1 Perspectivas, B2 Objetivos BSC, B3 Mapa, B4 Tablero, B5 Metas y B6 Control y Gráficos, las seis con "Vacía". Se abre B1, con el título "Perspectivas" y el botón "+". | ☐ Sí<br>☐ No |
+| CP-265 | A. BS.4, BS.13, BS.36 | RD | 1. Ir a PE, Parte B<br>2. Abrir una por una B2, B3, B4, B5 y B6 | B2 dice "Objetivos finales: 0", "La Parte A todavía no tiene objetivos finales." y "Primero defina sus Perspectivas". B3 dice "El mapa está vacío.". B4 dice "Ningún objetivo tiene perspectiva todavía. Asígnelas en B2, Objetivos BSC." y "El tablero no muestra ninguna línea.". B5 y B6 dicen "El tablero no muestra ningún indicador. Agregue líneas en B4, Tablero.". | ☐ Sí<br>☐ No |
+| CP-266 | A. CD352 | RD | 1. Ir a PE, Parte B<br>2. Pulsar "Exportar a Excel" | Aparece "Escriba algún dato de la Parte A antes de exportar." y no se descarga ningún archivo. | ☐ Sí<br>☐ No |
+| CP-267 | B. BS.1 | RD y SC-1 | 1. Ir a Parte B, B1<br>2. Pulsar "+" dos veces y escribir "Financiera" en Perspectiva 1 y en Perspectiva 2<br>3. Borrar el texto de Perspectiva 2<br>4. Escribir "Clientes" en Perspectiva 2 | Con el texto repetido aparece "texto repetido"; con el campo vacío aparece "sin descripción"; con "Clientes" no queda ningún aviso y B1 dice "Con datos". Cada cambio se guarda mientras se escribe. | ☐ Sí<br>☐ No |
+| CP-268 | B. BS.3 | D-PB1 | 1. En B1, pulsar "Eliminar" en la perspectiva 3, "Procesos internos", y cancelar<br>2. Repetir y aceptar<br>3. Abrir B2 y después B3 | El diálogo dice "¿Está seguro que desea eliminar la Perspectiva?". Al cancelar quedan las cuatro. Al aceptar quedan tres; en B2 "Fortalecer la presencia digital" muestra "Sin perspectiva" y en B3 el grupo "Calidad educativa" ya no está. | ☐ Sí<br>☐ No |
+| CP-269 | B. BS.2 | D-PB1 | 1. En B1, pulsar "+" hasta tener diez perspectivas<br>2. Pulsar "+" una vez más | No se agrega una undécima y aparece "Se llegó al número máximo de Perspectiva". | ☐ Sí<br>☐ No |
+| CP-270 | C. BS.4, BS.5 | D-PB1 | 1. Abrir B2<br>2. En "Referente regional" elegir "2. Clientes"<br>3. Abrir B3 y mirar "El mapa en texto" | B2 dice "Objetivos finales: 5" y cada fila muestra su origen (por ejemplo "Objetivo estratégico 1", "ADN de misión 1" y "ADN de visión 1"). "Referente regional" empieza "Sin perspectiva". Después de elegir, aparece en B3 bajo Clientes. | ☐ Sí<br>☐ No |
+| CP-271 | C. BS.63 | D-PB1 | 1. Ir a la Parte A, A8, y cambiar el texto del objetivo 1 a "Subir las matrículas"<br>2. Volver a la Parte B y abrir B2 y B6 | B2 y la primera fila de B6 muestran "Subir las matrículas". Los datos de la línea (indicador, metas y resultados) siguen. | ☐ Sí<br>☐ No |
+| CP-272 | C. BS.11 | D-PB1 | 1. Ir a la Parte A, A10, pulsar "Alinear el objetivo estratégico 1", pulsar "Ningunos" y "Volver"<br>2. Volver a la Parte B: mirar B2 y B6<br>3. En B2 pulsar "Quitar datos huérfanos" y cancelar<br>4. Repetir y aceptar | B2 dice "Objetivos finales: 4" y "Hay 1 objetivo que ya no es final y conserva datos en la Parte B. Último texto: "Aumentar las matrículas de los programas técnicos"."; B6 muestra dos filas. El diálogo dice "¿Quitar los datos de los objetivos que ya no son finales? Se borrarán también 2 períodos con sus metas y resultados". Al cancelar no cambia nada; al aceptar desaparecen el aviso, la línea y el indicador "Alumnos matriculados". | ☐ Sí<br>☐ No |
+| CP-273 | D. BS.6 | D-PB1 | 1. En B3 pulsar "Agrupar" sin elegir nada<br>2. Elegir "3. Procesos internos" y pulsar "Agrupar" sin escribir el nombre<br>3. Escribir "Calidad educativa" y pulsar "Agrupar"<br>4. Escribir "Servicios" y pulsar "Agrupar" | Aparece, en orden, "Seleccion una Perspectiva", "Ingrese el Grupo" y "GRUPO EXISTENTE" con "EL GRUPO "CALIDAD EDUCATIVA" YA EXISTE". Con "Servicios" el grupo se crea y aparece en "El mapa en texto". | ☐ Sí<br>☐ No |
+| CP-274 | D. BS.7 | D-PB1 | 1. En B3 pulsar "Modificar" y después "Borrar" sin elegir grupo<br>2. Elegir "Calidad educativa", escribir "Calidad" en el nombre nuevo y pulsar "Modificar"<br>3. Elegir "Calidad", pulsar "Borrar" y aceptar | Sin elegir aparecen "Seleccione un Grupo para poder modificarlo" y "Seleccione un Grupo para poder borrarlo". El nombre cambia a "Calidad". El diálogo dice "El Grupo será borrado del Mapa ¿Está seguro de continuar?" y al aceptar el grupo desaparece. | ☐ Sí<br>☐ No |
+| CP-275 | D. BS.8, BS.10 | D-PB1 | 1. En B3 pulsar "Aplicar" sin elegir<br>2. Elegir causa "Objetivo: Formación práctica" y pulsar "Aplicar"<br>3. Elegir además efecto "Objetivo: Empleabilidad" y pulsar "Aplicar"<br>4. Repetir la misma causa y efecto<br>5. Elegir "Objetivo: Formación práctica" como causa y también como efecto, y pulsar "Aplicar"<br>6. Pulsar "Quitar" en la última relación | Aparecen "Seleccion una Causa" y "Seleccion un Efecto" según lo que falte. La relación se lista como "Formación práctica (punto 1) es causa de Empleabilidad (punto 1)". La repetida se agrega y muestra "Esta relación está repetida."; la de un elemento consigo mismo se agrega y muestra "La causa y el efecto son el mismo elemento.". "Quitar" la borra sin preguntar. | ☐ Sí<br>☐ No |
+| CP-276 | D. BS.9 | D-PB1 | 1. En B3 crear la relación de "Formación práctica" hacia "Empleabilidad"<br>2. Pulsar "Borrar relaciones" y aceptar<br>3. Pulsar "Borrar grupos" y aceptar<br>4. Volver a cargar D-PB1, crear la relación, pulsar "Borrar todo" y aceptar | Los diálogos empiezan con "BORRAR RELACIONES", "BORRAR GRUPOS" y "BORRAR TODO" y advierten que no se podrán recuperar. Cada botón borra solo lo suyo; "Borrar todo" borra relaciones y grupos. Las perspectivas de los objetivos no cambian. | ☐ Sí<br>☐ No |
+| CP-277 | E. BS.13, BS.14 | D-PB1 | 1. Abrir B4 | Hay cuatro hojas ("Tablero" marcada como "hoja actual", "Ficha del objetivo", "Ficha del indicador" y "Ficha de la iniciativa") y una tabla con las columnas Perspectiva, Objetivo, Indicador, Inductor, Iniciativa y Acciones con tres líneas. | ☐ Sí<br>☐ No |
+| CP-278 | E. BS.15, BS.16 | D-PB1 | 1. En B4 pulsar "Agregar" sin elegir nada<br>2. Ir completando objetivo, indicador e inductor y pulsar "Agregar" después de cada uno<br>3. Completar la iniciativa con "Feria vocacional" y agregar<br>4. Volver a escribir los mismos cuatro datos y agregar | Cada falta muestra "Falta dato..." con "Ud no completo el Objetivo respectivo , complete por favor", y lo mismo con el Indicador, el Inductor y "la Iniciativa respectiva". Con los cuatro datos aparece una cuarta línea y los campos se vacían. Al repetirla aparece "No se pueden repetir los elementos del tablero". | ☐ Sí<br>☐ No |
+| CP-279 | E. BS.18, BS.19 | D-PB1 | 1. En B4 pulsar "Cambiar el indicador de la línea 1", borrar el texto y pulsar "Aceptar"<br>2. Escribir "Alumnos nuevos" y pulsar "Aceptar"<br>3. Abrir B6 | Con el campo vacío aparece "Ingrese el Indicador" y el cambio sigue abierto. Después el indicador se llama "Alumnos nuevos" en B4 y en B6, con sus metas y resultados. | ☐ Sí<br>☐ No |
+| CP-280 | E. BS.21, BS.22 | D-PB1 | 1. En B4 pulsar "Eliminar" en la línea 3 y aceptar<br>2. Volver a cargar D-PB1, abrir B4, pulsar "Borrar todo" y cancelar<br>3. Repetir y aceptar<br>4. Abrir B1 | Al eliminar, el diálogo dice "Eliminar ¿Está seguro que desea eliminar?" y quedan dos líneas. "Borrar todo" dice "Borrar ¿Está seguro que desea borrar todos los datos? Se borrarán también 3 períodos con sus metas y resultados". Al cancelar no cambia nada; al aceptar no quedan líneas ni indicadores y las cuatro perspectivas siguen. | ☐ Sí<br>☐ No |
+| CP-281 | E. BS.27 | D-PB2 (RD y SC-13) | 1. Ir a Parte B, B4<br>2. Completar una línea con textos nuevos y pulsar "Agregar" | La tabla tiene 100 líneas, no se agrega otra y aparece "Se llegó al número máximo de líneas del tablero". | ☐ Sí<br>☐ No |
+| CP-282 | F. BS.23, BS.28 | D-PB1 | 1. En B4 abrir "Ficha del objetivo" y elegir "Empleabilidad"<br>2. Escribir en "Definición del objetivo", "Conceptualizar la medición" y "Responsables"<br>3. Pulsar F5, ir a Parte B, B4, "Ficha del objetivo", y elegir "Empleabilidad" | La lista ofrece solo los objetivos que están en el tablero. Los tres textos siguen después de recargar. | ☐ Sí<br>☐ No |
+| CP-283 | F. BS.24 | D-PB1 | 1. En B4 abrir "Ficha del indicador" y elegir "Alumnos matriculados" | Se ven Definición, Tipo "Creciente" con la nota "Vacío significa Creciente.", Responsable "Jefa de Admisión", Fórmula de cálculo, Fuente de verificación, Frecuencia "SEMESTRAL", Unidad "alumnos", Línea base 200 y Fecha de la línea base 15/01/2026. | ☐ Sí<br>☐ No |
+| CP-284 | F. BS.24 | D-PB1, ficha de "Alumnos matriculados" abierta | 1. En "Línea base" escribir "abc" y pulsar Tab<br>2. Escribir "-20000" y pulsar Tab<br>3. En "Fecha de la línea base" escribir "31/02/2026" y pulsar Tab<br>4. En "Línea base" escribir "150,5" y pulsar Tab | Los dos primeros valores muestran "La línea base debe ser un número mayor o igual que -9999." y vuelve 200. La fecha muestra "La fecha de la línea base debe ser una fecha real desde 01/01/1900." y vuelve 15/01/2026. "150,5" se acepta y queda como 150.5. | ☐ Sí<br>☐ No |
+| CP-285 | F. BS.25, BS.26 | D-PB1 | 1. En B4 abrir "Ficha de la iniciativa" y elegir "Plan de difusión"<br>2. Pulsar "Eliminar" y cancelar<br>3. Repetir y aceptar<br>4. Abrir la hoja "Tablero" | Se ven Por qué, Dónde, Cuándo, Quién, Cómo y "Cuánto va a costar" con sus datos. El diálogo dice "Borrar Está seguro que desea eliminar todos los datos". Al aceptar la ficha queda vacía; la iniciativa y su línea siguen en el tablero. | ☐ Sí<br>☐ No |
+| CP-286 | G. BS.29 | D-PB1 | 1. Abrir B5 y elegir el primer indicador, "Alumnos matriculados" | Se ven el objetivo, el indicador, Tipo "Creciente", Frecuencia "SEMESTRAL", Unidad "alumnos", Línea base 200.00 y su fecha 15/01/2026, los botones "+", "-" y "Borrar metas" y dos períodos con metas 250.00 y 300.00. | ☐ Sí<br>☐ No |
+| CP-287 | G. BS.29, BS.30 | D-PB1, B5 con "Alumnos matriculados" | 1. Pulsar "+"<br>2. En el período 3 escribir "abc" y pulsar Tab<br>3. Escribir "100" y pulsar Tab<br>4. Escribir "350.456" y pulsar Tab | Aparece un período 3 vacío. "abc" muestra "Escriba un número con punto decimal, por ejemplo 80.5." y "100" muestra "La meta no puede ser menor que la línea base (200.00).". En los dos casos la meta sigue vacía. "350.456" se acepta y se ve como 350.46. | ☐ Sí<br>☐ No |
+| CP-288 | G. BS.30 | D-PB1 | 1. Abrir B5 y elegir "Deserción de alumnos"<br>2. Pulsar "+", escribir "30" y pulsar Tab<br>3. Escribir "15" y pulsar Tab | El tipo dice "Decreciente" y la línea base 20.00. "30" muestra "La meta no puede ser mayor que la línea base (20.00).". "15" se acepta y se ve como 15.00. | ☐ Sí<br>☐ No |
+| CP-289 | G. BS.33, BS.34, BS.35 | D-PB1, B5 con "Alumnos matriculados" | 1. Pulsar "-" y cancelar<br>2. Pulsar "-" y aceptar<br>3. Borrar la meta del período 1 y pulsar Tab<br>4. Volver a cargar D-PB1, repetir la elección, pulsar "Borrar metas" y aceptar | "-" pregunta "¿Está seguro que desea borrar la Meta?"; al aceptar queda un período. La meta borrada queda vacía y el período sigue. "Borrar metas" pregunta "BORRADO DE METAS LAS METAS ALMACENADAS SERAN BORRADAS PERMANENTEMENTE, ¿DESEA CONTINUAR?" y al aceptar quedan los dos períodos con la meta vacía. | ☐ Sí<br>☐ No |
+| CP-290 | G. BS.32 | D-PB2 (RD y SC-13) | 1. Ir a Parte B, B5, y elegir "Indicador 1 (Objetivo 1)"<br>2. Pulsar "+" | El indicador tiene 365 períodos, no se agrega otro y aparece "Número máximo de Periodos". | ☐ Sí<br>☐ No |
+| CP-291 | H. BS.36, BS.40, BS.41 | D-PB1 | 1. Abrir B6 | La tabla tiene las columnas Perspectiva, Objetivo, Indicador, Tipo, Peligro, Precaución, Meta, Ideal, Resultado final, Período actual, Períodos y Acciones, y tres filas. "Alumnos matriculados": "< 230.00", 230.00, 250.00, 280.00, 260.00 "Verde", período 1 de 2. "Egresados con empleo": "< 65.00", 62.00 "Rojo". "Deserción de alumnos": "Decreciente", sin períodos y con los campos deshabilitados. | ☐ Sí<br>☐ No |
+| CP-292 | H. BS.41 | D-PB1, B6 | 1. En la primera fila escribir en "Resultado final", uno tras otro: 200, 230, 250 y 280 | El color y su nombre cambian mientras se escribe: 200 "Rojo", 230 "Amarillo", 250 "Verde" y 280 "Azul". Nada se guarda hasta pulsar "Guardar". | ☐ Sí<br>☐ No |
+| CP-293 | H. BS.42, BS.29 | D-PB1 | 1. En B5 elegir "Deserción de alumnos", pulsar "+", escribir 15 y pulsar Tab<br>2. En B6, en la tercera fila, elegir el período 1<br>3. Escribir precaución 18 e ideal 10<br>4. Escribir en "Resultado final": 25, 17, 12 y 9 | El Peligro dice "> 18.00". 25 es "Rojo", 17 "Amarillo", 12 "Verde" y 9 "Azul". | ☐ Sí<br>☐ No |
+| CP-294 | H. BS.43, BS.44 | D-PB1, B6 | 1. En la primera fila escribir 290 en "Precaución" y pulsar Tab<br>2. Borrar el "Ideal" y pulsar Tab<br>3. En "Resultado final" escribir "abc" y pulsar Tab | Con 290 aparece "Los umbrales no están en orden. El color se calcula igual, pero revise la precaución, la meta y el ideal." y el color se sigue mostrando. Sin ideal aparece "Faltan datos para el semáforo (precaución, meta o ideal). No se muestra ningún color." y no hay color. "abc" muestra "Escriba un número con punto decimal, por ejemplo 80.5." y vuelve el valor anterior. | ☐ Sí<br>☐ No |
+| CP-295 | H. BS.46, BS.47, BS.48 | D-PB1, B6 | 1. En la primera fila escribir 265 en "Resultado final" y pulsar "Guardar" de esa fila<br>2. Pulsar "Cancelar"<br>3. Pulsar "Guardar", poner la fecha "31/02/2026" y pulsar "Aceptar"<br>4. Poner "15/07/2026" y pulsar "Aceptar"<br>5. Volver a elegir el período 1 en esa fila | Se abre "Fecha del período 1" con el indicador, el objetivo y la fecha 30/06/2026. "Cancelar" no guarda. La fecha mala muestra "Escriba una fecha real entre 01/01/1900 y 31/12/2100." y la ventana sigue abierta. Al aceptar, la fila pasa al período 2; al elegir otra vez el 1 se ve 265.00 "Verde". | ☐ Sí<br>☐ No |
+| CP-296 | H. BS.47, BS.58 | D-PB1, B6 | 1. En la fila de "Deserción de alumnos" pulsar "Guardar" y después "Graficar" | Las dos veces aparece "No estableció el Periodo" y no se abre nada. | ☐ Sí<br>☐ No |
+| CP-297 | H. BS.37, BS.38, BS.39 | D-PB1, B6 | 1. Elegir 2 en la lista "Periodo" de arriba<br>2. En "Frecuencia" elegir "ANUAL"<br>3. Elegir "DIARIO" | Con "Periodo" 2 la primera fila pasa al período 2 (meta 300.00) y la de "Egresados con empleo" sigue en el 1, porque solo tiene uno. "ANUAL" deja una sola fila. "DIARIO" muestra "Ningún indicador tiene esa frecuencia.". | ☐ Sí<br>☐ No |
+| CP-298 | H. BS.50 | D-PB1, B6 | 1. Pulsar "Borrar escalas" y cancelar<br>2. Repetir y aceptar<br>3. En la primera fila elegir otra vez el período 1 | El diálogo empieza con "BORRADO DE SEMÁFOROS" y explica que lo guardado no se borra. Al aceptar se vacían en pantalla precaución, ideal y resultado. Al elegir otra vez el período vuelven 230.00, 280.00 y 260.00. | ☐ Sí<br>☐ No |
+| CP-299 | H. BS.51 | D-PB1, B6 | 1. Pulsar "Borrar todo" y cancelar<br>2. Repetir y aceptar<br>3. Pulsar "Borrar todo" una vez más | El diálogo dice "BORRADO DE DATOS LA INFORMACION DE LOS INDICADORES SERAN BORRADOS PERMANENTEMENTE Y NO PODRAN SER RECUPERADOS ¿DESEA CONTINUAR CON LA ACCION?". Al aceptar se borran precaución, ideal, resultado, fecha y período actual; las metas quedan. La tercera vez no pregunta. | ☐ Sí<br>☐ No |
+| CP-300 | H. CD343 | D-PB1, B6 | 1. Pulsar "Ver ficha" de la segunda fila<br>2. Volver a B6 y pulsar "Definir metas" de la primera fila | "Ver ficha" abre B4 en la hoja "Ficha del indicador" con "Egresados con empleo". "Definir metas" abre B5 con "Alumnos matriculados". | ☐ Sí<br>☐ No |
+| CP-301 | H. BS.31 | D-PB1 | 1. En B4, "Ficha del indicador" de "Alumnos matriculados", cambiar la línea base a 260 y pulsar Tab<br>2. Abrir B6 y después B5 con ese indicador | La fila de B6 muestra "Hay metas que no cumplen la línea base.". Las metas no se borran: B5 sigue mostrando 250.00 y 300.00, con "por debajo de la línea base" en el período 1, y la barra dice "Con avisos" en B5. | ☐ Sí<br>☐ No |
+| CP-302 | I. BS.54, BS.55, BS.57 | D-PB1, B6 | 1. Pulsar "Graficar" de la primera fila<br>2. Pulsar "Líneas" | Se ve "GRAFICO META VS LOGROS", con "Volver al Control", el objetivo, el indicador, "Barras", "Líneas", "Desde", "Hasta", el gráfico y la tabla Período, Fecha, Meta, Resultado, Color. Fila 1: 30/06/2026, 250.00, 260.00, Verde. Fila 2: meta 300.00, sin fecha ni resultado. En barras se ven dos metas y un resultado; en líneas, la meta como línea y los puntos. | ☐ Sí<br>☐ No |
+| CP-303 | I. BS.56 | D-PB1, gráfico de "Alumnos matriculados" | 1. Elegir "Desde" 2 y "Hasta" 1<br>2. Elegir "Hasta" 2<br>3. Pulsar "Volver al Control" | Aparece "Rango de períodos" con "El período inicial no puede ser mayor que el final.". Con 2 y 2 se ve solo el período 2. "Volver al Control" regresa a la tabla. | ☐ Sí<br>☐ No |
+| CP-304 | I. BS.60, BS.61, BS.58 | D-PB1, B6 | 1. Pulsar "Comparar"<br>2. En "Cuadro 1" elegir el objetivo "Aumentar las matrículas de los programas técnicos" y su indicador<br>3. En "Cuadro 2" elegir "Formación práctica" y "Deserción de alumnos"<br>4. Pulsar "Volver al Control" y otra vez "Comparar" | Hay seis cuadros. El primero dibuja el gráfico y su tabla. El segundo dice "Este indicador no tiene períodos. Defina sus metas en la hoja de Metas.". Al volver a entrar, las elecciones siguen. | ☐ Sí<br>☐ No |
+| CP-305 | J. CD389 | D-PB1, B4, ficha de "Alumnos matriculados" | 1. En "Línea base" escribir "abc" y, sin pulsar Tab, hacer clic en la etapa B5<br>2. Hacer clic otra vez en B5 | El primer clic no cambia de etapa y deja a la vista el aviso de la línea base. El segundo abre B5. | ☐ Sí<br>☐ No |
+| CP-306 | J. CD389 | D-PB1, B5 con "Alumnos matriculados" | 1. En la meta del período 1 escribir "abc" y, sin pulsar Tab, hacer clic en "+"<br>2. Hacer clic otra vez en "+" | El primer clic no agrega período y deja el aviso. El segundo agrega el período 3. | ☐ Sí<br>☐ No |
+| CP-307 | J. CD346, CD394, CD396 | D-PB1, B6 | 1. En el primer "Resultado final" escribir "abc" y hacer clic en "Guardar" de la fila; luego otra vez en "Guardar"<br>2. Cancelar la ventana y repetir con "Ver ficha"<br>3. Volver a B6 y repetir con la etapa B1 | En los tres casos el primer clic no hace nada más que dejar el aviso. El segundo abre la ventana de fecha, la ficha del indicador y B1. | ☐ Sí<br>☐ No |
+| CP-308 | J. CD397 | D-PB1, B6 | 1. En el primer "Resultado final" escribir "abc" y hacer clic en "Borrar escalas"<br>2. Cancelar el diálogo | El primer clic abre el diálogo "BORRADO DE SEMÁFOROS" y el aviso del rechazo queda a la vista. | ☐ Sí<br>☐ No |
+| CP-309 | J. CD389, CD394 | D-PB1, ventana de 390 por 700 en el modo de dispositivo de las herramientas del navegador, con toque | 1. En B6, tocar el primer "Resultado final", escribir "abc" y tocar la pestaña de la Parte A<br>2. Tocar otra vez la pestaña | El primer toque no cambia de parte y deja el aviso. El segundo abre la Parte A. | ☐ Sí<br>☐ No |
+| CP-310 | J. CD398 | RD y SC-1 (solo Parte A) | 1. En PE, Parte A, abrir A3; en "Umbral verde" escribir "abc" y, sin pulsar Tab, hacer clic en "Más"<br>2. Hacer clic otra vez en "Más" | El primer clic no cambia "Participantes: 3", aparece "El umbral debe ser un número mayor o igual que 0." y el umbral vuelve a 3.5. El segundo clic deja "Participantes: 4". | ☐ Sí<br>☐ No |
+| CP-311 | J. CD399, CD338 | RD y SC-1 (solo Parte A) | 1. En PE, Parte A, abrir A3; en "Umbral verde" escribir "2.5" y, sin pulsar Tab, hacer clic en "Usar promedios"<br>2. Cancelar el diálogo | El primer clic abre el diálogo "Los valores de la clasificación se perderán ¿Está seguro que desea continuar?". Al cancelar quedan el umbral en 2.5 y el aviso "Los umbrales no están en orden creciente.". | ☐ Sí<br>☐ No |
+| CP-312 | K. CD338 | D-PB1, B6 | 1. Poner el cursor en la lista "Frecuencia" y pulsar Tab trece veces | El cursor pasa, en orden, por "Periodo", "Borrar escalas", "Borrar todo", "Comparar", la caja de la tabla, "Precaución", "Ideal", "Resultado final", "Período actual", "Ver ficha", "Definir metas", "Guardar" y "Graficar" de la primera fila, y en cada paso se ve un recuadro de foco. | ☐ Sí<br>☐ No |
+| CP-313 | K. Punto 54 y 58 | D-PB1 | 1. En B1, con Tab, llegar a la etapa B2 y pulsar Enter<br>2. Volver a B1 con el mouse, llevar el cursor con Tab hasta "+" y pulsar Enter | La etapa B2 se abre y se agrega una perspectiva, pero en los dos casos el cursor del teclado pasa al comienzo de la página y hay que volver con Tab. Es el comportamiento de hoy. | ☐ Sí<br>☐ No |
+| CP-314 | K. CD341 | D-PB1, B6 | 1. Llevar el cursor a "Guardar" de la primera fila y pulsar Enter<br>2. Pulsar Escape<br>3. Con el cursor en la fecha, pulsar Enter<br>4. Pulsar Tab hasta "Aceptar" y pulsar Enter | La ventana se abre con el cursor en la fecha. Escape no la cierra y Enter en el campo no acepta. "Aceptar" con Enter guarda el período. | ☐ Sí<br>☐ No |
+| CP-315 | L. BS.62, CD276 | D-PB1 | 1. En B6 pulsar F5<br>2. Pulsar la pestaña de la Parte B<br>3. Abrir B4, hoja "Ficha de la iniciativa", pulsar F5 y volver a la Parte B | Al recargar se abre la Parte A. La Parte B vuelve a la etapa en la que estaba (B6 y luego B4); en B4 se abre la hoja "Tablero". | ☐ Sí<br>☐ No |
+| CP-316 | L. BS.62, EB25 | D-PB1, B6 | 1. Escribir 111 en el primer "Resultado final", pulsar Tab, y elegir "SEMESTRAL" en "Frecuencia"<br>2. Pulsar F5 y volver a la Parte B | El 111 no guardado se pierde y se ve 260.00; "Frecuencia" y "Periodo" vuelven vacíos. | ☐ Sí<br>☐ No |
+| CP-317 | L. CD270 | D-PB1 y después SC-14 | 1. Mirar la Parte A<br>2. Pulsar la pestaña de la Parte B | La Parte A está completa, como antes. La Parte B está vacía ("Vacía" en B1) y no aparece ningún aviso: una Parte B dañada se reemplaza sin avisar. | ☐ Sí<br>☐ No |
+| CP-318 | L. BS.62 | D-PB2 (RD y SC-13) | 1. Ir a la Parte B<br>2. Pulsar F5 y volver a la Parte B | Los datos se guardan y vuelven completos (100 líneas en B4) y no aparece "No se pudo guardar; exporte sus datos antes de cerrar". | ☐ Sí<br>☐ No |
+| CP-319 | M. CD336 | D-PB1, ventana de 390 por 700 | 1. Recorrer B1 a B6; en B4 abrir las cuatro hojas y en B5 elegir un indicador | La página nunca se desplaza a lo ancho. La tabla de B4 y la de B6 se desplazan dentro de su caja. | ☐ Sí<br>☐ No |
+| CP-320 | M. CD336, CD341 | D-PB1, ventana de 390 por 700 | 1. En B6 desplazar la tabla a la derecha hasta "Acciones" y pulsar "Guardar" de la primera fila<br>2. Cancelar, pulsar "Graficar", volver y pulsar "Comparar" | Al desplazar la tabla queda fija la columna Indicador. La ventana de fecha se ve entera sin desplazar la página. El gráfico y Comparar no desbordan a lo ancho. | ☐ Sí<br>☐ No |
+| CP-321 | N. CD352 | D-PB1 | 1. Pulsar "Exportar a Excel" | Se descarga Mtx-PE.xlsx con las hojas Datos, Resultados, Perspectivas, Mapa, Tablero, Fichas y Períodos, y aparece "El archivo se exportó, pero hay avisos en: A8 Objetivos Estratégicos y A11 Objetivos Finales. La hoja Resultados los reúne.". | ☐ Sí<br>☐ No |
+| CP-322 | N. CD180 | El archivo descargado en el caso anterior | 1. Abrir Mtx-PE.xlsx en Excel de escritorio | Abre sin aviso de reparación ni de archivo dañado. Las siete pestañas están en ese orden. | ☐ Sí<br>☐ No |
+| CP-323 | N. BS.5, BS.10 | El archivo abierto | 1. Mirar las hojas "Perspectivas" y "Mapa" | "Perspectivas" lista 1 Financiera, 2 Clientes, 3 Procesos internos y 4 Aprendizaje y crecimiento. "Mapa" tiene las columnas Perspectiva, Tipo y Elemento, con los cuatro objetivos y el grupo "Calidad educativa" en Procesos internos. Títulos y encabezados en negrita y con relleno; nada cortado. | ☐ Sí<br>☐ No |
+| CP-324 | N. BS.14, BS.23, BS.24, BS.25 | El archivo abierto | 1. Mirar las hojas "Tablero" y "Fichas" | "Tablero" tiene tres líneas con Perspectiva, Objetivo, Indicador, Inductor e Iniciativa. "Fichas" tiene tres bloques (objetivo, indicador e iniciativa); la línea base de "Alumnos matriculados" es el número 200 y su fecha 15/01/2026. | ☐ Sí<br>☐ No |
+| CP-325 | N. BS.46 | El archivo abierto | 1. Mirar la hoja "Períodos" | Columnas Perspectiva, Objetivo, Indicador, Período, Fecha, Meta, Precaución, Ideal, Resultado final, Color y Peligro. Meta, Precaución, Ideal y Resultado son números. La celda "Verde" tiene relleno verde y la celda "Rojo" relleno rojo. | ☐ Sí<br>☐ No |
+| CP-326 | N. CD352 | RD y SC-1 (solo Parte A) | 1. Pulsar "Exportar a Excel" | El archivo tiene solo las hojas Datos y Resultados. | ☐ Sí<br>☐ No |
+| CP-327 | O. CD182 | D-PB2 (RD y SC-13) | 1. Abrir una por una las seis etapas de la Parte B<br>2. En B5 elegir "Indicador 1 (Objetivo 1)" | Cada etapa se abre sin que el navegador se quede sin responder. Anotar lo que se percibe. | ☐ Sí<br>☐ No |
+| CP-328 | O. CD352, CD182 | D-PB2 (RD y SC-13) | 1. Pulsar "Exportar a Excel" | Se descarga un archivo de unos 18 MB. Aparece "El archivo se exportó, pero hay avisos en: A11 Objetivos Finales. La hoja Resultados los reúne. En la Parte B hay avisos en: B5 Metas y B6 Control y Gráficos. Revíselos en esas etapas; el archivo no los lista.". Anotar lo que tarda. | ☐ Sí<br>☐ No |
+| CP-329 | P. CD181 | D-PB1 en Microsoft Edge de escritorio | 1. Repetir en Edge los pasos de la ventana de fecha (B6, "Guardar", fecha 15/07/2026, "Aceptar") y exportar | El resultado es el mismo que en Chrome: la fila pasa al período 2 y se descarga Mtx-PE.xlsx. | ☐ Sí<br>☐ No |
+| CP-330 | P. CD183 | La dirección publicada, después de publicar la Parte B, en un teléfono | 1. Abrir PE, Parte B; agregar una perspectiva y escribir su nombre<br>2. En B6 desplazar la tabla con el dedo | Los campos y botones se pueden tocar, la página no se desplaza a lo ancho y la tabla se desplaza dentro de su caja. Sin una publicación previa, este caso queda sin ejecutar. | ☐ Sí<br>☐ No |
+
+#### 4. Resumen de cobertura
+
+| Grupo | Casos | Cantidad |
+|---|---|---|
+| A. Estado vacío | CP-264 a CP-266 | 3 |
+| B. B1, Perspectivas | CP-267 a CP-269 | 3 |
+| C. B2 y el contrato con la Parte A | CP-270 a CP-272 | 3 |
+| D. B3, Mapa | CP-273 a CP-276 | 4 |
+| E. B4, Tablero | CP-277 a CP-281 | 5 |
+| F. Fichas | CP-282 a CP-285 | 4 |
+| G. B5, Metas | CP-286 a CP-290 | 5 |
+| H. B6, Control | CP-291 a CP-301 | 11 |
+| I. Gráficos y Comparar | CP-302 a CP-304 | 3 |
+| J. El primer clic después de un valor rechazado | CP-305 a CP-311 | 7 |
+| K. Teclado y foco | CP-312 a CP-314 | 3 |
+| L. Recarga y almacenamiento | CP-315 a CP-318 | 4 |
+| M. Pantalla angosta | CP-319 a CP-320 | 2 |
+| N. Exportación y Excel | CP-321 a CP-326 | 6 |
+| O. Rendimiento con el máximo | CP-327 a CP-328 | 2 |
+| P. Edge y teléfono | CP-329 a CP-330 | 2 |
+| Total | CP-264 a CP-330 | 67 |
+
+El plan no tiene un caso por cada prueba BS.1 a BS.64. Sin caso manual quedan BS.12, BS.17, BS.20, BS.45, BS.49, BS.52, BS.53, BS.59 y BS.64; las cubre la suite automática.
+
+#### 5. Mediciones del juez
+
+Todo lo de esta sección se midió en el entorno descrito arriba; en otro equipo los tiempos cambian.
+
+| Medida | Valor |
+|---|---|
+| Casos ejecutados y que pasan | 67 de 67 |
+| D-PB2 guardado | 1 534 792 caracteres |
+| Apertura de B1 a B5 con D-PB2 | 0.15 segundos o menos cada una |
+| Apertura de B6 con D-PB2 (100 filas) | 0.4 a 0.6 segundos |
+| Exportación con D-PB2 | 3 a 4 segundos, 18 153 060 bytes |
+| Archivo de D-PB1 | siete hojas; en "Períodos", la celda "Verde" con relleno C6EFCE y la celda "Rojo" con FFC7CE |
+
+#### Puntos nuevos marcados [VERIFICAR] en este bloque
+
+86. **La ventana de fecha con el teclado.** Escape no la cierra y Enter en el campo de la fecha no acepta: hay que llegar a "Aceptar" con Tab. Se registra como comportamiento de hoy; por decidir si se cambia.
+87. **Una Parte B dañada se reemplaza sin avisar.** Es lo que fijó CD270; el caso lo registra para que el profesor lo conozca.
