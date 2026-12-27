@@ -7286,9 +7286,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         // PE, Parte B, duodécimo bloque: fin de la marca del rechazo en la pulsación.
         // PE, Parte B, Construction III, corrección del punto 83: inicio de la marca del rechazo del Control sobre las etapas y las pestañas (CD394).
         // No recibe ni devuelve nada. Si la pulsación anotada cayó sobre una etapa o una pestaña de parte, la marca como marcarRechazoCampoPB y su clic no hace nada.
-        // Los botones propios del Control quedan sin esta marca y siguen como fija CD346; con teclado no hay pulsación y no marca (CD395).
+        // Los botones propios del Control, salvo "Ver ficha" y "Definir metas", quedan sin esta marca y siguen como fija CD346; con teclado no hay pulsación y no marca (CD395 y CD396).
         if (pulsacionPB !== null && (pulsacionPB.accion === 'etapaPB' || pulsacionPB.accion === 'partePE')) marcarRechazoCampoPB();
         // PE, Parte B, Construction III, corrección del punto 83: fin de la marca del rechazo del Control sobre las etapas y las pestañas.
+        // PE, Parte B, Construction III, corrección del punto 84: inicio de la marca del rechazo del Control sobre "Ver ficha" y "Definir metas" (CD396).
+        // No recibe ni devuelve nada. Si la pulsación anotada cayó sobre uno de esos dos botones, de cualquier fila, la marca como marcarRechazoCampoPB y su
+        // clic no hace nada, porque al cambiar de pantalla el aviso se perdía. "Borrar escalas", "Borrar todo", "Guardar", "Graficar" y "Comparar" no cambian (CD397).
+        if (pulsacionPB !== null && (pulsacionPB.accion === 'verFichaPB' || pulsacionPB.accion === 'definirMetasPB')) marcarRechazoCampoPB();
+        // PE, Parte B, Construction III, corrección del punto 84: fin de la marca del rechazo del Control sobre "Ver ficha" y "Definir metas".
       } else if (!sinCambioControlPB(campo)) {
         ponerValorControlPB(campo, valoresControlPB(fila)[nombre]);
       }

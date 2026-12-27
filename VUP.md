@@ -19535,3 +19535,31 @@ El juez reprodujo el punto 83 en Chromium. En B6, tras un valor no aceptado, pul
 #### Puntos nuevos marcados [VERIFICAR]
 
 84. **"Ver ficha" y "Definir metas" pierden el clic del rechazo en 390 por 700.** CD395 dice que actúan y dejan el aviso. En 1366 por 650 cambian de pantalla, y con eso el aviso deja de verse. En 390 por 700, con ratón y con toque, el aviso mueve el botón y ese clic se pierde: no navegan, el aviso queda y el clic siguiente actúa. Era así antes de esta corrección. Por decidir.
+
+### Corrección del punto 84: "Ver ficha" y "Definir metas" (CD396 y CD397)
+
+El juez reprodujo el punto 84 en Chromium. En B6, con pocas líneas de indicadores, en 1366 por 650, 1366 por 900 y 1920 por 1080, la pulsación que provocaba el rechazo sobre "Ver ficha" o "Definir metas" cambiaba de pantalla y el aviso se perdía; en 800 por 700 y 390 por 700 el clic no llegaba a actuar. La omisión es del juez: CD395 dijo que esos botones actúan y dejan el aviso, y al cambiar de pantalla el aviso no puede quedar. El estudiante aprueba corregirlo antes del plan de pruebas manual.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué pasa si la pulsación sobre "Ver ficha" o "Definir metas" provoca el rechazo de un valor del Control? | **CD396.** Lo mismo que en las etapas (CD394): con ratón o con toque, ese clic no hace nada más, el aviso queda a la vista y el clic siguiente actúa como siempre. Vale para cualquier fila y aunque el botón no se mueva. Corrige CD395 en estos dos botones y resuelve el punto 84. |
+| ¿Qué no cambia? | **CD397.** "Borrar escalas" y "Borrar" siguen actuando y dejando el aviso, y "Guardar", "Graficar" y "Comparar" siguen sin actuar (CD346). Tampoco cambian las etapas, las pestañas, los tres campos de CD389, el teclado, un valor aceptado, el menú de matrices ni "Exportar a Excel". La comprobación de X.402 según la cual "Ver ficha" y "Definir metas" navegaban a la primera deja de valer y se quita. |
+
+### Corrección del punto 84: implementación
+
+#### 1. Qué se implementó
+
+- **"Ver ficha" y "Definir metas" (CD396).** Cuando un valor del Control se rechaza durante una pulsación de ratón o de toque sobre uno de esos dos botones, de cualquier fila, esa pulsación recibe además la marca de CD389 y su clic no hace nada. Es un fragmento nuevo en `index.html`, junto al de la corrección del punto 83, y se ajustó la línea de su comentario que decía que ningún botón propio del Control recibía la marca.
+- **Lo que no cambia (CD397).** "Borrar escalas", "Borrar todo" (el botón que CD397 llama "Borrar"), "Guardar", "Graficar" y "Comparar" siguen como fija CD346.
+- **Pruebas.** X.404 a X.406, y `sinBloque18PB` en la cadena de anclas. De X.402 se quitan las líneas según las cuales "Ver ficha" y "Definir metas" navegaban a la primera.
+
+#### 2. Verificación
+
+- La suite pasó de 526 a 529 comprobaciones, sin fallas, también en las cuatro zonas horarias de CD284. Antes del código daba 527 de 529, con fallas en X.404 y X.406.
+- Siete mutantes en una copia temporal fallan cada uno en una prueba de esta corrección: dejar fuera "Ver ficha" (X.404), dejar fuera "Definir metas" (X.404), alcanzar también a "Borrar escalas" (X.405), alcanzar también a "Borrar todo" (X.405), marcar con un valor aceptado (X.405), bloquear también el clic siguiente (X.404) y no gastar la marca (X.405).
+- En Edge sin ventana, con un perfil temporal y sin red, y con cuatro líneas de indicadores, se probó un resultado no aceptado seguido de "Ver ficha" y de "Definir metas", en la fila editada y en otra, en 1366 por 650, 1920 por 1080 y 390 por 700 con ratón, y en 390 por 700 con toque emulado. Antes del arreglo, en las dos medidas grandes el primer clic sobre la fila editada cambiaba de pantalla y el aviso se perdía. Sobre la otra fila, y en 390 por 700 sobre las dos, ese clic ya no actuaba. Después, en todos los casos el primer clic no hace nada y el aviso queda a la vista, el segundo actúa y con un valor aceptado actúa el primero.
+- No se probó en Firefox ni en un teléfono.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Ninguno.
