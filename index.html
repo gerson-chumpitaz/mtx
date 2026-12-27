@@ -7117,8 +7117,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (dado.control === 'lista') control = el('select', atributos, dado.opciones.map(([value, texto]) => el('option', { value, texto })));
       else if (dado.control === 'area') control = el('textarea', Object.assign({ rows: 2 }, atributos));
       else {
-        control = el('input', Object.assign({ type: 'text', autocomplete: 'off', inputmode: dado.control === 'numero' ? 'decimal' : null,
+        // Teclado con signo: inicio (línea base).
+        control = el('input', Object.assign({ type: 'text', autocomplete: 'off', inputmode: dado.control === 'numero' ? 'text' : null,
           placeholder: dado.control === 'fecha' ? 'dd/mm/aaaa' : null }, atributos));
+        // Teclado con signo: fin (línea base).
       }
       const etiqueta = el('label', { clase: 'pb-campo-mapa' }, [el('span', { texto: dado.rotulo }), dado.nota ? el('span', { clase: 'pb-nota', texto: dado.nota }) : null, control]);
       const conAviso = dado.control === 'numero' || dado.control === 'fecha';
@@ -7246,8 +7248,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     // Recibe el número de un período, su meta y su marca y devuelve su fila: el número, el campo de la meta, la marca y el lugar de su aviso (CD332, CD333).
     function filaPeriodoPB(numero, meta, marca) {
-      const campo = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-pb-meta': numero,
+      // Teclado con signo: inicio (meta del período).
+      const campo = el('input', { type: 'text', inputmode: 'text', autocomplete: 'off', 'data-pb-meta': numero,
         'aria-label': 'Meta del período ' + numero, 'aria-describedby': 'pb-marca-meta-' + numero });
+      // Teclado con signo: fin (meta del período).
       campo.value = decimalDosCifras(meta);
       const nota = el('p', { clase: 'pe-aviso pb-marca-meta', id: 'pb-marca-meta-' + numero, 'data-nivel': 'advertencia', 'data-pb-marca-meta': true, texto: marca || '' });
       nota.hidden = !marca;
@@ -7550,8 +7554,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const rotulo = fila.indicador.texto + ' (' + textoObjetivoPB(fila.objetivo) + ')';
       const celda = (columna, hijos, propiedades) => el('td', Object.assign({ 'data-pb-columna': columna }, propiedades), hijos);
       const texto = (columna, dado) => celda(columna, [el('span', { texto: dado })]);
-      const campo = (columna, nombre) => el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-pb-valor': columna, 'data-pb-par': clave,
+      // Teclado con signo: inicio (valores de control).
+      const campo = (columna, nombre) => el('input', { type: 'text', inputmode: 'text', autocomplete: 'off', 'data-pb-valor': columna, 'data-pb-par': clave,
         'aria-label': nombre + ' de ' + rotulo });
+      // Teclado con signo: fin (valores de control).
       const botones = [['verFichaPB', 'Ver ficha'], ['definirMetasPB', 'Definir metas'], ['guardarControlPB', 'Guardar'], ['graficarPB', 'Graficar']]
         .map(([accion, nombre]) => el('button', { type: 'button', 'data-accion': accion, 'data-pb-par': clave, 'aria-label': nombre + ': ' + rotulo, texto: nombre }));
       const nodo = el('tr', { 'data-pb-control-fila': clave }, [
@@ -8547,12 +8553,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return el('div', { clase: 'contenedor-tabla' }, [el('table', { clase: clases }, [cabecera, cuerpo])]);
     }
 
-    function entrada(ruta, valor, etiqueta, esTexto) {
+    // Teclado con signo: inicio (campo de entrada).
+    // Los campos que admiten un número negativo piden el teclado completo: el decimal de algunos teléfonos no trae el signo menos (CD430).
+    function entrada(ruta, valor, etiqueta, esTexto, admiteNegativos) {
       return el('input', {
-        type: 'text', inputmode: esTexto ? 'text' : 'decimal', autocomplete: 'off', clase: esTexto ? 'texto' : '',
+        type: 'text', inputmode: esTexto || admiteNegativos ? 'text' : 'decimal', autocomplete: 'off', clase: esTexto ? 'texto' : '',
         'data-campo': ruta, value: valor, 'aria-label': etiqueta, placeholder: esTexto ? 'Nombre (opcional)' : ''
       });
     }
+    // Teclado con signo: fin (campo de entrada).
 
     function botonAgregar(texto, lista, tipo) {
       return el('button', { type: 'button', 'data-accion': 'agregar', 'data-lista': lista, 'data-tipo': tipo, texto });
@@ -8566,9 +8575,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const filas = datos.divisiones.map((d, i) => [
         entrada('divisiones.' + i + '.nombre', d.nombre, 'Nombre de la división ' + (i + 1), true),
         entrada('divisiones.' + i + '.ingresos', d.ingresos, 'Ingresos de la división ' + (i + 1)),
-        entrada('divisiones.' + i + '.utilidades', d.utilidades, 'Utilidades de la división ' + (i + 1)),
+        // Teclado con signo: inicio (BCG).
+        entrada('divisiones.' + i + '.utilidades', d.utilidades, 'Utilidades de la división ' + (i + 1), false, true),
         entrada('divisiones.' + i + '.participacionRelativa', d.participacionRelativa, 'Participación relativa de la división ' + (i + 1)),
-        entrada('divisiones.' + i + '.crecimiento', d.crecimiento, 'Crecimiento del mercado de la división ' + (i + 1)),
+        entrada('divisiones.' + i + '.crecimiento', d.crecimiento, 'Crecimiento del mercado de la división ' + (i + 1), false, true),
+        // Teclado con signo: fin (BCG).
         botonQuitar('divisiones', i)
       ]);
       const selector = el('select', { 'data-campo': 'tamanoPor', 'aria-label': 'Medida del tamaño de la burbuja' }, [
@@ -8644,7 +8655,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       ejes.forEach(([clave, titulo]) => {
         const filas = datos[clave].map((f, i) => [
           entrada(clave + '.' + i + '.nombre', f.nombre, titulo + ', nombre del factor', true),
-          entrada(clave + '.' + i + '.valor', f.valor, titulo + ', valor del factor'),
+          // Teclado con signo: inicio (PEYEA).
+          entrada(clave + '.' + i + '.valor', f.valor, titulo + ', valor del factor', false, clave === 'VC' || clave === 'EE'),
+          // Teclado con signo: fin (PEYEA).
           botonQuitar(clave, i)
         ]);
         nodos.push(el('div', { clase: 'grupo' }, [el('h3', { texto: titulo }), tabla(['Factor', 'Valor', ''], filas), botonAgregar('+ Agregar factor', clave)]));
@@ -8786,7 +8799,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return [
         el('p', { clase: 'ayuda', texto: 'La posición competitiva sale de la PEYEA (promedio de la Ventaja Competitiva) y de la MPC (total de mi empresa). Aquí solo se escribe el crecimiento del mercado.' }),
         el('p', {}, [el('label', {}, ['Crecimiento del mercado (de -20 a 20) ',
-          entrada('crecimiento', datos.crecimiento === undefined || datos.crecimiento === null ? '' : datos.crecimiento, 'Crecimiento del mercado (de -20 a 20)')])])
+          // Teclado con signo: inicio (GE).
+          entrada('crecimiento', datos.crecimiento === undefined || datos.crecimiento === null ? '' : datos.crecimiento, 'Crecimiento del mercado (de -20 a 20)', false, true)])])
+          // Teclado con signo: fin (GE).
       ];
     }
 
@@ -9543,7 +9558,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       });
       const filasIniciativas = datos.iniciativas.map((iniciativa, j) => [j + 1, campoTexto('iniciativas', j, iniciativa.descripcion, 'Descripción de la iniciativa ' + (j + 1))]);
       const filasEscala = NIVELES_PI.map((nivel) => {
-        const campo = entrada('escala.' + nivel, datos.escala[nivel], 'Valor del nivel ' + ETIQUETAS_NIVEL_PI[nivel]);
+        // Teclado con signo: inicio (escala de PI).
+        const campo = entrada('escala.' + nivel, datos.escala[nivel], 'Valor del nivel ' + ETIQUETAS_NIVEL_PI[nivel], false, true);
+        // Teclado con signo: fin (escala de PI).
         campo.setAttribute('data-nivel', nivel);
         return [ETIQUETAS_NIVEL_PI[nivel], campo];
       });

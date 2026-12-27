@@ -1,6 +1,6 @@
 # Mtx: Documento VUP (Vibe Unified Process)
 
-Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19 y cerró su Elaboration I y II y su Construction I el 2026-12-20, con las decisiones CD205 a CD280, las de comportamiento EB1 a EB25, las de diseño EDB1 a EDB17 y las pruebas BS.1 a BS.64; esa documentación se publicó con el push que llegó a 568148c. Después completó la Construction II, en quince bloques, y la Construction III, con las correcciones de los puntos 82, 83 y 84 y de CP-312, el plan de pruebas manual (CP-264 a CP-330) y su ejecución, en la que CP-264 a CP-328 quedaron en Sí y CP-329 y CP-330 sin ejecutar. Registró su Transition el 2026-12-26, con la lista de sus puntos [VERIFICAR] abiertos. El 2026-12-26 se publicó la Parte B con el push que llegó a 4a831d0, que subió 23 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada, con datos de las dos partes, es idéntica byte a byte a la generada en local. Después de publicar, el juez ejecutó CP-330 solo en emulación, no en un teléfono físico, y su casilla queda sin marcar. El registro de esta publicación se publica con un segundo push (CD416). Ese segundo push llegó a 49cf3aa. El 2026-12-27 se integró en local el diseño visual de estilo XP que propuso el estudiante, como requisito transversal (CD419 a CD422), y se publicó ese día con el push que llegó a 77b2337. También el 2026-12-27 se completó la Historia 6 con la definición de la GE del libro del curso (CD423 a CD429), como commit local sin publicar.
+Estado: los Módulos 1 (Matrices de Combinación), 2 (Análisis Estructural), 3 (Radar Estratégico) y 4 (Priorización de Iniciativas) completaron las siete fases de VUP. Los Módulos 1 a 3 están publicados en https://gerson-chumpitaz.github.io/mtx/; el Módulo 4 se publicó el 2026-12-07 con el push que llegó a 86d32b0. El requisito transversal de formato de las exportaciones a Excel cerró su Transition con la publicación del 2026-12-12, cuyo push llegó a c9edbe6 y cuyo sitio se verificó, con los puntos 39 y 43 de la lista consolidada de ese requisito abiertos como límites conocidos. PE-BSC, el último módulo según el orden acordado, se desarrolla en dos ciclos: la Parte A (Plan Estratégico) y la Parte B (Balanced Scorecard). La Parte A completó la Inception, la Elaboration I y II y la Construction I, II y III, y registró su Transition el 2026-12-19; la lista consolidada de sus puntos [VERIFICAR] está en esa Transition. El 2026-12-19 se publicó la Parte A con el push que llegó a d7b8a23, que subió 19 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada es idéntica byte a byte a la que se abrió en Excel. El registro de esa publicación (commit 37ece6e) se publicó después, junto con la Inception de la Parte B, con el push que llegó a c785f1d. La Parte B abrió su Inception el 2026-12-19 y cerró su Elaboration I y II y su Construction I el 2026-12-20, con las decisiones CD205 a CD280, las de comportamiento EB1 a EB25, las de diseño EDB1 a EDB17 y las pruebas BS.1 a BS.64; esa documentación se publicó con el push que llegó a 568148c. Después completó la Construction II, en quince bloques, y la Construction III, con las correcciones de los puntos 82, 83 y 84 y de CP-312, el plan de pruebas manual (CP-264 a CP-330) y su ejecución, en la que CP-264 a CP-328 quedaron en Sí y CP-329 y CP-330 sin ejecutar. Registró su Transition el 2026-12-26, con la lista de sus puntos [VERIFICAR] abiertos. El 2026-12-26 se publicó la Parte B con el push que llegó a 4a831d0, que subió 23 commits; el sitio se verificó con ese contenido, y una exportación de Mtx-PE.xlsx desde la dirección publicada, con datos de las dos partes, es idéntica byte a byte a la generada en local. Después de publicar, el juez ejecutó CP-330 solo en emulación, no en un teléfono físico, y su casilla queda sin marcar. El registro de esta publicación se publica con un segundo push (CD416). Ese segundo push llegó a 49cf3aa. El 2026-12-27 se integró en local el diseño visual de estilo XP que propuso el estudiante, como requisito transversal (CD419 a CD422), y se publicó ese día con el push que llegó a 77b2337. También el 2026-12-27 se completó la Historia 6 con la definición de la GE del libro del curso (CD423 a CD429) y se publicó ese día con el push que llegó a 8aecc32. Después, ese mismo día, se hizo el cambio de teclado en los campos que admiten un número negativo (CD430 a CD432), como commit local sin publicar.
 Referencia del proceso: https://vibeprocess.org/ (Vibe Unified Process, Dr. Michael Dorin, University of St. Thomas), adaptado de Jacobson, Booch y Rumbaugh (1999), El Proceso Unificado de Desarrollo de Software.
 
 Flujo de trabajo acordado: este documento y el código viven en esta carpeta local. Claude Code trabaja aquí como constructor (fases de Elaboration II en adelante). La sesión de Cowork del Project "Prompt Engineering" en claude.ai actúa como juez, lee este mismo documento y el código a través del puente con la computadora, aplica los prompts de revisión de rol de VUP (Product Owner, QA, Arquitecto, Desarrollador) y documenta qué se acepta o se rechaza antes de desbloquear la siguiente fase.
@@ -20338,3 +20338,59 @@ Cambios en las pruebas existentes: 6.1, X.21, X.41, X.103, X.190 y X.192 afirman
 - [VERIFICAR] 99. La posición se muestra con dos decimales y el corte usa el valor completo. Una MPC con total 2.497 se lee "Débil (2.50)".
 - [VERIFICAR] 100. El diagrama de clases de Elaboration II todavía dice `ubicarGE(ejes)`.
 - [VERIFICAR] 101. El campo del crecimiento pide el teclado decimal, como los de la PEYEA. En algunos teléfonos ese teclado no trae el signo menos.
+
+## Requisito: teclado para los campos que admiten un número negativo
+
+El [VERIFICAR] 101 dejó anotado que el campo del crecimiento de la GE pide el teclado decimal y que en algunos teléfonos ese teclado no trae el signo menos. El juez revisó en el código cada campo numérico contra su validación y encontró que pasa en más lugares. El teclado decimal de iOS no trae el signo menos (error 193825 de WebKit, abierto al 2026-12-27); no se comprobó en un teléfono físico. El 2026-12-27 el estudiante aprobó corregirlo en todos esos campos. Los textos de esta parte los redactó el juez (la IA). La construye Claude Code.
+
+### 1. Decisiones (CD430 a CD432)
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué campos cambian? | **CD430.** Los que admiten un número negativo piden el teclado completo (`inputmode="text"`): en la BCG, las utilidades y el crecimiento de cada división; en la PEYEA, el valor de los factores de la Ventaja Competitiva (VC) y de la Estabilidad del entorno (EE); el crecimiento de la GE; los tres valores de la escala de Priorización de Iniciativas; y en el Balanced Scorecard, la línea base, las metas de cada período y la precaución, el ideal y el resultado del control. |
+| ¿Qué no cambia? | **CD431.** Los demás campos conservan su teclado. Cambia solo el teclado que se pide: la validación, lo que se guarda, los cálculos y las exportaciones quedan iguales. En el teléfono, el teclado completo abre en letras y hay que pasar a números. Se descartó agregar un botón de signo junto a cada campo porque suma controles y estilos. |
+| ¿Cómo entra en el código y en las pruebas? | **CD432.** Cada cambio va entre marcas "Teclado con signo", la cadena de anclas suma `sinBloque23PB` y las pruebas nuevas son X.418 y X.419. |
+
+### 2. Casos de aceptación
+
+| Caso | Pantalla | Teclado completo | Teclado numérico, como antes |
+|---|---|---|---|
+| TC-1 | BCG | Utilidades y crecimiento | Ingresos y participación relativa |
+| TC-2 | PEYEA | Valor de los factores de VC y EE | Valor de los factores de FF y FI |
+| TC-3 | GE | Crecimiento del mercado | Ninguno |
+| TC-4 | Priorización de Iniciativas | Valores de la escala | Importancia, duración y porcentaje ejecutado |
+| TC-5 | Balanced Scorecard | Línea base, metas, precaución, ideal y resultado | Ninguno |
+| TC-6 | EFI, EFE, MPC, Radar, Análisis Estructural y Plan Estratégico | Ninguno | Todos sus campos numéricos |
+
+Los nombres y los textos ya pedían el teclado completo.
+
+### 3. Publicación de la GE
+
+El estudiante aprobó la GE y el 2026-12-27 ejecutó el push de 77b2337 a 8aecc32. `git ls-remote` devolvió 8aecc32707ef73142d24d1e27642692dfcf94745, y la compilación de Pages figuraba "building" en la respuesta que pegó. Según el juez, desde el navegador integrado de la aplicación de escritorio y sin caché, el sitio terminó sirviendo `index.html` (1378274 bytes), `VUP.md` (3271661 bytes) y los tres archivos de `tests` con los mismos SHA-256 del commit; la GE abrió con el campo del crecimiento, sin el aviso de módulo pendiente y sin errores en la consola. No se probó en un teléfono físico ni se abrió en Excel un archivo descargado desde el sitio.
+
+### 4. Pendiente
+
+- [VERIFICAR] 101 queda atendido por CD430, a falta de la comprobación en un teléfono.
+- [VERIFICAR] 102. Falta comprobar en un teléfono físico, iPhone y Android, que en cada campo de CD430 se puede escribir el signo menos.
+
+### Teclado: implementación
+
+#### 1. Qué se implementó
+
+La construyó Claude Code. En `index.html` son ocho regiones con las marcas "Teclado con signo". La función `entrada` recibe un quinto parámetro, `admiteNegativos`, que usan las utilidades y el crecimiento de la BCG, los valores de VC y EE de la PEYEA, el crecimiento de la GE y la escala de Priorización de Iniciativas. En el Balanced Scorecard, la línea base, las metas de cada período y los tres valores del control piden el teclado completo en su propio campo. La validación, los cálculos, lo que se guarda y las exportaciones no cambian.
+
+Cambios en las pruebas existentes: la cadena de anclas suma `sinBloque23PB` y el comentario inicial nombra X.418 y X.419. Ninguna comprobación anterior cambió.
+
+#### 2. Verificación
+
+| Comprobación | Resultado |
+|---|---|
+| Antes del código | Con las pruebas nuevas y el código anterior, 540 de 542: fallan solo X.418 y X.419. |
+| Suite | 542 de 542, sin fijar zona y en America/New_York, Europe/Madrid, Pacific/Auckland y America/Lima. |
+| Mutantes | Todos los valores de la PEYEA con teclado completo, los valores del control en decimal y la escala sin su último argumento hacen fallar X.418. |
+| Navegador | Edge sin ventana, con perfil temporal y sin red, a 390 de ancho: -3 en un factor de VC y -12 en el crecimiento de la GE se guardan y siguen tras recargar, los dos campos piden `text` y no hay errores de página. |
+| No comprobado | Un teléfono físico. |
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+Ninguno.
