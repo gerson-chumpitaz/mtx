@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mtx</title>
   <style>
+    /* Semáforo: inicio (separador). El nombre del color se separa del diagnóstico (CD433). */
+    .pe-semaforo-color:not(:empty)::before { content: " · "; }
+    /* Semáforo: fin (separador). */
     /* Estilos base mínimos de Construction II; el diseño visual definitivo no está definido todavía. */
     /* PE, Parte B, séptimo bloque: inicio del estilo de las pestañas y de las pantallas (CD313 a CD317). */
     .pestanas-pe { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
