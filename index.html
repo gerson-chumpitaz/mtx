@@ -7731,6 +7731,26 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return seccion !== null && seccion.dataset.matriz === 'PE';
     }
     // PE, Parte B, Construction III, primer bloque: fin del clic de la pulsación que provocó el rechazo de una ficha o de una meta.
+    // PE, Parte B, Construction III, corrección del punto 82: inicio del redibujo que espera a que termine la pulsación (CD399).
+    // No recibe ni devuelve nada. Redibuja la Parte A después de guardar un umbral aceptado. Si la pulsación en curso cayó sobre un botón habilitado de la pantalla de PE,
+    // deja el redibujo en una tarea que se programa al soltar y corre después del clic, para que el botón no se mueva antes de recibirlo. Con teclado, fuera de un botón,
+    // sobre uno deshabilitado (no recibe clic y el navegador no le entrega el mouseup) o sin window redibuja en el momento. Si una pulsación no llega a soltarse,
+    // redibuja al soltar la siguiente; lo guardado no depende de esto (CD338 y CD399).
+    function redibujarTrasUmbralPB() {
+      const pulsada = pulsacionPB;
+      const sobreBoton = pulsada !== null && typeof window !== 'undefined' &&
+        Array.from(seccionDe('PE').querySelectorAll('[data-accion]')).some((boton) => boton.dataset.accion === pulsada.accion && !boton.disabled);
+      if (!sobreBoton) {
+        actualizarMatriz('PE');
+        return;
+      }
+      const alSoltar = () => {
+        window.removeEventListener('mouseup', alSoltar, true);
+        setTimeout(() => actualizarMatriz('PE'), 0);
+      };
+      window.addEventListener('mouseup', alSoltar, true);
+    }
+    // PE, Parte B, Construction III, corrección del punto 82: fin del redibujo que espera a que termine la pulsación.
 
     // PE, Parte B, decimocuarto bloque: inicio de la Vista del gráfico y de Comparar (Construction II, decimocuarto bloque; CD366 a CD376).
     // Dos vistas de B6 que ocupan el lugar del Control. Son funciones sueltas. Todo sale de estas variables y de lo guardado: no se copia ningún texto ni
@@ -10920,6 +10940,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           const bloque = parteA === null || reglaHojaPE(hoja) === null ? null : parteA[hoja];
           objetivo.value = bloque === null || COLORES_UMBRAL_PE.indexOf(indice) === -1 ? '' : valorCampoPE(bloque.umbrales[indice]);
           mostrarMensajePE(veredicto.mensaje);
+          // PE, Parte B, Construction III, corrección del punto 82: inicio de la marca del rechazo de un umbral de A3 o de A4 en la pulsación (CD398).
+          // No recibe ni devuelve nada. El clic de esa pulsación sobre un botón de la pantalla no hace nada más; con teclado no hay pulsación y no marca.
+          marcarRechazoCampoPB();
+          // PE, Parte B, Construction III, corrección del punto 82: fin de la marca del rechazo de un umbral de A3 o de A4 en la pulsación.
           return;
         }
       }
@@ -10927,6 +10951,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (nuevo === estado) return;
       estado = nuevo;
       guardarEstado(estado);
+      // PE, Parte B, Construction III, corrección del punto 82: inicio del redibujo de un umbral aceptado de A3 o de A4 (CD399).
+      // El umbral ya quedó guardado y redibujarTrasUmbralPB decide cuándo se redibuja. No devuelve nada; los demás campos se redibujan abajo, en el momento.
+      if (columna === 'umbral') {
+        redibujarTrasUmbralPB();
+        return;
+      }
+      // PE, Parte B, Construction III, corrección del punto 82: fin del redibujo de un umbral aceptado de A3 o de A4.
       actualizarMatriz('PE');
     }
 
@@ -11567,6 +11598,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           const regla = reglaListaPE(hoja);
           objetivo.value = parteA === null || regla === null || !regla.conPesos || COLORES_UMBRAL_PE.indexOf(indice) === -1 ? '' : valorCampoPE(parteA[hoja].umbrales[indice]);
           mostrarMensajePE(veredicto.mensaje);
+          // PE, Parte B, Construction III, corrección del punto 82: inicio de la marca del rechazo de un umbral de A6 o de A7 en la pulsación (CD398).
+          // No recibe ni devuelve nada. El clic de esa pulsación sobre un botón de la pantalla no hace nada más; con teclado no hay pulsación y no marca.
+          marcarRechazoCampoPB();
+          // PE, Parte B, Construction III, corrección del punto 82: fin de la marca del rechazo de un umbral de A6 o de A7 en la pulsación.
           return;
         }
       }
@@ -11574,6 +11609,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (nuevo === estado) return;
       estado = nuevo;
       guardarEstado(estado);
+      // PE, Parte B, Construction III, corrección del punto 82: inicio del redibujo de un umbral aceptado de A6 o de A7 (CD399).
+      // El umbral ya quedó guardado y redibujarTrasUmbralPB decide cuándo se redibuja. No devuelve nada; los demás campos se redibujan abajo, en el momento.
+      if (columna === 'umbral') {
+        redibujarTrasUmbralPB();
+        return;
+      }
+      // PE, Parte B, Construction III, corrección del punto 82: fin del redibujo de un umbral aceptado de A6 o de A7.
       actualizarMatriz('PE');
     }
 

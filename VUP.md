@@ -19563,3 +19563,34 @@ El juez reprodujo el punto 84 en Chromium. En B6, con pocas líneas de indicador
 #### Puntos nuevos marcados [VERIFICAR]
 
 Ninguno.
+
+### Corrección del punto 82: los umbrales de la Parte A (CD398 y CD399)
+
+El juez reprodujo el punto 82 en Chromium, en los umbrales de A3, A4, A6 y A7, que se aplican al salir del campo. Al salir aparece o cambia un texto encima de los botones, el botón pulsado se mueve entre el comienzo y el final del clic y el clic se pierde. En 1366 por 768 y en 1920 por 1080, con un valor rechazado se perdía el clic en "Más" y en "Usar promedios", y los botones que no se mueven actuaban y el aviso se perdía. Con un umbral válido pero fuera de orden también se perdían los clics en "Más" y en "Usar promedios". El estudiante aprueba corregirlo antes del plan de pruebas manual.
+
+| Pregunta | Decisión |
+|---|---|
+| ¿Qué pasa si la pulsación sobre un botón provoca el rechazo de un umbral de la Parte A? | **CD398.** Lo mismo que en la Parte B (CD389 y CD394): con ratón o con toque, ese clic no hace nada más en ningún botón de la pantalla, incluidas las etapas y las pestañas; el aviso queda a la vista, vuelve el valor anterior y el clic siguiente actúa como siempre. El teclado, el menú de matrices y "Exportar a Excel" no cambian. |
+| ¿Qué pasa si el umbral se acepta y los textos de la pantalla cambian de alto? | **CD399.** El primer clic actúa (CD338). El valor se guarda al salir del campo, como siempre; si la salida es una pulsación sobre un botón, el redibujo de la pantalla espera a que la pulsación termine. Con teclado, o al pulsar fuera de un botón, se redibuja de inmediato. La fecha de A2 y los demás campos de la Parte A no cambian: la fecha se confirma al escribirla o elegirla y los demás se aplican mientras se escribe. Con CD398 queda resuelto el punto 82. |
+
+### Corrección del punto 82: implementación
+
+#### 1. Qué se implementó
+
+- **El rechazo de un umbral (CD398).** Cuando un umbral de A3, A4, A6 o A7 se rechaza durante una pulsación de ratón o de toque, esa pulsación recibe la marca de CD389 y su clic no hace nada en ningún botón de la pantalla. El menú de matrices, "Exportar a Excel" y el teclado no cambian.
+- **El umbral aceptado (CD399).** El valor se guarda al salir del campo, como antes. Si la pulsación cayó sobre un botón habilitado de la pantalla de PE, la función nueva `redibujarTrasUmbralPB` pone un escucha de `mouseup` en `window`, que se quita a sí mismo y programa el redibujo con una espera de cero, para que corra después del clic. En los demás casos redibuja en el momento.
+- **Un botón deshabilitado redibuja en el momento.** En Chromium, al pulsarlo sale el campo pero no llega el `mouseup`, así que esperar dejaba la pantalla sin redibujar. Como no recibe ningún clic, no hay nada que proteger.
+- **Alcance.** En `index.html` son cinco fragmentos entre sus marcas y no cambió ni se borró ninguna línea existente.
+
+#### 2. Verificación
+
+- La suite pasó de 529 a 532 comprobaciones con las pruebas X.407 a X.409, también en las cuatro zonas de CD284. Antes del código fallaban solo las tres nuevas.
+- Ocho pruebas de anclas anteriores extraen ahora sus fragmentos sin esta corrección, con los mismos tamaños y huellas esperados.
+- En una copia temporal se cambiaron a propósito diez comportamientos, los de las marcas, el momento del redibujo, la baja del escucha y el momento del guardado. Cada uno hacía fallar alguna prueba.
+- En Chromium sin interfaz, con un perfil temporal y sin red, se probaron los cuatro umbrales verdes con un valor no aceptado, uno fuera de orden y uno válido, sobre los botones de la hoja y del panel de votación, la etapa A1 y la pestaña de la Parte B, en 1366 por 768, 1920 por 1080 y 390 por 700 con ratón, y en 390 por 700 con toque emulado. Los 504 casos quedaron igual que confirmando antes con Enter.
+- Antes del arreglo, 176 de esos casos no coincidían. Se perdían clics en "Más", "Menos", "Borrar votos" y "Usar promedios", con un valor rechazado y con uno fuera de orden, y los botones que no se mueven actuaban y el aviso del rechazo se perdía.
+- No se probó una pantalla táctil real ni otro navegador.
+
+#### Puntos nuevos marcados [VERIFICAR]
+
+85. **Una pulsación sobre un botón que no llega a terminar.** Si un desplazamiento con el dedo empieza sobre un botón y después el campo pierde el foco sin tecla ni pulsación nueva, el umbral queda guardado y la pantalla muestra el semáforo anterior hasta la pulsación siguiente. Se vio en toque emulado. Falta saber si ocurre en un teléfono real.
